@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / Global Secure Access (Internet / Private Access) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 75
+Pages in this file: 74
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 75
 ## Global Secure Access に関するドキュメント - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access
-- Service: global-secure-access
-- Article date: 2025-02-28
 - Summary: Microsoft Entra Internet Access と Microsoft Entra Private Access で構成された、Microsoft の Security Service Edge ソリューションであるグローバル セキュア アクセスのドキュメントについて説明します。
 
 Microsoft Entra Internet Access と Microsoft Entra Private Access は、Microsoft Entra 管理センターの Global Secure Access に統合されます。 クライアント、リモート ネットワーク接続、クイック アクセス アプリを使用して、パブリック インターネットおよびプライベート ネットワーク リソースへのアクセスをセキュリティで保護する方法について説明します。
@@ -79,8 +77,6 @@ Microsoft Entra Internet Access と Microsoft Entra Private Access は、Microso
 ## グローバル セキュア アクセスでの AI エージェントの検出 (プレビュー) - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-ai-agent-discovery
-- Service: global-secure-access
-- Article date: 2026-11-22
 - Summary: Global Secure Access がネットワーク トラフィックを使用して、マネージド、シャドウ、および未分類の AI エージェントを検出し、そのアクティビティを調査する方法について説明します。
 
 Microsoft Entra Global Secure Access での AI エージェントの検出により、セキュリティ チームは、組織内で実行される AI エージェントのネットワーク レベルのビューを提供します。 Global Secure Access は、エージェントが生成するネットワーク トラフィックを分析します。 管理対象エージェントとシャドウ エージェントのインベントリを構築し、各エージェントのアクティビティを実行したユーザーとデバイスに属性を付けます。
@@ -221,8 +217,6 @@ AI エージェントを見つけるには、次のものが必要です。
 ## グローバル セキュリティで保護されたアクセスアラートについて説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-alerts
-- Service: global-secure-access
-- Article date: 2025-12-08
 - Summary: セキュリティの問題や運用上の懸念事項についてグローバル セキュア アクセスアラートが通知し、組織のセキュリティ体制を強化する方法について説明します。
 
 グローバルなセキュリティで保護されたアクセスアラートは、組織のネットワーク内の潜在的なセキュリティの問題と運用上の懸念に関するリアルタイム通知を提供します。 アラートには、重大度、関連する MITRE 手法、プロバイダー情報、および関連エンティティに関する詳細が含まれます。
@@ -285,8 +279,6 @@ Netskope アラートには、グローバル セキュア アクセスの Netsk
 ## Microsoft Entra Private Access と Microsoft Entra Internet Access 用のグローバル セキュア アクセス クライアントを使用した Bring Your Own Device (BYOD) について説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-bring-your-own-device
-- Service: global-secure-access
-- Article date: 2026-03-12
 - Summary: Microsoft Entra Private Access と Microsoft Entra Internet Access 用のグローバル セキュア アクセス クライアントを使用した Bring Your Own Device (BYOD) について説明します。
 
 ### 概要
@@ -355,8 +347,6 @@ MacOS デバイスは、モバイル デバイス管理 (MDM) ソリューショ
 ## Microsoft Entra Private Access と Microsoft Entra Internet Access のグローバル セキュア アクセス クライアントについて説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-clients
-- Service: global-secure-access
-- Article date: 2026-03-12
 - Summary: Microsoft Entra Private Access と Microsoft Entra Internet Access のグローバル セキュア アクセス クライアントについて説明します。
 
 ### 概要
@@ -376,8 +366,6 @@ MacOS デバイスは、モバイル デバイス管理 (MDM) ソリューショ
 ## Microsoft Entra プライベート ネットワーク コネクタ グループ - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connector-groups
-- Service: global-secure-access
-- Article date: 2026-04-29
 - Summary: Microsoft Entra プライベート ネットワーク コネクタ グループのしくみと、Microsoft Entra Private Access とアプリケーション プロキシでこれらのグループがどのように使用されるかについて説明します。
 
 ### 概要
@@ -459,13 +447,9 @@ Microsoft Entra プライベート ネットワーク コネクタ グループ�
 
 セッションの永続化 (セッション アフィニティとも呼ばれます) は、セッションの期間中、特定のユーザーとデバイスのすべての要求をグループ内の同じコネクタに一貫してルーティングします。 この方法は、認証とアクセス制御リスト (ACL) にコネクタエグレス IP に依存するアプリケーションに役立ちます。 これにより、継続性が確保され、認証またはデータの取得を繰り返す必要が減ります。
 
-#### パフォーマンス (プレビュー)
+#### Performance
 
 パフォーマンスにより、ユーザー トラフィックは、Round-Trip Time (RTT) で測定されるネットワーク待機時間が最も短いコネクタに自動的にルーティングされます。 これにより、最も高速な応答を提供できるコネクタによってユーザーが確実に処理されるようになります。これは、地理的に分散されたコネクタとエンド ユーザーを使用したデプロイで特に便利です。
-
-Note
-
-パフォーマンス モードは現在プレビュー段階です。 詳細については、[Microsoft Entra プレビューの用語](https://azure.microsoft.com/support/legal/preview-supplemental-terms/)を参照してください。
 
 ヒント
 
@@ -495,7 +479,7 @@ Note
 
 この例では、会社には 2 つのデータセンター (A と B) があります。 2 つのコネクタが各サイトに対応します。 各サイトは、異なるアプリケーションを実行します。
 
-[Image: 2 つのデータセンター、サイトごとに 2 つのコネクタ、既定のアイドル 状態のコネクタ グループ、およびすべてのアプリケーションにサービスを提供するカスタム グループを含む、推奨されるセットアップのスクリーンショット。]
+[Image: 2 つのデータセンター、サイトごとに 2 つのコネクタ、既定のアイドル 状態のコネクタ グループ、およびすべてのアプリケーションにサービスを提供するカスタム グループを含む推奨セットアップのスクリーンショット。]
 <!-- /MSL-PAGE -->
 
 ---
@@ -504,9 +488,7 @@ Note
 ## Microsoft Entra プライベート ネットワーク コネクタ - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connectors
-- Service: global-secure-access
-- Article date: 2026-03-12
-- Summary: Microsoft Entra プライベート ネットワーク コネクタのしくみと、Microsoft Entra Private Access とアプリケーション プロキシで使用される方法について説明します。
+- Summary: Microsoft Entra プライベート ネットワーク コネクタのしくみ、Windows と Linux のデプロイを比較し、コネクタのメンテナンスを計画する方法について説明します。
 
 ### 概要
 
@@ -514,18 +496,23 @@ Note
 
 ### プライベート ネットワーク コネクタとは?
 
-プライベート ネットワーク コネクタは、ネットワーク内の Windows Server にインストールする軽量エージェントです。 バックエンド リソースに到達するために、プライベート アクセスおよびアプリケーション プロキシ サービスへの送信接続を作成します。
+プライベート ネットワーク コネクタは、ネットワーク内にデプロイする軽量エージェントです。 バックエンド リソースに到達するために、Microsoft Entraクラウド サービスへの送信接続を作成します。
+
+コネクタは、次の 2 つのデプロイ オプションで利用できます。
+
+| コネクタ | デプロイ モデル | Service |
+| --- | --- | --- |
+| Windows | Windows ServerにインストールされているサービスをWindowsします。 | Microsoft Entra Private Access と Microsoft Entra アプリケーション プロキシ。 |
+| Linux (プレビュー) | Docker エンジンと Docker Compose v2 を使用して Ubuntu ホストにデプロイされた Linux コンテナー。 | Microsoft Entra Private Access。 |
 
 ユーザーはクラウド サービスに接続します。これにより、トラフィックはコネクタを介してアプリにルーティングされます。 アーキテクチャの概要については、「 [Microsoft Entra アプリケーション プロキシを使用してリモート ユーザー用のオンプレミス アプリを発行する](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/overview-what-is-app-proxy)」を参照してください。
 
-コネクタを設定してアプリケーション プロキシ サービスに登録するには:
+コネクタをデプロイして登録するには、プラットフォームの指示に従います。
 
-1. 送信ポート 80 と 443 を開き、必要なサービスと Microsoft Entra ID URL へのアクセスを許可します。
-2. Microsoft Entra 管理センターにサインインし、オンプレミスの Windows Server マシンでインストーラーを実行します。
-3. アプリケーション プロキシ サービスをリッスンするようにコネクタを起動します。
-4. オンプレミス アプリケーションを Microsoft Entra ID に追加し、ユーザー向け URL を設定します。
+- [Windows コネクタの構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors)。
+- [Linux コネクタの構成 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors)。
 
-セットアップの詳細については、「 [Microsoft Entra Private Access とアプリケーション プロキシのプライベート ネットワーク コネクタを構成する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors)」を参照してください。
+どちらのデプロイ オプションでも、プライベート リソースとサービス エンドポイントへの接続が必要です。 異なるインストール、ログ記録、および更新手順を使用します。
 
 コネクタとサービスは高可用性を処理します。 コネクタはいつでも追加または削除できます。
 
@@ -549,7 +536,9 @@ Microsoft Entra 管理センターでグループを作成してコネクタを�
 
 サービスは、使用可能なコネクタに新しい要求をルーティングします。 コネクタが一時的に使用できない場合、トラフィックは受信されません。
 
-コネクタはステートレスであり、コンピューターに構成データを格納しません。 サービスと認証証明書に接続するための設定のみが格納されます。 サービスに接続すると、必要な構成データがプルされ、数分ごとに更新されます。 コネクタのメンテナンスの詳細については、「 [Microsoft Entra Private Access と Microsoft Entra アプリケーション プロキシ用にプライベート ネットワーク コネクタを構成する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors)」を参照してください。
+コネクタは、サービスからアプリケーション構成を取得し、定期的に更新します。 サービスへの接続に必要な登録設定と認証証明書が保持されます。 Linux デプロイでは、ホスト上のコンテナー構成とランタイム設定も保持されます。 Linux コネクタをアップグレードするときに、これらのファイルを保持します。
+
+プラットフォーム固有のメンテナンスについては、「[Windows コネクタの構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors)」または[「Linux コネクタの構成」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors#upgrade-a-connector)を参照してください。
 
 #### コネクタの状態
 
@@ -560,7 +549,11 @@ Microsoft Entra 管理センターでグループを作成してコネクタを�
 
 #### ログ
 
-コネクタは Windows Server にインストールされるため、ほとんどの管理ツールが同じです。 Windows イベント ログと Windows パフォーマンス カウンターを使用して、コネクタを監視できます。
+コネクタのホスト プラットフォームのログ ツールを使用します。
+
+##### Windows コネクタのログ
+
+Windowsイベント ログとWindowsパフォーマンス カウンターを使用して、Windows コネクタを監視できます。
 
 コネクタには、 **管理者** ログと **セッション** ログの両方があります。 **管理者**ログには主要なイベントとそのエラーが含まれます。 **セッション** ログには、すべてのトランザクションとその処理の詳細が含まれます。
 
@@ -573,9 +566,15 @@ Microsoft Entra 管理センターでグループを作成してコネクタを�
 
     **通常、セッション** ログはトラブルシューティングに使用され、既定では無効になっています。 イベントの収集を開始し、不要になったら無効にします。
 
+##### Linux コネクタ ログ
+
+Linux コネクタのデプロイでは、 `systemd-journald`を介して永続的なログ記録が構成されます。 ログは、コンテナーの再作成時にも引き続き利用できます。 コネクタのジャーナル名前空間を使用して、`journalctl`ではなく`docker logs`でログを表示します。 コマンドについては、 [Linux コネクタ ログの表示](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors#view-connector-logs)を参照してください。
+
 #### サービスの状態
 
-コネクタは、実際のコネクタとアップデーターの 2 つの Windows サービスで構成されます。 この両方を常に実行する必要があります。 **[サービス**] ウィンドウでサービスの状態を確認できます。
+Windows コネクタは、コネクタとアップデーターの 2 つのWindows サービスで構成されます。 両方とも常時実行されている必要があります。 **[サービス**] ウィンドウでそれらの状態を確認できます。
+
+Linux コネクタは Docker コンテナーで実行されます。 Docker コマンドを使用してコンテナーを確認および管理し、コネクタがMicrosoft Entra 管理センターで**アクティブ**として表示されることを確認します。 コマンドについては、「[Linux コネクタの管理](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors#manage-the-connector)」を参照してください。
 
 ### コネクタ サーバーの問題の処理
 
@@ -589,6 +588,10 @@ Microsoft Entra 管理センターでグループを作成してコネクタを�
 
 ### コネクタの更新
 
+更新手順はプラットフォームによって異なります。 Linux コネクタには、Windows インストーラーまたはアップデーターの手順を使用しないでください。
+
+#### Windows コネクタの更新
+
 Microsoft Entra ID では、展開するコネクタの自動更新が提供される場合があります。 コネクタは、アップデーター サービスに更新プログラムをポーリングします。 新しいバージョンが自動更新に使用できる場合は、コネクタ自体が更新されます。 アップデーター サービスが実行されている限り、コネクタは最新のメジャー コネクタ リリースに自動的に更新できます。 サーバーにアップデーター サービスが表示されない場合は、コネクタを再インストールして更新プログラムを取得する必要があります。
 
 すべてのリリースで自動更新がスケジュールされているわけではありません。 [バージョン履歴ページ](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-version-history)を監視して、更新プログラムが自動的に展開されているか、Microsoft Entra ポータルで手動展開が必要かを確認します。 手動更新を行う必要がある場合は、コネクタをホストするサーバーで、 [コネクタのダウンロード ページ](https://download.msappproxy.net/subscription/d3c8b69d-6bf7-42be-a529-3fe9c2e70c90/connector/download) に移動し、[ **ダウンロード**] を選択します。 このアクションにより、ローカル コネクタの更新が開始されます。
@@ -598,17 +601,27 @@ Microsoft Entra ID では、展開するコネクタの自動更新が提供さ�
 - コネクタは 1 つだけです。 ダウンタイムを回避し、可用性を高めるために、2 つ目のコネクタとコネクタ グループを追加します。
 - 更新は、コネクタがトランザクションを処理している間に開始されます。 最初のトランザクションは失われますが、ブラウザーによって操作が自動的に再試行されるか、ページを更新できます。 再送信された要求は、バックアップ コネクタにルーティングされます。
 
-以前のバージョンとその変更の詳細については、「 [Microsoft Entra プライベート ネットワーク コネクタ: バージョンリリース履歴](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-version-history)」を参照してください。
+以前のバージョンとその変更の詳細については、[Windows コネクタのバージョン リリース履歴](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-version-history)を参照してください。
+
+#### Linux コネクタの更新
+
+Linux コネクタ パッケージの `upgrade-linux-connector-all-in-one.sh` スクリプトを使用して、Linux コネクタを手動でアップグレードします。 このスクリプトでは、コネクタの識別情報、登録、証明書、顧客設定が保持されます。 コネクタをもう一度登録する必要はありません。
+
+コンテナーの再作成により、そのコネクタのトラフィックが一時的に中断されます。 冗長コネクタを一度に 1 つずつアップグレードし、次に進む前に各コネクタを確認してください。
+
+手順については、「 [Linux コネクタのアップグレード」を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors#upgrade-a-connector)参照してください。 各バージョンの変更については、 [Linux コネクタのバージョンのリリース履歴](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-linux-connector-release-history)を参照してください。
 
 ### セキュリティとネットワーク
 
-コネクタは、プライベート アクセスおよびアプリケーション プロキシ サービスに要求を送信できるネットワーク上の任意の場所にインストールできます。 ただし、コネクタを実行するコンピューターもアプリとリソースにアクセスできる必要があります。
+コネクタは、デプロイ オプションのためにクラウド サービスに要求を送信できるネットワーク上の任意の場所にデプロイできます。 コネクタを実行しているホストも、アプリとリソースにアクセスする必要があります。
 
 企業ネットワーク内またはクラウドで実行されている仮想マシン (VM) にコネクタをインストールできます。 コネクタは境界ネットワーク内で実行できますが、すべてのトラフィックがネットワーク セキュリティのために送信されるため、必要ありません。
 
 コネクタはアウトバウンドリクエストのみを送信します。 送信トラフィックは、サービスと公開済みリソースとアプリケーションに送信されます。 トラフィックはセッションの確立後に両方の方法で流れるので、受信ポートを開く必要はありません。 また、ファイアウォール経由での受信アクセスを構成する必要はありません。
 
 ### パフォーマンスと拡張性
+
+このセクションのパフォーマンスの見積もりでは、Windows コネクタのデプロイについて説明します。
 
 プライベート アクセスとアプリケーション プロキシ サービスのスケールは透過的ですが、スケールはコネクタに影響を与える要因です。 ピーク時のトラフィックを処理するには十分なコネクタが必要です。
 
@@ -622,7 +635,7 @@ CPU とネットワークによってコネクタのパフォーマンスが定�
 
 パフォーマンスに関するその他の要因としては、コネクタと次の項目間のネットワークの品質が挙げられます。
 
-- **オンライン サービス**: Microsoft Entra サービスへの接続が遅いか、待機時間が長いと、コネクタのパフォーマンスが影響を受けます。 最適なパフォーマンスを得るために、Azure ExpressRoute を介して組織を Microsoft に接続します。 それ以外の場合は、ネットワーク チームに、Microsoft への接続が可能な限り効率的に処理されるように依頼してください。
+- **オンライン サービス**: Microsoft Entra サービスへの低速または待機時間の長い接続は、コネクタのパフォーマンスに影響します。 最適なパフォーマンスを得るために、Azure ExpressRoute を介して組織を Microsoft に接続します。 それ以外の場合は、ネットワーク チームに、Microsoft への接続が可能な限り効率的に処理されるように依頼してください。
 - **バックエンド アプリケーション**: 場合によっては、コネクタとバックエンド リソースとアプリケーションの間に追加のプロキシがあり、接続の速度が低下したり、接続が妨げされたりすることがあります。 このシナリオをトラブルシューティングするには、コネクタ サーバーからブラウザーを開き、アプリケーションまたはリソースにアクセスします。 コネクタをクラウドで実行し、アプリケーションはオンプレミスで実行している場合は、ユーザーが期待するほどのエクスペリエンスが得られないことがあります。
 - **ドメイン コントローラー**: コネクタが [Kerberos](https://web.mit.edu/kerberos) の制約付き委任 (KCD) を使用してシングル サインオン (SSO) を実行する場合は、バックエンドに要求を送信する前にドメイン コントローラーに接続します。 コネクタには Kerberos チケットのキャッシュがありますが、ドメイン コントローラーの応答性がビジー状態の環境でのパフォーマンスに影響する可能性があります。 こうした問題は、コネクタを Azure で実行していながらオンプレミスのドメイン コントローラーと通信している場合によく見られます。
 
@@ -630,12 +643,14 @@ CPU とネットワークによってコネクタのパフォーマンスが定�
 
 ### 動的な TCP ポート範囲と AutoReuse TCP ポート範囲の構成
 
+このセクションは、Windows コネクタに適用されます。
+
 プライベート ネットワーク コネクタは、構成された宛先への送信 TCP および UDP 接続を開始します。 各接続には、コネクタ ホストで使用可能なソース ポートが必要です。
 
 大量の TCP ワークロードの場合は、重複しない個別の動的ポート範囲と AutoReuse ポート範囲を構成します。
 
 - **動的 TCP 範囲**: 49152 ~ 65535 (16,384 ポート)
-- **自動使用 TCP 範囲**: 10000 ~ 49151 (39,152 ポート)
+- **AutoReuse TCP 範囲**: 10000–49151 (39,152 ポート)
 
 AutoReuse 範囲は、完全な接続タプル (ソース IP、送信元ポート、宛先 IP、および宛先ポート) が一意のままである場合に、適格な送信接続でローカル ソース ポートを再利用できるようにすることで、TCP 接続のスケーラビリティを向上させます。
 
@@ -664,7 +679,7 @@ netsh int ipv4 set dynamicport tcp start=49152 num=16384
 netsh int ipv6 set dynamicport tcp start=49152 num=16384
 ```
 
-**自動使用 TCP 範囲を構成する**
+**AutoReuse TCP 範囲を構成する**
 
 ```
 Set-NetTCPSetting `
@@ -700,7 +715,9 @@ AutoReuse を使用すると、同じ送信元ポートを異なる宛先への�
 
 ### 仕様とサイズ要件
 
-Microsoft Entra プライベート ネットワーク コネクタごとに、次の仕様をお勧めします。
+次の仕様とスループットガイダンスは、Windows コネクタに適用されます。 Linux ホストの前提条件については、「[Linux コネクタを構成する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors#prerequisites)」を参照してください。
+
+各Windows コネクタには、次の仕様をお勧めします。
 
 - **メモリ**: 8 GiB 以上。
 - **CPU**: 4 つの CPU コア以上。
@@ -730,6 +747,8 @@ Azure VM 上の各コネクタあたり、最大1.5 Gbpsの合計のTCPスルー
 
 ### ドメイン参加
 
+このセクションは、Windows コネクタとアプリケーション プロキシのシナリオに適用されます。
+
 コネクタは、ドメインに参加していないコンピューターで実行できます。 ただし、統合 Windows 認証を使用するアプリケーションに SSO を使用する場合は、ドメインに参加しているコンピューターが必要です。 この場合、コネクタ マシンは、公開されたアプリケーションのユーザーに代わって KCD を実行できるドメインに参加している必要があります。
 
 コネクタを次の場所に結合することもできます。
@@ -738,6 +757,8 @@ Azure VM 上の各コネクタあたり、最大1.5 Gbpsの合計のTCPスルー
 - 読み取り専用ドメイン コントローラー。
 
 ### 強化された環境でのコネクタのデプロイ
+
+次のWindows固有の考慮事項は、コネクタのネットワーク要件を補完するものです。
 
 通常、コネクタのデプロイはとても簡単で、特別な構成は必要ありません。 ただし、次のような一意の条件を考慮してください。
 
@@ -749,7 +770,9 @@ Azure VM 上の各コネクタあたり、最大1.5 Gbpsの合計のTCPスルー
 
 セキュリティで保護されたサービスを提供する場合、コネクタはサービスに対して認証を行い、サービスはコネクタに対して認証を行う必要があります。 この認証では、コネクタが接続を開始するときにクライアント証明書とサーバー証明書が使用されます。 この方法では、管理者のユーザー名とパスワードはコネクタ コンピューターに格納されません。
 
-証明書はサービスに固有です。 これらは新規登録時に作成され、数か月ごとに自動的に更新されます。
+証明書はサービスに固有です。 これらは新規登録時に作成され、数か月ごとに自動的に更新されます。 更新が正常に完了するように、コネクタが文書化されたサービスの宛先に到達できることを確認します。
+
+次の証明書ストアと PowerShell の手順は、Windows コネクタに適用されます。 Linux の登録とアップグレードの手順については、 [Linux コネクタの構成に関する記事を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors)参照してください。
 
 証明書の最初の更新が成功した後、コネクタ サービスには、ローカル コンピューター ストアから古い証明書を削除するアクセス許可がありません。 証明書の有効期限が切れた場合、またはサービスで使用されていない場合は、安全に削除できます。
 
@@ -770,7 +793,7 @@ Azure Government の場合は、 `-EnvironmentName "AzureUSGovernment"`を使用
 
 未使用のコネクタを手動で削除する必要はありません。 サービスは非アクティブなコネクタを `_inactive_` としてタグ付けし、10 日後に削除します。
 
-コネクタをアンインストールするには、コネクタ サービスとアップデーター サービスの両方をアンインストールします。 次に、コンピューターを再起動します。
+Windows コネクタをアンインストールするには、コネクタ サービスとアップデーター サービスの両方をアンインストールします。 次に、コンピューターを再起動します。 これらのWindowsサービスの手順は、Linux コンテナーには適用されません。
 
 アクティブであると予想されるコネクタがコネクタ グループで非アクティブと表示される場合は、ファイアウォールによって必要なポートがブロックされている可能性があります。 送信トラフィックのファイアウォール規則を構成する方法の詳細については、「[既存のオンプレミス プロキシ サーバーと連携する](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers)」をご覧ください。
 <!-- /MSL-PAGE -->
@@ -781,8 +804,6 @@ Azure Government の場合は、 `-EnvironmentName "AzureUSGovernment"`を使用
 ## 明示的な転送プロキシの概要 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-explicit-forward-proxy
-- Service: global-secure-access
-- Article date: 2026-04-06
 - Summary: 明示的な転送プロキシの概念について説明します。
 
 明示的な転送プロキシは、グローバル セキュア アクセス クライアントのインストールが困難または不可能なシナリオで役立つトラフィック取得メカニズムです。 明示的な転送プロキシは、ユーザーがブラウザーを使用して次の場所からリソースにアクセスする場合に、インターネット トラフィックを保護するのに役立ちます。
@@ -866,8 +887,6 @@ Note
 ## 明示的な転送プロキシ セッション管理の概念 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-explicit-forward-proxy-session-management
-- Service: global-secure-access
-- Article date: 2026-04-06
 - Summary: 明示的な転送プロキシ セッション管理の概念について説明します。
 
 明示的な転送プロキシでは、ネットワーク トラフィックを許可する前に、Microsoft Entra ID認証と承認を使用してユーザー アクセスを検証します。 この検証方法では、Microsoft Entra 条件付きアクセスのアダプティブ ポリシー、パスキーなどの最新の資格情報、セッション失効による継続的アクセス評価が可能になります。 基本、ダイジェスト、NTLM、Kerberos などの従来のプロキシ承認方法はサポートされていません。
@@ -912,8 +931,6 @@ PAC ファイルが要求されるたびに、新しいセッション ID が生
 ## グローバル セキュア アクセスの外部ユーザー アクセスについて学びましょう - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-external-user-access
-- Service: global-secure-access
-- Article date: 2026-04-09
 - Summary: Global Secure Access を使用して、グローバル セキュア アクセス クライアントとAzure Virtual Desktopを介してパートナーの外部ユーザー アクセスをセキュリティで保護する方法について説明します。
 
 多くの場合、組織はベンダーや請負業者などの外部パートナーと共同作業を行います。 外部ユーザーの内部リソースへのアクセスを許可するための従来のソリューションでは、通常、可視性と詳細なセキュリティ制御が欠けています。 Microsoft Entraに組み込まれたグローバルセキュリティアクセスは、既存の外部ユーザー ID を使用し、条件付きアクセス、継続的アクセス評価、テナント間の信頼などの高度なセキュリティ機能を提供することで、これらの課題を解決します。 この方法により、アカウントを複製したり複雑なフェデレーションを必要としたりすることなく、外部ユーザー アクセスを安全かつ効率的に管理できます。
@@ -1037,8 +1054,6 @@ Note
 ## グローバル セキュア アクセスにおける生成 AI インサイト (プレビュー) - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-generative-ai-insights
-- Service: global-secure-access
-- Article date: 2026-06-04
 - Summary: Global Secure Access の Generative AI 分析情報が、Generative AI プロンプト要求とモデル コンテキスト プロトコル (MCP) トラフィックに統合ネットワーク テレメトリを提供する方法について説明します。
 
 Microsoft Entra Global Secure Access の Generative AI 分析情報 は、Internet Access を経由する Generative AI アクティビティを対象とした統合テレメトリ基盤です。 サポートされている AI アプリケーションに送信された **GenAI プロンプト要求** と、AI エージェントとリモート MCP サーバー間の **モデル コンテキスト プロトコル (MCP)** トラフィックの両方をキャプチャします。 セキュリティ管理者と ID 管理者は、Microsoft Entra 管理センターに 1 つのページを取得し、プロンプト コンテンツ、MCP 操作、および各イベントを生成したユーザー ID、宛先、トランザクションを確認できます。
@@ -1135,8 +1150,6 @@ Generative AI 分析情報 イベントは、Microsoft Entra の診断設定カ�
 ## グローバル セキュア アクセスのログと監視 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-global-secure-access-logs-monitoring
-- Service: global-secure-access
-- Article date: 2026-03-12
 - Summary: 使用可能なグローバル セキュア アクセスのログと監視オプションについて説明します。
 
 ### 概要
@@ -1190,8 +1203,6 @@ Global Secure Access トラフィック ログには、環境内で発生して�
 ## Microsoft Entra Internet Access について説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-internet-access
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-03-12
 - Summary: Microsoft Entra Internet Access がインターネットへのアクセスをセキュリティで保護する方法について説明します。
 
 ### 概要
@@ -1241,8 +1252,6 @@ Web コンテンツフィルタリングは Secure Web Gateway のコア機能�
 ## Microsoft トラフィック プロファイルについて学習する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-microsoft-traffic-profile
-- Service: global-secure-access
-- Article date: 2024-10-11
 - Summary: Microsoft トラフィック プロファイルの機能とトラフィック処理について学習する
 
 Microsoft トラフィック プロファイルは、サポート対象のサービスの最適なパフォーマンス特性を保証し、トラフィックの取得を管理するルールの構成を簡略化します。 Microsoft サービスが機能するために必要な事前構成済みの完全修飾ドメイン名 (FQDN) と IP 範囲を使用すると、組織が使用している Microsoft サービスに基づいてトラフィック取得動作を定義できます。
@@ -1270,15 +1279,13 @@ Microsoft トラフィック プロファイルを有効にすると、トラフ
 ## グローバルセキュアアクセス: 高度な脅威保護 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-netskope-integration
-- Service: global-secure-access
-- Article date: 2025-11-07
-- Summary: Netskope を利用したグローバル Secure Access Advanced Threat Protection (ATP) ポリシーとデータ損失防止 (DLP) ポリシーを使用して組織を保護する方法について説明します。
+- Summary: Netskope を利用したグローバル Secure Access 高度な脅威保護 (ATP) ポリシーとデータ損失防止 (DLP) ポリシーを使用して組織を保護する方法について説明します。
 
-今日の進化する脅威の状況では、組織はサイバー攻撃から機密データとシステムを保護する課題に直面しています。 Global Secure Access Advanced Threat Protection (ATP) は、Microsoft Security Service Edge (SSE) と Netskope の高度な脅威検出およびデータ損失防止 (DLP) 機能を組み合わせて、包括的なセキュリティ ソリューションを提供します。 この統合により、マルウェア、ゼロデイ脆弱性、データ リークに対するリアルタイムの保護が提供され、統合されたプラットフォームによる管理が簡素化されます。
+今日の進化する脅威の状況では、組織はサイバー攻撃から機密データとシステムを保護する課題に直面しています。 Global Secure Access 高度な脅威保護 (ATP) は、Microsoft Security Service Edge (SSE) と Netskope の高度な脅威検出およびデータ損失防止 (DLP) 機能を組み合わせて、包括的なセキュリティ ソリューションを提供します。 この統合により、マルウェア、ゼロデイ脆弱性、データ リークに対するリアルタイムの保護が提供され、統合されたプラットフォームによる管理が簡素化されます。
 
 このガイドでは、組織を保護するために ATP と DLP ポリシーを構成する手順について説明します。 これらの手順に従うことで、IT 管理者は Microsoft SSE と Netskope の機能を適用して、組織のセキュリティ体制を強化し、脅威管理を合理化できます。
 
-[Image: Microsoft Entra、Global Secure Access、Netskope の間でデータがどのようにルーティングおよび分析されるかを示すアーキテクチャの概要図。]
+**概要アーキテクチャ**[Image: Microsoft Entra、Global Secure Access、Netskope の間でデータがどのようにルーティングおよび分析されるかを示すアーキテクチャの概要図。]
 
 ### [前提条件]
 
@@ -1325,7 +1332,7 @@ Marketplace から Netskope を購入する前に、テナントで TLS 検査�
 
 Netskope エンジンを利用する ATP および DLP ポリシーは、Microsoft Entra 管理センターから直接作成できます。手順の概要を次に示します。 各手順の詳細は次のとおりです。
 
-1. グローバル Secure Access マーケットプレースを使用して Netskope オファーをアクティブ化する
+1. Global Secure Access marketplace を使用して Netskope オファーをアクティブ化する
 2. ATP ポリシーを作成する
 3. DLP ポリシーを作成する
 4. ATP、DLP、または TLS 検査ポリシーをセキュリティ プロファイルにリンクする
@@ -1358,7 +1365,7 @@ Netskope エンジンを利用する ATP および DLP ポリシーは、Microso
 1. [グローバル セキュア アクセス 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator)にログインします。
 2. **グローバル セキュア アクセス**&gt;**Third Party Security Solutions**&gt;**Marketplace** に移動します。
 3. [Netskope **Get it Now]\(今すぐ入手\** ) ボタンを選択します。
-4. **プライベート プランの [Netskope に問い合わせる] を**選択します。[Image: プライベート プランの連絡先 Netskope ボタンが強調表示されている Netskope One マーケットプレース ページを示すスクリーンショット。]
+4. **プライベート プランの [Netskope に問い合わせる] を**選択します。[Image: プライベート プランについて Netskope に連絡するボタンが強調表示されている Netskope One マーケットプレース ページを示すスクリーンショット。]
 5. フォームに入力してプライベート オファーを要求します。
 6. Netskopeは、プライベートオファーについて話し合うために2営業日以内に連絡を取ります。
 7. Netskope でプライベート オファーの条件に同意したら、Microsoft Entra 管理センターに戻ります。
@@ -1467,17 +1474,17 @@ Microsoft と Netskope ポリシーの間の混乱を防ぐために、Netskope 
 
 グローバル セキュア アクセス セキュリティ プロファイルと TLS 検査ポリシーを適用するには、次の詳細を含む条件付きアクセス ポリシーを作成します。 詳細については、「 [条件付きアクセス ポリシーの作成とリンク](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-web-content-filtering#create-and-link-conditional-access-policy)」を参照してください。
 
-| **ポリシーの詳細** | **説明** |
+| **ポリシーの詳細** | **Description** |
 | --- | --- |
-| **ユーザー** | テスト ユーザーを選択します。 |
+| **Users** | テスト ユーザーを選択します。 |
 | **ターゲット リソース** | グローバル セキュリティで保護されたアクセスを使用するすべてのインターネット リソース。 |
-| **セッション** | 作成したグローバル セキュリティ アクセス セキュリティ プロファイルを使用します。 |
+| **Session** | 作成したグローバル セキュリティ アクセス セキュリティ プロファイルを使用します。 |
 
 #### 構成を検証する
 
 グローバル セキュリティ で保護されたアクセス クライアントのトークン有効期間のため、セキュリティ プロファイル ポリシーまたは ATP ポリシーの変更が適用されるまでに最大 1 時間かかることがあります。
 
-TLS 検査が期待どおりに動作することを確認するには、ブラウザーの QUIC プロトコルのサポートを無効にします。 QUIC を無効にするには、 [インターネット アクセスでサポートされていない QUIC を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access)参照してください。 詳細については、 TLS 検査が一部のサイトでのみ機能するトラブルシューティングのセクションを参照してください。
+TLS 検査が期待どおりに動作することを確認するには、フォールバックをサポートする HTTP アプリケーションが TCP 経由で HTTP/2 または HTTP/1.1 を使用できるように、クラウド ファイアウォールで QUIC トラフィックを取得してブロックします。 フォールバックのないアプリケーションでは、接続が失われる可能性があります。 構成と検証の手順については、 [UDP ポート 443 での QUIC トラフィックの制御に関する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443)ページを参照してください。 詳細については、 TLS 検査が一部のサイトでのみ機能するトラブルシューティングのセクションを参照してください。
 
 Von Bedeutung
 
@@ -1489,9 +1496,9 @@ Von Bedeutung
 2. 条件付きアクセスを使用して対応するセキュリティ プロファイルが適用されていることを検証します。
 3. [netskope.com/url-lookup](https://www.netskope.com/url-lookup) に移動します。
 
-**成功**: 検索フィールドと **[検索** ] ボタンが表示された場合、Netskope によってトラフィックが分析され、ポリシーが有効になります。 [Image: 検索フィールドと [検索] ボタンを示す Netskope URL Lookup ページのスクリーンショット。トラフィック分析とアクティブ なポリシーの成功を示します。]
+**成功**: 検索フィールドと**検索**ボタンが表示された場合、Netskope によってトラフィックが分析され、ポリシーが有効になります。 [Image: 検索フィールドと [検索] ボタンを示す Netskope URL Lookup ページのスクリーンショット。トラフィック分析が成功し、ポリシーが有効であることを示します。]
 
-**失敗**: "URL 参照は Netskope のお客様のみが使用できます。" というメッセージが表示された場合。 Netskope ステアリングメソッドを使用してこのサービスにアクセスします。テストに失敗しました。 ガイダンスについては、「 トラブルシューティング」セクション を参照してください。[Image: サービスが Netskope のお客様に制限されていることを示す Netskope URL Lookup エラー メッセージのスクリーンショット。]
+**失敗**: "URL 参照は Netskope のお客様のみが使用できます。" というメッセージが表示された場合は、失敗です。 Netskope ステアリングメソッドを使用してこのサービスにアクセスします。テストに失敗しました。 ガイダンスについては、「 トラブルシューティング」セクション を参照してください。[Image: サービスが Netskope のお客様に制限されていることを示す Netskope URL Lookup エラー メッセージのスクリーンショット。]
 
 #### ATP ポリシーをテストする
 
@@ -1499,7 +1506,7 @@ ATP ポリシーをテストするには、European Institute for Computer Antiv
 
 1. 作成した条件付きアクセス ポリシーの対象となるテスト ユーザーを使用して、テスト デバイスにサインインします。
 2. [EICAR テスト ファイル](http://secure.eicar.org/eicar_com.zip)をダウンロードします。 Microsoft Defender SmartScreen がダウンロードをブロックする場合は、[ **その他のアクション**] を選択し、[保持] を選択 **します**。
-3. ブラウザーの QUIC プロトコルのサポートを無効にします。 QUIC を無効にするには、 [インターネット アクセスでサポートされていない QUIC を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access)参照してください。
+3. クラウド ファイアウォールを使用して QUIC の取得とブロックを確認します。 [QUIC の取得とブロックのトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking)を参照してください。
 
 #### DLP ポリシーをテストする
 
@@ -1576,7 +1583,7 @@ Netskope 検査の対象となるすべてのトラフィックを表示する�
     "trafficType": "Internet",
     "transactionId": "55556666-ffff-7777-aaaa-8888bbbb9999",
     "transportProtocol": "TCP",
-    "userId": "ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0",
+    "userId": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",
     "userPrincipalName": "user@contoso.com",
     "vendorNames": "Netskope"
 }
@@ -1584,7 +1591,7 @@ Netskope 検査の対象となるすべてのトラフィックを表示する�
 
 ### トラブルシューティング
 
-グローバル Secure Access Advanced Threat Protection (ATP) と Netskope との DLP 統合の構成または使用中に問題が発生した場合は、次の推奨事項をお試しください。
+グローバル Secure Access 高度な脅威保護 (ATP) と Netskope との DLP 統合の構成または使用中に問題が発生した場合は、次の推奨事項をお試しください。
 
 #### Netskope ATP または DLP ポリシーを作成できない
 
@@ -1613,15 +1620,15 @@ TLS 検査を正しく構成し、構成後少なくとも 10 分待っても、
 
 #### TLS 検査は一部のサイトでのみ機能します
 
-現在、グローバル セキュリティで保護されたアクセス クライアントは、QUIC プロトコルを使用する要求をインターセプトしません。 グローバル・セキュアアクセス・クライアントでは、**高度な診断**&gt;**ヘルスチェック**内でQUICの状態を確認できます。 ブラウザーで QUIC を無効にするには、 [インターネット アクセスでサポートされていない QUIC を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#quic-not-supported-for-internet-access)参照してください。
+TLS 検査では、QUIC トラフィックは検査されません。 クラウド ファイアウォールでは、フォールバックをサポートする HTTP アプリケーションが TCP 経由で HTTP/2 または HTTP/1.1 を使用できるように、QUIC トラフィックを取得およびブロックできます。 既知のクライアントの問題は、ファイアウォール規則でトラフィックが許可されている場合でも、一部のプラットフォームで QUIC 接続エラーを引き起こす可能性もあります。これらのエラーは、検査が適用されることを確立しません。 取得と一致するクラウド ファイアウォール**Block**判定を確認します。 フォールバックのないアプリケーションでは、接続が失われる可能性があります。 構成と正常性チェックに関する考慮事項については、「 [QUIC の取得とブロックのトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking)」を参照してください。
 
 #### URL がマップされる Netskope Web カテゴリを確認する
 
-Netskope ポリシーが正しい Web カテゴリまたはアプリケーション カテゴリに設定されていることを確認するには、Netskope URL カテゴリ分類ルックアップを参照してください: www.netskope.com/url-lookup. ルックアップ ツールに正常にアクセスするには、要求が Netskope プロキシを経由する必要があります。これには、少なくとも 1 つの Netskope ポリシーを構成し、使用中のセキュリティ プロファイルにリンクする必要があります。 **注**: Web カテゴリの Education、Government、Finance、Health and Medicine は、既定では検査されません。
+Netskope ポリシーが正しい Web カテゴリまたはアプリケーション カテゴリに設定されていることを確認するには、Netskope URL カテゴリ分類ルックアップを参照してください: www.netskope.com/url-lookup. ルックアップ ツールに正常にアクセスするには、要求が Netskope プロキシを経由する必要があります。これには、少なくとも 1 つの Netskope ポリシーを構成し、使用中のセキュリティ プロファイルにリンクする必要があります。 **注**: Web カテゴリの教育、政府、金融、医療と健康は、既定では検査されません。
 
 #### Netskope ATP がトラフィックを分析しているかどうかを確認する
 
-Netskope の ATP エンジンがトラフィックを分析しているかどうかをテストするには、 https://iplocation.net に移動してテスト マシンのエグレス IP アドレスを確認します。 トラフィックが Netskope の ATP エンジンを介してルーティングされているかどうかを確認するには、ISP フィールドを確認します。[Image: IP Location Web サイトのスクリーンショット。トラフィックが Netskope 経由でルーティングされていることを示す ISP フィールドが表示されています。]
+Netskope の ATP エンジンがトラフィックを分析しているかどうかをテストするには、 https://iplocation.net に移動してテスト マシンのエグレス IP アドレスを確認します。 トラフィックが Netskope の ATP エンジンを介してルーティングされているかどうかを確認するには、ISP フィールドを確認します。[Image: トラフィックが Netskope を介してルーティングされていることを示す ISP フィールドが表示された IP Location Web サイトのスクリーンショット。]
 
 注
 
@@ -1629,7 +1636,7 @@ Netskope ATP ポリシーがアクティブなテスト コンピューター上
 
 ### 既知の制限事項
 
-Advanced Threat Protection の既知の制限事項は次のとおりです。
+高度な脅威保護 の既知の制限事項は次のとおりです。
 
 - ベースライン セキュリティ プロファイルでは、このプレビューでの ATP または DLP ポリシーの適用はサポートされていません。 セキュリティ プロファイルと条件付きアクセスを使用して、脅威保護ポリシーをユーザーに割り当てます。
 - Firefox はサポートされていません。
@@ -1683,8 +1690,6 @@ Netskope Threat Protection の詳細については、次の記事を参照し�
 ## Microsoft Entra Private Access について学習する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-access
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-03-12
 - Summary: Microsoft Entra Private Access が、クイック アクセスアプリとグローバル セキュア アクセス アプリの作成を通じて、プライベート企業リソースへのアクセスをセキュリティで保護する方法について説明します。
 
 ### 概要
@@ -1726,8 +1731,6 @@ Microsoft Entra Private Access の機能により、VPN を迅速かつ簡単に
 ## Microsoft Entra Private Access に毎回サインインする (プレビュー) - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-access-sign-in-every-time
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-11-01
 - Summary: Microsoft Entra Private Access の毎回のサインイン、条件付きアクセスへの依存関係、および 5 分間の再認証ウィンドウについて理解します。
 
 毎回サインイン (プレビュー) は、ユーザーが機密性の高いプライベート アプリケーションにアクセスするときに条件付きアクセスを使用して再認証を要求するMicrosoft Entra Private Access機能です。
@@ -1761,8 +1764,6 @@ Global Secure Access には、**5 分間の再認証ウィンドウがありま�
 ## Microsoft Entra プライベート DNS - セキュリティで保護された内部名前解決の構成 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-name-resolution
-- Service: global-secure-access
-- Article date: 2026-03-25
 - Summary: 従来の VPN を詳細なアクセスに置き換えて、セキュリティで保護された効率的な内部 DNS クエリ解決のために Microsoft Entra プライベート DNS を構成する方法について説明します。
 
 ### プライベート DNS の概要
@@ -1805,8 +1806,6 @@ Kerberos 認証などの一部のアプリケーションでは、正しい SPN 
 ## プロキシ自動構成 (PAC) - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-proxy-automatic-configuration-files
-- Service: global-secure-access
-- Article date: 2026-04-06
 - Summary: 明示的な転送プロキシ PAC ファイルの概念について説明します。
 
 プロキシ自動構成 (PAC) ファイルは、Web ブラウザーまたはアプリケーションが要求に使用するプロキシ サーバーを自動的に決定するためのメカニズムです。 PAC ファイルは、明示的な前方プロキシ構成に不可欠な要素であり、柔軟で動的なトラフィック ステアリングの決定を可能にします。 グローバル セキュア アクセスのコンテキストでは、PAC ファイルはグローバル セキュア アクセス クライアントのトラフィック転送ポリシーに似ています。
@@ -1852,8 +1851,6 @@ PAC ファイル設定を適用するメカニズムは、デバイスの管理�
 ## グローバル セキュア アクセスのリモート ネットワーク接続 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-remote-network-connectivity
-- Service: global-secure-access
-- Article date: 2026-04-15
 - Summary: グローバル セキュア アクセスのリモート ネットワーク接続を使用して、ユーザーがブランチ オフィスなどのリモートの場所から企業ネットワークに接続する方法について説明します。
 
 ### 概要
@@ -2040,12 +2037,250 @@ Important
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/global-secure-access/concept-resilient-access"} -->
+## Global Secure Access による回復性のあるアクセス - Global Secure Access
+
+- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-resilient-access
+- Summary: Global Secure Access の回復性を理解し、中断中の認証、クラウド サービス、プライベート アプリケーションへの緊急アクセスを計画します。
+
+回復性のあるアクセスは、Global Secure Access のネイティブ フェールオーバー機能と、ビジネス クリティカルなアプリケーションの回復オプションを組み合わせたものになります。 ネットワーク管理者は、これらの概念を使用して、認証、ネットワーク接続、またはポリシー配信に影響する中断を計画できます。
+
+Global Secure Access は、データセンター、データセンター内のインフラストラクチャ、およびそのインフラストラクチャでホストされているソフトウェアの障害に耐えられるように設計されています。 ネットワーク トポロジとセキュリティ構成も回復性に影響します。 復旧計画はこれらの依存関係を考慮し、自動フェールオーバーでは不十分な場合はアクセス オプションを提供します。
+
+### ネイティブ レジリエンスとデプロイ オプション
+
+Global Secure Access は、ポイント オブ プレゼンス (PoP) と呼ばれる Microsoft データセンター全体で実行されます。 各 PoP では複数のサービス インスタンスが実行され、それらの間で自動フェールオーバーが行われます。 グローバル セキュア アクセス クライアントは、使用可能な最も近い PoP を動的に検出し、プライマリ トンネルの宛先として使用します。 プライマリ PoP に接続できない場合は、セカンダリ PoP への接続を試みます。 どちらも使用できない場合、クライアントは既定でデバイスの使用可能なネットワーク インターフェイスを介してトラフィックを直接送信します。
+
+デプロイの選択は、これらの機能に干渉する可能性があります。 例:
+
+- カスタム DNS または hosts-file エントリは、クライアント トンネル エンドポイントを特定の IP アドレスにリダイレクトできます。
+- エグレス ルーター、ファイアウォール、またはエンドポイント ファイアウォール ソフトウェアは、トンネル エンドポイントの FQDN または IP アドレスをブロックできます。
+- ルーティングとセキュリティ制御は、ビジネスクリティカルなアプリケーションへの直接アクセスを拒否し、すべてのアクセスで Global Secure Access を使用することを要求する可能性があります。
+
+自動回復機能を抑制しないでください。 Microsoft Entra ID と Microsoft 365 を含む、ミッション クリティカルなインターネットおよびクラウド アプリケーションへの直接接続を維持します。 セキュリティ要件によって通常の操作中に直接アクセスできない場合は、アクセスを復元できる承認済みの緊急構成を準備します。
+
+リモート ネットワークには、個別の回復性構成要件があります。 冗長トンネルとフェールオーバーのガイダンスについては、「 [リモート ネットワークの回復性の向上](https://learn.microsoft.com/ja-jp/entra/global-secure-access/remote-network-resilience)」を参照してください。
+
+### 回復性アーキテクチャ
+
+このアーキテクチャには、プライベート ネットワークおよびパブリック ネットワーク上のユーザー向けのネイティブ フェールオーバーと代替アクセス パスが含まれます。 図は、これらの補完的なオプションを示しています。
+
+[!\[Office ユーザーとリモート ユーザーのネイティブグローバル セキュア アクセス フェールオーバーと緊急アクセス パスの図。\](media/concept-resilient-access/resilient-access-architecture.png)
+ 図には 3 つの領域があります。 プライベート ネットワークには、Office ユーザーとプライベート アプリケーションが含まれています。 Global Secure Access には、プライマリ サービス パスとバックアップ サービス パスが用意されています。 インターネット上には、リモート ユーザーとクラウド アプリケーションがあります。 吹き出し 1 は、Office ユーザーとリモート ユーザーの自動フェールオーバーを示しています。 吹き出し 2 は、オフィス ユーザーからプライベート アプリケーションへの直接アクセスを示しています。 吹き出し 3 は、Office ユーザーからインターネット アプリケーションへの直接アクセスを示しています。 吹き出し 4 は、リモート ユーザーからインターネット アプリケーションへの直接アクセスを示しています。 吹き出し 5 は、リモート ユーザーからプライベート ネットワークへの緊急アクセス VPN を示しています。 代替パスは、緊急アクセス中も引き続き使用できます。](media/concept-resilient-access/resilient-access-architecture.png#lightbox)
+
+コールアウトは、次の計画上の考慮事項を表します。
+
+- **ネイティブ フェールオーバー (1):** クライアントおよびエッジ インフラストラクチャの回復性機能は、組み込まれており、既定で構成されています。
+- **プライベート ネットワーク アクセス (2):** プライベート ネットワーク上のデバイスは、ミッション クリティカルなプライベート アプリケーションに直接接続する必要があります。
+- **Office からクラウドへのアクセス (3):** プライベート ネットワーク上のデバイスには、ミッション クリティカルなインターネットおよびクラウド アプリケーションへの直接パスが必要です。
+- **リモートからクラウドへのアクセス (4):**パブリック ネットワーク上のユーザーは、クライアントを実行せずに、Microsoft 365などのミッション クリティカルなインターネット およびクラウド アプリケーションに直接アクセスする必要があります。
+- **リモートからプライベートへのアクセス (5):** パブリック ネットワークからプライベート アプリケーションへのビジネス クリティカルなアクセスには、予期しないダウンタイムを許容できない場合は、代替の接続プランが必要です。
+
+### Microsoft 365転送のトレードオフ
+
+Microsoft 365転送は、復旧に影響を与えるデプロイの選択肢です。 デプロイに特定の要件がない限り、Microsoft 365 トラフィックの取得を無効のままにし、直接ネットワーク接続を使用します。
+
+[Microsoft 365ネットワーク接続の原則](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/microsoft-365-network-connectivity-principles)が、この決定の指針となります。 既存の導入環境の場合は、構成を変更する前に転送に依存するポリシーと制御を考慮してください。
+
+転送が不要な場合、通常のMicrosoft 365 アクセスの直接ルートを使用すると、復旧中に転送設定を変更する必要がなくなります。 ルーティングとファイアウォールでは、引き続き直接Microsoft 365接続を許可する必要があります。
+
+転送が必要な場合は、[Microsoftトラフィック プロファイル設定](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-microsoft-profile#microsoft-traffic-policies)によってそのスコープが決まります。 復旧計画には、テスト済みの直接ルートと、影響を受けたトラフィックの受信を停止する方法が含まれます。
+
+この選択は、Microsoft 365転送にのみ適用されます。 Microsoft Entra チャネルは無効になりません。 Microsoft 365転送の選択に関係なく、緊急管理アクセスとローカル クライアントの回復は引き続き必要です。
+
+### 復旧計画の依存関係
+
+復旧計画では、サービス のフェールオーバー以上の内容が含まれます。 強制トンネリング、複雑なルーティング、内部ファイアウォール、エンドポイント ファイアウォールの構成により、クライアントが無効になった後でも直接アクセスできなくなる可能性があります。
+
+プランには、次の情報とリソースが必要です。
+
+- デプロイのトラフィック転送プロファイルとリモート ネットワークのインベントリ。
+- ビジネスクリティカルなアプリケーションとサービスの一覧。 認証用の Microsoft Entra ID、Microsoft 365、インターネット経由でアクセス可能なサービスとしてのソフトウェア (SaaS) アプリケーション、プライベート アプリケーションを含めます。
+- ユーザー デバイスとインターネットエグレス ポイント間のパスを示すネットワーク ルーティング図。
+- Global Secure Access、条件付きアクセス、エンドポイント構成、ネットワーク ルーティングを担当する管理者向けの緊急連絡先。
+- Global Secure Access に依存しないネットワーク パスを備えた、指定されたセキュア リカバリー デバイス。
+- パイロット グループやテスト サイトなどの制御されたテスト スコープ。
+
+定期的なトラフィック プロファイルの変更には、少なくとも [Global Secure Access Administrator ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator)が必要です。 条件付きアクセス ポリシーの変更には、少なくとも [条件付きアクセス管理者ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)が必要です。
+
+#### トラフィック チャネルと制御
+
+トラフィック チャネルにはさまざまな制御があります。 Microsoft Entra プロファイルは既定で有効になっており、管理者が構成することはできません。 その他の転送プロファイルでは、有効にするために管理者による明示的な操作が必要であるため、展開ですべてが使用されない場合があります。
+
+| Channel | トラフィックと管理者の制御 |
+| --- | --- |
+| **Microsoft Entra** | Microsoft Entraトラフィックを転送します。 そのトラフィック転送プロファイルは非表示になり、既定で有効になり、管理者が有効または無効にすることはできません。 |
+| **Microsoft トラフィック (Microsoft 365)** | 転送用に構成された Microsoft 365 トラフィックを処理します。 管理者は、Microsoft プロファイル全体、Exchange Online、SharePoint Online、Microsoft Teamsなどのサービスエリア ポリシー グループ、または個々のトラフィック転送ルールを制御します。 [Microsoft トラフィック ポリシー](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-microsoft-profile#microsoft-traffic-policies)を参照してください。 |
+| **インターネットアクセス** | 構成されたトラフィック取得規則に従ってインターネット トラフィックを伝送します。 既定では、Microsoft 365トラフィックとMicrosoft Entra トラフィックを除外します。 [インターネット アクセス転送プロファイルを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-internet-access-profile)参照してください。 |
+| **プライベート アクセス** | 構成されたプライベート アクセス アプリケーションに従ってプライベート ネットワーク トラフィックを伝送します。 [プライベート アクセス転送プロファイルを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-traffic-forwarding-profile)参照してください。 |
+
+#### 障害シナリオ
+
+依存関係マップには、次の 4 つのシナリオが含まれます。
+
+- **Microsoft Entra チャネルを使用できません:** ユーザーは、Microsoft Entra 管理センターへのアクセスを含め、認証アクセスを失う可能性があります。 Microsoft 365または Internet Access プロファイルを変更またはバイパスしても、Microsoft Entra チャネルは無効になりません。 回復は、独立した 緊急管理アクセス と、影響を受けるクライアントをローカルで無効にするための承認された方法に依存します。
+- **インターネットへの直接アクセスとMicrosoft 365アクセスがブロックされました:**ルーティングまたはファイアウォールが直接アクセスを妨げている場合、クライアントを無効にしても接続は復元されません。 回復デバイスとユーザー デバイスには 独立したルートと許可されたエンドポイントが必要です。
+- **クラウド ポリシーの配信は使用できません:** Microsoft Intune に到達できないデバイスは、Global Secure Access を無効にするポリシーを受信するためにチェックインできません。 Microsoft Entra認証が失われると、クラウド管理サービスがブロックされる可能性もあります。 回復は、影響を受けるデバイスに到達する新しい Intune ポリシーまたはトラフィック プロファイルの更新のみに依存することはできません。
+- **プライベート アクセス接続は使用できません:** ユーザーは、Global Secure Access を通じて公開されたプライベート アプリケーションにアクセスできなくなります。 オンプレミスのユーザーには、直接のネットワーク ルートが必要です。 パブリック ネットワークからのビジネス クリティカルなアクセスには、バックアップ VPN 接続などの代替手段が必要です。
+
+### 緊急時の管理者アクセス
+
+管理回復の基礎は、[Microsoft Entra IDで緊急アクセスアカウントを管理することです](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)。 アカウント、認証、監視、検証の要件など、そのガイダンスを完全に適用します。
+
+Important
+
+中断する前に、緊急アカウントと回復デバイスの両方を準備します。 緊急アカウントはトラフィック転送をバイパスしません。 クライアントを無効にしたり、プロファイルを変更したり、デバイス管理ポリシーを取得したりするために、影響を受けるパスを介したサインインに依存しないようにする必要があります。
+
+緊急管理アクセス プランには、次のものが含まれます。
+
+- `*.onmicrosoft.com` ドメイン内の少なくとも 2 つのクラウド専用の緊急アクセス アカウント。フィッシングに強い認証と、資格のある割り当てではなく永続的にアクティブなグローバル管理者の割り当てを持つもの。
+- [緊急アクセスの条件付きアクセスのガイダンス](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access#conditional-access-considerations)に従って、サインインをブロックまたは制限する条件付きアクセス ポリシーからの除外。 Global Secure Access が使用できない場合は、準拠ネットワーク要件で緊急アクセスをブロックしないでください。
+- 承認されたレスポンダーがアクセスできる安全に保存された資格情報、アカウント使用の監視とアラート、テストと緊急時に限定された使用。
+- Microsoft Entra ID と Microsoft Entra 管理センターへのテスト済みの独立したパスを備えた、保護された回復ワークステーション。 クライアント トラフィックの取得とネットワーク ルーティングの両方が重要です。 クライアントのないデバイスでも、Global Secure Access 経由でトラフィックを転送するリモート ネットワークの背後にある可能性があります。
+- 各回復デバイスから[Microsoft Entra 管理センター](https://entra.microsoft.com)への新しい緊急アカウント サインインの検証。 復旧に必要なトラフィック転送と条件付きアクセス設定へのアクセスを含めます。
+
+### ローカル クライアントの復旧
+
+ローカル回復は、認証、転送ポリシーの取得、またはMicrosoft Intuneでのチェックインができないデバイスに対処します。 回復アクションは、クライアント プラットフォームと構成ごとに承認され、テストされる必要があります。 ここで説明する Windows の動作は、他のプラットフォームの復旧動作を規定するものではありません。
+
+Windows デバイスの場合、**Windows クライアント アクション**の[無効化](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client#client-actions)アクションは回復オプションです。 承認されたレスポンダーが、デプロイ済みのクライアント制限の下でそれを使用できることを確認します。
+
+**[無効]** が非表示になっているか、ローカル管理者の資格情報が必要な場合、プランにはテスト済みのローカル回復手順が必要です。 レスポンダーは、Microsoft Entra へのサインインや Intune ポリシーの配信なしで、指示、ツール、および必要な資格情報にアクセスする必要があります。 資格情報を保護し、資格情報の使用を承認されたレスポンダーに限定します。
+
+テストでは、新しいクラウド ポリシーを取得できないデバイスを対象にする必要があります。 ローカル クライアントの回復後、直接接続と新しいMicrosoft Entraサインインは、代替パスが機能するかどうかを示します。 直接アクセスがブロックされたままの場合でも、ルーティングとファイアウォールの要件を解決する必要があります。
+
+クライアント全体を無効にすると、Microsoft 365だけでなく、取得するすべてのトラフィックに影響します。 Windows**無効化**アクションの後、クライアントは明示的に有効にされるか、グローバル セキュア アクセス クライアント マネージャー Windows サービスが再起動されるか、デバイスが再起動されるまで無効のままになります。 この動作、そのセキュリティへの影響、および運用手順書に記載する復旧手順を考慮します。
+
+### 認証とインターネット アプリケーションへの独立したアクセス
+
+独立したインターネット ルートでは、認証と生産性アプリの両方がサポートされます。 Microsoft 365 トラフィックが直接ルートを使用する場合、ユーザーは新しいサインインには Microsoft Entra ID が引き続き必要です。
+
+アクセス パス インベントリには、Microsoft Entra ID、Microsoft 365、およびその他の重要なインターネットの宛先が含まれます。 クライアント ベースの転送、リモート ネットワーク転送、両方を使用する展開を含めます。 各回復デバイスとユーザーの場所ごとに、独立した外向き通信経路を特定します。
+
+ネットワークが意図的に直接アクセスをブロックする場合は、緊急ルーティングとファイアウォール規則を準備します。 Microsoft Entra ID、必要な[Microsoft 365 エンドポイント](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/urls-and-ip-address-ranges)、およびその他の重要なリソースを含めます。 回復デバイスでは、Microsoft Entra 管理センターへのアクセスも必要です。 この準備により、緊急オプションを提供しながら、通常のセキュリティ体制を維持できます。
+
+プランには、次の復旧メカニズムを含めることができます：
+
+| Scope | 回復メカニズム | 検証に関する考慮事項 |
+| --- | --- | --- |
+| **Microsoft 365 の転送** | Microsoftトラフィック プロファイル設定を使用して、Microsoft プロファイル全体、サービス エリア ポリシー グループ、または個々のルールの影響を受ける[トラフィックを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-microsoft-profile#microsoft-traffic-policies)バイパスします。 | レスポンダーは管理センターにアクセスでき、影響を受けるデバイスは変更を受け取ることができます。 バイパスされた Microsoft プロファイル トラフィックは、インターネット アクセス プロファイルによって取得されません。既存のネットワーク ルートが使用されます。 このオプションでは、Microsoft Entra チャネルは無効になりません。 |
+| **リモート ネットワーク** | 独立したインターネットの既定の直接ルートと、ネットワーク機器上で構成され、テストされたフェールオーバー手順があること。 正常性プローブのガイダンスを含む[リモート ネットワークの耐障害性](https://learn.microsoft.com/ja-jp/entra/global-secure-access/remote-network-resilience#set-up-cpe-according-to-your-desired-security-posture)に従います。 | 必要な認証と生産性向けトラフィックは、Global Secure Access トンネルなしでサイトから出ることができます。 別の Global Secure Access トンネルは、サービス全体の中断中に独立したエグレスを置き換えることはありません。 |
+
+承認されたローカル回復手順を使用して、クライアントが無効な状態で独立したルートをテストします。 各メカニズムをアクティブ化し、以前の状態を復元する手順は、グローバル セキュア アクセスなしでアクセスできる状態を維持する必要があります。 影響を受けるパスで配信される新しいデバイス管理ポリシーのみに依存しないでください。
+
+バイパスされたトラフィックは、Global Secure Access によって処理されません。 各オプションのセキュリティへの影響を記録し、代替パスが承認済みの復旧時のセキュリティ要件を満たしていることを確認します。
+
+### プライベート アプリケーションへの代替アクセス
+
+グローバル セキュア アクセスを介したプライベート アプリケーション接続は、通常、会社が管理するプライベート ネットワークの外部のユーザーをサポートします。 ビジネス クリティカルなアクセスが予期しない中断を許容できない場合は、展開され、限られたリモート ユーザーが利用できる VPN 接続などのバックアップ ソリューションを検討してください。
+
+プライベート ネットワークに物理的に接続されているデバイスの場合、 [インテリジェント ローカル アクセス](https://learn.microsoft.com/ja-jp/entra/global-secure-access/enable-intelligent-local-access) はグローバル セキュア アクセス ルーティングをバイパスするメカニズムを提供します。 ローカル アクセス のバイパスでは、グローバル セキュリティで保護されたアクセス サービスによるトークン検証が成功する必要があるため、グローバル セキュリティで保護されたアクセスの停止中は、独立した復旧パスとして使用しないでください。
+
+### 条件付きアクセスの依存関係
+
+動作中のインターネット ルートでは、アプリケーションへのアクセスは保証されません。 Global Secure Access に準拠したネットワークを必要とするポリシーは、Global Secure Access をバイパスするユーザーをブロックします。
+
+Caution
+
+準拠ネットワークを必要とするポリシーを適用したまま、Global Secure Access のシグナル通知を無効にしないでください。 この組み合わせによって、ユーザーがブロックされる可能性があります。 その設定を変更する前に、[準拠ネットワークに関するガイダンス](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-compliant-network#enable-global-secure-access-signaling-for-conditional-access)を参照してください。
+
+復旧計画には、影響を受けるユーザーとアプリケーションにGlobal Secure Accessを必要とするポリシーのインベントリが必要です。 代替エグレスに影響する [準拠対応のネットワーク適用](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-compliant-network) と場所ベースのポリシーを含めます。
+
+承認された一時的なポリシー変更ごとに、ポリシー識別子、元の設定、回復スコープ、および適用強制を復元するための条件を記録します。 無関係な保護機能は維持します。 レスポンダーが変更を行うには、インターネットに直接接続された緊急アクセス デバイスが必要です。
+
+ルーティングとポリシーの変更をまとめて検証します。 新たにサインインし、代替ルート経由で必要なMicrosoft 365サービスを使用すると、既存のセッションだけの場合よりも強力に検証できます。
+
+[break-glass PowerShell サンプル](https://learn.microsoft.com/ja-jp/entra/global-secure-access/scripts/powershell-break-glass)では、準拠ネットワーク ポリシーをレポート専用に変更し、構成可能なトラフィック転送プロファイルを無効にすることができます。 非表示のMicrosoft Entra プロファイルを無効にしたり、影響を受けるクライアントをローカルで無効にしたりすることはできません。 スコープ、アクセス許可、前提条件、ポリシーの変更を確認し、障害が発生する前に回復デバイスでテストします。 これは独立したエグレスまたはローカル復旧に取って代わるものではありません。
+
+### 回復の検証と復元
+
+回復検証では、個々のアカウントまたはルーティング設定ではなく、完全なパスが対象となります。 代表的な運用ユーザーとデバイス、各展開の種類、および対象範囲内の各ユーザー拠点を含めます。
+
+少なくとも 90 日ごとに緊急アクセスの検証に回復テストを含めます。 ルーティング、クライアント、またはアクセス ポリシーの変更後に、影響を受けるテストを繰り返します。 制御された演習では、依存関係マップの 4 つのシナリオすべてを扱います。 これらのシナリオは、Microsoft Entra 転送の利用不可、直接アクセスのブロック、クラウド ポリシー配信の利用不可、およびプライベート アプリケーション接続の利用不可です。
+
+検証スコープには、次のものが含まれます。
+
+- 必要な回復設定へのアクセスを含む、緊急アカウントを使用して指定された回復デバイスから新しいMicrosoft Entra 管理センターサインインします。
+- 新しい Intune ポリシーを使用しない承認されたローカル クライアントの回復、独立したルートのアクティブ化、およびテスト スコープの計画された条件付きアクセスの変更。
+- 新しいMicrosoft Entraサインイン、必要なMicrosoft 365タスク、代表的なユーザー デバイスからの重要なインターネット アプリケーション アクセス。
+- 通常はリモート ネットワーク転送を使用するサイトでの独立したエグレスの検証と、該当する場合の Intune チェックインの再開。
+- ダイレクト ルートまたは準備された代替手段を使用して、重要なプライベート アプリケーションにアクセスします。
+- 元のルーティング、クライアント、トラフィック プロファイル、および条件付きアクセス設定の復元、その後のアプリケーション アクセスと通常の Global Secure Access 処理の検証。
+
+結果、復旧時間、ギャップを記録します。 プランを準備完了として扱う前に、Runbook を更新し、失敗した手順を再テストします。
+
+インシデント発生時に、テスト済みの Runbook を使用してアクセスを復元します。 サービスの復旧後、その復旧ガイダンスを使用して通常の保護に戻してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/global-secure-access/concept-secure-enterprise-browser"} -->
+## セキュリティ保護されたエンタープライズ ブラウザーの概要 (プレビュー) - Global Secure Access
+
+- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-secure-enterprise-browser
+- Summary: セキュリティで保護されたエンタープライズ ブラウザーが、Windows、macOS、Android で保護された閲覧のために Microsoft Edge と Global Secure Access を組み合わせる方法について説明します。
+
+セキュリティ保護されたエンタープライズ ブラウザーは、Microsoft Edge とグローバル セキュア アクセス (GSA) を統合し、ブラウザーベースのプライベート Web アプリケーションへのアクセスを可能にします。 また、インターネットとMicrosoft 365トラフィックも保護します。 Windows と macOS では、Global Secure Access クライアントをインストールする必要はありません。 Android では、Mobile デバイス管理 (MDM) を使用してデバイスを管理し、Microsoft Defenderをインストールする必要はありません。 Microsoft Entra 条件付きアクセスは、ユーザーが自分の職場アカウントを使用してMicrosoft Edgeにサインインするように誘導します。 Edge Management Service (EMS) は、GSA ポリシーを Edge に配信します。 Edge では、グローバル セキュリティで保護されたアクセス トラフィック転送プロファイルから計算されたトラフィック転送ポリシーが使用されます。
+
+この記事では、サポートされているシナリオ、トラフィック転送のしくみ、およびプレビューの制限について説明します。 プレビューでは、Windows、macOS、Android でのMicrosoft Edgeがサポートされています。
+
+### ブラウザーのみのアクセス シナリオ
+
+プライベート Web アプリケーションへのアクセスを許可する場合や、マネージド デバイスを必要とせずに Global Secure Access ポリシーを使用してユーザーの閲覧アクティビティを保護する場合は、セキュリティで保護されたエンタープライズ ブラウザーを使用できます。 Windowsおよび macOS では、グローバル セキュア アクセス クライアント ソフトウェアを展開する必要はありません。 Android では、Mobile デバイス管理 (MDM) を使用してデバイスを管理し、Microsoft Defenderをインストールする必要はありません。
+
+- **Entra IDの職場アカウントを持つユーザーに対するブラウザー専用の制限付きアクセス。** 他のアプリケーションからのアクセス用にクライアントを展開するのではなく、Edge 経由で選択したプライベート Web アプリケーションへのアクセス権を従業員に付与します。 グローバル セキュア アクセス トラフィック転送プロファイルとアプリケーション割り当てを使用して、それらのユーザーが使用できるリソースを定義します。
+- **Android ブラウザーへのアクセス。** モバイル デバイス管理 (MDM) ソリューションで管理されていない Android デバイス上のMicrosoft Edgeのインターネットおよびプライベート Web アプリケーションへのセキュリティで保護されたネットワーク アクセスを提供します。
+- **会社所有のキオスク。** 従業員が職場アカウントで Edge を使用するWindows キオスクでのインターネット アクセスを保護します。
+- **仮想デスクトップ インフラストラクチャ (VDI)。** グローバル セキュア アクセス クライアントをインストールせずに、従業員にプライベート Web アプリケーションへのアクセスを提供し、Windows VDI デバイス上の Edge でインターネット アクセスを保護します。
+
+Note
+
+これらのシナリオでは、ユーザーは、ご利用のテナント内の職場アカウントを使用して Edge にサインインする必要があります。 企業間 (B2B) ゲスト アカウントは、ユーザーが B2B ゲスト アカウントを使用して Edge にサインインできないため、サポートされていません。
+
+### トラフィック転送とポリシー
+
+グローバル セキュア アクセスは、グローバル セキュア アクセス クライアントの場合と同様に、トラフィック転送プロファイルからのユーザーのトラフィック転送ポリシーを計算します。 Edge はそのポリシーを取得し、それを使用してブラウザー トラフィックをサービスに転送します。
+
+セキュリティで保護されたエンタープライズ ブラウザー接続には、次の 3 つの構成要素があります。
+
+- **グローバル セキュリティで保護されたアクセスMicrosoft Edge構成**では、Edge で有効になっているトラフィックの種類と、ユーザーに適用される転送プロファイルとルールが決まります。 ここでは、インターネット アクセス (Microsoft 365を含む)、プライベート アクセス、またはその両方を選択的に有効にすることができます。
+- **グローバル セキュリティで保護されたアクセス トラフィック転送構成** は、サインインしているユーザーの結果のトラフィック転送ポリシーを決定します。
+- **Edge Management Experience (EMX) ポリシー** は、Edge での統合を有効にします。これは、サインインしているユーザーのトラフィック転送ポリシーに従うよう Edge に指示します。
+
+プロファイル構成の背景については、 [グローバル なセキュア アクセス トラフィック転送プロファイルを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-traffic-forwarding)参照してください。
+
+### サポート対象のトラフィック プロファイル
+
+Microsoft Edgeに対してインターネット アクセスとプライベート アクセスを個別に有効にすることができます。 Microsoft 365 トラフィックは、ブラウザーの有効化構成では、インターネット アクセスと共に有効化されます。
+
+| トラフィック プロファイル | プレビュー のサポート |
+| --- | --- |
+| **インターネット** | Supported. グローバル セキュリティで保護されたアクセスは、トランスポート層セキュリティ (TLS) 検査やバイパス ポリシーなど、Microsoft Entra Internet Accessポリシーを適用します。 |
+| **Microsoft 365** | Supported. Edge のインターネット アクセスと共に有効になります。 Microsoft トラフィック転送プロファイルによって、Microsoft 365 トラフィックの転送方法が決まります。 TLS 検査なし、Web フィルタリング ポリシーなし。 |
+| **プライベート アクセス** | 完全修飾ドメイン名 (FQDN) で構成されたプライベート Web アプリケーションでサポートされます。 |
+| **Microsoft Entra** | サポートされていません。 |
+
+グローバル セキュア アクセスにより、TLS 検査証明書の信頼が Edge に自動的に配信されます。 TLS 検査証明書をユーザーのデバイスまたはMicrosoft Edge プロファイルに展開する必要はありません。 Global Secure Access では、引き続き証明書と TLS 検査ポリシーを構成します。
+
+### プレビューの要件と制限事項
+
+次のプレビューの制限事項を踏まえてデプロイを計画してください。
+
+- **プラットフォーム:** Windows、macOS、Android でのMicrosoft Edge。
+- **グローバル セキュリティで保護されたアクセス クライアントの共存:** Windows では、Microsoft Edge がグローバル セキュリティで保護されたアクセス用に構成されている場合でも、グローバル セキュリティで保護されたアクセス クライアントを実行することがサポートされています。 macOS では、この共存はサポートされていません。 Edge がグローバル セキュア アクセス用に構成されている間にクライアントを有効にすると、予期しない相互 TLS (mTLS) 証明書プロンプトがユーザーに表示されます。
+- **最小 Edge バージョン:** Windows および macOS では 157.0.4341.46、Android では 159.0.4402.56。
+- **ブラウザーの構成:** EMS ポリシーのみがサポートされている構成方法です。 プレビューでこの統合を有効にするための Intune アプリ ポリシーはサポートされていません。
+- **ID:** ユーザーは、Global Secure Access 用に構成されたテナントの職場アカウントを使用して Edge にサインインします。 B2B ゲスト アカウントはサポートされていません。
+- **Microsoft Entra ID トラフィック:** Microsoft Entra トラフィック プロファイルはサポートされていません。 このプレビューでは、Microsoft Entra IDの準拠ネットワーク チェックとユニバーサル テナント制限はサポートされていません。
+- **プライベート名解決:** プライベート DNSはサポートされていません。 プライベート名解決を提供するために IP 専用アプリケーション定義に依存するのではなく、FQDN によってプライベート Web アプリケーションを構成します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/global-secure-access/concept-secure-web-ai-gateway-agents"} -->
 ## Microsoft Copilot Studio エージェント用のセキュリティで保護された Web ゲートウェイと AI ゲートウェイについて説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-secure-web-ai-gateway-agents
-- Service: global-secure-access
-- Article date: 2025-11-03
 - Summary: グローバル セキュア Accessのエージェント向けの Secure Web および AI Gateway の機能と利点について説明します。
 
 組織が人間が以前に処理したタスクを実行するために自律型および対話型の AI エージェントを採用する場合、管理者はエージェントのネットワーク アクティビティを可視化して制御する必要があります。 エージェントのグローバルセキュアアクセスによって、Microsoft Copilot Studioエージェントにネットワークセキュリティ制御が提供されるため、ユーザーに使用するのと同じセキュリティポリシーをエージェントにも適用できます。
@@ -2064,7 +2299,7 @@ Copilot Studio エージェントにネットワーク セキュリティ制御�
 
 エージェント トラフィックが Global Secure Accessに転送されたら、トラフィックにセキュリティ ポリシーを適用できます。 サービスは、ユーザー トラフィックの評価方法と同様に、構成されたセキュリティ ポリシーに対してエージェント トラフィックを評価します。
 
-[Image: グローバル セキュア Access経由で保護されたリソースに流れるエージェント トラフィックを示すダイアグラム。]
+[Image: Global Secure Access を通じて保護されたリソースに流れるエージェント トラフィックを示す図。]
 
 ### エージェントのセキュリティ ポリシー
 
@@ -2076,7 +2311,7 @@ Microsoft Entra エージェント IDは、エージェント ID とエージェ
 
 [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントはMicrosoft 365サービスとエンタープライズ ワークフロー全体で動作できます。これには、ユーザーごとに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
 
-Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
+Microsoftセキュリティ機能をエージェントに拡張するには、Microsoft 365 E7 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
 <!-- /MSL-PAGE -->
 
 ---
@@ -2085,8 +2320,6 @@ Microsoft Entraセキュリティ機能をエージェントに拡張するに�
 ## グローバル セキュリティで保護されたアクセスでのシャドウ AI 検出 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-shadow-ai-discovery
-- Service: global-secure-access
-- Article date: 2026-06-04
 - Summary: Global Secure Access でのシャドウ AI 検出によって、組織で使用されている承認されていない AI アプリケーションとツールに対するネットワーク ベースの可視性がどのように提供されるかについて説明します。
 
 Microsoft Entra Global Secure Access のシャドウ AI 検出は、組織で使用されている承認されていない AI アプリケーションとツールを可視化するネットワークベースの機能です。 これは、ネットワーク トラフィックを分析することで、ChatGPT、Claude、SaaS MCP サーバー、AI モデル プロバイダー フレームワーク (DeepSeek、Anthropic Claude API など) などの AI サービスへのトラフィックを識別します。 シャドウ AI 検出を使用すると、管理者は、IT の承認なしに従業員が使用している生成 AI アプリまたはツールを確認できます。
@@ -2149,8 +2382,6 @@ Microsoft Entra Global Secure Access のシャドウ AI 検出は、組織で使
 ## グローバル セキュリティで保護されたアクセス ダッシュボードについて説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-traffic-dashboard
-- Service: global-secure-access
-- Article date: 2026-04-15
 - Summary: アクティブなデバイス、アラート、トラフィック パターン、Microsoft Entra Private Accessとインターネット アクセス サービス全体のテナント間の使用状況に関するリアルタイムの分析情報を表示します。
 
 ### 概要
@@ -2331,8 +2562,6 @@ Microsoft Entra Global Secure Access のシャドウ AI 検出は、組織で使
 ## Global Secure Access のトラフィック転送プロファイル - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-traffic-forwarding
-- Service: global-secure-access
-- Article date: 2026-09-20
 - Summary: グローバル セキュア アクセス トラフィック転送プロファイルがトラフィックをルーティングする方法と、複数のプライベート アクセス プロファイルで詳細なアプリケーションと割り当ての制御を提供する方法について説明します。
 
 ### 概要
@@ -2437,8 +2666,6 @@ Microsoft Entra トラフィック プロファイルは、グローバル セ�
 ## トランスポート層セキュリティ検査とは - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-transport-layer-security
-- Service: global-secure-access
-- Article date: 2026-08-28
 - Summary: この記事では、トランスポート層セキュリティ (TLS) 検査プロセスの概要と、2 つの通信相手間のセキュリティを強化する方法について説明します。
 
 トランスポート層セキュリティ (TLS) プロトコルは、トランスポート層の証明書を使用して、2 つの通信相手間で交換されるデータのプライバシー、整合性、および信頼性を確保します。 TLS は正当なトラフィックをセキュリティで保護しますが、マルウェアやデータ漏洩攻撃などの悪意のあるトラフィックは暗号化の背後に隠れる可能性があります。 Microsoft Entra Internet Access TLS 検査機能は、マルウェア検出、データ損失防止、迅速な検査、その他の高度なセキュリティ制御など、強化された保護のためにコンテンツを利用できるようにすることで、暗号化されたトラフィックを可視化します。 この記事では、TLS 検査プロセスの概要について説明します。
@@ -2514,8 +2741,6 @@ TLS 検査には、次の既知の制限があります。
 ## グローバル セキュリティで保護されたアクセスによるユニバーサル条件付きアクセスについて説明します - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-universal-conditional-access
-- Service: global-secure-access
-- Article date: 2026-03-12
 - Summary: Microsoft Entra Internet Access と Microsoft Entra Private Access が条件付きアクセスを使用してリソースへのアクセスをセキュリティで保護する方法について説明します。
 
 ### 概要
@@ -2595,8 +2820,6 @@ Global Secure Access クライアントがインストールされ、構成さ�
 ## ユニバーサル・コンティニュアス・エバリュエーションについて学ぶ - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-universal-continuous-access-evaluation
-- Service: global-secure-access
-- Article date: 2026-09-16
 - Summary: ユニバーサル継続的評価の概念について説明します
 
 ユニバーサル継続的アクセス評価 (CAE) は、グローバル セキュア アクセスのプラットフォーム機能であり、新しいアプリケーション リソースへの接続が確立されるたびにグローバル セキュア アクセス エッジへのアクセスが検証されるように、Microsoft Entra IDと連携します。 ユニバーサル CAE は、グローバル セキュリティで保護されたアクセス トークンを盗難や再生から保護します。 ユニバーサル CAE は、Entra ID が ID への変更を検出するたびに、準リアルタイムでネットワーク アクセスを取り消し、再検証します。 従来の Entra ID CAE では、各ワークロードに特別なライブラリを採用する必要があり、ファースト パーティのアプリケーションのみに限定されています。 ユニバーサル CAE は、アプリケーションが CAE に対応する必要なしに、CAE の利点をグローバル セキュア アクセスでアクセスされるあらゆるアプリケーションに拡張します。
@@ -2666,8 +2889,6 @@ Entra ID 条件付きアクセスを使用して、テナントの CAE 動作を
 ## グローバル セキュリティで保護されたアクセス (V2) での Web フィルター処理 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-web-filtering
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-10-29
 - Summary: ポリシー、ルール、セキュリティ プロファイル全体の評価、宛先照合、V1 共存など、V2 Web フィルタリング オブジェクト モデルがMicrosoft Entra Internet Accessでどのように機能するかについて説明します。
 
 Microsoft Entra Internet Accessでの Web フィルタリングを使用すると、Web サイトの分類、Uniform Resource Locators (URL)、完全修飾ドメイン名 (FQDN) に基づいて、組織のインターネット アクセスを制御できます。 V2 オブジェクト モデルは、Web フィルター処理を他のグローバル セキュア アクセス セキュリティ機能で使用されるのと同じポリシー構造に合わせて調整し、フィルター規則を作成および管理するための一貫性のある 1 つの方法を提供します。
@@ -2697,14 +2918,14 @@ V1 では、複数の Web コンテンツ フィルタリング ポリシーを�
 2 つのモデルは、アクションが存在する場所と、ルールが一致しない場合の動作も異なります。
 
 - V1 では、ポリシーに既定のアクションはありません。 いずれかのルールが一致する場合にのみ機能し、アクションはポリシーで定義され、そのルールは宛先のみを伝達します。
-- V2 では、各ルールは独自のアクションを持ち、ポリシーは有効な適用ルールと一致しないトラフィックの既定のアクションを定義します。 **許可**と**ブロック**は、V2 Web フィルターの評価を停止します。 **[続行]** の既定のアクション (プレビュー段階) は、次に適用されるセキュリティ プロファイルの Web フィルタリング ポリシーに、プロファイル優先度順で評価を渡します。 TLS 検査など、別のポリシー タイプへの評価は行われません。
+- V2 では、各ルールは独自のアクションを持ち、ポリシーは有効な適用ルールと一致しないトラフィックの既定のアクションを定義します。 **許可**および**ブロック**では、V2 の Web フィルター処理の評価が停止します。 **[続行]** の既定のアクション (プレビュー段階) は、次に適用されるセキュリティ プロファイルの Web フィルタリング ポリシーに、プロファイル優先度順で評価を渡します。 TLS 検査など、別のポリシー タイプへの評価は行われません。
 
 次の表は、各モデルでのポリシーの構造を比較したものです。
 
 | 特徴 | V1 (Web コンテンツのフィルター処理) | V2 (Web フィルタリング) |
 | --- | --- | --- |
 | セキュリティ プロファイルごとのポリシー | 複数のポリシーをリンクできます。 | ポリシーは 1 つだけです。 |
-| 既定のアクション | None. ポリシーは、ルールが一致する場合にのみ機能します。 | Yes. 有効な強制ルールが一致しない場合に適用されます。 **許可**と**ブロック**は、V2 Web フィルターの評価を停止します。 **[続行]** の既定のアクション (プレビュー段階) は、次に適用される Web フィルタリング ポリシーを評価します。 |
+| 既定のアクション | None. ポリシーは、ルールが一致する場合にのみ機能します。 | Yes. 有効な強制ルールが一致しない場合に適用されます。 **許可**および**ブロック**は、V2 web フィルタリングの評価を停止します。 **[続行]** の既定のアクション (プレビュー段階) は、次に適用される Web フィルタリング ポリシーを評価します。 |
 | アクションが定義されている場所 | ポリシーについて。 ルールには宛先のみが記載されます。 | 各ルールに加えて、ポリシーの既定のアクションもあります。 |
 
 #### FQDN 宛先は URL として処理されます
@@ -2724,7 +2945,7 @@ V1 では、Web フィルタリングでは 3 つの異なる宛先の種類 (FQ
 V2 オブジェクトの関係を理解することは、フィルター構成を計画するのに役立ちます。
 
 - **ルール**: 宛先 (Web カテゴリまたは URL) と実行するアクション (**許可** または **ブロック**) を定義する単位。 ルールは、ポリシー内の優先順位で評価されます。
-- **ポリシー**: 1 つの Web フィルタリング ポリシーには、構成後、1 つ以上のルールが含まれます。 V2 では、セキュリティ プロファイルに 1 つの Web フィルター ポリシーが含まれています。 各ポリシーでは、有効化されたエンフォースメント ルールと一致しないトラフィックの既定のアクションも定義されます。 このアクションでは、**許可**または**ブロック**の結果を生成するか、**続行**を使用して、次に該当するセキュリティ プロファイルで Web フィルター ポリシーを評価できます。
+- **ポリシー**: 単一の Web フィルタリング ポリシーは、構成後、1 つ以上のルールを含みます。 V2 では、セキュリティ プロファイルに 1 つの Web フィルター ポリシーが含まれています。 各ポリシーでは、有効化されたエンフォースメント ルールと一致しないトラフィックの既定のアクションも定義されます。 このアクションでは、**許可**または**ブロック**の結果を生成するか、**続行**を使用して、次に該当するセキュリティ プロファイルで Web フィルター ポリシーを評価できます。
 - **セキュリティ プロファイル**: Microsoft Entra 条件付きアクセス ポリシーにリンクして適用ユーザー対応とコンテキスト対応にするフィルター ポリシーのグループ。 詳細については、「 [グローバル セキュリティで保護されたアクセス Web コンテンツのフィルター処理を構成する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-web-content-filtering)」を参照してください。
 
 条件付きアクセスは、ユーザーとコンテキストを認識するための配信メカニズムのままです。 セキュリティ プロファイルは条件付きアクセス セッション制御のプロファイル識別子 (GUID) によって参照され、V2 への移行中もそれらの参照は有効なままです。
@@ -2743,7 +2964,7 @@ V2 Web フィルタリング規則では、現在、ユーザーまたはグル�
 | --- | --- | --- |
 | クロード オーバーライド | Claude の送信先を許可します。 | **続行** |
 | ChatGPT のオーバーライド | ChatGPT の接続先を許可します。 | **続行** |
-| ベースライン | エンタープライズ Web フィルタリング ルール。 | **ブロックする** |
+| ベースライン | エンタープライズ Web フィルタリング ルール。 | **Block** |
 
 条件付きアクセスを使用して両方のオーバーライド プロファイルをユーザーに割り当てます。Claude プロファイルの優先度は ChatGPT プロファイルよりも高くなります。 ユーザーが ChatGPT にアクセスすると、Claude ポリシー内で一致するルールがないため、**Continue** の既定のアクションは評価を ChatGPT ポリシーに渡します。 ChatGPT 許可ルールは、一致すると、V2 Web フィルタリングの評価を停止します。 いずれのオーバーライドにも一致しないトラフィックはベースラインに到達し、ベースラインのルール、またはブロックのデフォルト アクションが適用されます。
 
@@ -2777,16 +2998,24 @@ Web フィルタールールには、次の設定が含まれています。
 
 - **ルール名、説明、優先度**: ルールは、ポリシー内の優先順位で評価されます。
 - **状態**: ルールを有効または無効にします。
-- **ソース** (省略可能): ユーザーやエージェントなどのセッションの種類にルールのスコープを設定します。
-- **HTTP メソッド要求** (省略可能): 特定の HTTP メソッドにルールのスコープを設定します。
+- **ソース** (省略可能): ルールのスコープをユーザーまたはエージェントのトラフィックに設定します。 エージェント トラフィックの場合は、サポートされているローカル エージェントの種類 (プレビュー) にルールを絞り込むことができます。
+- **HTTP 要求メソッド** (省略可能): 特定の HTTP メソッドにルールのスコープを設定します。
 - **宛先照合**: ルールが適用される URL、FQDN、および Web カテゴリを指定します。
-- **ルール アクション: ルール**を **[許可]** または **[ブロック**] に設定します。
+- **ルール アクション: ルール**を **[許可]** または **[ブロック]** に設定します。
+
+特定のローカル エージェントの種類を対象にするには、[**ソース**] をオンにし、[**セッションの種類**] で [**エージェント**] を選択します。 [**エージェントの種類**] の横にある [**エージェントの種類の追加**] を選択します。 [ **エージェントの種類の選択** ] ウィンドウで、1 つ以上のエージェントの種類を選択し、[ **追加**] を選択します。
+
+[Image: 検索フィールド、エージェントの種類のチェック ボックス、選択したアイテム ウィンドウ、および [追加] ボタンを示す [エージェントの種類の選択] ウィンドウのスクリーンショット。]
+
+Windowsでサポートされているローカル エージェントの種類の現在の一覧については、[Microsoft Defender for Endpoint AI エージェントのサポート マトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix#windows)を参照してください。
+
+たとえば、ローカル エージェントの種類が Web サイトにアクセスできないようにするには、そのエージェントの種類をソースとして選択し、宛先として Web サイトの URL を入力して、アクションを **[ブロック**] に設定します。 エージェントの種類と URL の両方が一致している必要があります。 ユーザー トラフィックおよび他のエージェント タイプからのトラフィックは、このルールに一致しません。 その他のルールまたはポリシーの既定のアクションでは、引き続きそのトラフィックをブロックできます。
 
 ### 宛先照合の動作
 
 Web カテゴリの一致は、V1 と V2 の間で変更されません。 URL 照合の動作は、特に以前に FQDN として作成された宛先について理解しておくことが重要です。
 
-- **URL 照合**: URL 宛先は、入力したアドレスとそのサブパスにルールのスコープを設定します。
+- **URL 照合**: URL 宛先は、入力したアドレスとそのサブパスにルールを適用します。
 - **以前の FQDN 変換先**: FQDN の種類は V2 の URL として表されるため、以前は完全な FQDN 一致であった宛先が URL ロジックを使用して評価されます。 移行された FQDN 宛先は、正確なホストだけでなく、アドレスのサブパスと一致させることができます。
 
 Important
@@ -2799,14 +3028,14 @@ V1 と V2 は、遷移中にサイド バイ サイドで実行できます。 �
 
 - **V2 の優先度が高い**: V2 Web フィルタリング ポリシーは、V1 Web コンテンツ フィルタリング ポリシーよりも高い優先度で評価されます。
 - **シリーズの評価**: V1 ポリシーと V2 ポリシーの両方が適用されると、V1 ポリシーを削除するまで両方のモジュールが連続して実行されます。 一方のモジュールの一致が他方にどのように影響するかについては、「 V1 と V2 の評価のしくみ」を参照してください。
-- **一貫性のあるログ**記録: 一致は、Web カテゴリ、プロファイル、ポリシー、ルールの名前と識別子など、既存のトラフィック ログ スキーマを使用して記録されます。 トラフィックを確認するには、 **グローバル セキュリティで保護されたアクセス**&gt;**Monitor**&gt;**Traffic ログ**を参照します。
+- **一貫したログ記録**: 一致は、Web カテゴリ、プロファイル、ポリシー、ルールの名前と識別子など、既存のトラフィック ログ スキーマを使用して記録されます。 トラフィックを確認するには、 **グローバル セキュリティで保護されたアクセス**&gt;**Monitor**&gt;**Traffic ログ**を参照します。
 
 ### 移行の前に
 
 移行する前に、セキュリティ プロファイルでポリシーの適用を組み合わせる方法を確認します。
 
 - **V1 はプロファイル間で適用を構成できます**。V1 モジュールは、該当するすべてのセキュリティ プロファイルのポリシーを優先順位に従って評価します。
-- **V2 では、プロファイル間で適用ルールを組み合わせて設定できます**: ベースライン以外のポリシーでデフォルトのアクションを**続行**に設定すると、一致しないトラフィックは、次に適用されるセキュリティ プロファイルの Web フィルター ポリシーに渡されます。 一致するルールまたは **許可** または **ブロック** の既定のアクションは、V2 Web フィルタリングの評価を停止します。
+- **V2 はプロファイル間で適用を構成できます**。非ベースライン ポリシーで既定のアクションを **[続行]** に設定すると、次の該当するセキュリティ プロファイルの Web フィルター ポリシーに一致しないトラフィックが渡されます。 一致するルールまたは **許可** または **ブロック** の既定のアクションは、V2 Web フィルタリングの評価を停止します。
 - **ベースライン プロファイルはターミナルです**。ベースライン プロファイルは最後に評価され、既定のアクションとして **[許可]** または **[ブロック]** を使用する必要があります。
 - **V2 ルールでは、ユーザーまたはグループのターゲット設定がサポートされていません**。個々のルールにユーザーまたはグループを割り当てることで、プロファイル レベルのターゲット設定を置き換えることはできません。
 
@@ -2863,8 +3092,6 @@ Yes. V2 Web フィルタリング ポリシーをすべて削除して、V1 ポ�
 ## インテリジェント ローカル ネットワークを有効にする - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/enable-intelligent-local-access
-- Service: global-secure-access
-- Article date: 2026-06-03
 - Summary: プライベート ネットワーク経由で Entra アプリにアクセスするクライアントのトラフィック フローを最適化する Microsoft Entra Private Access のインテリジェント ローカル アクセス (ILA) 機能を有効にする方法について説明します。
 
 インテリジェント ローカル アクセス機能は、クライアントが企業/プライベート ネットワーク上にある場合に、Microsoft Entra クライアントから Microsoft Entra Private Access アプリへのトラフィック フローを最適化するのに役立ちます。 この記事では、Microsoft Entra プライベート アクセスのインテリジェント プライベート ネットワークを有効にする方法について説明します。
@@ -2949,8 +3176,6 @@ Microsoft Entra Private Access のインテリジェント ローカル アク�
 ## トランスポート層セキュリティ検査に関してよく寄せられる質問 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/faq-transport-layer-security
-- Service: global-secure-access
-- Article date: 2025-05-28
 - Summary: トランスポート層セキュリティ (TLS) 検査に関する一般的な質問に対する回答を取得します。
 
 この記事では、トランスポート層セキュリティ検査に関してよく寄せられる質問に回答します。
@@ -3053,8 +3278,6 @@ Microsoft Entra TLS 検査では、TLS 1.2 と TLS 1.3 が既定で有効にな�
 ## グローバル セキュア アクセス監査ログ (プレビュー) にアクセスする方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-access-audit-logs
-- Service: global-secure-access
-- Article date: 2026-03-25
 - Summary: Microsoft の Security Service Edge ソリューションの監査ログにアクセス、アーカイブ、分析する方法について説明します。
 
 ### 概要
@@ -3107,8 +3330,6 @@ Microsoft Entra 監査ログは、Microsoft Entra 環境に対する変更を調
 ## 迅速なインジェクション保護を使用してエンタープライズ生成 AI アプリを保護する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-ai-prompt-injection-protection
-- Service: global-secure-access
-- Article date: 2026-08-28
 - Summary: Microsoftの AI Gateway プロンプト インジェクション保護を使用して、エンタープライズ生成 AI アプリを迅速なインジェクション攻撃から保護します。
 
 迅速なインジェクション攻撃は、生成型 AI アプリにとって重大なリスクとなります。 不適切なアクターは、悪意のある入力を作成して、大規模な言語モデル (LLM) が命令を無視したり、機密データを公開したり、意図しないアクションを実行したり、有害なコンテンツを生成したりします。
@@ -3226,8 +3447,6 @@ Prompt Injection Protection は、ChatGPT、Claude、Cohere、Deepseek、Gemini�
 ## グローバルセキュリティで保護されたアクセスのためのアプリケーション検出 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-application-discovery
-- Service: global-secure-access
-- Article date: 2026-04-16
 - Summary: アプリケーション検出を使用して、ユーザーがアクセスするアプリケーションを検出し、個別のプライベート アプリケーションを作成します。
 
 アプリケーション検出を使用すると、管理者はユーザーが企業ネットワークで使用するアプリケーションを確認できます。 管理者は、どのアプリケーションを使用しているかを特定することで、正確なセグメント化と最小限の特権アクセスでプライベート アプリケーションを作成できるため、ユーザーは必要なアクセス権のみを取得できます。
@@ -3348,8 +3567,6 @@ Microsoft Entra推奨事項では、セキュリティ体制を改善するた�
 ## リモート ネットワーク トラフィックにセキュリティ ポリシーを適用する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-apply-security-policies-remote-network
-- Service: global-secure-access
-- Article date: 2026-03-13
 - Summary: グローバル セキュリティで保護されたアクセスのリモート ネットワーク トラフィックに、Web コンテンツのフィルター処理、脅威インテリジェンス、クラウド ファイアウォールなどのセキュリティ ポリシーを適用する方法について説明します。
 
 ### 概要
@@ -3578,8 +3795,6 @@ Content-type: application/json
 ## グローバル セキュリティで保護されたアクセスのためにリモート ネットワークをトラフィック転送プロファイルに割り当てる方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-assign-traffic-profile-to-remote-network
-- Service: global-secure-access
-- Article date: 2026-04-15
 - Summary: リモート ネットワークを、Microsoft Entra 管理センターまたは Microsoft Graph API 経由でトラフィック転送プロファイルに割り当てて、グローバル セキュリティで保護されたアクセス経由でブランチ オフィス トラフィックをルーティングします。
 
 ### 概要
@@ -3674,8 +3889,6 @@ Microsoft Graph APIを使用してトラフィック プロファイルをリモ
 ## Web コンテンツ のフィルターカテゴリを確認する (プレビュー) - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-check-web-content-filtering-categories
-- Service: global-secure-access
-- Article date: 2025-08-28
 - Summary: Web カテゴリ チェッカーを使用して、URL が属する Web コンテンツ カテゴリを Microsoft Graph 経由で検索します。
 
 ### 概要
@@ -3723,8 +3936,6 @@ GET https://graph.microsoft.com/beta/networkaccess/connectivity/microsoft.graph.
 ## セキュリティ サービス エッジ (SSE) と Microsoft と Cisco Umbrella の共存 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-cisco-coexistence
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-05-27
 - Summary: DNS セキュリティを使用して、Cisco Umbrella と共にグローバル セキュア アクセスを展開します。 プライベート アクセス、Microsoft 365 トラフィック、インターネット アクセスをサポートする両方のプラットフォームのステップ バイ ステップ構成が含まれています。
 
 ### 概要
@@ -3980,8 +4191,6 @@ Important
 ## セキュリティ サービス エッジ (SSE) と Microsoft および Cisco セキュア アクセスの共存 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-cisco-secure-access-coexistence
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-03-25
 - Summary: 統合された SASE 機能のために、Microsoft Global Secure Access と Cisco Secure Access を構成します。 展開手順、FQDN と IP バイパス、クライアント構成について説明します。
 
 ### 概要
@@ -4212,8 +4421,6 @@ Important
 ## セキュリティ サービス エッジ (SSE) と Microsoft および Cisco VPN の共存 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-cisco-vpn-coexistence
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-05-26
 - Summary: 統合 SASE 用に、Cisco AnyConnect および ASA VPN と共に Microsoft グローバル セキュア アクセスを構成します。 プライベート アクセス、Microsoft 365 トラフィック、インターネット アクセスの詳細な構成を使用した展開シナリオについて説明します。
 
 ### 概要
@@ -4477,8 +4684,6 @@ Cisco ASA リモート アクセス VPN のスプリットインクルードを�
 ## 条件付きアクセスによる準拠しているネットワークのチェックを有効にする - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-compliant-network
-- Service: global-secure-access
-- Article date: 2026-04-03
 - Summary: 条件付きアクセスを使用してセキュリティで保護されたリソースに接続するために、既知の準拠ネットワークの場所を要求する方法について説明します。
 
 条件付きアクセスをグローバル セキュリティで保護されたアクセスと共に使用する組織は、複数の条件を使用して多層防御を提供することで、Microsoft アプリ、サード パーティの SaaS アプリ、プライベート基幹業務 (LoB) アプリへの悪意のあるアクセスを防ぐことができます。 これらの条件には、強力な要素認証、デバイスのコンプライアンス、場所などが含まれる場合があります。 これらの条件を有効にすると、ユーザー ID の侵害やトークンの盗難から組織が保護されます。 グローバル セキュア アクセスには、Microsoft Entra ID 条件付きアクセス内で対応ネットワークの概念が導入されています。 この準拠ネットワーク チェックにより、ユーザーは特定のテナントのグローバル セキュリティ で保護されたアクセス サービスを介して接続し、管理者によって適用されるセキュリティ ポリシーに準拠していることを確認します。
@@ -4593,8 +4798,6 @@ Cisco ASA リモート アクセス VPN のスプリットインクルードを�
 ## リモート ネットワーク用にクラウド ファイアウォールを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-04-17
 - Summary: インターネット アクセス用のリモート ネットワークを使用して、ブランチ オフィスからの未承認のインターネット アクセスから保護するためにクラウド ファイアウォールを構成して使用する方法について説明します。
 
 グローバル セキュア アクセス クラウド ファイアウォールは、ネットワーク トラフィックにポリシーを適用することで、承認されていないエグレス アクセスからお客様を保護します。 クラウド ファイアウォールは、ブランチの一元管理、可視性、一貫性のあるポリシーを提供します。
@@ -4615,7 +4818,7 @@ Cisco ASA リモート アクセス VPN のスプリットインクルードを�
 
 クラウド ファイアウォールでは、次のシナリオがサポートされています。
 
-| # | **シナリオ** |
+| # | **Scenario** |
 | --- | --- |
 | 1 | 管理者は、既定の許可アクションを使用してクラウド ファイアウォール ポリシーを作成できます (変更できません)。既定のアクションは、ポリシーのどのルールにも一致しないすべてのトラフィックに適用されます。 |
 | 2 | 管理者は、クラウド ファイアウォール ポリシーで規則を追加/更新し、各規則に優先順位を割り当てることができます。ルール 照合条件: 管理者は、これらの各ルールで、送信元 IPv4、送信元ポート、宛先 IPv4、宛先ポート、プロトコル (TCP、UDP、またはその両方) のトラフィック 照合条件を定義できます。各ルールのアクションは、[**許可] または [** **ブロック**] に設定できます。 |
@@ -4714,22 +4917,22 @@ Important
 
 - 宛先 FQDN は、クラウド ファイアウォール規則ではサポートされていません。
 - ファイアウォール ポリシーの更新が有効になるまでに 15 ~ 20 分かかる場合があります。
-- クラウド ファイアウォール機能は、現在、グローバル セキュリティで保護されたアクセス クライアントではサポートされていません。
+- クライアント トラフィックについては、[Global Secure Access クライアント用にクラウド ファイアウォールを構成する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients)を参照してください。 クラウド ファイアウォールは、Windows、iOS、Android で一般提供されており、macOS ではプレビューのままになります。
 <!-- /MSL-PAGE -->
 
 ---
 
 <!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-configure-cloud-firewall-clients"} -->
-## Global Secure Access クライアントのクラウド ファイアウォールを構成する (プレビュー) - Global Secure Access
+## Global Secure Access クライアントのクラウド ファイアウォールを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-10-27
 - Summary: グローバル セキュア アクセス クライアントからのトラフィック用にクラウド ファイアウォールを構成し、Microsoft Entra Internet Accessで許可とブロックの決定を確認する方法について説明します。
 
 Microsoft Entra Internet Accessのクラウド ファイアウォールは、インターネット トラフィックに**許可**または**ブロック**ルールを適用することで、送信ネットワーク アクセスを制御するのに役立ちます。 クラウド ファイアウォールを使用して、特定の宛先、ポート、プロトコルへのアクセスを制限します。
 
 この記事では、グローバル セキュア アクセス クライアントからのトラフィック用のクラウド ファイアウォール ポリシーを作成し、ルールを構成し、セキュリティ プロファイルを使用してポリシーを適用し、トラフィックの決定を検証する方法について説明します。
+
+クラウド ファイアウォールは、Windows、iOS、Android の Global Secure Access クライアントで一般提供されています。 macOS クライアントのクラウド ファイアウォールはプレビューのままです。
 
 リモート ネットワーク経由で転送されるブランチ オフィス トラフィックについては、[リモート ネットワーク用のクラウド ファイアウォールを構成する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall)を参照してください。
 
@@ -4737,7 +4940,7 @@ Microsoft Entra Internet Accessのクラウド ファイアウォールは、イ
 
 トラフィック転送ポリシーとクラウド ファイアウォール ポリシーは、目的が異なります。
 
-- **トラフィックの取得**によって、グローバル セキュア アクセスに転送される接続が決まります。
+- **トラフィックの捕捉** によって、グローバル セキュア アクセスに転送される接続が決まります。
 - **クラウド ファイアウォールの適用** により、転送された接続が許可されるかブロックされるかが決まります。
 
 保護するトラフィックに対して両方のレイヤーを構成します。 ファイアウォール規則を作成しても、そのトラフィックを取得するようにインターネット アクセス プロファイルは構成されません。
@@ -4793,7 +4996,7 @@ Important
 
 ### クラウド ファイアウォール ポリシーを作成する
 
-[ **クラウド ファイアウォール ポリシー]** ページには、保存されたポリシーとその既定のアクションが一覧表示されます。 プレビュー バナーは、クライアント クラウド ファイアウォール ポリシーをプレビュー機能として識別します。
+[ **クラウド ファイアウォール ポリシー]** ページには、保存されたポリシーとその既定のアクションが一覧表示されます。 次のスクリーンショットは、以前のプレビュー バナーを示しています。 現在のプラットフォームの可用性については、この記事の概要を参照してください。
 
 [Image: [クラウド ファイアウォール ポリシー] ページ、[ファイアウォール ポリシーの作成] コマンド、既定の許可アクションを含むサンプル ポリシー、クライアント プレビュー バナーを示すスクリーンショット。]
 
@@ -4824,11 +5027,11 @@ Important
 
 | Setting | Value |
 | --- | --- |
-| IPv4 | **選択された IPv4** (パブリック テスト エンドポイントのアドレスを指定)。 |
-| FQDNs | **未設定**。 |
-| Protocols | **選択したプロトコル**（TCP を含む）。 |
-| ポート | **選択されたポート** (`8080` を指定)。 |
-| アクション | **Allow**. |
+| IPv4 | **選択した IPv4**。パブリック テスト エンドポイントのアドレス。 |
+| FQDNs | **設定されていません**。 |
+| Protocols | **選択したプロトコル（TCP）**。 |
+| ポート | **選択したポート**（`8080`を含む）。 |
+| アクション | **許可** |
 
 このスクリーンショットでは、サンプルの宛先として `40.65.90.178` が使用されています。 これを、管理するテスト エンドポイントに置き換えます。
 
@@ -4844,15 +5047,15 @@ Important
 
 | Setting | Value |
 | --- | --- |
-| IPv4 | **未設定**。 |
-| FQDNs | **選択された FQDN** (`www.cisco.com` を指定)。 |
-| Protocols | **選択されたプロトコル**、(TCP を指定)。 |
-| ポート | **選択されたポート** (`80,443` を指定)。 |
-| アクション | 例の状態に応じて、**[許可]** または **[ブロック] ** を選択します。 |
+| IPv4 | **設定されていません**。 |
+| FQDNs | **選択した FQDN**、`www.cisco.com`付き。 |
+| Protocols | **選択されたプロトコル**（TCP を含む）。 |
+| ポート | **選択したポート**（`80,443`付き） |
+| アクション | **[許可]** または **[ブロック]** を、例の状態に応じて選択します。 |
 
 許可の例では、優先度 `400` で **Allow-Cisco-Web** を使用し、ステータスは **有効** に設定して、意図した TCP トラフィックの説明を記載しています。
 
-[Image: 修正された説明、優先度 400、および有効状態を含む Allow-Cisco-Web ルールを示すスクリーンショット。]
+[Image: 修正された説明、優先度 400、および有効を含む Allow-Cisco-Web ルールを示すスクリーンショット。]
 
 宛先の照合設定で、FQDN とポートを選択し、アクションを **許可** に設定します。
 
@@ -4894,11 +5097,11 @@ UDP サービスを制限するには、サービスの宛先と UDP ポート�
 
 このトラフィックをブロックするには、プロトコル **UDP**、宛先ポート `443`、およびアクション **ブロック**を使用して、目的の宛先のルールを構成します。 クラウド ファイアウォールは、この規則に一致する受信した QUIC トラフィックをブロックできます。 この規則は、QUIC だけでなく、ポート 443 の UDP トラフィックにもマッチします。
 
-インターネット アクセス トラフィック転送プロファイルが、それらの宛先に対して UDP ポート `443` を使用していることを確認します。 この記事の取得のスクリーンショットには、UDP ポート 443 は含まれていません。このシナリオに適した **カスタム取得** 規則を追加してください。 TCP ポート 443 での**Default Acquire**では、UDP ポート 443 は取得されません。
+インターネット アクセス トラフィック転送プロファイルが、それらの宛先に対して UDP ポート `443` を使用していることを確認します。 この記事の取得のスクリーンショットには、UDP ポート 443 は含まれていません。このシナリオに適した **カスタム取得** 規則を追加してください。 TCP ポート 443 での**既定の取得**では、UDP ポート 443 は取得されません。
 
 Important
 
-プレビューでは、QUIC の取得とブロックはサポートされていますが、エンドツーエンドの QUIC 転送はサポートされていません。 UDP ポート 443 の **許可** を構成できますが、サポート対象のエンドツーエンド QUIC 接続は有効になりません。 ファイアウォール規則でトラフィックが許可されている場合でも、グローバル セキュア アクセス クライアントにおける機能のギャップが残ります。
+クラウド ファイアウォールでは、QUIC トラフィックの受信とブロックがサポートされます。 ただし、既知のクライアントの問題は、一部のプラットフォームでの QUIC 接続に影響を与える可能性があるため、ファイアウォール規則で UDP ポート 443 が許可されている場合でも、クライアント プラットフォームとアプリケーションによっては接続が成功または失敗する可能性があります。 フォールバックをサポートするブラウザーやその他の HTTP アプリケーションでは、QUIC が失敗した場合に、TCP 経由で HTTP/2 または HTTP/1.1 を使用できます。 フォールバック メカニズムのないアプリケーションでは、接続が失われる可能性があります。
 
 ### セキュリティ プロファイルを使用してポリシーを適用する
 
@@ -4956,17 +5159,19 @@ UDP の場合は、検証可能な応答を返すサービスを使用します�
 | ポート 80 と 443 の TCP は取得されますが、別のポートまたは UDP は取得されません。 | 必要な宛先、ポート、およびプロトコルの取得の構成を確認します。 |
 | 別の規則が接続に関連付けられています。 | 接続ログ内の重複するルール、優先順位、および宛先情報を確認します。 |
 | UDP 要求はタイムアウトします。 | サービスがBlock ルールなしで応答することを確認し、要求を接続ログに関連付け、影響を受けないコントロール宛先をテストします。 |
-| UDP ポート 443 の許可規則にもかかわらず、QUIC が失敗します。 | 取得と、それに対応するファイアウォールの判定を確認します。 プレビューでは、エンドツーエンドの QUIC 転送ではなく、QUIC の取得とブロックがサポートされています。 |
+| UDP ポート 443 の許可規則にもかかわらず、QUIC が失敗します。 | 取得と、それに対応するファイアウォールの判定を確認します。 既知のクライアントの問題により、ファイアウォールでトラフィックが許可されている場合でも、一部のプラットフォームで QUIC 接続の失敗が発生する可能性があります。 フォールバックをサポートする HTTP アプリケーションでは、TCP 経由で HTTP/2 または HTTP/1.1 を使用できます。フォールバックのないアプリケーションでは、接続が失われる可能性があります。 |
 | ホスト名のブロック規則は、直接 IP アクセスを防止しません。 | その接続で宛先 FQDN が利用可能だったかどうかを確認します。 一致する IP ルールとポリシーの既定の許可アクションを確認します。 |
 | ポリシーの変更は適用されないようです。 | ポリシーの反映間隔を考慮して、新しい接続で再試行します。 |
 
-### プレビューに関する考慮事項
+### 既知の制限
 
-インターネット アクセス トラフィック転送プロファイルは、ワイルドカード取得規則を含め、このプレビューでは DNS トラフィックを取得しません。 そのため、クラウド ファイアウォールでは DNS トラフィックのフィルター処理はサポートされていません。 FQDN ベースのファイアウォール規則は、名前付きの宛先への接続を照合するものであり、DNS クエリをフィルター処理するわけではありません。
+インターネット アクセス トラフィック転送プロファイルでは、ワイルドカード取得規則を含めても、DNS トラフィックを取得しません。 そのため、クラウド ファイアウォールでは DNS トラフィックのフィルター処理はサポートされていません。 FQDN ベースのファイアウォール規則は、名前付きの宛先への接続を照合するものであり、DNS クエリをフィルター処理するわけではありません。
 
 この記事の例では、TCP および UDP 経由の IPv4 トラフィックを扱います。 `0.0.0.0/0` の取得宛先には IPv6 は含まれません。また、これらの手順では IPv6 の保護は構成されません。
 
-QUIC の取得とブロックはサポートされていますが、このプレビューではエンドツーエンドでの QUIC 転送はサポートされていません。 FQDN 規則では、ファイアウォールの決定時に宛先名が必要であり、IP ベースの制限は置き換えられません。
+QUIC の取得とブロックはサポートされていますが、既知のクライアントの問題は、トラフィックが許可されている場合でも、一部のプラットフォームでの接続に影響する可能性があります。 接続とアプリケーションのフォールバックに関する考慮事項については、UDP ポート 443 での QUIC トラフィックの制御を参照してください。
+
+FQDN 規則では、ファイアウォールの決定時に宛先名が必要であり、IP ベースの制限は置き換えられません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -4975,8 +5180,6 @@ QUIC の取得とブロックはサポートされていますが、このプレ
 ## 明示的な転送プロキシの条件付きアクセス ポリシーを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-conditional-access-policy-for-explicit-forward-proxy
-- Service: global-secure-access
-- Article date: 2026-04-06
 - Summary: 明示的転送プロキシの条件付きアクセス ポリシーを構成する方法について説明します。
 
 Microsoft Entra Internet Accessの明示的な転送プロキシは、セッション管理のために、他のメカニズムの中でも IP アフィニティに依存します。 条件付きアクセス ポリシーは必要ありませんが、明示的な転送プロキシの使用を組織が信頼するネットワークに制限するポリシーを構成することをお勧めします。 さらに、条件付きアクセス ポリシーを使用して、Microsoft Entra Internet Accessセキュリティ プロファイルをユーザーに割り当てます。
@@ -5017,16 +5220,16 @@ Note
 ---
 
 <!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-configure-connectors"} -->
-## Microsoft Entra Private Accessのコネクタを構成する方法 - Global Secure Access
+## Microsoft Entra Private AccessのWindows コネクタを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-05-26
-- Summary: プライベート ネットワークからグローバル セキュア アクセスへの送信接続を有効にするプライベート ネットワーク コネクタを設定します。 インストール、コネクタ グループ、高可用性が含まれます。
+- Summary: Microsoft Entra Private Accessおよびアプリケーション プロキシ用Windowsプライベート ネットワーク コネクタをインストールして登録します。 コネクタ グループを構成し、接続を確認します。
 
 ### 概要
 
 コネクタは、プライベート ネットワーク内のサーバー上で実行され、グローバル セキュリティで保護されたアクセス サービスへの送信接続を容易にする軽量エージェントです。 コネクタは、バックエンド リソースとアプリケーションにアクセスできるWindows Serverにインストールする必要があります。 コネクタはコネクタ グループに編成でき、各グループが特定のアプリケーションへのトラフィックを処理します。 コネクタの詳細については、 [Microsoft Entra プライベート ネットワーク コネクタに関するページを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connectors)参照してください。
+
+この記事では、Windows コネクタについて説明します。 Microsoft Entra Private Access 用のコンテナー ベース Linux コネクタをデプロイするには、「[Linux コネクタの構成 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-linux-connectors)」を参照してください。
 
 ### 前提条件
 
@@ -5178,11 +5381,11 @@ Microsoft Entra プライベート ネットワーク コネクタとMicrosoft E
 
 注意
 
-それぞれのマーケットプレース (プレビュー)
+**Azure、AWS、GCP ワークロード用のプライベート ネットワーク コネクタをそれぞれのマーケットプレースからデプロイする (プレビュー)**
 
 Private Network Connector は、[Azure Marketplace](https://azuremarketplace.microsoft.com/marketplace/apps/microsoftcorporation1687208452115.entraprivatenetworkconnector?tab=overview)、[AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-cgpbjiaphamuc)、および [GCP Marketplace](https://console.cloud.google.com/marketplace/product/ciem-entra/entraprivatenetworkconnector) (プレビュー段階) で、[Microsoft Entra管理センター](https://entra.microsoft.com)で使用できるようになりました。 Marketplace オファリングを使用すると、ユーザーは簡略化されたデプロイ モデルを使用して、事前にインストールされたプライベート ネットワーク コネクタを使用してWindows仮想マシンをデプロイできます。 このプロセスにより、インストールと登録が自動化されます。
 
-**Microsoft Entra管理センターからコネクタをインストールするには**:
+**Microsoft Entra 管理センターからコネクタをインストールするには**:
 
 1. アプリケーション プロキシを使用するディレクトリのアプリケーション管理者として[Microsoft Entra管理センター](https://entra.microsoft.com)にサインインします。
 
@@ -5200,7 +5403,7 @@ Private Network Connector は、[Azure Marketplace](https://azuremarketplace.mic
 
 ### 注意事項
 
-前にコネクタをインストールしていた場合は、再インストールして最新バージョンにしてください。 アップグレードするときは、既存のコネクタをアンインストールし、関連するフォルダーをすべて削除してください。 以前にリリースされたバージョンとその変更点に関する情報については、「[アプリケーション プロキシ: バージョンリリース履歴](https://learn.microsoft.com/ja-jp/azure/active-directory/app-proxy/application-proxy-release-version-history)を参照してください。
+前にコネクタをインストールしていた場合は、再インストールして最新バージョンにしてください。 アップグレードするときは、既存のコネクタをアンインストールし、関連するフォルダーをすべて削除してください。 以前にリリースされたWindowsバージョンとその変更点については、[コネクタのバージョンのリリース履歴Windows](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-version-history)参照してください。
 
 オンプレミス アプリケーション用に複数のWindows サーバーを使用する場合は、各サーバーにコネクタをインストールして登録する必要があります。 コネクタはコネクタ グループに整理できます。 詳しくは、[コネクタ グループ](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connector-groups)に関するページをご覧ください。
 
@@ -5229,7 +5432,7 @@ Private Network Connector は、[Azure Marketplace](https://azuremarketplace.mic
     - まだ展開されていない場合は、コネクタを展開して詳細を表示します。
     - アクティブな緑色のラベルは、コネクタがサービスに接続できることを示します。 ただし、ラベルが緑色であっても、ネットワークの問題のためにコネクタがメッセージを受信できない可能性があります。
 
-    [Image: コネクタ グループとコネクタ グループの詳細を示すスクリーンショット。]
+    [Image: コネクタ グループとコネクタ グループの詳細を示すスクリーンショットです。]
 
 コネクタのインストールについて詳しくは、[コネクタのトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-connectors)に関するページを参照してください。
 
@@ -5240,8 +5443,8 @@ Private Network Connector は、[Azure Marketplace](https://azuremarketplace.mic
 1. **Windows** キーを選択し、「`services.msc`」と入力して、Windows Services Manager を開きます。
 2. 次のサービスの状態が **[実行中**] かどうかを確認します。
 
-    - *Microsoft Entra プライベート ネットワーク コネクタ*は接続を有効にします。
-    - *Microsoft Entraプライベート ネットワーク コネクタアップデーター*は、自動更新サービスです。
+    - *プライベート ネットワーク コネクタMicrosoft Entra*接続できます。
+    - *プライベート ネットワーク コネクタ アップデーター Microsoft Entra*は、自動更新サービスです。
     - アップデーターはコネクタの新しいバージョンをチェックし、必要に応じてコネクタを更新します。
 
     [Image: Windows Services Manager のプライベート ネットワーク コネクタとコネクタ アップデーター サービスを示すスクリーンショット。]
@@ -5294,8 +5497,6 @@ Microsoft Entra Private Accessのコネクタはステートレス エージェ�
 ## グローバル セキュリティで保護されたアクセスでカスタム HTTP ヘッダーを構成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-custom-headers
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-09-16
 - Summary: グローバル Secure Access Web フィルタリング ポリシーを使用して送信 Web 要求にカスタム HTTP ヘッダーを追加して、テナントの制限を適用し、他のヘッダー対応サービスを構成します。
 
 グローバル セキュア アクセス (GSA) のカスタム ヘッダーを使用すると、特定の宛先の送信 Web 要求にカスタム HTTP ヘッダーを追加できます。 ヘッダーは Web フィルタリング ポリシールールの一部として構成するため、ヘッダーは選択した完全修飾ドメイン名 (FQDN) と一致するトラフィックにのみ追加されます。
@@ -5403,8 +5604,6 @@ Microsoft Entra テナントへのアクセスを制限するには、カスタ�
 ## リモート ネットワーク用のルーターを構成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-customer-premises-equipment
-- Service: global-secure-access
-- Article date: 2026-03-25
 - Summary: 顧客のオンプレミス機器とグローバル セキュア アクセス ネットワークの間の接続を構成する方法について学習します。
 
 ### 概要
@@ -5479,8 +5678,6 @@ CPE は、Microsoft Entra 管理センターまたは Microsoft Graph API を使
 ## Active Directory ドメイン コントローラーの Microsoft Entra プライベート アクセスを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-domain-controllers
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-06-04
 - Summary: Microsoft Entra Private Access を使用して、Active Directory ドメイン コントローラーに Kerberos 認証の条件付きアクセスと多要素認証を適用します。
 
 ### 概要
@@ -5798,8 +5995,6 @@ Microsoft Entra 管理センターから SPN ユーザー名の除外と包含�
 ## 明示的な転送プロキシを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-explicit-forward-proxy
-- Service: global-secure-access
-- Article date: 2026-04-06
 - Summary: 明示的転送プロキシを構成する方法について説明します。
 
 明示的な転送プロキシを使用すると、グローバル セキュア アクセス クライアントをインストールしなくても、Microsoft Entra Internet Accessのセキュリティで保護された Web ゲートウェイと AI ゲートウェイ機能を使用できます。 明示的な転送プロキシは、プロキシ自動構成 (PAC) をサポートする任意のブラウザーで動作します。
@@ -5836,8 +6031,6 @@ Important
 ## 明示的な転送プロキシ HTTP ヘッダーのセッション管理を構成 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-explicit-forward-proxy-headers
-- Service: global-secure-access
-- Article date: 2026-11-13
 - Summary: 明示的転送プロキシの HTTP ヘッダー セッション管理を構成する方法について説明します。
 
 ネットワーク上のデバイスのプライベート IP アドレスに依存して認証されたユーザーをデバイスに関連付けるために、明示的転送プロキシ (プレビュー) を構成できます。 明示的転送プロキシで HTTP ヘッダー セッション管理を使用するには、デバイスのプライベート IP アドレスを明示的転送プロキシ機能に安全に通信する必要があります。
@@ -5870,8 +6063,6 @@ Important
 ## 明示的な転送プロキシのMicrosoft Edge アプリケーション管理ポリシーを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-explicit-forward-proxy-intune-policy
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-11-13
 - Summary: グローバル セキュリティで保護されたアクセスの明示的な転送プロキシ機能を使用するようにMicrosoft EdgeのMicrosoft Intune アプリ管理ポリシーを構成する方法について説明します。
 
 Important
@@ -6012,8 +6203,6 @@ TLS 検査ルート公開キー (証明書) を連続するプレーンテキス
 ## Privileged Identity Management と Global Secure Access を使用してプライベート アプリケーション アクセスをセキュリティで保護する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-access-with-pim
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-03-25
 - Summary: Microsoft Entra Private Access で Privileged Identity Management (PIM) を使用して、重要なサーバーとアプリケーションに Just-In-Time 特権アクセスを追加します。
 
 ### 概要
@@ -6146,12 +6335,173 @@ Microsoft Entra Private Access は、プライベート アプリケーション
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-configure-global-secure-access-browser-settings"} -->
+## グローバル セキュア アクセス ブラウザー設定の構成 (プレビュー) - Global Secure Access
+
+- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-secure-access-browser-settings
+- Summary: Windows、macOS、Android でのネイティブMicrosoft Edge統合のために、グローバル セキュア アクセス ブラウザーの設定とトラフィック転送を構成します。
+
+Microsoft Edgeとグローバルセキュリティで保護されたアクセスを使用してセキュリティで保護されたエンタープライズ ブラウザーを構成して、従業員にプライベート Web アプリケーションへのブラウザーのみのアクセスを許可し、組織の職場アカウントを使用して Microsoft Edge for Business にサインインしたユーザーの閲覧アクティビティを保護します。
+
+Entra 管理センターを使用してセキュリティで保護されたエンタープライズ ブラウザーのトラフィックの種類を有効にし、Microsoft 365 管理 センターを使用してエッジ管理サービス (EMS) ポリシーを構成します。 このプレビューでは、Windows、macOS、Android がサポートされています。
+
+### Prerequisites
+
+- Global Secure Access にオンボード済みのテナント。 [管理センターで Global Secure Access にアクセスする](https://learn.microsoft.com/ja-jp/entra/global-secure-access/quickstart-access-admin-center)を参照してください。
+- グローバル セキュア アクセスを構成するための**グローバル セキュア アクセス管理者**
+- トラフィック転送プロファイルにユーザーを割り当て、Private Access エンタープライズ アプリケーションとコネクタ グループを構成するための**アプリケーション管理者**ロール。
+- 使用する予定のGlobal Secure Access 機能のライセンス。 [Global Secure Access ライセンス](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access#licensing-overview)を参照してください。
+- [Edge 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#edge-administrator)ロール。M365 管理センターで Edge ポリシーを構成して割り当てるための最小特権ロールです。
+- Microsoft 365 管理センターでセキュリティで保護されたエンタープライズ ブラウザー プレビュー設定にアクセスするには、[フロンティア登録](https://learn.microsoft.com/ja-jp/microsoft-365/change-management/get-started-frontier#enroll-users-in-frontier)または[セキュリティで保護されたエンタープライズ ブラウザー設定プレビュー URL](https://admin.cloud.microsoft/?flagOverrides=EnableEdgeGSA:true#/Edge/PolicyConfiguration/id/SecurityProtections) (`EnableEdgeGSA:true` フラグを含む) のいずれかが必要です。
+- サポートされているプラットフォームでのMicrosoft Edge:
+    - **Windowsまたは macOS:** バージョン **157.0.4341.46** 以降のバージョン
+    - **Android:** バージョン **159.0.4402.56** 以降。
+- この機能を使用する従業員用の、テナント内の職場アカウント。 企業間 (B2B) ゲスト アカウントは、ユーザーがそれらのアカウントで Edge にサインインできないため、サポートされていません。
+- プライベート アクセスの場合は、完全修飾ドメイン名 (FQDN) によって構成されたプライベート Web アプリケーションおよび関連するプライベート ネットワーク コネクタ。 [「アプリごとのアクセスを構成する」を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-per-app-access)参照してください。
+
+Important
+
+EMS は、プレビューのために Edge でこの統合を有効にするためにサポートされている唯一の方法です。 Intune アプリ ポリシーは、この構成ではサポートされていません。
+
+Windowsでは、Microsoft Edgeがグローバル セキュリティで保護されたアクセス用に構成されている場合でも、グローバル セキュリティで保護されたアクセス クライアントを実行できます。
+
+Important
+
+macOS では、Edge がグローバル セキュア アクセス用に構成されている間にグローバル セキュア アクセス クライアントを実行することはサポートされておらず、証明書プロンプトが表示されます。 macOS で Edge 統合を使用している間は、クライアントを無効のままにします。
+
+### Global Secure Access でトラフィック転送を構成する
+
+グローバル セキュア アクセスは、グローバル セキュア アクセス クライアントの場合と同様に、トラフィック転送プロファイルからのユーザーのトラフィック転送ポリシーを計算します。 Edge をテストする前に、目的のユーザー用にこれらのプロファイルを構成します。
+
+1. [グローバル セキュア アクセス 管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にログインします。
+2. **[グローバル セキュア アクセス]**&gt;**[接続]**&gt;**[トラフィック転送]** に移動します。
+3. 転送したいトラフィックの種類に対応するプロファイルを構成します。
+
+    - インターネットとMicrosoft 365ブラウズの場合は、[インターネット トラフィック プロファイル](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-internet-access-profile)と [Microsoft トラフィック プロファイル](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-microsoft-profile)を構成します。
+    - プライベート Web アプリケーションの場合は、従業員が必要とするアプリケーション用の [プライベート アクセス トラフィック転送プロファイル](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-private-access-profile) を構成します。
+4. [目的のユーザーにプロファイルを割り当てます](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-users-groups-assignment)。 Edge ポリシーを受け取ったユーザーが、該当するグローバル セキュリティで保護されたアクセス プロファイルの割り当てに含まれていることを確認します。
+
+Edge ポリシーを使用すると、ブラウザーの統合が有効になります。 トラフィック転送ルールの個別のセットは定義されていません。
+
+### Global Secure Access ポータルでブラウザー アクセスを有効にする
+
+Edge が Global Secure Access に転送できるトラフィックの種類を選択します。 インターネット アクセスとMicrosoft 365は、ブラウザーの有効化コントロールを共有します。プライベート アクセスは個別に有効にします。
+
+1. Microsoft Entra 管理センターで、**グローバル セキュア アクセス**&gt;**接続**&gt;**明示的フォワード プロキシ**に移動します。
+2. **Microsoft Edge を使用して Global Secure Access** を有効にします。
+3. [ **設定]** で、デプロイに必要なトラフィックの種類を選択します。
+
+    - **Microsoft Edgeによるインターネット アクセス**。 インターネットトラフィックとMicrosoft 365トラフィックの両方に対して、このオプションを選択します。 Microsoft 365 用に個別のブラウザー有効化オプションはありません。
+    - **Microsoft Edgeを使用したプライベート アクセス**。 プライベート Web アプリケーションの場合は、このオプションを選択します。
+
+    [Image: Microsoft Edgeが有効で、[インターネット アクセス] と [プライベート アクセス] が選択されているグローバル セキュリティで保護されたアクセスのスクリーンショット。]
+4. M365 管理センターで Edge ポリシーを構成します。
+
+Edge のインターネット アクセスを有効にすると、ブラウザー構成でMicrosoft 365サポートも有効になります。 グローバル セキュア アクセスの各トラフィック プロファイルの転送ルールとユーザー割り当てを引き続き管理します。
+
+### Edge ポリシーを構成する
+
+M365 管理センターを使用して、ブラウザー ベースのアクセスを必要とするユーザーの Edge 統合を有効にします。 Global Secure Access ポータルの有効化と EMS ポリシーの両方が必要です。
+
+[セキュリティで保護されたエンタープライズ ブラウザー設定Microsoft Edgeグローバル セキュリティで保護されたアクセス ポリシーの構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-secure-access-edge-policy)に従って、クラウド ポリシーを作成して割り当て、[**セキュリティで保護されたネットワーク アクセスの有効化 (プレビュー)]** を **[有効]** に設定し、変更を保存します。 Android デプロイの場合は、クラウド ポリシーのターゲット プラットフォームとして **Android** を選択します。 Global Secure Access ポータルの構成は、サポートされているプラットフォーム間で同じです。
+
+グローバル セキュア アクセスにより、トランスポート層セキュリティ (TLS) 検査証明書の信頼が Edge に自動的に配信されます。 この統合には、Edge への個別の手動証明書のデプロイは必要ありません。 インターネット アクセスの場合は、Global Secure Access で証明書と [TLS インスペクション ポリシー](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security) を構成します。 Edge への自動信頼配信は、そのサービス構成に取って代わるものではなく、デバイス全体の証明書信頼を確立するものでもありません。
+
+### ブラウザー アクセスを検証する
+
+Edge ポリシーの割り当てと、該当するグローバル セキュリティで保護されたアクセス トラフィック転送プロファイルの両方に含まれる従業員アカウントからテストします。
+
+1. Windows、macOS、または Android デバイスで、サポートされているバージョンの Edge を開き、従業員のアカウントで仕事用プロファイルにサインインします。
+2. `edge://policy`を開き、`GlobalSecureAccessForwardingProxyEnabled`が目的の値で表示されることを確認します。
+3. 有効にしたプロファイルの対象となる宛先を参照します。
+
+    - インターネット アクセス ポリシーの対象となるインターネットの宛先。
+    - Microsoft トラフィック プロファイルの対象となるMicrosoft 365宛先 (有効な場合)。
+    - プライベート アクセスが有効になっている場合、その FQDN を使用するプライベート Web アプリケーション。
+4. Microsoft Entra 管理センターで、**Global Secure Access**&gt;**監視**&gt;**トラフィック ログ**に移動します。
+5. **トランザクション**を選択し、**デバイス カテゴリ**を**Secure enterprise browser**にフィルター処理します。
+6. 対応するトランザクションを確認します。 トラフィックの種類、宛先、アクセス決定を、構成済みのポリシーと比較します。
+
+このプレビューでは、Microsoft Entra トラフィック プロファイルはサポートされていません。 この統合を検証するために、Microsoft Entra ID のコンプライアント ネットワーク チェックまたはテナント制限 v2 ポリシーを使用しないでください。 プライベート DNSもサポートされていません。
+
+アクセスが失敗した場合、またはトラフィックがポリシーと一致しない場合は、 [セキュリティで保護されたエンタープライズ ブラウザーのトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-secure-enterprise-browser) を使用して、割り当て、有効な Edge ポリシー、トラフィック ログを確認します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-configure-global-secure-access-edge-policy"} -->
+## Microsoft Edgeでグローバル セキュリティで保護されたアクセス ポリシーを構成する (プレビュー) - Global Secure Access
+
+- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-secure-access-edge-policy
+- Summary: Windows、macOS、Android の従業員の仕事用プロファイルに、Microsoft Edgeのグローバル セキュリティで保護されたアクセス ポリシーを構成して割り当てます。
+
+Edge Management Experience (EMX) で Microsoft Edge ポリシーを構成して、従業員向けのセキュリティで保護されたエンタープライズ ブラウザーを有効にします。 クラウド ポリシーを作成して割り当てて、Windows、macOS、Android で Edge のセキュリティで保護されたネットワーク アクセスを有効にします。 開始する前に、ブラウザー アクセス用にグローバル セキュリティで保護されたアクセスを構成し、Edge 管理者ロールの割り当てを確認します。 完全な要件については、「 前提条件」を参照してください。
+
+Edge のポリシーにより、ブラウザーとの連携が可能になります。 Global Secure Access のトラフィック転送プロファイルは、各ユーザーに適用されるトラフィック転送ルールを決定します。
+
+### Prerequisites
+
+- デプロイ用に、Global Secure Access のトラフィック転送とブラウザーの有効化が構成されています。 Edge を構成する前に、[Global Secure Access の構成手順](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-secure-access-browser-settings#configure-traffic-forwarding-in-global-secure-access)を完了してください。
+- アクティブな [Edge 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#edge-administrator) ロール (このタスクの最小特権ロール) を持つアカウント。
+- サポートされているプラットフォームでのMicrosoft Edge:
+    - **Windowsまたは macOS:** バージョン **157.0.4341.46** 以降。
+    - **Android:** バージョン **159.0.4402.56** 以降。
+- Global Secure Access テナント内の従業員の職場アカウント。 企業間 (B2B) ゲスト アカウントはサポートされていません。
+
+Important
+
+Windows では、Edge が Global Secure Access に対応するように構成されている間、Global Secure Access クライアントを実行できます。 macOS では、この共存はサポートされていないため、証明書プロンプトが表示されます。 macOS で Edge 統合を使用している間は、クライアントを無効のままにします。
+
+### Edge ポリシーを作成して割り当てる
+
+クラウド ポリシーを作成し、それを受け取る従業員を選択します。 セキュリティで保護されたネットワーク アクセス設定は、ポリシーの作成後に構成します。
+
+既存のWindowsまたは macOS のデプロイでは、Android クラウド ポリシーを作成し、同じユーザーまたはグループに割り当てることができます。 同じグローバル セキュア アクセス トラフィック転送プロファイルとブラウザー有効化設定を使用します。
+
+1. Microsoft 365 管理センターで、[Microsoft Edge ポリシー作成ページ](https://admin.cloud.microsoft/#/Edge/PolicyConfiguration/id/CreateConfiguration)を開きます。 Edge 管理者アカウントでサインインします。
+2. **基本**で、ポリシーの**名前** (例: *Global Secure Access Settings*) と**説明**を入力します。
+3. [**プラットフォーム**] で、**Windows 10+**、**macOS 11 以降**、**Android**、またはデプロイに必要な組み合わせを選択します。 **ポリシーの種類**を**クラウド**に設定します。
+
+    [Image: Windows、macOS、Android が選択され、ポリシーの種類として [クラウド] が選択されている [基本] ページのスクリーンショット。]
+4. **割り当て**に移動します。 **すべてのユーザーを追加する**を選択して、テナント内のすべてのユーザーにポリシーを適用します。 または、**グループの選択** を使用して、特定のセキュリティ グループを対象にします。
+
+    [Image: [割り当て] ページのスクリーンショット。すべてのユーザーの割り当てと、グループを選択するか、すべてのユーザーを追加するためのコントロールが表示されています。]
+5. **[完了] で**、ポリシー名、プラットフォーム、割り当てを確認します。 **[確認と作成]** を選択します。
+
+    [Image: クラウド ポリシーの構成、ユーザーの割り当て、および [確認と作成] ボタンを示す [完了] ページのスクリーンショット。]
+
+### セキュリティで保護されたネットワーク アクセスを有効にする
+
+作成したポリシーを開いて、セキュリティ設定を構成します。
+
+1. **[構成ポリシー] で**、新しいポリシーを選択します。
+
+    [Image: 新しく作成された Global Secure Access Settings クラウド ポリシーを含む [構成ポリシー] 一覧のスクリーンショット。]
+2. [ **カスタマイズ設定]**&gt;**[セキュリティ設定]を**選択します。
+3. [ **セキュリティで保護されたネットワーク アクセス**] で、[ **セキュリティで保護されたネットワーク アクセスを有効にする (プレビュー)]** を **[有効]** に設定します。
+4. [**ポリシーの適用対象**] **で、Windows**、**macOS**、**Android**、またはデプロイに必要な組み合わせを選択します。
+
+    [Image: [ポリシーの適用対象] で Windows、macOS、Android が選択された状態で有効になっているセキュリティで保護されたネットワーク アクセスのスクリーンショット。]
+5. 組織がユニバーサル テナント制限に依存している場合は、 **ブラウザーベースのテナント制限を有効に**することもできます。 Microsoft Entraトラフィックは、Edge のグローバル セキュリティで保護されたアクセス ネットワーク チャネルを通過しません。 そのトラフィックに対しては、Global Secure Access のユニバーサル テナントの制限は適用されません。 ブラウザー ベースの設定は、Global Secure Access の統合とは別です。
+6. **変更を保存**を選択します。
+
+構成ポリシーは、割り当てられた従業員が組織の勤務先アカウントを使用して Edge にサインインするときに適用されます。 統合を有効にするポリシーは `GlobalSecureAccessForwardingProxyEnabled`。
+
+### ポリシーを検証する
+
+Edge ポリシー割り当てと、該当する Global Secure Access トラフィック転送プロファイルの両方に含まれている従業員アカウントを使用してテストします。
+
+1. サポートされているWindows、macOS、または Android デバイスで Edge を開き、従業員のアカウントで仕事用プロファイルにサインインします。
+2. `edge://policy`を開き、`GlobalSecureAccessForwardingProxyEnabled`の有効な値と報告されたエラーを確認します。
+3. テスト対象への[ブラウザーアクセスの検証](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-global-secure-access-browser-settings#validate-browser-access)を完了し、対応する Global Secure Access のトランザクションを確認します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-configure-home-network-support"} -->
 ## Microsoft Entra Private Accessのホーム ネットワーク サポートを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-home-network-support
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-10-13
 - Summary: Microsoft Entra Private Accessが有効なままユーザーがローカル リソースにアクセスできるようにホーム ネットワーク サポートを構成する方法について説明します。
 
 Microsoft Entra Private Access のホーム ネットワーク サポートは、ユーザーが直接接続されたローカル ネットワーク上のリソースに接続できるようにします。これは、Private Access が有効なままでも行われます。 たとえば、ユーザーは、グローバル セキュア アクセス クライアントを切断することなく、ホーム プリンター、ルーター、ワイヤレス ディスプレイ アダプター、またはローカルでホストされている仮想マシンに接続できます。
@@ -6159,10 +6509,6 @@ Microsoft Entra Private Access のホーム ネットワーク サポートは�
 この機能は、プライベート アクセス アプリケーション セグメントがユーザーのローカル サブネットと重複している場合に便利です。 組織は、`10.0.0.0/8` や `192.168.0.0/16` などの広範なプライベート IP 範囲を構成する場合があります。一方で、ユーザーのホーム ネットワークが同じ範囲内のアドレスを使用していることがあります。 ホーム ネットワークのサポートがなければ、Global Secure Access クライアントは、ローカル リソースを対象としたトラフィックを取得し、プライベート アクセスを介してルーティングし、ローカル アクセスを損なうおそれがあります。
 
 **ローカル ネットワークを優先する** が有効になっている場合、クライアントは直接接続されたローカル サブネットを識別し、一致するトラフィックをローカル ネットワークに直接送信します。
-
-Note
-
-ホーム ネットワークのサポートは現在プレビュー段階です。 この情報は、リリース前に大幅に変更される可能性があるプレリリース製品に関連しています。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。 詳細については、[Microsoft Entra プレビューの用語](https://azure.microsoft.com/support/legal/preview-supplemental-terms/)を参照してください。
 
 ### Prerequisites
 
@@ -6276,8 +6622,6 @@ Caution
 ## Microsoft Entra Private Access でのシングル サインオン (SSO) に Kerberos を使用する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-kerberos-sso
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-05-26
 - Summary: Kerberos 認証を使用して Microsoft Entra Private Access を通じて発行されたオンプレミス リソースへのシングル サインオンを有効にします。 必要に応じて、Windows Hello for Business クラウド Kerberos 信頼を統合します。
 
 ### 概要
@@ -6462,9 +6806,7 @@ Kerberos キャッシュを手動で消去することを選択した場合は�
 ## モデル コンテキスト プロトコル トラフィックをセキュリティで保護するようにグローバル セキュア アクセス MCP ファイアウォールを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-mcp-firewall
-- Service: global-secure-access
-- Article date: 2026-08-06
-- Summary: AI エージェントとリモート MCP サーバー間のモデル コンテキスト プロトコル トラフィックに対して許可ポリシーまたはブロック ポリシーを検査、監査、適用するようにグローバル セキュア アクセス MCP ファイアウォールを構成する方法について説明します。
+- Summary: AI エージェントとリモート MCP サーバー間の Model Context Protocol トラフィックを検査、監査し、Allow ポリシーまたは Block ポリシーを適用するように、Global Secure Access MCP ファイアウォールを構成する方法を説明します。
 
 AI エージェントが外部のツール、API、データ ソースを利用して推論と動作を行うようになり、大規模言語モデル (LLM) とツール間の通信の標準インターフェイスとして [モデル コンテキスト プロトコル (MCP](https://modelcontextprotocol.io/) ) が登場しました。 この変化により、新しいセキュリティ リスクも生じます。 MCP サーバーは、ファイル アクセス、データベース クエリ、ツールの実行などの強力な機能を公開します。これにより、セキュリティで守られていない場合に大きな攻撃対象領域が作成されます。 包括的な制御がないと、悪意のあるエージェントや正しく構成されていないエージェントは、機密データを流出させたり、意図しない副作用を引き起こしたり、信頼できるサービスを偽装したりする可能性があります。
 
@@ -6480,12 +6822,12 @@ MCP ファイアウォールは現在プレビュー段階です。 この情報
 
 ### サポートされているシナリオ
 
-MCP ファイアウォールは、MCP トラフィック (ストリーミング可能な HTTP イベントと Server-Sent イベントを介して 2.0JSON-RPC) を検査し、さまざまな条件に基づいて **許可** または **ブロック** の決定を適用します。 次の主要なシナリオがサポートされています。
+MCP ファイアウォールは、MCP トラフィック（streamable HTTP および Server-Sent Events 上の JSON-RPC 2.0）を検査し、さまざまな条件に基づいて **許可** または **ブロック** の決定を適用します。 次の主要なシナリオがサポートされています。
 
 - **すべての MCP トラフィックをブロックします。** 信頼された MCP サーバーを確認して承認するまで、テナント全体のすべての MCP 通信を無効にします。
 - **MCP サーバーを許可またはブロックします。** サーバー URL パターンに基づいて、MCP サーバーの許可リストまたは拒否リストを作成します。
 - **MCP プリミティブを許可またはブロックします。** **ツール**、**リソース**、または**プロンプト テンプレート**をサーバーごとに選択的に許可またはブロックします。
-- **特定のメソッドとプロトコル バージョンを許可またはブロックします。** 暗号化されていない HTTP 経由での MCP 接続試行をブロックするか、古い潜在的に脆弱な MCP バージョンからの接続をブロックしてプロトコルの検疫を適用します。
+- **特定のメソッドとプロトコル バージョンを許可またはブロックします。** 暗号化されていない HTTP 経由での MCP 接続試行をブロックするか、古い潜在的に脆弱な MCP バージョンからの接続をブロックしてプロトコルの健全性を確保します。
 
 ### 前提条件
 
@@ -6496,90 +6838,94 @@ MCP ファイアウォールを構成するには、次の前提条件が必要�
 - [グローバル セキュリティで保護されたアクセスの](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-role-based-permissions#global-secure-access-administrator)設定を構成するグローバル セキュリティで保護されたアクセス管理者ロールを持つユーザー。
 - 条件付きアクセス ポリシーを構成するための [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-role-based-permissions#conditional-access-administrator) ロールを持つユーザー。
 - 参加済みまたはハイブリッド参加済みのデバイス (または仮想マシン) にインストールMicrosoft Entraグローバル セキュア アクセス クライアントMicrosoft Entra。
-- [トランスポート層セキュリティ (TLS) 検査](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security) が有効になっている。 MCP メッセージはトラフィックの暗号化されたペイロード内を移動するため、TLS 検査が必要です。 TLS 検査がないと、グローバル セキュリティで保護されたアクセスは MCP ポリシーを解析または適用できません。
+- [トランスポート層セキュリティ (TLS) 検査](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security) が有効になっている。 MCP メッセージはトラフィックの暗号化されたペイロード内を移動するため、TLS 検査が必要です。 TLS 検査がないと、Global Secure Access は MCP ポリシーを解析または適用できません。
 
 ### 初期構成
 
 MCP ポリシー用に環境を準備するには、次の初期セットアップ手順を完了します。
 
-1. [インターネット アクセス トラフィック転送プロファイルを有効に](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-internet-access-profile#enable-the-internet-access-traffic-forwarding-profile) し、正しいユーザー割り当てを確認します。
-2. 検査のために MCP トラフィックが復号化されるように [TLS 検査ポリシーを構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security)します。
+1. [インターネット アクセス トラフィック転送プロファイルを有効に](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-internet-access-profile#enable-the-internet-access-traffic-forwarding-profile)し、ユーザーが正しく割り当てられていることを確認してください。
+2. [TLS 検査ポリシーを設定](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security)して、MCP トラフィックが検査のために復号化されるようにします。
 3. グローバル セキュア アクセス クライアントをインストールして構成します。
 
     1. Windowsまたは macOS にグローバル セキュア アクセス クライアントをインストールします。
 
         Important
 
-        続行する前に、クライアントのインターネット トラフィックがグローバル セキュア アクセス経由でルーティングされていることを確認します。
+        続行する前に、クライアントのインターネット トラフィックが Global Secure Access 経由でルーティングされていることを確認してください。
     2. **[グローバルなセキュリティで保護されたアクセス**] アイコンを選択し、[トラブルシューティング] タブ**を**選択します。
     3. [ **高度な診断] で**、[ **実行ツール**] を選択します。
     4. [グローバル なセキュリティで保護されたアクセスの高度な診断] ウィンドウで、[ **転送プロファイル** ] タブを選択します。
     5. [ルール] セクションに**インターネット アクセス** **規則**が存在することを確認します。 この構成は、Microsoft Entra 管理センターでインターネット アクセス トラフィック プロファイルを有効にした後、クライアントに適用されるまでに最大 15 分かかる場合があります。
 4. MCP ポリシーでカバーする予定の MCP サーバーにクライアントが到達できることを確認します。
 
-### MCP ポリシーを構成する
+### MCP ポリシーを設定する
 
 MCP ファイアウォールを構成するには、次の手順を実行します。
 
 1. MCP ポリシーを作成します。
-2. MCP ポリシーをセキュリティ プロファイルにリンクします。
+2. MCP ポリシーをセキュリティ プロファイルに関連付けます。
 3. 条件付きアクセス ポリシーを構成します。
 
 #### MCP ポリシーを作成する
 
 1. [グローバル セキュア アクセス 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-role-based-permissions#global-secure-access-administrator)にログインします。
-2. **グローバル セキュリティで保護されたアクセス**&gt;**安全&gt;** **MCP ポリシー (プレビュー)** を参照します。
+2. **グローバル セキュア アクセス**&gt;&gt;MCP ポリシー (プレビュー) に移動します。
 3. [**+ ポリシーの作成**] を選択します。
 4. [ **基本** ] タブで、ポリシー **名** と **説明**を入力します。
 5. [ **ポリシー設定** ] タブで、[許可] または [ブロック] の **既定のアクション** を選択します。
-6. [ **ルールの追加** ] タブで、1 つ以上のルールを追加します。 ルールごとに、**ルール名**、**優先度、説明、** **状態**を入力し、一致条件を構成します。
-7. 通信に使用される MCP バージョンに基づいて、 **MCP プロトコルのバージョン** を許可またはブロックするように構成します。
+6. **ルールの追加** タブで、1つ以上のルールを追加します。 ルールごとに、**ルール名**、**優先度、説明、** **状態**を入力し、一致条件を構成します。
+7. (省略可能) サポートされている特定のローカル エージェントの種類 (プレビュー) を対象にするには、[**エージェントの条件**] の [**エージェントの種類**] で [**任意**] を選択します。 [ **エージェントの種類の選択** ] ウィンドウで、1 つ以上のエージェントの種類を選択し、[ **追加**] を選択します。 エージェントの種類を選択しない場合、ルールはエージェントの種類によって制限されません。
 
-[Image: MCP プロトコルのバージョンを示すスクリーンショット。]
+    [Image: 検索フィールド、エージェントの種類のチェック ボックス、選択したアイテム ウィンドウ、および [追加] ボタンを示す [エージェントの種類の選択] ウィンドウのスクリーンショット。]
 
-1. また、特定の **MCP メソッド**、 **トランスポート プロトコル**、保護 **されたリソース メタデータ**を構成することもできます。
-2. 要件に基づいて **MCP サーバー プリミティブ** を構成します。
+    エージェントの種類と構成済みの MCP 照合条件の両方が一致している必要があります。 他の種類のエージェントからのユーザー トラフィックとトラフィックは、この規則と一致しません。 その他のルールまたはポリシーの既定のアクションでは、引き続きそのトラフィックをブロックできます。
 
-- **すべての MCP トラフィックをブロックします。** 割り当てられたユーザー全体のすべての MCP プロトコル トラフィックを無効にする、サーバーまたはプリミティブ スコープのないブロックルールを追加します。
-- **検出された MCP サーバーで一致します。** Gen AI 分析情報に基づいて検出された MCP サーバーにルールのスコープを設定する
+    Windowsでサポートされているローカル エージェントの種類の現在の一覧については、[Microsoft Defender for Endpoint AI エージェントのサポート マトリックス](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-support-matrix#windows)を参照してください。
+8. 通信に使用される MCP バージョンに基づいて、 **MCP プロトコルのバージョン** を許可またはブロックするように構成します。
 
-    - **[最近のアクティビティから推奨される MCP サーバーを表示**する] をクリックします。
-    - 推奨される MCP サーバーから 1 つ以上のサーバーとツールを選択します。
-    - [ **サーバーとツールの追加]** を選択します。
-- **既知の MCP サーバーで一致します。** 次の方法で、ルールのスコープを 1 つ以上の既知の MCP サーバーに設定します。
+    [Image: MCP プロトコルのバージョンを示すスクリーンショット。]
+9. また、特定の **MCP メソッド**、**トランスポート プロトコル**、**保護されたリソース メタデータ**を構成することもできます。
+10. 要件に基づいて **MCP サーバー プリミティブ** を構成します。
 
-    - **サーバー URL** — サーバー URL またはコンマ区切りリストを入力します。
-    - [サーバーの追加] をクリック **します。**
-- **検出されたツールで一致します。** サーバーが公開するツールを検出して追加します。
+    - **すべての MCP トラフィックをブロックします。** 選択したエージェントの種類の条件に従って、割り当てられたユーザー全体のすべての MCP プロトコル トラフィックを無効にする、サーバーまたはプリミティブ スコープのないブロックルールを追加します。
+    - **検出された MCP サーバーで一致します。** Gen AI insights に基づいて検出された MCP サーバーにルールのスコープを設定する
 
-    - MCP サーバー URL を追加します。 [ **サーバーの追加] を選択します**。
-    - サーバーが追加されたら、[ **検出**] を選択します。
-    - このサーバーで使用できるツールが一覧表示され、分類が自動的に適用されます。
-    - このルールの対象となるツールを細かく選択できます。
-    - このルールを適用するツール名に一致する条件を選択します。
+        - **[最近のアクティビティから推奨される MCP サーバーを表示**する] をクリックします。
+        - 推奨される MCP サーバーから 1 つ以上のサーバーとツールを選択します。
+        - [ **サーバーとツールの追加]** を選択します。
+    - **既知の MCP サーバーに一致させる。** 次の方法で、ルールのスコープを 1 つ以上の既知の MCP サーバーに設定します。
 
-[Image: 検出されたツールを示すスクリーンショット。]
+        - **サーバー URL** — サーバー URL またはコンマ区切りリストを入力します。
+        - **[サーバーの追加]** をクリックします。
+    - **検出されたツールで一致します。** サーバーが公開するツールを検出して追加します。
 
-- **プリミティブを手動で追加します。** MCP サーバーで認証が必要な場合、または到達できない場合は、ツール、リソース、またはプロンプトも手動で追加できます。
+        - MCP サーバー URL を追加します。 **サーバーの追加** を選択します。
+        - サーバーが追加されたら、[ **検出**] を選択します。
+        - このサーバーで使用できるツールが一覧表示され、分類が自動的に適用されます。
+        - このルールの対象となるツールを細かく選択できます。
+        - このルールを適用するためのツール名の一致条件を選択します。
 
-    - MCP サーバー URL を追加します。 [ **サーバーの追加] を選択します**。
-    - [ **手動で追加] を選択します。**
-    - **[ツール]、[リソース]、または [プロンプト]** からプリミティブ**型**を選択します。
-    - **[名前**] と [**説明] を入力します。**
-    - [**] を選択し、[**] を追加します。
-    - このルールを適用するツール名に一致する条件を選択します。
+        [Image: 検出されたツールを示すスクリーンショット。]
+    - **プリミティブを手動で追加します。** MCP サーバーで認証が必要な場合、または到達できない場合は、ツール、リソース、またはプロンプトも手動で追加できます。
 
-[Image: 手動オプションを示すスクリーンショット。]
+        - MCP サーバー URL を追加します。 **サーバーの追加** を選択します。
+        - [**手動で追加**] を選択します。
+        - **[ツール]、[リソース]、または [プロンプト]** からプリミティブ**型**を選択します。
+        - **[名前]** と **[説明]** を入力します。
+        - [**] を選択し、[**] を追加します。
+        - このルールを適用するツール名に一致する条件を選択します。
 
-1. **[アクション**] を **[許可] または [** **ブロック**] に設定します。
-2. **追加**をクリックします。
-3. すべてのルールが追加されたら、[ **次へ]** を選択します。
-4. [ **校閲** ] タブで、設定を確認します。
-5. [ **作成** ] をクリックしてポリシーを作成します。
+        [Image: 手動オプションを示すスクリーンショット。]
+11. **[アクション**] を **[許可] または [** **ブロック**] に設定します。
+12. **追加**をクリックします。
+13. すべてのルールが追加されたら、[ **次へ]** を選択します。
+14. [ **校閲** ] タブで、設定を確認します。
+15. **作成** をクリックして、ポリシーを作成します。
 
 Tip
 
-ルールを作成する前に、組織で使用されている MCP サーバーとツールを検出するには、**グローバル セキュア アクセス**&gt;**Monitor**&gt;**Generative AI 分析情報**で MCP トラフィックを確認します。 `initialize`応答イベントを選択して、サーバーの報告されたツールと機能を表示します。 詳細については、「 [グローバル セキュア アクセスでモデル コンテキスト プロトコル (MCP) トラフィック ログを表示する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-view-model-context-protocol-logging)」を参照してください。 これらの分析情報は、上記の **最近のアクティビティ オプションから推奨される MCP サーバーの表示** にも送られます。
+ルールを作成する前に、組織で使用されている MCP サーバーとツールを検出するには、**グローバル セキュア アクセス**&gt;**Monitor**&gt;**Generative AI 分析情報**で MCP トラフィックを確認します。 `initialize`応答イベントを選択して、サーバーの報告されたツールと機能を表示します。 詳細については、「 [グローバル セキュア アクセスでモデル コンテキスト プロトコル (MCP) トラフィック ログを表示する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-view-model-context-protocol-logging)」を参照してください。 これらの分析情報は、上記の **最近のアクティビティから推奨される MCP サーバーを表示** オプションにも反映されます。
 
 #### MCP ポリシーをセキュリティ プロファイルにリンクする
 
@@ -6587,7 +6933,7 @@ Tip
 2. 変更するセキュリティ プロファイルを選択します。
 3. **リンクポリシー**ビューに切り替えます。
 4. リンクを構成します。
-5. [ **+ ポリシーのリンク**&gt;**MCP ポリシーの作成を選択します**。
+5. [ **+ ポリシーをリンク**&gt;**既存の MCP ポリシー**。
 6. [ **ポリシー名** ] メニューから、作成した MCP ポリシーを選択します。
 7. **Position** と **State** の既定値をそのまま使用します。
 8. [**] を選択し、[**] を追加します。
@@ -6624,7 +6970,7 @@ GSA を使用して管理対象デバイス上の MCP クライアントまた�
 3. 前に説明したように、ポリシーをセキュリティ プロファイルにリンクし、条件付きアクセス ポリシーで適用します。
 4. グローバル セキュア アクセス クライアントがインストールされているマネージド デバイスで、MCP クライアントまたはエージェントを使用してサーバーに接続し、ブロックされたツールを呼び出します。
 5. 同じサーバー上の他のツールが引き続き動作している間に、ツール呼び出しがブロックされていることを確認します。
-6. ブロックを確認するには、**グローバルセキュリティで保護されたアクセス**&gt;**Monitor**&gt;**Traffic ログ**と **Generative AI 分析情報**の MCP アクティビティを確認します。
+6. ブロックを確認するには、**Global Secure Access**&gt;**Monitor**&gt;**Traffic ログ**と**Generative AI 分析情報**の MCP アクティビティを確認します。
 
 #### 例 2: 承認された MCP サーバーのみを許可する
 
@@ -6632,11 +6978,11 @@ GSA を使用して管理対象デバイス上の MCP クライアントまた�
 
 1. MCP ポリシーで、既定のアクションとして **[ブロック**] を追加します。
 2. **[アクション]** が **[許可**] に設定されたルールを作成します。
-3. 一致条件で、 **サーバー URL** を許可される MCP サーバーの一覧に設定します。
-4. 前に説明したように、ポリシーをセキュリティ プロファイルにリンクし、条件付きアクセス ポリシーで適用します。
+3. 一致条件で、**サーバー URL** を許可された MCP サーバーの一覧に設定します。
+4. 前述のとおり、ポリシーをセキュリティ プロファイルに関連付け、条件付きアクセス ポリシーで適用します。
 5. グローバル セキュア アクセス クライアントがインストールされているマネージド デバイスで、MCP クライアントまたはエージェントを使用してサーバーに接続します。
-6. 指定したサーバーへの接続のみが許可されていることを確認します。 他のサーバーへの接続がブロックされます。
-7. ブロックを確認するには、**グローバルセキュリティで保護されたアクセス**&gt;**Monitor**&gt;**Traffic ログ**と **Generative AI 分析情報**の MCP アクティビティを確認します。
+6. 指定したサーバーへの接続のみが許可されていることを確認します。 その他のいかなるサーバーへの接続もブロックされます。
+7. ブロックを確認するには、**グローバル セキュア アクセス**&gt;**Monitor**&gt;**Traffic logs** と **AI 分析情報** の MCP アクティビティを確認します。
 
 ### 監視およびログ記録
 
@@ -6647,7 +6993,7 @@ GSA を使用して管理対象デバイス上の MCP クライアントまた�
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
 2. **グローバル セキュア アクセス**&gt;**モニター**&gt;**トラフィックログ**に移動します。
 
-#### Generative AI 分析情報 での MCP アクティビティの確認
+#### AI 分析情報 での MCP アクティビティの確認
 
 MCP セッション、ツール呼び出し、および検出されたサーバーを確認するには:
 
@@ -6659,8 +7005,8 @@ MCP セッション、ツール呼び出し、および検出されたサーバ�
 
 ### 既知の制限
 
-- MCP ファイアウォールは、ストリーミング可能な HTTP および Server-Sent イベント トランスポート経由でのみ MCP トラフィックを検査します。 stdio またはその他の非 HTTP トランスポート経由の MCP トラフィックはサポートされていません。
-- **リモート** MCP サーバーのみが検査されます。 デバイスで実行されているローカル MCP サーバーは、グローバル セキュリティで保護されたアクセスには表示されません。
+- MCP ファイアウォールは、ストリーミング対応 HTTP と Server-Sent Events トランスポート経由の MCP トラフィックのみを検査します。 stdio またはその他の非 HTTP トランスポート経由の MCP トラフィックはサポートされていません。
+- **リモート**MCPサーバーのみ検査されます。 デバイス上で実行されるローカル MCP サーバーは、Global Secure Access からは認識されません。
 - JSON-RPC バッチは検査されません。
 - 特定のツール、リソース、またはプロンプトが MCP サーバー プリミティブの下で構成されている場合、これらの詳細は、後続のルールの取得時に UI にレンダリングされません。 詳細は、代わりに Microsoft Graph API を使用して確認できます。
 <!-- /MSL-PAGE -->
@@ -6671,8 +7017,6 @@ MCP セッション、ツール呼び出し、および検出されたサーバ�
 ## グローバル セキュア アクセス アプリケーションを使用してアプリごとのアクセスを構成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-per-app-access
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-04-29
 - Summary: Microsoft Entra Private Access 用の Global Secure Access アプリケーションを使用して、プライベートな内部リソースへのアプリごとのアクセスを構成する方法について説明します。
 
 ### 概要
@@ -6873,7 +7217,7 @@ Global Secure Access クライアントを使用して、Global Secure Access �
 
 アプリごとのアクセスに対する条件付きアクセス ポリシーは、アプリごとにアプリケーション レベルで構成されます。 条件付きアクセス ポリシーは、アプリケーションに対して次の 2 つの場所から作成して適用できます。
 
-- **Global Secure Access**&gt;** アプリケーション**&gt;**エンタープライズ アプリケーション**に進みます。 アプリケーションを選択し、サイド メニューから **[条件付きアクセス]** を選択します。
+- **Global Secure Access**&gt; **アプリケーション**&gt;**エンタープライズ アプリケーション**に進みます。 アプリケーションを選択し、サイド メニューから **[条件付きアクセス]** を選択します。
 - **Microsoft Entra ID**&gt;**Conditional Access**&gt;**Policies** に移動します。 **[新しいポリシーの作成]** を選択します。
 
 詳細については、「[条件付きアクセス ポリシーをプライベート アクセス アプリに適用する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-target-resource-private-access-apps)」を参照してください。
@@ -6909,8 +7253,6 @@ Global Secure Access クライアントを使用して、Global Secure Access �
 ## Global Secure Access のクイック アクセスを構成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-quick-access
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-03-25
 - Summary: クイック アクセス アプリを使用して、Microsoft Entra Private Access でセキュリティで保護する内部リソースを指定する方法について説明します。
 
 ### 概要
@@ -7077,8 +7419,6 @@ Global Secure Access を使用すると、プライベート リソースの特�
 ## Microsoft Entra Private Access の毎回サインインを構成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-sign-in-every-time
-- Service: global-secure-access
-- Article date: 2026-11-30
 - Summary: 1 つの条件付きアクセス ポリシーと強制適用されるパイロットを使用して、選択した Microsoft Entra Private Access アプリに対して毎回サインインを構成、テスト、デプロイします。
 
 管理者は、Microsoft Entra Private Access の毎回サインイン (プレビュー) を使用して、選択した機密性の高いプライベート アプリケーションに対して再認証を要求できます。 アプリケーションを選択し、1 つの条件付きアクセス ポリシーを構成し、パイロット グループで適用をテストし、展開を拡大します。
@@ -7151,7 +7491,7 @@ Office 365 アプリケーションに対して、またはすべてのリソー
 
 Important
 
-Global Secure Access のプライベート アプリケーションに対して、**毎回厳格 (プレビュー)** を選択します。 **毎回の厳格な (プレビュー)** 制御は、Global Secure Access での 5 分ごとの適用をサポートします。 **[毎回**] オプションは、アクセス トークンの有効期限が切れた場合にのみ機能します。つまり、アクセス トークンの有効期限が切れると、ユーザーは 60 分から 90 分ごとに 1 回だけ再認証されます。
+グローバル セキュア アクセスのプライベート アプリケーションについては、**毎回厳格 (プレビュー)**を選択します。 **毎回厳格 (プレビュー)** のコントロールは、Global Secure Access における 5 分間の適用ルールをサポートしています。 **[毎回**] オプションは、アクセス トークンの有効期限が切れた場合にのみ機能します。つまり、アクセス トークンの有効期限が切れると、ユーザーは 60 分から 90 分ごとに 1 回だけ再認証されます。
 
 ### 強制パイロットでテストする
 
@@ -7192,8 +7532,6 @@ Global Secure Access のプライベート アプリケーションに対して�
 ## グローバル セキュア アクセスの脅威インテリジェンスを設定する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-threat-intelligence
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-04-18
 - Summary: Microsoft Entra Internet Accessで脅威インテリジェンスを構成する方法について説明します。
 
 ### 概要
@@ -7204,20 +7542,16 @@ Global Secure Access のプライベート アプリケーションに対して�
 
 ### [前提条件]
 
-- 管理者が **グローバル セキュア アクセス**機能を操作する場合、実行しているタスクに応じて、次のロールが１つ以上割り当てられている必要があります。
+- 管理者が **グローバル セキュア アクセス** 機能を操作する場合、実行しているタスクに応じて、次のロールが１つ以上割り当てられている必要があります。
+
     - [グローバルセキュアアクセス管理者ロール](https://learn.microsoft.com/ja-jp/azure/active-directory/roles/permissions-reference)は、グローバルセキュアアクセス機能を管理する役割です。
     - 条件付きアクセス ポリシーを作成して操作する[条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/azure/active-directory/roles/permissions-reference#conditional-access-administrator)。
 - [グローバル セキュア アクセスの入門ガイドを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/quickstart-access-admin-center)完了します。
-- エンド ユーザー デバイス[にグローバル セキュア アクセス クライアントをインストール](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client)します。
+- エンドユーザー デバイスに[Global Secure Access クライアントをインストール](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client)します。
 - ネットワーク トラフィックをトンネリングするには、HTTPS (セキュリティで保護された DNS) 経由のドメイン ネーム システム (DNS) を無効にする必要があります。 トラフィック転送プロファイルの完全修飾ドメイン名 (FQDN) の規則を使用します。 詳細については、「 [DoH をサポートするように DNS クライアントを構成する](https://learn.microsoft.com/ja-jp/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh)」を参照してください。
 - Chrome とMicrosoft Edgeで組み込みの DNS クライアントを無効にします。
 - IPv6 トラフィックはクライアントによって取得されないため、ネットワークに直接転送されます。 関連するすべてのトラフィックをトンネリングできるようにするには、ネットワーク アダプターのプロパティを [IPv4 優先](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#ipv4-preferred)に設定します。
-- ユーザー データグラム プロトコル (UDP) トラフィック (QUIC) はサポートされていません。 ほとんどの Web サイトでは、QUIC を確立できない場合の伝送制御プロトコル (TCP) へのフォールバックがサポートされています。 ユーザー エクスペリエンスを向上させるために、送信 UDP 443 をブロックする Windows ファイアウォール規則をデプロイできます。
-
-```powershell
-New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block -Protocol UDP -RemotePort 443
-```
-
+- QUIC トラフィックが HTTP 検査をバイパスしないようにするには、クラウド ファイアウォールで捕捉してブロックします。 フォールバックをサポートする HTTP アプリケーションでは、TCP 経由で HTTP/2 または HTTP/1.1 を使用できます。フォールバックのないアプリケーションでは、接続が失われる可能性があります。 また、クライアントの既知の問題により、トラフィックが許可されている場合でも、一部のプラットフォームで QUIC の障害が発生する可能性がありますが、検査を適用するためにこれらの障害に依存しないでください。 構成と検証の手順については、 [UDP ポート 443 での QUIC トラフィックの制御に関する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443)ページを参照してください。
 - (省略可能)HTTPS トラフィックに対して URL インジケーターを評価するために、 [トランスポート層セキュリティ (TLS) 検査を構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-transport-layer-security) します。
 
 ### 大まかな手順
@@ -7226,7 +7560,7 @@ New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block 
 
 1. インターネット トラフィック転送を有効にします。
 2. 脅威インテリジェンス ポリシーを作成します。
-3. 許可リストを構成します (省略可能)。
+3. 許可リストを設定する (省略可能)。
 4. セキュリティ プロファイルを作成します。
 5. セキュリティ プロファイルを条件付きアクセス ポリシーにリンクします。
 
@@ -7316,7 +7650,7 @@ Important
 4. 許可リストをテストするには、脅威インテリジェンス ポリシーで、サイトへのアクセスを許可するルールを作成します。 2 分以内にアクセスできるようになります。 (ブラウザーのキャッシュをクリアする必要がある場合があります)。
 5. 既知の脅威インジケーターに対して、残りの脅威フィードを評価します。
 
-[Image: 暗号化されていない HTTP トラフィックまたは TLS 検査済み HTTP トラフィックのプレーンテキスト ブラウザー エラーを示すスクリーンショット。]
+[Image: 暗号化されていない HTTP トラフィックまたは TLS インスペクションされた HTTP トラフィックのプレーンテキスト ブラウザー エラーを示すスクリーンショット。]
 
 注意事項
 
@@ -7329,8 +7663,6 @@ Important
 ## グローバル セキュア アクセス Web コンテンツ フィルタリングを構成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-web-content-filtering
-- Service: global-secure-access / entra-internet-access
-- Article date: 2026-09-16
 - Summary: Web サイトのカテゴリ、URL、FQDN に基づいてインターネット アクセスを制御します。 セキュリティ プロファイルと条件付きアクセスを使用して、詳細なユーザー対応フィルター ポリシーを構成します。
 
 ### 概要
@@ -7344,7 +7676,7 @@ Web フィルター機能では、現在、ユーザーとコンテキストに�
 Web コンテンツ のフィルター処理では、トラフィックに対応したポリシーの適用を有効にする 2 つのオプションのルール条件もサポートされています。
 
 - **ソース トラフィックの種類のフィルター処理**: 特定のトラフィックの種類 (エージェントまたはユーザー) にルールをスコープします。
-- **HTTP メソッド要求のフィルター処理**: GET、POST、PUT、PATCH、DELETE などの特定の HTTP メソッドをブロックまたは許可します。
+- **HTTP メソッド リクエスト フィルタリング**: GET、POST、PUT、PATCH、DELETE などの特定の HTTP メソッドをブロックまたは許可します。
 
 ヒント
 
@@ -7357,11 +7689,11 @@ Web コンテンツ のフィルター処理では、トラフィックに対応
     - [グローバル セキュアアクセス管理者ロール](https://learn.microsoft.com/ja-jp/azure/active-directory/roles/permissions-reference)でグローバル セキュアアクセス機能を管理する。
     - [条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/azure/active-directory/roles/permissions-reference#conditional-access-administrator)を作成して操作するための条件付きアクセス管理者。
 - [グローバル セキュア アクセスのクイックスタート](https://learn.microsoft.com/ja-jp/entra/global-secure-access/quickstart-access-admin-center) ガイドを完了します。
-- エンド ユーザー デバイス[にグローバル セキュア アクセス クライアントをインストール](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client)します。
+- エンドユーザー デバイスに[Global Secure Access クライアントをインストール](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client)します。
 - ネットワーク トラフィックをトンネルするには、HTTPS 経由のドメイン ネーム システム (DNS) (Secure DNS) を無効にする必要があります。 トラフィック転送プロファイルで完全修飾ドメイン名 (FQDN) の規則を使用します。 詳細については、「 [DoH をサポートするように DNS クライアントを構成する](https://learn.microsoft.com/ja-jp/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh)」を参照してください。
 - Chrome とMicrosoft Edgeで組み込みの DNS クライアントを無効にします。
 - IPv6 トラフィックはクライアントによって取得されないため、ネットワークに直接転送されます。 関連するすべてのトラフィックをトンネリングできるようにするには、ネットワーク アダプターのプロパティを [IPv4 優先](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check#ipv4-preferred)に設定します。
-- ユーザー データグラム プロトコル (UDP) トラフィック (つまり QUIC) は、インターネット アクセスの現在のプレビューではサポートされていません。 ほとんどの Web サイトでは、QUIC を確立できないときの伝送制御プロトコル (TCP) へのフォールバックがサポートされています。 ユーザー エクスペリエンスを向上させるために、送信 UDP 443 をブロックする Windows ファイアウォール規則 (`New-NetFirewallRule -DisplayName "Block QUIC" -Direction Outbound -Action Block -Protocol UDP -RemotePort 443`) を展開できます。
+- QUIC トラフィックが HTTP 検査をバイパスしないようにするには、クラウド ファイアウォールで検出してブロックします。 フォールバックをサポートする HTTP アプリケーションでは、TCP 経由で HTTP/2 または HTTP/1.1 を使用できます。フォールバックのないアプリケーションでは、接続が失われる可能性があります。 また、クライアントの既知の問題により、トラフィックが許可されている場合でも、一部のプラットフォームで QUIC の障害が発生する可能性がありますが、検査の実施を担保するためにこれらの障害を利用しないでください。 構成と検証の手順については、 [UDP ポート 443 での QUIC トラフィックの制御に関する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443)ページを参照してください。
 - HTTPS トラフィックにソース トラフィックの種類と HTTP メソッド要求規則を適用するには、TLS 検査を有効にします。 TLS 検査を使用しない場合は、サーバー名表示 (SNI) ベースの Web コンテンツ フィルター規則のみが適用されます。
 - ソース トラフィックの種類のフィルター処理には、クライアントベースのグローバル セキュリティで保護されたアクセス接続が必要です。 リモート ネットワークでは、ソース トラフィックの種類の規則はサポートされていません。
 - Web コンテンツ フィルタリングの概念を確認します。 詳細については、 [Web コンテンツのフィルター処理に関するページを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-internet-access)参照してください。
@@ -7371,7 +7703,7 @@ Web コンテンツ のフィルター処理では、トラフィックに対応
 Web コンテンツのフィルター処理を構成するには、いくつかの手順があります。 条件付きアクセス ポリシーを構成する必要がある場所を書き留めます。
 
 1. インターネット トラフィック転送を有効にします。
-2. Web コンテンツ フィルター ポリシーを作成します。
+2. ウェブコンテンツのフィルタリング ポリシーを作成します。
 3. セキュリティ プロファイルを作成します。
 4. セキュリティ プロファイルを条件付きアクセス ポリシーにリンクします。
 5. トラフィック転送プロファイルにユーザーまたはグループを割り当てます。
@@ -7420,6 +7752,8 @@ Web コンテンツのフィルター処理を構成するには、いくつか�
 注意
 
 要求が AI エージェントから発信されていない場合、トラフィックは **ユーザー**として分類されます。 このトラフィックを照合するには、ルール内の **ユーザー** を明示的に対象とします。
+
+すべてのエージェント トラフィックではなく、特定のローカル エージェントの種類をターゲットにするには、 [V2 Web フィルタリング 規則でソースを構成します](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-web-filtering#add-rules-to-a-policy)。
 
 #### 例: AI エージェントによるソーシャル ネットワーキング サイトへのアクセスをブロックする
 
@@ -7482,9 +7816,9 @@ AI エージェントがエンタープライズ リソースに対して書き�
 
 ポリシーの評価は、既存の Web コンテンツ フィルタリング ポリシー フレームワークの順序付け規則と優先順位ルールに従います。
 
-- **同じ属性 (**OR ロジック) 内。 選択した値と一致すると、条件がトリガーされます。
+- **同じ属性内**: ORロジック。 選択した値と一致すると、条件がトリガーされます。
 - **属性間**: AND ロジック。 すべての構成済み条件が一致する必要があります。
-- **競合するアクション**: 複数のポリシーが競合するアクションと一致する場合、最も制限の厳しいアクションが優先されます (許可を超えるブロック)。
+- **競合するアクション**: 複数のポリシーのアクションが競合する場合、最も制限の厳しいアクションが優先されます (許可よりブロックが優先)。
 
 ### セキュリティ プロファイルを作成する
 
@@ -7547,7 +7881,7 @@ Important
 
 ベースライン セキュリティ プロファイルは、クライアント ベースのネットワーク トラフィックとリモート ネットワーク トラフィックの両方を含め、グローバル セキュア アクセス経由でルーティングされるすべてのトラフィックに適用されます。 ベースライン プロファイルでは既定でポリシーが適用されるため、リモート ネットワーク トラフィックに条件付きアクセス ポリシーの構成は必要ありません。
 
-## [マイクロソフト グラフ API](#tab/microsoft-graph-api)
+## [Microsoft Graph API](#tab/microsoft-graph-api)
 また、Microsoft Graphネットワーク アクセス API を使用して、ベースライン プロファイルをプログラムで構成することもできます。 完全なチュートリアルについては、Microsoft Graph API を使用した [Configure Microsoft Entra Internet Access](https://learn.microsoft.com/ja-jp/graph/tutorial-entra-internet-access)を参照してください。
 
 1. Web ブラウザーを開き、 で https://aka.ms/geに移動します。
@@ -7663,12 +7997,181 @@ Web コンテンツのフィルター処理に関連するグローバル セキ
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-create-device-access-profile"} -->
+## デバイス アクセス プロファイルの作成 - Microsoft Entra Private Access - Global Secure Access
+
+- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-device-access-profile
+- Summary: ユーザーがサインインする前に Windows デバイスがプライベート リソースに到達できるように、Microsoft Entra プライベート アクセスのデバイス アクセス プロファイルを作成する方法について説明します。
+
+Microsoft グローバル セキュア アクセスで、Microsoft Entra プライベート アクセスのデバイス アクセス トラフィック転送プロファイルを作成します。 Windowsデバイスでは、ユーザーがサインインする前にプロファイルを使用してプライベート リソースに接続します。
+
+このプロファイルを使用して、ドメイン コントローラー、ネットワーク タイム プロトコル (NTP) サービス、Microsoft Configuration Manager、Windows Server Update Services (WSUS) にアクセスします。 デバイスは、起動時およびWindowsサインイン画面からこれらのリソースにアクセスできます。
+
+このガイドは、IT 管理者がアプリケーションを有効にし、プロファイルを作成して割り当て、接続を確認するのに役立ちます。 開始する前に、クライアント、デバイス、ロールの前提条件を確認します。 デバイス アクセスはプレビュー段階であり、Windows とプライベート アクセスのトラフィックのみをサポートしています。
+
+### Prerequisites
+
+- グローバル セキュリティで保護されたアクセスにオンボードされた Microsoft Entra テナント。
+- Microsoft Entra 参加済みまたは Microsoft Entra ハイブリッド参加済みの Windows デバイス。
+- デバイスにインストールされている、デバイス アクセスと互換性のある [グローバル セキュア アクセス クライアント](https://aka.ms/GlobalSecureAccess-DeviceAccessClient)。 Microsoft Intune またはその他のモバイル デバイス管理 (MDM) ソリューションを使用して、クライアントを展開できます。 インストール中にユーザーがサインインしている必要はありません。
+- リソースをホストするプライベート ネットワーク用にデプロイされた[プライベート ネットワーク コネクタ](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors)。
+- デバイスが到達する必要があるプライベート アプリケーションごとに定義されたアプリケーション セグメント。
+- トラフィック転送プロファイルとプライベート アプリケーションを管理するための、[グローバル セキュア アクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator) ロールと [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) ロール、ままたは同等のアクセス許可。
+
+Device Access では、ドメイン参加シナリオはサポートされていません。 開始する前に、デバイスが Microsoft Entra 参加済みまたは Microsoft Entra ハイブリッド参加済みである必要があります。
+
+Active Directory Domain Servicesシナリオの場合は、次の項目も構成します。
+
+- プライベート DNSを有効にし、オンプレミスの Active Directory ドメインの DNS サフィックスを追加します。 Windowsでは、サフィックスを使用してドメイン コントローラーを検索します。
+- ドメイン コントローラーを個別のプライベート アプリケーションとして発行します。 関連する構成ガイダンスについては、「 [プライベート アクセス用に Kerberos シングル サインオンを構成する」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-kerberos-sso)を参照してください。
+- プライベート DNS定義がクイック アクセスの一部である場合は、クイック アクセス アプリケーションでデバイス アクセスを有効にし、デバイス アクセス プロファイルにクイック アクセスを含めます。 この構成では、クイック アクセスはプライベート DNS定義を提供しますが、他のリソースはデバイス トンネルに発行しません。
+
+### Device Access のプライベート アプリケーションを有効にする
+
+プライベート アプリケーションでは、既定ではデバイス アクセスは許可されません。 ユーザーがサインインする前にデバイスがアクセスする必要がある各アプリケーションで、その設定を有効にします。
+
+1. 必要なロールを使用して[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **[グローバル セキュア アクセス]**&gt;**[アプリケーション]**&gt;**[エンタープライズ アプリケーション]** に移動します。
+3. プライベート アプリケーションを選択します。
+4. アプリケーションのネットワーク アクセス プロパティを開きます。
+5. **[グローバル セキュア アクセスでデバイス アクセスを有効にする]** を選択し、変更を保存します。
+
+    [Image: [グローバル セキュア アクセスでデバイス アクセスを有効にする] が選択されたネットワーク アクセス プロパティのスクリーンショット。]
+6. ドメイン コントローラー、Configuration Manager、WSUS、オンプレミス ID サービスなど、必要なアプリケーションごとにこれらの手順を繰り返します。
+
+サインインしているユーザーなしでデバイスに必要なプライベート アプリケーションのみを有効にします。 アプリケーションを制限すると、デバイス トンネルを介して使用可能なリソースが減ります。
+
+### デバイス アクセス プロファイルを作成する
+
+デバイス アクセス転送プロファイルは、ユーザー コンテキスト トラフィック転送プロファイルとは別です。 割り当ては、ユーザーではなくデバイスに基づいています。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**グローバル セキュア アクセス**&gt;**Connect**&gt;**Traffic 転送**に移動します。
+2. [ **デバイス アクセス プロファイル** ] タブを選択します。
+3. **[デバイス アクセス プロファイルの作成]**&gt;**[プライベート デバイス アクセス プロファイル]** の順に選択します。
+
+    [Image: [デバイス アクセス プロファイルの作成] メニューが表示された [デバイス アクセス プロファイル] タブのスクリーンショット。]
+4. **[基本]** タブで次の設定を構成します。
+
+    | Setting | Description |
+    | --- | --- |
+    | **プロファイル名** | プロファイルにわかりやすい名前を付けます。 |
+    | **Description** | 必要に応じて、プロファイルの対象となるデバイスとリソースについて説明します。 |
+    | **プライオリティ** | 評価の優先順位を設定します。 デバイス アクセス プロファイルには、ユーザー コンテキスト プロファイルに依存しない優先順位があります。 |
+    | **状態** | **[有効]** を選択するか、プロファイルを適用せずにステージングするには **[無効]** を選択します。 |
+
+    トラフィック転送の種類は **プライベート アクセス** に設定されており、変更することはできません。
+
+    [Image: 名前、説明、優先度、および状態の設定を含む Device Access プロファイルの基本のスクリーンショット。]
+5. [ **次へ**] を選択し、設定を確認して、[ **作成**] を選択します。
+
+### 取得ルールを追加する
+
+取得規則は、デバイス アクセス トンネルを介してデバイスが到達できるプライベート アプリケーションを決定します。
+
+1. デバイス アクセス転送プロファイルを開きます。
+2. [ **取得ルール] を選択します**。
+3. 構成でプライベート DNS定義にクイック アクセスを使用する場合は、クイック アクセス アプリケーションでデバイス アクセスが有効になっていることを確認し、[**プライベート DNSを含める**] をオンにします。
+
+    クイック アクセスのプライベート DNS定義のみが使用されます。 クイック アクセスで構成されたアプリケーション セグメントは、デバイス アクセスには追加されません。
+4. [ **アプリケーションの追加] を選択します**。
+5. プロファイルでカバーするプライベート アプリケーションを選択し、ルールを保存します。
+
+    アプリケーション ピッカーには、デバイス アクセスが有効になっているプライベート アプリケーションのみが表示されます。
+
+    [Image: クイック アクセスが有効でドメイン コントローラー アプリケーションが選択されている取得ルールのスクリーンショット。]
+
+### プロファイルをデバイスに割り当てる
+
+デバイス アクセス転送プロファイルには、デバイスの割り当てとWindows プラットフォームの割り当ての両方が必要です。
+
+1. デバイス アクセス転送プロファイルで、**[割り当て]** を選択します。
+2. **[デバイスの割り当て]** の横にある **[表示]** を選択します。
+3. 次のいずれかの割り当てスコープを選択します。
+
+    - **デバイスなし**: プロファイルをデバイスに適用せずにステージングします。
+    - **すべてのデバイス**: テナント内のすべての対象となるWindows デバイスにプロファイルを適用します。
+    - **選択したデバイス**: プロファイルを選択したデバイス、またはデバイスを含むグループに適用します。
+
+    [Image: [選択したデバイス] が選択された [デバイスの割り当て] ウィンドウのスクリーンショット。]
+4. デバイスの割り当てを保存します。
+5. **[デバイス プラットフォームの割り当て**] の横にある **[表示**] を選択し、**Windows**を選択して、プラットフォームの割り当てを保存します。
+
+    [Image: デバイスとWindowsプラットフォームの割り当てを示す [割り当て] ページのスクリーンショット。]
+
+段階的なロールアウトの場合は、まずデバイスのパイロット グループにプロファイルを割り当てます。 たとえば、Windows サインイン中にドメイン コントローラーへの接続が必要な Microsoft Entra ハイブリッド参加済みデバイスのみを対象にします。
+
+### デバイス アクセスの確認
+
+構成が反映されるまで数分待ってから、ターゲット デバイスでプロファイルとサインイン前のシナリオを確認します。
+
+1. 割り当てられたWindowsデバイスで、**Global Secure Access client**を開きます。
+2. **[高度な診断] を**開きます。
+3. **[転送プロファイル]**&gt;**[デバイス]** の順に選択します。
+4. 想定されるプライベート 事前サインイン規則、プライベート DNS定義、プライベート ネットワーク定義が存在することを確認します。
+
+    [Image: [デバイス] タブとプライベートのサインイン前ルールを示す [高度な診断] のスクリーンショット。]
+5. デバイスを再起動し、Windows サインイン画面のままにします。
+6. Device Access プロファイルに含まれるプライベート リソースへのアクセスをテストします。 たとえば、資格情報がデバイスにキャッシュされていないアカウントでサインインします。
+7. ドメイン コントローラーのシナリオでは、サインインが成功し、グループ ポリシーが適用されていることを確認します。 **イベント ビューアー** の **アプリケーションとサービス ログ**&gt;**Microsoft**&gt;**Windows**&gt;**GroupPolicy**&gt;**操作** でグループ ポリシー イベントを確認します。
+
+    [Image: GroupPolicy 操作ログが選択されているイベント ビューアーのスクリーンショット。]
+
+### デバイス アクセスの監視
+
+監査ログ、トラフィック ログ、クライアント診断を使用して、デバイス コンテキストを使用する接続を監視します。
+
+1. 監査ログで、デバイス アクセス転送プロファイル、割り当ての変更、アプリケーションリストの変更、デバイス アクセス有効化の変更の作成と削除を確認します。
+2. トラフィック ログで、[**セキュリティ プリンシパルの種類**] を [**デバイス**] にフィルター処理し、[**セキュリティ プリンシパルの種類**] 列を確認します。
+
+    [Image: [セキュリティ プリンシパルの種類] 列に [デバイス] が表示されている、デバイス トラフィックにフィルター処理されたグローバル なセキュリティで保護されたアクセス トラフィック ログのスクリーンショット。]
+3. 高度な診断で、[ **トラフィック** ] タブを開き、トンネリングされた接続で **デバイス** コンテキストと **ユーザー** コンテキストのどちらを使用したかを特定します。
+
+    [Image: [コンテキスト] 列の [ユーザー] と [デバイス] の値を含む高度な診断トラフィック レコードのスクリーンショット。]
+
+デバイス コンテキストのクライアント ログは、イベント トレーシング for Windows (ETW) とイベント ビューアーに書き込まれ、標準のクライアント ログ 収集に含まれます。 詳細については、[Windows 用 Global Secure Access クライアントのトラブルシューティング: 高度な診断](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-advanced-diagnostics)を参照してください。
+
+### デバイスとユーザーのコンテキストを理解する
+
+デバイス アクセスは、次の状況でアクティブになります。
+
+- デバイスの再起動後、ユーザーがサインインする前。
+- ユーザーがサインアウトした後。
+- ユーザーセッションがロックされている間。
+- デバイスがスリープまたは休止状態から再開された後。
+
+デバイスが起動すると、Global Secure Access クライアント サービスは、Global Secure Access に対してデバイスを認証します。 クライアントは、デバイス アクセス転送プロファイルを受信し、そのプロファイル内のプライベート アプリケーションのデバイス トンネルを確立します。
+
+ユーザーがサインインし、ユーザー トンネルが確立されると、クライアントはユーザー コンテキストに切り替わります。 既存の接続はデバイス トンネル経由でドレインを実行し、新しい接続はユーザー トンネルを使用します。
+
+ユーザー コンテキストが使用できなくなった場合、クライアントはデバイス コンテキストに戻ります。
+
+デバイス アクセスでは、次のようなシナリオがサポートされます。
+
+- デバイスにキャッシュされていない資格情報を使用してサインインします。
+- 認証およびグループ ポリシー処理のためにドメイン コントローラーに到達します。
+- 起動時にオンプレミスのデバイス管理サービスに接続する。
+- ドメイン コントローラーへの接続が必要な場合に、期限切れのパスワードを変更する。
+
+インターネット アクセスとMicrosoft 365 トラフィックは、デバイス コンテキストではトンネリングされません。 これらのトラフィック転送プロファイルを有効にした場合、ユーザーのサインイン後もトラフィックは引き続きユーザー コンテキストを使用します。
+
+### 紛失したデバイスやセキュリティ侵害されたデバイスへのアクセスの削除
+
+デバイスを紛失したり、デバイスが廃棄または侵害されたりした場合は、デバイス アクセス トンネルへのアクセスを削除します。
+
+デバイスを無効にするために必要な最小限のロールは [クラウド デバイス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-device-administrator) です。
+
+1. Microsoft Entra IDでデバイス オブジェクトを無効にします。
+2. デバイス アクセス トラフィック転送プロファイルに対するすべての割り当て対象からデバイスを削除します。
+
+デバイス オブジェクトを無効にすると、グローバル セキュア アクセス クライアントがデバイスをサービスに対して認証できなくなります。これにより、デバイス トンネルがブロックされます。 また、デバイスが他の Microsoft Entra アプリケーションに対して認証されないようにします。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-create-remote-network-cpe-behind-nat"} -->
 ## CPE が NAT の背後にあるときにリモート ネットワークを接続する方法 - グローバル セキュリティで保護されたアクセスMicrosoft Entra - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-remote-network-cpe-behind-nat
-- Service: global-secure-access
-- Article date: 2026-08-01
 - Summary: IKEv2 NAT トラバーサル (NAT-T) を使用して、顧客のオンプレミス機器がアップストリーム NAT ルーターの背後に配置されている場合は、グローバル セキュア アクセス リモート ネットワークを構成します。
 
 グローバル セキュア アクセス (GSA) リモート ネットワークは、ブランチ オフィスまたはサイトを、顧客のオンプレミス機器 (CPE) (サイトのルーターまたはファイアウォール) と最も近い GSA エンドポイントとの間の IPsec トンネル経由で、Microsoftの Security Service Edge に接続します。 GSA は **レスポンダー** モードで動作するため、CPE は常に接続を **開始します** 。
@@ -7830,7 +8333,7 @@ Note
 | 領域 | 設定 |
 | --- | --- |
 | **GSA のパブリック IP** | **アップストリーム ルーターのパブリック IP** (`203.0.113.10`)。 CPE のプライベート WAN IP は使用しないでください。 |
-| ** CPE でのNAT-T** | 有効 (自動検出)。 アップストリーム デバイスを介して検出が信頼できない場合は、NAT-T を強制します。 UDP 4500 をエンド ツー エンドで許可する必要があります。 |
+| **CPE でのNAT-T** | 有効 (自動検出)。 アップストリーム デバイスを介して検出が信頼できない場合は、NAT-T を強制します。 UDP 4500 をエンド ツー エンドで許可する必要があります。 |
 | **キープアライブと DPD** | アップストリーム ルータのトランスレーション エントリが開いたままになるように、NAT-T キープアライブとデッド ピア検出を有効にします (GSA は受信を再開できません)。 |
 | **Authentication** | 事前共有キーは GSA と正確に一致している必要があります。 IP ではなく、キー/IKE ID でピアを識別します。 |
 | **暗号化ポリシー** | フェーズ 1 とフェーズ 2 のアルゴリズムは、GCMAES を使用して GSA デバイス リンク (既定またはカスタム IKE ポリシー) と一致する必要があります。 |
@@ -7873,8 +8376,6 @@ Note
 ## カスタム IKE ポリシーを使ってリモートネットワークを作成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-remote-network-custom-ike-policy
-- Service: global-secure-access
-- Article date: 2026-03-23
 - Summary: Global Secure Access とルーターの間に双方向通信トンネルを設定する方法について説明します。
 
 IPSec トンネルは双方向の通信です。 この記事では、Microsoft Entra 管理センターと Microsoft Graph API で通信チャネルを設定する手順について説明します。 この通信の相手側の構成作業は、顧客のオンプレミス機器 (CPE) 上で行われます。
@@ -8005,8 +8506,6 @@ Content-Type: application/json
 ## Azure vWAN を使用してリモート ネットワーク接続をシミュレートする - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-remote-network-vwan
-- Service: global-secure-access
-- Article date: 2026-04-15
 - Summary: グローバル セキュリティで保護されたアクセスを使用して、AzureリソースとMicrosoft Entra リソースを構成し、Azure内のリソースに接続する仮想ワイド エリア ネットワークを作成します。
 
 この記事では、リモート仮想ワイド エリア ネットワーク (vWAN) を使用してリモート ネットワーク接続をシミュレートする方法について説明します。 Azure仮想ネットワーク ゲートウェイ (VNG) を使用してリモート ネットワーク接続をシミュレートするには、[Azure VNG](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-simulate-remote-network) を使用したリモート ネットワーク接続のシミュレーションに関するページを参照してください。
@@ -8442,8 +8941,6 @@ Azure仮想マシン (VM) をグローバル セキュリティで保護され�
 ## リモート ネットワークを作成する方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-remote-networks
-- Service: global-secure-access
-- Article date: 2026-04-15
 - Summary: グローバル セキュリティで保護されたアクセスのために、ブランチ オフィスなどのリモートの場所にリモート ネットワークを作成する方法について説明します。
 
 リモート ネットワークとは、インターネット接続を必要とするリモート拠点 (ブランチ オフィスなど) またはネットワークです。 リモート ネットワークを設定すると、リモート拠点にあるユーザーが Global Secure Access に接続されます。 リモート ネットワークを構成したら、トラフィック転送プロファイルを割り当てて企業ネットワーク トラフィックを管理できます。 Global Secure Access では、リモート ネットワーク接続が提供されるため、アウトバウンド トラフィックにネットワーク セキュリティ ポリシーを適用できます。
@@ -8481,7 +8978,7 @@ Azure仮想マシン (VM) をグローバル セキュリティで保護され�
 2. **接続性**: デバイス リンク (または IPsec トンネル) をリモート ネットワークに追加します。 この手順では、Microsoft Entra 管理センター にルーターの詳細を入力します。これにより、Microsoft に対して IKE ネゴシエーションがどこから発生するかが伝えられます。
 3. **トラフィック転送プロファイル**: トラフィック転送プロファイルをリモート ネットワークに関連付けます。これは、IPsec トンネル経由で取得されるトラフィックを指定します。 グローバル セキュリティで保護されたアクセスでは、BGP を介した動的ルーティングが使用されます。
 4. **CPE接続構成の表示**: Microsoft側のIPsecトンネルの詳細を取得します。 **Connectivity** ステップで、ルーターの詳細をMicrosoftに指定しました。 この手順では、接続構成のMicrosoft側を取得します。
-5. ** CPE を設定します**: 前の手順からMicrosoftの接続構成を取得し、ルーターまたは CPE の管理コンソールに入力します。 この手順は、Microsoft Entra 管理センターには含まれていません。
+5. **CPE を設定します**: 前の手順からMicrosoftの接続構成を取得し、ルーターまたは CPE の管理コンソールに入力します。 この手順は、Microsoft Entra 管理センターには含まれていません。
 
 ## [Microsoft Entra 管理センター](#tab/microsoft-entra-admin-center)
 リモート ネットワークは 3 つのタブで構成します。 各タブを順番に完了します。 各タブを完了したら、ページの上部から次のタブを選択するか、ページの下部にある **[次へ** ] ボタンを選択します。
@@ -8676,8 +9173,6 @@ Important
 ## Microsoft Entra Private Access トラフィック転送プロファイルを作成する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-traffic-forwarding-profile
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-09-20
 - Summary: グローバル セキュア アクセスでカスタムプライベート アクセス トラフィック転送プロファイルを作成して構成する方法について説明します。
 
 グローバル セキュリティで保護されたアクセスには、トラフィックの種類ごとに既定のトラフィック転送プロファイルが含まれています。 次のカスタム プライベート アクセス トラフィック転送プロファイルを作成できます。
@@ -8757,8 +9252,6 @@ Note
 ## Microsoft Entra Internet Accessで明示的な転送プロキシ用のカスタム プロキシ自動構成ファイルをホストする - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-custom-proxy-file-hosting
-- Service: global-secure-access
-- Article date: 2026-06-19
 - Summary: 独自のプロキシ自動構成 (PAC) ファイルをアップロードしてホストする方法について説明します
 
 Important
@@ -8850,8 +9343,6 @@ PAC ファイルが無効になっている場合、その PAC の URL で構成
 ## グローバルセキュリティで保護されたアクセスブロックページをカスタマイズする方法 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-customize-block-page
-- Service: global-secure-access
-- Article date: 2025-09-24
 - Summary: カスタム ブロック ページを使用して、組織固有のメッセージング インターネット アクセス ポリシーを表示すると、ユーザーは Web サイトにアクセスできなくなります。
 
 ### 概要
@@ -8901,8 +9392,6 @@ PAC ファイルが無効になっている場合、その PAC の URL で構成
 ## Microsoft Entra Private Access トラフィック転送プロファイルを削除する - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-delete-traffic-forwarding-profile
-- Service: global-secure-access / entra-private-access
-- Article date: 2026-09-20
 - Summary: グローバル セキュリティで保護されたアクセスでカスタムのプライベート アクセス トラフィック転送プロファイルを削除する方法について説明します。
 
 組織で取得ルールや割り当てが不要になった場合は、カスタムのプライベート アクセス トラフィック転送プロファイルを削除できます。
@@ -8939,8 +9428,6 @@ Important
 ## グローバル セキュア アクセス クライアントとの EDR とウイルス対策の共存 - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-edr-antivirus-coexistence
-- Service: global-secure-access
-- Article date: 2025-03-28
 - Summary: グローバル セキュア アクセス クライアントとのエンドポイント検出と応答とウイルス対策ソリューションの共存について説明します。
 
 グローバル セキュア アクセス クライアントと並べてMicrosoft Defender for Endpointなどのウイルス対策ソリューションを実行すると、システムのパフォーマンスに影響する可能性があります。 システムで [高い CPU 使用率またはパフォーマンスの問題](https://learn.microsoft.com/ja-jp/defender-endpoint/troubleshoot-performance-issues)が発生する場合は、ウイルス対策ソリューションから Global Secure Access クライアント プロセスを除外します。
@@ -8968,8 +9455,6 @@ Important
 ## Microsoft Entra プライベート アクセス用の Multi-Geo - Global Secure Access
 
 - Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-enable-multi-geo
-- Service: global-secure-access
-- Article date: 2025-08-18
 - Summary: Microsoft Entra Private Access で Multi-Geo 機能を有効にして、Microsoft Entra Clients から Microsoft Entra Apps へのトラフィック フローを最適化する方法について説明します。
 
 Multi-Geo 機能は、プライベート アクセスを通じて Microsoft Entra クライアントから Microsoft Entra アプリへのトラフィック フローを最適化するのに役立ちます。 この記事では、Microsoft Entra Private Access の複数地域機能を有効にする方法について説明します。
@@ -9009,739 +9494,4 @@ Microsoft Entra Private Access の複数地域機能を有効にするには、�
 - Multi-Geo コネクタは、クイック アクセスでは使用できません。 Multi-Geo では、プライベート エンタープライズ アプリのみがサポートされます。
 - 複数地域構成では、ドメイン ネーム システム (DNS) の機能をサポートしていません。
 - Multi-Geo では、Microsoft Entra 管理センターによる日本リージョンの選択はサポートされていません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-export-connector-logs"} -->
-## コネクタ ログを Log Analytics ワークスペースにエクスポートする - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-export-connector-logs
-- Service: global-secure-access
-- Article date: 2024-12-03
-- Summary: コネクタ ログを抽出し、それらのログを顧客の Azure サブスクリプションの Log Analytics ワークスペースに送信します。
-
-この記事では、顧客のネットワークにデプロイされているコネクタ マシンからプライベート ネットワーク コネクタ ログを抽出する方法について説明します。 抽出されたログは、顧客の Azure サブスクリプションの Log Analytics ワークスペースに送信できます。 これらのログの抽出は、Azure Arc とその拡張機能を使用して実行されます。 お客様は Azure 環境でログの制御と管理を維持するため、お客様はデータの完全な所有権とセキュリティを確保できます。
-
-### 前提 条件
-
-このプロセスの手順を完了するには、次の前提条件が満たされている必要があります。
-
-- アクティブな Azure サブスクリプション。
-- Azure Log Analytics に接続する Microsoft Entra プライベート ネットワーク コネクタを実行しているオンプレミスの Windows マシン。 詳細については、「[Microsoft Entra プライベート ネットワーク コネクタ](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connectors)について」を参照してください。
-- Azure portal でコマンドを移動して実行するためのアクセス。
-- オンプレミスとマルチクラウドのリソースを管理するための Microsoft Azure Arc アカウント。 詳細については、「[Azure Arc の概要](https://learn.microsoft.com/ja-jp/azure/azure-arc/overview)」を参照してください。
-
-### コネクタ ログの抽出
-
-コネクタ ログを抽出するには、コネクタ マシンで詳細ログを有効にしてから、ログを Log Analytics にストリーミングする必要があります。
-
-#### コネクタ マシンで詳細なログを有効にする
-
-詳細ログは、Entra Private Access に関する Microsoft Entra プライベート ネットワーク コネクタ側の問題をデバッグするときに役立ちます。 既定では、詳細ログはコネクタで有効になっていません。
-
-詳細ログを有効にするには、次の手順を実行します。
-
-1. `C:\Program Files\Microsoft Entra Private Network Connector`にあるコネクタのインストール ディレクトリを見つけます。
-2. で、の書き込みアクセス許可を持つフォルダーをローカルディレクトリに作成します。
-
-    書き込みアクセス許可を確認するには:
-
-    1. 作成したフォルダーを右クリックし、[プロパティ]クリックします。
-    2. **[セキュリティ]** タブに移動し、**[書き込み]** プロパティの **[許可]** がオンになっていることを確認します。 **[書き込み]** がオンになっていない場合、**[編集]** を選択します。
-    3. ポップアップ ウィンドウで、**[書き込み]** 行の **[許可]** をオンに、**[適用]** をクリックします。
-3. メモ帳やメモ帳++ などのテキスト エディター アプリケーションを右クリックし、[管理者として実行] **選択**。
-4. 編集するファイル `MicrosoftEntraPrivateNetworkConnector.exe.config` を開きます。
-5. 次のセクションから、`<system.diagnostics>` から `</system.diagnostics>` までのコードを選択し、`MicrosoftEntraPrivateNetworkConnector.exe.config` ファイルに追加します。
-
-```json
-
-<?xml version="1.0" encoding="utf-8" ?> 
-
-<configuration> 
-
-  <runtime> 
-
-     <gcServer enabled="true"/> 
-
-  </runtime> 
-
-  <appSettings> 
-
-    <add key="TraceFilename" value="MicrosoftEntraPrivateNetworkConnector.log" /> 
-
-  </appSettings> 
-
-<system.diagnostics> 
-
-  <trace autoflush="true" indentsize="4"> 
-
-    <listeners> 
-
-      <add name="consoleListener" type="System.Diagnostics.ConsoleTraceListener" /> 
-
-      <add name="textWriterListener" type="System.Diagnostics.TextWriterTraceListener" initializeData="C:\logs\connector_logs.log" /> 
-
-      <remove name="Default" /> 
-
-    </listeners> 
-
-  </trace> 
-
-</system.diagnostics> 
-
-</configuration>
-
-```
-
-次に、上記の変更を有効にするには、コネクタ サービスを停止して開始する必要があります。
-
-1. タスク バーの検索ボックスに「**Services**」と入力し、**Services**に移動します。
-2. サービスの一覧から Microsoft Entra Private Network Connector サービス を探して選択します。
-3. エージェント サービスの **[停止]** を選択し、エージェント サービスの **[開始]** をもう一度選択します。 この時点で、C:\logs\ フォルダーに `connector_logs.log` というラベルが付いたテキスト ファイルが表示されます。
-
-手記
-
-詳細ログが有効になっていない場合、既定のログ ファイルの場所は `C:\Users\<user>\AppData\Local\Temp`に格納されます。 詳細ログが有効になっている場合、ログ ファイルは `C:\logs\connector_logs.log`に格納されます。 詳細ログは、手順 4 で指定した行を追加または削除すると、有効化または無効にすることができます。 ログ記録の変更を有効にするには、サービス エージェントを毎回再起動する必要があります。
-
-#### オンプレミス コンピューターで Azure Arc を設定する
-
-1. オンプレミス コンピューターに対して Azure Arc を有効にするスクリプトを取得します。
-    1. [Azure portal](https://portal.azure.com/) にアクセスします。
-    2. 検索バーで **Azure Arc** を検索します。
-    3. **Azure Arc リソースの &gt; Machines**に移動します。
-    4. [**追加/作成] &gt; [マシンの追加]** の順にクリックします。
-    5. 単一のサーバーを追加し、&gt; をクリックします。
-    6. 情報を入力し、[スクリプトのダウンロードと実行 ] をクリックします。
-2. オンプレミスのコネクタ マシンに Azure Arc エージェントをインストールします。
-    1. Azure Portal から Azure Arc エージェントセットアップ スクリプトをダウンロードします。
-    2. タスク バーの検索ボックス **Windows PowerShell ISE** を検索します。 アプリケーションを右クリックし、[管理者として実行]クリックします。 PowerShell から、`OnboardingScript.ps1`というラベルの付いたダウンロードしたファイルを開きます。
-    3. スクリプトを実行します。 実行ポリシーをバイパスする必要がある場合は、次のコマンドを実行してください: `powershell -ExecutionPolicy Bypass - File "FilePath"`
-    4. ポップアップ ウィンドウにログインし、Azure アカウントの資格情報を使用して認証します。 次のメッセージが画面に返されます: `Authentication complete. You can return to the application. Feel free to close this browser tab.`
-
-#### データ収集エンドポイント (DCE) を設定する
-
-1. [Azure portal](https://portal.azure.com/) にアクセスします。
-2. 検索バーで、**データ収集エンドポイント**を検索します。
-3. **[作成]** をクリックします。
-4. DCE の名前とリージョンを指定します。
-5. **[確認と作成]**、**[作成]** の順にクリックします。
-
-#### Log Analytics ワークスペースを設定する
-
-1. [Azure portal](https://portal.azure.com/) にアクセスします。
-2. データ収集エンドポイントを作成する
-3. Log Analytics ワークスペースを作成します。
-    1. 検索バーに「**Log Analytics**」を入力し、「**Log Analytics ワークスペース**」を選択します。
-    2. **[作成]** をクリックします。
-    3. 必要な詳細を入力します。
-        - **サブスクリプション**: サブスクリプションを選択します。
-        - **リソース グループ**: 既存のリソース グループを選択するか、新しいリソース グループを作成します。
-        - **名前**: Log Analytics ワークスペースの一意の名前を指定します。
-        - **リージョン**: オンプレミス コンピューターに最も近いリージョンを選択します。
-    4. **[確認と作成]**、**[作成]** の順にクリックします。
-4. 新しいワークスペースの下にテーブルを作成します。
-    1. 作成したワークスペース名を選択します。
-    2. **ワークスペース**&gt; \*\* **設定**&gt;**Tables** に移動します。
-    3. [ **+ 作成**&gt;**新しいカスタム ログ (直接取り込み)** をクリックします。
-    4. 必要な詳細を入力します。
-        - **テーブル名**: テーブル名を指定します。
-        - **説明**: テーブルの説明 (省略可能) を指定します。
-        - **テーブル プラン**: 適切なテーブル プランを選択します。
-        - **データ収集ルール**: 既存の DCR がない場合は、[新しいデータ収集規則の作成] をクリックします。
-            - **サブスクリプション**: サブスクリプションを選択します。
-            - **リソース グループ**: 既存のリソース グループを選択するか、新しいリソース グループを作成します。
-            - **リージョン**: リージョンを選択します。
-            - **名前**: DCR の一意の名前を指定します。
-        - **データ収集エンドポイント**: 上記で作成したデータ収集エンドポイントを選択します。
-        - **スキーマと変換**: json 形式のサンプル ログ ファイルをアップロードします。 仮想マシン上のログ ファイルを見て、サンプル json に変換します。 たとえば、以下のコンテンツを含む sample.json を作成してアップロードします。
-        - **作成**: テーブルの確認と作成
-
-```json
-		[			{				"RawData": "MicrosoftEntraPrivateNetworkConnectorService.exe Information: 0 : Main was called"			},			{				"RawData": "MicrosoftEntraPrivateNetworkConnectorService.exe Warning: 0 : TraceMaxMessages must be an integer value and minimum of '50000'"			},			{				"RawData": "MicrosoftEntraPrivateNetworkConnectorService.exe Information: 0 : Tracing to text file: 'Error'"			}		] 
-
-```
-
-#### データ収集規則 (DCR) を設定する
-
-1. [Azure portal](https://portal.azure.com/) にアクセスします。
-2. 検索バーで、**データ収集規則**を検索します。
-3. テーブルの作成の一部として作成した DCR を選択します。
-4. [設定: リソース] に移動します
-    1. **[リソースの追加]** をクリックします。
-    2. サブスクリプションを開きます。
-    3. 一覧からリソース グループを選択します。
-    4. [適用] をクリックします。 リソースに VM 名の一覧が表示されます。
-5. [設定: データ ソース] に移動する
-    1. [**データソースの追加]** をクリックします。
-    2. [データ ソースの種類] で、[**カスタム テキスト ログ**] を選択します。
-    3. オンプレミスの Windows マシン上のログへのパスを指定します (例: C:\logs\ connector\_logs.log)。
-    4. Log Analytics ワークスペースで作成したテーブル名を入力します。 テーブル名を取得するには、新しいタブを開き、Azure portal に移動し、**Log Analytics ワークスペース**を検索します。 作成したテーブルを選択します。 **設定** をクリックし、テーブルを開きます。 **カスタム テーブル (クラシック)**の名前を見つけます。
-    5. **レコード区切り記号**の選択: 行末
-    6. **変換**: "ソース | 拡張 RawData = RawData"
-    7. [ **保存]**、[ **次へ: 宛先]** の順にクリックします。
-6. 送信先を設定する:
-    1. 宛先の **[種類] -&gt; [Azure Monitor ログ]**。
-    2. サブスクリプションを選択します。
-    3. 宛先として、Log Analytics ワークスペースを選択します。
-    4. **[保存]** をクリックします。
-
-#### データ収集の確認
-
-- Log Analytics のデータを確認する:
-
-    エージェントをインストールして構成した後、データの表示が開始されるまでに時間がかかる場合があります。
-
-    1. Azure portal で、Log Analytics ワークスペースに移動 &gt; ワークスペースを選択します。
-    2. **ログ** に移動し、ポップアップ メニューで終了をクリック&gt;**KQL モード**を選択&gt;クエリを入力 (テーブル名 | take 10)。
-    3. **[実行]** を選択します。 ログが表示されます。 このセットアップでは、オンプレミスの Windows マシンからテキスト ログを収集し、Azure Arc を使用して Azure Log Analytics に送信できます。データ収集ルールにより、定義されたパスに従ってログが収集され、エージェントによって Log Analytics ワークスペースに送信されます。
-
-### ワークスペースへのアクセスを共有する
-
-Log Analytics ワークスペースへのログを取得したら、ワークスペースを共有することで、外部ユーザー (テナントの外部) へのログへのアクセスを安全に開くことができます。 1 つのユース ケースは、サポートの問題に対して (必要に応じて) サポート担当者にアクセス権を付与することです。 サポート担当者は、Microsoft CSS (カスタマー サービス & サポート)、エンジニアリング OCE (オン コール エンジニア)、または顧客独自のサポート ネットワークから取得できます。 ワークスペースにアクセスできるようにすることは、問題を迅速に診断するのに役立ち、平均復旧時間 (MTTR) と平均緩和時間 (MTTM) にプラスの影響を与え、その延長によって顧客満足度に影響を与えます。
-
-外部ユーザーへのアクセスを提供する手順を次に示します。
-
-#### 前提 条件
-
-- **Azure サブスクリプション**: アクティブな Azure サブスクリプションがあることを確認します。
-- **Log Analytics ワークスペース**: 共有する既存の Log Analytics ワークスペース。
-- **Microsoft Entra ID ゲスト ユーザー**: 外部ユーザーを Microsoft Entra ID のゲスト ユーザーとして追加する必要があります。
-
-#### Microsoft Entra ID で外部ユーザーをゲストとして追加する
-
-1. Microsoft Entra ID に移動します。
-    1. [Azure portal](https://portal.azure.com/) にアクセスします。
-    2. 検索バーに「**Microsoft Entra ID**」と入力してから選択します。
-2. 新しいゲスト ユーザーの追加:
-    1. Microsoft Entra ID ダッシュボードで、[ **管理**&gt;**ユーザー]** を選択します。
-    2. [+ 新しいユーザー] をクリックし、[外部ユーザー招待] を選択します。
-    3. 外部ユーザーのメール アドレスを入力し、必要な情報を入力します。
-    4. "**招待**をクリックして、外部ユーザーに招待を送信します。" 外部ユーザーは、Microsoft Entra ID ページにゲストとして参加するための招待メールを受け取ります。
-
-#### Log Analytics ワークスペースでゲスト ユーザーにロールを割り当てる
-
-1. Log Analytics ワークスペースに移動します。
-    - Azure portal で、Log Analytics ワークスペースを検索し、共有するワークスペースを選択します。
-2. ID アクセス制御 (IAM):
-    1. ワークスペース ブレードで、左側のメニュー **アクセス制御 (IAM)** を選択します。
-    2. [**+**を追加] をクリックして、[**ロールの割り当てを追加]**を選択します。
-3. ロールを割り当てる:
-    1. ゲスト ユーザーに割り当てるロールを選択します。 Log Analytics にアクセスするための一般的なロールは次のとおりです。
-    2. Log Analytics 閲覧者: ユーザーがログの読み取りとクエリを実行できるようにします。
-    3. Log Analytics 共同作成者: ユーザーがログの読み取り、クエリ、変更を行うことができます。
-4. ゲスト ユーザーを追加します。
-    1. [メンバー] セクションで、**[メンバーの選択]**をクリックします。
-    2. 先ほど追加したゲスト ユーザーをメール アドレスで検索します。
-    3. ゲスト ユーザーを選択し、[選択] をクリックします。
-5. 確認と割り当て:
-    - ロールの割り当てを確認し、**[確認と割り当て]** をクリックしてプロセスを完了します。
-
-#### アクセス許可が適切に設定されていることを確認する
-
-- アクセス許可の確認: ゲスト ユーザーは、アクセス許可が割り当てられた Log Analytics ワークスペースにアクセスできるようになります。
-    - Log Analytics ワークスペースで **アクセス制御 (IAM)** に移動し、ロールの割り当てを確認できます。
-
-#### 外部ユーザー アクセスとクエリ ログ
-
-1. 外部ユーザー アクセス:
-    - 外部ユーザーは、電子メールに送信された招待に同意し、資格情報を使用して Azure portal にログインする必要があります。
-2. Log Analytics へのアクセス:
-    1. ログインすると、外部ユーザーは自分と共有されている Log Analytics ワークスペースに移動します。
-    2. Log Analytics ワークスペースの **ログ** 機能を使用して、付与されたアクセス許可に基づいてログのクエリと分析を行うことができます。
-
-#### その他の考慮事項
-
-- **セキュリティ**: 最小限の特権の原則に従い、ゲスト ユーザーに必要なアクセス許可のみを付与します。
-- **監視と監査の**: Log Analytics ワークスペースへのアクセスを定期的に監視および監査して、コンプライアンスとセキュリティを確保します。
-
-これらの手順に従うことで、テナントの外部のユーザーに対して Azure Log Analytics ワークスペースを安全に開き、必要に応じてログにアクセスしてクエリを実行できます。
-
-### お役立ちリンク
-
-- [Microsoft Entra プライベート ネットワーク コネクタの](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connectors) について
-- [Microsoft Entra Private Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-access) について説明します
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-find-microsoft-services-partners"} -->
-## Microsoft サービス パートナーを探す - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-find-microsoft-services-partners
-- Service: global-secure-access
-- Article date: 2024-07-01
-- Summary: Microsoft サービス パートナーを介して Microsoft のセキュリティ サービス エッジ (SSE) ソリューションを導入する方法について学習します。
-
-Microsoft パートナーは、ビジネスを変革し、収益性を高め、新しい方法で成長するために必要な技術的な専門知識、サービス、ソリューションを提供しています。 Microsoft サービス パートナーは、アドバイザリ、実装、統合、およびマネージド サービスを提供します。 組織が Microsoft Entra ソリューションの計画、展開、保守を効果的に行うのに役立ちます。
-
-### Microsoft の Security Service Edge (SSE) ソリューションのサービス パートナー リスト
-
-熟練した Microsoft サービス パートナーと連携し、**Microsoft Entra Internet Access** と **Microsoft Entra Private Access** で構成された Microsoft の SSE ソリューションを組織が効果的に導入できるようにします。 Microsoft Entra Internet Access と Microsoft Entra Private Access 製品の両方を示す際に使用される統一用語は、**グローバル セキュア アクセス**です。
-
-サービス パートナーのキュレーション リストを確認し、ご自分のニーズに合ったパートナーを見つけてください。 [Microsoft ソリューション パートナーのファインダー](https://partner.microsoft.com/partnership/find-a-partner) Web サイトでさらにパートナーを見つけることもできます。
-
-| パートナー | 説明 |
-| --- | --- |
-| **[Advania](https://aka.ms/AdvaniaSSELaunchPartner)** | グローバル セキュア アクセスに関する深い専門知識を活用して、組織のセキュリティ態勢を強化し、運用を合理化します。 プロフェッショナル サービスでは、保護とユーザー エクスペリエンスを強化するカスタマイズされたソリューションを提供し、断片化されたレガシ テクノロジからシームレスに切り替えることができます。 戦略的で協調的な設計、実装、導入のアプローチを使用して、統合されたゼロ トラスト フレームワークを採用します。 |
-| **[Avanade](https://aka.ms/AvanadeSSELaunchPartner)** | Avanade は、ID およびアクセス管理のグローバル リーダーであり、2 度の Microsoft ゼロ トラスト賞を受賞しています。 Microsoft のセキュリティ サービス エッジ (SSE) ソリューションの立ち上げパートナーとして、Avanade はクイック スタート パイロット手法を提供し、クライアントがこの SSE ソリューションの利点を迅速に有効にし、パイロット運用し、体験できるように支援します。 |
-| **[BEMO](https://aka.ms/BemoSSELaunchPartner)** | BEMO は、最大 1,000 人の従業員を持つ米国全体の SMB に Microsoft の SSE ソリューションを提供する信頼できる専門家です。 BEMO は最新の作業とセキュリティに特化しており、SMB が Microsoft テクノロジを活用してセキュリティとコンプライアンス (SOC 2、CMMC、ISO 27001、NIST 800-171、HIPAA) の目標を達成するのを支援しています。 |
-| **[glueckkanja](https://aka.ms/GlueckkanjaSSELaunchPartner)** | 100% クラウド アプローチで長年の経験を持つ glueckkanja は、一貫したゼロ トラスト設計を実装するための広範なサポートを提供しています。 古い VPN および Web プロキシ ソリューションに別れを告げ、Microsoft の SSE ソリューション機能を最大限に活用します。 グローバル セキュア アクセスは、POC からマネージド サービスまで、最新の職場と ID 中心のセキュリティ ブループリントの中心部です。 |
-| **[InSpark](https://aka.ms/InsparkSSELaunchPartner)** | InSpark はオランダの Microsoft パートナーであり、お客様が完全な Microsoft Entra ポートフォリオを使用して無名からヒーローになるお手伝いをしています。 Microsoft Entra Internet と Private Access は、お客様のゼロトラスト体験において重要な製品であり、当社が重視している点です。現在の世界において、インターネットへのアクセスのセキュリティ保護と、セグメント化されたネットワーク アクセスの提供は重要であると考えているからです。 |
-| **[Invoke](https://www.invokellc.com/identity-access-management)** | Identity の Microsoft Partner of the Year ファイナリストである Invoke は、プライベート アクセスとインターネット アクセスを含む Microsoft の SSE ソリューションの展開に優れています。 企業のセキュリティ、コンプライアンス、ID のニーズに合わせて調整された包括的な評価、PoC、実装サービスを使用して、プライベートおよびパブリックにアクセス可能なすべてのデジタル リソースに対してゼロ トラスト手法を採用します。 |
-| **[Kocho](https://aka.ms/KochoSSELaunchPartner)** | Kocho は、ID およびアクセス管理 (IAM)、クラウド セキュリティ、脅威に対する保護、情報保護とガバナンスに関する高度な専門性を備えた英国を拠点とする主要な Microsoft パートナーです。 Microsoft の SSE ソリューションに関する専門知識により、あらゆるデバイスまたは場所からリソースやアプリケーションへの安全で摩擦のないアクセスが保証されます。 お客様がデジタル環境を保護し、ユーザー エクスペリエンスを向上させ、生産性を高められるようにします。 |
-| **[オックスフォード コンピューター グループ](https://aka.ms/OCGSSELaunchPartner)** | グローバル セキュア アクセスは Entra ワークロードとシームレスに統合され、安全性の高いゼロ トラスト インフラストラクチャをリモート ユーザーに拡張すると同時に、優れたライセンス効率を提供します。 Oxford Computer Group は、Microsoft Entra Internet Access や Microsoft Entra Private Access など、Microsoft 365 と Microsoft Entra のライセンスを組織が最大限に活用できるよう支援します。 当社には、大規模で厳しく規制された業界に対して、ID とセキュリティのソリューションの実装を成功させた 20 年以上の実績があります。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-full-data-loss-protection"} -->
-## グローバル セキュア アクセスと Netskope 統合を使用してカスタムデータ損失防止プロファイルを作成する - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-full-data-loss-protection
-- Service: global-secure-access
-- Article date: 2025-11-07
-- Summary: Netskope を利用したカスタムデータ損失防止 (DLP) プロファイルを使用して組織を保護する方法について説明します。
-
-Microsoft Entra Internet Access と Global Secure Access の統合と Netskope は、組織の機密データを漏洩や不正アクセスから保護するのに役立つ包括的なデータ損失防止 (DLP) 機能を提供します。 Netskope の高度な DLP 機能を使用すると、ネットワーク全体のデータを監視、制御、保護するポリシーを作成して適用できます。
-
-このガイドでは、グローバル セキュア アクセスと Netskope 統合を使用してカスタム DLP プロファイルを作成する手順について説明します。
-
-### [前提条件]
-
-これらの手順を完了するには、次の前提条件があることを確認します。
-
-- [Netskope の Advanced Threat Protection とデータ損失防止との統合を含むグローバルセキュアアクセス](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-netskope-integration)に記載されているすべての前提条件。
-- DLP 統合を設定するための Microsoft Entra ID のアプリ管理者ロール。
-- アプリ **Netskope GSA SAML SSO** に割り当てられたグローバル Secure Access 管理者。 詳細については、「 [アプリケーションへのユーザーとグループの割り当てを管理する」を](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)参照してください。
-
-### カスタム DLP プロファイルを作成する
-
-カスタム DLP プロファイルを作成するには、次の手順に従います。
-
-#### Microsoft Graph API を使用して SAML SSO を構成する
-
-Global Secure Access と Netskope の間でシングル サインオン (SSO) 認証を有効にするには、Microsoft Graph API を使用して次のコマンドを実行して SAML SSO を構成する必要があります。 次の手順に従います。
-
-1. 要求マッピング ポリシーを作成します。
-
-    ```json
-    POST https://graph.microsoft.com/v1.0/policies/claimsMappingPolicies 
-    
-    { 
-    
-      "definition": [ 
-    
-       "{\"ClaimsMappingPolicy\":{\"Version\":1,\"IncludeBasicClaimSet\":\"true\",\"ClaimsSchema\":[{\"Source\":\"user\",\"Id\":\"userprincipalname\",\"SamlClaimType\":\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier\"},{\"Source\":\"user\",\"Id\":\"givenname\",\"SamlClaimType\":\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname\"},{\"Source\":\"user\",\"Id\":\"displayname\",\"SamlClaimType\":\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name\"},{\"Source\":\"user\",\"Id\":\"surname\",\"SamlClaimType\":\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname\"},{\"Source\":\"user\",\"Id\":\"assignedroles\",\"SamlClaimType\":\"admin-role\"},{\"Source\":\"user\",\"Id\":\"mail\",\"SamlClaimType\":\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\"}]}}" 
-    
-      ], 
-    
-      "displayName": "Netskope SAML SSO Claims Policy" 
-    
-    } 
-    ```
-2. 応答から ID をコピーします。
-3. アプリケーション ID を取得します。
-
-    ```json
-    GET https://graph.microsoft.com/v1.0/applications?$filter=displayName+eq+'Netskope+GSA+SAML+SSO'&$select=appId
-    ```
-4. 要求マッピングポリシーを関連づけます。`<insert app id>`と`<insert claims mapping policy id>`を、前の手順で取得したそれぞれの値に置き換えます。
-
-    ```json
-    POST https://graph.microsoft.com/v1.0/servicePrincipals(appId='<insert app id>')/claimsMappingPolicies/$ref 
-    
-    { 
-    
-      "@odata.id": "https://graph.microsoft.com/v1.0/policies/claimsMappingPolicies/<insert claims mapping policy id>" 
-    
-    } 
-    ```
-
-#### カスタム DLP プロファイルを使用して DLP ポリシーを作成する
-
-カスタム DLP プロファイルを使用して DLP ポリシーを作成するには、次の手順に従います。
-
-1. [グローバル セキュア アクセス 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator)にログインします。
-2. **グローバルセキュリティで保護されたアクセス**&gt;**セキュリティ保護**&gt;**データ損失防止ポリシー**を参照します。
-3. [ **+ ポリシーの作成]** を選択し、DLP プロファイルを選択します。
-4. リンクを選択して、Netskope 管理センターを開きます。
-5. Netskope 管理センターで、 [カスタム DLP プロファイルを作成します](https://docs.netskope.com/en/create-a-custom-dlp-profile)。
-6. プロファイルを作成したら、Microsoft Entra 管理センターに戻ります。
-7. カスタム DLP プロファイルは自動的に同期され、DLP プロファイルの一覧に表示されます。
-8. カスタム DLP プロファイルを選択し、ポリシー作成ワークフローを完了します。
-
-### Netskope オファーをアクティブ化する
-
-Netskope の DLP オファリングは、Microsoft Entra Internet Access の付加価値強化です。 無料試用版を開始する方法、またはプライベート オファーについて Netskope に問い合わせる方法については、 [グローバル セキュア アクセス マーケットプレースを通じて Netskope オファーをアクティブ化](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-netskope-integration#activate-a-netskope-offer-through-the-global-secure-access-marketplace)する方法に関する記事を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-infoblox-coexistence"} -->
-## Infoblox を使用して Microsoft Entra Global Secure Access を構成する - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-infoblox-coexistence
-- Service: global-secure-access
-- Article date: 2026-10-21
-- Summary: プライベート アプリケーションアクセスと DNS セキュリティのためにMicrosoft Entra Private Accessと Infoblox Threat Defense を一緒に構成する方法について説明します。
-
-この記事では、プライベート アプリケーション トラフィックと DNS セキュリティが連携するように、Microsoft Entra Global Secure Access を Infoblox Threat Defense と統合するように構成する方法について説明します。
-
-### Overview
-
-急速に進化する今日のデジタル環境では、セキュリティで保護されたシームレスな接続を確保するために、堅牢で統一されたソリューションが必要です。 Microsoftと Infoblox は、補完的な Secure Access Service Edge (SASE) と Threat Defense のセキュリティ機能を提供します。統合すると、さまざまなアクセス シナリオに対してセキュリティと接続性が強化されます。
-
-このガイドでは、Infoblox の Threat Defense オファリングと共にMicrosoft Entra ソリューションを構成してデプロイする方法について説明します。 両方のプラットフォームの長所を使用することで、プライベート アプリケーション、Microsoft 365 トラフィック、インターネット アクセスの高パフォーマンス接続を維持しながら、組織のセキュリティ体制を最適化できます。
-
-### Prerequisites
-
-準備:
-
-- Microsoft Entra Private Accessと Infoblox Threat Defense DNS セキュリティを設定します。
-- 共存のために、Global Secure Access の完全修飾ドメイン名 (FQDN) と IP バイパスを構成します。
-
-### Microsoft Entra Private Accessの準備
-
-Global Secure Access がプライベート アプリケーション トラフィックを処理できるように、Microsoft Entra Private Access を構成します。
-
-1. [Microsoft Entra Private Access トラフィック転送プロファイルを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-manage-private-access-profile)有効にします。
-2. Microsoft Entra Private Access 用の [プライベート ネットワーク コネクタ](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-connectors) をインストールします。
-
-    Note
-
-    Microsoft Entra Private Access アプリケーションには、プライベート ネットワーク コネクタが必要です。
-3. プライベート リソース向けのグローバル セキュア アクセス エンタープライズ アプリケーションとクイック アクセスを構成し、プライベート DNS と DNS サフィックスを設定します。 詳細については、[「クイック アクセスを構成する方法」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-quick-access)を参照してください。
-4. [Windows 用のグローバル セキュア アクセス クライアント](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-windows-client)または[macOS 用のグローバル セキュア アクセス クライアント](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-macos-client)をインストールして構成します。
-
-### Infoblox Threat Defense 内部ドメインの作成
-
-Global Secure Access とプライベート アプリケーションの FQDN に対して Infoblox DNS をバイパスする内部ドメイン リストを作成します。 詳細については、[「内部ドメインの構成」](https://docs.infoblox.com/space/BloxOneThreatDefense/35437388/Configuring+Internal+Domains)を参照してください。
-
-1. Infoblox ポータルで、 **Configure**&gt;**Security**&gt;**Internal Domains** に移動し、[ **内部ドメインの作成**] を選択します。
-2. `MSFT GSA`という名前の内部ドメイン リストを作成します。 `globalsecureaccess.microsoft.com`を追加し、[**保存して閉じる**] を選択します。
-3. Microsoft Entra ポータルで、プライベート アプリケーション アプリ セグメントの FQDN 用の別の内部ドメイン リストを作成します。 たとえば、リモート デスクトップ プロトコル (RDP) サーバーのプライベート アプリケーションで FQDN `termsrv.example.com` を使用する場合は、その FQDN を一覧に追加します。
-4. `termsrv.example.com`や`smb.example.com`など、プライベート アプリケーションの FQDN を追加し、一覧を`Private Apps`として保存します。
-
-### Infoblox Threat Defense カテゴリ フィルターを作成する
-
-Global Secure Accessと共にInfobloxカテゴリのフィルタリングをテストするカテゴリ フィルターを作成します。 詳細については、Infoblox [Filters](https://docs.infoblox.com/space/BloxOneThreatDefense/35469571/Filters) のドキュメントを参照してください。
-
-1. Infoblox ポータルで、 **Configure**&gt;**Security**&gt;**Policies**&gt;**Filters** に移動します。
-2. **フィルターの作成**&gt;**カテゴリフィルターの作成**を選択します。
-3. `Block Real Estate` などの名前を入力し、**[不動産]** などのカテゴリを選択し、**[保存して閉じる]** を選択します。
-
-このフィルターは、セキュリティ ポリシーを構成するときに使用します。
-
-### Infoblox エンドポイント グループとセキュリティ ポリシーを構成する
-
-内部ドメイン リストを使用するエンドポイント グループを作成し、そのグループにカテゴリ フィルターを適用するセキュリティ ポリシーを作成します。 詳細については、「[エンドポイント グループの作成](https://docs.infoblox.com/space/BloxOneThreatDefense/35473957/Creating+Endpoint+Groups)」および「[セキュリティ ポリシーの構成](https://docs.infoblox.com/space/BloxOneThreatDefense/35371559/Configuring+Security+Policies)」を参照してください。
-
-Note
-
-複数のポリシー ルールがある場合は、カテゴリ フィルター規則の順序によってフィルターが確実に適用されるようにします。 また、セキュリティ ポリシーの優先順位によって、ユーザーが共存用の適切な Infoblox ポリシーを受け取るのを妨げないことを確認します。
-
-1. Infoblox ポータルで、**構成**&gt;**セキュリティ**&gt;**エンドポイント** に移動します。
-2. [ **エンドポイント グループ**&gt;**作成**] を選択します。
-3. エンドポイント グループに `GSA endpoints` などの名前を付け、**内部ドメイン リスト**を展開します。
-4. [**追加**] を選択し、`MSFT GSA` と `Private Apps` を選択して、[**保存して閉じる**] を選択します。 他の設定は既定値のままにします。
-5. **[構成**&gt;**セキュリティ**&gt;**ポリシー**] に移動し、[**セキュリティ ポリシーの作成**] を選択します。
-6. ポリシーの名前 ( `GSA policy`など) を入力します。
-7. **[ネットワーク スコープ]** ページで、**[ソースの追加]**&gt;**[エンドポイント グループ]** を選択します。
-8. を `GSA endpoints` から選択し、矢印を選択してそれを **選択した** セクションに移動します。
-9. **[ポリシー ルール]** ページで、**[ルールの追加]**&gt;**[カテゴリ フィルター]** を選択します。
-10. **[オブジェクト]**&gt;`Block Real Estate`&gt;**[選択]** を選択します。
-11. [**アクション**] を [**ブロック**] に設定し、[**既定のリダイレクト**] を設定して、[**完了**] を選択します。
-12. エンド ユーザー デバイスに Infoblox BloxOne Endpoint ソフトウェアをインストールします。 詳細については、「[エンドポイントの管理](https://docs.infoblox.com/space/BloxOneThreatDefense/35374260/Managing+Endpoint)」を参照してください。 Windowsと macOS のスタンドアロン インストール手順については、「[スタンドアロン展開](https://docs.infoblox.com/space/BloxOneThreatDefense/35436945/Standalone+Deployment)」を参照してください。
-13. システム トレイを調べて、グローバル セキュア アクセスクライアントと Infoblox クライアントが有効になっていることを確認します。
-
-### クライアント構成とトラフィック フローを確認する
-
-クライアント構成を確認し、トラフィックをテストして、Global Secure Access がプライベート アプリケーション トラフィックを処理し、Infoblox がインターネット サイトの DNS アクティビティを処理することを確認します。
-
-1. **Global Secure Access Client**を右クリックし、[**Advanced Diagnostics**&gt;**Forwarding Profile**] を選択して、プライベート アクセスとプライベート DNS のルールがクライアントに適用されていることを確認します。
-2. **高度な診断**で[**正常性チェック**]を選択し、チェックが失敗していないことを確認します。
-3. Infoblox Endpoint システム トレイ アイコンを選択し、状態が **保護されている** ことを確認します。
-
-    Note
-
-    正常性チェックエラーのトラブルシューティングの詳細については、「[Global Secure Access クライアントのトラブルシューティング: 正常性チェック](https://learn.microsoft.com/ja-jp/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check)」を参照してください。
-4. システム トレイで、**[グローバル セキュア アクセス クライアント]** を右クリックし、**[高度な診断]** を選択し、**[トラフィック]** タブを選択して、**[収集を開始]** を選択します。
-5. ブラウザーで、 `bing.com`、 `salesforce.com`、 `Instagram.com`にアクセスします。
-6. **[高度な診断]** で、**[トラフィック]** タブを選択し、グローバル セキュア アクセス クライアントがこれらの Web サイトからのトラフィックをキャプチャしていないことを確認します。
-7. Microsoft Entra 管理センターで、**Global Secure Access**&gt;**監視**&gt;**トラフィック ログ**に移動します。 これらのサイトのトラフィックがグローバル セキュア アクセスのトラフィック ログに含まれていないことを確認します。
-8. Infoblox ポータルで、 **Monitor**&gt;**Reports**&gt;**Security**&gt;**DNS アクティビティ**に移動します。 これらのサイトのトラフィックが Infoblox ログに存在することを確認します。
-9. サーバー メッセージ ブロック (SMB) 経由のファイル共有など、Microsoft Entra Private Accessで構成されたプライベート アプリケーションにアクセスします。
-10. Microsoft Entra 管理センターで、**Global Secure Access**&gt;**監視**&gt;**トラフィック ログ**に移動します。 ファイル共有のトラフィックがグローバル セキュア アクセス トラフィック ログにキャプチャされていることを確認します。
-11. Infoblox ポータルで、 **Monitor**&gt;**Reports**&gt;**Security**&gt;**DNS アクティビティ**に移動します。 プライベート アプリケーションのトラフィックがトラフィック ログに存在しないことを確認します。
-12. システム トレイで、[**Global Secure Access Client**] を右クリックし、[**高度な診断**] を選択し、[**トラフィック**] ダイアログ ボックスで [**収集の停止**] を選択します。
-13. グローバル セキュア アクセス クライアントがプライベート アプリケーション トラフィックのみを処理したことを確認します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-install-android-client"} -->
-## Android 用のグローバル セキュリティで保護されたアクセス クライアントをインストールする - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-android-client
-- Service: global-secure-access
-- Article date: 2026-02-21
-- Summary: グローバル セキュア アクセス クライアントは、ユーザー デバイスでネットワーク トラフィックをセキュリティで保護するのに役立ちます。 この記事では、Android クライアントをダウンロードしてインストールする方法について説明します。
-
-この記事では、Android でMicrosoft IntuneとMicrosoft Defender for Endpointを使用して、グローバル セキュア アクセス クライアントを Android デバイスに展開する方法について説明します。 Android クライアントは、エンドポイント Android アプリのDefenderに組み込まれており、ユーザーがグローバル セキュア アクセスに接続する方法を効率化します。 グローバル セキュア アクセス Android クライアントを使用すると、ユーザーは自分のデバイスで VPN 設定を手動で構成しなくても、必要なリソースに簡単に接続できます。
-
-### 前提条件
-
-- この製品にはライセンスが必要です。 詳細については、[Global Secure Access とは？](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access)のライセンスセクションをご参照ください。 必要に応じて、 [ライセンスを購入するか、試用版ライセンスを取得します](https://aka.ms/azureadlicense)。
-- 少なくとも 1 つのグローバル セキュア アクセス [トラフィック転送プロファイルを](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-traffic-forwarding)有効にします。
-- クライアントをインストールするには、デバイスのインストール権限が必要です。
-- Android デバイスでは、Android 11.0 以降を実行する必要があります。
-- Android デバイスはMicrosoft Entraに登録されたデバイスである必要があります。
-
-    - 組織が管理していないデバイスには、Microsoft Authenticator アプリがインストールされている必要があります。
-    - Intune で管理されていないデバイスには、ポータル サイト アプリがインストールされている必要があります。
-    - Intune デバイス コンプライアンス ポリシーを適用するには、デバイスの登録が必要です。
-- Kerberos シングル サインオン (SSO) エクスペリエンスを有効にするには、Microsoft以外の SSO クライアントをインストールして構成します。
-
-#### 既知の制限事項
-
-既知の問題と制限事項の詳細については、「 [グローバル セキュリティで保護されたアクセスの既知の制限事項](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-current-known-limitations)」を参照してください。
-
-### サポートされるシナリオ
-
-Android 用グローバル セキュア アクセス クライアントは、次の Android Enterprise シナリオでの展開をサポートしています。
-
-- 会社所有のフル マネージド ユーザー デバイス
-- 仕事用プロファイルを持つ企業所有のデバイス
-- 仕事用プロファイルを持つ個人用デバイス
-
-#### Microsoft以外のモバイル デバイス管理
-
-グローバル セキュア アクセス クライアントは、Microsoft以外のモバイル デバイス管理 (MDM) シナリオもサポートしています。 *グローバル セキュア アクセスのみのモード*と呼ばれるこれらのシナリオでは、トラフィック転送プロファイルを有効にし、ベンダーのドキュメントに基づいてアプリを構成する必要があります。
-
-Microsoft以外の MDM ソリューションを使用して構成する場合は、マネージド アプリ構成で次のキーと値のペアを使用します。
-
-| 構成キー | 価値 | 詳細 |
-| --- | --- | --- |
-| `Global Secure Access` | `1`–`3` | 必須。 Defender アプリでグローバル セキュリティで保護されたアクセスを有効にするかどうかを制御します。 値の詳細については、 この記事の後半の表を参照してください。 |
-| `GlobalSecureAccessPrivateChannel` | `0`–`3` | このフィールドは省略可能です。 プライベート アクセス チャネルを制御します。 値の詳細については、 この記事の後半の表を参照してください。 |
-
-### Android にMicrosoft Defender for Endpointをデプロイする
-
-Android にMicrosoft Defender for Endpointを展開するには、MDM プロファイルを作成し、グローバル セキュリティで保護されたアクセスを構成します。
-
-1. [Microsoft Intune管理センター](https://intune.microsoft.com/#home)で、 **Apps**&gt;**Android**&gt;**Manage Apps**&gt;**Configuration** に移動します。
-2. [ **+ 作成**] を選択し、[ **管理対象デバイス**] を選択します。 [ **アプリ構成ポリシーの作成** ] フォームが開きます。
-3. [基本] タブで、次の **操作** を行います。
-
-    1. 名前の値を入力してください。
-    2. **プラットフォーム**を **Android Enterprise** に設定します。
-    3. **プロファイルの種類**を**フル マネージド、専用、Corporate-Owned 仕事用プロファイルのみに**設定します。
-    4. **Targeted app** を **Microsoft Defender** に設定します。
-
-    [Image: アプリ構成ポリシーを作成するためのペインの [基本] タブのスクリーンショット。]
-4. [**次へ**] を選択します。
-5. [設定] タブで、次の **手順を実行** します。
-
-    1. **[構成設定] の形式**を [**構成デザイナーを使用する]** に設定します。
-    2. [ **+ 追加** ] ボタンを選択します。
-    3. 検索ボックスに「 **global** 」と入力し、次の表に示すグローバル セキュリティで保護されたアクセス構成キーを選択します。
-    4. 次の表に従って、各構成キーに適切な値を設定します。
-
-    注
-
-    Android 構成キーは、iOS クライアント キーとは異なります。 Android では、次に示すように `Global Secure Access` と `GlobalSecureAccessPrivateChannel` を使用します。 iOS キー名 (`EnableGSA`、 `EnableGSAPrivateChannel`) は使用しないでください。
-
-    `GlobalSecureAccessPA`構成キーはサポートされなくなりました。
-
-    | 構成キー | 価値 | 詳細 |
-    | --- | --- | --- |
-    | `Global Secure Access` | 値なし | グローバルセキュアアクセスのデフォルト設定は、値1の動作です。 |
-    |  | `0` | グローバル セキュリティで保護されたアクセスが有効になっていないと、タイルが表示されません。 |
-    |  | `1` | タイルが表示され、既定で `false` (無効な状態) になっています。 ユーザーは、アプリのトグルを使用して、グローバル セキュリティで保護されたアクセスを有効または無効にすることができます。 |
-    |  | `2` | タイルが表示され、既定で `true` (有効な状態) になっています。 ユーザーは、グローバル セキュリティで保護されたアクセスをオーバーライドできます。 ユーザーは、アプリのトグルを使用して、グローバル セキュリティで保護されたアクセスを有効または無効にすることができます。 |
-    |  | `3` | タイルが表示され、既定で `true` (有効な状態) になっています。 ユーザーはグローバル セキュリティで保護されたアクセスを無効 *にできません* 。 |
-    | `GlobalSecureAccessPrivateChannel` | 値なし | グローバルセキュアアクセスは、デフォルトで`2`の動作になります。 |
-    |  | `0` | プライベート アクセスが有効ではなく、トグル オプションがユーザーに表示されません。 |
-    |  | `1` | [プライベート アクセス] トグルが表示され、既定では無効状態になります。 ユーザーは、プライベート アクセスを有効または無効にすることができます。 |
-    |  | `2` | [プライベート アクセス] トグルが表示され、既定で有効な状態になります。 ユーザーは、プライベート アクセスを有効または無効にすることができます。 |
-    |  | `3` | [プライベート アクセス] トグルは表示されますが使用できず、既定では有効な状態になります。 ユーザーはプライベート アクセスを無効 *にできません* 。 |
-
-    [Image: アプリ構成ポリシーを作成するためのウィンドウの [設定] タブのスクリーンショット。]
-6. [**次へ**] を選択します。
-7. [ **スコープ タグ** ] タブで、必要に応じてスコープ タグを構成し、[ **次へ**] を選択します。
-8. [ **割り当て** ] タブで、[ **+ グループの追加]** を選択して構成ポリシーを割り当て、グローバル セキュリティで保護されたアクセスを有効にします。
-
-    [Image: アプリ構成ポリシーを作成するためのウィンドウの [割り当て] タブのスクリーンショット。]
-
-    ヒント
-
-    少数の特定のユーザー以外のすべてのユーザーに対してポリシーを有効にするには、[**含まれるグループ**] セクション**で [すべてのデバイスを追加**] を選択します。 次に、[除外するグループ] セクションで除外するユーザーまたは **グループ** を追加します。
-9. [**次へ**] を選択します。
-10. 構成の概要を確認し、[ **作成**] を選択します。
-
-### Defender アプリにグローバル セキュリティで保護されたアクセスが表示されたことを確認する
-
-Android クライアントはエンドポイントのDefenderと統合されているため、ユーザー エクスペリエンスを理解すると便利です。 グローバル セキュリティで保護されたアクセスにオンボードすると、クライアントが Defender ダッシュボードに表示されます。 オンボードするには、トラフィック転送プロファイルを有効にします。
-
-[Image: Defender アプリのダッシュボードにあるグローバル セキュア アクセス タイルのスクリーンショット]
-
-*クライアントは、ユーザー デバイスに展開されると、既定で無効になります。* ユーザーは、Defender アプリからクライアントを有効にする必要があります。 クライアントを有効にするには、トグルをタップします。
-
-[Image: グローバル セキュリティで保護されたアクセス クライアントが無効な状態のスクリーンショット。]
-
-クライアントの詳細を表示するには、ダッシュボードのタイルをタップします。 クライアントが有効で正常に動作すると、ダッシュボードに "有効" というメッセージが表示されます。 また、クライアントがグローバル セキュア アクセスに接続した日時も表示されます。
-
-[Image: 有効な状態のグローバル セキュリティで保護されたアクセス クライアントのスクリーンショット。]
-
-クライアントが接続できない場合は、切り替えが表示され、サービスが無効になります。 ユーザーは後でクライアントを有効にして戻ることができます。
-
-[Image: 接続できないグローバル セキュリティで保護されたアクセス クライアントのスクリーンショット。]
-
-### トラブルシューティング
-
-テナントをサービスにオンボードした後に [グローバル なセキュリティで保護されたアクセス] タイルが表示されない場合は、Defender アプリを再起動します。
-
-プライベート アクセス アプリケーションにアクセスしようとすると、対話型サインインが成功した後に接続がタイムアウトすることがあります。 Web ブラウザーを更新して、アプリケーションを再読み込みします。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/global-secure-access/how-to-install-ios-client"} -->
-## iOS 用グローバル セキュア アクセス クライアントをインストールする - Global Secure Access
-
-- Source: https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-install-ios-client
-- Service: global-secure-access
-- Article date: 2025-10-13
-- Summary: グローバル セキュア アクセス クライアントは、ユーザー デバイスでネットワーク トラフィックをセキュリティで保護するのに役立ちます。 この記事では、iOS クライアントをダウンロードしてインストールする方法について説明します。
-
-この記事では、iOS および iPadOS デバイスにグローバル セキュア アクセス クライアント アプリを設定して展開する方法について説明します。 わかりやすくするために、この記事では iOS と iPadOS の両方を *iOS* と示します。
-
-グローバル セキュリティで保護されたアクセス クライアントは、iOS 上のMicrosoft Defender for Endpointを介して展開されます。 iOS のグローバル セキュリティで保護されたアクセス クライアントは、通常の VPN ではない VPN を使用します。 むしろ、ローカル/自己ループ VPN です。
-
-注意事項
-
-iOS 上の Endpoint のDefenderと共にMicrosoft以外のエンドポイント保護製品を実行すると、パフォーマンスの問題や予期しないシステム エラーが発生する可能性があります。
-
-### 前提条件
-
-- グローバル セキュア アクセス iOS クライアントを使用するには、iOS エンドポイント デバイスをMicrosoft Entra登録済みデバイスとして構成します。
-- テナントのグローバル セキュリティで保護されたアクセスを有効にするには、 [ライセンス要件を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access#licensing-overview)参照してください。 必要に応じて、 [ライセンスを購入するか、試用版ライセンスを取得](https://aka.ms/azureadlicense)できます。
-- テナントをグローバル セキュリティで保護されたアクセスにオンボードし、1 つ以上のトラフィック転送プロファイルを構成します。 詳細については、「 Microsoft Entra 管理センターを参照してください。
-- Kerberos シングル サインオン (SSO) エクスペリエンスを有効にするには、iOS [SSO アプリ拡張機能](https://learn.microsoft.com/ja-jp/intune/intune-service/configuration/ios-device-features-settings#single-sign-on-app-extension)のプロファイルを作成してデプロイします。
-
-### 要件
-
-#### ネットワークの要件
-
-iOS 上のMicrosoft Defender for Endpointがネットワークに接続されているときに機能するには、Microsoft Defender for Endpointサービス URL に対する[有効なアクセス](https://learn.microsoft.com/ja-jp/defender-endpoint/configure-environment#enable-access-to-microsoft-defender-for-endpoint-service-urls-in-the-proxy-server)にファイアウォール/プロキシを構成する必要があります。 iOS のMicrosoft Defender for Endpointは、[Apple App Store](https://apps.apple.com/us/app/microsoft-defender-security/id1526737990) で入手できます。
-
-注
-
-iOS 上のMicrosoft Defender for Endpointは、ユーザーレスまたは共有デバイスではサポートされていません。
-
-#### システム要件
-
-iOS デバイス (電話またはタブレット) は、次の要件を満たしている必要があります。
-
-- デバイスは iOS 16.0 以降を実行します。
-- デバイスには、Microsoft Authenticator アプリまたは Intune ポータル サイト アプリがあります。
-- デバイスが監視対象の場合は、Intune デバイス コンプライアンス ポリシーを適用するためにデバイスを登録する必要があります。
-
-### 既知の制限事項
-
-既知の問題と制限事項の詳細については、「 [グローバル セキュリティで保護されたアクセスの既知の制限事項](https://learn.microsoft.com/ja-jp/entra/global-secure-access/reference-current-known-limitations)」を参照してください。
-
-### インストール手順
-
-#### Microsoft Intuneを使用してデバイス管理者登録済みデバイスに展開する
-
-1. [Microsoft Intune管理センター](https://intune.microsoft.com/#home)で、 **Apps**&gt;**iOS/iPadOS**&gt;**Add**&gt;**iOS ストア アプリ**に移動します。 次に **[選択]** を選択します。
-
-    [Image: iOS ストア アプリを追加する手順が強調表示されたMicrosoft Intune管理センターのスクリーンショット。]
-2. **[アプリの追加]** ページで、**[App Store の検索]** を選択し、検索バーに「**Microsoft Defender**」と入力します。
-3. 検索結果で **Microsoft Defender** を選択し、 **Select** を選択します。
-4. 最小オペレーティング システムとして **iOS 16.0** を選択します。 アプリに関する残りの情報を確認し、[ **次へ**] を選択します。
-5. **[割り当て]** セクションで、**[Required]** セクションに移動し、**[グループの追加]** を選択します。
-
-    [Image: グループを追加するためのオプションが強調表示されている [アプリの追加] ページのスクリーンショット。]
-6. iOS アプリのエンドポイントのDefenderを対象とするユーザー グループを選択します。
-
-    注
-
-    選択したユーザー グループは、Microsoft Intune登録済みユーザーで構成されている必要があります。
-7. [ **選択] を選択**し、[ **次へ**] を選択します。
-8. [ **確認と作成** ] セクションで、入力したすべての情報が正しいことを確認し、[ **作成**] を選択します。 しばらくすると、エンドポイント アプリのDefenderが正常に作成され、ページの右上隅に通知が表示されます。
-9. アプリ情報ページの **[監視** ] セクションで、[デバイスの **インストール状態** ] を選択して、デバイスのインストールが正常に完了したことを確認します。
-
-    [Image: デバイスのインストール状態のウィンドウにインストールされているデバイスの一覧を示すスクリーンショット。]
-
-#### VPN プロファイルを作成し、Microsoft Defender for Endpointのグローバル セキュリティで保護されたアクセスを構成する
-
-1. [Microsoft Intune管理センター](https://intune.microsoft.com/#home)で、 **Devices**&gt;**Configuration**&gt;**Create**&gt;**New Policy** に移動します。
-2. **プラットフォーム**を **iOS/iPadOS** に設定し、**プロファイルの種類**を**テンプレート**に設定し、**テンプレート名**を **VPN** に設定します。
-3. **［作成］** を選択します
-4. プロファイルの名前を入力し、[ **次へ**] を選択します。
-5. **[接続の種類]** を **[カスタム VPN]** に設定します。
-6. [ **ベース VPN** ] セクションで、次の情報を入力します。
-
-    - **Connection name**: **Microsoft Defender for Endpoint**
-    - **VPN サーバー アドレス**: **127.0.0.1**
-    - **認証方法**: **ユーザー名とパスワード**
-    - **分割トンネリング**: **無効**
-    - **VPN 識別子**: **com.microsoft.scmx**
-7. キー/値のペアのボックス内:
-
-    - `EnableGSA` キーを追加し、次の表の適切な値を設定します。
-
-        | 鍵 | 値 | 詳細 |
-        | --- | --- | --- |
-        | `EnableGSA` | 値なし | グローバルセキュアアクセスのデフォルト設定は、値1の動作です。 |
-        |  | `0` | グローバル セキュリティで保護されたアクセスが有効になっていないと、タイルが表示されません。 |
-        |  | `1` | [グローバルなセキュリティで保護されたアクセス] タイルが表示され、既定では無効な状態になります。 ユーザーは、トグルを使用してタイルを有効または無効にすることができます。 |
-        |  | `2` | [グローバルなセキュリティで保護されたアクセス] タイルが表示され、既定では有効な状態になります。 ユーザーは、アプリの切り替えを使用してタイルを有効または無効にすることができます。 |
-        |  | `3` | [グローバルなセキュリティで保護されたアクセス] タイルが表示され、既定では有効な状態になります。 ユーザーはグローバル セキュリティで保護されたアクセスを無効 *にできません* 。 |
-    - `SilentOnboard` キーを追加し、値を `True` に設定します。
-    - 必要に応じて、さらにキーと値のペアを追加します (省略可能)。 `EnableGSAPrivateChannel` キーを追加する場合は、次のいずれかの値を選択します。
-
-        | 鍵 | 値 | 詳細 |
-        | --- | --- | --- |
-        | `EnableGSAPrivateChannel` | 値なし | `EnableGSA`構成済みオプションを使用します。 |
-        |  | `0` | プライベート アクセスが有効ではなく、トグル オプションがユーザーに表示されません。 |
-        |  | `1` | [プライベート アクセス] トグルが表示され、既定では無効な状態になります。 ユーザーは有効または無効にすることができます。 |
-        |  | `2` | [プライベート アクセス] トグルが表示され、既定では有効な状態になります。 ユーザーは有効または無効にすることができます。 |
-        |  | `3` | [プライベート アクセス] トグルは表示されますが、使用できません。既定では有効な状態になります。 ユーザーはプライベート アクセスを無効 *にできません* 。 |
-8. [ **自動 VPN の種類]** で、[ **オンデマンド VPN**] を選択します。
-9. **オンデマンド ルールの**場合は、[**追加**] を選択し、次の操作を行います。
-
-    - **[次の操作を行いたい]** を **[VPN の接続]** に設定します。
-    - **制限を希望する** を **すべてのドメイン** に設定します。
-
-    [Image: VPN 構成設定のセットアップ パラメーターの例のスクリーンショット。]
-10. ユーザーが VPN を無効にできないようにするには、[ **ユーザーが自動 VPN を無効にできないように** する] を **[はい**] に設定します。 既定では、この設定は構成されておらず、ユーザーは設定でのみ VPN を無効にすることができます。
-11. **[次へ]** を選択し、対象ユーザーにプロファイルを割り当てます。
-12. **[確認と作成]** セクションで、すべての情報が正しいことを確認し、**[作成]** を選択します。
-
-構成が完了し、デバイスと同期されると、対象の iOS デバイスで次のアクションが実行されます。
-
-- Microsoft Defender for Endpointがデプロイされ、サイレント モードでオンボードされます。
-- デバイスは、エンドポイント ポータルのDefenderに一覧表示されます。
-- 仮通知がユーザー デバイスに送信されます。
-- グローバル セキュリティで保護されたアクセスとその他のMicrosoft Defender for Endpoint構成された機能がアクティブ化されます。
-
-### Defender アプリにグローバル セキュリティで保護されたアクセスが表示されたことを確認する
-
-iOS 用グローバル セキュア アクセス クライアントはMicrosoft Defender for Endpointと統合されているため、ユーザー エクスペリエンスを理解すると便利です。 グローバル セキュリティで保護されたアクセスにオンボードすると、クライアントが Defender ダッシュボードに表示されます。
-
-[Image: Microsoft Defender ダッシュボードのスクリーンショット (iOS).]
-
-`EnableGSA`で  キーを設定することで、iOS 用グローバル セキュア アクセス クライアントを有効または無効にすることができます。 ユーザーは、適切なトグルを使用して、構成設定に基づいて個々のサービスまたはクライアント自体を有効または無効にすることができます。
-
-[Image: [アクティブ] と [未接続] の両方の状態画面を示す、iOS 上のグローバル セキュリティで保護されたアクセス クライアントのスクリーンショット。]
-
-### トラブルシューティング
-
-テナントのオンボード後に「セキュア アクセス」タイルがDefenderアプリに表示されない場合は、Defenderアプリを再度開いてください。
-
-対話型サインインが成功した後に Private Access アプリケーションへのアクセスで接続タイムアウト エラーが表示される場合は、アプリケーションを再度読み込む (または Web ブラウザーを更新します)。
 <!-- /MSL-PAGE -->

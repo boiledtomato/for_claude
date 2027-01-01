@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / ユーザー・デバイス・ロール・マネージド ID (part 5)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 47
+Pages in this file: 48
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 47
 ## Microsoft Entra ID の保護されたアクションとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-overview
-- Service: entra-id / role-based-access-control
-- Article date: 2025-11-03
 - Summary: Microsoft Entra ID で保護されたアクションについて説明します。
 
 Microsoft Entra ID の保護されたアクションは、[条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)に割り当てられている権限です。 ユーザーが保護されたアクションを実行しようとすると、まず、必要なアクセス許可に割り当てられている条件付きアクセス ポリシーを満たす必要があります。 たとえば、管理者が条件付きアクセス ポリシーを更新できるようにするには、最初にフィッシング詐欺に強い MFA [ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths#built-in-authentication-strengths) 満たす必要があります。
@@ -140,8 +138,6 @@ Microsoft Entra ID では、ほとんどのディレクトリ オブジェクト
 ## 無制限のアプリ登録を作成するアクセス許可を持つカスタム ロールを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/quickstart-app-registration-limits
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: カスタム ロールを割り当てて、Microsoft Entra ID で無制限のアプリ登録を許可します。
 
 このクイック スタート ガイドでは、無制限の数のアプリの登録を作成するアクセス許可があるカスタム ロールを作成した後、そのロールをユーザーに割り当てます。 ロールを割り当てられたユーザーは、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、アプリケーションの登録を作成できるようになります。 組み込みのアプリケーション開発者ロールとは異なり、このカスタム ロールには、無制限の数のアプリの登録を作成する権限が付与されます。 アプリケーション開発者ロールは権限を付与しますが、 [ディレクトリ全体](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)のオブジェクト クォータに達しないように、作成されたオブジェクトの合計数は 250 に制限されます。 Microsoft Entra カスタム ロールの作成と割り当てに必要な最小限の特権を持つロールは、特権ロール管理者です。
@@ -291,8 +287,6 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments
 ## Microsoft Entra ロールの定義を一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/role-definitions-list
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra の組み込みロール定義とカスタム ロール定義とそのアクセス許可を一覧表示する方法について説明します。
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra の組み込みロール定義とカスタム ロール定義とそのアクセス許可を一覧表示する方法について説明します。
@@ -412,8 +406,6 @@ Graph [エクスプローラー](https://aka.ms/ge)で Microsoft Graph API を�
 ## 緊急アクセス用管理者アカウントを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access
-- Service: entra-id / role-based-access-control
-- Article date: 2026-06-04
 - Summary: この記事では、緊急アクセス用アカウントを使用して、Microsoft Entra 組織から誤ってロックアウトされないようにする方法について説明します。
 
 サインインまたはロールのアクティブ化ができないため、誤ってMicrosoft Entra組織からロックアウトされないようにすることが重要です。 組織内に 2 つ以上の *緊急アクセス アカウント* を作成することで、管理アクセスの不注意による影響を軽減できます。
@@ -646,8 +638,6 @@ Graph [エクスプローラー](https://aka.ms/ge)で Microsoft Graph API を�
 ## Microsoft Entra ID の管理者向けのセキュリティで保護されたアクセス プラクティス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-planning
-- Service: entra-id / role-based-access-control
-- Article date: 2024-11-21
 - Summary: 組織の管理アクセスと管理者アカウントがセキュリティで保護されるようにします。 Microsoft Entra ID、Azure、Microsoft Online Services を構成するシステム設計者および IT 担当者向けです。
 
 ビジネス資産のセキュリティは、IT システムを管理する特権アカウントの信頼性に依存します。 サイバー攻撃者は、資格情報の盗難攻撃を使用して、管理者アカウントやその他の特権アクセスをターゲットにし、機密データへのアクセスを試みます。
@@ -1088,8 +1078,6 @@ Microsoft Office 365 によるセキュリティ インシデントの処理方�
 ## Microsoft Entra 役割の割り当てのリスト - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/view-assignments
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して Microsoft Entra ロールの割り当てを一覧表示する方法について説明します。
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra ID で割り当てたロールを一覧表示する方法について説明します。
@@ -1471,8 +1459,6 @@ GET /directory/administrativeUnits/{admin-unit-id}/scopedRoleMembers
 ## Microsoft Entra RBAC ドキュメントの新機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/whats-new
-- Service: entra-id / role-based-access-control
-- Article date: 2026-07-17
 - Summary: Microsoft Entra ロールベースのアクセス制御 (RBAC) の新機能とドキュメントの機能強化について説明します。
 
 この記事では、Microsoft Entra のロールベースのアクセス制御 (RBAC) の新機能とドキュメントの機能強化に関する情報を提供します。
@@ -1544,8 +1530,6 @@ GET /directory/administrativeUnits/{admin-unit-id}/scopedRoleMembers
 ## Microsoft Entra ユーザー、グループ、ライセンス、およびドメインのドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: グループ、ドメイン名、ライセンスを使用して、Microsoft Entra 組織のユーザー認証を管理する方法について説明します。
 
 Microsoft Entra ID には、ライセンスの割り当て、グループとユーザーの管理、ドメイン名の追加または管理を行うことができるユーザー管理サービスが用意されています。
@@ -1599,8 +1583,6 @@ Microsoft Entra ID には、ライセンスの割り当て、グループとユ�
 ## 古いゲスト アカウントを監視およびクリーンアップする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/clean-up-stale-guest-accounts
-- Service: entra-id / users
-- Article date: 2024-12-30
 - Summary: アクセス レビューを使用して古いゲスト アカウントを監視およびクリーンアップする
 
 ### 概要
@@ -1764,8 +1746,6 @@ Microsoft Entra ID には、ライセンスの割り当て、グループとユ�
 ## 管理されていない Microsoft Entra アカウントをクリーンアップする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/clean-up-unmanaged-accounts
-- Service: entra-id / users
-- Article date: 2023-05-02
 - Summary: Microsoft Entra ID の電子メール ワンタイム パスワードと PowerShell モジュールを使用して、アンマネージド アカウントをクリーンアップする
 
 ### 概要
@@ -1843,8 +1823,6 @@ Microsoft Entra テナントからアンマネージド Microsoft Entra アカ�
 ## 外部ユーザーを内部ユーザーに変換する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/convert-external-users-internal
-- Service: entra-id / users
-- Article date: 2025-01-06
 - Summary: ユーザーを再作成しなくても、ユーザーを外部から内部に変換できます。
 
 ### 概要
@@ -1916,8 +1894,6 @@ Microsoft Entra 管理センターを使用して、クラウドのみのユー�
 ## Microsoft Entra ID での代理管理 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-delegated-administration-primer
-- Service: entra-id / users
-- Article date: 2024-12-13
 - Summary: 以前の代理管理アクセス許可と、Microsoft Entra ID の新しい詳細な代理管理アクセス許可の関係
 
 ### 概要
@@ -1953,8 +1929,6 @@ Microsoft CSP がテナントの GDAP リレーションシップ要求を作成
 ## Microsoft Entra テナントを削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-delete-howto
-- Service: entra-id / users
-- Article date: 2024-12-19
 - Summary: セルフサービス テナントを含むMicrosoft Entra テナントを削除用に準備する方法について説明します。
 
 ### 概要
@@ -2152,8 +2126,6 @@ Microsoft Power BI や Azure RMS などのセルフサービス サインアッ�
 ## Microsoft Entra ID のユーザー、グループ、ライセンス、ロール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-overview-user-model
-- Service: entra-id / users
-- Article date: 2025-01-31
 - Summary: Microsoft Entra ID でのユーザー、割り当てられたライセンス、管理者ロール、動的メンバーシップ グループの間の関係
 
 ### 概要
@@ -2213,8 +2185,6 @@ Microsoft Entra ID を使用して、[Microsoft Entra 組織にデプロイさ�
 ## 電子メール検証済みユーザーのセルフサービス サインアップ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-self-service-signup
-- Service: entra-id / users
-- Article date: 2024-12-13
 - Summary: Microsoft Entra 組織でセルフサービス サインアップを使用する
 
 ### 概要
@@ -2302,8 +2272,6 @@ Get-MgPolicyAuthorizationPolicy | Select-Object AllowedToSignUpEmailBasedSubscri
 ## サービスの制限と制約 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions
-- Service: entra-id / users
-- Article date: 2026-11-13
 - Summary: Microsoft Entra サービスの使用上の制約およびその他のサービスの制限
 
 ### 概要
@@ -2316,7 +2284,7 @@ Microsoft Entra サービスの使用上の制約とその他のサービスの�
 | --- | --- |
 | Tenants | - 1 人のユーザーは、最大 500 の Microsoft Entra テナントにメンバーまたはゲストとして属することができます。<br>- 最大 200 個のテナントを作成します。 この制限は、従来のアドオン テナント作成エクスペリエンスと、Microsoft Entra 管理センターの **Governed Workforce** のセキュリティで保護されたアドオン テナント作成エクスペリエンスの両方に適用されます。<br>- テナントあたり 300 [ライセンス ベースのサブスクリプション](https://learn.microsoft.com/ja-jp/microsoft-365/commerce/licenses/subscriptions-and-licenses) (Microsoft 365 サブスクリプションなど) の制限。 |
 | Domains | - 追加できるマネージド ドメイン名は 5,000 個以下です。<br>- オンプレミスの Active Directory とのフェデレーション用にすべてのドメインを設定する場合は、最適なパフォーマンスを得るために、各テナントで 300 個のドメイン名に制限することを強くお勧めします。 サポートされる最大ドメイン名は 2,500 個です。 |
-| Resources | - 新しく作成されたテナントには、テナント作成後の最初の 2 日間に 600 個のディレクトリ オブジェクトの一時的なクォータ制限があります。 この制限は自動的に適用され、テナント管理者からのアクションは必要ありません。 2 日間が経過すると、クォータは自動的に標準の既定値 (検証済みドメインのないテナントの場合は 50,000 オブジェクト、検証済みドメインを持つテナントの場合は 300,000 オブジェクト) に自動的に復元されます。 最初の 2 日間に検証済みドメインを追加しても、すぐにクォータが増えるわけではありません。期間が終了した後に適用されるクォータ レベルが決定されます。 既存のテナントは、この一時的な制限の影響を受けられません。<br>- 既定で、Microsoft Entra ID Free エディションのユーザーは、1 つのテナントに最大 50,000 個の Microsoft Entra リソースを作成できます。 検証済みドメインが少なくとも 1 つある場合は、組織の既定の Microsoft Entra サービス クォータは 300,000 個の Microsoft Entra リソースに拡張されます。内部管理者の引き継ぎを実行し、少なくとも 1 つの確認済みドメインを持つマネージド テナントに組織が変換された後も、セルフサービス サインアップによって作成された組織の Microsoft Entra サービス クォータは、50,000 個の Microsoft Entra リソースのままになります。 このサービス制限は、Microsoft Entra の価格ページに記載されている 500,000 個のリソースの価格レベル制限とは関係ありません。既定のクォータを超えるためには、Microsoft サポートに連絡する必要があります。<br>- 管理者以外のユーザーは、最大 250 個の Microsoft Entra リソースを作成できます。 アクティブ リソースと復元可能な削除済みリソースの両方が、このクォータに加算されます。 論理的に削除されたディレクトリ オブジェクトは、復元に使用できる間も、ディレクトリ オブジェクトクォータの使用に引き続き貢献できます。 サポートされているオブジェクト型の論理的に削除されたオブジェクトの数を取得するには、「[Microsoft Graphを使用して deletedItems を一覧表示する](https://learn.microsoft.com/ja-jp/graph/api/directory-deleteditems-list?view=graph-rest-1.0)」を参照してください。 30 日未満に削除された削除済み Microsoft Entra リソースのみが復元可能です。 復元できなくなった削除済み Microsoft Entra リソースは、30 日間、4 分の 1 の値でこのクォータに加算されます。通常の作業で、このクォータを繰り返し超過する可能性のある開発者がいる場合は、無制限の数のアプリ登録を作成できる権限を持った[カスタムロールを作成して割り当てる](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/quickstart-app-registration-limits)こともできます。<br>- リソースの制限は、ユーザー、グループ、アプリケーション、サービス プリンシパルなど、特定の Microsoft Entra テナント内のすべてのディレクトリ オブジェクトに適用されます。 |
+| Resources | - 新しく作成されたテナントには、テナント作成後の最初の 2 日間に 600 個のディレクトリ オブジェクトの一時的なクォータ制限があります。 この制限は自動的に適用され、テナント管理者からのアクションは必要ありません。 2 日間が経過すると、クォータは自動的に標準の既定値 (検証済みドメインのないテナントの場合は 50,000 オブジェクト、検証済みドメインを持つテナントの場合は 300,000 オブジェクト) に自動的に復元されます。 最初の 2 日間に検証済みドメインを追加しても、すぐにクォータが増えるわけではありません。期間が終了した後に適用されるクォータ レベルが決定されます。 既存のテナントは、この一時的な制限の影響を受けられません。<br>- 既定で、Microsoft Entra ID Free エディションのユーザーは、1 つのテナントに最大 50,000 個の Microsoft Entra リソースを作成できます。 検証済みドメインが少なくとも 1 つある場合は、組織の既定の Microsoft Entra サービス クォータは 300,000 個の Microsoft Entra リソースに拡張されます。内部管理者の引き継ぎを実行し、少なくとも 1 つの確認済みドメインを持つマネージド テナントに組織が変換された後も、セルフサービス サインアップによって作成された組織の Microsoft Entra サービス クォータは、50,000 個の Microsoft Entra リソースのままになります。 このサービス制限は、Microsoft Entra の価格ページに記載されている 500,000 個のリソースの価格レベル制限とは関係ありません。既定のクォータを超えるためには、Microsoft サポートに連絡する必要があります。<br>- 管理者以外のユーザーは、最大 250 個の Microsoft Entra リソースを作成できます。 アクティブ リソースと復元可能な削除済みリソースの両方が、このクォータに加算されます。 論理的に削除されたディレクトリ オブジェクトは、復元に使用できる間も、ディレクトリ オブジェクトクォータの使用に引き続き貢献できます。 サポートされているオブジェクト型の論理的に削除されたオブジェクトの数を取得するには、「[Microsoft Graphを使用して deletedItems を一覧表示する](https://learn.microsoft.com/ja-jp/graph/api/directory-deleteditems-list)」を参照してください。 30 日未満に削除された削除済み Microsoft Entra リソースのみが復元可能です。 復元できなくなった削除済み Microsoft Entra リソースは、30 日間、4 分の 1 の値でこのクォータに加算されます。通常の作業で、このクォータを繰り返し超過する可能性のある開発者がいる場合は、無制限の数のアプリ登録を作成できる権限を持った[カスタムロールを作成して割り当てる](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/quickstart-app-registration-limits)こともできます。<br>- リソースの制限は、ユーザー、グループ、アプリケーション、サービス プリンシパルなど、特定の Microsoft Entra テナント内のすべてのディレクトリ オブジェクトに適用されます。 |
 | スキーマ拡張機能 | - 文字列型の拡張の最大文字数は 256 文字です。<br>- バイナリ型の拡張は 256 バイトに制限されます。<br>- 1 つの Microsoft Entra リソースに対して書き込める拡張値は、("すべて" の型と "すべて" のアプリケーションで合計) 100 個のみです。<br>- 文字列型またはバイナリ型の単一値の属性を使用して拡張できるのは、User、Group、TenantDetail、Device、Application、および ServicePrincipal エンティティのみです。<br>- DateTime 型の拡張機能では、"equals" 演算子のみがサポートされています。 "より大きい" や "より小さい" などの範囲演算子はサポートされていません。 |
 | アプリ ロールと公開されているアクセス許可スコープ | アプリケーションまたはサービス プリンシパルごとに最大 700 個の既定のアクセス許可定義。アプリ ロール (`appRoles`) と公開された委任されたアクセス許可スコープ間で共有されます。 有効な定義と無効な定義の両方がカウントされます。 この制限は、1,200 エントリのアプリケーション マニフェストの制限と、アプリ ロールの割り当ての制限とは別です。 ルールのカウント、制限を超える既存のオブジェクトの動作、および設計ガイダンスについては、「 [アプリ ロールの制限](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#app-role-limits)」を参照してください。 |
 | Applications | - 最大 100 人のユーザーおよびサービス プリンシパルが 1 つのアプリケーションの所有者になれます。<br>- ユーザー、グループ、またはサービス プリンシパルに割り当てることのできるアプリ ロールは 1,500 までです。 この制限は、すべてのアプリ ロールにわたる割り当て済みサービス プリンシパル、ユーザー、グループが対象です。1 つのアプリ ロールの割り当ての数に対するものではありません。 この制限には、リソース サービス プリンシパルが論理的に削除されたアプリ ロールの割り当てが含まれます。<br>- ユーザーは、パスワードベースのシングル サインオンを使用して、最大 48 個のアプリに対して資格情報を構成できます。 この制限は、ユーザーが割り当てられているグループのメンバーである場合ではなく、ユーザーがアプリに直接割り当てられているときに構成された資格情報にのみ適用されます。<br>- 1 つのグループでは、パスワードベースのシングル サインオンを使用して、最大 48 個のアプリに対して資格情報を構成できます。<br>- 追加の制限については、[サポートされているアカウントの種類別の検証の相違点](https://learn.microsoft.com/ja-jp/entra/identity-platform/supported-accounts-validation)に関するページをご覧ください。 |
@@ -2343,8 +2311,6 @@ Microsoft Entra サービスの使用上の制約とその他のサービスの�
 ## 管理者による非管理対象ディレクトリの引き継ぎ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/domains-admin-takeover
-- Service: entra-id / users
-- Article date: 2026-06-18
 - Summary: 管理されていない Microsoft Entra 組織 (シャドウ テナント) で DNS ドメイン名を引き継ぐ方法。
 
 ### 概要
@@ -2549,8 +2515,6 @@ PowerShell の例で使用されているこれらのコマンドと API 呼び�
 ## カスタム ドメイン名を追加して確認する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/domains-manage
-- Service: entra-id / users
-- Article date: 2026-04-07
 - Summary: Microsoft Entra IDでドメイン名を管理するための管理の概念と方法
 
 ### 概要
@@ -2665,8 +2629,6 @@ Microsoft Entra IDのドメイン名のほとんどの管理タスクは、Micro
 ## PowerShell と Graph を使用したサブドメイン認証の種類の変更 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/domains-verify-custom-subdomain
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: Microsoft Entra ID のルート ドメイン設定から継承された既定のサブドメイン認証設定を変更します。
 
 ### 概要
@@ -2793,8 +2755,6 @@ POST https://graph.microsoft.com/v1.0/{tenant-id}/domains/foo.contoso.com/promot
 ## グループに秘密度ラベルを割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-assign-sensitivity-labels
-- Service: entra-id / users
-- Article date: 2026-04-03
 - Summary: 秘密度ラベルをグループに割り当てる方法について説明します。 トラブルシューティング情報を参照し、その他のリソースを表示します。
 
 ### 概要
@@ -3011,8 +2971,6 @@ Microsoft が運営するすべてのリージョンでは、Microsoft を選択
 ## Azure portal でグループの一覧をダウンロードする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-download
-- Service: entra-id / users
-- Article date: 2025-12-05
 - Summary: Microsoft Entra ID の Azure 管理センターでグループ プロパティを一括ダウンロードします。
 
 ### 概要
@@ -3089,8 +3047,6 @@ Microsoft Entra ID のポータルで、組織内のすべてのグループの�
 ## グループ メンバーシップの一覧を一括でダウンロードする - Azure portal - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-download-members
-- Service: entra-id / users
-- Article date: 2026-06-18
 - Summary: Microsoft Entra 管理センターでグループ メンバーを一括ダウンロードします。
 
 ### 概要
@@ -3157,8 +3113,6 @@ Microsoft Entra 管理センターから、組織のグループ メンバーを
 ## CSV ファイルをアップロードしてグループ メンバーを一括追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-import-members
-- Service: entra-id / users
-- Article date: 2026-06-18
 - Summary: コンマ区切り値 (CSV) ファイルを使用して、グループ メンバーを一括で追加します。
 
 ### 概要
@@ -3277,8 +3231,6 @@ Member object ID or user principal name [memberObjectIdOrUpn] Required
 ## CSV ファイルをアップロードしてグループ メンバーを一括削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-remove-members
-- Service: entra-id / users
-- Article date: 2026-06-18
 - Summary: コンマ区切り値 (CSV) ファイルを使用して、一括操作でグループ メンバーを削除します。
 
 ### 概要
@@ -3364,8 +3316,6 @@ joseph@contoso.com
 ## 静的グループを動的メンバーシップ グループに変更する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-change-type
-- Service: entra-id / users
-- Article date: 2025-07-10
 - Summary: Azure ポータルまたは PowerShell コマンドレットを使用して、既存のメンバーシップ グループを静的から動的に変換する方法について説明します。
 
 ### 概要
@@ -3474,8 +3424,6 @@ ConvertStaticGroupToDynamic "a58913b2-eee4-44f9-beb2-e381c375058f" "user.display
 ## 動的メンバーシップ グループを作成または編集し、その処理状態を取得する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-create-rule
-- Service: entra-id / users
-- Article date: 2024-12-19
 - Summary: Azure portal で動的メンバーシップ グループのルールを作成または更新し、その処理状態を確認する方法について説明します。
 
 ### 概要
@@ -3577,7 +3525,7 @@ Microsoft Entra ID には、重要なルールをすばやく作成したり更�
 
 **[最後のメンバーシップの変更**] には、次のステータス メッセージが表示されます。
 
-- ** &lt;日付と時刻&gt;**: メンバーシップはこの日時に最後に更新されました。
+- **&lt;日付と時刻&gt;**: メンバーシップはこの日時に最後に更新されました。
 - **進行中**: 更新は現在進行中です。
 - **不明**:最終更新時刻を取得することができません。 新しいグループである可能性があります。
 
@@ -3596,8 +3544,6 @@ Microsoft Entra ID には、重要なルールをすばやく作成したり更�
 ## Microsoft Entra IDで動的メンバーシップ グループのルールを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-11-16
 - Summary: 動的メンバーシップ グループのルールを管理して、グループ メンバーとルール参照を自動的に設定する方法について説明します。
 
 ### 概要
@@ -4130,8 +4076,6 @@ Get-MgDevice -Search "displayName:YourMachineNameHere" -ConsistencyLevel eventua
 ## 動的メンバーシップ処理用の PowerShell サンプル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-membership-powershell-samples
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: これらの PowerShell サンプルを使用して、インシデント対応中にMicrosoft Entra グループと管理単位の動的メンバーシップ ルール処理を一時停止および再開します。
 
 動的メンバーシップ ルールによって、Microsoft Entra テナントで意図しない変更や処理の遅延が発生した場合は、ルール処理を一時停止して問題を含め、復旧中に制御された順序で再開できます。 これらのサンプルでは、動的グループと動的管理単位の両方について説明します。
@@ -4178,12 +4122,371 @@ Note
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/users/groups-dynamic-rule-advanced"} -->
+## 動的メンバーシップ グループで MemberOf Next と Transitive Reports To を使用する (プレビュー) - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced
+- Summary: MemberOf Next と Transitive Reports To を使用して、Microsoft Entra ID で、他のグループのメンバーやマネージャー配下の完全なレポート ライン階層から動的メンバーシップ グループを作成する方法について説明します。
+
+Microsoft Entra ID ガバナンスで使用できる、Microsoft Entra IDの動的メンバーシップ グループの 2 つの新機能により、グループ管理を簡素化し、手動メンテナンスを削減します。
+
+- **MemberOf Next** は、 [MemberOf 機能](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of)の新しいバージョンです。 選択した他のグループのメンバーが動的メンバーシップ グループまたは動的管理単位に設定されます。 Microsoft Entraはメンバーシップをフラット化するため、グループにはグループではなくユーザーまたはデバイス自体が含まれます。 つまり、アプリの割り当てなどのシナリオでグループを使用できます。
+- **Transitive Reports To** は、マネージャーの直属の部下だけでなく、マネージャーの報告階層全体にメンバーシップを拡張します。
+
+これらの機能を使用して、エンタイトルメント管理の自動割り当てポリシーやライフサイクル ワークフローなど、ガバナンスコントロールのスコープを設定します。
+
+MemberOf Next または Transitive Reports To を使用するグループは、スケジュールに従って 1 日に 2 回更新されます。 このスケジュールにグループを配置するには、優先度を **Standard** に設定します。 既存の動的メンバーシップ グループは影響を受けず、これまでどおり機能し続けます。
+
+Note
+
+Microsoft Entra 管理センター、Microsoft Graph、およびルール構文では、MemberOf Next は引き続き **MemberOf** と呼ばれ、ルール構文は変更されていません。 既存の MemberOf ルールを書き換える必要はありません。 既存の MemberOf グループを MemberOf Next に移動するには、グループの優先度を **Standard** に変更します。 詳細については、この記事で後述する 「既存の MemberOf グループを MemberOf Next に移動する」 を参照してください。
+
+Important
+
+MemberOf Next と Transitive Reports To は現在プレビュー段階です。 この情報は、リリース前に変更される可能性のあるプレリリース製品に関連しています。 これらのルールを使用する前に、プレビューの制限事項を確認してください。
+
+### 標準優先度のしくみ
+
+MemberOf Next または Transitive Reports To を使用するルールを持つグループは、標準優先度を使用する必要があります。 グループのルールで MemberOf Next または Transitive Reports To が使用されていて、グループが Standard 優先度に設定されていない場合、グループを作成または保存することはできません。 優先度を Standard に設定するか、ルールから演算子を削除するように求めるエラーが表示されます。
+
+| - | 優先度が高い (既定値) | 標準優先度 |
+| --- | --- | --- |
+| 使用者 | ユーザー属性またはデバイス属性に基づくルール (Direct Reports ルールを含む) | MemberOf Next または Transitive Reports To を使用するルール |
+| メンバーシップの更新時 | ディレクトリの変更が処理される | スケジュールに従って、1 日に 2 回 |
+| License | Microsoft Entra ID P1 | Microsoft Entra ID ガバナンス |
+
+Standard 優先度グループから期待される内容を次に示します。
+
+- グループを作成すると、Microsoft Entraすぐに処理が開始されるため、次にスケジュールされた更新を待つ必要はありません。 最初の更新にかかる時間は、追加する必要があるメンバーの数と、テナント内の他のアクティビティによって異なります。
+- その後、Microsoft Entra はルールを再評価し、メンバーシップを 1 日に 2 回更新します。
+- 新しい雇用、マネージャーの変更、ソース グループの変更など、ディレクトリの変更は、次回のスケジュールされた更新後にグループに表示されます。
+
+Important
+
+Standard 優先度グループはスケジュールに従って更新されるため、メンバーシップは次の更新まで古くなっている可能性があります。 アクセス権をすぐに付与または削除する必要がある場合は、これらのグループを使用しないでください。 たとえば、ユーザーのアクセス権をすぐに取り消すために Standard 優先度グループに依存しないでください。
+
+### Prerequisites
+
+- 次のいずれかのMicrosoft Entraロール。 ニーズを満たす最小限の特権ロールを使用します。
+    - [グループ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#groups-administrator)。
+    - [ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)。
+    - セキュリティ グループ専用の [Intune 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#intune-administrator)。 このロールは、Microsoft 365 グループを管理できません。
+    - [グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)。
+- テナント内の Microsoft Entra ID ガバナンス ライセンス 「ライセンスの要件」を参照してください。
+
+### ライセンス要件
+
+MemberOf Next レポートと Transitive Reports To レポートには Microsoft Entra ID ガバナンス が必要です。 Microsoft Entra ID ガバナンスは、他のMicrosoft ライセンス プランにも含まれています。 現在の一覧については、[Microsoft Entra ID ガバナンス ライセンスの基本](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
+
+テナント内のメンバー ユーザーの場合は、次をカバーするのに十分なMicrosoft Entra ID ガバナンスを含むライセンスが必要です。
+
+- MemberOf Next または Transitive Reports To を使用する 1 つ以上の動的メンバーシップ グループのメンバーである一意の各ユーザー。
+- これらのグループを作成または構成する各管理者。
+
+これらの機能を使用する複数のグループに属している場合や、ユーザーを構成する管理者である場合でも、各ユーザーを 1 回だけカウントします。 これらのライセンスを個々のユーザーに割り当てる必要はありません。
+
+たとえば、これらのグループに 1,000 人の一意のメンバー ユーザーと、それらのグループに含まれていない 2 人の管理者が含まれている場合、テナントには、Microsoft Entra ID ガバナンスを含む少なくとも 1,002 個のライセンスが必要です。
+
+他の動的メンバーシップ グループのライセンス要件は変更されません。 詳細については、「[動的メンバーシップ グループのライセンス要件](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-membership#license-requirements)」を参照してください。
+
+高度な動的グループ機能のライセンスの前提条件については、[Microsoft Entra ID ガバナンス のライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
+
+テナントにMicrosoft Entra ID ガバナンスライセンスがなくなった場合、これらのルールを使用するグループは更新を停止し、グループの概要ページに処理エラーが表示されます。
+
+### MemberOf Next
+
+必要なユーザーまたはデバイスが既に他のグループにあり、すべてのメンバーを含む 1 つのグループが必要な場合は、MemberOf Next を使用します。 メンバーを含めるグループは、*ソース グループ*と呼ばれます。 たとえば、*プロジェクト チーム* グループのメンバー全員と*セキュリティ部門*グループのメンバー全員を含むプロジェクトグループを作成します。 この例では、*Projectチーム*と*セキュリティ部門*がソース グループです。
+
+- ソース グループにはメンバーシップが割り当てられている必要があります。 動的メンバーシップ グループをソース グループにすることはできません。 ルールを保存した後にソース グループが動的メンバーシップに変更された場合、グループの処理は一時停止され、そのメンバーシップが古くなる可能性があります。
+- MemberOf Next は、ユーザーとデバイスの両方で動作します。 ユーザーにとって、動的メンバーシップ グループは、セキュリティ グループまたは Microsoft 365 グループのいずれかになります。 デバイスの場合は、Microsoft 365 グループにユーザーのみを含めることができるため、セキュリティ グループを使用します。
+- 複数のソース グループに含まれるユーザーは、動的メンバーシップ グループに 1 回表示されます。
+- ソース グループの直接メンバーのみが含まれます。 ソース グループに別のグループが含まれている場合、その入れ子になったグループのメンバーは含まれません。
+
+#### MemberOf Next と以前の memberOf プレビューの違い
+
+以前の MemberOf プレビューはスケーラブルではなく、テナント内のすべてのグループの動的メンバーシップ グループ処理を遅くする可能性があります。 MemberOf Next は、大規模なテナント向けに設計された新しい処理アーキテクチャ上に再構築されています。
+
+使用するグループは、他の動的メンバーシップ グループとは別に実行されるため、テナントの残りの部分の処理が遅くなることはありません。 1 日に 2 回、予測可能なスケジュールで更新されます。 また、テナントごとに最大 1,000 個のグループを使用し、以前の制限の 2 倍に設定し、MemberOf を 1 つのルール内の他の条件と組み合わせて、ルール ビルダーでルールを作成することもできます。
+
+同じままなのは、製品に表示される名前とルール構文であるため、既存のルールは機能し続けます。
+
+| - | 以前の memberOf プレビュー | MemberOf Next |
+| --- | --- | --- |
+| Status | 2026 年 11 月 3 日終了 | パブリック プレビュー |
+| 管理センターでの名前とルール構文 | MemberOf | MemberOf (変更なし) |
+| ルールの構文 | `user.memberOf -any (group.objectId -in [...])` | 同じ構文。 他の式と組み合わせることもできます。 |
+| 処理中 | 他のすべての動的メンバーシップ グループと共有 | 標準の優先度で分離 |
+| 更新のタイミング | 予測不可能 | 1 日に 2 回 |
+| 他の動的メンバーシップ グループへの影響 | テナント全体の処理が遅くなる可能性がある | None |
+| テナントあたりのグループ数 | 500 | 1,000 Transitive Reports To と共有 |
+| 1 つのルールで他の式と組み合わせる | No | Yes |
+| ルールビルダー | いいえ、ルール構文ボックスのみ | Yes |
+| License | Microsoft Entra ID P1 | Microsoft Entra ID ガバナンス |
+
+MemberOf Next と Transitive Reports To は、大規模なテナントのガバナンス シナリオ用に構築され、専用の処理で実行されます。 そのため、Microsoft Entra ID ガバナンスの一部です。
+
+以前のプレビューの提供終了と移行のガイダンスについては、 [動的メンバーシップ グループの非推奨の memberOf プレビューを](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of)参照してください。
+
+#### ルールの構文
+
+ユーザーのグループの場合:
+
+```text
+user.memberOf -any (group.objectId -in ['<groupObjectId1>', '<groupObjectId2>'])
+```
+
+デバイスのグループの場合:
+
+```text
+device.memberOf -any (group.objectId -in ['<groupObjectId1>', '<groupObjectId2>'])
+```
+
+各プレースホルダーをソース グループのオブジェクト ID に置き換えます。 構文は以前の memberOf プレビューと同じです。 MemberOf Next では、ルールを他の式と組み合わせることもできます。 この記事の後半で「MemberOf Next を他の式と組み合わせる」を参照してください。
+
+#### MemberOf Next でグループを作成する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[グループ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#groups-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[グループ]**&gt;**[すべてのグループ]** に移動します。
+3. **新しいグループ**を選択します。
+4. **[グループの種類]** で、**[セキュリティ]** または **[Microsoft 365]** を選択し、グループ名を入力します。
+5. [ **メンバーシップの種類**] で、[ **動的ユーザー** ] または [ **動的デバイス**] を選択します。
+6. **[グループの優先度]** では、**[標準]** を選択します。
+7. [ **動的クエリの追加]** を選択します。
+8. ルール ビルダーで、 **オペレーター** の一覧を開き、[ **MemberOf**] を選択します。
+9. **値** に、ソース グループのオブジェクト ID をコンマで区切って入力します。 ルールが**ルール構文** ボックスに表示されます。
+10. [ **規則の保存]** を選択し、[ **作成**] を選択します。
+
+#### MemberOf Next を他の式と組み合わせる
+
+MemberOf Next ルールは、他の式で絞り込むことができます。 たとえば、このルールには、Redmond にあるソース グループのメンバーが含まれます。
+
+```text
+user.memberOf -any (group.objectId -in ['aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb']) -and user.city -eq "Redmond"
+```
+
+ルール ビルダーで **MemberOf** を選択した後、そこに式を追加することはできません。 それらを追加するには、**[ルール構文]** ボックスでルールを編集します。
+
+#### 既存の MemberOf グループを MemberOf Next に移動する
+
+テナントで Microsoft Entra ID ガバナンス を使用しており、以前のプレビューで MemberOf を使用している動的メンバーシップ グループがある場合は、グループを再作成したり、ルールを書き換えたりする必要はありません。 各グループの優先度を **Standard** に変更します。 ルールと現在のメンバーは同じままであり、グループは Standard 優先度スケジュールで更新を開始します。
+
+Important
+
+グループの優先度を変更する前に、ルール内のすべてのソースグループがまだ存在していることを確認してください。 ソース グループが削除された場合は、最初にルールからそのオブジェクト ID を削除します。 ルールで既に存在しないソース グループが参照されているグループは更新できません。
+
+Microsoft Entra 管理センター内の 1 つのグループの優先度を変更するには:
+
+1. **Entra ID**&gt;**グループ**&gt;**すべてのグループ**に移動し、グループを選択します。
+2. **[プロパティ]** を選択します。
+3. **[グループの優先度**] で [**標準**] を選択し、[**保存]** を選択します。
+
+Microsoft Graphで優先度を変更するには:
+
+```http
+PATCH https://graph.microsoft.com/beta/groups/{group-id}
+Content-Type: application/json
+
+{
+  "dynamicMembershipPriority": "Standard"
+}
+```
+
+MemberOf を使用するテナント内のすべての動的メンバーシップ グループの優先順位を変更するには、Microsoft Graph PowerShell を使用できます。 次のスクリプトには、バージョン 2.41.2 以降の `Microsoft.Graph.Authentication` および `Microsoft.Graph.Groups` モジュールが必要です。 実行する前に、`<tenant-id>` をご自身のテナント ID に置き換えてください。 このスクリプトは、見つかったグループの数を示し、各グループの優先度を Standard に変更した後、各グループの優先度を一覧表示して、変更を確認できるようにします。
+
+```powershell
+Import-Module Microsoft.Graph.Authentication -MinimumVersion 2.41.2 -ErrorAction Stop
+Import-Module Microsoft.Graph.Groups -MinimumVersion 2.41.2 -ErrorAction Stop
+Connect-MgGraph -TenantId "<tenant-id>" `
+    -Scopes "Group.ReadWrite.All" -ErrorAction Stop
+
+$groups = @(Get-MgGroup -All `
+    -Filter "groupTypes/any(c:c eq 'DynamicMembership')" `
+    -Property Id,DisplayName,MembershipRule `
+    -ErrorAction Stop |
+    Where-Object { $_.MembershipRule -match 'memberOf' })
+
+Write-Host "Target groups: $($groups.Count)"
+
+foreach ($group in $groups) {
+    Invoke-MgGraphRequest -Method PATCH `
+        -Uri "https://graph.microsoft.com/beta/groups/$($group.Id)" `
+        -Body @{ dynamicMembershipPriority = "Standard" } `
+        -ErrorAction Stop
+}
+
+foreach ($group in $groups) {
+    Invoke-MgGraphRequest -Method GET `
+        -Uri "https://graph.microsoft.com/beta/groups/$($group.Id)?`$select=id,displayName,dynamicMembershipPriority" `
+        -ErrorAction Stop |
+        ConvertTo-Json -Depth 5
+}
+```
+
+### Transitive Reports To
+
+リーダーの組織全体のグループが必要な場合は、Transitive Reports To を使用します。 1 人のマネージャーを選択すると、グループには、そのマネージャーの直属の部下、その部下の部下、およびレポート階層の下位でマネージャーの下位 99 階層までが含まれます。 誰かが組織に参加したり、マネージャーを変更したり、退職したりすると、次にスケジュールされた更新によってメンバーシップが調整されます。
+
+Note
+
+マネージャーもグループに追加されます。
+
+#### Transitive Reports To と直属の部下の比較
+
+| - | 直属の部下 | Transitive Reports To |
+| --- | --- | --- |
+| 含まれるユーザー | 上司と上司の直属の部下 | マネージャーと、マネージャー以下のすべての従業員、あらゆるレベルの従業員 |
+| 1 つのルールで他の式と組み合わせる | No | Yes |
+| ルールビルダー | いいえ、ルール構文ボックスのみ | Yes |
+| 更新のタイミング | ディレクトリの変更が処理される | 1 日に 2 回 |
+
+直属の部下ルールでは、リーダーの組織のグループが最初のレベルで停止するため、マネージャーごとに 1 つのグループか、残りの部分をカバーするスクリプトが必要です。 Transitive Reports To は、階層全体を 1 つのルールでカバーします。 1 つのレベルのみが必要な場合は、Direct Reports を使用します。
+
+#### ルールの構文
+
+この規則では、次の構文が使用されます。
+
+```text
+Transitive Reports To {objectID_of_manager}
+```
+
+有効なルールの例を次に示します。ここで、 `aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb` はマネージャーのオブジェクト ID です。
+
+```text
+Transitive Reports To aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
+```
+
+次のヒントは、ルールを正しく使用するのに役立ちます。
+
+- マネージャー ID は、マネージャーのオブジェクト ID です。 マネージャーのプロファイルで見つけることができます。
+- ルールは、すべてのレベルで **Manager** プロパティに従います。 ユーザーのマネージャーが設定されていないか、間違っている場合、そのユーザーとそのユーザーを通じて報告するユーザーは含まれません。
+
+#### Transitive Reports To を使用してグループを作成する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[グループ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#groups-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[グループ]**&gt;**[すべてのグループ]** に移動します。
+3. **新しいグループ**を選択します。
+4. **[グループの種類]** で、**[セキュリティ]** または **[Microsoft 365]** を選択し、グループ名を入力します。
+5. [ **メンバーシップの種類**] で、[ **動的ユーザー**] を選択します。
+6. **[グループの優先度]** では、**[標準]** を選択します。
+7. [ **動的クエリの追加]** を選択します。
+8. ルール ビルダーで [**演算子**] リストを開き、**TransitiveReportsTo** を選択します。
+9. **値** に、マネージャーのオブジェクト ID を入力します。 ルールが**ルール構文** ボックスに表示されます。
+10. [ **規則の保存]** を選択し、[ **作成**] を選択します。
+
+#### Transitive Reports To を他の式と組み合わせる
+
+直属のレポートルールとは異なり、他の条件で Transitive Reports To ルールを絞り込むことができます。 たとえば、このルールには、ある国で働くマネージャーの組織内のユーザーが含まれます。
+
+```text
+Transitive Reports To aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb -and user.country -eq "United States"
+```
+
+ルール ビルダーで **TransitiveReportsTo** を選択した後、そこに式を追加することはできません。 それらを追加するには、**[ルール構文]** ボックスでルールを編集します。
+
+「Transitive Reports To」はユーザーに対してのみ機能します。 これを使用してグループにデバイスを追加することはできません。また、デバイスとデバイス プロパティを組み合わせた規則 ( `device.deviceOSType`など) は拒否されます。
+
+### 動的管理単位
+
+動的管理単位のメンバーシップ規則で MemberOf Next を使用することもできます。 規則の構文は、グループの構文と同じです。 MemberOf Next を使用する管理単位は Standard 優先度を使用する必要があり、テナントにはMicrosoft Entra ID ガバナンスが必要です。 MemberOf Next を使用する管理単位は、MemberOf Next または推移的なレポートを使用するグループと同じ制限の 1,000 にカウントされます。
+
+### グループが最新かどうかを確認する
+
+Microsoft Entra 管理センターでグループのページを開き、その処理状態とメンバーシップが最後に更新された日時を確認します。 処理に失敗した場合、ページにエラーが表示されます。 詳細については、 [ルールの処理状態の確認を](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-create-rule#check-the-processing-status-for-a-rule)参照してください。
+
+### プレビューの制限事項
+
+パブリック プレビュー中は、次の制限が適用されます。
+
+#### Limits
+
+| Limit | 値 |
+| --- | --- |
+| MemberOf Next または Transitive Reports To を使用するテナントごとのグループと管理単位の合計 | 1,000。 テナントがこの制限に達すると、これらのルールを使用するグループや管理単位をこれ以上作成することはできません。 |
+| 1 つの MemberOf Next ルールのソース グループ | 50 |
+| Transitive Reports To が従うマネージャーの下位にあるレポート階層のレベル | 99 |
+
+これらの制限も適用されます。
+
+- これらのグループは、テナントあたり 15,000 個の動的メンバーシップ グループの制限にカウントされます。
+- MemberOf を使用するエンタイトルメント管理の自動割り当てポリシーは、1,000 の制限にカウントされます。
+- MemberOf Next を使用する動的管理単位は、1,000 の制限にカウントされます。
+- ルールに 50 を超えるソース グループがある場合は、保存できません。
+
+#### Rules
+
+- MemberOf Next または Transitive Reports To を使用するグループは、Standard 優先度を使用する必要があります。 グループが Standard 優先度に設定されていない場合、グループを作成または保存することはできません。
+- 標準優先度は、MemberOf Next または Transitive Reports To を使用するグループでのみ使用できます。 ユーザー属性またはデバイス属性のみを使用するルールでは、Standard 優先度を使用できません。
+- MemberOf Next には、各ソース グループの直接メンバーのみが含まれます。 入れ子になったグループのメンバーは含まれません。 ソース グループにはメンバーシップが割り当てられている必要があります。 動的メンバーシップ グループをソース グループにすることはできません。
+- MemberOf Next または Transitive Reports To を、 `-match` 演算子または `-notMatch` 演算子と組み合わせることはできません。
+- ルール ビルダーで、**式の追加**は、**MemberOf**または**TransitiveReportsTo**を選択した後は使用できません。 さらに式を追加するには、**ルール構文**の下にある**編集**を選択し、そこでルールを編集します。
+- 「Transitive Reports To」はユーザーに対してのみ機能します。 これを使用して、デバイスをグループに追加したり、デバイスのプロパティと組み合わせたりすることはできません。
+- [ルールの **検証** ] を使用して、MemberOf Next または Transitive Reports To を使用するルールをテストすることはできません。
+- グループに対する処理が一時停止されている状態でそのルールを変更すると、そのルールは検証されずに保存されます。 処理を再開すると、Microsoft Entra 管理センター のそのグループのページにエラーが表示されます。
+
+#### タイミング
+
+- メンバーシップは 1 日に 2 回更新され、直ちに更新されるわけではありません。 アクセスをすぐに変更する必要がある場合は、これらのグループを使用しないでください。
+- ディレクトリの変更がメンバーシップ処理で利用可能になるまでには、時間がかかります。 マネージャーの割り当てを変更した直後またはソース グループを作成した直後にグループを作成した場合、次回の更新がスケジュールされるまで、グループにそれらの変更が反映されない可能性があります。
+
+#### ルール内のグループまたはマネージャーが見つからない場合
+
+ルールは、Microsoft Entra が見つけられないグループまたはマネージャーを参照できます。 これは次の場合に発生します。
+
+- ルール内のオブジェクト ID の型が正しくありません。
+- ソース グループまたはマネージャーが削除されました。
+- ソース グループまたはマネージャーが最近作成または復元され、変更がまだメンバーシップ処理に達していません。
+
+これは次のように動作します。
+
+- 動的メンバーシップ グループは、その回の実行では更新されません。 Microsoft Entraは、スケジュールされた各更新で再試行します。
+- オブジェクトが利用可能になると、グループは次回のスケジュールされた更新で再び更新を開始します。 たとえば、削除されたソース グループを復元する場合、ルールを変更する必要はありません。
+- オブジェクト ID が間違っているか、オブジェクトが完全に削除された場合、グループはそれ自体で再び更新を開始しません。 ルールを編集して、オブジェクト ID を削除または修正します。
+
+#### 可用性
+
+- Microsoft Entra パブリック クラウドでのみ利用可能です。 Microsoft Azure Government や 21Vianet が運営するMicrosoft Azureなど、各国のクラウドでは使用できません。
+
+### よく寄せられる質問
+
+#### MemberOf Next は、終了した以前の MemberOf プレビューとどのように異なりますか?
+
+以前の MemberOf プレビューはスケーラブルではなく、テナント内のすべてのグループの動的メンバーシップ グループ処理を遅くする可能性があります。 MemberOf Next は、大規模なテナント向けに設計された新しい処理アーキテクチャ上に再構築されています。 使用するグループは、他の動的メンバーシップ グループとは別に実行されるため、テナントの残りの部分の処理が遅くなることはありません。 1 日に 2 回、予測可能なスケジュールで更新されます。 また、テナントごとに最大 1,000 個のグループを使用し、以前の制限の 2 倍に設定し、MemberOf を 1 つのルール内の他の条件と組み合わせて、ルール ビルダーでルールを作成することもできます。
+
+#### 既存の MemberOf ルールを書き換える必要がありますか?
+
+No. MemberOf Next では、移行を容易にするために、製品内で同じ名前を使用し、以前のプレビューと同じルール構文を採用しています。 テナントでMicrosoft Entra ID ガバナンスを使用している場合は、グループの優先度を **Standard** に変更してください。
+
+#### 既存の動的メンバーシップ グループは変更されますか?
+
+No. 既存の動的メンバーシップ グループは、現在の優先順位を維持し、現在と同じように機能し続けます。
+
+#### 新しいグループがメンバーを取得するまでにどのくらいの時間がかかりますか?
+
+Microsoft Entra は、新しい Standard 優先順位グループを作成するとすぐに、その処理を開始します。 次回のスケジュールされた更新を待つことはありません。 最初の更新にかかる時間は、追加する必要があるメンバーの数と、テナント内の他のアクティビティによって異なります。 メンバーシップが最後に更新された日時を確認するには、Microsoft Entra 管理センターでグループの概要ページを開き、**最終メンバーシップ変更** を確認します。
+
+#### 新しいユーザーがまだグループに入っていないのはなぜですか?
+
+標準優先度グループは 1 日に 2 回更新されます。 次回のスケジュールされた更新の後に、ディレクトリの変更が表示されます。
+
+#### Standard 優先度グループの更新のタイミングや頻度を変更できますか?
+
+No. 更新スケジュールは、Microsoftによって管理されます。 標準優先度グループを更新するタイミングまたは頻度は変更できません。
+
+#### 条件付きアクセスやその他のアクセス シナリオでこれらのグループを使用できますか?
+
+はい、そのシナリオで次回の定期更新まで待てる場合は可能です。 アクセス権をすぐに付与または削除する必要がある場合は、これらのグループを使用しないでください。
+
+#### ソース グループを削除したり、間違ったオブジェクト ID を入力したりするとどうなりますか?
+
+オブジェクトが見つかるか、ルールを修正するまで、グループの更新が停止します。 Microsoft Entraは、スケジュールされた各更新で再試行します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/users/groups-dynamic-rule-member-of"} -->
 ## 動的メンバーシップ グループの非推奨の memberOf プレビュー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-member-of
-- Service: entra-id / users
-- Article date: 2026-11-16
 - Summary: Microsoft Entra IDの動的メンバーシップ グループの非推奨の memberOf プレビューについて説明し、MemberOf Next に移行するためのガイダンスを見つけます。
 
 Important
@@ -4228,8 +4531,6 @@ MemberOf Next は、1 日 2 回のスケジュールでの個別処理によっ�
 ## 動的メンバーシップ グループのよりシンプルで高速なルールを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-more-efficient
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: メンバーシップ ルールを最適化してグループを自動的に設定する方法について説明します。
 
 ### 概要
@@ -4314,8 +4615,6 @@ MemberOf Next は、1 日 2 回のスケジュールでの個別処理によっ�
 ## 動的メンバーシップ グループの規則を検証する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-validation
-- Service: entra-id / users
-- Article date: 2024-12-19
 - Summary: Microsoft Entra ID で動的メンバーシップ グループのルールに対してメンバーをテストする方法について説明します。
 
 ### 概要
@@ -4357,8 +4656,6 @@ Warnung
 ## 動的グループへのユーザーの追加 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-tutorial
-- Service: entra-id / users
-- Article date: 2025-01-31
 - Summary: ユーザー メンバーシップの規則を含んだグループを使って、ユーザーを自動的に追加したり削除したりします。
 
 ### 概要
@@ -4450,8 +4747,6 @@ Azure サブスクリプションをお持ちでない場合は、開始する�
 ## Microsoft 365 グループの有効期限を設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-lifecycle
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: Microsoft Entra ID で Microsoft 365 グループの有効期限を設定する方法について説明します。
 
 ### 概要
@@ -4653,8 +4948,6 @@ PowerShell コマンドレットを使用して、Microsoft Entra 組織の Micr
 ## グループ、メンバー、所有者の検索とフィルター (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-members-owners-search
-- Service: entra-id / users
-- Article date: 2025-09-04
 - Summary: Microsoft Entra でグループのメンバーと所有者を検索し、フィルター処理します。
 
 ### 概要
@@ -4712,8 +5005,6 @@ Contains 検索では、リテラル部分文字列の一致ではなく、ト�
 ## Microsoft Entra ID でグループの名前付けポリシーを適用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-naming-policy
-- Service: entra-id / users
-- Article date: 2025-01-14
 - Summary: Microsoft Entra ID で Microsoft 365 グループの名前付けポリシーを設定する方法について説明します。
 
 ### 概要
@@ -4967,7 +5258,7 @@ Microsoft Entra ID でグループ名前付けポリシーを設定した後、�
 | Microsoft Teams | ユーザーがチーム名を入力すると、Microsoft Teams に、グループ名前付けポリシーが適用された名前が表示されます。 ユーザーがカスタム禁止単語を入力すると、その禁止単語と共にエラー メッセージが表示されるので、ユーザーはそれを削除できます。 |
 | SharePoint | ユーザーがサイト名またはグループの電子メール アドレスを入力すると、SharePoint に、名前付けポリシーが適用された名前が表示されます。 ユーザーがカスタムの禁止単語を入力すると、ユーザーが削除できるよう、禁止単語と共にエラー メッセージが表示されます。 |
 | Microsoft Stream | ユーザーがグループ名またはグループの電子メール エイリアスを入力すると、Microsoft Stream に、グループ名前付けポリシーが適用された名前が表示されます。 ユーザーがカスタム禁止単語を入力すると、その禁止単語と共にエラー メッセージが表示されるので、ユーザーはそれを削除できます。 |
-| Outlook iOS および Android アプリ | Outlook アプリで作成されたグループは、構成済みの名前付けポリシー設定に準拠しています。 Outlook モバイル アプリには、名前付けポリシーによって適用された名前のプレビューはまだ表示されません。 ユーザーがグループ名を入力しても、アプリはカスタムブロックワードエラーを返しません。 ただし、ユーザーが** [作成] **または **[編集]** を選択すると、名前付けポリシーが自動的に適用されます。 グループ名またはエイリアスにカスタム禁止単語がある場合、ユーザーにエラー メッセージが表示されます。 |
+| Outlook iOS および Android アプリ | Outlook アプリで作成されたグループは、構成済みの名前付けポリシー設定に準拠しています。 Outlook モバイル アプリには、名前付けポリシーによって適用された名前のプレビューはまだ表示されません。 ユーザーがグループ名を入力しても、アプリはカスタムブロックワードエラーを返しません。 ただし、ユーザーが **[作成]** または **[編集]** を選択すると、名前付けポリシーが自動的に適用されます。 グループ名またはエイリアスにカスタム禁止単語がある場合、ユーザーにエラー メッセージが表示されます。 |
 | Groups モバイル アプリ | Groups モバイル アプリで作成されたグループは、名前付けポリシーに準拠しています。 Groups モバイル アプリでは、名前付けポリシーのプレビューは表示されず、ユーザーがグループ名を入力したときにカスタム禁止単語エラーは返されません。 ただし、名前付けポリシーは、ユーザーがグループを作成または編集するときに自動的に適用されます。 グループ名またはエイリアスにカスタムの禁止単語がある場合、ユーザーに適切なエラーが表示されます。 |
 | 計画ツール | Planner は名前付けポリシーに準拠しています。 ユーザーがプラン名を入力すると、Planner に名前付けポリシーのプレビューが表示されます。 ユーザーがカスタム禁止単語を入力すると、プランの作成時にエラー メッセージが表示されます。 |
 | Web 用プロジェクト | Project for the web は、名前付けポリシーに準拠しています。 |
@@ -4989,8 +5280,6 @@ Microsoft Entra ID でグループ名前付けポリシーを設定した後、�
 ## グループ有効期限ポリシーのクイックスタート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-quickstart-expiration
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: Microsoft 365 グループの有効期限
 
 ### 概要
@@ -5058,8 +5347,6 @@ Azure サブスクリプションをお持ちでない場合は、開始する�
 ## グループの名前付けポリシーのクイックスタート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-quickstart-naming-policy
-- Service: entra-id / users
-- Article date: 2024-12-16
 - Summary: Microsoft Entra ID で新しいユーザーを追加する方法、既存のユーザーを削除する方法について説明します
 
 ### 概要
@@ -5114,8 +5401,6 @@ Azure サブスクリプションをお持ちでない場合は、開始する�
 ## 削除された Microsoft 365 グループまたはクラウド セキュリティ グループを復元する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-restore-deleted
-- Service: entra-id / users
-- Article date: 2026-03-11
 - Summary: Microsoft Entra ID で、削除されたグループを復元する方法、復元可能なグループを表示する方法、およびグループを完全に削除する方法を参照してください。
 
 ### 概要
@@ -5145,7 +5430,7 @@ Important
 
 1. [グループ管理者](https://entra.microsoft.com)以上の権限で [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#groups-administrator)にサインインします。
 2. **[Microsoft Entra ID]** を選びます。
-3. **グループ**&gt;** すべてのグループ** を選択した後、**削除したグループ** を選択して、復元可能な削除されたグループを表示します。
+3. **グループ**&gt; **すべてのグループ** を選択した後、**削除したグループ** を選択して、復元可能な削除されたグループを表示します。
 
     [Image: 復元可能なグループを表示しているスクリーンショット。]
 4. **[削除されたグループ]** ウィンドウ内で、以下を実行できます。
@@ -5203,8 +5488,6 @@ Microsoft 365 グループまたはクラウド セキュリティ グループ�
 ## グループを使用して SaaS アプリへのアクセスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-saasapps
-- Service: entra-id / users
-- Article date: 2024-12-13
 - Summary: Microsoft Entra ID のグループを使って、Microsoft Entra ID と統合された SaaS アプリケーションへのアクセスを割り当てる方法について説明します。
 
 ### 概要
@@ -5238,8 +5521,6 @@ Microsoft Entra ID を使用すると、マーケティング部門のメンバ�
 ## セルフサービス グループ管理を設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-self-service-management
-- Service: entra-id / users
-- Article date: 2025-02-12
 - Summary: Microsoft Entra ID にセキュリティ グループまたは Microsoft 365 グループを作成して管理したり、セキュリティ グループまたは Microsoft 365 グループのメンバーシップを要求したりすることができます。
 
 ### 概要
@@ -5344,8 +5625,6 @@ Microsoft Graph を使用して **[Users can create Microsoft 365 groups in Azur
 ## 秘密度ラベルをMicrosoft Entraセキュリティ グループに割り当てる (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-sensitivity-labels
-- Service: entra-id / users
-- Article date: 2026-05-01
 - Summary: 一貫性のある分類とガバナンスのために、Microsoft Entra IDのクラウド セキュリティ グループに秘密度ラベルを適用する方法について説明します。
 
 Microsoft Entra のクラウド セキュリティ グループに秘密度ラベルを適用して、Microsoft 365 グループに既に使用している分類とガバナンスを拡張します。 Microsoft Purview ポータルで発行し、グループとサイト用に構成するのと同じラベルが、個別のラベル構成を必要とせず、クラウド セキュリティ グループに自動的に適用されます。
@@ -5621,8 +5900,6 @@ GET https://graph.microsoft.com/v1.0/groups/{groupId}/assignedlabels
 ## PowerShell を使用してグループ設定を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-settings-cmdlets
-- Service: entra-id / users
-- Article date: 2025-06-05
 - Summary: Microsoft Entra コマンドレットを使用してグループの設定を管理する方法
 
 ### 概要
@@ -6020,8 +6297,6 @@ Microsoft Graph を使用してグループ設定を構成および管理する�
 ## グループ管理における PowerShell V2 の例 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-settings-v2-cmdlets
-- Service: entra-id / users
-- Article date: 2026-04-02
 - Summary: このページでは、Microsoft Entra ID でグループを管理する際に役立つ PowerShell の例を示します。
 
 ### 概要
@@ -6399,8 +6674,6 @@ MICROSOFT 365 グループを AD DS にプロビジョニングする場合は�
 ## 動的メンバーシップ グループで問題を修正する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/groups-troubleshooting
-- Service: entra-id / users
-- Article date: 2025-01-15
 - Summary: Microsoft Entra ID における動的メンバーシップ グループのトラブルシューティングのヒント
 
 ### 概要
@@ -6476,8 +6749,6 @@ Powershell で管理者以外のユーザーによるグループの作成を無
 ## サインイン ID を取得する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/how-to-get-signed-in-identity
-- Service: entra-id / users
-- Article date: 2025-04-11
 - Summary: Azureのロールベースのアクセス制御でこの ID を使用してさまざまなAzure サービスに接続できるように、Azure CLIの現在サインインしているアカウントの一意の識別子を取得します。
 
 ### 概要
@@ -6610,8 +6881,6 @@ Microsoft Entra IDのポータル内ウィンドウを使用して、現在サ�
 ## マルチテナントの相互作用の特性 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/licensing-directory-independence
-- Service: entra-id / users
-- Article date: 2024-12-16
 - Summary: Microsoft Entra 組織のデータの独立性を理解する
 
 ### 概要
@@ -6660,8 +6929,6 @@ Microsoft Entra ID (旧称 Azure AD) を使用するには、[Microsoft Graph Po
 ## グループベースのライセンスの PowerShell の例 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/licensing-powershell-graph-examples
-- Service: entra-id / users
-- Article date: 2026-07-01
 - Summary: Microsoft PowerShell を使用して Microsoft Entra ID でグループベースのライセンスを管理する方法について説明します。 ライセンスの割り当てとエラーのトラブルシューティングの例が含まれています。
 
 ### 概要

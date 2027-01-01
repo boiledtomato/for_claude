@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / エンタープライズアプリ・プロビジョニング・アプリプロキシ (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 56
+Pages in this file: 57
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 56
 ## SQL アプリケーションへの Microsoft Entra プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このチュートリアルでは、Microsoft Entra ID から SQL データベースにユーザーをプロビジョニングする方法について説明します。
 
 このドキュメントでは、ユーザーを Microsoft Entra ID から SQL データベースに自動的にプロビジョニングおよびプロビジョニング解除するために実行する必要がある手順について説明します。
@@ -492,7 +490,14 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE TABLE [dbo].[Employees]([ContosoLogin] [nvarchar](128) NULL,[FirstName] [nvarchar](50) NOT NULL,[LastName] [nvarchar](50) NOT NULL,[Email] [nvarchar](128) NULL,[InternalGUID] [uniqueidentifier] NULL,[AzureID] [uniqueidentifier] NULL,[textID] [nvarchar](128) NULL
+CREATE TABLE [dbo].[Employees](
+	[ContosoLogin] [nvarchar](128) NULL,
+	[FirstName] [nvarchar](50) NOT NULL,
+	[LastName] [nvarchar](50) NOT NULL,
+	[Email] [nvarchar](128) NULL,
+	[InternalGUID] [uniqueidentifier] NULL,
+	[AzureID] [uniqueidentifier] NULL,
+	[textID] [nvarchar](128) NULL
 ) ON [PRIMARY]
 GO
 
@@ -508,8 +513,6 @@ GO
 ## Microsoft Entra ID からアプリにユーザーをプロビジョニングするための SCIM エンドポイントを構築する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-build-users-and-groups-endpoints
-- Service: entra-id / app-provisioning
-- Article date: 2026-04-27
 - Summary: SCIM エンドポイントを開発し、SCIM API を AMicrosoft Entra ID と統合し、ユーザーとグループをクラウド アプリケーションへ自動でプロビジョニングする方法を学習します。
 
 このチュートリアルでは、[Azure App Service](https://aka.ms/scimreferencecode) を使用して SCIM [参照コード](https://learn.microsoft.com/ja-jp/azure/app-service/)をデプロイする方法について説明します。 次に、cURL などのツールを使用するか、Microsoft Entra プロビジョニング サービスと統合してコードをテストします。 このチュートリアルは、SCIM の使用を開始したい開発者、または [SCIM エンドポイント](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups)のテストに関心のある方を対象としています。
@@ -625,8 +628,6 @@ SCIM エンドポイントへの要求には認可が必要です。 SCIM 標準
 ## チュートリアル - Microsoft Entra IDからアプリにユーザー プロビジョニングするための SCIM エンドポイントを開発する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups
-- Service: entra-id / app-provisioning
-- Article date: 2026-09-15
 - Summary: クロスドメイン ID 管理システム (SCIM) では、自動ユーザー プロビジョニングが標準化されます。 このチュートリアルでは、SCIM エンドポイントを開発し、SCIM API をMicrosoft Entra IDと統合し、クラウド アプリケーションへのユーザーとグループのプロビジョニングの自動化を開始する方法について説明します。
 
 アプリケーション開発者は、システム for Cross-Domain Identity Management (SCIM) ユーザー管理 API を使用して、アプリケーションとMicrosoft Entra ID間のユーザーとグループの自動プロビジョニングを有効にすることができます。 この記事では、SCIM エンドポイントを構築し、Microsoft Entra プロビジョニング サービスと統合する方法について説明します。 SCIM 仕様では、プロビジョニングのための共通のユーザー スキーマが提供されます。 SAML や OpenID Connect などのフェデレーション標準とともに使用した場合、SCIM では エンドツーエンドの標準ベースのアクセス管理用ソリューションが管理者に提供されます。
@@ -2189,8 +2190,6 @@ WIF を構成すると、トークン エンドポイントがアサーション
 ## Microsoft Entra IDでの自動アプリ ユーザー プロビジョニングとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2026-04-01
 - Summary: Microsoft Entra IDを使用して、複数のサード パーティ製アプリケーション間でユーザー アカウントを自動的にプロビジョニング、プロビジョニング解除、および継続的に更新する方法の概要について説明します。
 
 Microsoft Entra IDでは、*app provisioning* という用語は、アプリケーションのユーザー ID とロールを自動的に作成することを指します。
@@ -2278,8 +2277,6 @@ SCIM 2.0 をサポートする他のアプリケーションについては、�
 ## マッピングのために Microsoft Entra ID に属性を同期する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning-sync-attributes-for-mapping
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID と SaaS アプリでのユーザー プロビジョニングを構成する際は、ディレクトリの拡張機能を使用して、既定では同期されないソース属性を追加します。
 
 Microsoft Entra ID のユーザー アカウントを [SaaS アプリ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)またはオンプレミス アプリケーションにプロビジョニングするときは、ユーザー プロファイルを作成するために必要なすべてのデータ (属性) が Microsoft Entra ID に含まれている必要があります。 ユーザー プロビジョニングのために属性マッピングをカスタマイズしているときに、マップ対象の属性が Microsoft Entra ID の **[ソース属性]** の一覧に表示されないことがあります。 この記事では、欠落している属性を追加する方法について説明します。
@@ -2446,8 +2443,6 @@ Microsoft Entra 管理センターで、シングル サインオンまたは Mi
 ## Microsoft Entra ID を使った人事主導のプロビジョニングとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/what-is-hr-driven-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: 人事主導のプロビジョニングについて概説します。
 
 [Image: 人事のプロビジョニング]
@@ -2530,8 +2525,6 @@ Microsoft Entra ユーザー プロビジョニング サービスを使用す�
 ## Azure Active Directory アプリケーション プロビジョニングの新機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/whats-new-docs
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Azure Active Directory アプリケーション プロビジョニングの新規および更新済みのドキュメント。
 
 Azure Active Directory アプリケーション のプロビジョニングに関するドキュメントの新機能へようこそ。 この記事では、追加された新しいドキュメントと、過去 3 か月間に大幅な更新が行われたドキュメントを示します。 プロビジョニング サービスの新機能については、「 [Azure Active Directory の新機能](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new)」を参照してください。
@@ -2693,8 +2686,6 @@ Azure Active Directory アプリケーション のプロビジョニングに�
 ## Microsoft Entra ID の Workday 属性リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/workday-attribute-reference
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID で XPATH クエリを使って Workday からフェッチできる属性について説明します。
 
 このセクションでは、XPATH クエリを使用して Workday からフェッチできる属性の一覧を示します。 使用する予定の Workday Web サービス API バージョンに基づいて、該当するセクションを参照してください。
@@ -2929,8 +2920,6 @@ XPATH API 式の作成時に使用できる [Microsoft .NET XPATH ライブラ�
 ## Microsoft Entra ID プロビジョニングの Workday 式マッピング関数 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/workday-expression-mapping-functions-guide
-- Service: entra-id / app-provisioning
-- Article date: 2025-08-12
 - Summary: Workday をオンプレミスの Active Directory/Microsoft Entra ID ユーザー プロビジョニングに構成するときによく使用される式マッピング関数に関する包括的なガイド。 これらの関数は、Workday からデータを変換してマップし、Microsoft Entra ID で適切なユーザー属性を作成するのに役立ちます。
 
 この記事では、Workday をオンプレミスの Active Directory/Microsoft Entra ID ユーザー プロビジョニングに構成するときによく使用される式マッピング関数に関する包括的なガイドを提供します。 これらの関数は、Workday からデータを変換してマップし、Microsoft Entra ID で適切なユーザー属性を作成するのに役立ちます。
@@ -3727,8 +3716,6 @@ IgnoreFlowIfNullOrEmpty(IIF(DateDiff("d", Now(), CDate([employeeHireDate])) > 0,
 ## Microsoft Entra ID と Workday の統合のリファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/workday-integration-reference
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-20
 - Summary: Microsoft Entra ID での Workday による人事主導のプロビジョニングに関する技術的な詳細
 
 [Microsoft Entra ユーザー プロビジョニング サービスは](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)[Workday HCM](https://www.workday.com) と統合され、ユーザーの ID ライフ サイクルを管理します。 Microsoft Entra ID では、次の 3 つの統合があらかじめ構築されています。
@@ -4260,8 +4247,6 @@ Workday から次のデータ セットを取得し、それらをプロビジ�
 ## Workday から代名詞情報を取得する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/workday-retrieve-pronoun-information
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Workday から代名詞情報を取得する方法について説明します
 
 この記事では、次の 2 つの人事主導のプロビジョニング アプリをカスタマイズして、Workday から代名詞情報を取得する方法について説明します。
@@ -4340,8 +4325,6 @@ Workday から代名詞を取得するために、Workday Web Services の v38.1
 ## アプリケーション プロキシのドキュメンテーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy
-- Service: entra-id / app-proxy
-- Article date: 2025-02-21
 - Summary: Microsoft Entra アプリケーション プロキシを使用すると、プライベート アプリケーションに対し、セキュリティで保護されたリモート アクセスとクラウド規模のセキュリティが提供されます。
 
 Microsoft Entra アプリケーション プロキシを使用すると、プライベート アプリケーションに対し、セキュリティで保護されたリモート アクセスとクラウド規模のセキュリティが提供されます。
@@ -4372,8 +4355,6 @@ Microsoft Entra アプリケーション プロキシを使用すると、プラ
 ## ネットワーク デバイス登録サービス (NDES) サーバーで Microsoft Entra アプリケーション プロキシを使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/app-proxy-protect-ndes
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用してモバイル デバイスの NDES 証明書登録をセキュリティで保護する。 コネクタのセットアップと証明書要求の検証が含まれます。
 
 ### 概要
@@ -4437,8 +4418,6 @@ Microsoft Entra アプリケーション プロキシを使用してネットワ
 ## Microsoft Entra ID のアプリケーション プロキシを使用してリモート アクセスするためのオンプレミス アプリケーションを追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-add-on-premises-application
-- Service: entra-id / app-proxy
-- Article date: 2026-03-10
 - Summary: アプリケーション プロキシ用に環境を準備し、Microsoft Entra テナントにオンプレミス アプリケーションを追加する方法について説明します。
 
 ### 概要
@@ -4623,8 +4602,6 @@ New-MgOauth2PermissionGrant -ClientId $sp.Id `
 ## Application Gateway WAF を使用してアプリケーションを保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-application-gateway-waf
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用して発行されたアプリの Web アプリケーション ファイアウォール (WAF) 保護を追加する方法。
 
 ### 概要
@@ -4706,8 +4683,6 @@ Application Gateway [ファイアウォールのログ](https://learn.microsoft.
 ## Azure Front Door を使用して Microsoft Entra アプリケーション プロキシで地理的パフォーマンスを向上させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-azure-front-door
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Azure Front Door を使用してグローバル接続シナリオのパフォーマンスを最適化し、Microsoft Entra アプリケーション プロキシを使用して geo アクセラレーションを実現します。
 
 ### 概要
@@ -4793,8 +4768,6 @@ Azure Front Door は、Standard、Premium、Classic など、さまざまなレ�
 ## Kerberos の制約付き委任のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-back-end-kerberos-constrained-delegation-how-to
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシで Kerberos の制約付き委任 (KCD) 構成のトラブルシューティングを行う方法について説明します。
 
 ### 概要
@@ -4936,8 +4909,6 @@ Microsoft Entra アプリケーション プロキシは、アプリケーショ
 ## Microsoft Entra アプリケーション プロキシ コネクタについて - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-conceptual-connectors
-- Service: entra-id / app-proxy
-- Article date: 2026-03-15
 - Summary: アプリケーション プロキシで使用される Microsoft Entra プライベート ネットワーク コネクタについて説明します。
 
 ### 概要
@@ -4951,8 +4922,6 @@ Microsoft Entra アプリケーション プロキシは、アプリケーショ
 ## Microsoft Entra アプリケーション プロキシの複雑なアプリケーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-complex-application
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシの複雑なアプリケーションについて説明します。
 
 ### 概要
@@ -5071,8 +5040,6 @@ Important
 ## 既存のオンプレミス プロキシ サーバーおよび Microsoft Entra ID と連携する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: 送信プロキシ サーバーを使用して Microsoft Entra プライベート ネットワーク コネクタを構成します。 プロキシのバイパス、プロキシ経由のルーティング、コネクタとバックエンド アプリ間のプロキシの配置について説明します。
 
 ### 概要
@@ -5278,8 +5245,6 @@ Message Analyzer フィルターを使用して、失敗した伝送制御プロ
 ## アプリケーション プロキシ Cookie の設定 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-cookie-settings
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra ID は、アクセス Cookie とセッション Cookie を使用して、アプリケーション プロキシを介してオンプレミスのアプリケーションにアクセスします。 この記事では、Cookie の設定を使用して構成する方法について説明します。
 
 ### 概要
@@ -5354,8 +5319,6 @@ Set-EntraBetaApplicationProxyApplication -ApplicationId <Id> -IsPersistentCookie
 ## Microsoft Entra アプリケーション プロキシを使用した発行済みアプリのカスタム ホーム ページ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-custom-home-page
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを介して発行されたアプリケーションのカスタム ホーム ページ URL を設定して、ユーザーがサインイン後に正しい内部ページに移動するようにします。
 
 ### 概要
@@ -5502,8 +5465,6 @@ PowerShell を使用してカスタム ホーム ページ URL を定義する�
 ## クレーム対応アプリ - Microsoft Entra アプリケーション プロキシ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-for-claims-aware-applications
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: ユーザーによるセキュリティで保護されたリモート アクセスのために Active Directory フェデレーション サービス要求を受け入れるオンプレミスの ASP.NET アプリケーションを発行する方法。
 
 ### 概要
@@ -5546,8 +5507,6 @@ PowerShell を使用してカスタム ホーム ページ URL を定義する�
 ## Microsoft Entra アプリケーション プロキシのリンクと URL を変換する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-hard-coded-link-translation
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを介して発行されたオンプレミス アプリケーションのハードコーディングされた内部 URL を変換します。 Edge 統合、ブラウザー拡張機能、リンク変換の設定について説明します。
 
 ### 概要
@@ -5685,8 +5644,6 @@ MyApps ブラウザー拡張機能では、ワイルドカード URL のリン�
 ## ネイティブ クライアント アプリを公開する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-native-client-application
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用してネイティブ クライアント アプリケーションを発行し、オンプレミスの API とリソースへの安全なリモート アクセスを提供します。
 
 ### 概要
@@ -5792,8 +5749,6 @@ if (authResult != null)
 ## アプリケーション プロキシを使用したシングル サインオンでのパスワードの保管 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-single-sign-on-password-vaulting
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra 管理センターで Microsoft Entra アプリケーション プロキシを使用してオンプレミス アプリケーションへのシングルサインオンを有効にします。
 
 ### 概要
@@ -5841,8 +5796,6 @@ Microsoft Entra アプリケーション プロキシを使用してオンプレ
 ## Microsoft Entra アプリケーション プロキシを使用したオンプレミス アプリのヘッダー ベースのシングル サインオン (SSO) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-configure-single-sign-on-with-headers
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを介して発行されたオンプレミス アプリケーションのヘッダー ベースのシングル サインオンを構成します。 ユーザー ID 属性を HTTP ヘッダーとして渡します。
 
 ### 概要
@@ -5930,8 +5883,6 @@ Microsoft Entra アプリケーション プロキシは、認証にヘッダー
 ## アプリケーション プロキシの問題をデバッグする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-debug-apps
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシを構成するときに発生する問題のデバッグについて説明します。
 
 ### 概要
@@ -5968,8 +5919,6 @@ Microsoft Entra アプリケーション プロキシは、認証にヘッダー
 ## Microsoft Entra アプリケーション プロキシに関してよく寄せられる質問 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-faq
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシを使用して内部のオンプレミス アプリケーションをリモート ユーザーに公開することに関するよく寄せられる質問 (FAQ) に対する回答を紹介します。
 
 このページには、Microsoft Entra アプリケーション プロキシに関してよく寄せられる質問への回答が記載されています。
@@ -6243,8 +6192,6 @@ WebSocket アプリケーションには一意の公開要件は存在しない�
 ## Microsoft Entra アプリケーション プロキシでの高可用性と負荷分散 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-high-availability-load-balancing
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: アプリケーション プロキシの展開でのトラフィック分散のしくみ。 コネクタのパフォーマンスを最適化する方法、およびバックエンド サーバーに対して負荷分散を使用する方法に関するヒントが含まれます。
 
 ### 概要
@@ -6316,8 +6263,6 @@ WebSocket アプリケーションには一意の公開要件は存在しない�
 ## Microsoft Entra アプリケーション プロキシを使用して Azure Logic Apps とオンプレミス API を安全に統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-logic-apps
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用すると、クラウドネイティブロジックアプリはオンプレミスの API に安全にアクセスしてワークロードをブリッジできます。
 
 ### 概要
@@ -6430,8 +6375,6 @@ Microsoft Entra アプリケーション プロキシと関連コネクタを使
 ## アプリケーション プロキシを使用してオンプレミス アプリを Defender for Cloud Apps と統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-microsoft-cloud-application-security
-- Service: entra-id / app-proxy
-- Article date: 2026-05-26
 - Summary: Microsoft Defender for Cloud Appsを、Microsoft Entra アプリケーション プロキシを介して発行されたオンプレミス アプリと統合して、ユーザー セッションを監視および制御します。
 
 ### 概要
@@ -6479,8 +6422,6 @@ Microsoft Entra ID にオンプレミス アプリケーションを追加しま
 ## Microsoft Entra アプリケーション プロキシを使用して Power BI へのリモート アクセスを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-power-bi
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Power BI モバイル アプリ ユーザーが Microsoft Entra アプリケーション プロキシを使用して、企業ネットワークの外部から Power BI Report Server と SQL Server Reporting Services にアクセスできるようにします。
 
 ### 概要
@@ -6621,8 +6562,6 @@ Microsoft Entra アプリケーション プロキシを使用して Power BI �
 ## Microsoft Entra アプリケーション プロキシを使用したリモート デスクトップの公開 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-remote-desktop-services
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: リモート デスクトップと RemoteApps への外部アクセスをセキュリティで保護するために、Microsoft Entra アプリケーション プロキシを介してリモート デスクトップ サービス (RDS) の展開を発行します。
 
 ### 概要
@@ -6697,7 +6636,7 @@ RDS デプロイに管理者として接続し、デプロイの RD ゲートウ
 7. [ **ログオン方法** ] フィールドを **[パスワード認証**] に変更します。
 
     [Image: RDS の [展開のプロパティ] 画面を示すスクリーンショット。]
-8. 各コレクションに対してこのコマンドを実行します。 * &lt;yourcollectionname&gt;*と*&lt;proxyfrontendurl&gt;*を独自の情報に置き換えます。 このコマンドにより、RD Web と RD ゲートウェイの間でシングル サインオンが有効になり、パフォーマンスが最適化されます。
+8. 各コレクションに対してこのコマンドを実行します。  *&lt;yourcollectionname&gt;*と*&lt;proxyfrontendurl&gt;*を独自の情報に置き換えます。 このコマンドにより、RD Web と RD ゲートウェイの間でシングル サインオンが有効になり、パフォーマンスが最適化されます。
 
     ```powershell
     Set-RDSessionCollectionConfiguration -CollectionName "<yourcollectionname>" -CustomRdpProperty "pre-authentication server address:s:<proxyfrontendurl>`nrequire pre-authentication:i:1"
@@ -6763,8 +6702,6 @@ Windows 7 または 10 のコンピューターで Internet Explorer を使用�
 ## SharePoint へのリモート アクセスの有効化 - Microsoft Entra アプリケーション プロキシ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-sharepoint-server
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: シングル サインオンに Kerberos の制約付き委任を使用して、オンプレミスの SharePoint Server へのセキュリティで保護された外部アクセスを有効にするように Microsoft Entra アプリケーション プロキシを構成します。
 
 ### 概要
@@ -6963,8 +6900,6 @@ KCD を構成するには、コネクタ コンピューターごとに以下の
 ## Microsoft Entra アプリケーション プロキシを使用してオンプレミスの SharePoint ファームを発行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-sharepoint-server-saml
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: オンプレミスの SharePoint Server への外部アクセスをセキュリティで保護するために、SAML ベースの認証を使用して Microsoft Entra アプリケーション プロキシを構成します。
 
 ### 概要
@@ -7037,8 +6972,6 @@ Microsoft Entra アプリケーション プロキシを初めて使用する場
 ## Microsoft Entra アプリケーション プロキシと Tableau - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-tableau
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用して Tableau Server を発行し、事前認証と条件付きアクセスを使用してセキュリティで保護されたリモート アクセスを提供します。
 
 ### 概要
@@ -7086,8 +7019,6 @@ Tableau を発行するには、Microsoft Entra 管理センターでアプリ�
 ## Teams で Microsoft Entra アプリケーション プロキシ アプリにアクセスする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-teams
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用して、Microsoft Teams を通してオンプレミス アプリケーションにアクセスします。
 
 ### 概要
@@ -7119,8 +7050,6 @@ Teams チャネルに直接タブとして追加することをユーザーに�
 ## アプリケーション プロキシに独自の Traffic Manager ソリューションを追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-integrate-with-traffic-manager
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシと Azure Traffic Manager を組み合わせて、複数のコネクタ グループ間で地理的な負荷分散と高可用性を実現します。
 
 ### 概要
@@ -7217,8 +7146,6 @@ Traffic Manager を構成するには、次の手順に従います。
 ## Microsoft Entra アプリケーション プロキシのネットワーク トポロジに関する注意事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-network-topology
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシのトラフィック フローとコネクタの配置を最適化します。 ExpressRoute や複数リージョンのデプロイを含む帯域幅、待機時間、ネットワーク パターンについて説明します。
 
 ### 概要
@@ -7405,8 +7332,6 @@ ExpressRoute プライベート ピアリング経由で企業ネットワーク
 ## アプリケーション内の壊れたリンク - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-page-links-broken-problem
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra ID と統合されているアプリケーション プロキシ アプリでのリンクの破損に関する問題のトラブルシューティングを行います。
 
 ### 概要
@@ -7444,8 +7369,6 @@ ExpressRoute プライベート ピアリング経由で企業ネットワーク
 ## Microsoft Entra アプリケーション プロキシ用の PingAccess を使用したヘッダーベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-ping-access-publishing-guide
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: PingAccess と Microsoft Entra アプリケーション プロキシを使用したヘッダーベース認証をサポートします。
 
 ### 概要
@@ -7540,7 +7463,7 @@ Microsoft Entra ID にアプリケーションを追加するには、2 つの�
 続いてリダイレクト URL が外部 URL に設定されてことを確認しています。
 
 1. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択します。
-2. **[リダイレクト URI]** の横にあるリンクを選択します。 このリンクには、Web クライアントとパブリック クライアントのリダイレクト Uniform Resource Identifier (URI) セットアップの量が表示されます。 ** &lt;[アプリケーション名&gt; - 認証]** ページが表示されます。
+2. **[リダイレクト URI]** の横にあるリンクを選択します。 このリンクには、Web クライアントとパブリック クライアントのリダイレクト Uniform Resource Identifier (URI) セットアップの量が表示されます。  **&lt;[アプリケーション名&gt; - 認証]** ページが表示されます。
 3. 以前にアプリケーションに割り当てた外部 URL が **[リダイレクト URI]** の一覧にあるかどうかを確認します。 ない場合は、**Web** のリダイレクト URI の種類を使用して外部 URL を追加し、 **[保存]** を選択します。
 
 外部 URL に加えて、外部 URL 上の Microsoft Entra ID の承認エンドポイントを [リダイレクト URI] の一覧に追加する必要があります。
@@ -7659,8 +7582,6 @@ Microsoft Entra ID OpenID Connect (OIDC) 接続を作成するには、Microsoft
 ## Microsoft Entra アプリケーション プロキシの PowerShell サンプル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-powershell-samples
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシ用の PowerShell サンプルを使用して、ディレクトリ内のアプリケーション プロキシ アプリとコネクタに関する情報を取得し、ユーザーとグループをアプリに割り当て、証明書情報を取得します。
 
 ### 概要
@@ -7699,8 +7620,6 @@ Microsoft Entra ID OpenID Connect (OIDC) 接続を作成するには、Microsoft
 ## Microsoft Entra アプリケーション プロキシと Qlik Sense - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-qlik
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシと Qlik Sense を統合します。
 
 ### 概要
@@ -7758,8 +7677,6 @@ Microsoft Entra でアプリケーションを発行します。 手順 1 から
 ## 個人データの削除 - Microsoft Entra アプリケーション プロキシ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-remove-personal-data
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシのデバイスにインストールされているコネクタから個人データを削除します。
 
 ### 概要
@@ -7830,8 +7747,6 @@ Kerberos の制約付き委任を使用するアプリケーションによっ�
 ## Microsoft Entra アプリケーション プロキシを使用してオンプレミスのアプリケーション プログラミング インターフェイス (API) にアクセスする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-secure-api-access
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを使用すると、プライベート クラウドまたはオンプレミスでホストされたアプリケーション プログラミング インターフェイス (API) への安全なアクセスを提供できます。
 
 ### 概要
@@ -7960,8 +7875,6 @@ AppProxyNativeAppSample ネイティブ アプリを登録するには、次の�
 ## Microsoft Entra アプリケーション プロキシのセキュリティに関する注意事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-security
-- Service: entra-id / app-proxy
-- Article date: 2026-03-10
 - Summary: Microsoft Entra アプリケーション プロキシを使用するためのセキュリティに関する考慮事項とアーキテクチャについて説明します。
 
 ### 概要
@@ -8128,8 +8041,6 @@ Microsoft Entra ID は、アプリケーションが Microsoft Entra ID で事�
 ## "企業アプリにアクセスできません" というエラーを解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-sign-in-bad-gateway-timeout-error
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシ アプリケーションに関する一般的なアクセスの問題を解決する方法について説明します。
 
 ### 概要
@@ -8200,8 +8111,6 @@ Azure でアプリケーションにユーザーを割り当てる方法の詳�
 ## アプリケーション プロキシのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-troubleshoot
-- Service: entra-id / app-proxy
-- Article date: 2026-03-10
 - Summary: Microsoft Entra アプリケーション プロキシに関する一般的なエラーと構成の問題をトラブルシューティングする方法について説明します。
 
 ### 概要
@@ -8310,8 +8219,6 @@ Microsoft Entra アプリケーション プロキシの問題とエラー メ�
 ## クロスオリジン リソース共有の問題を解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-understand-cors-issues
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシでクロスオリジン リソース共有 (CORS) の問題を特定して解決する方法について説明します。
 
 ### 概要
@@ -8423,8 +8330,6 @@ Content-Length: 17
 ## Microsoft Entra アプリケーション プロキシ内のワイルドカード アプリケーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-wildcard
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシでワイルドカード URL パターンを使用して、複数のオンプレミス アプリケーションを一度に発行および管理します。
 
 ### 概要
@@ -8609,8 +8514,6 @@ DNS 管理を通じて、特定のアプリケーションに対してのみ機�
 ## アプリケーション プロキシの継続的アクセス評価 (CAE) について説明します - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/concept-continuous-access-evaluation
-- Service: entra-id / app-proxy
-- Article date: 2026-04-01
 - Summary: 継続的アクセス評価 (CAE) がアプリケーション プロキシと連携して、オンプレミス アプリケーションにほぼリアルタイムのアクセス ポリシーを適用する方法について説明します。
 
 継続的アクセス評価 (CAE) は、ポリシーの変更とユーザー リスクに基づいてリアルタイムのアクセス制御を提供するセキュリティ機能です。 CAE は、セッションの有効性を継続的に評価することで、ほぼリアルタイムでアクセス ポリシーを適用します。 ポリシーの変更、ユーザー リスクの更新、またはその他の重要なセキュリティ イベントが発生すると、CAE はアクセス トークンと更新トークンを取り消し、ユーザー アクセスが常に最新のセキュリティ要件に準拠していることを確認します。
@@ -8698,8 +8601,6 @@ CAE は、条件付きアクセスで厳密な適用を有効にしてアプリ�
 ## Microsoft Entra アプリケーション プロキシのデプロイを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/conceptual-deployment-plan
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: 組織内でアプリケーション プロキシのデプロイを計画するためのエンド ツー エンド ガイド
 
 ### 概要
@@ -8962,8 +8863,6 @@ Microsoft Entra ID は、 [監査ログとレポート](https://learn.microsoft.
 ## Microsoft Entra アプリケーション プロキシを使用したオンプレミス アプリに対する Security Assertion Markup Language (SAML) シングル サインオン (SSO) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/conceptual-sso-apps
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを介して発行されたオンプレミス アプリケーションの SAML ベースのシングル サインオンを構成します。 SAML 要求マッピングとリモート アクセス構成について説明します。
 
 ### 概要
@@ -9034,8 +8933,6 @@ Security Assertion Markup Language (SAML) 認証でセキュリティ保護さ�
 ## Microsoft Entra アプリケーション プロキシのカスタム ドメイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/how-to-configure-custom-domain
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: 独自のドメイン名を使用するように、Microsoft Entra アプリケーション プロキシでカスタム ドメインを構成および管理します。
 
 ### 概要
@@ -9167,8 +9064,6 @@ Subject Alternative Name (SAN) などの最も一般的な署名方法がサポ�
 ## アプリケーション プロキシを使用したオンプレミス アプリでのシングル サインオンについて説明します - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/how-to-configure-sso
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
 - Summary: Microsoft Entra アプリケーション プロキシを介して発行されたオンプレミス アプリのシングル サインオンを構成します。 パスワードベース、SAML、Kerberos、ヘッダーベースの SSO オプションについて説明します。
 
 ### 概要
@@ -9203,4 +9098,151 @@ SSO を構成するには、まず、アプリケーションが Microsoft Entra
 このページには、もう 1 つのサインオン オプション ( **リンクされたサインオン**) も表示されます。 アプリケーション プロキシでは、このオプションがサポートされます。 ただし、このオプションによって、アプリケーションにシングル サインオンは追加されません。 つまり、アプリケーションには、Active Directory フェデレーション サービスなどの別のサービスを使用して、既にシングル サインオンが実装されている可能性があります。
 
 このオプションを使用すると、管理者は、ユーザーがアプリケーションにアクセスするときに最初にアクセスするアプリケーションへのリンクを作成できます。 たとえば、Active Directory フェデレーション サービス 2.0 を使用してユーザーを認証するように構成されたアプリケーションでは、 **リンクされたサインオン** オプションを使用して、[ **マイ アプリ]** ページにリンクを作成できます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/app-proxy/how-to-configure-sso-with-kcd"} -->
+## アプリケーション プロキシを使用してアプリにシングル サインオン (SSO) を実現する Kerberos 制約付き委任 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/how-to-configure-sso-with-kcd
+- Summary: Microsoft Entra アプリケーション プロキシで Kerberos 制約付き委任 (KCD) を使用して、オンプレミス アプリケーションの Kerberos ベースの SSO を構成します。
+
+### 概要
+
+統合 Windows 認証でセキュリティ保護されているアプリケーション プロキシを使って公開されているオンプレミスのアプリケーションにシングル サインオンを提供できます。 これらのアプリケーションにアクセスするには Kerberos チケットが必要です。 アプリケーション プロキシは、Kerberos の制約付き委任 (KCD) を使って、これらのアプリケーションをサポートします。
+
+シングル サインオン (SSO) の詳細については、[シングル サインオンの概要](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on)に関するページを参照してください。
+
+統合 Windows 認証 (IWA) を使用してアプリケーションへのシングル サインオンができるようにするには、ユーザーの権限を借用できるように Active Directory でプライベート ネットワーク コネクタにアクセス許可を与えます。 コネクタはこのアクセス許可を利用し、ユーザーの代理としてトークンを送受信します。
+
+### KCD を使ったシングル サインオンのしくみ
+
+この図では、ユーザーが IWA を使用するオンプレミス アプリケーションにアクセスしようとしたときのフローについて説明します。
+
+[Image: Microsoft Entra 認証フローの図。]
+
+1. ユーザーは、オンプレミスのアプリケーションにアプリケーション プロキシをとおしてアクセスするための URL を入力します。
+2. この要求がアプリケーション プロキシによって Microsoft Entra 認証サービスにリダイレクトされて、事前認証が行われます。 この時点で、Microsoft Entra ID の認証および承認のポリシーのうち、該当するものが適用されます (たとえば多要素認証)。 ユーザーの正当性が確認された場合、Microsoft Entra ID はトークンを作成し、ユーザーに送信します。
+3. ユーザーは、このトークンをアプリケーション プロキシに渡します。
+4. アプリケーション プロキシはトークンを検証し、そこからユーザー プリンシパル名 (UPN) を取得した後、コネクタは、デュアル認証されたセキュリティで保護されたチャネルを介して UPN とサービス プリンシパル名 (SPN) をプルします。
+5. コネクタは、オンプレミス AD との Kerberos 制約付き委任 (KCD) ネゴシエーションを実行し、ユーザーを偽装して Kerberos トークンをアプリケーションに取得します。
+6. Active Directory は、アプリケーションの Kerberos トークンをコネクタに送信します。
+7. コネクタは、AD から受信した Kerberos トークンを使用して、元の要求をアプリケーション サーバーに送信します。
+8. アプリケーションはコネクタに応答を送信し、その後アプリケーション プロキシ サービスに返され、最後にユーザーに返されます。
+
+### 前提条件
+
+IWA アプリケーションでのシングル サインオンに着手する前に、ご使用の環境が次の設定と構成に対応していることを確認してください。
+
+- 対象のアプリ (SharePoint Web アプリなど) が統合 Windows 認証を使用するように設定されていること。 詳細については、「[Kerberos 認証のサポートを有効にする](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd759186%28v=ws.11%29)」を参照してください。SharePoint の場合は、「[SharePoint 2013 で Kerberos 認証を計画する](https://learn.microsoft.com/ja-jp/SharePoint/security-for-sharepoint-server/kerberos-authentication-planning)」を参照してください。
+- すべてのアプリには[サービス プリンシパル名](https://learn.microsoft.com/ja-jp/windows/win32/ad/service-principal-names)があります。
+- コネクタを実行しているサーバーとアプリを実行しているサーバーは、ドメインに参加しており、同じドメインまたは信頼するドメインの一部です。 ドメインへの参加の詳細については、「 [コンピューターをドメインに参加させる](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807102%28v=ws.11%29)」を参照してください。
+- コネクタ サーバーがユーザーの `TokenGroupsGlobalAndUniversal` 属性を読み取ることができることを確認します。 セキュリティ強化によって、このアクセスが制限される場合があります。 *Windows 承認アクセス* グループにコネクタ サーバーを追加して、コネクタ サーバーを有効にします。
+
+#### Active Directory を構成する
+
+Active Directory の構成は、プライベート ネットワーク コネクタとアプリケーション サーバーが同じドメイン内にあるかどうかによって異なります。
+
+##### 同じドメインにあるコネクタとアプリケーション サーバー
+
+1. Active Directory で、 **[ツール]**&gt;**[ユーザーとコンピューター]** の順に移動します。
+2. コネクタを実行しているサーバーを選択します。
+3. 右クリックし、 **[プロパティ]**&gt;**[委任]** を選択します。
+4. **[指定されたサービスへの委任でのみこのコンピューターを信頼する]** をクリックします。
+5. **[任意の認証プロトコルを使う]** を選択します。
+6. **このアカウントが委任された資格情報を提示できるサービス**で、アプリケーション サーバーの SPN ID の値を追加します。 この設定により、プライベート ネットワーク コネクタは、一覧で定義されているアプリケーションに対して AD のユーザーを偽装できます。
+
+    [Image: [委任] タブの [Connector-SVR プロパティ] ウィンドウを示すスクリーンショット。]
+
+##### 異なるドメインにあるコネクタとアプリケーション サーバー
+
+1. ドメイン間の KCD を使用するための前提条件の一覧については、「 [ドメイン間の Kerberos の制約付き委任](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29)」を参照してください。
+2. アプリケーション プロキシ (コネクタ) からの Kerberos 認証委任を有効にするには、Web アプリケーションのサービス アカウント (`PrincipalsAllowedToDelegateTo`) の `webserviceaccount` プロパティを使用します。 アプリケーション サーバーは `webserviceaccount`で実行され、委任サーバーは `connectorcomputeraccount`。 `webserviceaccount`と同じドメイン内のドメイン コントローラー (Windows Server 2012 R2 以降) で次のコマンドを実行します。 両方のアカウントにフラット名 (UPN 以外) を使用します。
+
+    `webserviceaccount` がコンピューター アカウントの場合は、次のコマンドを使用します。
+
+    ```powershell
+    $connector= Get-ADComputer -Identity connectorcomputeraccount -server dc.connectordomain.com
+    
+    Set-ADComputer -Identity webserviceaccount -PrincipalsAllowedToDelegateToAccount $connector
+    
+    Get-ADComputer webserviceaccount -Properties PrincipalsAllowedToDelegateToAccount
+    ```
+
+    `webserviceaccount` がユーザー アカウントの場合は、次のコマンドを使用します。
+
+    ```powershell
+    $connector= Get-ADComputer -Identity connectorcomputeraccount -server dc.connectordomain.com
+    
+    Set-ADUser -Identity webserviceaccount -PrincipalsAllowedToDelegateToAccount $connector
+    
+    Get-ADUser webserviceaccount -Properties PrincipalsAllowedToDelegateToAccount
+    ```
+
+### シングル サインオンの設定
+
+1. アプリケーション プロキシを使用したアプリケーションの発行に関するページの手順に従って [、アプリケーションを発行します](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-add-on-premises-application)。 **事前認証方法**として、必ず **[Microsoft Entra ID]** を選んでください。
+2. アプリケーションがエンタープライズ アプリケーションの一覧に表示されたら、それを選択し、[ **シングル サインオン**] を選択します。
+3. シングル サインオン モードを **[統合 Windows 認証]** に設定します。
+4. アプリケーション サーバーの **[内部アプリケーション SPN]** を入力します。 この例では、公開されたアプリケーションの SPN は、`http/www.contoso.com` です。 SPN は、コネクタが委任された資格情報を提示できるサービスの一覧に含まれている必要があります。
+5. ユーザーの代わりに使うコネクタに**委任されたログイン ID** を選択します。 詳細については、「さまざまなオンプレミス ID とクラウド ID の操作」を参照してください。
+
+    [Image: 統合 Windows 認証の構成設定を示すスクリーンショット。]
+
+### Windows 以外のアプリの SSO
+
+Microsoft Entra アプリケーション プロキシの Kerberos 委任フローは、Microsoft Entra ID がクラウドでユーザーを認証すると開始されます。 要求がオンプレミスに到着すると、Microsoft Entra プライベート ネットワーク コネクタは、ローカル Active Directory と対話することで、ユーザーに代わって Kerberos チケットを発行します。 このプロセスは Kerberos 制約付き委任 (KCD) と呼ばれます。
+
+次のフェーズで、要求がこの Kerberos チケットを使用してバックエンド アプリケーションに送信されます。
+
+このような要求で Kerberos チケットを送信する方法を定義するメカニズムはいくつかあります。 Windows 以外のほとんどのサーバーでは、SPNEGO トークンの形式で受信することが想定されています。 このメカニズムは Microsoft Entra アプリケーション プロキシでサポートされていますが、既定では無効になっています。 コネクタは SPNEGO または標準の Kerberos トークン用に構成できますが、両方を構成することはできません。
+
+SPNEGO 用にコネクタ マシンを構成する場合は、そのコネクタ グループ内の他のすべてのコネクタも SPNEGO で構成されていることを確認します。 標準の Kerberos トークンを必要とするアプリケーションは、SPNEGO 用に構成されていない他のコネクタを介してルーティングする必要があります。 一部の Web アプリケーションでは、構成を変更せずに両方の形式を使用できます。
+
+SPNEGO を有効にするには:
+
+1. 管理者として実行しているコマンド プロンプトを開きます。
+2. SPNEGO が必要なコネクタ サーバーで次のコマンドを実行します。
+
+    ```
+    REG ADD "HKLM\SOFTWARE\Microsoft\Microsoft Entra private network connector" /v UseSpnegoAuthentication /t REG_DWORD /d 1
+    net stop WAPCSvc & net start WAPCSvc
+    ```
+
+Windows 以外のアプリでは、通常、ドメインのメール アドレスの代わりにユーザー名または SAM アカウント名が使用されます。 このような状況がアプリケーションに適用される場合は、クラウド ID をアプリケーション ID に接続するように委任されたサインイン ID フィールドを構成する必要があります。
+
+### さまざまなオンプレミス ID とクラウド ID の操作
+
+アプリケーション プロキシは、ユーザーがクラウドとオンプレミスで同じ ID を持っていることを前提としています。 ただし、一部の組織では、会社のポリシーまたはアプリケーションの要件により、サインインに代替 ID を使用する必要があります。 各アプリケーションの **委任されたログイン ID を** 構成することで、シングル サインオンに対して KCD を有効にできます。 この設定では、シングル サインオンに使用する ID を指定します。
+
+この機能を使用すると、組織は、ユーザーが異なるユーザー名とパスワードを管理しなくても、クラウドからオンプレミスのアプリへの SSO を有効にすることができます。 一般的なシナリオは、次のとおりです。
+
+- 1 つのクラウド ドメイン (joe@us.contoso.com など) で複数の内部ドメイン (joe@eu.contoso.com、joe@contoso.comなど) を使用する。
+- クラウドで有効なドメイン名を使用しているときに、ルーティング不可能な内部ドメイン名 (たとえば、 joe@contoso.usa) を持つ。
+- 内部ドメイン名 (joe など) なしで動作します。
+- オンプレミスとクラウドのユーザーに異なるエイリアスを割り当てる (たとえば、 joe-johns@contoso.com と joej@contoso.com)。
+
+アプリケーション プロキシでは、Kerberos チケットの取得に使用する ID を選択できます。 この設定はアプリケーションごとに構成され、nonemail 形式または代替サインイン方法を必要とするシステムをサポートします。
+
+[Image: [委任されたログイン ID] ドロップダウン オプションを示すスクリーンショット。]
+
+委任されたサインイン ID が使用されている場合、組織内のすべてのドメインまたはフォレストで値が一意ではない可能性があります。 異なる 2 つのコネクタ グループを使用してこれらのアプリケーションを 2 回発行することで、この問題を回避できます。 アプリケーションごとにユーザー対象ユーザーが異なるため、そのコネクタを別のドメインに参加させることができます。
+
+サインイン ID **にオンプレミスの SAM アカウント名** を使用する場合は、コネクタをホストしているコンピューターを、ユーザー アカウントが配置されているドメインに追加する必要があります。
+
+#### ID が異なる場合の SSO の構成
+
+1. Microsoft Entra Connect の設定を、メイン ID がメール アドレス (メール) になるように構成します。 構成は、同期設定の **[ユーザー プリンシパル名** ] フィールドを変更することで、カスタマイズ プロセスの一環として行われます。 これらの設定は、ユーザーが Microsoft 365、Windows コンピューター、および Microsoft Entra ID を ID ストアとして使う他のアプリケーションにサインインする方法も決定します。[Image: ユーザーを識別するための [ユーザー プリンシパル名] ドロップダウン。]
+2. 変更するアプリケーションの [アプリケーションの構成] 設定で、使用する **[委任されたログイン ID]** を選択します。
+
+    - ユーザー プリンシパル名 (`joe@contoso.com` など)
+    - 代替ユーザー プリンシパル名 (`joed@contoso.local` など)
+    - ユーザー プリンシパル名のユーザー名部分 (`joe` など)
+    - 代替ユーザー プリンシパル名のユーザー名部分 (`joed` など)
+    - オンプレミスのソフトウェア アセット管理アカウント名 (ドメイン コントローラーの構成に依存)
+
+#### ID が異なる場合の SSO のトラブルシューティング
+
+バックエンド アプリケーションが予期しない HTTP 応答で応答する場合は、コネクタ コンピューターのアプリケーション プロキシ セッション イベント ログでイベント 24029 を確認してトラブルシューティングを開始します。 イベントの詳細の `user` フィールドには、委任に使用される ID が表示されます。 セッション ログを有効にするには、イベント ビューアーに移動し、[ **表示** ] メニューを開き、[ **分析ログとデバッグ ログの表示**] を選択します。
 <!-- /MSL-PAGE -->

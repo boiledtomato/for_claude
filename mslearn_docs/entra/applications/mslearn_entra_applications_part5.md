@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / エンタープライズアプリ・プロビジョニング・アプリプロキシ (part 5)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 55
+Pages in this file: 56
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 55
 ## Kerberos シングル サインオン用に F5 BIG-IP Easy Button を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-kerberos-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2024-06-28
 - Summary: F5 の BIG-IP Easy Button ガイド付き構成を使用して、Kerberos アプリケーションへのシングル サインオンによるセキュア ハイブリッド アクセス (SHA) を実装する方法について説明します。
 
 F5 の BIG-IP Easy Button ガイド付き構成 16.1 を使って、Microsoft Entra ID で Kerberos ベースのアプリケーションをセキュリティで保護する方法について説明します。
@@ -441,8 +439,6 @@ Microsoft Entra の事前認証後に BIG-IP のエラーが表示される場�
 ## ヘッダー ベースと LDAP SSO 用に F5 BIG-IP の Easy Button を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-ldap-header-easybutton
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-19
 - Summary: F5 の BIG-IP Access Policy Manager (APM) と Microsoft Entra ID を構成して、ヘッダー ベースのアプリケーションへのセキュア ハイブリッド アクセスを実現する方法を学習します。これには、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) をソースとする属性を介したセッション拡張も必要になります。
 
 この記事では、F5 BIG-IP Easy Button ガイド付き構成 16.1 で、Microsoft Entra ID を使用して、ヘッダーと LDAP ベースのアプリケーションをセキュリティで保護する方法について学習できます。 BIG-IP と Microsoft Entra ID の統合には、数多くの利点があります。
@@ -723,8 +719,6 @@ BIG-IP Web トップ ポータルを使用して公開済みアプリケーシ�
 ## Oracle EBS への SSO 用に F5 BIG-IP Easy Button を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-oracle-enterprise-business-suite-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2023-03-23
 - Summary: F5 BIG-IP Easy Button ガイド付き構成を使用して、Oracle EBS へのヘッダーベースの SSO による SHA を実装する方法について説明します
 
 F5 BIG-IP Easy Button ガイド付き構成を使用して、Microsoft Entra ID で Oracle E-Business Suite (EBS) を保護する方法について説明します。 BIG-IP と Microsoft Entra ID の統合には、多くの利点があります。
@@ -1119,8 +1113,6 @@ BIG-IP エラー ページが表示されない場合、問題はバックエン
 ## Oracle JDE への SSO 用に F5 BIG-IP Easy Button を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-oracle-jde-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-03
 - Summary: F5 BIG-IP Easy Button Guided Configuration 16.1 を使用して、Oracle JD Edwards へのヘッダーベース SSO によるセキュリティで保護されたハイブリッド アクセスを実装します。
 
 このチュートリアルでは、F5 BIG-IP Easy Button ガイド付き構成で、Microsoft Entra ID を使用して Oracle JD Edwards (JDE) を保護する方法について学習します。
@@ -1357,7 +1349,7 @@ Easy Button ウィザードでは、公開済みアプリケーションへの S
 1. **HTTP ヘッダーの**場合は、チェック ボックスをオンにします。
 2. **[ヘッダー操作]** で、**[置換] を選択します**。
 3. **[ヘッダー名]** に「JDE\_SSO\_UID」と入力**します**。
-4. **[ヘッダー値]** ** に、「{session.sso.token.last.username}」%入力します**。
+4. **[ヘッダー値]**  **に、「{session.sso.token.last.username}」%入力します**。
 
     [Image: [単一の Sign-On] と [HTTP ヘッダー] の下の [ヘッダー操作]、[ヘッダー名]、および [ヘッダー値] エントリのスクリーンショット。]
 
@@ -1472,8 +1464,6 @@ BIG-IP エラー メッセージが表示されない場合、その問題はバ
 ## Oracle PeopleSoft への SSO 用に F5 の BIG-IP Easy Button を構成する方法のチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-oracle-peoplesoft-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-03
 - Summary: F5 BIG-IP Easy Button ガイド付き構成 16.1 を使用して、PeopleSoft に対し、ヘッダーベース SSO によるセキュア ハイブリッド アクセスを実装します。
 
 この記事では、F5 BIG-IP Easy Button ガイド付き構成 16.1 で、Microsoft Entra ID を使用して Oracle PeopleSoft (PeopleSoft) をセキュリティで保護する方法について説明します。
@@ -1936,8 +1926,6 @@ BIG-IP エラー メッセージが表示されない場合、問題はバック
 ## SAP ERP* への SSO* 用に F5 BIG-IP* Easy Button を構成する* - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-sap-erp-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2024-06-28
 - Summary: F5 BIG-IP Easy Button ガイド付き構成で、Microsoft Entra ID を使用して SAP Enterprise Resource Planning (ERP) をセキュリティで保護する方法について説明します。
 
 この記事では、F5 BIG-IP Easy Button ガイド付き構成 16.1 で、Microsoft Entra ID を使用して SAP Enterprise Resource Planning (ERP) をセキュリティで保護する方法について説明します。 BIG-IP と Microsoft Entra ID の統合には、多くの利点があります。
@@ -2303,8 +2291,6 @@ BIG-IP エラー メッセージが表示されない場合、問題はバック
 ## セキュリティで保護されたハイブリッド アクセスと F5 デプロイのガイド - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-bigip-deployment-guide
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-07
 - Summary: セキュリティで保護されたハイブリッド アクセスのために F5 BIG-IP Virtual Edition (VE) VM を Azure IaaS にデプロイするチュートリアル
 
 このチュートリアルでは、BIG-IP Virtual Edition (VE) を Azure サービスとしてのインフラストラクチャ (IaaS) にデプロイする方法について説明します。 チュートリアルの最後には、以下のものが得られます。
@@ -2647,7 +2633,7 @@ BIG-IP を事前に構成し、SHA シナリオに対応できるようするに
 7. **[インポート]** を選択します。
 8. 左側のナビゲーションから、**[ローカル トラフィック]**&gt;**[プロファイル]**&gt;**[SSL]**&gt;**[クライアント]** の順に移動します。
 9. **［作成］** を選択します
-10. **[新しいクライアント SSL プロファイル]** ページで、一意のわかりやすい **[名前] ** を入力します。
+10. **[新しいクライアント SSL プロファイル]** ページで、一意のわかりやすい **[名前]**  を入力します。
 11. [親プロファイル] が **clientssl** に設定されていることを確かめます。
 
     [Image: [名前] と [親プロファイル] の選択のスクリーンショット。]
@@ -2785,8 +2771,6 @@ Get-AzVmSnapshot -ResourceGroupName '<E.g.contoso-RG>' -VmName '<E.g.BIG-IP-VM>'
 ## F5 BIG-IP と Microsoft Entra ID と統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-integration
-- Service: entra-id / enterprise-apps
-- Article date: 2024-06-28
 - Summary: F5 BIG-IP を Microsoft Entra ID と統合して、セキュリティで保護されたハイブリッド アクセス (SHA) を実現し、アクセスとセキュリティを強化します。
 
 脅威の状況や複数のモバイル デバイスの使用が増加するにつれ、組織はリソースアクセスとガバナンスを再考しています。 最新化プログラムの一部には、ID、デバイス、アプリ、インフラストラクチャ、ネットワーク、データの準備状況の評価が含まれます。 [リモート作業を可能にするゼロ トラスト フレームワーク](https://www.microsoft.com/security/blog/2020/04/02/announcing-microsoft-zero-trust-assessment-tool/)とゼロ トラスト評価ツールについて学習できます。
@@ -2946,8 +2930,6 @@ SHA で保護されたアプリケーションへの Microsoft Entra B2B ゲス�
 ## Microsoft Entra ID で F5 BIG-IP SSL-VPN ソリューションを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-passwordless-vpn
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-19
 - Summary: 安全なハイブリッド アクセス (SHA) 用に Microsoft Entra ID を使って F5 BIG-IP ベースの Secure Socket Layer 仮想プライベート ネットワーク (SSL-VPN) ソリューションを構成するチュートリアル。
 
 このチュートリアルでは、セキュリティで保護されたハイブリッド アクセス (SHA) のために F5 BIG-IP に基づく Secure Socket Layer 仮想プライベート ネットワーク (SSL-VPN) と Microsoft Entra ID を統合する方法について学習します。
@@ -3230,8 +3212,6 @@ SSL VPN サービスが公開され、その URL または Microsoft のアプ�
 ## アプリケーションに対してテナント全体の管理者の同意を付与する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-admin-consent
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-25
 - Summary: エンド ユーザーがアプリケーションにサインインするときに同意を求めるメッセージが表示されないように、テナント全体の同意をアプリケーションに付与する方法について説明します。
 
 この記事では、Microsoft Entra ID で、テナント全体の管理者の同意をアプリケーションに付与する方法について説明します。 個々のユーザーの同意設定をどのように構成するかについては、[エンドユーザーによるアプリケーションの同意の構成](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent)に関する記事を参照してください。
@@ -3451,8 +3431,6 @@ New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId 'aaaaaaaa-bbbb-cccc-
 ## 1 人のユーザーに代わって同意を付与する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-consent-single-user
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-12
 - Summary: ユーザーの同意が無効または制限されている場合に、1 人のユーザーに代わって同意を付与する方法について説明します。
 
 この記事では、PowerShell を使用して 1 人のユーザーに代わって同意を許可する方法について説明します。
@@ -3612,8 +3590,6 @@ Microsoft Graph API を使用している 1 人のユーザーに代わってア
 ## エンタープライズ アプリケーションを非表示にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/hide-application-from-user-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID アクセス ポータルまたは Microsoft 365 ランチャーでユーザーのエクスペリエンスからエンタープライズ アプリケーションを非表示にする方法。
 
 Microsoft Entra ID でエンタープライズ アプリケーションを非表示にする方法について説明します。 アプリケーションを非表示にしても、アプリケーションに対するユーザーのアクセス許可は維持されます。
@@ -3737,8 +3713,6 @@ Microsoft は、アクセス許可が最も少ないロールを使用するこ�
 ## アプリケーションのホーム領域検出ポリシー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/home-realm-discovery-policy
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-26
 - Summary: 自動高速化やドメイン ヒントなど、フェデレーション ユーザーのMicrosoft Entra認証のホーム領域検出ポリシーを管理する方法について説明します。
 
 ホーム領域検出 (HRD) を使用すると、Microsoft Entra IDはサインイン時にユーザー認証に適した ID プロバイダー (IdP) を識別できます。 ユーザーがリソースまたは共通サインイン ページにアクセスするためにMicrosoft Entra テナントにサインインすると、ユーザー プリンシパル名 (UPN) を入力します。 Microsoft Entra IDはこの情報を使用して、正しいサインイン場所を決定します。
@@ -3880,8 +3854,6 @@ HRD ポリシーは、モバイル プラットフォームと macOS のブロ�
 ## 署名付き SAML 認証要求を適用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/howto-enforce-signed-saml-authentication
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-10
 - Summary: 署名付き SAML 認証要求を適用する方法について説明します。
 
 SAML 要求の署名検証は、署名された認証要求の署名を検証する機能です。 アプリ管理者は、署名された要求の適用を有効または無効にし、検証の実行に使用する公開キーをアップロードできます。
@@ -3943,8 +3915,6 @@ SAML 要求の署名検証を構成するには、次のものが必要です。
 ## Microsoft Entra の SAML トークン暗号化を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/howto-saml-token-encryption
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-06
 - Summary: Microsoft Entra SAML トークン暗号化を構成する方法について説明します。
 
 注
@@ -4158,8 +4128,6 @@ Graph、PowerShell、またはアプリケーション マニフェストを使�
 ## アプリへの同意ポリシーを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-app-consent-policies
-- Service: entra-id / enterprise-apps
-- Article date: 2026-01-22
 - Summary: 組み込みおよびカスタムのアプリ同意ポリシーを管理して、どのような場合に同意を許可できるかを制御する方法について説明します。
 
 アプリ同意ポリシーは、アプリが組織内のデータにアクセスするために必要なアクセス許可を管理する方法です。 ユーザーが同意できるアプリを制御し、ユーザーがデータにアクセスする前にアプリが特定の条件を満たしていることを確認するために使用されます。 これらのポリシーは、組織がデータの制御を維持し、信頼できるアプリにのみアクセス権を付与するのに役立ちます。 [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/overview) と [Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&preserve-view=true) を使用すると、アプリの同意ポリシーを表示および管理できます。
@@ -4433,8 +4401,6 @@ Connect-MgGraph -Scopes "Policy.ReadWrite.PermissionGrant"
 ## エンタープライズ アプリケーションに付与されるアクセス許可の確認 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-application-permissions
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-03
 - Summary: Microsoft Entra ID のアプリケーションでアクセス許可を確認して取り消す方法と、更新トークンを無効にする方法について説明します。
 
 この記事では、Microsoft Entra テナントのアプリケーションに付与されているアクセス許可を確認する方法について説明します。 悪意のあるアプリケーションが検出された場合、またはアプリケーションに必要以上のアクセス許可が付与されている場合は、アクセス許可の確認が必要になることがあります。 Microsoft Graph API と既存バージョンの PowerShell を使用して、アプリケーションに付与されたアクセス許可を取り消す方法について説明します。
@@ -4683,8 +4649,6 @@ $spApplicationPermissions = Get-MgServicePrincipalAppRoleAssignedTo -ServicePrin
 ## アプリケーションの同意の管理と同意要求の評価 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-consent-requests
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-20
 - Summary: Microsoft Entra ID での同意要求の評価とテナント全体の管理者の同意について説明します。 アプリケーションのアクセス許可とセキュリティを管理する管理者向けの重要なガイダンス。
 
 Microsoft では、ユーザーが検証された発行元からのアプリと選択したアクセス許可に対してのみ同意できるように、[ユーザーの同意を制限する](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent)ことをお勧めします。 この基準を満たしていないアプリの場合、組織のセキュリティ チームと ID 管理者チームに意思決定プロセスが一元化されます。
@@ -4780,8 +4744,6 @@ Microsoft では、ユーザーが検証された発行元からのアプリと�
 ## グループ所有者のアプリ同意ポリシーを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-group-owner-consent-policies
-- Service: entra-id / enterprise-apps
-- Article date: 2025-05-16
 - Summary: グループ所有者が、組み込みおよびカスタムのアプリ同意ポリシーを管理して、どのような場合に同意を許可できるかを制御する方法について説明します。
 
 アプリ同意ポリシーは、アプリが組織内のデータにアクセスするために必要なアクセス許可を管理する方法です。 ユーザーが同意できるアプリを制御し、ユーザーがデータにアクセスする前にアプリが特定の条件を満たしていることを確認するために使用されます。 これらのポリシーは、組織がデータの制御を維持しやすくすることにより、信頼できるアプリのみがアクセスできるようにします。
@@ -5041,8 +5003,6 @@ Connect-MgGraph -Scopes "Policy.ReadWrite.PermissionGrant"
 ## セルフサービス アプリケーションの割り当てを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-self-service-access
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-28
 - Summary: セルフサービス アプリケーション アクセスを有効にして、ユーザーがマイ アプリ ポータルで自分のアプリケーションを見つけられるようにします
 
 この記事では、Microsoft Entra 管理センターを使用して、セルフサービス アプリケーションのアクセスを有効にする方法を説明します。
@@ -5100,8 +5060,6 @@ Connect-MgGraph -Scopes "Policy.ReadWrite.PermissionGrant"
 ## Microsoft Entra ID でアプリケーションへのユーザーのアクセス権を削除する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/methods-for-removing-user-access
-- Service: entra-id / enterprise-apps
-- Article date: 2021-11-17
 - Summary: Microsoft Entra ID でアプリケーションへのユーザーのアクセス権を削除する方法を理解する
 
 この記事では、Microsoft Entra ID でアプリケーションへのユーザー アクセスを削除するためのいくつかのシナリオについて説明します。
@@ -5131,8 +5089,6 @@ Microsoft Entra テナントからアプリケーションを削除するには�
 ## AD FS アプリを Microsoft Entra ID に移動するための AD FS アプリケーションの移行 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-ad-fs-application-howto
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-20
 - Summary: AD FS アプリケーション移行を使って、AD FS 証明書利用者アプリケーションを AD FS から Microsoft Entra ID に移行する方法について説明します。 このガイド付きエクスペリエンスでは、基本的な SAML URL、要求のマッピング、ユーザー割り当てをワンクリックで構成して、アプリケーションと Microsoft Entra ID を統合できます。
 
 この記事では、AD FS アプリケーション移行を使って、Active Directory フェデレーション サービス (AD FS) アプリケーションを Microsoft Entra ID に移行する方法について説明します。
@@ -5395,8 +5351,6 @@ AD FS アプリケーション移行の一覧に表示されるのは、組織�
 ## AD FS アプリケーション移行の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-ad-fs-application-overview
-- Service: entra-id / enterprise-apps
-- Article date: 2024-06-10
 - Summary: AD FS アプリケーション移行ウィザードの機能と、そのダッシュボードに表示される移行の状態について説明します。 アプリケーションの移行で生じるさまざまな検証テストと、検証の問題を解決する方法について説明します。
 
 この記事では、AD FS アプリケーション移行ウィザードの機能と、そのダッシュボードに表示される移行の状態について説明します。 また、AD FS から Microsoft Entra ID に移行する各アプリケーションにおいて、アプリケーションの移行で生じるさまざまな検証テストについても説明します。
@@ -5459,8 +5413,6 @@ Microsoft Entra Connect および AD FS 用の Microsoft Entra Connect Health �
 ## Microsoft Entra ID へのアプリケーションの移行を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-apps-phases-overview
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-31
 - Summary: この記事では、Microsoft Entra ID の利点について説明し、詳細な計画と終了基準を使用して移行戦略を計画および実行するための 4 フェーズ ガイドを提供します。
 
 この記事では、Microsoft Entra ID の利点と、アプリケーション認証の移行を計画する方法について説明します。 この記事では、移行戦略を計画し、Microsoft Entra 認証が組織の目標をどのようにサポートできるかを理解するのに役立つ、計画と終了基準の概要について説明します。
@@ -5585,8 +5537,6 @@ Microsoft Entra ID には、必要な ID 管理機能がすべて備わってい
 ## AD FS から Microsoft Entra ID にアプリケーション認証を移行するステージについて理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-apps-stages
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-29
 - Summary: 4 段階で AD FS から Microsoft Entra ID にアプリケーション認証を移行する。 移動、テスト構成、セキュリティで保護されたアプリを計画します。
 
 Microsoft Entra ID によって提供されるユニバーサル ID プラットフォームでは、ユーザー、パートナー、顧客に対し、任意のプラットフォームやデバイスからアプリケーションにアクセスして共同作業を行うための 1 つの ID が提供されます。 Microsoft Entra ID には、必要な ID 管理機能がすべて備わっています。 アプリケーション認証と承認を Microsoft Entra ID に標準化すると、次のような利点があります。
@@ -5653,8 +5603,6 @@ OAuth 2.0、OpenID Connect、または WS-Federation を使用する基幹業務
 ## フェーズ 2:アプリを分類し、パイロットを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-classify-apps-plan-pilot
-- Service: entra-id / enterprise-apps
-- Article date: 2024-08-25
 - Summary: この記事では、AD FS から Microsoft Entra ID へのアプリケーションの移行を計画するフェーズ 2 について説明します
 
 アプリの移行を分類することは、重要な演習です。 すべてのアプリを同時に移行して切り替える必要はありません。 各アプリに関する情報を収集したら、最初に移行する必要があるアプリと、時間がかかる可能性があるものを合理化します。
@@ -5800,8 +5748,6 @@ Microsoft セキュア スコアは、[ID インフラストラクチャをセ�
 ## フェーズ 1:アプリを検出してスコープを設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-discover-scope-apps
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-31
 - Summary: この記事では、AD FS から Microsoft Entra ID へのアプリケーションの移行を計画するフェーズ 1 について説明します
 
 アプリケーションの検出と分析は、適切な出発点を提供するための基本的な演習です。 すべてを把握していない場合があるため、不明なアプリに対応できるように準備する必要があります。
@@ -5907,8 +5853,6 @@ ADFS を使用してアプリケーションを検出する:
 ## フェーズ 4: 管理と分析情報について計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-plan-management-insights
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-30
 - Summary: この記事では、AD FS から Microsoft Entra ID へのアプリケーションの移行を計画するフェーズ 4 について説明します
 
 アプリが移行されたら、確実に次のようにする必要があります。
@@ -5981,8 +5925,6 @@ Microsoft Entra ID によって、移行されたアプリを管理するため�
 ## フェーズ 3: 移行とテストを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-plan-migration-test
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-30
 - Summary: この記事では、AD FS から Microsoft Entra ID へのアプリケーションの移行を計画するフェーズ 3 について説明します
 
 ビジネス上の同意を得たら、次の手順として、Microsoft Entra 認証へのこれらのアプリの移行を開始します。
@@ -6058,8 +6000,6 @@ Microsoft Entra ID によって、移行されたアプリを管理するため�
 ## Microsoft Entra ID で AD FS セキュリティ ポリシーを表す: マッピングと例 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-represent-security-policies
-- Service: entra-id / enterprise-apps
-- Article date: 2023-05-31
 - Summary: アプリ認証の移行時に、認可規則や多要素認証規則などの AD FS セキュリティ ポリシーを Microsoft Entra ID にマップする方法について説明します。
 
 この記事では、アプリ認証を移行するときに、承認ルールと多要素認証ルールを AD FS から Microsoft Entra ID にマップする方法について説明します。 各規則のマッピングによってアプリの移行プロセスを容易にしながら、アプリ所有者のセキュリティ要件を満たす方法を確認できます。
@@ -6209,8 +6149,6 @@ Microsoft Entra 管理センターで信頼できる場所に対する [除外] 
 ## SAML ベースのシングル サインオン: 構成と制限事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-adfs-saml-based-sso
-- Service: entra-id / enterprise-apps
-- Article date: 2024-08-20
 - Summary: ユーザー マッピング、制限事項、SAML 証明書、トークンの暗号化、署名検証、カスタム クレームなど、Microsoft Entra ID で SAML ベースの SSO を構成する際に使用される概念について説明します。
 
 この記事では、Microsoft Entra ID で SAML ベースのシングル サインオン (SSO) をアプリケーションに対して構成する方法について説明します。 ここでは主に、Active Directory Federation Services (ADFS) から Microsoft Entra ID に移行されたアプリへの SAML SSO の構成に焦点を当てます。
@@ -6355,8 +6293,6 @@ SaaS アプリでは、認証要求の送信先と、受信したトークンの
 ## アプリケーションを Okta から Microsoft Entra ID に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-applications-from-okta
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-06
 - Summary: SAML、OpenID Connect、OAuth 2.0 の構成をカバーする、Okta から Microsoft Entra ID にアプリケーションを移行するプロセスについて説明します。
 
 このチュートリアルでは、Okta から Microsoft Entra ID にアプリケーションを移行する方法について説明します。
@@ -6495,7 +6431,7 @@ OpenID Connect (OIDC) または OAuth 2.0 アプリケーションを Microsoft 
 4. [独自のアプリケーション 作成] を選択します。
 5. 表示されるメニューで、OIDC アプリに名前を付け、[ **作業中のアプリケーションの登録] を選択して Microsoft Entra ID と統合**します。
 6. **作成** を選択します。
-7. 次のページで、アプリケーション登録のテナントを設定します。 詳細については、[Microsoft Entra ID のテナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-and-multi-tenant-apps)に関する説明を参照してください。 **[任意の組織ディレクトリ内のアカウント (任意の Microsoft Entra ディレクトリ - マルチテナント)] **&gt;** [登録]** に移動します。
+7. 次のページで、アプリケーション登録のテナントを設定します。 詳細については、[Microsoft Entra ID のテナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-and-multi-tenant-apps)に関する説明を参照してください。 **[任意の組織ディレクトリ内のアカウント (任意の Microsoft Entra ディレクトリ - マルチテナント)]** &gt; **[登録]** に移動します。
 
     [Image: 任意の組織ディレクトリ (任意の Microsoft Entra ディレクトリ - マルチテナント) の [アカウント] オプションのスクリーンショット。]
 8. [ **アプリの登録** ] ページの **[Microsoft Entra ID**] で、作成した登録を開きます。
@@ -6545,8 +6481,6 @@ Okta 承認サーバーは、 [API を公開](https://learn.microsoft.com/ja-jp/
 ## シークレット ベースの認証からアプリケーションを移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-applications-from-secrets
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-19
 - Summary: セキュリティとユーザー エクスペリエンスを向上させるために、シークレット ベースの認証からアプリケーションを移行します。
 
 クライアント シークレットを使用するアプリケーションは、それらを構成ファイルに格納したり、スクリプトにハードコーディングしたり、他の方法で公開を危険にさらしたりする可能性があります。 シークレット管理の複雑さにより、シークレットはリークの影響を受けやすく、攻撃者にとって魅力的になります。 クライアント シークレットは、公開されると、攻撃者に正当な資格情報を提供して、アクティビティと正当な操作を組み合わせて、セキュリティ制御をバイパスしやすくします。 攻撃者がアプリケーションのクライアント シークレットを侵害した場合、システム内の特権をエスカレートし、アプリケーションのアクセス許可に応じて、より広範なアクセスと制御を行うことができます。 侵害された証明書を置き換えると、非常に時間がかかり、混乱を招く可能性があります。 このような理由から、Microsoft では、すべての顧客がパスワードまたは証明書ベースの認証からトークン ベースの認証に移行することをお勧めします。
@@ -6611,8 +6545,6 @@ Microsoft Entra ロールを使用すると、最小特権の原則に従って�
 ## Okta フェデレーションを Microsoft Entra 認証に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-okta-federation
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-06
 - Summary: Okta フェデレーション アプリケーションを Microsoft Entra ID の下のマネージド認証に移行します。 段階的な方法でフェデレーションを移行する方法を確認してください。
 
 このチュートリアルでは、Office 365 テナントを Okta for Single sign-on (SSO) とフェデレーションする方法について学習します。
@@ -6850,8 +6782,6 @@ Okta からドメインのフェデレーションを解除する前に、必要
 ## Okta サインオン ポリシーを Microsoft Entra 条件付きアクセスに移行するためのチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-okta-sign-on-policies-conditional-access
-- Service: entra-id / enterprise-apps
-- Article date: 2023-01-13
 - Summary: Okta サインオン ポリシーを Microsoft Entra 条件付きアクセスに移行する方法を説明します。
 
 このチュートリアルでは、組織を Okta のグローバルまたはアプリケーションレベルのサインオン ポリシーから Microsoft Entra ID の条件付きアクセスに移行する方法を説明します。 条件付きアクセス ポリシーによって、Microsoft Entra ID および接続されたアプリケーションのユーザー アクセスがセキュリティで保護されます。
@@ -7062,8 +6992,6 @@ Microsoft Entra 多要素認証と Okta MFA の間で二重にプロンプトが
 ## Okta 同期プロビジョニングを Microsoft Entra Connect ベースの同期に移行する方法のチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migrate-okta-sync-provisioning
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-04
 - Summary: Okta から Microsoft Entra ID にユーザー プロビジョニングを移行します。 Microsoft Entra Connect サーバーまたは Microsoft Entra クラウド プロビジョニングを使用する方法を参照してください。
 
 このチュートリアルでは、Okta から Microsoft Entra ID にユーザー プロビジョニングを移行し、ユーザー同期またはユニバーサル同期を Microsoft Entra Connect に移行するため方法について学習します。 この機能により、Microsoft Entra ID や Office 365 にプロビジョニングできます。
@@ -7269,8 +7197,6 @@ Okta のプロビジョニングを無効にすると、Microsoft Entra Connect 
 ## アプリを Microsoft Entra ID に移行するためのリソース - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migration-resources
-- Service: entra-id / enterprise-apps
-- Article date: 2024-05-27
 - Summary: アプリケーションのアクセスと認証を Microsoft Entra ID に移行するために役立つリソース。
 
 アプリケーションのアクセスと認証を Microsoft Entra ID に移行するために役立つリソース。
@@ -7299,8 +7225,6 @@ Okta のプロビジョニングを無効にすると、Microsoft Entra Connect 
 ## マイ アプリ ポータルの概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/myapps-overview
-- Service: entra-id / enterprise-apps
-- Article date: 2024-10-31
 - Summary: マイ アプリ ポータルでアプリケーションを管理する方法について説明します。
 
 マイ アプリは、Microsoft Entra ID でアプリケーションを管理および起動するために使用される Web ベースのポータルです。 マイ アプリでアプリケーションを操作するには、Microsoft Entra ID の組織アカウントを使用し、Microsoft Entra 管理者によって付与されるアクセス権を取得します。
@@ -7450,8 +7374,6 @@ Microsoft Entra 管理センターの **[ユーザーは Office 365 ポータル
 ## Microsoft Entra アプリケーション ギャラリーの概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/overview-application-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-01-05
 - Summary: Microsoft Entra アプリケーション ギャラリーを調べて、事前構成済みの SSO とユーザー プロビジョニングとシームレスな SaaS 統合を実現します。 クラウド アプリのデプロイを強化します。
 
 Microsoft Entra アプリケーション ギャラリーは、Microsoft Entra ID で事前に統合されたサービスとしてのソフトウェア (SaaS) [アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals) のコレクションです。 このコレクションには、 [シングル サインオン (SSO)](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol) と [自動ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)のデプロイと構成を簡単に行える何千ものアプリケーションが含まれています。
@@ -7578,8 +7500,6 @@ Note
 ## エンタープライズ アプリケーションの所有権の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/overview-assign-app-owners
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-06
 - Summary: 既定の割り当て、構成の管理、所有者なしのアプリの効果的な処理など、Microsoft Entra IDでのアプリケーションの所有権について説明します。
 
 Microsoft Entra IDにアプリケーションを登録したユーザーは、アプリケーション所有者として自動的に追加されます。 エンタープライズ アプリケーションの既定の所有権は、管理者ロールのないユーザーが新しいアプリケーション登録を作成する場合にのみ割り当てられます。
@@ -7630,8 +7550,6 @@ Microsoft Graph API を使用して所有者のないエンタープライズ �
 ## Microsoft Entra ID とアプリの統合の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/plan-an-application-integration
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-05
 - Summary: この記事は、オンプレミスのアプリケーションおよびクラウド アプリケーションと Microsoft Entra ID を統合するための概要ガイドです。
 
 この記事では、アプリケーションと Microsoft Entra ID を統合するプロセスの概要を示します。 以降の各セクションには、このファースト ステップ ガイドのどの部分が自分に関連するかを特定できるように、より詳細な記事の簡単な概要が含まれています。
@@ -7724,8 +7642,6 @@ Microsoft Entra アプリケーション プロキシを使用すると、プラ
 ## シングル サインオンの展開を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/plan-sso-deployment
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-30
 - Summary: Microsoft Entra ID でシングル サインオンの展開を計画します。 ロールの割り当て、証明書の管理、ライセンスを合理化して、アクセスを中断しないようにします。
 
 この記事では、Microsoft Entra ID でのシングル サインオン (SSO) のデプロイを計画するために使用できる情報を提供します。 Microsoft Entra ID でお使いのアプリケーションを使用した SSO のデプロイを計画する場合は、次の質問について考える必要があります。
@@ -7819,8 +7735,6 @@ SSO 用にアプリケーションを構成するには、いくつかの方法�
 ## Microsoft Entra ID (ISV) との SSO 統合を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/plan-sso-integration-isv
-- Service: entra-id / enterprise-apps
-- Article date: 2026-06-04
 - Summary: シングル サインオン (SSO) とMicrosoft Entra IDを統合するための準備を行う独立系ソフトウェア ベンダー (ISV) 向けの概要計画と意思決定ガイド。
 
 Microsoft Entra ID でのシングル サインオン (SSO) の計画が必要です。 初期の決定は、アプリのアーキテクチャ、顧客のオンボード、長期的な維持管理に影響します。 このガイドは、独立系ソフトウェア ベンダー (ISV) が構築前にこれらの決定を行うのに役立ちます。
@@ -8018,8 +7932,6 @@ Note
 ## 自動高速化サインインを無効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/prevent-domain-hints-with-home-realm-discovery
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-29
 - Summary: ホーム領域検出ポリシーを使用してフェデレーション IDP への domain_hint の自動高速化を防ぐ方法について説明します。
 
 この記事では、ホーム領域検出 (HRD) ポリシーを使用して、特定のドメインとアプリケーションの自動高速化サインインを無効にする方法について説明します。 このポリシーを構成すると、管理者はユーザーが常にマネージド資格情報を使用し、セキュリティを向上させ、一貫したサインイン エクスペリエンスを提供できるようにします。
@@ -8259,8 +8171,6 @@ DomainHintPolicy ロジックは、ドメイン ヒントを含む受信要求�
 ## 同意フィッシングから保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/protect-against-consent-phishing
-- Service: entra-id / enterprise-apps
-- Article date: 2026-10-20
 - Summary: Microsoft Entra ID を使用して、アプリケーションを悪用した同意取得型フィッシング攻撃を軽減する方法について説明します。
 
 生産性がプライベート ネットワークに限定されなくなり、作業がクラウド サービスに大きく移行しました。 クラウド アプリケーションを使用すると、従業員はリモートで生産性を高めることができますが、攻撃者もアプリケーションベースの攻撃を使用して重要な組織データにアクセスできます。 メールのフィッシングや資格情報の侵害など、ユーザーに焦点を当てた攻撃にはなじみがあるかもしれません。 "同意フィッシング" は、注意が必要なもう 1 つの脅威ベクトルです。
@@ -8328,8 +8238,6 @@ Microsoft が無効にしたアプリケーションが組織に影響を与え�
 ## Microsoft Entra アプリ ギャラリーにアプリを発行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/publish-app-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-24
 - Summary: 検証済みのアプリを Microsoft Entra アプリ ギャラリーに発行する方法について説明します。
 
 アプリケーションでサポートされている ID 統合を検証したら、セルフサービス発行エクスペリエンスを使用して、Microsoft Entra アプリ ギャラリーでアプリケーションを発行用に送信します。
@@ -8608,8 +8516,6 @@ Important
 ## 削除されたエンタープライズ アプリケーションを論理的に復元する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/restore-application
-- Service: entra-id / enterprise-apps
-- Article date: 2025-02-28
 - Summary: Microsoft Entra ID で論理的に削除されたエンタープライズ アプリケーションを復元します。
 
 この記事では、Microsoft Entra テナントで論理的に削除されたエンタープライズ アプリケーションを復元する方法について学習します。 論理的に削除されたエンタープライズ アプリケーションは、削除後最初の 30 日以内であればごみ箱から復元できます。 30 日間の期間が経過すると、エンタープライズ アプリケーションは完全に削除され、復元することができません。
@@ -8786,8 +8692,6 @@ DELETE https://graph.microsoft.com/v1.0/directory/deletedItems/{object-id}
 ## アプリケーションに付与されて取り消されたアクセス許可を Microsoft Entra ID で復元する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/restore-permissions
-- Service: entra-id / enterprise-apps
-- Article date: 2023-07-05
 - Summary: Microsoft Entra ID でアプリケーションの取り消されたアクセス許可を確認および復元する方法について説明します。
 
 この記事では、アプリケーションに付与され、以前に取り消されたアクセス許可を復元する方法について説明します。 組織のデータにアクセスするためのアクセス許可が付与されたアプリケーションのアクセス許可を復元することができます。 ユーザーとして機能するアクセス許可が付与されたアプリケーションのアクセス許可を復元することもできます。
@@ -9123,12 +9027,50 @@ if ($ForceGrantUpdate -eq $true) {
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/enterprise-apps/restrict-multitenant-apps"} -->
+## マルチテナント Microsoft Entra アプリを制限する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/restrict-multitenant-apps
+- Summary: セキュリティ強化のため、マルチテナント型アプリに対し、動作対象となるテナントを明示的に列挙することを必須化する
+
+任意のMicrosoft Entra テナントからトークンを受け入れるアプリケーションは、攻撃対象領域を大幅に拡大します。 アプリで認証できるテナントが明示的に制限されていない場合、外部テナント (不適切なアクターによって制御されるテナントを含む) は、トークンの取得とアプリとの対話を試みることができます。 Microsoftは、アプリケーションが信頼するテナントを明示的に制限し、定義済みの既知のテナントセットに認証を制限することをお勧めします。 これにより、横移動のリスクが軽減され、アプリが動作するように設計された環境からのみアクセスされることを確実にするのに役立ちます。
+
+テナント管理者は、テナント内のアプリケーションに、認証元として許可されるテナントを宣言させることができます。 このコントロールが有効になっている場合は、今後、テナント内のアプリケーションで、操作するテナント ID の許可リストを指定する必要があります。 時間が経つにつれて、アプリが作成または更新されると、既定でセキュリティが強化され、テナントの境界が明示的に適用されるようになります。 ポリシーが適用されると、既存のアプリケーションは自動的に制限されません。管理者は、無制限のアプリを識別し、許可されたテナントを宣言するように更新することで、リスクの軽減を促進できます。
+
+### アプリの対象を制限する
+
+マルチテナント アプリは、Microsoft 365 管理センターで制限できます。
+
+必要なロールとアクセス手順については、「 [ベースライン セキュリティ モードの設定](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings#before-you-begin)」を参照してください。
+
+1. [Microsoft 365 管理センター](https://admin.microsoft.com)にサインインし、**設定**&gt;**組織の設定**&gt;**セキュリティとプライバシー** の順に選択します。
+2. [ **ベースライン セキュリティ モード**] を選択し、[ **新しいアプリにはアクセスが許可されているテナントの割り当てが必要** ] 設定を見つけて、トグルを **[オン]** に切り替えます。
+
+アプリは、[Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux)を使用して制限することもできます。 詳細については、「 [アプリ管理ポリシーの構成」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-app-management-policies)を参照してください。
+
+この設定を有効にすると、新しいアプリと既存のアプリの両方が制限なくマルチテナントになるのを防げます。 マルチテナント アプリの最近の作成を識別することで、この設定を有効にした場合の影響を測定できます。 Microsoft 365 管理センターから:
+
+1. Microsoft 365 管理センター で、**[設定]**&gt; > **[組織の設定]** > &gt; に移動します。
+2. [ **ベースライン セキュリティ モード** ] を選択し、[ **新しいアプリにはアクセスが許可されているテナントの割り当てが必要** ] 設定を見つけます。
+3. [ **レポートのダウンロード** ] を選択して、組織内で最近作成されたマルチテナント アプリを表示します。
+
+### 既存のアプリの対象ユーザーを制限する
+
+新しい制限なしアプリの作成をブロックしても、既存のアプリには影響しません。 既に任意のテナントを許可している既存のアプリは、Microsoft 365 管理センターを使用して識別できます。
+
+1. Microsoft 365 管理センターで、**設定**&gt;**組織の設定**&gt;に移動します。
+2. [ **ベースライン セキュリティ モード** ] を選択し、[ **新しいアプリにはアクセスが許可されているテナントの割り当てが必要** ] 設定を見つけます。
+3. [ **レポートのダウンロード** ] を選択すると、既存の無制限のマルチテナント アプリが表示されます。
+
+既存のマルチテナント型アプリが稼働しているテナントを特定してから、そのテナントを対象ユーザー制限に追加します。 既存のアプリケーション対象ユーザーは、[Microsoft Entra 管理センター](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade/quickStartType%7E/null/sourceType/Microsoft_AAD_IAM)、[Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.beta.applications/update-mgbetaapplication?view=graph-powershell-beta&preserve-view=true)、または [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/signinaudiencerestrictionsbase?view=graph-rest-beta&preserve-view=true) を使用して制限できます。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/enterprise-apps/review-admin-consent-requests"} -->
 ## 管理者の同意要求の確認とアクションの実行 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/review-admin-consent-requests
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-08
 - Summary: レビュー担当者として指定された後に作成された管理者の同意要求を確認してアクションを実行する方法について学習します。
 
 この記事では、管理者の同意要求を確認してアクションを実行する方法について学習します。 同意要求を確認して処理するには、レビュー担当者として指定されている必要があります。 詳細については、 [管理者の同意ワークフローの構成に関する記事を](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-admin-consent-workflow) 参照してください。 レビュー担当者は、すべての管理者の同意要求を表示できますが、レビュー担当者として指定された後に作成された要求に限って対処できます。
@@ -9181,8 +9123,6 @@ if ($ForceGrantUpdate -eq $true) {
 ## SAML と OpenID Connect: 適切な SSO プロトコルを選択する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/saml-vs-oidc-decision-guide
-- Service: entra-id / enterprise-apps
-- Article date: 2026-06-22
 - Summary: SAML 2.0 と OpenID Connect (OIDC) プロトコルを比較して、アプリケーションの SSO と Microsoft Entra ID の統合に適したアプローチを選択します。
 
 Microsoft Entra IDでシングル サインオン (SSO) を設定するには、セキュリティ アサーション マークアップ言語 (SAML) 2.0 と OpenID Connect (OIDC) の 2 つのプロトコルから選択します。 この記事では、2 つのプロトコルの違い、それぞれを使用するタイミング、アプリの選択方法について説明します。
@@ -9261,8 +9201,6 @@ OIDC は、よりシンプルで開発者向けです。 シングルページ �
 ## PowerShell サンプル: アプリ登録用のシークレットと証明書をエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/scripts/powershell-export-all-app-registrations-secrets-and-certs
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: Microsoft Entra テナント内の指定されたアプリ登録のすべてのシークレットと証明書をエクスポートする PowerShell の例。
 
 この PowerShell スクリプトの例では、指定したアプリ登録のすべてのシークレットと証明書をディレクトリから CSV ファイルにエクスポートします。
@@ -9440,8 +9378,6 @@ $Logs | Export-Csv $Path -NoTypeInformation -Encoding UTF8
 ## PowerShell サンプル: エンタープライズ アプリのシークレットと証明書をエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/scripts/powershell-export-all-enterprise-apps-secrets-and-certs
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: Microsoft Entra テナント内の指定したエンタープライズ アプリのすべてのシークレットと証明書をエクスポートする PowerShell の例。
 
 この PowerShell スクリプトの例では、指定したエンタープライズ アプリのすべてのシークレット、証明書、所有者をディレクトリから CSV ファイルにエクスポートします。
@@ -9619,8 +9555,6 @@ $Logs | Export-Csv $Path -NoTypeInformation -Encoding UTF8
 ## PowerShell サンプル: 期限切れのシークレットと証明書を含むアプリ登録をエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/scripts/powershell-export-apps-with-expiring-secrets
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: Microsoft Entra テナント内の指定されたアプリの期限切れのシークレットと証明書を含むすべてのアプリ登録をエクスポートする PowerShell の例。
 
 この PowerShell スクリプトの例では、シークレットと証明書が期限切れになるすべてのアプリ登録を次の X 日後にエクスポートします。 また、有効期限が切れているものも含まれます(選択した場合)。 このスクリプトは、アプリの登録を所有者と共にエクスポートします。 指定したアプリのデータがディレクトリからエクスポートされます。 出力は CSV ファイルに保存されます。
@@ -9843,8 +9777,6 @@ $Logs | Export-Csv $Path -NoTypeInformation -Encoding UTF8
 ## PowerShell サンプル: シークレットと証明書の有効期限が必要な日付を超えたアプリをエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/scripts/powershell-export-apps-with-secrets-beyond-required
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: Microsoft Entra テナント内の指定したアプリについて、必要な日付を過ぎた後に期限が切れるシークレットと証明書を含むすべてのアプリをエクスポートする PowerShell サンプル。
 
 この PowerShell スクリプトの例では、必要な期間を超えて期限切れになるすべてのアプリ登録のシークレットと証明書をエクスポートします。 ディレクトリから指定されたアプリに対してこのタスクを実行します。 スクリプトは非対話形式で実行されます。 出力は CSV ファイルに保存されます。
@@ -10032,8 +9964,6 @@ $Logs | Export-Csv $Path -NoTypeInformation -Encoding UTF8
 ## PowerShell サンプル: 期限切れのシークレットと証明書を含むエンタープライズ アプリをエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/scripts/powershell-export-enterprise-apps-with-expiring-secrets
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: Microsoft Entra テナント内の指定したエンタープライズ アプリの有効期限が切れるシークレットと証明書を含むすべてのエンタープライズ アプリをエクスポートする PowerShell の例。
 
 この PowerShell スクリプトの例では、シークレットと証明書の有効期限が次の X 日後に切れるエンタープライズ アプリケーションをすべてエクスポートします。 また、有効期限が切れているものも含まれます(選択した場合)。 このスクリプトは、エンタープライズ アプリケーションを所有者と共にエクスポートします。 ディレクトリから指定されたエンタープライズ アプリに対してこのアクションを実行します。 出力は CSV ファイルに保存されます。

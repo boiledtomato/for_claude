@@ -1,1738 +1,7 @@
 # Microsoft Learn — Microsoft Entra / SaaS アプリ連携チュートリアル (part 23)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 74
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/spotinst-tutorial"} -->
-## Microsoft Entra ID で Spotinst のシングルサインオンを構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/spotinst-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Spotinst の間にシングル サインオンを構成する方法について説明します。
-
-この記事では、Spotinst と Microsoft Entra ID を統合する方法について説明します。 Spotinst を Microsoft Entra ID と統合すると、次のことができます。
-
-- Spotinst にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使って Spotinst に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Spotinst のシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Spotinst では、**SP Initiated SSO と IDP Initiated SSO** がサポートされます。
-
-注
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### ギャラリーからの Spotinst の追加
-
-Microsoft Entra ID への Spotinst の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Spotinst を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Spotinst**」と入力します。
-4. [結果] パネルから **[Spotinst]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Spotinst 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使って、Spotinst に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するには、Microsoft Entra ユーザーと Spotinst の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-Spotinst に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Spotinst の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Spotinst テストユーザーの作成** - Microsoft Entra におけるユーザー表現の B.Simon にリンクされた Spotinst 内で B.Simon に対応するユーザーを作成します。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Spotinst**&gt;**シングルサインオン**にアクセスします。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. **[基本的な SAML 構成]** セクションで、アプリケーションを IDP Initiated モードで構成する場合は、次の手順を行います。
-
-    1. **[返信 URL]** が https://console.spotinst.com/auth/saml に設定されていることを確認します。
-    2. **[リレー状態]** で、Spotinst 組織 ID を入力します。これは、 **[SSO]** タブでも確認できます。
-    3. **[サインオン URL]** は空である必要があります。
-6. **保存** を選択します。
-7. Spotinst アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
-
-    [Image: 画像]
-8. その他に、Spotinst アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
-
-    | 名前 | ソース属性 |
-    | --- | --- |
-    | Email | ユーザーのメールアドレス |
-    | ファーストネーム | ユーザー.ファーストネーム |
-    | 苗字 | ユーザーの名字 |
-9. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **フェデレーション メタデータ XML** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-10. **[Spotinst のセットアップ]** セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Spotinst SSO の設定
-
-1. 別の Web ブラウザー ウィンドウで、セキュリティ管理者として Spotinst にサインインします。
-2. 画面の右上にある **ユーザー アイコン** を選択し、[ **設定]** を選択します。
-
-    [Image: ユーザー アイコンから [設定] が選択された画面のスクリーンショット。]
-3. 上部にある **[セキュリティ** ] タブを選択し、[ **ID プロバイダー]** を選択し、次の手順を実行します。
-
-    [Image: Spotinst のセキュリティ]
-
-    ある。 インスタンスの **[リレー状態]** の値をコピーして、**[基本的な SAML 構成]** セクションの **[リレー状態]** テキストボックスに貼り付けます。
-
-    b。 **[参照] を**選択して、Azure portal からダウンロードしたメタデータ XML ファイルをアップロードします
-
-    c. **[保存] を選択します**。
-
-#### Spotinst のテスト ユーザーの作成
-
-このセクションの目的は、Spotinst で Britta Simon というユーザーを作成することです。
-
-1. **SP** 開始モードでアプリケーションを構成してある場合は、次の手順を実行します。
-
-    ある。 別の Web ブラウザー ウィンドウで、セキュリティ管理者として Spotinst にサインインします。
-
-    b。 画面の右上にある **ユーザー アイコン** を選択し、[ **設定]** を選択します。
-
-    [Image: ユーザー アイコンから [設定] が選択された画面のスクリーンショット。]
-
-    c. [ **ユーザー]** を選択し、[ **ユーザーの追加]** を選択します。
-
-    [Image: [Users](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザー) から [ADD USER](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザーの追加) が選択された画面のスクリーンショット。]
-
-    d. ユーザーの追加セクションで、次の手順を実行します。
-
-    [Image: [Add user](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザーの追加) セクションを示すスクリーンショット。ここで、説明されている値を入力できます。]
-
-    1. **[Full Name](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/フルネーム)** ボックスに、ユーザーの氏名 (`BrittaSimon` など) を入力します。
-    2. [ **電子メール** ] ボックスに、ユーザーのメール アドレス ( `brittasimon@contoso.com`など) を入力します。
-    3. **[Organization Role, Account Role, and Accounts](組織ロール、アカウント ロール、アカウント)** で組織に固有の詳細を選択します。
-2. **IDP** 開始モードでアプリケーションを構成している場合、このセクションにはアクション項目はありません。 Spotinst では、Just-In-Time プロビジョニングがサポートされています。この設定は、既定で有効になっています。 Spotinst へのアクセスを試みる際、まだ存在していない場合は、新しいユーザーが自動的に作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Spotinst のサインオン URL にリダイレクトされます。
-- Spotinst のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Spotinst に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [Spotinst] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Spotinst に自動的にサインインされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/spring-cm-tutorial"} -->
-## Microsoft Entra ID で SpringCM for Single Sign-on を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/spring-cm-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と SpringCM の間にシングル サインオンを構成する方法について学習します。
-
-この記事では、SpringCM と Microsoft Entra ID を統合する方法について説明します。 SpringCM を Microsoft Entra ID と統合すると、次のことができます。
-
-- SpringCM にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使って SpringCM に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- SpringCM でのシングル サインオンが有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra のシングル サインオンを構成し、テストします。
-
-- SpringCM では、**SP** Initiated SSO がサポートされます。
-
-注
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### ギャラリーからの SpringCM の追加
-
-Microsoft Entra ID への SpringCM の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に SpringCM を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**SpringCM**」と入力します。
-4. 結果のパネルから **[SpringCM]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### SpringCM 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使用して、SpringCM に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと SpringCM の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-SpringCM に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **SpringCM SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **SpringCM テストユーザーを作成** - Microsoft Entra ユーザーの B.Simon に対応するユーザーを SpringCM で作成し、リンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**SpringCM**&gt;**シングルサインオン**にアクセスします。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://na11.springcm.com/atlas/SSO/SSOEndpoint.ashx?aid=<IDENTIFIER>`
-
-    注
-
-    これは実際の値ではありません。 実際の Sign-On URL で値を更新します。 この値を取得するには、[SpringCM クライアント サポート チーム](https://support.docusign.com/s/)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-6. [ **SAML を使用した単一 Sign-On の設定** ] ページの [ **SAML 署名証明書** ] セクションで、[ **ダウンロード** ] を選択し、要件に従って指定されたオプションから **証明書 (未加工)** をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-7. **[SpringCM の設定]** セクションで、要件どおりの適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### SpringCM SSO の構成
-
-1. 別の Web ブラウザーのウィンドウで、管理者として **SpringCM** 企業サイトにサインオンします。
-2. 上部のメニューで [ **GO TO] を**選択し、[ **基本設定]** を選択し、[ **アカウント設定]** セクションで [ **SAML SSO**] を選択します。
-
-    [Image: [SAML SSO]]
-3. [Identity Provider Configuration] セクションで、次の手順に従います。
-
-    [Image: [Identity Provider Configuration]]
-
-    ある。 ダウンロードした Microsoft Entra 証明書をアップロードするには、[ **発行者証明書の選択** ] または [ **発行者証明書の変更**] を選択します。
-
-    b。 **[発行者]** テキストボックスに、**Microsoft Entra 識別子**の値を貼り付けます。
-
-    c. **[サービス プロバイダー (SP) によって開始されたエンドポイント]** テキスト ボックスに、あらかじめコピーしておいた**ログイン URL** の値を貼り付けます。
-
-    d. **[SAML Enabled](SAML の有効化)** で **[Enable](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/有効)** を選びます。
-
-    え **保存** を選択します。
-
-#### SpringCM テスト ユーザーの作成
-
-Microsoft Entra ユーザーが SpringCM にサインインできるようにするには、そのユーザーを SpringCM にプロビジョニングする必要があります。 SpringCM の場合、プロビジョニングは手動で行います。
-
-注
-
-詳細については、[Create and Edit a SpringCM User](https://support.docusign.com/s/document-item?language=en_US&amp;bundleId=fsk1642969066834&amp;topicId=ynn1576609925288.html&amp;_LANG=enus) (SpringCM ユーザーの作成と編集に関するページ) をご覧ください。
-
-**ユーザー アカウントを SpringCM にプロビジョニングするには、次の手順に従います。**
-
-1. **SpringCM** 企業サイトに管理者としてサインインします。
-2. **[GOTO**] を選択し、[**アドレス帳]** を選択します。
-
-    [Image: ユーザーの作成]
-3. [ **ユーザーの作成] を選択します**。
-4. **[User Role]** を選択します。
-5. **[Send Activation Email]** を選択します。
-6. 関連するテキスト ボックスに、プロビジョニングする有効な Microsoft Entra ユーザー アカウントの姓名とメール アドレスを入力します。
-7. ユーザーを **[Security group]** に追加します。
-8. **保存** を選択します。
-
-    注
-
-    SpringCM から提供されている他の SpringCM ユーザー アカウント作成ツールまたは API を使用して、Microsoft Entra ユーザー アカウントをプロビジョニングできます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる SpringCM サインオン URL にリダイレクトされます。
-- SpringCM のサインオン URL に直接移動し、そこからログイン フローを開始します。
-- Microsoft マイ アプリを使用できます。 マイ アプリで [SpringCM] タイルを選択すると、このオプションは SpringCM のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/springerlink-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に Springer Link を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/springerlink-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Springer Link 間にシングル サインオンを構成する方法について説明します。
-
-この記事では、Springer Link と Microsoft Entra ID を統合する方法について説明します。 Springer Link と Microsoft Entra ID を統合すると、次のことができます。
-
-- Springer Link にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使って Springer Link に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Springer Link でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Springer Link では、**SP Initiated SSO と IDP** Initiated SSO がサポートされます
-
-### ギャラリーからの Springer Link の追加
-
-Microsoft Entra ID への Springer Link の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Springer Link を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Springer Link**」と入力します。
-4. 結果のパネルから **[Springer Link]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、Springer Link に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Springer Link の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-Springer Link で Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    - **Microsoft Entra テスト ユーザーの作成** - Britta Simon で Microsoft Entra のシングル サインオンをテストします。
-    - **Microsoft Entra テスト ユーザーを割り当てる** - Britta Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Springer Link の SSO の構成** - アプリケーション側でシングル サインオン設定を構成します。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Springer Link**&gt;**シングルサインオン**に移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の編集/ペン アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次のフィールドの値を入力します。
-
-    ア。 [ **識別子** ] テキスト ボックスに、URL を入力します。 `https://fsso.springer.com`
-
-    b。 [ **応答 URL** ] テキスト ボックスに、URL を入力します。 `https://fsso.springer.com/federation/Consumer/metaAlias/SpringerServiceProvider`
-
-    c. [ **追加の URL の設定] を選択します**。
-
-    d. [ **リレー状態** ] テキスト ボックスに、URL を入力します。 `https://link.springer.com`
-6. **SP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://fsso.springer.com/saml/login?idp=<entityID>&targetUrl=https://link.springer.com`
-
-    注
-
-    サインオン URL の値は実際の値ではありません。 実際の Sign-On URL で値を更新します。 `<entityID>` は、記事で後述する「 **Springer Link のセットアップ** 」セクションからコピーした Microsoft Entra 識別子です。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-7. [ **SAML を使用した単一 Sign-On のセットアップ** ] ページの [ **SAML 署名証明書** ] セクションで、コピー アイコンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: メタデータのダウンロード リンク]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Springer Link の SSO の構成
-
-**Springer Link** 側でシングル サインオンを構成するには、コピーした**アプリのフェデレーション メタデータ URL** を [Springer Link サポート チーム](mailto:onlineservice@springernature.com)に送る必要があります。 Springer Link サポート チームは、この URL を使用して、両側で適切に SAML SSO 接続を設定します。
-
-#### Springer Link テスト ユーザーの作成
-
-このセクションでは、Springer Link で Britta Simon というユーザーを作成します。 [Springer Link サポート チーム](mailto:onlineservice@springernature.com)と協力して、Springer Link プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Springer Link のサインオン URL にリダイレクトされます。
-- Springer Link のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Springer Link に自動的にサインインします
-
-また、Microsoft アクセス パネルを使用して、任意のモードでアプリケーションをテストすることもできます。 アクセス パネルで [Springer Link] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Springer Link に自動的にサインインされます。 アクセス パネルの詳細については、「アクセス パネル [の概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/sprinklr-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に Sprinklr を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sprinklr-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Sprinklr 間のシングル サインオンを構成する方法について説明します。
-
-この記事では、Sprinklr と Microsoft Entra ID を統合する方法について説明します。 Sprinklr を Microsoft Entra ID と統合すると、次のことが可能になります。
-
-- Sprinklr にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが Microsoft Entra アカウントで Sprinklr に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Sprinklr でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra のシングル サインオンを構成し、テストします。
-
-- Sprinklr では、**SP** Initiated SSO がサポートされます。
-
-### ギャラリーからの Sprinklr の追加
-
-Microsoft Entra ID への Sprinklr の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Sprinklr を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Sprinklr**」と入力します。
-4. 結果のパネルから **[Sprinklr]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Sprinklr に対する Microsoft Entra SSO を構成・テストする
-
-**B.Simon** というテスト ユーザーを使用して、Sprinklr に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するには、Microsoft Entra ユーザーと Sprinklr の関連ユーザー間にリンク関係を確立する必要があります。
-
-Sprinklr に対する Microsoft Entra SSO を構成・テストするには、以下の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Sprinklr の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Sprinklrテストユーザーを作成する** - Microsoft EntraでのB.Simonの表現にリンクするために、SprinklrでB.Simonに相当するユーザーを作成します。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**Sprinklr**&gt;**シングルサインオン**にブラウズします。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    1. [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<SUBDOMAIN>.sprinklr.com`
-    2. [ **識別子 (エンティティ ID)]** テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<SUBDOMAIN>.sprinklr.com`
-
-    注
-
-    これらの値は実際の値ではありません。 実際のサインオン URL と識別子でこれらの値を更新します。 これらの値を取得するには、[Sprinklr クライアント サポート チーム](https://www.sprinklr.com/contact-us/)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-6. [ **SAML を使用した単一 Sign-On のセットアップ** ] ページの [ **SAML 署名証明書** ] セクションで、[ **ダウンロード** ] を選択して、要件に従って指定されたオプションから **証明書 (Base64)** をダウンロードし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-7. **[Sprinklr のセットアップ]** セクションで、要件に従って適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Sprinklr SSO の構成
-
-1. 別の Web ブラウザー ウィンドウで、Sprinklr 企業サイトに管理者としてログインします。
-2. **管理**&gt;**Settings** に移動します。
-
-    [Image: 管理]
-3. 左側のウィンドウから **パートナーの管理**&gt;に移動し、**シングルサインオン** を選択します。
-
-    [Image: [Manage Partner](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/パートナーの管理)]
-4. [ **+シングル サインオンの追加] を選択します**。
-
-    [Image: [Add Single Sign Ons](シングル サインオンの追加) ボタンを示すスクリーンショット。]
-5. **[Single Sign on]** ページで、次の手順に従います。
-
-    [Image: [Single Sign on](シングル サインオン) ページを示すスクリーンショット。ここで、説明されている値を入力できます。]
-
-    1. **[Name](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/名前)** ボックスに、構成の名前を入力します (例:**WAADSSOTest**)。
-    2. **[有効] を選択します**。
-    3. **[Use new SSO Certificate]** を選択します。
-    4. Base-64 でエンコードされた証明書をメモ帳で開き、その内容をクリップボードにコピーして、[ **ID プロバイダー証明書** ] ボックスに貼り付けます。
-    5. **[エンティティ ID]** テキストボックスに、**Microsoft Entra 識別子**の値を貼り付けます。
-    6. **[ID プロバイダーのログイン URL]** テキストボックスに **[ログイン URL]** の値を入力します。
-    7. **[ID プロバイダーのログアウト URL]** テキストボックスに **[ログアウト URL]** の値を入力します。
-    8. **[SAML User ID Type](SAML ユーザー ID の種類)** として、 **[Assertion contains User’s sprinklr.com username](アサーションにユーザーの sprinklr.com ユーザー名を含む)** を選択します。
-    9. **[SAML User ID Location]** として **[User ID is in the Name Identifier element of the Subject statement]** を選択します。
-    10. **保存** を選択します。
-
-    [Image: SAML]
-
-#### Sprinklr テスト ユーザーの作成
-
-1. Sprinklr 企業サイトに管理者としてログインします。
-2. **管理**&gt;**Settings** に移動します。
-
-    [Image: 管理]
-3. 左側のウィンドウから [ **クライアントの管理**&gt;**ユーザー** ] に移動します。
-
-    [Image: [Settings/Users](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/設定/ユーザー) の [Add User](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザーの追加) ボタンを示すスクリーンショット。]
-4. [ **ユーザーの追加] を選択します**。
-
-    [Image: [Edit user](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザーの編集) ダイアログ ボックスを示すスクリーンショット。ここで、説明されている値を入力できます。]
-5. **[Edit user]** ダイアログで、次の手順に従います。
-
-    [Image: [Edit user](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ユーザーの編集)]
-
-    1. **[Email]** 、 **[First Name]** 、および **[Last Name]** テキスト ボックスに、プロビジョニングする Microsoft Entra のユーザー アカウントの情報を入力します。
-    2. **[Password Disabled]** を選択します。
-    3. **[Language](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/言語)** を選択します。
-    4. **[User Type](ユーザー タイプ)** を選択します。
-    5. **[更新]** を選択します。
-
-    重要
-
-    **[Password Disabled]** を選択する必要があります。
-6. **[Role]** に移動して、次の手順に従います。
-
-    [Image: パートナーのロール]
-
-    1. **[Global]** ボックスの一覧から、 **[ALL\_Permissions]** を選択します。
-    2. **[更新]** を選択します。
-
-注
-
-Sprinklr から提供されている他の Sprinklr ユーザー アカウント作成ツールまたは API を使用して、Microsoft Entra ユーザー アカウントをプロビジョニングできます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Sprinklr のサインオン URL にリダイレクトされます。
-- Sprinklr のサインオン URL に直接移動し、そこからログイン フローを開始します。
-- Microsoft マイ アプリを使用できます。 マイ アプリで [Sprinklr] タイルを選択すると、このオプションは Sprinklr のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/sps-production-manager-tutorial"} -->
-## SPS の設定: プロダクション マネージャー。 Microsoft Entra ID を使用したシングルサインオン - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sps-production-manager-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と SPS|Production Manager の間のシングル サインオンを構成する方法について説明します。
-
-この記事では、SPS の運用マネージャーを Microsoft Entra ID と統合する方法について説明します。 SPS|Production Manager を Microsoft Entra ID と統合すると、以下のことが可能になります。
-
-- 誰が SPS|Production Manager にアクセスできるかを Microsoft Entra ID で制御します。
-- ユーザーが自分の Microsoft Entra アカウントで SPS|Production Manager に自動的にサインインできるようにします。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- SPS|Production Manager シングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- SPS|Production Manager では、**IDP** Initiated SSO がサポートされています。
-
-### ギャラリーからの SPS|Production Manager の追加
-
-SPS|Production Manager の Microsoft Entra ID への統合を構成するには、SPS|Production Manager をギャラリーからマネージド SaaS アプリの一覧に追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加]** セクションで、検索ボックスに「**SPS|Production Manager**」と入力します。
-4. 結果のパネルから **[SPS|Production Manager]** を選択してから、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### SPS|Production Manager の Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使用して、SPS|Production Manager での Microsoft Entra SSO を構成してテストします。 SSO が機能するには、Microsoft Entra ユーザーと SPS|Production Manager の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-SPS|Production Manager での Microsoft Entra SSO を構成してテストするには、以下の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **SPS|Production Manager の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **SPS|Production Manager のテスト ユーザーを作成** - SPS|Production Manager で B.Simon に対応し、Microsoft Entra のユーザー表現にリンクされたユーザーを作成する。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズ アプリケーション**&gt;**SPS|Production Manager**&gt;**シングルサインオン**。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: のスクリーンショットは、基本的な SAML 構成を編集する方法を示しています。]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    a [ **識別子** ] ボックスに、次のいずれかの URL を入力します。
-
-    | 環境 | URL |
-    | --- | --- |
-    | 生産 | `https://microsoft-v20.spsinc.net/microsoft-v20` |
-    | ステージング | `https://microsoft-v20.spsinc.net/microsoft-staging1-v20` |
-
-    b。 [ **応答 URL** ] ボックスに、次のいずれかの URL を入力します。
-
-    | 環境 | URL |
-    | --- | --- |
-    | 生産 | `https://microsoft-v20.spsinc.net/microsoft-v20/saml-auth/AssertionConsumerService` |
-    | ステージング | `https://microsoft-v20.spsinc.net/microsoft-staging1-v20/saml-auth/AssertionConsumerService` |
-6. [ **SAML 署名証明書** ] セクションで、[ **編集** ] ボタンを選択して [ **SAML 署名証明書** ] ダイアログを開きます。
-
-    [Image: SAML 署名証明書の編集を示すスクリーンショット。]
-7. [ **SAML 署名証明書** ] セクションで、 **拇印の値** をコピーしてコンピューターに保存します。
-
-    [Image: サムプリント値をコピーすることを示すスクリーンショット。]
-8. [ **Insightsfirst のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: スクリーンショットは、構成に適したURLをコピーする方法を示しています。]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### SPS|Production Manager の SSO を構成する
-
-**SPS|Production Manager** 側でシングル サインオンを構成するには、**サムプリント値**と Microsoft Entra 管理センターからコピーした適切な URL を [SPS|Production Manager サポート チーム](mailto:support@spsinc.net)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### SPS|Production Manager テスト ユーザーを作成する
-
-このセクションでは、SPS|Production Manager で B.Simon というユーザーを作成します。 [SPS|Production Manager サポート チーム](mailto:support@spsinc.net)と連携して、SPS|Production Manager プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- Microsoft Entra 管理センターで [このアプリケーションをテストする] を選択すると、SSO を設定した SPS の Production Manager に自動的にサインインします。
-- Microsoft マイ アプリを使用できます。 アプリ​​でマイアプリの「SPS|Production Manager」タイルを選択すると、SSOを設定したSPS|Production Managerに自動的にサインインされる必要があります。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/spyglass-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に Spyglass を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/spyglass-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2024-05-07
-- Summary: Microsoft Entra と Spyglass の間のシングル サインオンを構成する方法について学習します。
-
-この記事では、Spyglass と Microsoft Entra ID を統合する方法について説明します。 Spyglass と Microsoft Entra ID を統合すると、次のことができます。
-
-Spyglass にアクセスできるユーザーを、Microsoft Entra ID を使って制御する。 ユーザーが自分の Microsoft Entra アカウントを使って Spyglass に自動的にサインインできるようにする。 1 つの中央サイト (Azure Portal) でアカウントを管理できます。
-
-### 前提条件
-
-開始するには、次が必要です。
-
-- Microsoft Entra サブスクリプション。 サブスクリプションがない場合は、[無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
-- Spyglass のシングル サインオン (SSO) 対応サブスクリプション。
-
-### ギャラリーから Spyglass を追加する
-
-Microsoft Entra ID への Spyglass の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Spyglass を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Spyglass**」と入力します。
-4. 結果のパネルで **Spyglass** を選んで、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-### Microsoft Entra SSO の構成
-
-以下の手順に従って Microsoft Entra 管理センターで Microsoft Entra SSO を有効にします。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**Spyglass**&gt;**Single のサインオンに**移動します。
-3. 次のセクションで以下の手順を実行します。
-
-    ある。 **[アプリケーションに移動]**を選択します。
-
-    [Image: ID 構成を示すスクリーンショット。]
-
-    b。 **[アプリケーション (クライアント) ID]** と **[ディレクトリ (テナント) ID]** をコピーし、後で Spyglass 側の構成で使用します。
-
-    [Image: アプリケーション クライアント値のスクリーンショット。]
-
-    c. 次のパターンを使用して、**発行者の URL** を生成します: `https://login.microsoftonline.com/<Tenant_ID>/oauth2`
-
-    注
-
-    **発行者の URL** 値は実際の値ではありません。 &lt;Tenant\_ID&gt; を、発行者の URL パターンの実際のテナント ID 値に置き換えます。
-4. 左側のメニューの **[証明書とシークレット]** に移動し、次の手順を実行します。
-
-    ある。 **[クライアント シークレット]** タブに移動し、**[+ 新しいクライアント シークレット]** を選択します。 b。 テキストボックスに有効な **[説明]** を入力し、要件に応じてドロップダウンから **[有効期限]** 日数を選択し **[追加]** を選択します。
-
-    [Image: クライアント シークレット値を示すスクリーンショット。]
-
-    c. クライアント シークレットを追加すると、**[値]** が生成されます。 この値をコピーし、後で Spyglass 側の構成で使います。
-
-    [Image: クライアント シークレットを追加する方法を示すスクリーンショット。]
-
-注
-
-**[認証]** セクションでは、**[リダイレクト URI]** 値が自動的に設定されるため、ここで手動で構成する必要はありません。
-
-#### Microsoft Entra テスト ユーザーを作成する
-
-このセクションでは、B.Simon というテスト ユーザーを作成します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)以上でサインインしてください。
-2. **Entra ID**&gt;**Users** に移動します。
-3. 画面の上部で **[新しいユーザー]**&gt;**[新しいユーザーの作成]** を選択します。
-4. **[ユーザー]**プロパティで、以下の手順を実行します。
-    1. "**表示名**" フィールドに「`B.Simon`」と入力します。
-    2. **[ユーザー プリンシパル名]** フィールドに「username@companydomain.extension」と入力します。 たとえば、「 `B.Simon@contoso.com` 」のように入力します。
-    3. **[パスワードを表示]** チェック ボックスをオンにし、 **[パスワード]** ボックスに表示された値を書き留めます。
-    4. **[Review + create](レビュー + 作成)** を選択します。
-5. **[作成]** を選択します。
-
-#### Microsoft Entra テスト ユーザーを割り当てる
-
-このセクションでは、B.Simon に Spyglass へのアクセスを許可することで、このユーザーがシングル サインオンを使用できるようにします。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**Spyglass**を開きます。
-3. アプリの概要ページで、**[ユーザーとグループ]** を選択します。
-4. **[ユーザーまたはグループの追加]** を選択し、 **[割り当ての追加]** ダイアログで **[ユーザーとグループ]**を選択します。
-    1. [ **ユーザーとグループ** ] ダイアログで、[ユーザー] の一覧から **B.Simon** を選択し、画面の下部にある **[選択** ] ボタンを選択します。
-    2. ユーザーにロールが割り当てられる予定の場合は、[ **ロールの選択** ] ドロップダウンから選択できます。 このアプリに対してロールが設定されていない場合は、[既定のアクセス] ロールが選択されていることを確認します。
-    3. **[割り当ての追加]** ダイアログで、 **[割り当て]** ボタンを選択します。
-
-### Spyglass の SSO を構成する
-
-**Spyglass** 側のシングル サインオンを構成するには、Entra 側からコピーした**クライアント ID、発行者 (URL) とクライアント シークレット**の値を [Spyglass サポート チーム](mailto:support@spyglass.software)に送信する必要があります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/squarecruit-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に SquaREcruit を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/squarecruit-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と SquaREcruit の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、SquaREcruit と Microsoft Entra ID を統合する方法について説明します。 Microsoft Entra ID と SquaREcruit を統合すると、次のことができます。
-
-- Microsoft Entra ID で SquaREcruit のアクセス権を制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使用して SquaREcruit に自動的にサインインできるように設定できます。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- SquaREcruit でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- SquaREcruit では、 **SP** によって開始される SSO のみがサポートされます。
-- SquaREcruit では、 **Just-In-Time** ユーザー プロビジョニングがサポートされます。
-
-### ギャラリーから SquaREcruit を追加する
-
-Microsoft Entra ID への SquaREcruit の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に SquaREcruit を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーからの追加**] セクションで、検索ボックス**に「SquaREcruit**」と入力します。
-4. 結果パネルから **SquaREcruit** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### SquaREcruit の Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、SquaREcruit に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと SquaREcruit の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-SquaREcruit に対する Microsoft Entra SSO を構成してテストするには、次の手順に従います。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザー** の作成 - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **SquaREcruit SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **SquaREcruit テストユーザーを作成 - SquaREcruit で B.Simon の対応ユーザーを作成し、Microsoft Entra ID のユーザーにリンクします。**
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**SquaREcruit**&gt;**シングルサインオンにブラウズします**。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: のスクリーンショットは、基本的な SAML 構成を編集する方法を示しています。]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    ある。 [ **識別子 (エンティティ ID)]** テキスト ボックスに、次のパターンを使用して値を入力します。 `urn:amazon:cognito:sp:<SquaREcruit_ID>`
-
-    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<SUBDOMAIN>.sso.squarecruit.com/saml2/idpresponse`
-
-    c. [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://dls.squarecruit.com`
-
-    注
-
-    これらの値は実際の値ではありません。 実際の識別子と応答 URL でこれらの値を更新します。 これらの値を取得するには、 [SquaREcruit サポート チーム](mailto:support@intellectselect.com) に問い合わせてください。 Microsoft Entra 管理センターの [ **基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-6. SquaREcruit アプリケーションでは、特定の形式の SAML アサーションを使用するため、カスタム属性マッピングを SAML トークン属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
-
-    [Image: 属性の構成の画像を示すスクリーンショット。]
-7. 上記に加えて、SquaREcruit アプリケーションでは、いくつかの属性が SAML 応答で返されることを想定しています。次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
-
-    | 名前 | ソース属性 |
-    | --- | --- |
-    | 苗字 | ユーザーの名字 |
-    | メール | ユーザーのメールアドレス |
-    | ユーザー名 | ユーザー.ユーザープリンシパルネーム |
-8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### SquaREcruit SSO の構成
-
-**SquaREcruit** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[SquaREcruit サポート チーム](mailto:support@intellectselect.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### SquaREcruit テスト ユーザーの作成
-
-このセクションでは、Britta Simon というユーザーを SquaREcruit に作成します。 SquaREcruit では、Just-In-Time ユーザー プロビジョニングがサポートされています。この設定は既定で有効になっています。 このセクションにはアクション項目はありません。 SquaREcruit にユーザーがまだ存在していない場合は、認証後に新しいユーザーが作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- Microsoft Entra 管理センターで [ **このアプリケーションをテスト** する] を選択します。 このオプションは、ログイン フローを開始できる SquaREcruit のサインオン URL にリダイレクトします。
-- SquaREcruit のサインオン URL に直接移動し、そこからログイン フローを開始します。
-- Microsoft マイ アプリを使用できます。 マイ アプリで [SquaREcruit] タイルを選択すると、このオプションは SquaREcruit のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/sso-for-jama-connect-tutorial"} -->
-## Microsoft Entra ID を使用して Jama Connect® for Single sign-on の SSO を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sso-for-jama-connect-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と SSO for Jama Connect® の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、SSO for Jama Connect® を Microsoft Entra ID と統合する方法について説明します。 Jama Software® の業界をリードするプラットフォームは、実績のあるサイクル時間の短縮と品質の向上のためのシステム開発プロセスを通じて、チームが Live Traceability™ を使用して要件を管理するのに役立ちます。 SSO for Jama Connect® を Microsoft Entra ID と統合すると、次のことができます:
-
-- SSO for Jama Connect® にアクセスできるユーザーを Microsoft Entra ID で制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使用して SSO for Jama Connect® に自動的にサインインできるようにします。
-- 1 つの中央の場所でアカウントを管理します。
-
-テスト環境で SSO for Jama Connect® 用の Microsoft Entra シングル サインオンを構成してテストします。 SSO for Jama Connect® では、**SP** と **IDP** initiated シングル サインオンと、**Just In Time** ユーザー プロビジョニングの両方がサポートされています。
-
-### [前提条件]
-
-Microsoft Entra ID を SSO for Jama Connect® に統合するには、次のものが必要です:
-
-- Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール: [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、[クラウドアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、または [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-- Microsoft Entra サブスクリプション。 サブスクリプションがない場合は、[無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
-- SSO for Jama Connect® でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### アプリケーションを追加してテスト ユーザーを割り当てる
-
-シングル サインオンの構成プロセスを開始する前に、Microsoft Entra ギャラリーから SSO for Jama Connect® アプリケーションを追加する必要があります。 アプリケーションに割り当ててシングル サインオン構成をテストするには、テスト ユーザー アカウントが必要です。
-
-#### Microsoft Entra ギャラリーから SSO for Jama Connect® を追加する
-
-Microsoft Entra アプリケーション ギャラリーから SSO for Jama Connect® を追加して、SSO for Jama Connect® でシングル サインオンを構成します。 ギャラリーからアプリケーションを追加する方法の詳細については、「 [クイック スタート: ギャラリーからアプリケーションを追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)。
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-[作成とユーザー アカウントの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users)に関する記事のガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加し、ユーザー/グループをアプリに追加し、ロールを割り当てることができます。 このウィザードでは、シングル サインオン構成ウィンドウへのリンクも提供されます。 [Microsoft 365 ウィザードの詳細を確認してください](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。.
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra のシングル サインオンを有効にするには、次の手順を実行します。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**SSO for Jama Connect®**&gt;**シングルサインオン**に移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: のスクリーンショットは、基本的な SAML 構成を編集する方法を示しています。]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    a。 **[識別子]** ボックスに、`urn:auth0:<First_Part_of_Auth0_Domain>:<TenantID>` の形式で値を入力します。
-
-    b。 [ **応答 URL** ] ボックスに、次のパターンを使用して URL を入力します。 `https://<Auth0_Domain>/login/callback?connection=<TenantID>`
-6. **SP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    [ **サインオン URL** ] ボックスに、次のパターンを使用して URL を入力します。 `https://<Tenant_Name>.jamacloud.com/login.req`
-
-    注
-
-    これらの値は実際の値ではありません。 実際の識別子、応答 URL、サインオン URL でこれらの値を更新します。 これらの値を取得するには、[SSO for Jama Connect® サポート チーム](mailto:support@jamasoftware.zendesk.com)にお問い合わせください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
-
-### SSO for Jama Connect® の SSO を構成する
-
-**SSO for Jama Connect®** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL** を [SSO for Jama Connect® サポート チーム](mailto:support@jamasoftware.zendesk.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### SSO for Jama Connect® テスト ユーザーを作成する
-
-このセクションでは、B. Simon というユーザーを SSO for Jama Connect® に作成します。 SSO for Jama Connect® では、既定で有効になっている Just-In-Time ユーザー プロビジョニングがサポートされています。 このセクションにはアクション項目はありません。 SSO for Jama Connect® にユーザーがまだ存在していない場合は、認証後に新規作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Jama Connect® のサインオン URL の SSO にリダイレクトされます。
-- SSO for Jama Connect® サインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Jama Connect® の SSO に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [SSO for Jama Connect®] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Jama Connect® の SSO に自動的にサインインされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/ssogen-tutorial"} -->
-## Oracle E-Business Suite - EBS、PeopleSoft、JDE向けのMicrosoft Entra ID SSOゲートウェイであるSSOGENの構成を設定し、Microsoft Entra IDとのシングルサインオンを実現합니다。 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ssogen-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE を Microsoft Entra ID と統合する方法について説明します。 SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE と Microsoft Entra ID を統合すると、次のことができます。
-
-- SSOGEN - Microsoft Entra Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使用して SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE に自動的にサインインできるようにする。
-- 1 つの場所でアカウントを管理します。
-
-### 前提条件
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE では、**SP および IDP** Initiated SSO がサポートされます。
-
-注
-
-このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
-
-### ギャラリーからの SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の追加
-
-Microsoft Entra ID への SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の統合を構成するには、ギャラリーからご自分のマネージド SaaS アプリの一覧に SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE**」と入力します。
-4. 結果のパネルから **[SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、[Enterprise App Configuration ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるためには、Microsoft Entra ユーザーと SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE に対する Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE テスト ユーザーの作成** - SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE で B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-次の手順に従って Microsoft Entra SSO を有効にします。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise アプリ**&gt;**SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE**&gt;**Single のサインオンに**移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成を編集する]
-5. **[基本的な SAML 構成]** セクションで、アプリケーションを **IDP** 開始モードで構成する場合は、次のフィールドの値を入力します。
-
-    **[応答 URL]** ボックスに、`https://<customer_name>.ssogen.com/ssogen/login?client_name=<customer_name>` のパターンを使用して URL を入力します
-6. **追加の URL を設定** を選択し、**SP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    **[サインオン URL]** ボックスに、`https://<customer_name>.ssogen.com/ssogen/login?client_name=<customer_name>` という形式で URL を入力します。
-
-    注
-
-    これらの値は実際の値ではありません。 実際の応答 URLとサインオン URL でこれらの値を更新します。 これらの値を取得するには、[SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE クライアント サポート チーム](mailto:support@ssogen.com)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-7. 対象の SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE アプリケーションでは、特定の形式の SAML アサーションを使用するため、SAML トークン属性の構成にカスタム属性マッピングを追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。ここで、**nameidentifier** は **user.userprincipalname** にマップされています。 SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE アプリケーションでは、 **nameidentifier** が **user.onpremisessamaccountname に**マップされることを想定しているため、[ **編集]** アイコンを選択して属性マッピングを編集し、属性マッピングを変更する必要があります。
-
-    [Image: 画像]
-8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンク]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE の SSO の構成
-
-**SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE** 側でシングル サインオンを構成するには、アプリケーション固有の SSO の登録に関するドキュメントを参照してください。
-
-- Oracle EBS - Microsoft Entra IDSSO の統合:https://www.ssogen.com/oracle-ebs-sso-ldap/
-- PeopleSoft - Microsoft Entra SSO の統合:https://www.ssogen.com/peoplesoft-sso/
-- JD Edwards - Microsoft Entra SSO の統合:https://www.ssogen.com/oracle-jde-sso/
-- Apache - Microsoft Entra SSO の統合:https://www.ssogen.com/apache-sso-authentication/
-
-#### SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE のテスト ユーザーの作成
-
-認証が成功すると、Microsoft Entra ID によって一意のユーザー識別子 (名前 ID) がユーザー アプリケーションに送信されます。 この一意のユーザー識別子 (名前 ID) が自分のアプリケーションのユーザー レコード (たとえば、Oracle EBS の FND\_USER.USER\_NAME) と一致することを確認してください。
-
-サポートが必要な場合は、info@ssogen.com および support@ssogen.com にお問い合わせください。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP Initiated:
-
-- [ **このアプリケーションをテスト**する] を選択すると、ログイン フローを開始できる SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、および JDE サインオン URL にリダイレクトされます。
-- SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS, PeopleSoft, and JDE のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP Initiated:
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、および JDE に自動的にサインインします。
-
-また、Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS、PeopleSoft、JDE タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSOGEN - Microsoft Entra SSO Gateway for Oracle E-Business Suite - EBS に自動的にサインインされます。 SSO を設定した PeopleSoft と JDE。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/stackby-tutorial"} -->
-## Microsoft Entra ID で Stackby for Single Sign-on を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stackby-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Stackby 間にシングル サインオンを構成する方法について学習します。
-
-この記事では、Stackby と Microsoft Entra ID を統合する方法について説明します。 Stackby を Microsoft Entra ID と統合すると、次のことができます:
-
-- Stackby にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使って Stackby に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### 前提条件
-
-開始するには、次のものが必要です。
-
-- Microsoft Entra サブスクリプション。 サブスクリプションがない場合は、[無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
-- Stackby でのシングル サインオン (SSO) が有効なサブスクリプション。
-- クラウド アプリケーション管理者と共に、アプリケーション管理者も、Microsoft Entra ID でアプリケーションを追加または管理することができます。 詳細については、[Azure の組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)に関するページを参照してください。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Stackby では、**IDP** Initiated SSO がサポートされます。
-- Stackby では、**Just-In-Time** ユーザー プロビジョニングがサポートされます。
-
-### ギャラリーから Stackby を追加する
-
-Microsoft Entra ID への Stackby の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Stackby を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Stackby**」と入力します。
-4. 結果パネルから **[Stackby]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、[Enterprise App Configuration ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Stackby 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使用して、Stackby に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Stackby の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-Stackby に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザー** の作成 - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザー** の割り当て - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Stackby SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Stackby のテスト ユーザーを作成する** - Stackby で B.Simon に対応するユーザーを作成し、Microsoft Entra でのユーザー表現にリンクします。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**Stackby**&gt;**シングル サインオン**へ移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [**SAML** でのシングル サインオンの設定] ページで、**基本的な SAML 構成** の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成を編集するためのスクリーンショットが表示されます。]
-5. **基本的な SAML 構成** セクションでは、アプリケーションは事前に構成されており、必要な URL は既に Azure に事前に設定されています。 ユーザーは、[保存] ボタンを選択して構成を **保存** する必要があります。
-6. **[SAML でシングル サインオンをセットアップします]** ページの **[SAML 署名証明書]** セクションで、 **[証明書 (Base64)]** を見つけて、 **[ダウンロード]** を選択し、証明書をダウンロードして、お使いのコンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
-7. **[Set up Stackby] (Stackby のセットアップ)** セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: スクリーンショットは、構成に適したURLをコピーする方法を示しています。]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-B.Simon というテスト ユーザー アカウントを作成するには、[のガイドラインに従った後で](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) のクイックスタートを使用して、ユーザー アカウントを作成して割り当ててください。
-
-### Stackby SSO の構成
-
-**Stackby** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (Base64)** と、アプリケーション構成からコピーした適切な URL を [Stackby サポート チーム](mailto:support@stackby.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### Stackby テスト ユーザーの作成
-
-このセクションでは、B. Simon というユーザーを Stackby に作成します。 Stackby では、Just-In-Time ユーザー プロビジョニングがサポートされています。これは既定で有効になっています。 このセクションにはアクション項目はありません。 Stackby にユーザーがまだ存在していない場合は、認証後に新しく作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Stackby に自動的にサインインします。
-- Microsoft マイ アプリを使用できます。 マイ アプリで [Stackby] タイルを選択すると、SSO を設定した Stackby に自動的にサインインします。 詳細については、「[Microsoft Entra のマイ アプリ](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/stackit-cloud-tutorial"} -->
-## Microsoft Entra ID でシングル サインオン用に STACKIT Cloud を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stackit-cloud-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-03-18
-- Summary: Microsoft Entra ID と STACKIT Cloud の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、STACKIT Cloud と Microsoft Entra ID を統合する方法について説明します。 STACKIT Cloud と Microsoft Entra ID を統合すると、次のことができます。
-
-- STACKIT Cloud にアクセスできる Microsoft Entra ID を制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使用して STACKIT Cloud に自動的にサインインできるように設定できます。
-- 1 つの中央の場所でアカウントを管理します。
-
-### 前提条件
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- - アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
-    - 次のいずれかのロール:
-        - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-        - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-        - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-- STACKIT Cloud でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-STACKIT Cloud では、 **SP** によって開始される SSO がサポートされます。
-
-### ギャラリーから STACKIT Cloud を追加する
-
-Microsoft Entra ID への STACKIT Cloud の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に STACKIT Cloud を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加**する] セクションで、検索ボックスに**「STACKIT Cloud**」と入力します。
-4. 結果パネルから **STACKIT Cloud** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細については](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)を参照してください。
-
-### STACKIT Cloud の Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、STACKIT Cloud に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、電子メールに基づいて、Microsoft Entra ユーザーと STACKIT Cloud の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-STACKIT Cloud に対する Microsoft Entra SSO を構成してテストするには、次の手順に従います。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra のテストユーザーを作成** - B.Simon を使用して Microsoft Entra のシングルサインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **STACKIT Cloud の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. STACKIT Cloud テストユーザーの作成 - Microsoft Entra のユーザー表現にリンクされた B.Simon の対応ユーザーとして、STACKIT Cloud でテストユーザーを作成します。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO を構成する
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**STACKIT Cloud**&gt;**シングルサインオン**にアクセスしてください。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成を編集する方法を示すスクリーンショット。]
-5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    a. [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://portal.stackit.cloud`
-
-    b. [ **識別子 (エンティティ ID)]** テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://accounts.stackit.cloud/idps/*/saml/metadata`
-
-    c. [ **応答 URL** ] テキスト ボックスに、URL を入力します。 `https://accounts.stackit.cloud/ui/login/login/externalidp/saml/acs`
-
-    Note
-
-    識別子の値は実際の値ではありません。 実際の識別子を使用して値を更新します。これは、フェデレーション ディレクトリのセットアップ プロセス中に STACKIT から取得されます。
-6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、コピー ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: [証明書のダウンロード] リンクのスクリーンショット。]
-7. [ **STACKIT Cloud のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする方法を示すスクリーンショット。]
-
-#### Microsoft Entra のテストユーザーを作成して割り当てる。
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### STACKIT Cloud SSO の構成
-
-STACKIT Cloud SSO を構成するには、STACKIT ポータルに移動し、次の情報を含むサポート チケットを開きます。
-
-1. Microsoft Entra ID を使用して SAML 2.0 として **フェデレーションの種類** を選択します。
-2. **統合の理由**と簡単な説明を入力します (例: "エンタープライズ ユーザーの SSO を有効にする")。
-3. 従業員がログインに使用するすべてのメール ドメイン (や@example.orgなど) を含む@foobar.com)を入力します。
-4. **IdP メタデータ URL を、IdP** のメタデータ ファイルへのパブリックにアクセス可能な URL として入力します。 システムはこの URL を使用して、エンドポイントや証明書などの構成の詳細を自動的に取得します。
-
-Note
-
-ダウンロードしたファイルは、STACKIT 側でフェデレーションを構成するのにも十分です。
-
-必要な情報を入力すると、STACKIT サポート チームによってフェデレーションが構成されます。 その後、STACKIT IdP の一意の SAML メタデータ URL が提供されます。
-
-#### STACKIT Cloud テスト ユーザーの作成
-
-[ **組織** ] ページで、[ **アクセス権の付与** ] を選択して、ユーザーを組織に招待します。 Microsoft Entra ID にユーザーのメール アドレスを入力します。
-
-[Image: STACKIT Cloud の [組織] ページの [アクセス権の付与] ボタンのスクリーンショット。]
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して、Microsoft Entra のシングル サインオン構成をテストします。
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる STACKIT Cloud のサインオン URL にリダイレクトされます。
-- STACKIT Cloud のサインオン URL に直接移動し、そこからログイン フローを開始します。
-- Microsoft My Appsを使用できます。 マイ アプリで [STACKIT Cloud] タイルを選択すると、このオプションは STACKIT Cloud のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、「[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/stage-and-screen-tutorial"} -->
-## Microsoft Entra ID でシングル サインオンのステージと画面を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stage-and-screen-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Stage と Screen の間でシングル サインオンを構成する方法について説明します。
-
-この記事では、Stage と Screen を Microsoft Entra ID と統合する方法について説明します。 Stage と Screen を Microsoft Entra ID と統合すると、次のことができます。
-
-- ステージと画面にアクセスできるユーザーを Microsoft Entra ID で制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使用して Stage および Screen に自動的にサインインできるように設定できます。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- ステージと画面でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Stage と Screen では、 **SP Initiated SSO と IDP** Initiated SSO の両方がサポートされます。
-- ステージとスクリーンは**Just In Time**ユーザー プロビジョニングをサポートします。
-
-### ギャラリーからのステージと画面の追加
-
-Microsoft Entra ID への Stage と Screen の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Stage と Screen を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **ギャラリーから追加**のセクションで、検索ボックスに**「ステージとスクリーン」**と入力します。
-4. 結果パネルから **[ステージ] と [画面]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### ステージと画面の Microsoft Entra SSO の構成とテスト
-
-**B.Simon** というテスト ユーザーを使用して、Stage と Screen に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと Stage and Screen の関連ユーザーとの間にリンク関係を確立する必要があります。
-
-Stage と Screen で Microsoft Entra SSO を構成してテストするには、次の手順に従います。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Stage と Screen の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **ステージとスクリーンでのテストユーザーの作成** - Microsoft Entra のユーザー表現として、ステージとスクリーンで B.Simon に対応するユーザーを作成し、その B.Simon にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**ステージとスクリーン**&gt;**シングルサインオン**に移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: のスクリーンショットは、基本的な SAML 構成を編集する方法を示しています。]
-5. [ **基本的な SAML 構成]** セクションでは、アプリは既に Microsoft Entra と事前に統合されているため、ユーザーは手順を実行する必要はありません。
-6. **SP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://portal.stageandscreen.travel/ssosp/spinit?clientid=<Client_ID>`
-
-    注
-
-    サインオン URL は実際のものではありません。 実際のサインオン URL で値を更新します。 この値を取得するには [、Stage および Screen サポート チーム](mailto:corporate_support@flightcentre.com) にお問い合わせください。 Microsoft Entra 管理センターの [ **基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-7. ステージおよびスクリーン アプリケーションでは、特定の形式の SAML アサーションが必要です。そのためには、カスタム属性マッピングを SAML トークン属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
-
-    [Image: スクリーンショットは、既定値を持つユーザー属性と要求を示しています。]
-8. 上記に加えて、Stage および Screen アプリケーションでは、いくつかの属性が SAML 応答で返されることを想定しています。次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
-
-    | 名前 | ソース属性 |
-    | --- | --- |
-    | PortalID | `<ID>` |
-9. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
-
-    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Stage および Screen の SSO を設定する
-
-**ステージ側と画面**側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[Stage および Screen サポート チーム](mailto:corporate_support@flightcentre.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
-
-#### 「ステージおよびスクリーンテストユーザーの作成」
-
-このセクションでは、Britta Simon というユーザーを Stage and Screen に作成します。 ステージと画面では、Just-In-Time ユーザー プロビジョニングがサポートされています。この設定は既定で有効になっています。 このセクションにはアクション項目はありません。 ステージと画面にユーザーがまだ存在していない場合は、認証後に新しいユーザーが作成されます。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- Microsoft Entra 管理センターで [ **このアプリケーションをテスト** する] を選択します。 このオプションは、ログイン フローを開始できるステージおよびスクリーン サインオン URL にリダイレクトします。
-- ステージと画面のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- Microsoft Entra 管理センターで [ **このアプリケーションをテスト** する] を選択すると、SSO を設定した Stage and Screen に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [ステージと画面] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定したステージと画面に自動的にサインインされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/standard-for-success-accreditation-tutorial"} -->
-## Microsoft Entra ID を用いてシングル サインオンを設定し、Standard for Success 認証を構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/standard-for-success-accreditation-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Standard for Success Accreditation の間にシングル サインオンを構成する方法について説明します。
-
-この記事では、Standard for Success の認定を Microsoft Entra ID と統合する方法について説明します。 Standard for Success Accreditation を Microsoft Entra ID と統合すると、次のことができます。
-
-- Standard for Success Accreditation にアクセスできるユーザーを Microsoft Entra ID で制御します。
-- ユーザーが自分の Microsoft Entra アカウントを使って Standard for Success Accreditation に自動的にサインインできるようにします。
-
-### [前提条件]
-
-この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
-
-- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
-- 次のいずれかのロール:
-    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
-
-- Standard for Success Accreditation でのシングル サインオン (SSO) が有効なサブスクリプション。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Standard for Success Accreditation では **SP および IDP** の Initiated SSO がサポートされています。
-
-### ギャラリーから Standard for Success Accreditation を追加する
-
-Standard for Success Accreditation の Microsoft Entra ID への統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Standard for Success Accreditation を追加する必要があります。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーから追加する]** セクションで、検索ボックスに、「**Standard for Success Accreditation**」と入力します。
-4. 結果パネルから **Standard for Success Accreditation** を選択して、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Standard for Success Accreditation 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使って、Standard for Success Accreditation に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと Standard for Success Accreditation の関連ユーザーの間にリンク関係を確立する必要があります。
-
-Standard for Success Accreditation に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Standard for Success Accreditation SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Standard for Success の認定テストユーザーを作成** - Standard for Success 認定において B.Simon に相当するユーザーを作成し、そのユーザーを Microsoft Entra 表現とリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise アプリ**&gt;**Standard for Success Authentication**&gt;**Single のサインオンに**移動します。
-3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的なSAML構成の編集]
-5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
-
-    ある。 [ **識別子** ] テキスト ボックスに、次のパターンを使用して値を入力します。 `api://<ApplicationId>`
-
-    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.sfsed.com/access/saml_consume?did=<INSTITUTION-ID>`
-6. **SP** 開始モードでアプリケーションを構成する場合は、[**追加の URL の設定] を**選択し、次の手順を実行します。
-
-    ある。 [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.sfsed.com/access/saml_int?did=<INSTITUTION-ID>`
-
-    b。 [ **リレー状態** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.sfsed.com/access/saml_consume?did=<INSTITUTION-ID>`
-
-    注
-
-    これらの値は実際の値ではありません。 実際の識別子、応答 URL、サインオン URL、リレー状態でこれらの値を更新します。 これらの値を取得するには、[Standard for Success Accreditation クライアント サポート チーム](mailto:help_he@standardforsuccess.com)にお問い合わせください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
-7. [ **SAML 署名証明書** ] セクションで、[ **編集** ] ボタンを選択して [ **SAML 署名証明書** ] ダイアログを開きます。
-
-    [Image: SAML 署名証明書の編集]
-8. [ **SAML 署名証明書** ] セクションで、 **拇印の値** をコピーしてコンピューターに保存します。
-
-    [Image: 拇印の値をコピーする]
-9. **[Standard for Success Accreditation のセットアップ]** セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: 構成 URL をコピーする]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Standard for Success Accreditation SSO を構成する
-
-1. 新しい Web ブラウザー ウィンドウを開き、スーパーユーザー アクセス権を持つ管理者として Standard for Success Accreditation サイトにサインインします。
-2. メニューから[ **管理ポータル**]を選択します。
-3. [ **Single Sign On Settings]\(シングル サインオン設定** \) まで下にスクロールし、[ **Microsoft Azure Single Sign On]\(Microsoft Azure シングル サインオン\** ) リンクを選択し、次の手順を実行します。
-
-    [Image: Standard for Success Accreditation で Azure シングル サインオンを有効にする方法を示すスクリーンショット。]
-
-    ある。 **[Enable Azure Single Sign On](Azure シングル サインオンを有効にする)** チェック ボックスをオンにします。
-
-    b。 URL と識別子のフィールドに、SAML の設定からコピーした適切な URL を入力します。
-
-    c. **[Application ID](アプリケーション ID)** テキスト ボックスに、アプリケーション ID を入力します。
-
-    d. [ **証明書の拇印** ] テキスト ボックスに、コピーした **拇印の値** を貼り付けます。
-
-    え **保存** を選択します。
-
-#### Standard for Success Accreditation テスト ユーザーを作成する
-
-1. スーパーユーザー特権を持つ管理者として Standard for Success Accreditation にサインインします。
-2. メニューから[**管理ポータル**]&gt;**[新しい評価の作成**]を選択し、次の手順を実行します。
-
-    [Image: テスト ユーザーの作成。]
-
-    ある。 **[名]** テキスト ボックスに「B」と入力します。
-
-    b。 **[姓]** テキスト ボックスに「Simon」と入力します。
-
-    c. **[University Email](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/大学のメール)** テキスト ボックスに、Azure で B.Simon に追加したメール アドレスを入力します。
-
-    d. 一番下までスクロールし、[ **ユーザーの作成**] を選択します。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションは、ログイン フローを開始できる Standard for Success の認定サインオン URL にリダイレクトされます。
-- Standard for Success Accreditation のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Standard for Success の認定に自動的にサインインします
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [成功の認定の標準] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Standard for Success 認定に自動的にサインインされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/saas-apps/standard-for-success-tutorial"} -->
-## Standard for Success K-12 for Single sign-on を Microsoft Entra ID で構成する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/standard-for-success-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
-- Summary: Microsoft Entra ID と Standard for Success K-12 の間にシングル サインオンを構成する方法について説明します。
-
-この記事では、Standard for Success K-12 と Microsoft Entra ID を統合する方法について説明します。 Standard for Success K-12 を Microsoft Entra ID と統合すると、次のことができます。
-
-- Standard for Success K-12 にアクセスできるユーザーを Microsoft Entra ID で制御する。
-- ユーザーが自分の Microsoft Entra アカウントを使って Standard for Success K-12 に自動的にサインインできるようにする。
-- 1 つの中央の場所でアカウントを管理します。
-
-### [前提条件]
-
-開始するには、次のものが必要です。
-
-- Microsoft Entra サブスクリプション。 サブスクリプションをお持ちでない場合は、 [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
-- Standard for Success K-12 でのシングル サインオン (SSO) が有効なサブスクリプション。
-- クラウド アプリケーション管理者と共に、アプリケーション管理者も、Microsoft Entra ID でアプリケーションを追加または管理することができます。 詳細については、 [Azure の組み込みロールに関するページを](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)参照してください。
-
-### シナリオの説明
-
-この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
-
-- Success K-12の標準では、**SP**の開始によるSSOと**IDP**の開始によるSSOがサポートされています。
-
-### ギャラリーから Standard for Success K-12 を追加する
-
-Microsoft Entra ID への Standard for Success K-12 の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Standard for Success K-12 を追加する必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
-3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「Standard for Success K-12**」と入力します。
-4. 結果のパネルから **[Standard for Success K-12** ] を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
-
-または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
-
-### Standard for Success K-12 用に Microsoft Entra SSO を構成してテストする
-
-**B.Simon** というテスト ユーザーを使用して、Standard for Success K-12 に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するには、Microsoft Entra ユーザーと Standard for Success K-12 の関連ユーザーの間にリンク関係を確立する必要があります。
-
-Standard for Success K-12 に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
-
-1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
-    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
-    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
-2. **Standard for Success K-12 SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
-    1. **Standard for Success K-12 テストユーザーの作成 - Standard for Success K-12** で B.Simon に対応するユーザーを作成し、そのユーザーを Microsoft Entra 上のユーザー表現にリンクさせます。
-3. **SSO のテスト** - 構成が機能するかどうかを確認します。
-
-### Microsoft Entra SSO の構成
-
-Microsoft Entra SSO を有効にするには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**Enterprise apps**&gt;**Standard for Success K-12**&gt;**シングルサインオン**の画面に移動します。
-3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
-4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
-
-    [Image: 基本的な SAML 構成を編集するスクリーンショット。]
-5. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
-
-    ある。 [ **識別子** ] テキスト ボックスに、次のパターンを使用して値を入力します。 `api://<ApplicationId>`
-
-    b。 [ **応答 URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.standardforsuccess.com/access/mssaml_consume?did=<INSTITUTION-ID>`
-6. SP 開始モードでアプリケーションを構成する場合は、[ **追加の URL の設定] を** 選択し、次の手順を実行します。
-
-    ある。 [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.standardforsuccess.com/access/mssaml_int?did=<INSTITUTION-ID>`
-
-    b。 [ **リレー状態** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://edu.standardforsuccess.com/access/mssaml_consume?did=<INSTITUTION-ID>`
-
-    注
-
-    これらの値は実際の値ではありません。 実際の識別子、応答 URL、サインオン URL、リレー状態でこれらの値を更新します。 INSTITUTION-ID の値を取得するには、 [Standard for Success K-12 クライアント サポート チーム](mailto:help@standardforsuccess.com) にお問い合わせください。 [基本的な SAML 構成] セクションに示されているパターンを参照することもできます。
-7. [ **SAML 署名証明書** ] セクションで、[ **編集** ] ボタンを選択して [ **SAML 署名証明書** ] ダイアログを開きます。
-
-    [Image: SAML 署名証明書を編集するスクリーンショット。]
-8. [ **SAML 署名証明書** ] セクションで、 **拇印の値** をコピーしてコンピューターに保存します。
-
-    [Image: 拇印の値をコピーする手順を示したスクリーンショット。]
-9. [ **Standard for Success K-12 のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
-
-    [Image: スクリーンショットは、構成を適切なURLにコピーする方法を示しています。]
-
-#### Microsoft Entra テスト ユーザーの作成と割り当て
-
-ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
-
-### Standard for Success K-12 SSO を構成する
-
-1. スーパーユーザー アクセス権を持つ管理者として Standard for Success K-12 企業サイトにログインします。
-2. メニューから、 **ユーティリティ**&gt;**ツールと機能**に移動します。
-3. [ **シングル サインオン設定]** まで下にスクロールし、[ **Microsoft Azure シングル サインオン]** リンクを選択し、次の手順を実行します。
-
-    [Image: [構成設定] を示すスクリーンショット。]
-
-    ある。 [ **Enable Azure Single Sign On]\(Azure シングル サインオンを有効にする\)** チェック ボックスをオンにします。
-
-    b。 [ **ログイン URL** ] ボックスに、前にコピーした **ログイン URL** の値を貼り付けます。
-
-    c. **[Microsoft Entra Identifier]\(Microsoft Entra 識別子\)** ボックスに、前にコピーした **Microsoft Entra Identifier** の値を貼り付けます。
-
-    d. [ **アプリケーション ID** ] テキスト ボックスに **アプリケーション ID を** 入力します。
-
-    え [ **証明書の拇印** ] テキスト ボックスに、コピーした **拇印の値** を貼り付けます。
-
-    f. **[保存] を選択します**。
-
-#### Standard for Success K-12 テスト ユーザーを作成する
-
-1. 別の Web ブラウザー ウィンドウで、スーパーユーザー特権を持つ管理者として Standard for Success K-12 Web サイトにログインします。
-2. メニューから **Utilities**&gt;**Accounts Manager** に移動し、[ **Create New User]\(新しいユーザーの作成** \) を選択し、次の手順を実行します。
-
-    [Image: [ユーザー情報] フィールドを示すスクリーンショット。]
-
-    ある。 [ **名** ] テキスト ボックスに、ユーザーの名を入力します。
-
-    b。 [ **姓]** テキスト ボックスに、ユーザーの姓を入力します。
-
-    c. [ **電子メール** ] テキスト ボックスに、Azure 内で追加したメール アドレスを入力します。
-
-    d. 一番下までスクロールし、[ **ユーザーの作成**] を選択します。
-
-### SSO のテスト
-
-このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
-
-##### SP 開始:
-
-- [ **このアプリケーションをテスト**する] を選択すると、このオプションは、ログイン フローを開始できる Standard for Success K-12 のサインオン URL にリダイレクトされます。
-- Standard for Success K-12 のサインオン URL に直接移動し、そこからログイン フローを開始します。
-
-##### IDP 起動しました。
-
-- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Standard for Success K-12 に自動的にサインインします。
-
-Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [Standard for Success K-12] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Standard for Success K-12 に自動的にサインインされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
-<!-- /MSL-PAGE -->
+Pages in this file: 75
 
 ---
 
@@ -1740,8 +9,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に StarLeaf を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/starleaf-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-13
 - Summary: ユーザー アカウントを StarLeaf に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、StarLeaf と Microsoft Entra ID で実行する手順を示して、ユーザーやグループを StarLeaf に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成することです。
@@ -1856,8 +123,6 @@ Microsoft Entra IDを使用した自動ユーザー プロビジョニング用�
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Starmind を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/starmind-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-13
 - Summary: Microsoft Entra IDから Starmind にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Starmind と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成済みのMicrosoft Entra IDでは、Microsoft Entraプロビジョニングサービスを使用して、ユーザーに[Starmind](https://www.starmind.com/)へのプロビジョニングおよび解除を自動的に行います。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -1957,8 +222,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で Starmind for Single サインオンを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/starmind-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Starmind の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Starmind と Microsoft Entra ID を統合する方法について説明します。 Starmind を Microsoft Entra ID と統合すると、次のことができます。
@@ -2067,8 +330,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に StatusPage を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/statuspage-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と StatusPage の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、StatusPage と Microsoft Entra ID を統合する方法について説明します。 StatusPage を Microsoft Entra ID と統合すると、次のことができます。
@@ -2218,8 +479,6 @@ StatusPage では、ジャストインタイム プロビジョニングがサ�
 ## Microsoft Entra ID で Steeple SAML for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/steeple-saml-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2024-08-02
 - Summary: Microsoft Entra ID と Steeple SAML の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Steeple SAML と Microsoft Entra ID を統合する方法について説明します。 Steeple SAML と Microsoft Entra ID を統合すると、次のことができます。
@@ -2333,8 +592,6 @@ Steeple SAML に対する Microsoft Entra SSO を構成してテストするに�
 ## Microsoft Entra ID でシングル サインオン用に Stonebranch Universal Automation Center (SaaS Cloud) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stonebranch-universal-automation-center-saas-cloud-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Stonebranch Universal Automation Center (SaaS Cloud) の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Stonebranch Universal Automation Center (SaaS Cloud) と Microsoft Entra ID を統合する方法について説明します。 Stonebranch Universal Automation Center (SaaS Cloud) と Microsoft Entra ID を統合すると、次のことができます。
@@ -2461,8 +718,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Storegate を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/storegate-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-13
 - Summary: ユーザー アカウントを Storegate に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、ユーザーやグループを Storegate に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成するために、Storegate とMicrosoft Entra IDで実行する手順を示することです。
@@ -2600,8 +855,6 @@ Storegate の SCIM エンドポイントの詳細については、[こちら](h
 ## Microsoft Entra ID でシングル サインオン用に Stormboard を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stormboard-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Stormboard 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Stormboard と Microsoft Entra ID を統合する方法について説明します。 Stormboard を Microsoft Entra ID と統合すると、次のことができます。
@@ -2718,8 +971,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Stormshield Network Security (OIDC) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stormshield-network-security-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-10-03
 - Summary: Microsoft Entra ID と Stormshield Network Security (OIDC) の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Stormshield Network Security (OIDC) と Microsoft Entra ID を統合する方法について説明します。 Stormshield Network Security (OIDC) と Microsoft Entra ID を統合すると、次のことができます。
@@ -3003,8 +1254,6 @@ Important
 ## Microsoft Entra ID でシングル サインオン用に Striim Cloud を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/striim-cloud-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Striim Cloud の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Striim Cloud と Microsoft Entra ID を統合する方法について説明します。 Striim Cloud と Microsoft Entra ID を統合すると、次のことができます。
@@ -3129,8 +1378,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Striim Platform を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/striim-platform-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Striim Platform の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Striim Platform と Microsoft Entra ID を統合する方法について説明します。 Striim Platform と Microsoft Entra ID を統合すると、次のことができます。
@@ -3254,8 +1501,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Styleflow を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/styleflow-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Styleflow 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Styleflow と Microsoft Entra ID を統合する方法について説明します。 Styleflow を Microsoft Entra ID と統合すると、次のことができます:
@@ -3361,8 +1606,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオンの SuccessFactors を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/successfactors-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SuccessFactors の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、SuccessFactors と Microsoft Entra ID を統合する方法について説明します。 SuccessFactors と Microsoft Entra ID を統合すると、次のことができます。
@@ -3557,8 +1800,6 @@ SuccessFactors でユーザーを作成するには、 [SuccessFactors のサポ
 ## Microsoft Entra ID で Sugar CRM for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sugarcrm-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SiteISugar CRM の間でシングル サインオンを構成する方法について学習します。
 
 この記事では、Sugar CRM と Microsoft Entra ID を統合する方法について説明します。 SiteISugar CRM を Microsoft Entra ID と統合すると、次のことができます。
@@ -3723,8 +1964,6 @@ Sugar CRM から提供される他の Sugar CRM ユーザー アカウント作�
 ## Microsoft Entra ID でシングル サインオン用に SumoLogic を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sumologic-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SumoLogic 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、SumoLogic と Microsoft Entra ID を統合する方法について説明します。 SumoLogic を Microsoft Entra ID を統合すると、次のことができます:
@@ -3917,8 +2156,6 @@ Microsoft Entra ユーザーが SumoLogic にサインインできるように�
 ## Microsoft Entra ID でシングル サインオン用に SumTotalCentral を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sumtotalcentral-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SumTotalCentral の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、SumTotalCentral と Microsoft Entra ID を統合する方法について説明します。 SumTotalCentral と Microsoft Entra ID を統合すると、次のことができます:
@@ -4028,8 +2265,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に SuperAnnotate を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/superannotate-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SuperAnnotate の間にシングル サインオンを構成する方法について学習します。
 
 この記事では、SuperAnnotate と Microsoft Entra ID を統合する方法について説明します。 SuperAnnotate はオールインワンの AI データ インフラストラクチャ プラットフォームであり、ML とデータ チームが最高品質のトレーニング データである SuperData を使用して正確な AI モデルを構築する時間を節約するのに役立ちます。 SuperAnnotate を Microsoft Entra ID と統合すると、次のことができるようになります。
@@ -4119,8 +2354,6 @@ Microsoft Entra のシングル サインオンを有効にするには、次の
 ## Microsoft Entra ID でシングル サインオン用に Superluminal を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/superluminal-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Superluminal の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Superluminal と Microsoft Entra ID を統合する方法について説明します。 Superluminal と Microsoft Entra ID を統合すると、次のことができます。
@@ -4239,8 +2472,6 @@ Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするに�
 ## Microsoft Entra ID でシングル サインオン用に Supermood を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/supermood-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Supermood の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Supermood と Microsoft Entra ID を統合する方法について説明します。 Supermood を Microsoft Entra ID を統合すると、次のことができます:
@@ -4364,8 +2595,6 @@ Supermood に対する Microsoft Entra SSO を構成してテストするには�
 ## Microsoft Entra ID でシングル サインオン用にサプライ チェーン Catalyst を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/supply-chain-catalyst-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Supply Chain Catalyst の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、サプライ チェーン Catalyst と Microsoft Entra ID を統合する方法について説明します。 サプライ チェーン Catalyst と Microsoft Entra ID を統合すると、次のことができます。
@@ -4479,8 +2708,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に SURFconext を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surfconext-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SURFconext の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、SURFconext と Microsoft Entra ID を統合する方法について説明します。 SURF に接続されたインスティテューションでは、SURFconext でインスティテューションの資格情報を使用してさまざまなクラウド アプリケーションにログインできます。 SURFconext を Microsoft Entra ID を統合すると、次のことができます:
@@ -4607,8 +2834,6 @@ Microsoft Entra のシングル サインオンを有効にするには、次の
 ## SURFsecureID の構成 - Microsoft Entra ID を使用したシングル サインオン用の Azure MFA - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surfsecureid-azure-mfa-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SURFsecureID - Azure MFA の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、SURFsecureID - Azure MFA と Microsoft Entra ID を統合する方法について説明します。 SURFsecureID - Azure MFA を Microsoft Entra ID を統合すると、次のことができます。
@@ -4734,8 +2959,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に SurveyMonkey Enterprise を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surveymonkey-enterprise-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-13
 - Summary: Microsoft Entra IDから SurveyMonkey Enterprise にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために SurveyMonkey Enterprise とMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成されたMicrosoft Entra IDが、Microsoft Entra プロビジョニング サービスを使用してユーザーを[SurveyMonkey Enterprise](https://www.surveymonkey.com/)に自動的にプロビジョニングおよび削除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -4859,8 +3082,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に SurveyMonkey Enterprise を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surveymonkey-enterprise-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-06-11
 - Summary: Microsoft Entra ID と SurveyMonkey Enterprise の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、SurveyMonkey Enterprise と Microsoft Entra ID を統合する方法について説明します。 SurveyMonkey Enterprise と Microsoft Entra ID を統合すると、次のことができます。
@@ -4976,8 +3197,6 @@ SurveyMonkey Enterprise でテスト ユーザーを作成する必要はあり�
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Swit を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/swit-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-10-30
 - Summary: Microsoft Entra ID から Swit にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Swit ID と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用してユーザーとグループを [Swit](https://swit.io) に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -5088,8 +3307,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で Swit for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/swit-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-06-11
 - Summary: Microsoft Entra ID と Swit の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Swit と Microsoft Entra ID を統合する方法について説明します。 Swit を Microsoft Entra ID と統合すると、次のことができます。
@@ -5238,8 +3455,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Symantec Web Security Service (WSS) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/symantec-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-06-11
 - Summary: Microsoft Entra ID と Symantec Web Security Service (WSS) の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Symantec Web Security Service (WSS) アカウントを Microsoft Entra アカウントと統合して、WSS が SAML 認証を使用して Microsoft Entra ID でプロビジョニングされたエンド ユーザーを認証し、ユーザーまたはグループ レベルのポリシー 規則を適用できるようにする方法について説明します。
@@ -5355,8 +3570,6 @@ Symantec Web Security Service (WSS) 側にシングル サインオンを構成�
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Symantec Web Security Service (WSS) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/symantec-web-security-service
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Symantec Web Security Service (WSS) に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除するように Microsoft Entra ID を構成する方法について説明します。
 
 この記事の目的は、Symantec Web Security Service (WSS) と Microsoft Entra ID で実行する手順を示して、ユーザーやグループを Symantec Web Security Service (WSS) に自動的にプロビジョニングおよびプロビジョニング解除するように Microsoft Entra ID を構成することです。
@@ -5487,8 +3700,6 @@ Symantec Web Security Service (WSS) のシングル サインオンに関する�
 ## Microsoft Entra ID でシングル サインオン用に Symantec ZTNA を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/symantec-ztna-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2024-04-15
 - Summary: Microsoft Entra ID と Symantec ZTNA の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Symantec ZTNA と Microsoft Entra ID を統合する方法について説明します。 Symantec ZTNA と Microsoft Entra ID を統合すると、次のことができます。
@@ -5602,8 +3813,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で SynchroNet CLICK for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/synchronet-click-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と SynchroNet CLICK の間でシングル サインオンを構成する方法について学習します。
 
 この記事では、SynchroNet CLICK と Microsoft Entra ID を統合する方法について説明します。 SynchroNet CLICK を Microsoft Entra ID と統合すると、次のことができます。
@@ -5709,8 +3918,6 @@ SynchroNet CLICK で Microsoft Entra SSO を構成してテストするには、
 ## Microsoft Entra ID でシングル サインオン用に Syncplicity を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syncplicity-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Syncplicity の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Syncplicity と Microsoft Entra ID を統合する方法について説明します。 Syncplicity と Microsoft Entra ID を統合すると、次のことができます。
@@ -5875,8 +4082,6 @@ Syncplicity Mobile アプリを使用している場合は、Syncplicity カス�
 ## Microsoft Entra ID でシングル サインオン用に Syndio を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syndio-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Syndio の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Syndio と Microsoft Entra ID を統合する方法について説明します。 Syndio と Microsoft Entra ID を統合すると、次のことができます。
@@ -5983,8 +4188,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Synergi を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/synergi-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Synergi の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Synergi と Microsoft Entra ID を統合する方法について説明します。 Synergi と Microsoft Entra ID を統合すると、次のことができます。
@@ -6087,8 +4290,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Synerise AI Growth オペレーティング システムを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/synerise-ai-growth-ecosystem-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Synerise AI Growth Operating System の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Synerise と Microsoft Entra ID を統合する方法について説明します。 Synerise を Microsoft Entra ID と統合すると、次のことができます。
@@ -6230,8 +4431,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Syniverse Customer Portal を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syniverse-customer-portal-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Syniverse Customer Portal の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Syniverse Customer Portal と Microsoft Entra ID を統合する方法について説明します。 Syniverse Customer Portal を Microsoft Entra ID と統合すると、次のことができるようになります。
@@ -6309,7 +4508,7 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 
 ### Syniverse Customer Portal SSO を構成する
 
-**Syniverse Customer Portal **側でシングル サインオンを構成するには、ダウンロードした**証明書 (PEM)** とアプリケーション構成からコピーした適切な URL を [Syniverse Customer Portal サポート チーム](mailto:portalDevOps@syniverse.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+**Syniverse Customer Portal** 側でシングル サインオンを構成するには、ダウンロードした**証明書 (PEM)** とアプリケーション構成からコピーした適切な URL を [Syniverse Customer Portal サポート チーム](mailto:portalDevOps@syniverse.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
 
 #### Syniverse Customer Portal のテスト ユーザーを作成する
 
@@ -6337,8 +4536,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Syxsense を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syxsense-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Syxsense の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Syxsense と Microsoft Entra ID を統合する方法について説明します。 Syxsense を Microsoft Entra ID を統合すると、次のことができます。
@@ -6469,8 +4666,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Tableau Cloud を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tableau-online-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-14
 - Summary: Microsoft Entra ID から Tableau Cloud に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、Tableau Cloud と Microsoft Entra ID の両方で、自動ユーザー プロビジョニングを構成するために必要な手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用して Tableau [Cloud](https://www.tableau.com/) にユーザーとグループを自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「 [Microsoft Entra ID を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)参照してください。
@@ -6651,8 +4846,6 @@ Tableau Cloud に対する SAML ベースのシングル サインオンを有�
 ## Microsoft Entra ID で Tableau Cloud for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tableauonline-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-06-11
 - Summary: Microsoft Entra ID と Tableau Cloud 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Tableau Cloud と Microsoft Entra ID を統合する方法について説明します。 Tableau Cloud を Microsoft Entra ID を統合すると、次のことができます:
@@ -6812,8 +5005,6 @@ Microsoft Entra SSO を Tableau Cloud と一緒に構成してテストするに
 ## Microsoft Entra ID を使用して Tableau Server for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tableauserver-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Tableau Server 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Tableau Server と Microsoft Entra ID を統合する方法について説明します。 Tableau Server を Microsoft Entra ID を統合すると、次のことができます:
@@ -6955,8 +5146,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Tailscale を構成して、Microsoft Entra ID を使用した自動ユーザー プロビジョニングに対応させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tailscale-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-14
 - Summary: Microsoft Entra ID から Tailscale に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Tailscale と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID では、Microsoft Entra プロビジョニング サービスを使用して、[Tailscale](https://tailscale.com/) に対するユーザーとグループのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 このサービスが実行する内容、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID による SaaS アプリへのユーザー プロビジョニングとプロビジョニング解除の自動化](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)」を参照してください。
@@ -7079,8 +5268,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で Talent Palette for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talent-palette-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Talent Palette の間でシングル サインオンを構成する方法について学習します。
 
 この記事では、Talent Palette と Microsoft Entra ID を統合する方法について説明します。 Talent Palette を Microsoft Entra ID と統合すると、次のことができます。
@@ -7189,8 +5376,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Talentech を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talentech-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-14
 - Summary: Microsoft Entra ID から Talentech に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法についてご確認ください。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Talentech と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID で、Microsoft Entra プロビジョニング サービスを使用して、[Talentech](https://www.talentech.com) に対するユーザーとグループのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -7311,8 +5496,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で TalentLMS for Single Sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talentlms-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TalentLMS の間でシングル サインオンを構成する方法についてご確認ください。
 
 この記事では、TalentLMS と Microsoft Entra ID を統合する方法について説明します。 TalentLMS と Microsoft Entra ID を統合すると、次のことができます:
@@ -7464,8 +5647,6 @@ Microsoft Entra ユーザーが TalentLMS にサインインできるように�
 ## Microsoft Entra ID で Talentsoft for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talentsoft-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Talentsoft の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Talentsoft と Microsoft Entra ID を統合する方法について説明します。 Talentsoft を Microsoft Entra ID と統合すると、次のことができます:
@@ -7579,8 +5760,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で Talon for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talon-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Talon の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Talon と Microsoft Entra ID を統合する方法について説明します。 Chromium ベースのブラウザーである Talon は、エンドポイント Web トラフィックを分離し、応答性の高いネイティブ ユーザー エクスペリエンスを提供します。 Talon では、Microsoft Entra ID との統合が行われ、オンボードとポリシーの適用が効率化されます。 Talon と Microsoft Entra ID を統合すると、次のことができます。
@@ -7662,8 +5841,6 @@ Microsoft Entra のシングル サインオンを有効にするには、次の
 ## Microsoft Entra ID でシングル サインオン用に Tango Reserve by AgilQuest (EU Instance) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tango-reserve-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Tango Reserve by AgilQuest (EU Instance) の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Tango Reserve by AgilQuest (EU Instance) と Microsoft Entra ID を統合する方法について説明します。 Tango Reserve by AgilQuest (EU Instance) を Microsoft Entra ID と統合すると、次のことができます。
@@ -7782,8 +5959,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で Tango Analytics for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tangoanalytics-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Tango Analytics の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Tango Analytics と Microsoft Entra ID を統合する方法について説明します。 Tango Analytics を Microsoft Entra ID と統合すると、次のことができます。
@@ -7886,8 +6061,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID で Tangoe Command Premium Mobile for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tangoe-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Tangoe Command Premium Mobile の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Tangoe Command Premium Mobile と Microsoft Entra ID を統合する方法について説明します。 Tangoe Command Premium Mobile と Microsoft Entra ID を統合すると、次のことができます。
@@ -7995,8 +6168,6 @@ Tangoe Command Premium Mobile **側** シングル サインオンを構成す�
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用にTanium SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tanium-sso-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-04-14
 - Summary: Microsoft Entra ID から Tanium SSO に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法を学習します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために、Tanium SSO と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID で、Microsoft Entra プロビジョニング サービスを使用して、[Tanium SSO](https://www.tanium.com/) に対するユーザーおよびグループのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 これらの機能は、Tanium Cloud のお客様に対してのみサポートされています。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -8102,8 +6273,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でTanium SSO for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tanium-sso-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Tanium SSO 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Tanium SSO と Microsoft Entra ID を統合する方法について説明します。 コンバージド エンドポイント管理 (XEM) の業界唯一のプロバイダーである Tanium は、複雑なセキュリティおよびテクノロジー環境を管理する従来の方法からのパラダイム シフトを先導しています。 Tanium SSO と Microsoft Entra ID を統合すると、次のことができます。
@@ -8197,8 +6366,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## MICROSOFT Entra ID を使用した自動ユーザー プロビジョニング用に TAP App Security を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tap-app-security-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID から TAP App Security に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、TAP App Security と Microsoft Entra ID の両方で実行して、自動ユーザー プロビジョニングを構成するために必要な手順について説明します。 構成が完了すると、Microsoft Entra ID は Microsoft Entra プロビジョニング サービスを使用して、[TAP App Security](https://tapappsecurity.com/) に対してユーザーとグループの自動プロビジョニングおよび自動プロビジョニング解除を行うようになります。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -8300,8 +6467,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で TAP App Security for Single Sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tap-app-security-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TAP App Security の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、TAP App Security と Microsoft Entra ID を統合する方法について説明します。 TAP App Security を Microsoft Entra ID と統合すると、次のことができます。
@@ -8439,8 +6604,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に TargetProcess を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/target-process-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TargetProcess の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、TargetProcess と Microsoft Entra ID を統合する方法について説明します。 TargetProcess と Microsoft Entra ID を統合すると、次のことができます。
@@ -8571,8 +6734,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に TAS を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tas-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TAS の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、TAS と Microsoft Entra ID を統合する方法について説明します。 TAS を Microsoft Entra ID を統合すると、次のことができます。
@@ -8712,8 +6873,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に TASC (ベータ) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tasc-beta-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TASC (ベータ版) の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、TASC (ベータ) と Microsoft Entra ID を統合する方法について説明します。 TASC (ベータ版) は、選択とキャリア開発のための心理テスト プラットフォームであり、人事担当者はベータ環境で人材に関するより良い決定を行うことができます。 TASC (ベータ版) を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8811,11 +6970,13 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Taskize Connect を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/taskize-connect-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID から Taskize Connect に、ユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Taskize Connect と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成が完了すると、Microsoft Entra ID は Microsoft Entra プロビジョニング サービスを使用して、[Taskize Connect](https://www.taskize.com/) に対してユーザーとグループの自動プロビジョニングおよび自動プロビジョニング解除を行うようになります。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
+
+Important
+
+アプリケーション プロビジョニングのセキュリティ体制を向上させるために、Microsoftは、このアプリケーションの **OAuth 2.0 承認コード付与**を廃止します。 **プロビジョニングの中断を回避するため、影響を受けるプロビジョニング ジョブを 2027 年 3 月 31 日までにワークロード ID ベースまたはクライアント資格情報付与認証に移行します。** この日付を過ぎると、承認コード付与を引き続き使用するプロビジョニング ジョブが動作を停止し、最終的にサービスから削除される可能性があります。 **この変更は SSO には影響しません。** 既存のプロビジョニング済みユーザーは引き続きサインインできますが、新しいユーザーはプロビジョニングされず、プロビジョニングが機能していない間、既存のユーザーとグループに対する変更は同期されません。
 
 ### サポートされている機能
 
@@ -8823,8 +6984,8 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 - アクセスが不要になったら、Taskize Connect のユーザーを削除します。
 - Microsoft Entra ID と Taskize Connect の間でユーザー属性の同期を維持します。
 - Taskize Connect でグループとグループ メンバーシップをプロビジョニングする
-- Taskize Connect への[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/taskize-connect-tutorial) (推奨)。
-- コード認証許可フロー認証がサポートされています。
+- Taskize Connect への[シングルサインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/taskize-connect-tutorial)（推奨）。
+- OAuth2 クライアント資格情報グラント認証がサポートされています。
 
 ### [前提条件]
 
@@ -8865,26 +7026,27 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
 2. **Entra ID**&gt;**企業向けアプリケーション**を参照する
 
-    [Image: エンタープライズ アプリケーション ブレード]
+    [Image: [エンタープライズ アプリケーション] ブレード]
 3. アプリケーションの一覧で **[Taskize Connect]** を選択します。
 
-    [Image: アプリケーションの一覧の Taskize Connect のリンク]
+    [Image: アプリケーションの一覧の [Taskize Connect] リンク]
 4. **[プロビジョニング]** タブを選択します。
 
-    [Image: プロビジョニングタブ]
+    [Image: [プロビジョニング] タブ]
 5. [ **+ 新しい構成**] を選択します。
 
     [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
-6. [ **テナント URL** ] フィールドに、Taskize Connect テナント URL とシークレット トークンを入力します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Taskize Connect に接続できることを確認します。 接続に失敗した場合は、Taskize Connect アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
+6. 認証方法として **OAuth2 クライアント資格情報付与** を選択した場合は、Taskize Connect からコピーした **テナント URL**、**クライアント識別子**、**クライアント シークレット**、**OAuth トークン エンドポイント** を入力します。
 
-    [Image: プロビジョニング テスト接続のスクリーンショット。]
-7. [ **作成]** を選択して構成を作成します。
-8. [**概要**] ページで **[プロパティ**] を選択します。
-9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫メールを受信する電子メールを提供します。 誤削除防止を有効にします。 **[適用]** を選択して変更を保存します。
+    [Image: テスト接続を示したスクリーンショット。]
+7. **テスト接続** を選択して、Microsoft Entra IDが toTaskize Connect に接続できることを確認します。 接続に失敗した場合は、yourTaskize Connect アカウントに管理者アクセス許可があることを確認してから、もう一度やり直してください。
+8. [ **作成]** を選択して構成を作成します。
+9. [**概要**] ページで **[プロパティ**] を選択します。
+10. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫メールを受信する電子メールを提供します。 誤削除防止を有効にします。 **[適用]** を選択して変更を保存します。
 
     [Image: プロビジョニングプロパティのスクリーンショット。]
-10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
-11. **[属性マッピング]** セクションで、Microsoft Entra ID から Taskize Connect に同期されるユーザー属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新処理で Taskize Connect のユーザー アカウントとの照合に使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Taskize Connect API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 **[保存]** ボタンをクリックして変更をコミットします。
+11. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
+12. **[属性マッピング]** セクションで、Microsoft Entra ID から Taskize Connect に同期されるユーザー属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新処理で Taskize Connect のユーザー アカウントとの照合に使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Taskize Connect API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 **[保存]** ボタンをクリックして変更をコミットします。
 
     | 特性 | タイプ | フィルター処理でサポートされます |
     | --- | --- | --- |
@@ -8893,17 +7055,17 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
     | displayName | 糸 |  |
     | name.formatted | 糸 |  |
     | externalId | 糸 |  |
-12. **[グループ]** を選びます。
-13. **[属性マッピング]** セクションで、Microsoft Entra ID から Taskize Connect に同期されるグループ属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新操作で Taskize Connect のグループとの照合に使用されます。 **[保存]** ボタンをクリックして変更をコミットします。
+13. **[グループ]** を選びます。
+14. **[属性マッピング]** セクションで、Microsoft Entra ID から Taskize Connect に同期されるグループ属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新操作で Taskize Connect のグループとの照合に使用されます。 **[保存]** ボタンをクリックして変更をコミットします。
 
     | 特性 | タイプ | フィルター処理でサポートされます |
     | --- | --- | --- |
     | displayName | 糸 | ✓ |
     | externalId | 糸 |  |
     | members | リファレンス |  |
-14. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている次の手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
-15. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
-16. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
+15. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている次の手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
+16. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
+17. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
 
 ### 手順 6: デプロイを監視する
 
@@ -8920,8 +7082,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID を使用してシングル サインオン用に Taskize Connect を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/taskize-connect-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Taskize Connect の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Taskize Connect と Microsoft Entra ID を統合する方法について説明します。 Taskize Connect と Microsoft Entra ID を統合すると、次のことができます。
@@ -9053,8 +7213,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で Teachme Biz for Single サインオンを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teachme-biz-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と Teachme Biz 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Teachme Biz と Microsoft Entra ID を統合する方法について説明します。 Teachme Biz を Microsoft Entra ID と統合すると、次のことができます。
@@ -9165,8 +7323,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Team Today を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/team-today-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID から Team Today にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Team Today と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用して、[Team Today](https://team-today.com) にユーザーを自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -9264,8 +7420,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に TeamAlert SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamalert-sso-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-20
 - Summary: Microsoft Entra ID と TeamAlert SSO の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、TeamAlert SSO と Microsoft Entra ID を統合する方法について説明します。 TeamAlert SSO と Microsoft Entra ID を統合すると、次のことができます。
@@ -9371,4 +7525,1859 @@ Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするに�
 - Microsoft Entra 管理センターで [ **このアプリケーションをテスト** する] を選択します。 このオプションは、ログイン フローを開始できる TeamAlert SSO サインオン URL にリダイレクトされます。
 - TeamAlert SSO のサインオン URL に直接移動し、そこからログイン フローを開始します。
 - Microsoft マイ アプリを使用できます。 マイ アプリで [TeamAlert SSO] タイルを選択すると、このオプションは TeamAlert SSO のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamgo-provisioning-tutorial"} -->
+## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Teamgo を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamgo-provisioning-tutorial
+- Summary: Microsoft Entra ID から Teamgo に対してユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法を学習します。
+
+この記事では、自動ユーザー プロビジョニングを構成するために Teamgo と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID で、Microsoft Entra プロビジョニング サービスを使用して、[Teamgo](https://www.teamgo.co/) に対するユーザーとグループのプロビジョニングおよびプロビジョニング解除が自動的に行われます。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
+
+### サポートされている機能
+
+- Teamgo でユーザーを作成する
+- アクセスが不要になった場合に Teamgo のユーザーを削除する
+- Microsoft Entra ID と Teamgo の間でユーザー属性の同期を維持する。
+- Teamgo への[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamgo-tutorial) (推奨)
+- 有効期間が長いベアラー トークン認証がサポートされています。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- [Microsoft Entra のテナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)
+- プロビジョニングを構成するための [アクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) を持つ Microsoft Entra ID のユーザー アカウント ( [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、 [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、 [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)など)。
+- Azure 統合がサポートされている Teamgo アカウント。
+
+### 手順 1: プロビジョニングデプロイメントを計画する
+
+1. [プロビジョニング サービスのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)を確認します。
+2. プロビジョニングの対象範囲にいるユーザーを決定します。
+3. [Microsoft Entra ID と Teamgo の間でマップする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)データを決定します。
+
+### 手順 2: Microsoft Entra ID を使用したプロビジョニングをサポートするように Teamgo を構成する
+
+1. [Teamgo ダッシュボード](https://my.teamgo.co)にサインインし、[Settings](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/設定) に移動します。
+2. [設定] **で [統合** ] を選択します。
+3. **[Employee Directory]\(従業員ディレクトリ**\) **で Microsoft Entra ID を**探し、[**有効にする]** ボタンを選択します。 [Image: 統合タブ]
+4. **[SCIM Bearer Token](SCIM ベアラー トークン)** タブに移動し、ベアラー トークンをコピーします。 **手順 5** で**シークレット トークン**が必要です。 [Image: 統合タブ]
+
+### 手順 3: Microsoft Entra アプリケーション ギャラリーから Teamgo を追加する
+
+Microsoft Entra アプリケーション ギャラリーから Teamgo を追加して、Teamgo へのプロビジョニングの管理を開始します。 SSO のために Teamgo を以前に設定している場合は、同じアプリケーションを使用できます。 ただし、最初に統合をテストするときは、別のアプリを作成することをお勧めします。 ギャラリー [からアプリケーションを追加する方法の詳細については、](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)を参照してください。
+
+### 手順 4: プロビジョニングのスコープに含まれるユーザーを定義する
+
+Microsoft Entra プロビジョニング サービスを使用すると、アプリケーションへの割り当てに基づいて、またはユーザーまたはグループの属性に基づいてプロビジョニングされるユーザーをスコープできます。 割り当てに基づいてアプリにプロビジョニングされるユーザーのスコープを設定する場合は、 [手順を使用してユーザーとグループをアプリケーションに割り当てることができます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)。 ユーザーまたはグループの属性のみに基づいてプロビジョニングする対象を決定する場合、[スコープフィルター](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)を使用できます。
+
+- 小規模から始めます。 すべてのユーザーとグループにロールアウトする前に、少数のユーザーとグループでテストします。 プロビジョニングのスコープが割り当てられたユーザーとグループに設定されている場合は、1 つまたは 2 つのユーザーまたはグループをアプリに割り当てることで、これを制御できます。 スコープがすべてのユーザーとグループに設定されている場合は、 [属性ベースのスコープ フィルターを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)指定できます。
+- 追加のロールが必要な場合は、 [アプリケーション マニフェストを更新](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps) して新しいロールを追加できます。
+
+### 手順 5: Teamgo への自動ユーザー プロビジョニングを構成する
+
+このセクションでは、Microsoft Entra ID のユーザーやグループの割り当てに基づいて TestApp でユーザーやグループを作成、更新、無効化するように Microsoft Entra プロビジョニング サービスを構成する手順について説明します。
+
+#### Microsoft Entra ID で Teamgo の自動ユーザー プロビジョニングを構成するには:
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**企業向けアプリケーション**を参照する
+
+    [Image: エンタープライズ アプリケーション ブレード]
+3. アプリケーションの一覧で **[Teamgo]** を選択します。
+
+    [Image: アプリケーションの一覧の Teamgo のリンク]
+4. **[プロビジョニング]** タブを選択します。
+
+    [Image: [プロビジョン] タブ]
+5. [ **+ 新しい構成**] を選択します。
+
+    [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
+6. [ **テナント URL** ] フィールドに、Teamgo テナントの URL とシークレット トークンを入力します。 [ **テスト接続]** を選択して、Microsoft Entra ID が Teamgo に接続できることを確認します。 接続に失敗した場合は、Teamgo アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
+
+    [Image: プロビジョニング テスト接続のスクリーンショット。]
+7. [ **作成]** を選択して構成を作成します。
+8. [**概要**] ページで **[プロパティ**] を選択します。
+9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫メールを受信する電子メールを提供します。 誤削除防止を有効にします。 **[適用]** を選択して変更を保存します。
+
+    [Image: プロビジョニングプロパティのスクリーンショット。]
+10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
+11. **[属性マッピング]** セクションで、Microsoft Entra ID から Teamgo に同期されるユーザー属性を確認します。 **[照合]** プロパティとして選択されている属性は、更新処理で Teamgo のユーザー アカウントとの照合に使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、Teamgo API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 **[保存]** ボタンをクリックして変更をコミットします。
+
+    | 特性 | タイプ | フィルター処理でサポートされます |
+    | --- | --- | --- |
+    | ユーザー名 | 糸 | ✓ |
+    | 活動中 | ブール値 |  |
+    | 表示名 | 糸 |  |
+    | タイトル | 糸 |  |
+    | emails[type eq "仕事"].value | 糸 |  |
+    | 名前.名 | 糸 |  |
+    | 名前.姓 | 糸 |  |
+    | アドレス[タイプ eq "作業"].ストリートアドレス | 糸 |  |
+    | アドレス[タイプ eq "職場"].ローカリティ | 糸 |  |
+    | アドレス[タイプが"仕事"に等しい].地域 | 糸 |  |
+    | 電話番号[タイプ eq "携帯"].値 | 糸 |  |
+    | エクスターナルID | 糸 |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:部門 | 糸 |  |
+12. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている次の手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
+13. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
+14. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
+
+### 手順 6: デプロイを監視する
+
+プロビジョニングを構成したら、次のリソースを使用してデプロイを監視します。
+
+1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
+2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの近さを確認します
+3. プロビジョニング構成が異常な状態にあると思われる場合、アプリケーションは検疫に入ります。 検疫状態についての詳細は、[アプリケーションプロビジョニングの隔離状態に関する記事](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status)をご覧ください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamgo-tutorial"} -->
+## Microsoft Entra ID で Teamgo for Single sign-on を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamgo-tutorial
+- Summary: Microsoft Entra ID と Teamgo 間にシングル サインオンを構成する方法について学習します。
+
+この記事では、Teamgo と Microsoft Entra ID を統合する方法について説明します。 Teamgo を Microsoft Entra ID と統合すると、次のことができます。
+
+- Teamgo にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って Teamgo に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Teamgo でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Teamgo では、**SP と IDP** Initiated SSO がサポートされます。
+- Teamgo では、**Just-In-Time** ユーザー プロビジョニングがサポートされます。
+- Teamgo では、 [自動ユーザー プロビジョニングがサポートされています](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamgo-provisioning-tutorial)。
+
+### ギャラリーからの Teamgo の追加
+
+Microsoft Entra ID への Teamgo の統合を構成するには、ギャラリーからマネージド SaaS アプリのリストに Teamgo を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに **[Teamgo]** と入力します。
+4. 結果のパネルから **[Teamgo]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Teamgo 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、Teamgo で Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと Teamgo の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Teamgo で Microsoft Entra SSO を構成してテストするには、次の手順を行います。
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Teamgo SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Teamgo テストユーザーの作成** - Teamgo で B.Simon の代表ユーザーを作成し、それを Microsoft Entra のユーザー表現と関連付けます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Teamgo**&gt;**シングルサインオン**に移動します。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、 **IDP** 開始モードでアプリケーションを構成する場合は、次のフィールドの値を入力します。
+
+    ある。 [ **識別子** ] テキスト ボックスに、次のいずれかの URL を入力します。
+
+    | 識別子 |
+    | --- |
+    | `https://my.teamgo.co` |
+    | `https://my.teamgo.co/integration/saml/serviceProviderEntityId` |
+    |  |
+
+    b。 [ **応答 URL** ] テキスト ボックスに、次のいずれかのパターンを使用して URL を入力します。
+
+    | 応答 URL |
+    | --- |
+    | `https://my.teamgo.co` |
+    | `https://my.teamgo.co/integration/saml?acs&domain=<DOMAIN NAME>` |
+    |  |
+6. **追加の URL を設定** を選択し、**SP** 開始モードでアプリケーションを構成する場合は、次の手順を実行します。
+
+    [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://my.teamgo.co/integration/saml `
+
+    注
+
+    これは実際の値ではありません。 実際の応答 URL で値を更新します。 この値を取得するには、[Teamgo クライアント サポート チーム](mailto:support@teamgo.co)にお問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+7. Teamgo アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
+
+    [Image: 画像]
+8. その他に、Teamgo アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
+
+    | 名前 | ソース属性 |
+    | --- | --- |
+    | 表示名 | ユーザー表示名 |
+9. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **証明書 (Base64)** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+10. **[Teamgo のセットアップ]** セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL をコピーする]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Teamgo SSO の構成
+
+1. Teamgo の Web サイトに管理者としてログインします。
+2. [ **キオスク]** ボタンを選択し、左側のナビゲーションの **[設定**&gt;**Integrations** ] に移動します。
+3. **統合**で、[**シングル サインオン**] タブに移動し、[**構成**] を選択します。
+
+    [Image: Teamgo の統合]
+4. 次の **SAML** のページで、以下の手順を実行します。
+
+    [Image: Teamgo の構成]
+
+    ある。 **[SSO ドメイン]** テキストボックスに、ドメインの値を入力します。
+
+    b。 **[発行者の URL]** テキストボックスに、前にコピーした**識別子**の値を貼り付けます。
+
+    c. **[SAML 2.0 エンドポイント URL (HTTP)]** テキストボックスに、前にコピーした**ログイン URL** の値を貼り付けます。
+
+    d. ダウンロードした**証明書 (Base64)** をメモ帳で開き、その内容を **[公開証明書またはフィンガープリント]** テキストボックスに貼り付けます。
+
+    え **保存** を選択します。
+
+#### Teamgo テスト ユーザーの作成
+
+このセクションでは、B.Simon というユーザーを Teamgo に作成します。 Teamgo では、Just-In-Time プロビジョニングがサポートされています。これは既定で有効になっています。 このセクションにはアクション項目はありません。 ユーザーがまだ Teamgo に存在していない場合は、Teamgo にアクセスしようとしたときに新しいユーザーが作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+##### SP 開始:
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Teamgo のサインオン URL にリダイレクトされます。
+- Teamgo のサインオン URL に直接移動し、そこからログイン フローを開始します。
+
+##### IDP 起動しました。
+
+- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した Teamgo に自動的にサインインします
+
+Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [Teamgo] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した Teamgo に自動的にサインインされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamphoria-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に Teamphoria を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamphoria-tutorial
+- Summary: Microsoft Entra ID と Teamphoria の間にシングル サインオンを構成する方法について説明します。
+
+この記事では、Teamphoria と Microsoft Entra ID を統合する方法について説明します。 Teamphoria を Microsoft Entra ID と統合すると、次のことができます:
+
+- Teamphoria にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使用して Teamphoira に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+SaaS アプリと Microsoft Entra ID の統合の詳細については、「 [Microsoft Entra ID を使用したアプリケーション アクセスとシングル サインオンとは」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on)を参照してください。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Teamphoria でのシングル サインオン (SSO) が有効なサブスクリプション
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Teamphoria では、 **SP** Initiated SSO がサポートされます
+
+### ギャラリーからの Teamphoria の追加
+
+Microsoft Entra ID への Teamphoria の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Teamphoria を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリケーション**に移動します。
+3. **[ギャラリーからの追加] セクションで**、検索ボックスに**「Teamphoria**」と入力します。
+4. 結果パネルから **Teamphoria** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Teamphoria の Microsoft Entra シングル サインオンの構成とテスト
+
+**B.Simon** というテスト ユーザーを使用して、Teamphoria に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Teamphoria の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Teamphoria に対する Microsoft Entra SSO を構成してテストするには、次の構成要素を完了します:
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Teamphoria の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Teamphoria テスト ユーザーの作成 - Teamphoria** で B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Teamphoria**&gt;**シングルサインオン**に移動します。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の編集/ペン アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、次のフィールドの値を入力します。
+
+    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<sub-domain>.teamphoria.com/login`
+
+    注
+
+    これは実際の値ではありません。 実際の Sign-On URL で値を更新します。 この値を取得するには [、Teamphoria クライアント サポート チーム](https://www.teamphoria.com/) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
+6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **証明書 (Base64)** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+7. [ **Teamphoria のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL のコピー]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Teamphoria の SSO の構成
+
+1. 別の Web ブラウザー ウィンドウで、Teamphoria 企業サイトに管理者としてサインインします
+2. 左側のツール バーの **[管理設定]** オプションに移動し、[構成] タブで **[シングル サインオン** ] を選択して SSO 構成ウィンドウを開きます。
+
+    [Image: スクリーンショットは、シングル サインオンを選択できる [ADMIN SETTINGS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/管理者設定) を示しています。]
+3. 右上隅にある **[ADD NEW IDENTITY PROVIDER]\(新しい ID プロバイダーの追加** \) オプションを選択して、SSO の設定を追加するためのフォームを開きます。
+
+    [Image: [ADD NEW IDENTITY PROVIDER](新しい ID プロバイダーの追加) を選択できる場所を示すスクリーンショット。]
+4. 以下の説明に従って、フィールドに詳細を入力します。
+
+    [Image: スクリーンショットは、説明されている値を入力できるページを示しています。]
+
+    ある。 **表示名**: 管理者ページにプラグインの表示名を入力します。
+
+    b。 **ボタン名**: SSO を使用してログインするためのログイン ページに表示されるタブの名前。
+
+    c. **証明書**: 先ほどダウンロードした証明書をメモ帳で開き、同じ内容をコピーしてボックスに貼り付けます。
+
+    d. **エントリ ポイント**: 先ほどコピーした **ログイン URL を** 貼り付けます。
+
+    え オプションを **ON** に切り替え、[保存] を選択 **します**。
+
+#### Teamphoria テスト ユーザーの作成
+
+Microsoft Entra ユーザーが Teamphoria にサインインできるようにするには、そのユーザーを Teamphoria にプロビジョニングする必要があります。 Teamphoria の場合、プロビジョニングは手動で行います。
+
+**ユーザー アカウントをプロビジョニングするには、次の手順に従います。**
+
+1. Teamphoria 企業サイトに管理者としてサインインします。
+2. 左側のツール バーの [管理**] タブ**で [**管理者**設定] を選択し、[**ユーザー**の選択] タブでユーザーの管理ページを開きます。
+
+    [Image: 従業員の追加]
+3. **[MANUAL INVITE]\(手動招待\)** オプションを選択します。
+
+    [Image: [MANUAL INVITE](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/手動招待) オプションを示すスクリーンショット。]
+4. このページで、次の操作を実行します。
+
+    [Image: 名前とメール アドレスを入力できる [MANUAL USER INVITE](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/手動ユーザー招待) ページを示すスクリーンショット。]
+
+    ある。 [EMAIL ADDRESS]\( **電子メール アドレス** \) ボックスに、B.Simon などのユーザーの **メール アドレス** を入力します。
+
+    b。 **FIRST NAME** テキストボックスにユーザーの名前として**B** のように入力します。
+
+    c. [ **姓]** ボックスに、ユーザーの姓 ( **Simon** など) を入力します。
+
+    d. [ **INVITE 1 USER]\(1 ユーザーの招待**\) を選択します。 ユーザーをシステムに作成するには、そのユーザーが招待を受け入れる必要があります。
+
+### SSO のテスト
+
+このセクションでは、アクセス パネルを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+アクセス パネルで [Teamphoria] タイルを選択すると、SSO を設定した Teamphoria に自動的にサインインします。 アクセス パネルの詳細については、「アクセス パネル [の概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamseer-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TeamSeer を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamseer-tutorial
+- Summary: Microsoft Entra ID と TeamSeer の間でシングル サインオンを構成する方法についてご確認ください。
+
+この記事では、TeamSeer と Microsoft Entra ID を統合する方法について説明します。 TeamSeer を Microsoft Entra ID と統合すると、次のことができます。
+
+- TeamSeer にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って TeamSeer に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+TeamSeer と Microsoft Entra の統合を構成するには、次のものが必要です。
+
+- Microsoft Entra サブスクリプション。 Microsoft Entra 環境をお持ちでない場合は、 [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
+- TeamSeer でのシングル サインオンが有効なサブスクリプション。
+- クラウド アプリケーション管理者と共に、アプリケーション管理者も、Microsoft Entra ID でアプリケーションを追加または管理することができます。 詳細については、[Azure の組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)に関するページを参照してください。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra のシングル サインオンを構成し、テストします。
+
+- TeamSeer では、**SP** Initiated SSO がサポートされます。
+
+### ギャラリーからの TeamSeer の追加
+
+Microsoft Entra ID への TeamSeer の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に TeamSeer を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**TeamSeer**」と入力します。
+4. 結果のパネルから **[TeamSeer]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### TeamSeer 用の Microsoft Entra SSO の構成とテスト
+
+**B.Simon** というテスト ユーザーを使用して、TeamSeer に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと TeamSeer の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+TeamSeer に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **TeamSeer の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **TeamSeer テストユーザーを作成** - B.Simon の TeamSeer における対応ユーザーを作成し、Microsoft Entra のユーザー表現にリンクします。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**TeamSeer**&gt;**シングルサインオン**に移動します。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: [基本的な SAML 構成] を編集する方法を示すスクリーンショット。]
+5. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://www.teamseer.com/<companyid>`
+
+    注
+
+    これは実際の値ではありません。 実際の Sign-On URL で値を更新します。 この値を取得するには、[TeamSeer クライアント サポート チーム](https://pages.theaccessgroup.com/solutions_business-suite_absence-management_contact.html)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+6. [ **SAML を使用した単一 Sign-On のセットアップ** ] ページの [ **SAML 署名証明書** ] セクションで、[ **ダウンロード** ] を選択して、要件に従って指定されたオプションから **証明書 (Base64)** をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
+7. **[TeamSeer のセットアップ]** セクションで、要件に従って適切な URL をコピーします。
+
+    [Image: 適切な構成URLをコピーする方法を示すスクリーンショット。]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### TeamSeer SSO の構成
+
+1. 別の Web ブラウザーのウィンドウで、TeamSeer 企業サイトに管理者としてサインインします。
+2. **[HR Admin]** に移動します。
+
+    [Image: TeamSeer ウィンドウから [H R Admin](H R 管理者) が選択された画面のスクリーンショット。]
+3. **設定** を選択します。
+
+    [Image: SSO 構成の設定を示すスクリーンショット。]
+4. [ **SAML プロバイダーの詳細の設定] を選択します**。
+
+    [Image: [Set up SAML provider details](SAML プロバイダーの詳細の設定) が選択された画面のスクリーンショット。]
+5. SAML プロバイダーの詳細セクションで、次の手順に従います。
+
+    [Image: SAML プロバイダーの詳細が表示された画面のスクリーンショット。ここで、説明されている値を入力できます。]
+
+    ある。 **[URL]** テキストボックスに、先ほどコピーした**ログイン URL** の値を貼り付けます。
+
+    b。 base-64 でエンコードされた証明書をメモ帳で開き、その内容をクリップボードにコピーして **[IdP Public Certificate](IdP パブリック証明書)** ボックスに貼り付けます。
+6. SAML プロバイダー構成を完了するには、次の手順に従います。
+
+    [Image: SAML プロバイダー構成を示すスクリーンショット。ここで、説明されている値を入力できます。]
+
+    ある。 **[Test Email Addresses]** に、テスト ユーザーの電子メール アドレスを入力します。
+
+    b。 **[Issuer]** テキスト ボックスに、サービス プロバイダーの発行元 URL を入力します。
+
+    c. **保存** を選択します。
+
+#### TeamSeer テスト ユーザーの作成
+
+Microsoft Entra ユーザーが TeamSeer にログインできるようにするには、ユーザーを ShiftPlanning にプロビジョニングする必要があります。 TeamSeer の場合、プロビジョニングは手動で行います。
+
+**ユーザー アカウントをプロビジョニングするには、次の手順を実行します。**
+
+1. **TeamSeer** 企業サイトに管理者としてサインインします。
+2. **HR Admin**&gt;**Users** に移動し、[**ユーザーの新規作成ウィザードの実行**] を選択します。
+
+    [Image: [H R Admin](H R 管理者) タブのスクリーンショット。ここで、実行するウィザードを選択できます。]
+3. **[User Details]** セクションで、次の手順に従います。
+
+    [Image: ユーザーの詳細を示すスクリーンショット。]
+
+    ある。 プロビジョニングする有効な Microsoft Entra アカウントの**名**、**姓**、**ユーザー名 (メール アドレス)** を、対応するボックスに入力します。
+
+    b。 [**次へ**] を選択します。
+4. 画面の指示に従って新しいユーザーを追加し、[ **完了]** を選択します。
+
+注
+
+TeamSeer から提供されている他の TeamSeer ユーザー アカウント作成ツールまたは API を使用して、Microsoft Entra ユーザー アカウントをプロビジョニングできます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、ログイン フローを開始できる TeamSeer のサインオン URL にリダイレクトされます。
+- TeamSeer のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [TeamSeer] タイルを選択すると、このオプションは TeamSeer のサインオン URL にリダイレクトされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamslide-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TeamSlide を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamslide-tutorial
+- Summary: Microsoft Entra ID と TeamSlide 間にシングル サインオンを構成する方法について学習します。
+
+この記事では、TeamSlide と Microsoft Entra ID を統合する方法について説明します。 TeamSlide を Microsoft Entra ID と統合すると、次のことができます。
+
+- TeamSlide にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って TeamSlide に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+開始するには、次のものが必要です。
+
+- Microsoft Entra サブスクリプション。 サブスクリプションをお持ちでない場合は、 [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
+- シングル サインオン (SSO) が有効な TeamSlide サブスクリプション。
+- クラウド アプリケーション管理者と共に、アプリケーション管理者も、Microsoft Entra ID でアプリケーションを追加または管理することができます。 詳細については、 [Azure の組み込みロールに関するページを](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)参照してください。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- TeamSlide では、 **SP** によって開始される SSO がサポートされます。
+- TeamSlide では、 **Just-In-Time** ユーザー プロビジョニングがサポートされます。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### ギャラリーからの TeamSlide の追加
+
+Microsoft Entra ID への TeamSlide の統合を構成するには、ギャラリーからマネージド SaaS アプリのリストに TeamSlide を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリケーション**に移動します。
+3. **[ギャラリーからの追加**] セクションで、検索ボックスに**「TeamSlide**」と入力します。
+4. 結果パネルから **TeamSlide** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### TeamSlide 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、TeamSlide に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと TeamSlide の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+TeamSlide で Microsoft Entra SSO を構成してテストするには、次の手順を行います。
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **TeamSlide SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **TeamSlide テストユーザーの作成**—TeamSlide において、B.Simon に対応するユーザーを作成し、Microsoft Entra のユーザーをリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズアプリ**&gt;**TeamSlide**&gt;**シングルサインオン**を参照します。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+[Image: 基本的な SAML 構成を編集するスクリーンショット。]
+
+1. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    ある。 [ **識別子** ] ボックスに、URL を入力します。 `https://www.teamslide.io/AuthServices/`
+
+    b。 [ **応答 URL** ] ボックスに、URL を入力します。 `https://www.teamslide.io/AuthServices/Acs`
+
+    c. [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://www.teamslide.io/ChooseSso?domain=<CustomerDomain>`
+
+    注
+
+    サインオン URL は実際のものではありません。 実際のサインオン URL で値を更新します。 これらの値を取得するには [、TeamSlide クライアント サポート チーム](mailto:support@aploris.com) に問い合わせてください。 「 **基本的な SAML 構成** 」セクションに示されているパターンを参照することもできます。
+2. TeamSlide アプリケーションでは、特定の形式の SAML アサーションを使用するため、カスタム属性マッピングを SAML トークン属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
+
+    [Image: 既定の属性の一覧を示すスクリーンショット。]
+3. その他に、TeamSlide アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
+
+    | 名前 | ソース属性 |
+    | --- | --- |
+    | 表示名 | ユーザー表示名 |
+    | グループ | user.groups [すべて] |
+4. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: [証明書のダウンロード] リンクを示すスクリーンショット]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### TeamSlide の SSO の構成
+
+1. TeamSlide 企業サイトに管理者としてログインします。
+2. [&gt;] タブに移動します。
+3. [ **シングル サインオン設定** ] ページで、次の手順に従います。
+
+    [Image: [構成設定] を示すスクリーンショット。]
+
+    ある。 [ **エンティティ ID** ] ボックスに、前にコピーした **Microsoft Entra 識別子** の値を貼り付けます。
+
+    b。  **[Sign-On URL**] ボックスに、前にコピーした**ログイン URL** の値を貼り付けます。
+
+    c. [ **メタデータの場所** ] ボックスに、前にコピーした **アプリのフェデレーション メタデータ URL** の値を貼り付けます。
+
+    d. [ **変更の保存] を選択します**。
+
+#### TeamSlide のテスト ユーザーの作成
+
+このセクションでは、B. Simon というユーザーを TeamSlide に作成します。 TeamSlide では、Just-In-Time ユーザー プロビジョニングがサポートされており、既定で有効になっています。 このセクションにはアクション項目はありません。 TeamSlide にユーザーがまだ存在していない場合は、認証後に新規作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる TeamSlide のサインオン URL にリダイレクトされます。
+- TeamSlide のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [TeamSlide] タイルを選択すると、このオプションは TeamSlide のサインオン URL にリダイレクトされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamsticker-by-communitio-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TeamSticker by Communitio を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamsticker-by-communitio-tutorial
+- Summary: Microsoft Entra ID と TeamSticker by Communitio の間でシングル サインオンを構成する方法について説明します。
+
+この記事では、TeamSticker by Communitio と Microsoft Entra ID を統合する方法について説明します。 TeamSticker by Communitio と Microsoft Entra ID を統合すると、次のことができます。
+
+- TeamSticker by Communitio にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って TeamSticker by Communitio に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- TeamSticker by Communitio のシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- TeamSticker by Communitio では、**SP** によって開始される SSO がサポートされます。
+- TeamSticker by Communitio では、**Just In Time** ユーザー プロビジョニングがサポートされます。
+
+### ギャラリーから TeamSticker by Communitio を追加する
+
+Microsoft Entra ID への TeamSticker by Communitio の統合を構成するには、ギャラリーからマネージド SaaS アプリのリストに TeamSticker by Communitio を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**TeamSticker by Communitio**」と入力します。
+4. 結果のパネルから **[TeamSticker by Communitio]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### TeamSticker by Communitio 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使って、TeamSticker by Communitio に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するには、Microsoft Entra ユーザーと TeamSticker by Communitio の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+TeamSticker by Communitio に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **TeamSticker by Communitio の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **TeamSticker by Communitio の B.Simon に対応するユーザーを作成し、Microsoft Entra のユーザー表現にリンクさせるテスト** - TeamSticker by Communitio で B.Simon に対応するユーザーを作成し、Microsoft Entra の表現にリンクする。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**TeamSticker by Communitio**&gt;**シングルサインオン**に移動します。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    ある。 [ **識別子 (エンティティ ID)]** テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://auth.communitio.tech/auth/realms/<Customer_TeamName>`
+
+    b。 [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://app.communitio.net/team/<Customer_TeamName>`
+
+    注
+
+    これらの値は実際の値ではありません。 これらの値を実際の識別子とサインオン URL で更新してください。 この値を取得するには、[TeamSticker by Communitio クライアント サポート チーム](mailto:cs@communitio.net)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+6. TeamSticker by Communitio アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
+
+    [Image: 画像]
+7. その他に、TeamSticker by Communitio アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。該当するものを次に示します。 これらの属性も値が事前に設定されますが、要件に従ってそれらの値を確認することができます。
+
+    | 名前 | ソース属性 |
+    | --- | --- |
+    | テナントID | AD テナントID |
+    | オブジェクトID | user.objectid (ユーザーのオブジェクトID) |
+8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### TeamSticker by Communitio の SSO の構成
+
+**TeamSticker by Communitio** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL** を [TeamSticker by Communitio サポート チーム](mailto:cs@communitio.net)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### TeamSticker by Communitio のテスト ユーザーの作成
+
+このセクションでは、Britta Simon というユーザーを TeamSticker by Communitio に作成します。 TeamSticker by Communitio では、Just-In-Time ユーザー プロビジョニングがサポートされており、既定で有効になっています。 このセクションにはアクション項目はありません。 TeamSticker by Communitio にユーザーがまだ存在していない場合は、認証後に新規に作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、ログイン フローを開始できる TeamSticker by Communitio のサインオン URL にリダイレクトされます。
+- TeamSticker by Communitio のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [TeamSticker by Communitio] タイルを選択すると、このオプションは TeamSticker by Communitio のサインオン URL にリダイレクトされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamviewer-provisioning-tutorial"} -->
+## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に TeamViewer を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamviewer-provisioning-tutorial
+- Summary: Microsoft Entra ID から TeamViewer へのユーザー アカウントの自動プロビジョニングおよび自動プロビジョニング解除を構成する方法について説明します。
+
+この記事では、自動ユーザー プロビジョニングを構成するために TeamViewer と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用してユーザーを [TeamViewer](https://www.teamviewer.com/buy-now/) に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「 [Microsoft Entra ID を使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)参照してください。
+
+### サポートされる機能
+
+- TeamViewer でユーザーを作成する
+- アクセスが不要になった場合に TeamViewer のユーザーを削除する
+- Microsoft Entra ID と TeamViewer の間でユーザー属性の同期を維持する。
+- TeamViewer への[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamviewer-tutorial) (推奨)
+- 有効期間が長いベアラー トークン認証がサポートされています。
+
+### 前提条件
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- [Microsoft Entra テナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)
+- プロビジョニングを構成するための [アクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) を持つ Microsoft Entra ID のユーザー アカウント ( [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、 [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、 [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)など)。
+- TeamViewer の有効な [Tensor ライセンス](https://www.teamviewer.com/de/teamviewer-tensor/) 。
+- [使用可能なシングル サインオン](https://community.teamviewer.com/English/kb/articles/110134-single-sign-on-for-microsoft-entra-id)構成の有効なカスタム識別子。
+
+注
+
+これには、Microsoft Entra Premium ライセンス サブスクリプションが必要です。
+
+### 手順 1:プロビジョニングのデプロイを計画する
+
+1. [プロビジョニング サービスのしくみについて説明](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)します。
+2. [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定します。
+3. [Microsoft Entra ID と TeamViewer の間でマップ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)するデータを決定します。
+
+### ステップ 2: Microsoft Entra ID によるプロビジョニングをサポートするように TeamViewer を構成する
+
+1. [TeamViewer 管理コンソール](https://login.teamviewer.com)にログインします。 **[管理者設定]** に移動します。
+2. [認証] セクションで、[ **アプリとトークン**] を選択します。
+3. [プロファイル **設定**] を選択します。
+4. [ **アプリまたはトークンの追加]** を選択します。
+5. [ **スクリプト トークンの作成]** を選択します。
+6. API トークンの名前を入力し、トークンに次のオプションを選択します。
+
+#### アカウント管理
+
+    - オンライン状態を表示する。
+    - アカウント データを表示します。
+    - メール アドレスを表示します。
+    - ライセンスを表示します。
+
+#### ユーザー管理
+
+    - ユーザーを作成します。
+    - ユーザーを編集します。
+    - ユーザーを表示します。
+
+#### ユーザー グループ
+
+    - ユーザー グループを作成します。
+    - ユーザー グループを削除します。
+    - ユーザー グループを編集します。
+    - ユーザー グループを読み取ります。
+7. [保存] を選択してスクリプト トークンを作成します。
+
+### ステップ 3: Microsoft Entra アプリケーション ギャラリーから TeamViewer を追加する
+
+Microsoft Entra アプリケーション ギャラリーから TeamViewer を追加して、TeamViewer へのプロビジョニングの管理を開始します。 SSO のために TeamViewer を以前に設定している場合は、その同じアプリケーションを使用することができます。 ただし、最初に統合をテストするときは、別のアプリを作成することをお勧めします。 ギャラリーからのアプリケーションの追加の詳細については、 [こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)。
+
+### 手順 4: プロビジョニングのスコープに含まれるユーザーを定義する
+
+Microsoft Entra プロビジョニング サービスを使用すると、アプリケーションへの割り当てに基づいて、またはユーザーまたはグループの属性に基づいてプロビジョニングされるユーザーをスコープできます。 割り当てに基づいてアプリにプロビジョニングされるユーザーのスコープを設定する場合は、 [手順を使用してユーザーとグループをアプリケーションに割り当てることができます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)。 ユーザーまたはグループの属性のみに基づいてプロビジョニングされるユーザーのスコープを設定する場合は、 [スコープ フィルターを使用](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)できます。
+
+- 小さいところから始めましょう。 すべてのユーザーとグループにロールアウトする前に、少数のユーザーとグループでテストします。 プロビジョニングのスコープが割り当てられたユーザーとグループに設定されている場合は、1 つまたは 2 つのユーザーまたはグループをアプリに割り当てることで、これを制御できます。 スコープがすべてのユーザーとグループに設定されている場合は、 [属性ベースのスコープ フィルターを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)指定できます。
+- 追加のロールが必要な場合は、 [アプリケーション マニフェストを更新](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps) して新しいロールを追加できます。
+
+### ステップ 5: TeamViewer への自動ユーザー プロビジョニングを構成する
+
+このセクションでは、Microsoft Entra ID でのユーザー割り当てに基づいて TestApp 内のユーザーを作成、更新、無効にするよう、Microsoft Entra プロビジョニング サービスを構成する手順について説明します。
+
+#### Microsoft Entra ID で TeamViewer に対する自動ユーザー プロビジョニングを構成するには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **[Entra ID]**&gt;**[エンタープライズ アプリ]** に移動します。
+
+    [Image: [エンタープライズ アプリケーション] ブレード]
+3. アプリケーションの一覧で **TeamViewer** を選択します。
+
+    [Image: アプリケーションの一覧の TeamViewer のリンク]
+4. [プロビジョニング] タブ **を** 選択します。
+
+    [Image: [プロビジョニング] オプションが強調表示されている [管理] オプションのスクリーンショット。]
+5. [ **+ 新しい構成**] を選択します。
+
+    [Image: [プロビジョニング] タブの [自動] のスクリーンショット。]
+6. [ **テナント URL** ] フィールドに、TeamViewer テナント URL とシークレット トークンを入力します。 [ **テスト接続]** を選択して、Microsoft Entra ID が TeamViewer に接続できることを確認します。 接続に失敗した場合は、TeamViewer アカウントに必要な管理者アクセス許可があることを確認してから、もう一度やり直してください。
+
+    [Image: プロビジョニング テスト接続のスクリーンショット。]
+7. [ **作成]** を選択して構成を作成します。
+8. [**概要**] ページで **[プロパティ**] を選択します。
+9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫メールを受信する電子メールを提供します。 誤削除防止を有効にします。 **[適用]** を選択して変更を保存します。
+
+    [Image: プロビジョニングプロパティのスクリーンショット。]
+10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
+11. [属性マッピング] セクションで、Microsoft Entra ID から TeamViewer に同期されるユーザー **属性** を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で TeamViewer のユーザー アカウントとの照合に使用されます。 [一致するターゲット属性](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)を変更する場合は、TeamViewer API がその属性に基づくユーザーのフィルター処理をサポートしていることを確認する必要があります。 [ **保存** ] ボタンを選択して変更をコミットします。
+
+    | 属性 | タイプ |
+    | --- | --- |
+    | ユーザー名 | 糸 |
+    | displayName | 糸 |
+    | 活動中 | ブール値 |
+12. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている次の手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
+13. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
+14. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
+
+### 手順 6:デプロイを監視する
+
+プロビジョニングを構成したら、次のリソースを使用してデプロイを監視します。
+
+1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
+2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの近さを確認します
+3. プロビジョニング構成が異常な状態にあると思われる場合、アプリケーションは検疫に入ります。 検疫状態の詳細については、 [アプリケーションプロビジョニングの検疫状態](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status) に関する記事を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamviewer-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TeamViewer を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamviewer-tutorial
+- Summary: Microsoft Entra ID と TeamViewer 間にシングル サインオンを構成する方法について学習します。
+
+この記事では、TeamViewer と Microsoft Entra ID を統合する方法について説明します。 TeamViewer を Microsoft Entra ID と統合すると、次のことができます。
+
+- TeamViewer にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って TeamViewer に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- TeamViewer でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- TeamViewer では、 **SP** Initiated SSO がサポートされます。
+- TeamViewer では、 [**自動** ユーザー プロビジョニングとプロビジョニング解除](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamviewer-provisioning-tutorial) がサポートされます (推奨)。
+
+### ギャラリーからの TeamViewer の追加
+
+Microsoft Entra ID への TeamViewer の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に TeamViewer を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリケーション**を開きます。
+3. **[ギャラリーからの追加] セクションで**、検索ボックスに**「TeamViewer**」と入力します。
+4. 結果パネルから **TeamViewer** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### TeamViewer 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、TeamViewer に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと TeamViewer の関連ユーザーの間にリンク関係を確立する必要があります。
+
+TeamViewer で Microsoft Entra SSO を構成してテストするには、次の手順を行います。
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **TeamViewer の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **TeamViewer のテスト ユーザーの作成 - TeamViewer** で B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**TeamViewer**&gt;**シングルサインオン**を参照してください。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、次のフィールドの値を入力します。
+
+    [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://login.teamviewer.com/LogOn`
+6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### TeamViewer の SSO の構成
+
+**TeamViewer** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL を**[TeamViewer サポート チーム](https://community.teamviewer.com/)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### TeamViewer のテストユーザーの作成
+
+このセクションでは、TeamViewer で B.Simon というユーザーを作成します。 [TeamViewer サポート チーム](https://community.teamviewer.com/)と協力して、TeamViewer プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる TeamViewer のサインオン URL にリダイレクトされます。
+- TeamViewer のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [TeamViewer] タイルを選択すると、このオプションは TeamViewer のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、「マイ アプリの [概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/teamwork-tutorial"} -->
+## Microsoft Entra ID でシングル サインオンの Teamwork.com を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamwork-tutorial
+- Summary: Microsoft Entra ID と Teamwork.com 間にシングル サインオンを構成する方法について学習します。
+
+この記事では、Teamwork.com と Microsoft Entra ID を統合する方法について説明します。 Teamwork.com を Microsoft Entra ID と統合すると、次のことができます:
+
+- Teamwork.com にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使って Teamwork.com に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Teamwork.com でのシングル サインオンが有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra のシングル サインオンを構成し、テストします。
+
+- Teamwork.com では、**SP** によって開始される SSO がサポートされます。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### ギャラリーからの Teamwork.com の追加
+
+Microsoft Entra ID への Teamwork.com の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Teamwork.com を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Teamwork.com**」と入力します。
+4. 結果パネルから **[Teamwork.com]** を選択し、そのアプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Teamwork.com 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、Teamwork.com に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Teamwork.com の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Teamwork.com に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Teamwork.com の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Teamwork.com 上でテストユーザーを作成** - Teamwork.com で B.Simon に対応するユーザーを作成し、Microsoft Entra のユーザー表現にリンクします。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Teamwork.com**&gt;**シングルサインオン**にアクセスしてください。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    ある。 [ **識別子 (エンティティ ID)]** テキスト ボックスに、次のいずれかの URL を入力します。
+
+    | **識別子** |
+    | --- |
+    | `https://teamwork.com/saml` |
+    | `https://eu.teamwork.com/saml` |
+
+    b。 [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<COMPANYNAME>.teamwork.com`
+
+    注
+
+    このサインオン URL 値は実際の値ではありません。 実際のサインオン URL でこの値を更新してください。 この値を取得するには、[Teamwork.com サポート チーム](mailto:support@teamwork.com)にお問い合わせください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+6. **[SAML でシングル サインオンをセットアップします]** ページの **[SAML 署名証明書]** セクションで、 **[ダウンロード]** を選択して、要件のとおりに指定したオプションから**フェデレーション メタデータ XML** をダウンロードして、お使いのコンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+7. **[Teamwork.com のセットアップ]** セクションで、要件に従って適切な URL をコピーします。
+
+    [Image: 構成 URL をコピーする]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Teamwork.com の SSO を構成する
+
+**Teamwork.com** 側でシングル サインオンを構成するには、ダウンロードした**フェデレーション メタデータ XML** とアプリケーション構成からコピーした適切な URL を [Teamwork.com サポート チーム](mailto:support@teamwork.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### Teamwork.com テスト ユーザーを作成する
+
+このセクションでは、Teamwork.com で Britta Simon というユーザーを作成します。 [Teamwork.com サポート チーム](mailto:support@teamwork.com)と連携し、Teamwork.com プラットフォームにユーザーを追加してください。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、ログイン フローを開始できる Teamwork.com サインオン URL にリダイレクトされます。
+- Teamwork.com のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [Teamwork.com] タイルを選択すると、このオプションは Teamwork.com サインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/techsafe-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TechSafe Entra ID SSO を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/techsafe-tutorial
+- Summary: Microsoft Entra ID と TechSafe Entra ID SSO との間でシングル サインオンを構成する方法について説明します。
+
+この記事では、TechSafe Entra ID SSO と Microsoft Entra ID を統合する方法について説明します。 TechSafe Entra ID SSO を Microsoft Entra ID と統合すると、次のことができます。
+
+- TechSafe Entra ID SSO にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使用して TechSafe Entra ID SSO に自動的にサインインできるようにする。
+- 1 つの場所でアカウントを管理します。
+
+### 前提条件
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- TechSafe Entra ID SSO でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- TechSafe Entra ID SSO では、 **SP** によって開始される SSO のみがサポートされます。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### TechSafe Entra ID SSO をギャラリーから追加する
+
+TechSafe Entra ID SSO の Microsoft Entra ID への統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に TechSafe Entra ID SSO を追加する必要があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**新しいアプリケーション**に移動します。
+3. **[ギャラリーから追加する**] セクションで、検索ボックスに**「TechSafe Entra ID SSO**」と入力します。
+4. 結果パネルから **TechSafe Entra ID SSO を** 選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントへのアプリケーションの追加、アプリへのユーザーとグループの追加、ロールの割り当てができるほか、SSO の構成も行うことができます。 [Microsoft 365 ウィザードの詳細を確認します。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### TechSafe Entra ID SSO 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、TechSafe Entra ID SSO に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと TechSafe Entra ID SSO の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+TechSafe Entra ID SSO に対して Microsoft Entra SSO を構成してテストするには、次の手順を実行します:
+
+1. **Microsoft Entra SSO を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **TechSafe Entra ID SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **TechSafe Entra ID SSO テスト ユーザーの作成 - TechSafe Entra** ID SSO で B.Simon に対応する新しいユーザーを作成し、Microsoft Entra ID ユーザーにリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO を構成する
+
+以下の手順に従って Microsoft Entra 管理センターで Microsoft Entra SSO を有効にします。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**TechSafe Entra ID SSO**&gt;**シングルサインオン**にアクセスします。
+3. [ **シングル サインオン方法の選択** ] ページで、[SAML] を選択 **します**。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成を編集する方法を示すスクリーンショット。]
+5. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    ある。 [ **識別子 (エンティティ ID)]** テキスト ボックスに、URL を入力します。 `https://portal.techsafe.nz/saml2/sso`
+
+    b。 [ **応答 URL** ] テキスト ボックスに、URL を入力します。 `https://portal.techsafe.nz/saml/module.php/saml/sp/saml2-acs.php/techsafe-sp`
+
+    c. [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://portal.techsafe.nz`
+
+    d. [ **ログアウト URL** ] テキスト ボックスに、URL を入力します。 `https://portal.techsafe.nz/logout.php`
+6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **フェデレーション メタデータ XML** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: [証明書のダウンロード] リンクを示すスクリーンショット。]
+7. [ **TechSafe Entra ID SSO のセットアップ** ] セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL をコピーするスクリーンショット。]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### TechSafe Entra ID SSO を構成する
+
+**TechSafe Entra ID SSO** 側でシングル サインオンを構成するには、ダウンロードした**フェデレーション メタデータ XML** と、Microsoft Entra 管理センターからコピーした適切な URL を [TechSafe Entra ID SSO サポート チーム](mailto:support@capellaconsulting.co.nz)に送信する必要があります。 サポート チームはこれを設定して、SAML SSO 接続が両方の側で正しく設定されるようにします。
+
+#### TechSafe Entra ID SSO テスト ユーザーを作成する
+
+このセクションでは、TechSafe Entra ID SSO で B.Simon というユーザーを作成します。 [TechSafe Entra ID SSO サポート チーム](mailto:support@capellaconsulting.co.nz)と協力して、TechSafe Entra ID SSO プラットフォームにユーザーを追加してください。 シングル サインオンを使用する前に、ユーザーを作成し、有効化する必要があります。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- Microsoft Entra 管理センターで [ **このアプリケーションをテスト** する] を選択します。 このオプションは、ログイン フローを開始できる TechSafe Entra ID SSO サインオン URL にリダイレクトされます。
+- TechSafe Entra ID SSO のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用することができます。 マイ アプリで TechSafe Entra ID SSO タイルを選択すると、このオプションは TechSafe Entra ID SSO サインオン URL にリダイレクトされます。 マイ アプリの詳細については、「マイ アプリの [概要」を](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/templafy-openid-connect-provisioning-tutorial"} -->
+## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy OpenID Connect を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-openid-connect-provisioning-tutorial
+- Summary: ユーザー アカウントを Templafy OpenID Connect に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
+
+この記事の目的は、Templafy OpenID Connect で実行する手順と、Templafy OpenID Connect に対してユーザーやグループを自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成するMicrosoft Entra IDを示することです。
+
+注
+
+この記事では、Microsoft Entra ユーザー プロビジョニング サービスの上に構築されたコネクタについて説明します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
+
+### サポートされている機能
+
+- Templafy OpenID Connect でユーザーを作成します。
+- アクセスが不要になったら、Templafy OpenID Connect のユーザーを削除します。
+- Microsoft Entra IDと Templafy OpenID Connect の間でユーザー属性の同期を維持します。
+- Templafy OpenID Connect でグループとグループ メンバーシップをプロビジョニングします。
+- 有効期間が長いベアラー トークン認証がサポートされています。
+
+### 前提条件
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- - アクティブなサブスクリプションを持つMicrosoft Entraユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。 - 次のいずれかのロール: - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) - [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。.
+- [テンプレフィーのテナント](https://www.templafy.com/pricing/)。
+- 管理者アクセス許可がある Templafy のユーザー アカウント。
+
+### 手順 1: プロビジョニングの配置を計画する
+
+1. [プロビジョニング サービスのしくみについて説明](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)します。
+2. [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定しまする。
+3. Microsoft Entra IDとTemplafy OpenID Connectの間でどのデータをマップするかを決定します。
+
+### 手順 1: Templafy OpenID Connect にユーザーを割り当てる
+
+Microsoft Entra IDでは、*assignments* という概念を使用して、選択したアプリへのアクセスを受け取るユーザーを決定します。 自動ユーザー プロビジョニングのコンテキストでは、Microsoft Entra IDのアプリケーションに割り当てられているユーザーやグループのみが同期されます。
+
+自動ユーザー プロビジョニングを構成して有効にする前に、Templafy OpenID Connect へのアクセスが必要なMicrosoft Entra ID内のユーザーやグループを決定する必要があります。 決定したら、「エンタープライズ アプリにユーザーまたはグループを割り当てる」の手順に従って、これらのユーザーやグループを Templafy OpenID Connect [に割り当てることができます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)。
+
+#### ユーザーを Templafy OpenID Connect に割り当てる際の重要なヒント
+
+- 1 人のMicrosoft Entra ユーザーを Templafy OpenID Connect に割り当てて、自動ユーザー プロビジョニング構成をテストすることをお勧めします。 さらに多くのユーザーやグループは、後で割り当てることができます。
+- Templafy OpenID Connect にユーザーを割り当てるときは、割り当てダイアログでアプリケーション固有の有効なロール (使用可能な場合) を選択する必要があります。 **既定のアクセス** ロールを持つユーザーは、プロビジョニングから除外されます。
+
+### 手順 2: Microsoft Entra IDでのプロビジョニングをサポートするように Templafy OpenID Connect を構成する
+
+Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy OpenID Connect を構成する前に、Templafy OpenID Connect で SCIM プロビジョニングを有効にする必要があります。
+
+1. Templafy 管理コンソールにサインインします。 [ **管理]** を選択します。
+
+    [Image: Templafy 管理コンソールのスクリーンショット。]
+2. [ **認証方法] を選択します**。
+
+    [Image: [認証方法] オプションが強調表示されている Templafy 管理セクションのスクリーンショット。]
+3. **SCIM Api キー**の値をコピーします。 この値は、Templafy OpenID Connect アプリケーションの [プロビジョニング] タブの **[シークレット トークン** ] フィールドに入力されます。
+
+    [Image: S C I M A P I キーのスクリーンショット。]
+
+### 手順 3: ギャラリーから Templafy OpenID Connect を追加する
+
+Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy OpenID Connect を構成するには、Microsoft Entra アプリケーション ギャラリーからマネージド SaaS アプリケーションの一覧に Templafy OpenID Connect を追加する必要があります。
+
+**Microsoft Entra アプリケーション ギャラリーから Templafy OpenID Connect を追加するには、次の手順を実行します:**
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**New application** に移動します。
+3. **[ギャラリーから追加**] セクションに「**Templafy OpenID Connect**」と入力し、検索ボックスで **Templafy OpenID Connect** を選択します。
+4. 結果パネルから **Templafy OpenID Connect** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+    [Image: 結果一覧の Templafy OpenID Connect のスクリーンショット。]
+
+### 手順 4: Templafy OpenID Connect への自動ユーザー プロビジョニングを構成する
+
+このセクションでは、Microsoft Entra IDのユーザーやグループの割り当てに基づいて Templafy OpenID Connect でユーザーやグループを作成、更新、無効化するように Microsoft Entra プロビジョニング サービスを構成する手順について説明します。
+
+ヒント
+
+Templafy のシングル サインオンに関する記事で説明されている手順に従って、Templafy に対して OpenID 接続ベース [のシングル サインオンを有効に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-tutorial)することもできます。 シングル サインオンは自動ユーザー プロビジョニングとは別に構成できますが、これらの 2 つの機能は相補的な関係にあります。
+
+#### Microsoft Entra ID で Templafy OpenID Connect の自動ユーザー プロビジョニングを構成する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. Entra IDEnterprise apps を開く
+
+    [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
+3. アプリケーションの一覧で **Templafy OpenID Connect** を選択します。
+
+    [Image: アプリケーションの一覧の Templafy OpenID Connect リンクのスクリーンショット。]
+4. [プロビジョニング] タブ **を** 選択します。
+
+    [Image: [プロビジョニング] オプションが強調表示されている [管理] オプションのスクリーンショット。]
+5. [ **+ 新しい構成**] を選択します。
+
+    [Image: [新しい構成] のスクリーンショット。]
+6. [**管理者資格情報**] セクションで、[`https://scim.templafy.com/scim`] に「」と入力します。 先ほど取得した **SCIM API キー** の値を **シークレット トークン**に入力します。 [**Test Connection** を選択して、Microsoft Entra IDが Templafy に接続できることを確認します。 接続できない場合は、使用中の Templafy アカウントに管理者アクセス許可があることを確認してから、もう一度試します。
+
+    [Image: プロビジョニング テスト接続のスクリーンショット。]
+7. [ **作成]** を選択して構成を作成します。
+8. [**概要**] ページで **[プロパティ**] を選択します。
+9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫通知を受信する電子メールを提供します。 **誤削除防止を**有効にします。 **[適用]** を選択して変更を保存します。
+
+    [Image: プロビジョニングプロパティのスクリーンショット。]
+10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
+11. **Attribute Mapping** セクションで、Microsoft Entra IDから Templafy OpenID Connect に同期されるユーザー属性を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で Templafy OpenID Connect のユーザー アカウントとの照合に使用されます。 [ **保存** ] ボタンを選択して変更をコミットします。
+
+    | 属性 | タイプ | フィルター処理のサポート |
+    | --- | --- | --- |
+    | ユーザー名 | 糸 | ✓ |
+    | 活動中 | ブール値 |  |
+    | displayName | 糸 |  |
+    | タイトル | 糸 |  |
+    | 優先言語 | 糸 |  |
+    | name.givenName | 糸 |  |
+    | name.familyName | 糸 |  |
+    | phoneNumbers[タイプが "職場" の場合].値 | 糸 |  |
+    | 電話番号[タイプ eq "携帯"].値 | 糸 |  |
+    | phoneNumbers[type eq "ファックス"].value | 糸 |  |
+    | externalId | 糸 |  |
+    | アドレス[タイプ eq "職場"].ローカリティ | 糸 |  |
+    | addresses[タイプ eq "work"].郵便番号 | 糸 |  |
+    | アドレス[タイプが"仕事"に等しい].地域 | 糸 |  |
+    | アドレス[タイプ eq "作業"].ストリートアドレス | 糸 |  |
+    | アドレス[タイプ Eq "仕事"].国 | 糸 |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department | 糸 |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:organization | 糸 |  |
+
+    注
+
+    このアプリケーションでは、スキーマ検出機能が有効になっています。
+12. **[グループ]** を選びます。
+13. **Attribute Mapping** セクションで、Microsoft Entra IDから Templafy OpenID Connect に同期されるグループ属性を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で Templafy OpenID Connect のグループとの照合に使用されます。 [ **保存** ] ボタンを選択して変更をコミットします。
+
+    | 属性 | タイプ | フィルター処理のサポート |
+    | --- | --- | --- |
+    | displayName | 糸 | ✓ |
+    | members | リファレンス |  |
+    | externalId | 糸 |  |
+
+    注
+
+    このアプリケーションでは、スキーマ検出機能が有効になっています。
+14. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
+15. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
+16. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
+
+### 手順 5: デプロイを監視する
+
+プロビジョニングを構成したら、次のリソースを使用してデプロイを監視します。
+
+1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
+2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの近さを確認します
+3. プロビジョニング構成が異常な状態になったと考えられる場合、アプリケーションは検疫されます。 検疫状態の詳細については、 [アプリケーションプロビジョニングの検疫状態](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status) に関する記事を参照してください。
+
+### 変更履歴
+
+- 2023 年 5 月 4 日 - **スキーマ検出**のサポートが追加されました。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/templafy-saml-2-provisioning-tutorial"} -->
+## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy SAML2 を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-saml-2-provisioning-tutorial
+- Summary: ユーザー アカウントを Templafy SAML2 に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
+
+この記事の目的は、Templafy SAML2 で実行する手順と、Templafy SAML2 に対してユーザーやグループを自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成するMicrosoft Entra IDを示することです。
+
+注
+
+この記事では、Microsoft Entra ユーザー プロビジョニング サービスの上に構築されたコネクタについて説明します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
+
+### サポートされている機能
+
+- Templafy SAML2 でユーザーを作成します。
+- アクセスが不要になった Templafy SAML2 のユーザーを削除します。
+- Microsoft Entra IDと Templafy SAML2 の間でユーザー属性の同期を維持します。
+- Templafy SAML2 でグループとグループ メンバーシップをプロビジョニングします。
+- 有効期間が長いベアラー トークン認証がサポートされています。
+
+### 前提条件
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- - アクティブなサブスクリプションを持つMicrosoft Entraユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。 - 次のいずれかのロール: - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) - [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。.
+- [Templafy のテナント](https://www.templafy.com/pricing/)。
+- 管理者アクセス許可がある Templafy のユーザー アカウント。
+
+### 手順 1: プロビジョニングの配置を計画する
+
+1. [プロビジョニング サービスのしくみについて説明](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)します。
+2. [プロビジョニングのスコープ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)に含めるユーザーを決定しまする。
+3. Microsoft Entra IDとTemplafy SAML2の間で[どのデータをマッピングするかを決定します。](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)
+
+### Templafy SAML2 へのユーザーの割り当て
+
+Microsoft Entra IDでは、*assignments* という概念を使用して、選択したアプリへのアクセスを受け取るユーザーを決定します。 自動ユーザー プロビジョニングのコンテキストでは、Microsoft Entra IDのアプリケーションに割り当てられているユーザーやグループのみが同期されます。
+
+自動ユーザー プロビジョニングを構成して有効にする前に、Templafy SAML2 へのアクセスが必要Microsoft Entra IDユーザーまたはグループを決定する必要があります。 決定したら、「エンタープライズ アプリにユーザーまたはグループを割り当てる」の手順に従って、これらのユーザーやグループを Templafy SAML2 [に割り当てることができます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal)。
+
+### ユーザーを Templafy SAML2 に割り当てる際の重要なヒント
+
+- 1 人のMicrosoft Entra ユーザーを Templafy SAML2 に割り当てて、自動ユーザー プロビジョニング構成をテストすることをお勧めします。 さらに多くのユーザーやグループは、後で割り当てることができます。
+- Templafy SAML2 にユーザーを割り当てるときは、割り当てダイアログでアプリケーション固有の有効なロール (使用可能な場合) を選択する必要があります。 **既定のアクセス** ロールを持つユーザーは、プロビジョニングから除外されます。
+
+### 手順 2: Microsoft Entra IDでのプロビジョニングをサポートするように Templafy SAML2 を構成する
+
+Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy SAML2 を構成する前に、Templafy SAML2 で SCIM プロビジョニングを有効にする必要があります。
+
+1. Templafy 管理コンソールにサインインします。 [ **管理]** を選択します。
+
+    [Image: Templafy 管理コンソールのスクリーンショット。]
+2. [ **認証方法] を選択します**。
+
+    [Image: [認証方法] オプションが強調表示されている Templafy 管理セクションのスクリーンショット。]
+3. **SCIM Api キー**の値をコピーします。 この値は、Templafy SAML2 アプリケーションの [プロビジョニング] タブの [ **シークレット トークン** ] フィールドに入力されます。
+
+    [Image: S C I M A P I キーのスクリーンショット。]
+
+### 手順 3: ギャラリーから Templafy SAML2 を追加する
+
+Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Templafy SAML2 を構成するには、Microsoft Entra アプリケーション ギャラリーからマネージド SaaS アプリケーションの一覧に Templafy SAML2 を追加する必要があります。
+
+**Microsoft Entra アプリケーション ギャラリーから Templafy SAML2 を追加するには、次の手順を実行します:**
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**New application** に移動します。
+3. **[ギャラリーからの追加**] セクションで、「**Templafy SAML2**」と入力し、検索ボックスで **Templafy SAML2** を選択します。
+4. 結果パネルから **Templafy SAML2** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+    [Image: 結果一覧の Templafy SAML2 のスクリーンショット。]
+
+### 手順 4: Templafy SAML2 への自動ユーザー プロビジョニングを構成する
+
+このセクションでは、Microsoft Entra IDのユーザーまたはグループの割り当てに基づいて Templafy SAML2 でユーザーやグループを作成、更新、無効化するようにMicrosoft Entra プロビジョニング サービスを構成する手順について説明します。
+
+ヒント
+
+Templafy のシングル サインオンに関する記事で説明されている手順に従って、Templafy に対して SAML ベース [のシングル サインオンを有効に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-tutorial)することもできます。 シングル サインオンは自動ユーザー プロビジョニングとは別に構成できますが、これらの 2 つの機能は相補的な関係にあります。
+
+#### Microsoft Entra ID で Templafy SAML2 の自動ユーザー プロビジョニングを構成する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. Entra IDEnterprise apps を開く
+
+    [Image: [エンタープライズ アプリケーション] ブレードのスクリーンショット。]
+3. アプリケーションの一覧で **Templafy SAML2** を選択します。
+
+    [Image: アプリケーションの一覧の Templafy SAML2 リンクのスクリーンショット。]
+4. [プロビジョニング] タブ **を** 選択します。
+
+    [Image: [プロビジョニング] オプションが強調表示されている [管理] オプションのスクリーンショット。]
+5. [ **+ 新しい構成**] を選択します。
+
+    [Image: [新しい構成] のスクリーンショット。]
+6. [**管理者資格情報**] セクションで、[`https://scim.templafy.com/scim`] に「」と入力します。 先ほど取得した **SCIM API キー** の値を **シークレット トークン**に入力します。 [**Test Connection** を選択して、Microsoft Entra IDが Templafy に接続できることを確認します。 接続できない場合は、使用中の Templafy アカウントに管理者アクセス許可があることを確認してから、もう一度試します。
+
+    [Image: プロビジョニング テスト接続のスクリーンショット。]
+7. [ **作成]** を選択して構成を作成します。
+8. [**概要**] ページで **[プロパティ**] を選択します。
+9. **[編集**] アイコンを選択してプロパティを編集します。 通知メールを有効にし、検疫通知を受信する電子メールを提供します。 **誤削除防止を**有効にします。 **[適用]** を選択して変更を保存します。
+
+    [Image: プロビジョニングプロパティのスクリーンショット。]
+10. 左側のパネルで **[属性マッピング** ] を選択し、ユーザーを選択 **します**。
+11. **Attribute Mappings** セクションで、Microsoft Entra IDから Templafy SAML2 に同期されるユーザー属性を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で Templafy SAML2 のユーザー アカウントとの照合に使用されます。 [ **保存** ] ボタンを選択して変更をコミットします。
+
+    | 属性 | タイプ | フィルター処理のサポート |
+    | --- | --- | --- |
+    | ユーザー名 | 糸 | ✓ |
+    | 活動中 | ブール値 |  |
+    | displayName | 糸 |  |
+    | タイトル | 糸 |  |
+    | 優先言語 | 糸 |  |
+    | name.givenName | 糸 |  |
+    | name.familyName | 糸 |  |
+    | phoneNumbers[タイプが "職場" の場合].値 | 糸 |  |
+    | 電話番号[タイプ eq "携帯"].値 | 糸 |  |
+    | phoneNumbers[type eq "ファックス"].value | 糸 |  |
+    | externalId | 糸 |  |
+    | アドレス[タイプ eq "職場"].ローカリティ | 糸 |  |
+    | addresses[タイプ eq "work"].郵便番号 | 糸 |  |
+    | アドレス[タイプが"仕事"に等しい].地域 | 糸 |  |
+    | アドレス[タイプ eq "作業"].ストリートアドレス | 糸 |  |
+    | アドレス[タイプ Eq "仕事"].国 | 糸 |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department | 糸 |  |
+    | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:organization | 糸 |  |
+
+    注
+
+    このアプリケーションでは、スキーマ検出機能が有効になっています。
+12. **[グループ]** を選びます。
+13. **Attribute Mappings** セクションで、Microsoft Entra IDから Templafy SAML2 に同期されるグループ属性を確認します。 **[照合**プロパティ] として選択されている属性は、更新操作で Templafy SAML2 のグループとの照合に使用されます。 [ **保存** ] ボタンを選択して変更をコミットします。
+
+    | 属性 | タイプ | フィルター処理のサポート |
+    | --- | --- | --- |
+    | displayName | 糸 | ✓ |
+    | members | リファレンス |  |
+    | externalId | 糸 |  |
+
+    注
+
+    このアプリケーションでは、スキーマ検出機能が有効になっています。
+14. スコープ フィルターを構成するには、スコープ フィルターに関する記事に記載されている手順 [を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)参照してください。
+15. [オンデマンド プロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand)使用して、少数のユーザーとの同期を検証してから、組織内でより広範にデプロイします。
+16. プロビジョニングの準備ができたら、[**概要**] ページから [**プロビジョニングの開始**] を選択します。
+
+### 手順 5: デプロイを監視する
+
+プロビジョニングを構成したら、次のリソースを使用してデプロイを監視します。
+
+1. [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)使用して、どのユーザーが正常にプロビジョニングされたか、または正常にプロビジョニングされなかったかを判断する
+2. [進行状況バー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user)を確認して、プロビジョニング サイクルの状態と完了までの近さを確認します
+3. プロビジョニング構成が異常な状態になったと考えられる場合、アプリケーションは検疫されます。 検疫状態の詳細については、 [アプリケーションプロビジョニングの検疫状態](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status) に関する記事を参照してください。
+
+### 変更履歴
+
+- 2023 年 5 月 4 日 - **スキーマ検出**のサポートが追加されました。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/templafy-tutorial"} -->
+## Microsoft Entra ID で Templafy SAML2 for Single sign-on を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-tutorial
+- Summary: Microsoft Entra ID と Templafy SAML2 間にシングル サインオンを構成する方法についてご確認ください。
+
+この記事では、Templafy SAML2 と Microsoft Entra ID を統合する方法について説明します。 Templafy SAML2 を Microsoft Entra ID と統合すると、次のことができます:
+
+- Templafy SAML2 にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使用して Templafy SAML2 に自動的にサインインできるように設定できます。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Templafy SAML2 でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Templafy SAML2 では、**SP** Initiated SSO がサポートされます。
+- Templafy SAML2 では、**Just-In-Time** ユーザー プロビジョニングがサポートされます。
+- Templafy SAML2 では、[自動化されたユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-saml-2-provisioning-tutorial)がサポートされます。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### ギャラリーから Templafy SAML2 を追加する
+
+Microsoft Entra ID への Templafy SAML2 の統合を構成するには、ギャラリーからマネージド SaaS アプリのリストに Templafy SAML2 を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Templafy SAML2**」と入力します。
+4. 結果パネルから **Templafy SAML2** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Templafy SAML2 用に Microsoft Entra SSO を構成してテストする
+
+**B.Simon** というテスト ユーザーを使用して、Templafy SAML2 に対する Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと Templafy SAML2 の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Templafy SAML2 に対して Microsoft Entra SSO を構成してテストするには、次の手順を行います。
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Templafy SAML2 の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Templafy SAML2 テスト ユーザーの作成 - Templafy SAML2** で B.Simon に対応するユーザーを作成し、Microsoft Entra の B.Simon にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Templafy SAML2**&gt;**シングルサインオン**に移動します。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    [ **サインオン URL** ] テキスト ボックスに、次のパターンを使用して URL を入力します。 `https://<CLIENT_SUBDOMAIN>.templafy.com`
+
+    注
+
+    これは実際の値ではありません。 実際の Sign-On URL で値を更新します。 この値を取得するには、[Templafy SAML2 クライアント サポート チーム](mailto:support@templafy.com)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+6. Templafy SAML2 アプリケーションは、特定の形式の SAML アサーションを使用するため、カスタム属性のマッピングを SAML トークンの属性の構成に追加する必要があります。 次のスクリーンショットは、既定の属性の一覧を示しています。
+
+    [Image: 画像]
+7. その他に、Templafy SAML2 アプリケーションでは、いくつかの属性が SAML 応答で返されることが想定されています。それらの属性を次に示します。 これらの属性も事前に設定されていますが、要件に従って確認できます。
+
+    | 名前 | ソース属性 | Namespace |
+    | --- | --- | --- |
+    | givenname | ユーザー.ファーストネーム | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 名字 | ユーザーの名字 | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | メールアドレス | ユーザーのメールアドレス | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 住所 | ユーザーの住所 | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 都市 | ユーザーの都市 | `http://schemas.templafy.com/2016/06/identity/claims` |
+    | 郵便番号 | ユーザー.郵便番号 | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 州または省 | ユーザーの状態 | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 国 | ユーザーの国 | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | 職種 | ユーザー.職名 | `http://schemas.templafy.com/2016/06/identity/claims` |
+    | 部署 | ユーザーの部署 | `http://schemas.templafy.com/2016/06/identity/claims` |
+    | 電話番号 | ユーザー.電話番号 | `http://schemas.templafy.com/2016/06/identity/claims` |
+    | ファクシミリ番号 | 利用者.ファクシミリ電話番号 | `http://schemas.templafy.com/2016/06/identity/claims` |
+    | UPN | ユーザー.ユーザープリンシパルネーム | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    | ネームアイデンティファイア | ユーザーのメールアドレス | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
+    |  |  |  |
+8. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Templafy SAML2 の SSO の構成
+
+**Templafy SAML2** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL** を [Templafy SAML2 サポート チーム](mailto:support@templafy.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### Templafy SAML2 のテスト ユーザーの作成
+
+このセクションでは、B.Simon というユーザーを Templafy SAML2 に作成します。 Templafy SAML2 では、Just-In-Time ユーザー プロビジョニングがサポートされており、既定で有効になっています。 このセクションにはアクション項目はありません。 Templafy SAML2 にユーザーがまだ存在していない場合は、認証後に新しく作成されます。
+
+Templafy SAML2 では、自動ユーザー プロビジョニングもサポートされます。自動ユーザー プロビジョニングの構成方法について詳しくは、[こちら](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/templafy-saml-2-provisioning-tutorial)をご覧ください。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Templafy SAML2 サインオン URL にリダイレクトされます。
+- Templafy SAML2 のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [Templafy SAML2] タイルを選択すると、このオプションは Templafy SAML2 のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/tencent-cloud-idaas-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に TencentCloud IDaaS を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tencent-cloud-idaas-tutorial
+- Summary: Microsoft Entra ID と TencentCloud IDaaS の間でシングル サインオンを構成する方法について説明します。
+
+この記事では、TencentCloud IDaaS と Microsoft Entra ID を統合する方法について説明します。 Tencent Cloud IDaaS は、ID 認証とデータ管理サービスを企業に提供することに専念しています。 TencentCloud IDaaS と Microsoft Entra ID を統合すると、次のことができます。
+
+- TencentCloud IDaaS にアクセスできるユーザーを Microsoft Entra ID で制御できます。
+- ユーザーが自分の Microsoft Entra アカウントを使用して TencentCloud IDaaS に自動的にサインインするように設定できます。
+- 1 つの中央の場所でアカウントを管理します。
+
+テスト環境で TencentCloud IDaaS 向けの Microsoft Entra のシングル サインオンを構成してテストします。 TencentCloud IDaaS では、**SP** Initiated と **IDP** Initiated の両方のシングル サインオンと **Just In Time** ユーザー プロビジョニングをサポートしています。
+
+### [前提条件]
+
+Microsoft Entra ID と TencentCloud IDaaS を統合するには、次のものが必要です。
+
+- Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール: [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)、[クラウドアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)、または [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+- Microsoft Entra サブスクリプション。 サブスクリプションがない場合は、[無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
+- シングル サインオン (SSO) が有効な TencentCloud IDaaS のサブスクリプション。
+
+### アプリケーションを追加してテスト ユーザーを割り当てる
+
+シングル サインオンの構成プロセスを開始する前に、Microsoft Entra ギャラリーから TencentCloud IDaaS アプリケーションを追加する必要があります。 アプリケーションに割り当ててシングル サインオン構成をテストするには、テスト ユーザー アカウントが必要です。
+
+#### Microsoft Entra ギャラリーから TencentCloud IDaaS を追加する
+
+Microsoft Entra アプリケーション ギャラリーから TencentCloud IDaaS を追加して、TencentCloud IDaaS でシングル サインオンを構成します。 ギャラリーからアプリケーションを追加する方法の詳細については、「 [クイック スタート: ギャラリーからアプリケーションを追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal)。
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+[作成とユーザー アカウントの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users)に関する記事のガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加し、ユーザー/グループをアプリに追加し、ロールを割り当てることができます。 このウィザードでは、シングル サインオン構成ウィンドウへのリンクも提供されます。 [Microsoft 365 ウィザードの詳細を確認してください](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。.
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra のシングル サインオンを有効にするには、次の手順を実行します。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**企業向けアプリケーション**&gt;**TencentCloud IDaaS**&gt;**シングルサインオン**にブラウズします。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: のスクリーンショットは、基本的な SAML 構成を編集する方法を示しています。]
+5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    ある。 **[識別子]** ボックスに、`yufuid.com/<appInstanceId>` の形式で値を入力します。
+
+    b。 [ **応答 URL** ] ボックスに、次のパターンを使用して URL を入力します。 `https://<tenantUrl>/cidp/saml2/<appInstanceId>`
+6. **SP** Initiated SSO を構成する場合は、次の手順を実行します。
+
+    [ **サインオン URL** ] ボックスに、次のパターンを使用して URL を入力します。 `https://<tenantUrl>/sso/<tenantId>/<appInstanceId>`
+
+    注
+
+    これらの値は実際の値ではありません。 実際の識別子、応答 URL、サインオン URL でこれらの値を更新します。 これらの値を取得するには、[TencentCloud IDaaS クライアント サポート チーム](mailto:empdept@tencent.com)に問い合わせてください。 **[基本的な SAML 構成]** セクションに示されているパターンを参照することもできます。
+7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
+
+### TencentCloud IDaaS SSO の構成
+
+**TencentCloud IDaaS SSO** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL** を [TencentCloud IDaaS SSO サポート チーム](mailto:empdept@tencent.com)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### TencentCloud IDaaS テスト ユーザーの作成
+
+このセクションでは、B. Simon というユーザーを TencentCloud IDaaS に作成します。 TencentCloud IDaaS では、Just-In-Time ユーザー プロビジョニングがサポートされています。これは既定で有効になっています。 このセクションにはアクション項目はありません。 TencentCloud IDaaS にユーザーがまだ存在していない場合は、認証後に新規作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+##### SP 開始:
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる TencentCloud IDaaS サインオン URL にリダイレクトされます。
+- TencentCloud IDaaS のサインオン URL に直接移動し、そこからログイン フローを開始します。
+
+##### IDP 起動しました。
+
+- [ **このアプリケーションをテスト**する] を選択すると、SSO を設定した TencentCloud IDaaS に自動的にサインインします。
+
+Microsoft マイ アプリを使用して、任意のモードでアプリケーションをテストすることもできます。 マイ アプリで [TencentCloud IDaaS] タイルを選択すると、SP モードで構成されている場合は、ログイン フローを開始するためのアプリケーション サインオン ページにリダイレクトされます。IDP モードで構成されている場合は、SSO を設定した TencentCloud IDaaS に自動的にサインインされます。 詳細については、「 [Microsoft Entra My Apps](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/tendium-tutorial"} -->
+## Microsoft Entra ID で Tendium for Single sign-on を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tendium-tutorial
+- Summary: Microsoft Entra ID と Tendium の間のシングル サインオンを構成する方法について説明します。
+
+この記事では、Tendium と Microsoft Entra ID を統合する方法について説明します。 Tendium を Microsoft Entra ID と統合すると、次のことが可能になります。
+
+- Tendium にアクセスできるユーザーを Microsoft Entra ID で制御する。
+- ユーザーが自分の Microsoft Entra アカウントを使用して Tendium に自動的にサインインできるようにする。
+- 1 つの中央の場所でアカウントを管理します。
+
+### [前提条件]
+
+開始するには、次のものが必要です。
+
+- Microsoft Entra サブスクリプション。 サブスクリプションがない場合は、[無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)を取得できます。
+- Tendium でのシングル サインオン (SSO) が有効なサブスクリプション。
+- クラウド アプリケーション管理者と共に、アプリケーション管理者も、Microsoft Entra ID でアプリケーションを追加または管理することができます。 詳細については、[Azure の組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)に関するページを参照してください。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Tendium では、**SP** Initiated SSO がサポートされます。
+- Tendium では、**Just-In-Time** ユーザー プロビジョニングがサポートされます。
+
+注
+
+このアプリケーションの識別子は固定文字列値であるため、1 つのテナントで構成できるインスタンスは 1 つだけです。
+
+### ギャラリーから Tendium を追加する
+
+Microsoft Entra ID への Tendium の統合を構成するには、ギャラリーからマネージド SaaS アプリの一覧に Tendium を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する]** セクションで、検索ボックスに「**Tendium**」と入力します。
+4. 結果パネルから **[Tendium]** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細をご覧ください。](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)
+
+### Tendium に対する Microsoft Entra SSO を構成およびテストする
+
+**B.Simon** という名前のテスト ユーザーを使用して、Tendium で Microsoft Entra SSO を構成してテストします。 SSO が機能するためには、Microsoft Entra ユーザーと、Tendium での関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Tendium 用の Microsoft Entra SSO を構成してテストするには、次の手順を実行します。
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - B.Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - B.Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Tendium の SSO の構成**- アプリケーション側でシングル サインオン設定を構成します。
+    1. **Tendium テストユーザーの作成** - Tendium において、B.Simon と同等であるユーザーを作成し、それを Microsoft Entra のユーザー表現にリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;**エンタープライズ アプリ**&gt;**Tendium**&gt;**シングル サインオン**にアクセスします。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
+
+    [Image: 基本的な SAML 構成を編集するためのスクリーンショットが表示されます。]
+5. **[基本的な SAML 構成]** セクションで、次の手順を実行します。
+
+    a. [ **識別子** ] テキスト ボックスに、値を入力します。 `urn:amazon:cognito:sp:eu-west-1_bIV0Yblnt`
+
+    b。 [ **応答 URL** ] テキスト ボックスに、URL を入力します。 `https://auth-prod.app.tendium.com/saml2/idpresponse`
+
+    c. [ **サインオン URL** ] テキスト ボックスに、URL を入力します。 `https://app.tendium.com/auth/sign-in`
+6. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、[コピー] ボタンを選択して **アプリのフェデレーション メタデータ URL を** コピーし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンクを示すスクリーンショット。]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Tendium SSO の構成
+
+**Tendium** 側でシングル サインオンを構成するには、**アプリのフェデレーション メタデータ URL** を [Tendium サポート チーム](mailto:tech-partners@tendium.com)に送信する必要があります。 サポート チームはこれを設定して、SAML SSO 接続が両方の側で正しく設定されるようにします。詳細については、[こちら](https://tendium.ai/contact/)で Tendium にお問い合わせください。
+
+#### Tendium のテスト ユーザーの作成
+
+このセクションでは、B.Simon というユーザーを Tendium に作成します。 Tendium では、Just-In-Time ユーザー プロビジョニングがサポートされています。これは既定で有効になっています。 このセクションにはアクション項目はありません。 Tendium にユーザーがまだ存在していない場合は、認証後に新規作成されます。
+
+### SSO のテスト
+
+このセクションでは、次のオプションを使用して Microsoft Entra のシングル サインオン構成をテストします。
+
+- [ **このアプリケーションをテスト**する] を選択すると、このオプションはログイン フローを開始できる Tendium のサインオン URL にリダイレクトされます。
+- Tendium のサインオン URL に直接移動し、そこからログイン フローを開始します。
+- Microsoft マイ アプリを使用できます。 マイ アプリで [Tendium] タイルを選択すると、このオプションは Tendium のサインオン URL にリダイレクトされます。 マイ アプリの詳細については、[マイ アプリの概要](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)に関するページを参照してください。
 <!-- /MSL-PAGE -->

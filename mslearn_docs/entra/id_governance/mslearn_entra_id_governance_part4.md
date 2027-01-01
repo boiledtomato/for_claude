@@ -1,7 +1,2335 @@
 # Microsoft Learn — Microsoft Entra / ID ガバナンス (PIM・アクセスレビュー等) (part 4)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 58
+Pages in this file: 56
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-powershell-migration"} -->
+## Azure リソースの PIM PowerShell 移行ガイダンス - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-powershell-migration
+- Summary: 次のドキュメントでは、Privileged Identity Management (PIM) PowerShell の移行に関するガイダンスを提供します。
+
+### 概要
+
+次の表では、新しい Azure PowerShell モジュールで新しい PowerShell コマンドレットを使用する方法に関するガイダンスを示します。
+
+### Azure PowerShell モジュールの新しいコマンドレット
+
+| 古い AzureADPreview cmd | 新しい Az cmd と同等 | 説明 |
+| --- | --- | --- |
+| Get-AzureADMSPrivilegedResource | [Get-AzResource](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azresource) | リソースを取得する |
+| Get-AzureADMSPrivilegedRoleDefinition | [Get-AzRoleDefinition](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azroledefinition) | ロール定義を取得する |
+| Get-AzureADMSPrivilegedRoleSetting | [Get-AzRoleManagementPolicy](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azrolemanagementpolicy) | リソース スコープの指定されたロール管理ポリシーを取得する |
+| Set-AzureADMSPrivilegedRoleSetting | [Update-AzRoleManagementPolicy](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/update-azrolemanagementpolicy) | ロール管理ポリシーに対して定義されたルールを更新する |
+| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleAssignmentScheduleRequest](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azroleassignmentschedulerequest) | 割り当て要求に使用されますロールの割り当てスケジュール要求を作成する |
+| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleEligibilityScheduleRequest](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azroleeligibilityschedulerequest) | 適格性要求に使用されますロール資格スケジュールのリクエストを作成する |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles"} -->
+## PIM で Azure リソース ロールをアクティブ化する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles
+- Summary: Microsoft Entra Privileged Identity Management (PIM) を使用して対象のAzure リソース ロールをアクティブ化し、Azureリソースを管理する方法について説明します。
+
+Microsoft Entra Privileged Identity Management (PIM) を使用して、Azure リソースの有資格ロール メンバーが将来の日付と時刻のアクティブ化をスケジュールできるようにします。 また、管理者が設定した最大値の範囲内で、特定のアクティブ化の期間を選択することもできます。
+
+この記事の対象者は、Privileged Identity Management で自分の Azure リソース ロールをアクティブ化する必要のあるメンバーです。
+
+Note
+
+エージェントとエージェント ID は、プレビュー段階で、対象となるAzureリソース ロールの割り当てを受け取ってアクティブ化できます。 このプレビュー機能を利用するには、**Microsoft 365 E7** のライセンス プランが必要です。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。 [エージェント プレビューの要件](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles#eligible-assignments-for-agents-preview)を参照してください。 アクティブ化については、[「エージェント ID API のアクティブ化 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=api#activate-an-agent-identity-with-azure-resource-manager-api-preview)を参照してください。
+
+Azure ロール割り当てをアクティブ化するために使用する方法を選択します。
+
+Important
+
+ロールがアクティブ化されると、そのロールのアクティブな割り当てが Microsoft Entra によって一時的に追加されます。 Microsoft Entra PIM は、アクティブな割り当てを数秒以内に作成します (ユーザーをロールに割り当てます)。 無効化 (手動またはアクティブ化時間の有効期限による) が発生した場合、Microsoft Entra PIM はアクティブな割り当てを同様に数秒以内に削除します。
+
+アプリケーションは、ユーザーが持つロールに基づいてアクセスを提供する場合があります。 状況によっては、ロールがユーザーに割り当てられたり削除されたりしたことがアプリケーション アクセスにすぐに反映されない場合があります。 ユーザーがロールを持っていないという事実をアプリケーションが以前にキャッシュした場合、ユーザーがアプリケーションに再度アクセスしようとすると、アクセスが提供されない可能性があります。 同様に、ユーザーがロールを持っているという事実をアプリケーションが以前にキャッシュした場合、ロールが非アクティブ化されても、ユーザーは引き続きアクセスできます。 特定の状況は、アプリケーションのアーキテクチャによって異なります。 一部のアプリケーションでは、サインアウトして再度サインインすると、アクセスの追加または削除に役立つ場合があります。
+
+::: zone pivot="entra-admin-center"
+
+### Microsoft Entra 管理センターでロールをアクティブ化する
+
+Azure リソース ロールをアクティブ化する必要がある場合は、Privileged Identity Management の **[自分のロール]** ナビゲーション オプションを使用してアクティブ化を要求できます。
+
+Note
+
+PIM は、Microsoft Entra ID および Azure リソース ロール向けに、Azure モバイル アプリ (iOS | Android) で利用可能になりました。 適格な割り当てを簡単にアクティブ化したり、有効期限が近づいている割り当ての更新を要求したり、保留中の要求の状態を確認したりできます。 [Azure モバイル アプリを使用してロールをアクティブ化する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app)
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**マイ ロール**を参照します。
+
+    [Image: アクティブ化できるロールを示す [自分のロール] ページのスクリーンショット。]
+3. **Azureリソース**を選択すると、対象となるAzure リソース ロールの一覧が表示されます。
+
+    [Image: [自分のロール] - Azure リソース ロール ページのスクリーンショット。]
+4. **Azure リソース ロール**の一覧で、アクティブ化するロールを見つけます。
+
+    [Image: Azure リソース ロール - マイ eligible roles の一覧のスクリーンショット。]
+5. **[アクティブ化] を**選択して [アクティブ化] ページを開きます。
+
+    [Image: スコープ、開始時刻、期間、理由を含む、開いている [アクティブ化] ウィンドウのスクリーンショット。]
+6. お使いのロールで多要素認証が必要な場合は、 **[続行する前に ID を確認してください]** をクリックします。 認証する必要があるのは、セッションごとに 1 回だけです。
+7. **[ID を確認]** を選択し、指示に従って追加のセキュリティ確認を提供します。
+
+    [Image: PIN コードなどのセキュリティ確認を行う画面のスクリーンショット。]
+8. 必要なリソースへのアクセスのみを要求することをお勧めします。 スコープを縮小して指定する場合。
+
+    1. **[範囲]** タブに移動します。
+    2. [ **スコープの選択** ] をクリックしてスコープを選択します。
+
+        [Image: [アクティブ化 - 課金閲覧者] ウィンドウの [スコープ] タブのスクリーンショット。[スコープの選択] ボタンと、[選択したリソース] の下に一覧表示されている管理グループが表示されています。これは、ユーザーがクリックしてアクティブ化要求のスコープを開始する場所を識別するのに役立ちます。]
+    3. 指定されたドロップダウンを使用して、検索の範囲を特定のリソースに設定します。
+    4. より狭いスコープのリソースは、アクティブ化前に **[選択したリソース]** に表示され、指定されたグリッドから選択する必要があります。 ドロップダウン選択では、縮小されたスコープは定義されません。
+
+        [Image: グリッドで管理グループが選択された状態で、アクティブ化のスコープを設定するプロセスを示すスクリーンショット。この画像は、アクティブ化に進む前に正しいリソースが選択されていることを確認する方法を示しています。]
+
+        Note
+
+        利用資格が管理グループ レベルの場合、ドロップダウンには直接のすべての子リソース (管理グループとサブスクリプション) が表示されます。 表示されたグリッドから管理グループまたはサブスクリプションを選択するか、適切な管理グループまたはサブスクリプションを選択して検索をさらに絞り込むことができます。
+
+        [Image: スコープを指定する [アクティブ化 - リソース フィルター] ウィンドウのスクリーンショット。]
+9. 必要に応じて、カスタムのアクティブ化開始時刻を指定します。 メンバーは、選択した時刻より後にアクティブになります。
+10. **[理由]** ボックスに、アクティブ化要求の理由を入力します。
+11. 省略可能: 管理者が対象 [ロールのポリシーで \[最小限の特権ロールのアクティブ化を許可](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) ] を有効にしている場合は、[ **ロール** ] タブを選択します。[ **ロール** ] ドロップダウンで、タスクに十分なアクセス許可を持つ、使用可能な低い特権ロールを選択します。
+
+    的確なロールのポリシーでは、ユーザーがより権限の低いロールを選択した場合を含め、承認、認証、正当性確認、アクティブ化の最大期間が規定されています。
+
+    [Image: [Microsoft Entra 管理センターアクティブ化] ウィンドウの [ロール] タブのスクリーンショット。ロールを手動で選択するための [ロール] ドロップダウンが表示されています。]
+12. 省略可能: Microsoft Security Copilotの推奨事項を要求するには、[**アクティブ化**] タブを選択し、[**理由**] ボックスでタスクの説明を確認します。 **Copilot はより低い特権のロールを推奨できます**を選択します。
+
+    このオプションでは、**最小特権ロールのアクティブ化を許可**を有効にし、テナント内のMicrosoft Security Copilotにアクセスできるようにする必要があります。 既定のSecurity Copilot ワークスペースは、Microsoft Entra統合で利用可能であり、それにアクセスできる必要があります。 推奨事項では、セキュリティ コンピューティング ユニット (SCU) が使用されます。 **[最小特権ロールのアクティブ化を許可する]** が有効になっている場合は、Copilotを使わずに手動でロールを選択できます。
+
+    [Image: [理由] ボックスが表示された [アクティブ化] タブのスクリーンショット。Copilotは、低い特権のロール ボタンを推奨できます。]
+
+    推奨されるロールと、実行するタスクへの適合性を確認します。 これを使用するには、[ **推奨されるロールに切り替える**] を選択します。 Copilotは、適格なロールの割り当てを作成したり、ユーザーに代わってロールをアクティブ化したりすることはありません。 対象となるロールのポリシー要件は引き続き適用されます。
+
+    [Image: [推奨されるロールに切り替える] ボタンと別の [アクティブ化] ボタンを使用したCopilotロールの推奨事項のスクリーンショット。]
+13. **アクティブ化**を選択します。
+
+    Note
+
+    アクティブ化するために [ロールに承認が必要](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow) な場合は、要求が承認待ちであることを通知する通知がブラウザーの右上隅に表示されます。
+
+::: zone-end
+
+::: zone pivot="azure-portal"
+
+### Azure ポータルでロールをアクティブ化する
+
+Privileged Identity Managementロールのアクティブ化は、Azure ポータル内の課金およびAccess Control (AD) 拡張機能に統合されます。 サブスクリプション (課金) と Access Control (AD) へのショートカットを使用すると、これらのブレードから直接 PIM ロールをアクティブ化できます。
+
+[サブスクリプション] ブレードで、水平方向のコマンド メニューの [対象となるサブスクリプションの表示] を選択して、対象、アクティブ、期限切れの割り当てを確認します。 そこから、同じウィンドウで適格な割り当てをアクティブ化できます。
+
+[Image: [サブスクリプション] ページの対象となるサブスクリプションの表示のスクリーンショット。]
+
+[Image: [Cost Management: Integration Service] ページの対象となるサブスクリプションの表示のスクリーンショット。]
+
+リソースのアクセス制御 (IAM) で、[アクセスの表示] を選択して、現在アクティブなロールと対象となるロールの割り当てを表示し、直接アクティブ化できるようになりました。
+
+[Image: [測定] ページの現在のロールの割り当てのスクリーンショット。]
+
+PIM 機能を異なるAzure ポータル ブレードに統合することで、この新機能を使用すると、サブスクリプションとリソースをより簡単に表示または編集するための一時的なアクセスを取得できます。
+
+::: zone-end
+
+::: zone pivot="entra-admin-center"
+
+### 要求の状態を表示する
+
+保留中のアクティブ化要求の状態を表示することができます。
+
+1. Microsoft Entra Privileged Identity Managementを開きます。
+2. **[個人の要求]** を選択して、Microsoft Entra ロールおよび Azure リソース ロール要求の一覧を表示します。
+
+    [Image: 保留中の要求が表示された Azure リソース ページの [自分の要求] のスクリーンショット。]
+3. 右にスクロールして [ **要求の状態]** 列を表示します。
+
+### 保留中の要求をキャンセルする
+
+承認が必要なロールのアクティブ化を必要としない場合は、いつでも保留中の要求を取り消すことができます。
+
+1. Microsoft Entra Privileged Identity Managementを開きます。
+2. **[My requests](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/個人の要求)** を選択します。
+3. キャンセルするロールについては、**キャンセル** リンクを選択します。
+
+    [キャンセル] を選択すると、要求は取り消されます。 ロールをもう一度アクティブ化するには、アクティブ化の新しい要求を送信する必要があります。
+
+    [Image: [キャンセル] アクションが強調表示されている [要求] リストのスクリーンショット。]
+
+::: zone-end
+
+::: zone pivot="my-access"
+
+### マイ アクセス ポータルで Azure リソース ロールの割り当てをアクティブ化する (プレビュー)
+
+[マイ アクセス ポータル](https://aka.ms/pim/roles)の **[マイ アクセス]** にある [**[ロール](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)**] を使用して、対象となるAzureリソース ロールの割り当てをアクティブ化します。
+
+My Access ポータルでの Azure リソース ロール割り当てのアクティブ化はプレビュー段階です。 アクティブ化では、既存の適格なロール割り当てを使用して、サインインしている ID に一時的なアクセス権を付与します。
+
+1. 対象となるロールの割り当てがあるテナントの [マイ アクセス ポータル](https://myaccess.microsoft.com) にサインインします。
+2. [**マイ アクセス**] で、[[**ロール**](https://aka.ms/pim/roles)] を選択し、[**Azure ロール**] を選択します。
+3. ロールの割り当てを見つけて、[ **アクティブ化**] を選択します。
+
+    [Image: 対象となるロールの割り当てとそのアクティブ化アクションを示す [マイ アクセス Azure ロール] のスクリーンショット。]
+4. ロールの割り当て、開始時刻、期間を確認します。 完了する必要があるタスクの説明を **[理由]** に入力します。
+
+    [Image: ロールの詳細、理由、カスタマイズ アクションを示す [ロールのアクティブ化] ダイアログのスクリーンショット。]
+5. 省略可能: 管理者が、対象となるロールのポリシーで [\[最小限の特権のロールのアクティブ化を許可\]](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) を有効にしている場合は、**[カスタマイズ]** を選択します。 [ **ロール** ] ドロップダウンから、タスクに対して十分なアクセス許可を持つ、使用可能な低い特権ロールを選択します。
+
+    的確なロールのポリシーでは、ユーザーがより権限の低いロールを選択した場合を含め、承認、認証、正当性確認、アクティブ化の最大期間が規定されています。
+
+    [Image: カスタマイズされた [ロールのアクティブ化] ダイアログのスクリーンショット。[ロール] ドロップダウンが開き、使用可能な代替ロールが表示されています。]
+6. 省略可能: Microsoft Security Copilot の推奨事項を要求するには、「ロールの推奨事項を取得する」の手順を実行してから、最後のアクティブ化手順に戻ってください。
+7. 選択したロール割り当てとロールのアクティブ化の詳細を確認し、対象ロールのポリシーで要求される要件を満たして、**アクティブ化** を選択し、ロール割り当てのアクティブ化要求を送信します。
+
+    承認が必要な場合は、ロールを使用する前に承認されるまで待機してください。
+
+### Microsoft Security Copilot でロールの推奨を取得する
+
+Microsoft Security Copilot は、アクティブ化の正当化理由に基づいて、利用可能な、より低い特権レベルの Azure リソース ロールを推奨できます。 対象となるロールの割り当てが作成されたり、ユーザーに代わってロールがアクティブ化されたりすることはありません。
+
+この手順には、**最小特権のロールのアクティブ化を許可する** が有効になっていることと、テナントで Microsoft Security Copilot にアクセスできることが必要です。 既定のSecurity Copilot ワークスペースは、Microsoft Entra統合で利用可能であり、それにアクセスできる必要があります。 推奨事項では、セキュリティ コンピューティング ユニット (SCU) が使用されます。 これらのワークスペースの要件が満たされていない場合、推奨事項コントロールは表示されません。 [ **最小特権ロールのアクティブ化を許可する** ] が有効になっている場合でも、ロールを手動で選択できます。
+
+1. [マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)で Azure リソース ロールのアクティブ化ダイアログを開き、タスクを説明する**理由**を入力します。
+2. **[最小特権ロールの提案]** で、**[提案]** を選択します。
+3. 推奨されるロールを確認します。 **[提案の適用]** を選択して使用するか、現在の選択を維持するには **[無視]** を選択します。
+
+    [Image: [提案の適用] アクションと [無視] アクションを含む仮想マシン ユーザー ログインを示すCopilot ロールの推奨事項のスクリーンショット。]
+
+    [Image: アクティブ化要求を送信する前に仮想マシン ユーザー ログインが選択されている [ロールのアクティブ化] ダイアログのスクリーンショット。]
+
+[マイ アクセス ポータルで Azure リソース ロールをアクティブ化する] の最後の手順に戻り、ロール割り当てのアクティブ化要求を送信します。
+
+### マイ アクセスで保留中の要求を表示および取り消す
+
+保留中のロールの割り当てのアクティブ化要求が不要になった場合は、マイ アクセス ポータルでキャンセルします。
+
+1. [**マイ アクセス**] で、[[**ロール**](https://aka.ms/pim/roles)] を選択し、[**Azure ロール**] を選択します。
+2. [ **割り当ての状態** ] ドロップダウンで、[ **保留中**] を選択します。
+3. 不要になった要求を見つけて、**[キャンセル]** を選択します。
+
+::: zone-end
+
+::: zone pivot="api"
+
+### Azure Resource Manager API を使用してロールをアクティブ化する
+
+Privileged Identity Management では、[PIM ARM API リファレンス](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-eligibility-schedule-requests)に記載されているように、Azure リソース ロールを管理するための Azure Resource Manager API コマンドがサポートされています。 PIM API を使用するために必要なアクセス許可については、「 [Privileged Identity Management API について」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis)参照してください。
+
+対象となるAzureロールの割り当てをアクティブ化し、アクティブ化されたアクセス権を取得するには、[ロールの割り当てスケジュール要求 - REST API を使用](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create?tabs=HTTP)して新しい要求を作成し、セキュリティ プリンシパル、ロール定義、requestType = SelfActivate、スコープを指定します。 この API を呼び出すには、スコープに対する資格のあるロールの割り当てが必要です。
+
+GUID ツールを使用して、ロール割り当て ID 用の一意の識別子を生成します。 識別子の形式は 00000000-0000-0000-0000-000000000000 です。
+
+PUT 要求内の {roleAssignmentScheduleRequestName} を、ロール割り当ての GUID 識別子に置き換えます。
+
+Azure リソース管理の対象となるロールの詳細については、[PIM ARM API のチュートリアル](https://learn.microsoft.com/ja-jp/rest/api/authorization/privileged-role-assignment-rest-sample?source=docs#activate-an-eligible-role-assignment)を参照してください。
+
+これは、Azure ロールの適格な割り当てをアクティブ化するためのサンプル HTTP 要求です。
+
+#### Request
+
+```HTTP
+PUT https://management.azure.com/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{roleAssignmentScheduleRequestName}?api-version=2020-10-01
+```
+
+#### リクエスト本文
+
+```JSON
+{ 
+"properties": { 
+  "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222", 
+  "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
+  "requestType": "SelfActivate", 
+  "linkedRoleEligibilityScheduleId": "b1477448-2cc6-4ceb-93b4-54a202a89413", 
+  "scheduleInfo": { 
+      "startDateTime": "2020-09-09T21:35:27.91Z", 
+      "expiration": { 
+          "type": "AfterDuration", 
+          "endDateTime": null, 
+          "duration": "PT8H" 
+      } 
+  }, 
+  "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'", 
+  "conditionVersion": "1.0" 
+} 
+} 
+```
+
+#### Response
+
+状態コード: 201
+
+```HTTP
+{ 
+  "properties": { 
+    "targetRoleAssignmentScheduleId": "c9e264ff-3133-4776-a81a-ebc7c33c8ec6", 
+    "targetRoleAssignmentScheduleInstanceId": null, 
+    "scope": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e", 
+    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222", 
+    "principalType": "User", 
+    "requestType": "SelfActivate", 
+    "status": "Provisioned", 
+    "approvalId": null, 
+    "scheduleInfo": { 
+      "startDateTime": "2020-09-09T21:35:27.91Z", 
+      "expiration": { 
+        "type": "AfterDuration", 
+        "endDateTime": null, 
+        "duration": "PT8H" 
+      } 
+    }, 
+    "ticketInfo": { 
+      "ticketNumber": null, 
+      "ticketSystem": null 
+    }, 
+    "justification": null, 
+    "requestorId": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea", 
+    "createdOn": "2020-09-09T21:35:27.91Z", 
+    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'", 
+    "conditionVersion": "1.0", 
+    "expandedProperties": { 
+      "scope": { 
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e", 
+        "displayName": "Pay-As-You-Go", 
+        "type": "subscription" 
+      }, 
+      "roleDefinition": { 
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
+        "displayName": "Contributor", 
+        "type": "BuiltInRole" 
+      }, 
+      "principal": { 
+        "id": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea", 
+        "displayName": "User Account", 
+        "email": "user@my-tenant.com", 
+        "type": "User" 
+      } 
+    } 
+  }, 
+  "name": "fea7a502-9a96-4806-a26f-eee560e52045", 
+  "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/RoleAssignmentScheduleRequests/fea7a502-9a96-4806-a26f-eee560e52045", 
+  "type": "Microsoft.Authorization/RoleAssignmentScheduleRequests" 
+} 
+```
+
+### Azure Resource Manager API でエージェント ID をアクティブ化する (プレビュー)
+
+Azure Resource Manager API を使用して、エージェント ID の適格な Azure リソース ロールの割り当てをアクティブ化します。 エージェント ID には、E7 ライセンスと既存の適格な割り当てが必要です。
+
+次の例では、アクセス トークンが既に `$TOKEN` で利用可能であることを前提としています。
+
+1. 対象となる割り当ての次の値を収集します。
+
+    - 割り当てスコープ。
+    - エージェント識別オブジェクト ID。
+    - ロール定義 ID。
+    - 適格性スケジュール ID。
+2. `{new-guid}`の一意の GUID を生成します。 Bash で `uuidgen` を使用するか、 `[guid]::NewGuid()`を使用して PowerShell で GUID を生成します。
+3. 例の中かっこで挟まれたプレースホルダーを自分の割り当て値に置き換えます。 Bash で curl コマンドを実行して、割り当てスコープで `PUT` 要求を `roleAssignmentScheduleRequests` に送信します。 この例に示すように、すべてのプロパティ名に camelCase を使用します。
+
+    要求では、 `SelfActivate`を使用し、既存の適格性スケジュールへのリンクを使用し、 `PT10M`を使用して 10 分間のアクティブ化を要求します。 この例の期間は、製品の既定値または最大値ではありません。
+
+    ```bash
+    curl --request PUT \
+      --url "https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{new-guid}?api-version=2020-10-01" \
+      --header "Authorization: Bearer $TOKEN" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "properties": {
+          "principalId": "{sp-object-id}",
+          "roleDefinitionId": "{scope}/providers/Microsoft.Authorization/roleDefinitions/{role-definition-id}",
+          "requestType": "SelfActivate",
+          "linkedRoleEligibilityScheduleId": "{eligibility-schedule-guid}",
+          "justification": "Testing PIM SP activation",
+          "scheduleInfo": {
+            "startDateTime": null,
+            "expiration": { "duration": "PT10M", "type": "AfterDuration" }
+          },
+          "ticketInfo": { "ticketNumber": "", "ticketSystem": "" }
+        }
+      }'
+    ```
+4. 応答を確認します。 `Provisioned` の `status` 値により、アクティブ化を確認できます。 申請を送信しただけで、有効化の完了として扱わないでください。
+
+::: zone-end
+
+::: zone pivot="azure-mobile-app"
+
+### Azure モバイル アプリを使用して PIM ロールをアクティブ化する
+
+PIM は、iOS と Android の両方で、Microsoft Entra ID および Azure リソース ロールのモバイル アプリで利用できるようになりました。
+
+1. 対象となるMicrosoft Entraロールの割り当てをアクティブにするには、まず Azure モバイル アプリ ([iOS](https://apps.apple.com/us/app/microsoft-azure/id1219013620) | [Android](https://play.google.com/store/apps/details?id=com.microsoft.azure)) をダウンロードします。 Privileged Identity Management の &gt;[自分のロール]&gt; [Microsoft Entra ロール] から **[モバイルで開く]** を選択して、アプリをダウンロードすることもできます。
+
+    [Image: モバイル アプリをダウンロードする方法を示すスクリーンショット。]
+2. Azure mobile app を開いてサインインします。 [Privileged Identity Management] カードをクリックし、[**マイ Azure リソース ロール**] を選択して、対象となるロールとアクティブなロールの割り当てを表示します。
+
+    [Image: Privileged Identity Management とユーザーのロールを示すモバイル アプリのスクリーンショット。]
+3. ロールの割り当てを選択し、ロールの割り当ての詳細で [ **アクション] &gt; [アクティブ化** ] をクリックします。 アクティブ化の手順を完了し、必要な詳細情報を入力してから、下部にある**アクティブ化**をクリックします。
+
+    [Image: 検証プロセスが完了したことを示すモバイル アプリのスクリーンショット。画像には[アクティブ化]ボタンが表示されます。]
+4. [マイ Azure リソース ロール] で、アクティブ化要求とロールの割り当ての状態を表示します。
+
+    [Image: アクティブ化が進行中のメッセージを示すモバイル アプリのスクリーンショット。]
+
+::: zone-end
+
+### ロールの割り当てを非アクティブ化する
+
+ロールの割り当てが有効化されると、PIM ポータルで、ロールの割り当てに対する **Deactivate** オプションが表示されます。 また、アクティブ化後 5 分以内にロールの割り当てを非アクティブ化することはできません。
+
+Azure Resource Manager API を使用してアクティブなロールの割り当てを非アクティブにするには、`properties.requestType`が `SelfDeactivate` に設定されたロールの割り当てスケジュール要求を作成します。 要求の形式と認可の詳細については、「[ロールの割り当てスケジュール要求 - 作成](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow"} -->
+## PIM で Azure リソース ロールの要求を承認する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow
+- Summary: Privileged Identity Management (PIM) で Azure リソース ロールに対する要求を承認または拒否する方法について説明します。
+
+### 概要
+
+Microsoft Entra Privileged Identity Management (PIM) を使用すると、アクティブ化の承認が必要となるようにロールを構成し、委任された承認者として Microsoft Entra 組織からユーザーまたはグループを選択することができます。 特権ロール管理者のワークロードを削減するには、ロールごとに 2 人以上の承認者を選択します。 代理承認者は、要求を承認するまでに 24 時間あります。 要求が 24 時間以内に承認されない場合、対象ユーザーは新しい要求を再送信する必要があります。 24 時間の承認時間枠は構成できません。
+
+Azure リソース ロールの要求を承認または拒否するには、この記事の手順に従ってください。
+
+### 保留中の要求を表示する
+
+Azure リソース ロール要求が、代理承認者であるあなたの承認を待っている状態になると、あなたに電子メール通知が届きます。 これらの保留中の要求は、Privileged Identity Management で表示できます。
+
+::: zone pivot="portal"
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上としてサインインします。
+2. **ID ガバナンス**&gt;**特権 ID 管理**&gt;**要求を承認する**。
+
+    **[ロールのアクティブ化に関する要求]** セクションに、承認が保留中の要求の一覧が表示されます。
+
+### 要求の承認
+
+1. 承認する要求を見つけて選択します。 承認または拒否のページが表示されます。
+2. **[理由]** ボックスに、業務上の正当な理由を入力します。
+3. **[承認]** を選択します。 承認の Azure 通知を受け取ります。
+
+::: zone-end
+
+::: zone pivot="api"
+
+### Microsoft Azure Resource Manager API を使用して保留中の要求を承認する
+
+注
+
+**延長要求と更新**要求の承認は、現在、Microsoft ARM API ではサポートされていません。
+
+#### 承認が必要なステップの ID を取得する
+
+ロールの割り当てを承認するすべてのステージの詳細を取得するには、[Role Assignment Approval Step - Get By ID](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-approval-step/get-by-id?tabs=HTTP) REST API を使用できます。
+
+##### HTTP 要求
+
+```HTTP
+GET https://management.azure.com/providers/Microsoft.Authorization/roleAssignmentApprovals/{approvalId}/stages/{stageId}?api-version=2021-01-01-preview
+```
+
+#### アクティブ化要求の手順を承認する
+
+アクティブ化要求ステップを承認するには、次の API 呼び出しを行います。
+
+##### HTTP 要求
+
+```HTTP
+PATCH https://management.azure.com/providers/Microsoft.Authorization/roleAssignmentApprovals/{approvalId}/stages/{stageId}?api-version=2021-01-01-preview
+{ 
+    "reviewResult": "Approve", // or "Deny"
+    "justification": "Trusted User" 
+} 
+```
+
+##### HTTP 応答
+
+PATCH の呼び出しに成功すると、空の応答が生成されます。
+
+詳細については、「 [ロールの割り当ての承認を使用して REST API を使用して PIM ロールのアクティブ化要求を承認する](https://learn.microsoft.com/ja-jp/rest/api/authorization/privileged-approval-sample)」を参照してください。
+
+::: zone-end
+
+::: zone pivot="portal"
+
+### 要求を拒否する
+
+1. 拒否する要求を見つけて選択します。 承認または拒否のページが表示されます。
+2. **[理由]** ボックスに、業務上の正当な理由を入力します。
+3. **[拒否]** を選択します。 拒否すると同時に通知が表示されます。
+
+::: zone-end
+
+### ワークフロー通知
+
+ワークフロー通知に関するいくつかの情報を次に示します。
+
+- 役割に関する要求のレビューが保留中の場合、承認者にはメールで通知が送られます。 電子メール通知には、承認者が承認または拒否できる、要求への直接リンクが含まれています。
+- 要求は、承認または拒否した最初の承認者によって解決されます。
+- 承認者が要求に応答すると、すべての承認者にその動作が通知されます。
+- リソース管理者には、承認されたユーザーがそのロール内でアクティブになると通知されます。
+
+注
+
+承認されたユーザーをアクティブにしてはならないと考えるリソース管理者は、Privileged Identity Management でアクティブなロールの割り当てを削除できます。 リソース管理者は、承認者でない限り保留中の要求の通知を受け取りませんが、Privileged Identity Management で保留中の要求を表示することで、すべてのユーザーの保留中の要求を表示および取り消すことができます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles"} -->
+## Privileged Identity Management で Azure リソース ロールを割り当てる - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles
+- Summary: Privileged Identity Management (PIM) で Azure リソース ロールを割り当てる方法について説明します。
+
+### 概要
+
+Microsoft Entra Privileged Identity Management (PIM) を使用すると、組み込みの Azure リソース ロールと次のような (ただし、これらに限定されない) カスタム ロール を管理できます:
+
+- オーナー
+- ユーザーアクセス管理者
+- 投稿者
+- セキュリティ管理者
+- セキュリティマネージャー
+
+注
+
+所有者またはユーザー アクセス管理者のサブスクリプション ロールに割り当てられているグループのユーザーまたはメンバー、および Microsoft Entra ID でサブスクリプション管理を有効にする Microsoft Entra グローバル管理者には、既定でリソース管理者のアクセス許可があります。 これらの管理者は、ロールの割り当て、ロール設定の構成、Azure リソース用 Privileged Identity Management を使用したアクセスの確認ができます。 リソース管理者のアクセス許可がないユーザーは、リソース用 Privileged Identity Management を管理できません。 [Azure 組み込みロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)の一覧を表示します。
+
+Privileged Identity Management では、組み込み Azure ロールとカスタム Azure ロールの両方がサポートされます。 Azure カスタム ロールの詳細については、Azure カスタム [ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/custom-roles)に関するページを参照してください。
+
+注
+
+エージェントとエージェント ID は、プレビュー段階で、対象となるAzureリソース ロールの割り当てを受け取ってアクティブ化できます。 これには、プレビューを利用するための **Microsoft 365 E7** ライセンス プランが必要です。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。
+
+### ロールの割り当て条件
+
+Azure 属性ベースのアクセス制御 (Azure ABAC) 条件を使用して、対象となる Azure リソース ロールの割り当てでアクセス許可を制限します。 担当者は、アクセス許可を使用する前に、適格な割り当てをアクティブにする必要があります。 PIM では、きめ細かいリソース条件と、期限付きの割り当て、承認ワークフロー、監査証跡が組み合わせられます。
+
+注
+
+ロールが割り当てられている場合、割り当ては次のようになります。
+
+- 5 分未満の期間は割り当てることができません。
+- 割り当てられてから 5 分以内に削除することはできません。
+
+現時点では、次の組み込みロールに条件を追加できます。
+
+- [Storage Blob データ共同作成者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)
+- [ストレージ BLOB データ所有者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-owner)
+- [ストレージブロブデータリーダー](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-reader)
+
+詳細については、「 [Azure 属性ベースのアクセス制御 (Azure ABAC)とは](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/conditions-overview)」を参照してください。
+
+::: zone pivot="portal"
+
+### ロールを割り当てる
+
+ユーザー、グループ、エージェント、またはエージェント ID に Azure リソース ロールを割り当てるには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくともユーザー アクセス管理者としてサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。
+3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
+
+    [Image: Azure リソースを選択する方法を示すスクリーンショット。]
+4. [ **管理**] で [ **ロール** ] を選択すると、Azure リソースのロールの一覧が表示されます。
+5. [ **割り当ての追加]** を選択して、[ **割り当ての追加] ウィンドウを** 開きます。
+
+    [Image: Azure リソース ロールのスクリーンショット。]
+6. 割り当てる **ロール** を選択します。
+7. [ **メンバーが選択されていない** ] リンクを選択して、[ **メンバーまたはグループの選択** ] ウィンドウを開きます。
+
+    [Image: 新しい割り当てウィンドウのスクリーンショット。]
+8. ロールに割り当てるユーザー、グループ、エージェント、またはエージェント ID を選択し、**選択** を選択します。
+
+    [Image: メンバーまたはグループ ペインを選択する方法を示すスクリーンショット。]
+9. [ **設定** ] タブの [ **割り当ての種類** ] の一覧で、[ **対象]** または [ **アクティブ**] を選択します。
+
+    [Image: [割り当ての追加] 設定ウィンドウのスクリーンショット。]
+
+    Azure リソース向けの Microsoft Entra PIM には、以下の 2 つの異なる割り当ての種類があります。
+
+    - **[対象]** 割り当ての場合、ロールを使用する前にメンバーがロールをアクティブにする必要があります。 ロールの設定によっては、アクティブ化に多要素認証 (MFA)、業務上の正当な理由、または指定された承認者からの承認が必要になる場合があります。
+    - **アクティブな** 割り当てでは、メンバーが使用前にロールをアクティブ化する必要はありません。 アクティブに指定されたメンバーは、使用可能な特権を持っています。 この種類の割り当ては、Microsoft Entra PIM を使用していないお客様にも利用できます。
+10. 特定の割り当て期間を指定するには、開始日時と終了日時を変更します。
+11. ロールが条件を持つそのロールへの割り当てを許可するアクションで定義されている場合は、[ **条件の追加]** を選択して、割り当ての一部であるプリンシパル ユーザーとリソース属性に基づいて条件を追加できます。
+
+    [Image: 新しい割り当て条件ペインのスクリーンショット。]
+
+    条件は式ビルダーで入力できます。
+
+    [Image: 式から作成された新しい割り当て条件のスクリーンショット。]
+12. 完了したら、[ **割り当て**] を選択します。
+13. 新しいロールの割り当てが作成されると、状態通知が表示されます。
+
+    [Image: 新しい割り当て通知のスクリーンショット。]
+
+### アクティブなロールの割り当てを有資格ロールの割り当てに変換する (プレビュー)
+
+[割り当て (プレビュー)] ブレードを使用して、選択したアクティブな Azure リソース ロールの割り当てを、対象となるロールの割り当てに変更します。
+
+拡張Azureロールの割り当ての変換はプレビュー段階です。 永続的なアクティブおよび期限付きのアクティブなAzure リソース ロールの割り当てを、対象となるロールの割り当てに変換できます。
+
+Azure リソースの既存の PIM ライセンスは、ユーザーとグループに変更されずに適用されます。 エージェントとエージェント ID の適格な割り当てには、E7 ライセンスが必要です。 [PIM のライセンス要件を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals#privileged-identity-management)参照してください。
+
+ロールの割り当てを管理するための既存のアクセス許可が適用されます。管理するスコープで **所有者** または **ユーザー アクセス管理者** ロールが必要です。
+
+ロールの割り当ての変換が有効になると、有効なロールの割り当てがアクティブなロールの割り当てを置き換えます。 ユーザーは、適格なロール割り当てをアクティブ化する必要があります。 対象となるロールの割り当ての **開始時刻** と **終了時刻** は、各ロールのアクティブ化の期間ではなく、ユーザーがアクティブ化を要求できるタイミングを定義します。 ロールのアクティブ化期間は、 [ロールのアクティブ化設定に](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#activation-maximum-duration)従います。
+
+1. [Azure portal](https://portal.azure.com) にサインインする
+2. **Privileged Identity Management** を開き、**Azure リソース** を選択し、管理する Azure スコープを選択します。
+3. **割り当て (プレビュー)**、**アクティブな割り当て** の順に選択します。
+4. 変更するロールの割り当てを選択し、**[割り当ての管理]** を選択します。
+
+    [Image: ロールの割り当てが選択され、[割り当ての管理] アクションが使用可能な [アクティブな割り当て] のスクリーンショット。]
+5. [ **割り当ての更新]** の [ **ターゲット割り当ての種類**] で、[ **適格 (推奨)]** を選択します。
+6. **割り当て期間** で **期限付き** を選択し、**開始時刻** と **終了時刻** を指定します。
+
+    [Image: [有資格] と [期限付き] が選択され、資格の開始時刻と終了時刻が表示されている [割り当ての更新] のスクリーンショット。]
+7. **保存** を選択します。
+8. **資格のある割り当てを**確認して、ロールの割り当ての種類と期間を確認します。
+
+セットアップ後、ユーザーは[マイ アクセスで対象の Azure リソース ロールの割り当てをアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access)できます。
+
+::: zone-end
+
+::: zone pivot="api"
+
+### Azure Resource Manager API を使用してロールを割り当てる
+
+Privileged Identity Management では、PIM Azure Resource Manager API リファレンスに記載されているように、Azure リソース ロールを管理するための [Azure Resource Manager](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-eligibility-schedule-requests) (ARM) API コマンドがサポートされています。 PIM API を使用するために必要なアクセス許可については、「 [Privileged Identity Management API について」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis)参照してください。
+
+次の例は、Azure のロールに資格のある割り当てを作成するためのサンプルの HTTP 要求です。
+
+#### 依頼
+
+```HTTP
+PUT https://management.azure.com/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleEligibilityScheduleRequests/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e?api-version=2020-10-01-preview
+```
+
+#### 要求本文
+
+```JSON
+{
+  "properties": {
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+    "requestType": "AdminAssign",
+    "scheduleInfo": {
+      "startDateTime": "2022-07-05T21:00:00.91Z",
+      "expiration": {
+        "type": "AfterDuration",
+        "endDateTime": null,
+        "duration": "P365D"
+      }
+    },
+    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
+    "conditionVersion": "1.0"
+  }
+}
+```
+
+注
+
+`duration` フィールド (この例では`P365D`値) は、365 日後に有効な割り当ての有効期限を設定します。 永続的な適格性を設定するには、ターゲット スコープのロール管理ポリシーを、それを許可するように構成します。
+
+#### [応答]
+
+状態コード: 201
+
+```HTTP
+{
+  "properties": {
+    "targetRoleEligibilityScheduleId": "b1477448-2cc6-4ceb-93b4-54a202a89413",
+    "targetRoleEligibilityScheduleInstanceId": null,
+    "scope": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
+    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+    "principalType": "User",
+    "requestType": "AdminAssign",
+    "status": "Provisioned",
+    "approvalId": null,
+    "scheduleInfo": {
+      "startDateTime": "2022-07-05T21:00:00.91Z",
+      "expiration": {
+        "type": "AfterDuration",
+        "endDateTime": null,
+        "duration": "P365D"
+      }
+    },
+    "ticketInfo": {
+      "ticketNumber": null,
+      "ticketSystem": null
+    },
+    "justification": null,
+    "requestorId": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
+    "createdOn": "2022-07-05T21:00:45.91Z",
+    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
+    "conditionVersion": "1.0",
+    "expandedProperties": {
+      "scope": {
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
+        "displayName": "Pay-As-You-Go",
+        "type": "subscription"
+      },
+      "roleDefinition": {
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+        "displayName": "Contributor",
+        "type": "BuiltInRole"
+      },
+      "principal": {
+        "id": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
+        "displayName": "User Account",
+        "email": "user@my-tenant.com",
+        "type": "User"
+      }
+    }
+  },
+  "name": "64caffb6-55c0-4deb-a585-68e948ea1ad6",
+  "id": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/RoleEligibilityScheduleRequests64caffb6-55c0-4deb-a585-68e948ea1ad6",
+  "type": "Microsoft.Authorization/RoleEligibilityScheduleRequests"
+}
+```
+
+::: zone-end
+
+::: zone pivot="portal"
+
+### 既存のロールの割り当てを更新または削除する
+
+既存のロールの割り当てを更新または削除するには、次の手順に従います。
+
+1. **Microsoft Entra Privileged Identity Management を**開きます。
+2. **Azure リソース**を選択します。
+3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
+
+    [Image: 更新する Azure リソースを選択する方法を示すスクリーンショット。]
+4. [ **管理**] で、[ **ロール** ] を選択して Azure リソースのロールを一覧表示します。 次のスクリーンショットは、Azure Storage アカウントのロールの一覧です。 更新または削除するロールを選択します。
+
+    [Image: Azure Storage アカウントのロールを示すスクリーンショット。]
+5. [対象ロール] タブまたは [**アクティブな**ロール] タブで**ロール**の割り当てを見つけます。
+
+    [Image: スクリーンショットは、ロールの割り当てを更新または削除する方法を示しています。]
+6. 条件を追加または更新して Azure リソース のアクセスを絞り込むには、ロールの割り当ての **[条件**] 列で **[追加**] または [**表示/編集]** を選択します。
+7. **[式の追加]** または **[削除] を選択**して式を更新します。 [ **条件の追加]** を選択して、新しい条件をロールに追加することもできます。
+
+    [Image: ロールの割り当ての属性を更新または削除する方法を示すスクリーンショット。]
+
+    ロールの割り当ての拡張については、「 [Privileged Identity Management」の「Azure リソース ロールの拡張または更新」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)参照してください。
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts"} -->
+## Privileged Identity Management で Azure ロールに対するセキュリティ アラートを構成する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts
+- Summary: Privileged Identity Management (PIM) で Azure リソース ロールに対するセキュリティの警告を構成する方法を説明します。
+
+### 概要
+
+Microsoft Entra ID の組織内で疑わしいアクティビティや危険なアクティビティが行われると、Privileged Identity Management (PIM) によりアラートが生成されます。 アラートがトリガーされると、[アラート] ページに表示されます。
+
+注
+
+Privileged Identity Management の 1 つのイベントで、複数の受信者 (担当者、承認者、管理者) 宛の電子メール通知を生成できます。 1 つのイベントごとに送信される通知の最大数は 1,000 です。 受信者の数が 1,000 人を超える場合は、最初の 1,000 人の受信者のみが電子メール通知を受信します。 この制限により、他の担当者、管理者、または承認者が Microsoft Entra ID と Privileged Identity Management でアクセス許可を使用できなくなります。
+
+[Image: アラート、リスク レベル、および数を一覧表示するページのスクリーンショット。]
+
+### アラートを確認する
+
+アラートを選択して、アラートをトリガーしたユーザーまたはロールの他に解決策のガイダンスを示すレポートを表示します。
+
+[Image: 最終スキャン時刻、説明、軽減手順、タイプ、重大度、セキュリティへの影響、および次回の防止方法を示すアラート レポートのスクリーンショット。]
+
+### 警告
+
+| アラート: | 重大度 | トリガー | 推奨 |
+| --- | --- | --- | --- |
+| **リソースに割り当てられている所有者が多すぎます** | ミディアム | 所有者ロールを持っているユーザーが多すぎます。 | リストに表示されているユーザーを見直して、数人のユーザーに低い特権ロールを再割り当てします。 |
+| **リソースに割り当てられている永続的な所有者が多すぎます** | ミディアム | ロールに永続的に割り当てられているユーザーが多すぎます。 | リストに表示されているユーザーを見直して、数人のユーザーにロールを使用するにはアクティブ化が必要であるように再割り当てします。 |
+| **重複したロールが作成されました** | ミディアム | 複数のロールが同じ条件を持っています。 | これらのロールのいずれかのみを使用します。 |
+| **ロールが Privileged Identity Management の外部に割り当てられている** | 高い | ロールが、Azure IAM リソースまたは Azure Resource Manager API を使用して直接管理されています。 | リスト内のユーザーを確認し、Privileged Identity Management の外部で割り当てられた特権ロールから、これらのユーザーを削除します。 |
+
+注
+
+**Privileged Identity Management アラートの外部でロールが割り当てられている**場合は、重複する通知が発生する可能性があります。 これらの重複は、主に、通知が再び送信される潜在的なライブ サイト インシデントに関連している可能性があります。
+
+#### 重大度
+
+- **高**: ポリシー違反のため直ちに対処が必要です。
+- **中**: 早急の対処は必要ありませんが、ポリシー違反の可能性が通知されています。
+- **低**: 早急な対処は必要ありませんが、望ましいポリシー変更が提案されています。
+
+### セキュリティ アラート設定の構成
+
+次の手順に従って、Privileged Identity Management で Azure ロールに対するセキュリティ アラートを構成します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上としてサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。 サブスクリプション &gt;**Alerts**&gt;**Setting** を選択します。 ダッシュボードに [Privileged Identity Management] タイルを追加する方法については、「[Privileged Identity Management の使用開始](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-getting-started)」を参照してください。
+
+    [Image: [設定] が強調表示されている [アラート] ページのスクリーンショット。]
+3. さまざまなアラートの設定を環境に合わせてカスタマイズし、自社のセキュリティ目標に合致させます。
+
+    [Image: アラートの設定のスクリーンショット。]
+
+注
+
+"ロールは Privileged Identity Management の外部で割り当てられています" アラートは、Azure サブスクリプション用に作成されたロールの割り当てに対してトリガーされ、管理グループ、リソース グループ、またはリソース スコープでのロールの割り当てにはトリガーされません。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings"} -->
+## PIM で Azure リソース ロールの設定を構成する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings
+- Summary: アクティブ化とロール割り当ての要件を管理するために、Microsoft Entra Privileged Identity Management (PIM) で Azure リソース ロールの設定を構成する方法について説明します。
+
+### 概要
+
+Microsoft Entra の一部である Microsoft Entra ID の Privileged Identity Management (PIM) では、ロール設定によりロールの割り当てプロパティが定義されます。 これらのプロパティには、多要素認証とアクティブ化の承認要件、割り当ての最大期間、通知設定が含まれます。 この記事では、ロール設定を構成し、承認ワークフローを設定して、特権を昇格させる要求を承認または拒否できるユーザーを指定する方法を説明します。
+
+リソースの PIM ロール設定を管理するには、所有者またはユーザー アクセス管理者ロールが必要です。 ロールの設定は、ロールごとおよびリソースごとに定義されます。 同じロールに対するすべての割り当ては、同じロール設定に従います。 あるロールのロール設定は、別のロールのロール設定とは独立しています。 あるリソースのロール設定は、別のリソースのロール設定とは独立しています。 たとえば、**サブスクリプション**など、上位レベルで構成されたロール設定は、**リソース グループ**などの下位レベルには継承されません。
+
+PIM ロールの設定は、PIM ポリシーとも呼ばれます。
+
+### ロールの設定を開く
+
+Azure リソース ロールの設定を開くには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。 管理するリソースの種類を選択できます。 [管理グループ] ドロップダウンまたは [サブスクリプション] ドロップダウンから開始し、**[リソース グループ]** または **[リソース]** を必要に応じて選択します。
+
+    [Image: Privileged Identity Management で検出されたAzureリソースの一覧を示すスクリーンショット。]
+3. PIM ロール設定を構成する必要があるリソースを選択します。
+4. **[設定]** を選択します。 選択したリソースの PIM ポリシーの一覧を表示します。
+
+    [Image: 選択したリソースの PIM ポリシーの一覧を示すスクリーンショット。]
+5. 構成するロールまたはポリシーを選択します。
+6. **[編集]** を選んでロール設定を更新します。
+7. **[更新]** を選択します。
+
+### ロールの設定
+
+このセクションでは、ロール設定のオプションについて説明します。
+
+#### アクティブ化の最大期間
+
+**[アクティブ化の最大期間]** スライダーを使用して、ロールの割り当てのアクティブ化要求が、有効期限が切れるまでアクティブなままである最大時間 (時間単位) を設定します。 1 から 24 時間の範囲の値を指定できます。
+
+#### 最小特権ロールのアクティブ化を許可する (プレビュー)
+
+**最小特権ロールのアクティブ化を許可**すると、資格のあるユーザーは、使用可能な低い特権Azureリソース ロールを選択できます。 低い特権ロールのアクセス許可は、ユーザーが対象とするロールのアクセス許可のサブセットである必要があります。 ユーザーが対象となるロールのポリシーでこの設定を構成します。
+
+的確なロールのポリシーは、ユーザーがより権限の低いロールを選択した場合であっても、承認、認証、正当性確認、アクティブ化の最大期間を規定します。 選択したロールのポリシーは、このアクティブ化のこれらのコントロールを置き換えません。
+
+たとえば、リソース グループの **共同作成者** の資格を持つユーザーは、そのスコープで **閲覧者** を選択できます。 共同作成者ポリシーで承認、認証、正当な理由が必要であり、アクティブ化が 2 時間に制限されている場合でも、これらのコントロールは閲覧者のアクティブ化に適用されます。
+
+1. ユーザーが対象となる Azure リソース ロールの ロール設定を開き、[**編集**] を選択します。
+2. [ **アクティブ化** ] タブで、[ **最小特権ロールのアクティブ化を許可する**] を選択します。
+3. 残りのアクティブ化コントロールを確認し、[ **更新** ] を選択してポリシーを保存します。
+
+[Image: [最小特権ロールのアクティブ化を許可する] が有効になっているAzure リソース ロールの [アクティブ化] タブのスクリーンショット。]
+
+[マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)では、ユーザーは[低い特権ロールを選択](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access)できます。 手動選択では、Microsoft Security Copilotは必要ありません。 ユーザー Security Copilot使用できる場合は、アクティブ化要求を送信する前に、必要に応じてロールの推奨事項を要求できます。
+
+#### アクティブ化の際に多要素認証を要求する
+
+ロールの資格を持つユーザーに対して、アクティブにする前に Microsoft Entra ID の多要素認証機能を使うことで、自分が誰であるかを証明するように要求することができます。 多要素認証は、データやアプリケーションへのアクセスを保護するのに役立ちます。 第 2 の形式の認証を使用して、別のセキュリティのレイヤーが提供されます。
+
+ユーザーは、強力な資格情報で認証を行った場合、またはこのセッションで以前に多要素認証を提供した場合には、多要素認証を求められないことがあります。
+
+アクティブ化の際にユーザーが認証を提供することを必須にすることが目的である場合は、[\[On activation, require Microsoft Entra 条件付きアクセス authentication context\] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) を [\[認証強度\]](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths) と一緒に使用できます。 これらのオプションでは、ユーザーはアクティブ化の際に、マシンへのサインインに使用した方法とは異なる方法を使用して認証する必要があります。
+
+たとえば、ユーザーが Windows Hello for Business を使ってマシンにサインインする場合は、**[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** と **[認証強度]** を使って、ロールのアクティブ化時に Microsoft Authenticator を使ってパスワードレス サインインを行うように、ユーザーに要求できます。
+
+この例では、ユーザーは Microsoft Authenticator によるパスワードレス サインインを 1 回提供した後は、このセッションでの次のアクティブ化は別の認証なしで行うことができます。 Microsoft Authenticator でのパスワードレス サインインは、既にトークンの一部になっています。
+
+すべてのユーザーに対して Microsoft Entra ID の多要素認証機能を有効にします。 詳細については、「[Microsoft Entra 多要素認証の展開を計画する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-getstarted)」を参照してください。
+
+#### アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する
+
+ロールの資格を持つユーザーに条件付きアクセス ポリシーの要件を満たすことを要求できます。 たとえば、認証強度を通じて適用される特定の認証方法を使用すること、Intune 準拠デバイスからロールを昇格させること、使用条件に準拠することなどをユーザーに要求できます。
+
+この要件を適用するには、条件付きアクセス認証コンテキストを作成します。
+
+1. この認証コンテキストの要件を適用する条件付きアクセス ポリシーを構成します。
+2. ロールの PIM 設定で認証コンテキストを構成します。
+
+    [Image: [ロール設定 Attestation Reader の編集] ページを示すスクリーンショット。]
+
+PIM 設定で **[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** が構成されている場合、条件付きアクセス ポリシーは、ユーザーがアクセス要件を満たすために満たす必要がある条件を定義します。
+
+つまり、条件付きアクセス管理者やセキュリティ管理者など、条件付きアクセス ポリシーを管理するアクセス許可を持つセキュリティ プリンシパルは、要件の変更や削除を行ったり、資格を持つユーザーがロールをアクティブ化するのをブロックしたりすることができます。 条件付きアクセス ポリシーを管理できるセキュリティ プリンシパルは、高度な特権を持つと見なし、それに応じて保護する必要があります。
+
+PIM 設定で認証コンテキストを構成する前に、認証コンテキストの条件付きアクセス ポリシーを作成して有効にすることをお勧めします。 PIM 設定で構成された認証コンテキストを対象とする条件付きアクセス ポリシーがテナント内に存在しない場合、[\[On activation, require multifactor authentication\] (アクティブ化の際に、多要素認証を要求する)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#on-activation-require-multifactor-authentication) 設定が設定されるため、PIM ロールのアクティブ化時に、バックアップ保護メカニズムとして Microsoft Entra ID の多要素認証機能が必要になります。
+
+このバックアップ保護メカニズムは、構成ミスによって、条件付きアクセス ポリシーの作成前に PIM 設定が更新された場合にのみ、保護するように設計されています。 条件付きアクセス ポリシーがオフになっている、レポート専用モードになっている、または資格を持つユーザーがポリシーから除外されている場合、このバックアップ保護メカニズムはトリガーされません。
+
+すべてのロールのアクティブ化に再認証を適用するには、**セッション制御**の下でサインイン頻度を **[毎回**] に設定して、認証コンテキストを対象とする条件付きアクセス ポリシーを構成します。 これにより、ユーザーは、アクティブなセッションを持っていても、特権ロールをアクティブ化するたびに再認証する必要があります。
+
+[Image: Microsoft Entra 条件付きアクセス認証コンテキスト オプションが選択されている [ロール設定の編集] ページを示すスクリーンショット。]
+
+ユーザーが 1 つのロールのアクティブ化を再認証すると、10 分のウィンドウが適用されます。 ユーザーがこのウィンドウ内で別の有資格ロールをアクティブ化した場合、再認証を求めるメッセージは表示されません。 10 分間の期間は、Microsoft Entra ロール、Azure リソース ロール、グループの PIM に適用されます。
+
+ユーザーが認証コンテキストで構成された有資格ロールをアクティブ化すると、"条件付きアクセス ポリシーが有効になっており、追加の検証が必要になる場合があります。 クリックして続行します。"その後、ユーザーは、条件付きアクセス ポリシーで定義されている再認証を完了するようにリダイレクトされます。
+
+[Image: 追加の検証を必要とする条件付きアクセス ポリシー バナーが表示された [ロールのアクティブ化] ページを示すスクリーンショット。]
+
+**[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** 設定では、ユーザーがロールをアクティブにするときに満たす必要がある認証コンテキスト要件を定義します。 ロールがアクティブ化された後、ユーザーはアクセス許可を使用するために別のブラウズ セッション、デバイス、または場所を使用できます。
+
+たとえば、ユーザーは Intune 準拠デバイスを使用してロールをアクティブ化できます。 ロールがアクティブ化された後、Intune 非準拠の別のデバイスから同じユーザー アカウントにサインインし、そこから以前にアクティブ化されたロールを使用できます。
+
+このような状況を防ぐために、条件付きアクセス ポリシーのスコープを設定して、資格を持つユーザーに特定の要件を直接適用できます。 たとえば、特定のロールの資格を持つユーザーに対して、常に Intune 準拠のデバイスを使用するように要求できます。
+
+条件付きアクセス認証コンテキストの詳細については、「[条件付きアクセス: クラウド アプリ、アクション、認証コンテキスト](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context)」を参照してください。
+
+#### アクティブ化の正当な理由を要求する
+
+ユーザーが資格のある割り当てをアクティブにするときに、業務上の正当な理由を入力するように要求できます。
+
+#### アクティブ化時にチケット情報を要求する
+
+ユーザーが資格のある割り当てをアクティブにするときに、サポート チケット番号を入力するように要求できます。 このオプションは情報のみのフィールドです。 チケット システムの情報との相関関係は適用されません。
+
+#### アクティブ化の承認を必須にする
+
+適格な割り当てのアクティブ化には承認を要求できます。 承認者はロールを持っている必要はありません。 このオプションを使用する場合は、1 人以上の承認者を選択する必要があります。 少なくとも 2 人の承認者を選択することをお勧めします。 既定の承認者はいません。
+
+承認の詳細については、「[Privileged Identity Management で Microsoft Entra ロールに対する要求を承認または拒否する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-approval-workflow)」を参照してください。
+
+#### 割り当て期間
+
+ロールの設定を構成するときに、割り当ての種類 ("対象" と "アクティブ") ごとに 2 つの割り当て期間オプションから選択できます。 これらのオプションは、Privileged Identity Management でユーザーがロールに割り当てられるときの既定の最大期間になります。
+
+これらの資格のある割り当て期間オプションからいずれかを選択できます。
+
+| 設定 | 説明 |
+| --- | --- |
+| 永続的な有資格割り当てを許可する | リソース管理者は、永続的に有効な割り当てを指定することができます。 |
+| 資格のある割り当てが次の期間後に期限切れになる | リソース管理者は、すべての資格のある割り当てに、開始日と終了日の指定を必須にすることができます。 |
+
+また、これらのアクティブな割り当て期間オプションからいずれかを選択できます。
+
+| 設定 | 説明 |
+| --- | --- |
+| 永続的なアクティブ割り当てを許可する | リソース管理者は、永続的にアクティブな割り当てを行うことができます。 |
+| アクティブな割り当てが次の期間後に期限切れになる | リソース管理者は、すべてのアクティブな割り当てに、開始日と終了日の指定を必須にすることができます。 |
+
+グローバル管理者と特権ロール管理者は、指定された終了日を持つすべての割り当てを更新できます。 これに対し､ユーザーは[ロールの割り当てを延長または更新する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)セルフサービス要求を開始することができます｡
+
+#### アクティブな割り当てに多要素認証を要求する
+
+管理者が (資格のある割り当てではなく) アクティブな割り当てを作成するときに、多要素認証を行うように要求できます。 ユーザーがロールの割り当てを使うときは、ロールが割り当てられた時点からロール内で既にアクティブになっているため、Privileged Identity Management で多要素認証を強制することはできません。
+
+管理者は、強力な資格情報で認証を行った場合、またはこのセッションで以前に多要素認証を提供した場合には、多要素認証を求められないことがあります。
+
+#### 現在の割り当ての正当化を求める
+
+ユーザーが (資格のある割り当てではなく) アクティブな割り当てを作成するときに、業務上の正当な理由を入力するように要求できます。
+
+**[ロールの設定]** ページの **[通知]** タブで、Privileged Identity Management によって、通知を受信するユーザーとユーザーが受信する通知をきめ細かく制御できます。
+
+- **メールをオフにする**: 既定の受信者チェックボックスをオフにして他の受信者を削除することで、特定のメールをオフにすることができます。
+- **指定したメール アドレスにメールを制限する**: 既定の受信者に送信されるメールをオフにするには、既定の受信者のチェック ボックスをオフにします。 その後で、受信者として他のメール アドレスを追加できます。 複数のメール アドレスを追加する場合は、セミコロン (;) で区切ります。
+- **既定の受信者と他の受信者の両方にメールを送信する**: 既定の受信者と別の受信者の両方にメールを送信できます。 既定の受信者のチェック ボックスをオンにし、他の受信者のメール アドレスを追加します。
+- **重要なメールのみ**: メールの種類ごとに、重要なメールのみを受信するチェック ボックスをオンにできます。 メールで即時のアクションが求められている場合にのみ、指定された受信者に、Privileged Identity Management によって引き続きメールが送信されます。 たとえば、ユーザーにロールの割り当てを延長するよう求めるメールはトリガーされません。 管理者に延長要求の承認を要求するメールはトリガーされます。
+
+注
+
+Privileged Identity Management の 1 つのイベントで、複数の受信者 (担当者、承認者、管理者) 宛の電子メール通知を生成できます。 1 つのイベントごとに送信できる通知の最大数は 1000 です。 受信者の数が 1000 を超える場合は、最初の 1000 人の受信者のみが電子メール通知を受け取ります。 これにより、他の担当者、管理者、または承認者が Microsoft Entra ID と Privileged Identity Management でアクセス許可を使用できなくなります。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources"} -->
+## Privileged Identity Management で Azure リソース ロールを割り当てる - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources
+- Summary: Privileged Identity Management (PIM) で Azure リソース ロールを割り当てる方法について説明します。
+
+### 概要
+
+Microsoft Entra Privileged Identity Management (PIM) を使用すると、組み込みの Azure リソース ロールと次のような (ただし、これらに限定されない) カスタム ロール を管理できます:
+
+- オーナー
+- ユーザーアクセス管理者
+- 投稿者
+- セキュリティ管理者
+- セキュリティマネージャー
+
+注
+
+所有者またはユーザー アクセス管理者のサブスクリプション ロールに割り当てられているグループのユーザーまたはメンバー、および Microsoft Entra ID でサブスクリプション管理を有効にする Microsoft Entra グローバル管理者には、既定でリソース管理者のアクセス許可があります。 これらの管理者は、ロールの割り当て、ロール設定の構成、Azure リソース用 Privileged Identity Management を使用したアクセスの確認ができます。 リソース管理者のアクセス許可がないユーザーは、リソース用 Privileged Identity Management を管理できません。 [Azure 組み込みロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)の一覧を表示します。
+
+Privileged Identity Management では、組み込み Azure ロールとカスタム Azure ロールの両方がサポートされます。 Azure カスタム ロールの詳細については、Azure カスタム [ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/custom-roles)に関するページを参照してください。
+
+注
+
+エージェントとエージェント ID は、プレビュー段階で、対象となるAzureリソース ロールの割り当てを受け取ってアクティブ化できます。 これには、プレビューを利用するための **Microsoft 365 E7** ライセンス プランが必要です。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。
+
+### ロールの割り当て条件
+
+Azure 属性ベースのアクセス制御 (Azure ABAC) 条件を使用して、対象となる Azure リソース ロールの割り当てでアクセス許可を制限します。 担当者は、アクセス許可を使用する前に、適格な割り当てをアクティブにする必要があります。 PIM では、きめ細かいリソース条件と、期限付きの割り当て、承認ワークフロー、監査証跡が組み合わせられます。
+
+注
+
+ロールが割り当てられている場合、割り当ては次のようになります。
+
+- 5 分未満の期間は割り当てることができません。
+- 割り当てられてから 5 分以内に削除することはできません。
+
+現時点では、次の組み込みロールに条件を追加できます。
+
+- [Storage Blob データ共同作成者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)
+- [ストレージ BLOB データ所有者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-owner)
+- [ストレージブロブデータリーダー](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-reader)
+
+詳細については、「 [Azure 属性ベースのアクセス制御 (Azure ABAC)とは](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/conditions-overview)」を参照してください。
+
+::: zone pivot="portal"
+
+### ロールを割り当てる
+
+ユーザー、グループ、エージェント、またはエージェント ID に Azure リソース ロールを割り当てるには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくともユーザー アクセス管理者としてサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。
+3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
+
+    [Image: Azure リソースを選択する方法を示すスクリーンショット。]
+4. [ **管理**] で [ **ロール** ] を選択すると、Azure リソースのロールの一覧が表示されます。
+5. [ **割り当ての追加]** を選択して、[ **割り当ての追加] ウィンドウを** 開きます。
+
+    [Image: Azure リソース ロールのスクリーンショット。]
+6. 割り当てる **ロール** を選択します。
+7. [ **メンバーが選択されていない** ] リンクを選択して、[ **メンバーまたはグループの選択** ] ウィンドウを開きます。
+
+    [Image: 新しい割り当てウィンドウのスクリーンショット。]
+8. ロールに割り当てるユーザー、グループ、エージェント、またはエージェント ID を選択し、**選択** を選択します。
+
+    [Image: メンバーまたはグループ ペインを選択する方法を示すスクリーンショット。]
+9. [ **設定** ] タブの [ **割り当ての種類** ] の一覧で、[ **対象]** または [ **アクティブ**] を選択します。
+
+    [Image: [割り当ての追加] 設定ウィンドウのスクリーンショット。]
+
+    Azure リソース向けの Microsoft Entra PIM には、以下の 2 つの異なる割り当ての種類があります。
+
+    - **[対象]** 割り当ての場合、ロールを使用する前にメンバーがロールをアクティブにする必要があります。 ロールの設定によっては、アクティブ化に多要素認証 (MFA)、業務上の正当な理由、または指定された承認者からの承認が必要になる場合があります。
+    - **アクティブな** 割り当てでは、メンバーが使用前にロールをアクティブ化する必要はありません。 アクティブに指定されたメンバーは、使用可能な特権を持っています。 この種類の割り当ては、Microsoft Entra PIM を使用していないお客様にも利用できます。
+10. 特定の割り当て期間を指定するには、開始日時と終了日時を変更します。
+11. ロールが条件を持つそのロールへの割り当てを許可するアクションで定義されている場合は、[ **条件の追加]** を選択して、割り当ての一部であるプリンシパル ユーザーとリソース属性に基づいて条件を追加できます。
+
+    [Image: 新しい割り当て条件ペインのスクリーンショット。]
+
+    条件は式ビルダーで入力できます。
+
+    [Image: 式から作成された新しい割り当て条件のスクリーンショット。]
+12. 完了したら、[ **割り当て**] を選択します。
+13. 新しいロールの割り当てが作成されると、状態通知が表示されます。
+
+    [Image: 新しい割り当て通知のスクリーンショット。]
+
+### アクティブなロールの割り当てを有資格ロールの割り当てに変換する (プレビュー)
+
+[割り当て (プレビュー)] ブレードを使用して、選択したアクティブな Azure リソース ロールの割り当てを、対象となるロールの割り当てに変更します。
+
+拡張Azureロールの割り当ての変換はプレビュー段階です。 永続的なアクティブおよび期限付きのアクティブなAzure リソース ロールの割り当てを、対象となるロールの割り当てに変換できます。
+
+Azure リソースの既存の PIM ライセンスは、ユーザーとグループに変更されずに適用されます。 エージェントとエージェント ID の適格な割り当てには、E7 ライセンスが必要です。 [PIM のライセンス要件を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals#privileged-identity-management)参照してください。
+
+ロールの割り当てを管理するための既存のアクセス許可が適用されます。管理するスコープで **所有者** または **ユーザー アクセス管理者** ロールが必要です。
+
+ロールの割り当ての変換が有効になると、有効なロールの割り当てがアクティブなロールの割り当てを置き換えます。 ユーザーは、適格なロール割り当てをアクティブ化する必要があります。 対象となるロールの割り当ての **開始時刻** と **終了時刻** は、各ロールのアクティブ化の期間ではなく、ユーザーがアクティブ化を要求できるタイミングを定義します。 ロールのアクティブ化期間は、 [ロールのアクティブ化設定に](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#activation-maximum-duration)従います。
+
+1. [Azure portal](https://portal.azure.com) にサインインする
+2. **Privileged Identity Management** を開き、**Azure リソース** を選択し、管理する Azure スコープを選択します。
+3. **割り当て (プレビュー)**、**アクティブな割り当て** の順に選択します。
+4. 変更するロールの割り当てを選択し、**[割り当ての管理]** を選択します。
+
+    [Image: ロールの割り当てが選択され、[割り当ての管理] アクションが使用可能な [アクティブな割り当て] のスクリーンショット。]
+5. [ **割り当ての更新]** の [ **ターゲット割り当ての種類**] で、[ **適格 (推奨)]** を選択します。
+6. **割り当て期間** で **期限付き** を選択し、**開始時刻** と **終了時刻** を指定します。
+
+    [Image: [有資格] と [期限付き] が選択され、資格の開始時刻と終了時刻が表示されている [割り当ての更新] のスクリーンショット。]
+7. **保存** を選択します。
+8. **資格のある割り当てを**確認して、ロールの割り当ての種類と期間を確認します。
+
+セットアップ後、ユーザーは[マイ アクセスで対象の Azure リソース ロールの割り当てをアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access)できます。
+
+::: zone-end
+
+::: zone pivot="api"
+
+### Azure Resource Manager API を使用してロールを割り当てる
+
+Privileged Identity Management では、PIM Azure Resource Manager API リファレンスに記載されているように、Azure リソース ロールを管理するための [Azure Resource Manager](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-eligibility-schedule-requests) (ARM) API コマンドがサポートされています。 PIM API を使用するために必要なアクセス許可については、「 [Privileged Identity Management API について」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis)参照してください。
+
+次の例は、Azure のロールに資格のある割り当てを作成するためのサンプルの HTTP 要求です。
+
+#### 依頼
+
+```HTTP
+PUT https://management.azure.com/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleEligibilityScheduleRequests/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e?api-version=2020-10-01-preview
+```
+
+#### 要求本文
+
+```JSON
+{
+  "properties": {
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+    "requestType": "AdminAssign",
+    "scheduleInfo": {
+      "startDateTime": "2022-07-05T21:00:00.91Z",
+      "expiration": {
+        "type": "AfterDuration",
+        "endDateTime": null,
+        "duration": "P365D"
+      }
+    },
+    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
+    "conditionVersion": "1.0"
+  }
+}
+```
+
+注
+
+`duration` フィールド (この例では`P365D`値) は、365 日後に有効な割り当ての有効期限を設定します。 永続的な適格性を設定するには、ターゲット スコープのロール管理ポリシーを、それを許可するように構成します。
+
+#### [応答]
+
+状態コード: 201
+
+```HTTP
+{
+  "properties": {
+    "targetRoleEligibilityScheduleId": "b1477448-2cc6-4ceb-93b4-54a202a89413",
+    "targetRoleEligibilityScheduleInstanceId": null,
+    "scope": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
+    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+    "principalType": "User",
+    "requestType": "AdminAssign",
+    "status": "Provisioned",
+    "approvalId": null,
+    "scheduleInfo": {
+      "startDateTime": "2022-07-05T21:00:00.91Z",
+      "expiration": {
+        "type": "AfterDuration",
+        "endDateTime": null,
+        "duration": "P365D"
+      }
+    },
+    "ticketInfo": {
+      "ticketNumber": null,
+      "ticketSystem": null
+    },
+    "justification": null,
+    "requestorId": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
+    "createdOn": "2022-07-05T21:00:45.91Z",
+    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
+    "conditionVersion": "1.0",
+    "expandedProperties": {
+      "scope": {
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
+        "displayName": "Pay-As-You-Go",
+        "type": "subscription"
+      },
+      "roleDefinition": {
+        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
+        "displayName": "Contributor",
+        "type": "BuiltInRole"
+      },
+      "principal": {
+        "id": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
+        "displayName": "User Account",
+        "email": "user@my-tenant.com",
+        "type": "User"
+      }
+    }
+  },
+  "name": "64caffb6-55c0-4deb-a585-68e948ea1ad6",
+  "id": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/RoleEligibilityScheduleRequests64caffb6-55c0-4deb-a585-68e948ea1ad6",
+  "type": "Microsoft.Authorization/RoleEligibilityScheduleRequests"
+}
+```
+
+::: zone-end
+
+::: zone pivot="portal"
+
+### 既存のロールの割り当てを更新または削除する
+
+既存のロールの割り当てを更新または削除するには、次の手順に従います。
+
+1. **Microsoft Entra Privileged Identity Management を**開きます。
+2. **Azure リソース**を選択します。
+3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
+
+    [Image: 更新する Azure リソースを選択する方法を示すスクリーンショット。]
+4. [ **管理**] で、[ **ロール** ] を選択して Azure リソースのロールを一覧表示します。 次のスクリーンショットは、Azure Storage アカウントのロールの一覧です。 更新または削除するロールを選択します。
+
+    [Image: Azure Storage アカウントのロールを示すスクリーンショット。]
+5. [対象ロール] タブまたは [**アクティブな**ロール] タブで**ロール**の割り当てを見つけます。
+
+    [Image: スクリーンショットは、ロールの割り当てを更新または削除する方法を示しています。]
+6. 条件を追加または更新して Azure リソース のアクセスを絞り込むには、ロールの割り当ての **[条件**] 列で **[追加**] または [**表示/編集]** を選択します。
+7. **[式の追加]** または **[削除] を選択**して式を更新します。 [ **条件の追加]** を選択して、新しい条件をロールに追加することもできます。
+
+    [Image: ロールの割り当ての属性を更新または削除する方法を示すスクリーンショット。]
+
+    ロールの割り当ての拡張については、「 [Privileged Identity Management」の「Azure リソース ロールの拡張または更新」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)参照してください。
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards"} -->
+## PIM でのアクセス レビュー用のリソース ダッシュボード - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards
+- Summary: Microsoft Entra Privileged Identity Management (PIM) でアクセス レビューを実行するためにリソース ダッシュボードを使用する方法を説明します。
+
+### 概要
+
+Privileged Identity Management (PIM) でアクセス レビューを実行するためにリソース ダッシュボードを使用できます。 Microsoft Entra の一部である Microsoft Entra ID の [管理者ビュー] ダッシュボードには、次の 3 つの主要なコンポーネントがあります。
+
+- リソース ロールのアクティブ化のグラフィカル表現。
+- 割り当ての種類別のロールの割り当ての分布を表示するグラフ。
+- 新しいロールの割り当てに関する情報を含むデータ領域。
+
+[Image: グラフが表示された [管理者ビュー] のスクリーンショット。]
+
+[Image: データの一覧が表示された [管理者ビュー] ダッシュボードのスクリーンショット。]
+
+過去 7 日間のリソース ロールのアクティブ化がグラフィカルに表示されています。 このデータは、選択したリソースが対象となっていて、特に一般的なロール (所有者、共同作成者、ユーザー アクセス管理者) と、組み合わせられたすべてのロールのアクティブ化を表示しています。
+
+アクティブ化のグラフの片側には 2 つのグラフがあり、ユーザーとグループの両方のロール割り当ての分布が割り当ての種類ごとに表示されています。 グラフのスライスを選択すると、値が割合 (またはその逆) に変更されます。
+
+グラフの下には、過去 30 日間の新しいロール割り当てが行われたユーザーとグループの数と、合計の割り当て数の降順で並べ替えられたロールが一覧表示されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend"} -->
+## PIM で Azure リソース ロールの割り当てを更新する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend
+- Summary: Privileged Identity Management (PIM) で Azure リソース ロールの割り当てを延長または更新する方法について説明します。
+
+### 概要
+
+Microsoft Entra Privileged Identity Management (PIM) は、Azure リソースのアクセスと割り当てのライフサイクルを管理するための制御を提供します。 管理者は、開始時刻と終了日時のプロパティを使用してロールを割り当てることができます。 割り当てが終了すると、Privileged Identity Management は、影響を受けるユーザーまたはグループに電子メール通知を送信します。 また、リソースの管理者に電子メール通知を送信して、適切なアクセスが維持されるようにします。 アクセスが延長されていない場合でも、割り当てが更新され、有効期限が切れた状態で最大 30 日間表示される場合があります。
+
+### 誰が延長および更新できますか？
+
+ロールの割り当てを延長または更新できるのは、リソースの管理者だけです。 影響を受けるユーザーまたはグループは、有効期限が近づいているロールの拡張と、既に期限切れのロールの更新を要求できます。
+
+### 通知はいつ送信されますか?
+
+Privileged Identity Management は、有効期限が切れる 14 日以内および 1 日前に期限切れになる管理者および影響を受けるロールのユーザーまたはグループに電子メール通知を送信します。 割り当てが正式に期限切れになると、追加の電子メールが送信されます。
+
+管理者は、ロールの期限が近づいているか、既に期限切れのユーザーまたはグループが延長または更新を要求したときに通知を受け取ります。 特定の管理者が要求を解決すると、他のすべての管理者に解決の決定 (承認または拒否) が通知されます。 その後、要求しているユーザーまたはグループに決定が通知されます。
+
+### ロールの割り当てを拡張する
+
+次の手順では、ロールの割り当ての延長または更新を要求、解決、または管理するプロセスについて説明します。
+
+#### 自分で期限切れの割り当てを延長する
+
+ロールに割り当てられたユーザーは、期限切れのロールの割り当てを、リソースの [自分のロール ] ページの [有資格] タブまたは [アクティブな] タブ、および Privileged Identity Management ポータルの最上位レベルの [自分のロール] ページから直接延長できます。 ポータルでは、ユーザーは、今後 14 日以内に期限切れになる対象ロールまたはアクティブ (割り当て済み) ロールの延長を要求できます。
+
+[Image: [アクション] 列を持つ対象ロールが一覧表示されている [自分のロール] ページのスクリーンショット。]
+
+割り当ての終了日時が 14 日以内になると、Microsoft Entra 管理センターで **[延長** ] へのリンクがアクティブになります。 次の例では、現在の日付が 3 月 27 日であるとします。
+
+手記
+
+ロールに割り当てられたグループの場合は、割り当てを継承している 1 人のユーザーがグループの割り当てを延長できないように、**[延長]** リンクが利用できなくなっています。
+
+[Image: アクティブ化または拡張へのリンクを含むアクション列のスクリーンショット。]
+
+このロールの割り当ての延長を要求するには、[ **延長** ] を選択して要求フォームを開きます。
+
+[Image: [ロールの割り当ての延長] ウィンドウの [理由] ボックスのスクリーンショット。]
+
+元の割り当てに関する情報を表示するには、**割り当ての詳細**を展開します。 延長要求の理由を入力し、**[延長]** を選択します。
+
+手記
+
+拡張機能が必要な理由と、拡張機能を付与する必要がある期間 (この情報がある場合) の詳細を含めます。
+
+[Image: [割り当ての詳細] が展開されている [ロールの割り当ての延長] ペインのスクリーンショット。]
+
+リソース管理者は、しばらくすると、拡張機能の要求を確認することを要求する電子メール通知を受け取ります。 延長要求が既に送信されている場合は、ポータルに Azure 通知が表示されます。
+
+[Image: 保留中のロールの割り当て拡張機能が既に存在することを説明する通知のスクリーンショット。]
+
+**保留中の要求** ページに移動して、要求の状態を表示するか、キャンセルします。
+
+[Image: Azure リソースのスクリーンショット - 保留中の要求とキャンセルへのリンクが一覧表示された [保留中の要求] ページ。]
+
+#### 管理者が承認した拡張機能
+
+ユーザーまたはグループがロールの割り当てを延長する要求を送信すると、リソース管理者は、元の割り当ての詳細と要求の理由を含む電子メール通知を受け取ります。 通知には、管理者が承認または拒否するための要求への直接リンクが含まれています。
+
+管理者は、電子メールからのリンクに従うだけでなく、Privileged Identity Management 管理ポータルに移動し、左側のウィンドウで [要求の承認] を選択することで **、要求を承認** または拒否できます。
+
+[Image: Azure リソースのスクリーンショット - 承認または拒否する要求とリンクを一覧表示する [要求の承認] ページ。]
+
+管理者が **[承認** ] または **[拒否**] を選択すると、要求の詳細と、監査ログの業務上の正当な理由を提供するフィールドが表示されます。
+
+[Image: 要求者の理由、割り当ての種類、開始時刻、終了時刻、理由を含むロールの割り当て要求の承認のスクリーンショット。]
+
+ロールの割り当てを延長する要求を承認する場合、リソース管理者は新しい開始日、終了日、割り当ての種類を選択できます。 管理者が特定のタスクを完了するために制限付きアクセスを提供する場合は、割り当ての種類を変更することが必要になる場合があります (たとえば、1 日)。 この例では、管理者は割り当てを **Eligible** から **Active**に変更できます。 つまり、アクティブ化を要求することなく、要求者へのアクセスを提供できます。
+
+#### 管理者が開始した拡張機能
+
+ロールに割り当てられたユーザーがロールの割り当ての拡張機能を要求しない場合、管理者はユーザーに代わって割り当てを延長できます。 ロールの割り当ての管理拡張機能では承認は必要ありませんが、通知はロールの延長後に他のすべての管理者に送信されます。
+
+ロールの割り当てを拡張するには、Privileged Identity Management のリソース ロールまたは割り当てビューを参照します。 拡張機能を必要とする割り当てを見つけます。 次に、[アクション] 列の **[延長]** を選択します。
+
+[Image: Azure リソースの [割り当て] ページに、対象となるロールと拡張するリンクが一覧表示されているスクリーンショット。]
+
+### ロールの割り当てを更新する
+
+概念的には拡張機能を要求するプロセスと似ていますが、期限切れのロールの割り当てを更新するプロセスは異なります。 次の手順を使用すると、割り当てと管理者は、必要に応じて期限切れのロールへのアクセスを更新できます。
+
+#### 自己更新
+
+リソースにアクセスできなくなったユーザーは、最大 30 日間の期限切れの割り当て履歴にアクセスできます。 これを行うには、左側のウィンドウで **[マイ ロール** ] を参照し、[Azure リソース ロール] セクションの [ **期限切れのロール** ] タブを選択します。
+
+[Image: [自分のロール] ページの [期限切れのロール] タブのスクリーンショット。]
+
+表示されるロールの一覧は、既定で **対象ロール**です。 ドロップダウン メニューを使用して、割り当てられた有資格ロールとアクティブ割り当てロールを切り替えます。
+
+一覧のロールの割り当ての更新を要求するには、**更新** アクションを選択します。 次に、要求の理由を指定します。 リソース管理者が承認または拒否を決定するのに役立つ他のコンテキストや業務上の正当な理由に加えて、期間を提供すると便利です。
+
+[Image: [理由] ボックスが表示されている [ロールの割り当ての更新] ウィンドウのスクリーンショット。]
+
+要求が送信されると、リソース管理者にロールの割り当てを更新する保留中の要求が通知されます。
+
+#### 管理者が承認する
+
+リソース管理者は、電子メール通知のリンクから更新要求にアクセスするか、Microsoft Entra 管理センターから Privileged Identity Management にアクセスし、左側のウィンドウから **[要求の承認** ] を選択することでアクセスできます。
+
+[Image: Azure リソースのスクリーンショット - 承認または拒否する要求とリンクを一覧表示する [要求の承認] ページ。]
+
+管理者が **[承認]** または **[拒否]** を選択すると、要求の詳細が、監査ログ用の業務上の正当な理由を入力するフィールドと共に表示されます。
+
+[Image: 要求者の理由、割り当ての種類、開始時刻、終了時刻、理由を含むロールの割り当て要求の承認のスクリーンショット。]
+
+ロールの割り当てを更新する要求を承認する場合、リソース管理者は新しい開始日、終了日、割り当ての種類を入力する必要があります。
+
+#### 管理者による更新
+
+リソース管理者は、リソースの左側のナビゲーション メニューの **メンバー** タブから、期限切れのロールの割り当てを更新できます。 リソース管理者は、リソース ロールの [期限切れのロール] タブから **、期限切れの** ロールの割り当てを更新することもできます。
+
+期限切れになったすべてのロールの割り当ての一覧を表示するには、[メンバー] 画面で、[期限切れのロール]選択します。
+
+[Image: Azure リソースのスクリーンショット - 更新するリンクを含む期限切れのロールを一覧表示する [メンバー] ページ。]
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-roles"} -->
+## Privileged Identity Management で管理できないロール - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-roles
+- Summary: Microsoft Entra Privileged Identity Management (PIM) で管理できないロールについて説明します。
+
+### 概要
+
+Microsoft Entra ID の Privileged Identity Management (PIM) を使って、すべての [Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)とすべての [Azure ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)に対する Just-In-Time 割り当てを管理できます。 Azure ロールには、管理グループ、サブスクリプション、リソース グループ、リソースに関連付けられている組み込みロールとカスタム ロールが含まれます。 ただし、管理できないロールがいくつかあります。 この記事では、Privileged Identity Management で管理できないロールについて説明します。
+
+### 従来のサブスクリプション管理者ロール
+
+Privileged Identity Management では、次のクラシック サブスクリプション管理者ロールを管理することはできません。
+
+- アカウント管理者
+- サービス管理者
+- 共同管理者
+
+従来のサブスクリプション管理者ロールについて詳しくは、[Azure ロール、Microsoft Entra ロール、従来のサブスクリプション管理者ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles)に関する記事を参照してください。
+
+### Microsoft 365 管理者ロールについて
+
+PIM では、Exchange 管理者や SharePoint 管理者など、Microsoft Entra ロールと管理者ポータル エクスペリエンスのすべての Microsoft 365 ロールがサポートされますが、PIM は Exchange RBAC または SharePoint RBAC 内の特定のロールをサポートしていません。 これらの Microsoft 365 サービスの詳細については、[Microsoft 365 の管理者ロール](https://learn.microsoft.com/ja-jp/microsoft-365/admin/add-users/about-admin-roles)に関するページをご覧ください。
+
+注意
+
+Microsoft Entra 参加済みデバイスローカル管理者ロールのアクティブ化の遅延については、「[Microsoft Entra 参加済みデバイスでローカル管理者グループを管理する方法](https://learn.microsoft.com/ja-jp/entra/identity/devices/assign-local-admin#manage-the-microsoft-entra-joined-device-local-administrator-role)」を参照してください。
+
+注意
+
+PIM for Groups ではなく [Microsoft Entra ロールに PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) を使用して、SharePoint、Exchange、または Microsoft Purview ポータルへの Just-In-Time アクセスを提供します。 詳細については、[グループの Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups#make-a-group-of-users-eligible-for-a-microsoft-entra-role)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-security-wizard"} -->
+## Privileged Identity Management での Microsoft Entra ロールの検出と分析情報 (プレビュー) (以前のセキュリティ ウィザード) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-security-wizard
+- Summary: 検出と分析情報 (以前のセキュリティ ウィザード) を使用すると、永続的な Microsoft Entra ロールの割り当てを Privileged Identity Management を使用した Just-In-Time 割り当てに変換できます。
+
+### 概要
+
+Microsoft Entra ID で Privileged Identity Management (PIM) を使用して組織内のロールの割り当てを管理する場合は、[ **検出と分析情報 (プレビュー)]** ページを使用して作業を開始できます。 この機能によって、組織内の特権ロールに割り当てられているユーザーと、PIM を使用して永続的なロールの割り当てを Just-In-Time 割り当てにすばやく変更する方法が示されます。 **探索と分析情報 (プレビュー)** では、永続的な特権ロールの割り当てを表示または変更できます。 これは分析ツールであり、アクション ツールです。
+
+### 検出と洞察 (プレビュー)
+
+組織で Privileged Identity Management の使用を開始する前に、すべてのロールの割り当てが永続になります。 ユーザーは特権を必要としない場合でも、常に割り当てられたロールに含まれます。 以前のセキュリティウィザードに代わる [Discovery and insights (preview)](検出と分析情報 (プレビュー)) には、特権ロールの一覧と、それらのロールに現在存在しているユーザーの数が表示されます。 1 人または複数のロールの割り当てに不慣れな場合、割り当てられたユーザーについて詳しく知るために、ロールの割り当てリストを表示できます。
+
+✔️ Microsoft では、グローバル [管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロールが永続的に割り当てられている 2 つのクラウド専用緊急アクセス アカウントを組織に付与することをお勧めします。 このようなアカウントは高い特権を持っており、特定のユーザーには割り当てられません。 アカウントは、通常のアカウントを使用できない緊急時、または他のすべての管理者が誤ってロックアウトされてしまう"ブレークグラス"シナリオに限定されます。これらのアカウントは、[緊急アクセスアカウントの推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)に従って作成する必要があります。
+
+また、ユーザーに Microsoft アカウント (つまり、Skype、Outlook.com などの Microsoft サービスへのサインインに使用するアカウント) がある場合は、ロールの割り当ても永続的に維持してください。 ロールの割り当てをアクティブ化するために Microsoft アカウントを持つユーザーに多要素認証が必要な場合、ユーザーはロックアウトされます。
+
+### [Discovery and insights (preview)](検出と分析情報 (プレビュー)) を開く
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
+2. **ID ガバナンス**&gt;**特権 ID 管理**&gt;**Microsoft Entra ロール**&gt;**ディスカバリーと分析情報 (プレビュー)** にアクセスします。
+3. ページを開くと、検出プロセスが開始され、関連するロールの割り当てが検索されます。
+
+    [Image: Microsoft Entra ロールの検出と分析情報ページを示すスクリーンショット。]
+4. [ **グローバル管理者の削減**] を選択します。
+
+    [Image: [全体管理者の削減] アクションが選択された [検出と分析情報 (プレビュー)] を示すスクリーンショット。]
+5. グローバル管理者ロールの割り当ての一覧を確認します。
+
+    [Image: すべてのグローバル管理者を示す [ロール] ウィンドウを示すスクリーンショット。]
+6. [ **次へ** ] を選択して、対象にするユーザーまたはグループ **を選択し** 、[対象にする] または **[割り当ての削除**] を選択します。
+
+    [Image: ロールの対象にするメンバーを選択するオプションを含む、メンバーを対象ページに変換する方法を示すスクリーンショット。]
+7. 必要に応じて、すべてのグローバル管理者が自分のアクセス権を確認する必要があります。
+
+    [Image: [アクセス レビュー] セクションを示す [全体管理者] ページを示すスクリーンショット。]
+8. これらの変更のいずれかを選択すると、Azure の通知が表示されます。
+9. 他の特権ロールと**サービス プリンシパル ロールの**割り当てに対して上記の手順を繰り返すには、[**永続的なアクセスを排除**する] または [サービス プリンシパルの確認] を選択します。 サービス プリンシパルのロールの割り当てでは、ロールの割り当てのみを削除できます。
+
+    [Image: 永続的なアクセスを排除し、サービス プリンシパルを確認するための追加の洞察オプションを示すスクリーンショット。]
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-troubleshoot"} -->
+## Privileged Identity Management で拒否されたリソース アクセスのトラブルシューティング - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-troubleshoot
+- Summary: Microsoft Entra Privileged Identity Management (PIM) でロールに関するシステム エラーのトラブルシューティング方法を説明します。
+
+### 概要
+
+Microsoft Entra ID の Privileged Identity Management (PIM) で問題が発生している場合は、この記事に記載されている情報がこれらの問題の解決に役立ちます。
+
+### Azure リソースへのアクセスが拒否されました
+
+#### 問題
+
+Azure リソースのアクティブな所有者またはユーザー アクセス管理者は、Privileged Identity Management 内で自分のリソースを見ることはできますが、資格のある割り当てを行ったり、リソース概要ページからロールの割り当ての一覧を表示したりするといったアクションを実行することはできません。 これらのアクションを実行すると、承認エラーが発生します。
+
+#### 原因
+
+この問題は、PIM サービス プリンシパルのユーザー アクセス管理者ロールが、誤ってサブスクリプションから削除された場合に発生する可能性があります。 Privileged Identity Management サービスが Azure リソースにアクセスするには、MS-PIM サービス プリンシパルに常に [ユーザー アクセス管理者ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#user-access-administrator) が割り当てられている必要があります。
+
+#### 解決方法
+
+サブスクリプション レベルで Privileged Identity Management サービス プリンシパル名 (MS-PIM) にユーザー アクセス管理者ロールを割り当てます。 この割り当てにより、Privileged Identity Management サービスは Azure リソースにアクセスできます。 要件に応じて、管理グループ レベルまたはサブスクリプション レベルでロールを割り当てます。 サービス プリンシパルの詳細については、「 [アプリケーションをロールに割り当てる」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-service-principal-portal#assign-a-role-to-the-application)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions"} -->
+## PIM ロールのアクティブ化用にカスタム拡張機能を構成する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions
+- Summary: カスタム ビジネス ロジックをロールアクティブ化ワークフローに統合するために、Microsoft Entra Privileged Identity Management (PIM) でカスタム拡張機能を構成する方法について説明します。
+
+Microsoft Entra Privileged Identity Management (PIM) のカスタム拡張機能を使用すると、組織はカスタム ビジネス ロジックをロールのアクティブ化プロセスに統合できます。 これらの拡張機能は、PIM がポリシー評価中に呼び出す REST API として実装されます。 カスタム拡張機能はアクティブ化要求を評価し、アクティブ化を許可するか拒否するかを示す決定を PIM に返します。
+
+カスタム拡張機能を使用して以下を行います。
+
+- 内部システムに対してチケット番号を検証します。
+- 雇用状態やロールの適格性など、HR ベースのアクセス規則を適用します。
+- コンプライアンス ワークフローまたは監査システムを統合します。
+- ビジネス コンテキストに基づいて動的承認ロジックを適用します。
+- 手動承認後、PIM が割り当てをプロビジョニングする前に、非同期検証を実行します。
+- アクティブ化中に、コスト センターやプロジェクト コードなどの追加のビジネス コンテキストを収集します。
+
+カスタム拡張機能では、グループの PIM、Microsoft Entra ロールの PIM、Azure リソースの PIM がサポートされます。
+
+[Image: アクティブ化要求からポリシー評価、カスタム拡張機能 API、および外部サービスまでの PIM カスタム拡張機能アーキテクチャ フローを示す図。]
+
+### ライセンス要件
+
+PIM でカスタム拡張機能を使用するには、アクティブなMicrosoft Entra ID ガバナンスまたはMicrosoft Entra スイート ライセンスが必要です。 Microsoft Entra ID P2 だけでは、PIM カスタム拡張機能は含まれません。 詳細については、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」を参照してください。
+
+### 前提条件
+
+- 少なくとも **特権ロール管理者** ロールが割り当てられていること。
+- HTTP POST 要求を受け入れ、PIM が想定する形式で評価応答を返す REST API エンドポイント。 API は任意の言語で構築でき、任意のプラットフォームでホストできます。
+- PIM とカスタム拡張機能エンドポイント間の通信をセキュリティで保護するためのMicrosoft Entra ID アプリケーション登録。
+- 操作に応じて必要な、次の委任された Microsoft Graph のアクセス許可:
+
+    | Operation | 権限（最小特権） |
+    | --- | --- |
+    | カスタム拡張機能を作成または更新する | `PrivilegedAccess-CustomExt.ReadWrite.All` |
+    | カスタム拡張機能を取得または一覧表示する | `PrivilegedAccess-CustomExt.Read.All` |
+
+### カスタム拡張機能のしくみ
+
+ユーザーがロールのアクティブ化要求を送信すると、PIM:
+
+1. 要求に適用されるロール管理ポリシーを評価します。
+2. カスタム拡張機能が該当するポリシー ステージ用に構成されている場合に、顧客がホストする REST エンドポイントを呼び出します。
+3. 拡張機能がアクティブ化を評価するために必要な要求情報を送信します。
+4. 拡張機能が顧客定義のビジネス ロジックを適用し、結果を返すのを待ちます。
+5. 監査と追跡可能性のために操作を記録します。
+6. 拡張機能の種類と返された結果に基づいて、要求を続行し、拒否し、自動承認し、または延期します。
+
+### 手順 1 - カスタム拡張機能エンドポイントを構築する
+
+PIM からの HTTP POST 要求を受け入れる REST API を構築します。 ロールのアクティブ化中、PIM は、アクティブ化を評価するために必要な情報を含む要求ペイロードをエンドポイントに送信します。 API は要求を評価し、アクティブ化を承認、自動承認、または拒否するかどうかを示す応答を返します。
+
+PIM が送信する要求モデルは、リソースの種類 (Microsoft Entra グループ、Microsoft Entra ロール、またはリソースAzureによって異なります。 次のセクションでは、使用されているリソースの種類に基づく例を示します。
+
+#### グループの PIM の要求モデル
+
+グループの PIM の要求モデルでは、PIM は `privilegedAccessGroupAssignmentScheduleRequest` オブジェクトを送信します。 完全なスキーマについては、「 [assignmentScheduleRequest の作成](https://learn.microsoft.com/ja-jp/graph/api/privilegedaccessgroup-post-assignmentschedulerequests)」を参照してください。
+
+```json
+{
+  "@odata.type": "#microsoft.graph.privilegedAccessGroupAssignmentScheduleRequest",
+  "id": "String (identifier)",
+  "status": "String",
+  "action": "String",
+  "justification": "String",
+  "principalId": "String",
+  "accessId": "String",
+  "groupId": "String",
+  "scheduleInfo": {
+    "@odata.type": "microsoft.graph.requestSchedule"
+  },
+  "ticketInfo": {
+    "@odata.type": "microsoft.graph.ticketInfo"
+  }
+}
+```
+
+#### Microsoft Entra ロール向け PIM の申請モデル
+
+Microsoft Entra ロールの PIM の要求モデルでは、PIM は `unifiedRoleAssignmentScheduleRequest` オブジェクトを送信します。 完全なスキーマについては、「 [roleAssignmentScheduleRequests の作成](https://learn.microsoft.com/ja-jp/graph/api/rbacapplication-post-roleassignmentschedulerequests)」を参照してください。
+
+```json
+{
+  "@odata.type": "#microsoft.graph.unifiedRoleAssignmentScheduleRequest",
+  "id": "String (identifier)",
+  "status": "String",
+  "action": "String",
+  "principalId": "String",
+  "roleDefinitionId": "String",
+  "directoryScopeId": "String",
+  "justification": "String",
+  "scheduleInfo": {
+    "@odata.type": "microsoft.graph.requestSchedule"
+  },
+  "ticketInfo": {
+    "@odata.type": "microsoft.graph.ticketInfo"
+  }
+}
+```
+
+#### Azure リソースの PIM の要求モデル
+
+AZURE リソースの PIM の要求モデルでは、PIM はロール割り当てスケジュール要求オブジェクトを送信します。 完全なスキーマについては、「 [ロールの割り当てスケジュール要求 - 作成」](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create)を参照してください。
+
+```json
+{
+  "properties": {
+    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
+    "principalType": "User",
+    "requestType": "SelfActivate",
+    "roleDefinitionId": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}",
+    "scope": "/subscriptions/{subscriptionId}",
+    "justification": "String",
+    "scheduleInfo": {
+      "startDateTime": "2020-09-09T21:35:27.91Z",
+      "expiration": {
+        "type": "AfterDuration",
+        "duration": "PT8H"
+      }
+    },
+    "ticketInfo": {
+      "ticketNumber": "String",
+      "ticketSystem": "String"
+    }
+  }
+}
+```
+
+#### 応答モデル
+
+カスタム拡張機能は、アクティブ化要求を評価した後、評価結果とサポートの詳細を含む PIM への応答を返す必要があります。
+
+| フィールド | タイプ | Description |
+| --- | --- | --- |
+| `evaluationId` | String | 評価用のカスタム拡張機能によって生成される一意の識別子。 この値は、追跡可能性のために PIM 監査に記録されます。 |
+| `evaluationOutcome` | String | 評価の結果。 事前承認延長機能では、`Approved`、`AutoApproved`、および`Denied` がサポートされます。 承認後拡張機能では、`approved`、`denied`、および`deferred`がサポートされます。 |
+| `reason` | List&lt;String&gt; | 評価結果を説明するメッセージ。 これらのメッセージは、要求が拒否されたときに UI に表示されます。 |
+
+次の例は、各結果の有効な応答ペイロードを示しています。
+
+**承認済み**: すべての検証チェックに合格し、通常の PIM ワークフローに従ってアクティベーションが進められます:
+
+```json
+{
+  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
+  "evaluationOutcome": "Approved",
+  "reason": ["Valid request"]
+}
+```
+
+**AutoApproved**: 要求は自動承認の条件を満たし、アクティブ化は手動の PIM 承認を必要とせずに続行されます。
+
+```json
+{
+  "evaluationId": "bbbb1111-cc22-3333-44dd-555555eeeeee",
+  "evaluationOutcome": "AutoApproved",
+  "reason": ["High severity incident for on-call engineer, bypass manual approval"]
+}
+```
+
+**拒否**: 1 つ以上の検証チェックが失敗し、PIM によってアクティブ化がブロックされます。
+
+```json
+{
+  "evaluationId": "cccc2222-dd33-4444-55ee-666666ffffff",
+  "evaluationOutcome": "Denied",
+  "reason": ["Requestor has not cleared Cloud Screening"]
+}
+```
+
+**遅延**: 承認後の延長には、決定を下すためにより多くの時間が必要です。 PIM は、拡張機能が `/updateRequest`を呼び出すまで要求を一時停止します。
+
+```json
+{
+  "evaluationId": "dddd3333-ee44-5555-66ff-777777aaaaaa",
+  "evaluationOutcome": "deferred",
+  "reason": ["Waiting for the change advisory board decision"]
+}
+```
+
+### 手順 2 - Microsoft Entra IDを使用してカスタム拡張機能サービスをセキュリティで保護する
+
+Microsoft Entra ID アプリケーションを登録し、トークン検証を構成することで、PIM とカスタム拡張機能 REST API 間の通信をセキュリティで保護します。
+
+#### 手順 2.A - カスタム拡張機能サービスのMicrosoft Entra ID アプリケーションを登録する
+
+カスタム拡張機能サービスは、Microsoft Entra ID アプリケーションによってサポートされている必要があります。 PIM では、このアプリ登録を使用してカスタム拡張機能エンドポイントに対する認証を行い、API のアクセス トークンを要求します。 Microsoft Entra ID アプリケーションを登録するには、次の手順に従います。
+
+1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
+2. **Identity**&gt;**アプリケーション**&gt;**アプリの登録** に移動します。
+3. **新規登録**を選択します。
+4. わかりやすいアプリケーション名 (例: `Contoso PIM Custom Extension API`) を入力します。
+5. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。
+6. このサービス間の登録には、リダイレクト URI は必要ありません。
+7. **登録**を選択します。
+
+##### アプリケーション ID URI を構成する
+
+アプリが作成されたら、アプリケーション ID URI を構成します。 アプリケーション ID URI のホスト名は、カスタム拡張機能エンドポイント URL のホスト名と一致する必要があります。
+
+1. アプリの登録を開き、[ **API の公開]** に移動します。
+2. [**アプリケーション ID URI**] の横にある **[設定**] を選択します。
+3. API を表す値を入力します。 URI は、アプリ登録のアプリケーション (クライアント) ID で終わる必要があります。 たとえば、カスタム拡張機能エンドポイントが `https://api.contoso.com/webhooks/entra-role-assignments` で、アプリケーション (クライアント) ID が `00001111-aaaa-2222-bbbb-3333cccc4444` の場合、アプリケーション ID URI を次のように設定します: `api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444`
+4. **保存**を選びます。 [Image: PIM カスタム拡張機能 API を保護するアプリ登録のスクリーンショット。]
+
+アプリケーション ID URI を保存します。 PIM でカスタム拡張機能を構成するときに、この値を `resourceId` として指定します。
+
+#### 手順 2.B - カスタム拡張機能への要求が PIM から送信されていることを確認する
+
+PIM は、カスタム拡張機能 REST API を呼び出すと、Microsoft Entra IDによって発行されたベアラー トークンを含む HTTP Authorization ヘッダーを送信します。 API に次のトークン検証チェックを実装します。
+
+- **アプリケーション要求の呼び出し** - `appid` 要求 (V1 トークンの場合) または `azp` 要求 (V2 トークンの場合) に `00001111-aaaa-2222-bbbb-3333cccc4444`値が含まれていることを検証します。 この値は、呼び出し元としてMicrosoft Entra Privileged Identity Managementを識別します。
+- **audience クレーム** - `aud` クレームに、アプリ登録用に構成したアプリケーション ID URI が含まれていることを検証します。
+- **発行者のクレーム** - `iss` のクレームに、ご利用のテナント用の Microsoft Entra 発行者 URL (`https://login.microsoftonline.com/{tenantId}/v2.0`) が含まれていることを確認してください
+
+### 手順 3 - PIM にカスタム拡張機能をオンボードする
+
+PIM がロールのアクティブ化要求中にエンドポイントを呼び出すことができるように、テナントにカスタム拡張機能を作成します。 拡張機能を作成するときは、エンドポイント PIM 呼び出し、そのエンドポイントのセキュリティ保護に使用されるMicrosoft Entra ID リソース、および拡張機能が適用される PIM リソースの種類を定義します。
+
+#### 委任されたMicrosoft Graphアクセス許可が必要です
+
+`PrivilegedAccess-CustomExt.ReadWrite.All`を使用して、カスタム拡張機能を作成または更新します。 `PrivilegedAccess-CustomExt.Read.All`を使用して、カスタム拡張機能の読み取りまたは一覧表示を行います。
+
+#### Microsoft Graphを使用してカスタム拡張機能を作成する
+
+カスタム拡張機能を作成するために、MICROSOFT Graph API `beta` エンドポイントに POST 要求を送信します。
+
+```http
+POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/customExtensions
+Content-Type: application/json
+```
+
+次の例では、グループの PIM 用のカスタム拡張機能を作成します。
+
+```json
+{
+  "@odata.type": "#microsoft.graph.roleManagementCustomCalloutExtension",
+  "displayName": "Role Assignment Ticket Validation",
+  "description": "Validates ticket info provided by requestor against ServiceNow",
+  "type": "postApproval",
+  "endpointConfiguration": {
+    "@odata.type": "#microsoft.graph.httpRequestEndpoint",
+    "targetUrl": "https://api.contoso.com/webhooks/entra-role-assignments"
+  },
+  "clientConfiguration": {
+    "@odata.type": "#microsoft.graph.customExtensionClientConfiguration",
+    "timeoutInMilliseconds": 10000,
+    "maximumRetries": 3
+  },
+  "authenticationConfiguration": {
+    "@odata.type": "#microsoft.graph.azureAdTokenAuthentication",
+    "resourceId": "api://api.contoso.com/a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1"
+  },
+  "resourceType": "entraGroups",
+  "customAttributes": [
+    "costCenter",
+    "projectCode"
+  ]
+}
+```
+
+Note
+
+そのコード スニペットのリソース ID には、使用する独自の ID を入力します。
+
+次の表では、カスタム拡張 API モデルのキー フィールドについて説明します。
+
+| フィールド | タイプ | Description |
+| --- | --- | --- |
+| `id` | String | カスタム拡張機能に割り当てられた一意の識別子。 |
+| `displayName` | String | 管理エクスペリエンスに表示されるカスタム拡張機能のフレンドリ名。 |
+| `description` | String | カスタム拡張機能の機能の説明。 |
+| `type` | String | PIM が拡張機能を呼び出す段階。 有効値は `preApproval` または `postApproval` です。 |
+| `endpointConfiguration` | Object | PIM が呼び出す HTTP エンドポイントの構成。 |
+| `endpointConfiguration.@odata.type` | String | エンドポイント構成の種類。 `#microsoft.graph.httpRequestEndpoint` を使用してください。 |
+| `endpointConfiguration.targetUrl` | String | カスタム拡張機能呼び出しを受信する HTTPS エンドポイント。 |
+| `clientConfiguration` | Object | エンドポイントへの呼び出しのタイムアウトと再試行の構成。 |
+| `clientConfiguration.@odata.type` | String | クライアント構成の種類。 `#microsoft.graph.customExtensionClientConfiguration` を使用してください。 |
+| `clientConfiguration.timeoutInMilliseconds` | Integer | PIM がエンドポイントの応答を待機する最大時間。 |
+| `clientConfiguration.maximumRetries` | Integer | 呼び出しが失敗した場合の再試行の最大数。 |
+| `authenticationConfiguration` | Object | エンドポイントの Microsoft Entra 認証構成。 |
+| `authenticationConfiguration.@odata.type` | String | 認証構成の種類。 `#microsoft.graph.azureAdTokenAuthentication` を使用してください。 |
+| `authenticationConfiguration.resourceId` | String | エンドポイントをセキュリティで保護するMicrosoft Entra アプリのアプリケーション ID URI。 |
+| `resourceType` | String | 拡張機能が適用される PIM プロバイダーを識別します。 |
+| `customAttributes` | 文字列コレクション | ロールのアクティブ化中に追加情報を収集し、拡張機能要求に含めるオプションの属性名。 |
+
+応答が成功すると、作成されたカスタム拡張オブジェクトを含む HTTP `201 Created` 状態コードが返されます。
+
+#### UI のウォークスルー
+
+Microsoft Entra 管理センターを使用してカスタム拡張機能を作成することもできます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
+2. **Identity governance**&gt;**Privileged Identity Management**&gt;**Custom Extensions** に移動します。
+3. [ **カスタム拡張機能の作成] を選択します**。
+4. [ **基本** ] タブで、名前と説明を入力し、リソースの種類を選択します。
+5. カスタム拡張機能の種類として、**事前承認** または **承認後** を選択します。 postapproval 拡張機能は、手動承認の後、PIM が割り当てをプロビジョニングする直前に実行されます。
+
+    [Image: 新しい PIM カスタム拡張機能の [基本] タブのスクリーンショット。事前承認拡張機能と事後承認拡張機能の種類が含まれます。]
+6. [ **エンドポイントの構成** ] タブで、カスタム拡張機能エンドポイントのターゲット URL、タイムアウト、および最大再試行回数を入力します。
+
+    [Image: PIM カスタム拡張機能のエンドポイント構成のスクリーンショット。]
+7. [ **API 認証** ] タブで、カスタム拡張機能エンドポイントをセキュリティで保護するアプリケーション登録を選択します。
+
+    [Image: PIM カスタム拡張機能の API 認証構成のスクリーンショット。]
+8. [ **カスタム属性** ] タブで、アクティブ化時にユーザーが入力する必要がある追加の属性の名前を追加します。 詳細については、「 カスタム属性」を参照してください。
+
+    [Image: PIM カスタム拡張機能のカスタム属性構成のスクリーンショット。]
+9. [ **確認と作成** ] タブで、構成を確認し、[ **作成**] を選択します。
+
+    [Image: 新しい PIM カスタム拡張機能のレビュー ページのスクリーンショット。]
+
+カスタム拡張機能が作成されると、 **カスタム拡張機能** の一覧に表示されます。
+
+[Image: 作成後にPrivileged Identity Managementで使用できるカスタム拡張機能の一覧。]
+
+### 手順 4 - カスタム拡張機能を PIM ロール設定にリンクする
+
+カスタム拡張機能を導入したら、アクティブ化時に PIM がその拡張機能を呼び出す必要がある各ロールのロール設定に関連付けます。 グループのロール設定を更新するには、そのグループの所有者ロールが必要です。
+
+#### グループロール設定の PIM へのリンク
+
+カスタム拡張機能をグループ ロールにリンクするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Identity governance**&gt;**Privileged Identity Management** に移動します。
+3. **[グループ] を選択します**。
+4. ターゲット グループを選択し、ロール管理エクスペリエンスを開きます。
+5. [ **設定] を** 選択して、グループで使用可能なロールを表示します。
+
+    [Image: グループ ロールの設定のスクリーンショット。]
+6. **所有者**や**メンバー**など、構成するロールを選択し、ロールの設定を開きます。
+7. **[編集]** を選択します。
+8. **有効化するには事前承認済みのカスタム拡張機能を要求**または**有効化するには事後承認済みのカスタム拡張機能を要求**を選択します。
+9. このロールにリンクするカスタム拡張機能を選択します。
+10. 拡張機能を呼び出し、拒否または呼び出しの失敗を強制せずに結果を記録するには、 **監査モード**を有効にします。
+
+    [Image: 事前承認のカスタム拡張機能が選択されているグループ ロール設定のスクリーンショット。]
+11. [ **保存] を** 選択して、更新されたロール設定を適用します。
+
+保存すると、ロール設定の詳細ページで、カスタム拡張機能がリンクされていることを確認します。
+
+[Image: カスタム拡張機能のロール設定の詳細のスクリーンショット。]
+
+同様のプロセスに従って、カスタム拡張機能をAzureリソース ロールとMicrosoft Entra ディレクトリ ロールにリンクできます。
+
+### 手順 5 - ロールのアクティブ化フローを確認する
+
+構成が完了したら、ロールをアクティブ化し、PIM が API に要求を送信し、決定を強制することを確認することで、カスタム拡張機能が期待どおりに動作することを確認します。
+
+1. ロールの対象となるユーザーとして [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
+2. **Privileged Identity Management** に移動し、カスタム拡張機能が構成されているロールをアクティブにします。
+3. 必要な根拠、チケット情報、およびカスタム属性を指定します。
+
+    [Image: チケット情報とカスタム属性を使用してロールをアクティブ化するスクリーンショット。]
+4. アクティブ化要求を送信します。
+5. API エンドポイントが PIM から POST 要求を受信することを確認します。
+6. PIM がカスタム拡張機能によって返される決定を強制していることを確認します。
+
+    - **承認済み**: アクティブ化は、他の承認手順を含め、通常の PIM ワークフローを通じて続行されます。
+    - **AutoApproved**: アクティブ化は、手動の PIM 承認を必要とせずに続行されます。
+    - **拒否**: アクティブ化はブロックされ、API 応答に含まれる理由メッセージが PIM UI に表示されます。
+
+    次の例は、チケット情報を検証したカスタム拡張機能によって拒否されたアクティブ化を示しています。
+
+    [Image: カスタム拡張機能がチケット番号を拒否したため、PIM のアクティブ化が拒否されたことを示すスクリーンショット。]
+
+### 承認前および承認後の延長
+
+承認前および承認後の拡張機能はブロッキングゲートですが、アクティブ化ワークフローの異なるポイントで実行されます。
+
+| 能力 | `preApproval` | `postApproval` |
+| --- | --- | --- |
+| 実行箇所 | 手動承認前 | 手動承認後、割り当てのプロビジョニングの直前 |
+| サポート対象の結果 | `Approved`、`Denied`、`AutoApproved` | `approved`、`denied`、`deferred` |
+| 手動承認をスキップする | はい、`AutoApproved` を使用します | いいえ、手動承認は既に完了しています |
+| 遅延評価 | No | はい、`/updateRequest`を通じて可能です。 |
+| ブロック | 手動による承認とプロビジョニング | 割り当てのプロビジョニング |
+| 一般的なシナリオ | コンプライアンスの事前審査、リスク評価、早期拒否、条件付き自動承認 | IT サービス管理の検証、セキュリティ スキャン、外部承認、非同期処理 |
+
+PIM 承認者が申請を確認する前に、事前承認延長機能を使用して申請を評価します。 組み込みの PIM 承認ステージの後、PIM が割り当てをプロビジョニングする前にカスタム ロジックを実行する必要がある場合は、postapproval 拡張機能を使用します。
+
+Note
+
+承認後の延長機能は、ロールのアクティブ化後に実行されません。 手動承認後、ロールの割り当てがプロビジョニングされる前に実行されます。
+
+#### 各拡張機能タイプの使い分け
+
+事前承認延長機能を使用して、次の操作を行います:
+
+- 人間の承認者が要求を確認する前に、コンプライアンスまたはリスク チェックを実行します。
+- 定義された条件を満たすリスクの低い要求を自動承認します。
+- 外部データに基づいて要求を早期に拒否します。
+- 明確に有効または無効な要求をフィルター処理することで、承認者のワークロードを減らします。
+
+承認後延長機能を使用して、次の処理を行います。
+
+- PIM 承認後に別のカスタム承認ワークフローを実行します。
+- アクセスを付与する前に、IT サービス管理チケットを確認してください。
+- セキュリティ スキャンまたはその他の実行時間の長いプロセスを実行します。
+- 決定を延期し、最終的な結果で後で PIM を実行します。
+
+#### 承認後の遅延評価を完了する
+
+事後承認延長機能は、決定に時間が必要な場合に `deferred` を返すことができます。 PIM は要求を `PostApprovalExtensionPendingEvaluation` 状態にし、ロールの割り当てをプロビジョニングしません。 非同期プロセスが完了すると、拡張機能は元のアクティブ化要求に対して `/updateRequest` を呼び出し、最終的な `approved` または `denied` の決定を渡します。
+
+拡張機能は、拡張機能用に構成されたのと同じMicrosoft Entraアプリ登録を使用して、コールバック API に対して認証する必要があります。 PIM は、呼び出し元のアプリケーション ID が登録済みアプリケーションと一致することを確認します。 コールバックは再び `deferred` を返すことはできません。
+
+遅延フローは次のように動作します。
+
+1. PIM は、手動承認後に承認後延長機能を呼び出します。
+2. 拡張機能は、より多くの時間を必要とするため、 `deferred` を返します。
+3. PIM は要求を `PostApprovalExtensionPendingEvaluation` に送信します。
+4. 拡張機能は、非同期で行われる検証または承認のプロセスを完了します。
+5. 拡張機能は、プロバイダー固有の `/updateRequest` エンドポイントを `approved` または `denied`で呼び出します。
+6. PIM はコールバックを検証し、割り当てをプロビジョニングまたは拒否します。
+
+##### Microsoft Entra ロール
+
+以下を使用してください。
+
+```http
+POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/{requestId}/updateRequest
+Content-Type: application/json
+```
+
+```json
+{
+  "evaluationOutcome": "approved",
+  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
+  "reason": "The external compliance system approved the request."
+}
+```
+
+##### グループ向け PIM
+
+以下を使用してください。
+
+```http
+POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{requestId}/updateRequest
+Content-Type: application/json
+```
+
+```json
+{
+  "evaluationOutcome": "denied",
+  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
+  "reason": "The external compliance system denied the request."
+}
+```
+
+##### Azureのリソース
+
+以下を使用してください。
+
+```http
+POST https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{requestId}/updateRequest?api-version=2020-10-01
+Content-Type: application/json
+```
+
+```json
+{
+  "evaluationOutcome": "denied",
+  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
+  "reason": [
+    "The change advisory board rejected ticket CHANGE-9921."
+  ]
+}
+```
+
+##### コールバック エンドポイントの概要
+
+| Provider | エンドポイント |
+| --- | --- |
+| Microsoft Entra ロール | `POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/{requestId}/updateRequest` |
+| グループ向け PIM | `POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{requestId}/updateRequest` |
+| Azureのリソース | `POST https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{requestId}/updateRequest?api-version=2020-10-01` |
+
+コールバック要求本文では、次のプロパティがサポートされています。
+
+| Property | Required | Description |
+| --- | --- | --- |
+| `evaluationOutcome` | Yes | 最終的な結果。 `approved`または`denied`を使用します；コールバックは`deferred`を返すことはできません。 |
+| `evaluationId` | Yes | 元の拡張機能の応答の相関 ID |
+| `reason` | No | 決定の理由（人が読める形式） Azure Resource Managerは文字列コレクションを受け入れます。Microsoft Graphは文字列を受け入れます。 |
+| `scheduleInfo` | No | Microsoft Graph のみ。 承認済みリクエストのオプションの更新済みアクティブ化スケジュール。 |
+
+返された HTTP 状態に基づいてコールバックの失敗を処理します。
+
+| HTTP 状態 | 原因 |
+| --- | --- |
+| `400 Bad Request` | 要求がコールバックを待機していないか、コールバックの結果が `approved` または `denied`ではありません。 |
+| `401 Unauthorized` | 呼び出し元のアプリケーションが、カスタム拡張機能に登録されているアプリと一致しません。 |
+| `404 Not Found` | 要求 ID が存在しません。 |
+
+### カスタム属性
+
+カスタム属性は、アクティブ化中に追加のキーと値のコンテキストを収集し、拡張要求に含めます。 コスト センター、プロジェクト コード、業務上の正当な理由カテゴリ、外部システムの識別子など、標準要求の一部ではない情報が拡張機能に必要な場合は、カスタム属性を使用します。
+
+拡張機能を作成するときに属性名を追加します。 アクティブ化中に、ユーザーは対応する値を入力します。 PIM は、プロバイダー固有の形式で値を送信します。
+
+#### Azureのリソース
+
+Azure リソース ロールの場合、PIM は`customAttributes`配列を送信します。
+
+```json
+{
+  "customAttributes": [
+    {
+      "attributeName": "costCenter",
+      "attributeValue": "CC-4521"
+    },
+    {
+      "attributeName": "projectCode",
+      "attributeValue": "PROJ-ALPHA"
+    }
+  ]
+}
+```
+
+#### Microsoft Entra ロール
+
+Microsoft Entra ロールの場合、PIM は JSON でエンコードされた`customData`文字列を送信します。
+
+```json
+{
+  "customData": "{\"costCenter\":\"CC-4521\",\"projectCode\":\"PROJ-ALPHA\"}"
+}
+```
+
+#### グループ向け PIM
+
+グループの PIM の場合、PIM は JSON でエンコードされた `customData` 文字列も送信します。
+
+```json
+{
+  "customData": "{\"costCenter\":\"CC-4521\",\"approverGroup\":\"finance-approvers\"}"
+}
+```
+
+| Provider | フィールド | Format |
+| --- | --- | --- |
+| Azureのリソース | `customAttributes` | `attributeName`オブジェクトと`attributeValue` オブジェクトの配列。 |
+| Microsoft Entra ロール | `customData` | JSON でエンコードされた文字列。 |
+| グループ向け PIM | `customData` | JSON でエンコードされた文字列。 |
+
+クエリ、ワークフロー、またはアクセス判定で使用する前に、API のカスタム属性の名前と値を検証します。
+
+### クイック リファレンス
+
+#### 拡張型の意思決定マトリックス
+
+| Scenario | `preApproval` | `postApproval` |
+| --- | --- | --- |
+| 承認者による承認前のコンプライアンス チェック | 最適 | 適用なし |
+| リスクの低いリクエストを自動承認する | 最適 | サポートしていません |
+| 外部データに基づいてブロックする | Supported | Supported |
+| PIM 承認後のカスタム承認 | 適用なし | 最適 |
+| コールバックを使用した非同期処理 | サポートしていません | 最適 |
+| プロビジョニング前のセキュリティ スキャン | 適用なし | 最適 |
+
+#### 評価結果のクイック リファレンス
+
+| 結果 | `preApproval`効果 | `postApproval`効果 | コールバック効果 |
+| --- | --- | --- | --- |
+| `Approved` / `approved` | 手動承認に進みます。 | プロビジョニングを続行します。 | 保留中の要求を解決し、ロールをプロビジョニングします。 |
+| `Denied` / `denied` | 要求を拒否します。 | 要求を拒否します。 | 保留中の要求を解決し、拒否します。 |
+| `deferred` | サポートされていません。 | 一時停止して `/updateRequest` を待機します。 | サポートされていません。コールバックは再度遅延実行することはできません。 |
+| `AutoApproved` | 手動承認をスキップします。 | サポートされていません。 | サポートされていません。 |
+
+#### Postapproval 要求の状態遷移
+
+次の表は、承認後の評価結果とコールバックの決定に基づいて要求の状態がどのように遷移するかを示しています。
+
+| 段階 | 結果 | 新しいステータス | 次のステップ |
+| --- | --- | --- | --- |
+| 承認後延長 | `approved` | 許可済み | PIM は割り当てを設定します。 |
+| 承認後延長 | `denied` | 拒否する | 要求は終了します。 |
+| 承認後延長 | `deferred` | `PostApprovalExtensionPendingEvaluation` | PIM は `/updateRequest`を待っています。 |
+| コールバック | `approved` | `PostApprovalExtensionAdminApproved` | PIM は割り当てを設定します。 |
+| コールバック | `denied` | `PostApprovalExtensionAdminDenied` | 要求は終了します。 |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/reconciliation-overview"} -->
+## 調整の概要 - Microsoft Entra ID ガバナンス - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/reconciliation-overview
+- Summary: Microsoft Entra ID ガバナンスの調整によって、アクセスドリフトの可視性、適用、および修復がどのように提供されるかについて説明します。
+
+調整は、アプリケーション、グループ、およびディレクトリへのアクセスをガバナンス ポリシーに合わせて維持するのに役立つ ID ガバナンス機能です。
+
+Microsoft Entra ID ガバナンスでは、[アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-define)は、アクセス パッケージとエンタイトルメント管理の割り当てを通じてリソースにアクセスする必要があるユーザーを定義します。 管理者がユーザーをグループに直接割り当てたり、アプリケーション所有者がローカル アカウントを作成したり、スクリプトでディレクトリのアクセス許可を変更したりすると、これらのポリシーの外部で変更が発生する可能性があります。 照合により、管理者はアクセスの整合性が取れていない箇所を把握し、強制適用が可能な場合はドリフトを防止し、アクセスを再びガバナンス下に置く方法を判断できます。
+
+### アクセスのドリフト
+
+アクセス ドリフトは、管理されたアクセス ポリシーと実際のリソース割り当ての間の相違です。 時間の経過と同時に、管理されていない変更によって、ユーザーが不要になったアクセス権を保持したり、ポリシー承認なしでアクセス許可を持ったりするギャップが生じる可能性があります。
+
+通常、アクセス ドリフトは次のパターンによって発生します。
+
+- **アンマネージド リソースの割り当て**: ユーザーは、関連付けられたアクセス パッケージの割り当てまたは承認プロセスなしで、グループまたはエンタープライズ アプリケーションに直接追加されます。
+- **リソースの割り当てがない**: ユーザーはアクティブなアクセス パッケージの割り当てを持っていますが、対応するグループ メンバーシップまたはアプリケーションの割り当てが削除されたか、適用に失敗しました。
+- **孤立アカウントとローカル アカウント**: ターゲット アプリケーションまたはディレクトリにアカウントが存在し、Microsoft Entra IDに対応する ID または割り当てがありません。
+
+未対応の誤差により、ガバナンス制御が損なわれ、コンプライアンス監査が複雑になり、組織のリソース全体のセキュリティ リスクが高まる可能性があります。
+
+### 調整機能
+
+調整機能を使用すると、2 つの質問に答えるのに役立ちます。アクセスが調整外である場所と、アクセスをアラインメントに戻す方法です。
+
+- **可視性** 機能は、ガバナンス ポリシーと一致しないアクセスを検出して監視するのに役立ちます。
+- **強制と修復** の機能は、未承認の変更を防いだり、発生後の誤差を修正したりして、アクセスを調整し続けるのに役立ちます。
+
+これらのカテゴリは常にシーケンシャルとは限りません。適切なアプローチは、組織やリソースによって異なる場合があります。 組織では、可視性を使用して、多くのリソース間の既存のドリフトを把握し、適用を使用して機密性の高いリソースのドリフトを防ぎ、ソースでドリフトを防ぐことができない場合は修復を使用できます。
+
+### 可視化機能
+
+可視性機能は、実際のアクセスが管理されたアクセスと一致しない場所を示します。 可視性機能を使用して、アンマネージド アクセス、不足している割り当て、ガバナンス ポリシーとリソースの状態間の誤差を見つけます。
+
+#### ターゲット アプリケーションでのアカウント検出
+
+アカウント検出では、ターゲット アプリケーションが評価され、Microsoft Entra IDプロビジョニングの前または外部で作成された既存のユーザー アカウントが検索されます。 検出プロセスはターゲット システムをスキャンし、アカウントを次の 3 つのカテゴリに分類します。
+
+- **ローカル アカウント**: Microsoft Entra IDで一致する ID を持たないターゲット アプリケーション内のアカウント。
+- **未割り当てユーザー**: 現在アプリケーションに割り当てられていないMicrosoft Entra ID ユーザーと一致するアカウント。
+- **割り当てられたユーザー**: プロビジョニング サービスによって割り当てられ、管理されているMicrosoft Entra ID ユーザーと一致するアカウント。
+
+検出されたアカウントを分類すると、管理者は管理されていないアカウントをガバナンス ワークフローにオンボードしたり、古いアクセスを削除したりできます。 アカウント検出の構成の詳細については、アカウント検出を使用 [したターゲット アプリケーションでの ID の検出に関する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)ページを参照してください。
+
+#### アクセス パッケージのドリフトの検出
+
+アクセス パッケージの誤差検出では、ディレクトリ オブジェクトの現在の状態に対してエンタイトルメント管理ポリシーが評価されます。 このレポートでは、次のようなグループとエンタープライズ アプリケーション間の不一致が示されます。
+
+- 対応するアクセス パッケージの割り当てがないメンバーを含む Microsoft Entra グループ
+- 対応するアクセス パッケージの割り当てがないアプリケーション ロールが割り当てられているアプリケーション。
+- 想定されるグループ メンバーシップまたはアプリケーションの割り当てが見つからないアクティブなアクセス パッケージの割り当て。
+
+管理者は、Microsoft Entra 管理センターの誤差の概要を確認したり、テナント全体の分析のために詳細なレポートをエクスポートしたりできます。 誤差レポートを確認する方法については、「 [エンタイトルメント管理でレポートとログを表示](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-reports#view-access-package-drift)する」を参照してください。
+
+### 強制と修復の機能
+
+適用と修復の機能は、実際のアクセスをガバナンス ポリシーに合わせて維持するのに役立ちます。 これらの機能は、次の 2 つの方法で機能します。
+
+- ドリフトが発生する前に、**予防的な実施**によって未承認の変更がブロックまたは監査されます。
+- **修正修復** は、直接防止が利用できないシステムでドリフトが検出された後に、管理されたアクセスを復元するのに役立ちます。
+
+#### Active Directory グループの強制適用
+
+Active Directory グループの適用により、Microsoft Entra Cloud Sync を介して同期されたオンプレミス グループの予防的調整が提供されます。変更が発生した後にドリフトを検出する代わりに、グループの強制によって、ドメイン コントローラー レベルでの書き込み操作が制限されます。
+
+グループの強制適用が設定されている場合:
+
+- Active Directory ドメイン コントローラーは、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) の書き込み操作をポリシー セキュリティ識別子 (SID) に対して検証します。
+- マークされたグループに対する未承認の変更は、強制モードでブロックされるか、監査モードでログに記録されます。
+- 指定されたグループへの変更は、Microsoft Entra プロビジョニング サービスから行う必要があります。
+
+直接変更を防止することで、保護されたオンプレミス グループのずれを防止できます。 構成要件については、「[Microsoft Entra Cloud Sync でActive Directoryグループの適用を構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-ad-group-enforcement)する」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/reprocess-workflow"} -->
+## ライフサイクル ワークフローを使用してワークフロー実行を再処理する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/reprocess-workflow
+- Summary: この記事では、ライフサイクル ワークフローを使用してワークフロー実行を再処理する方法について説明します
+
+ワークフローの再処理は、ライフサイクル ワークフローを使用して作成されたワークフローを再度実行して、ワークフローが意図したとおりに動作することを保証する機能です。 これは、何らかの理由で失敗した実行を処理する場合に便利です。 この記事では、Microsoft Entra 管理センターを使用してワークフローを再処理する手順について説明します。これにより、ユーザーまたは特定の実行のワークフロー実行をすばやく効率的に管理できます。
+
+### Microsoft Entra 管理センターを使用してワークフローを再処理する
+
+Microsoft Entra 管理センターを使用してワークフローを再処理するには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)としてサインインします。
+2. **ID ガバナンス**&gt;**ライフサイクル ワークフロー**&gt;**のワークフローを参照してください**。
+3. ワークフロー一覧画面で、再処理するワークフローを選択します。
+4. ワークフローの概要ページで、[ **ワークフロー履歴**] を選択します。
+5. ワークフロー履歴画面で、[ **ユーザー** ] タブが自動的に開き、ワークフローによって処理されたユーザーの一覧が表示されます。
+6. ユーザーのワークフローを再処理するには、ワークフローを再処理するユーザーを選択し、[ **再処理**] を選択します。 [Image: ワークフローの再処理のスクリーンショット。]
+
+    注
+
+    一度に最大 10 人のユーザーを再処理できます。
+7. 実行に基づいてワークフローを再処理する場合は、[ **実行** ] タブを選択します。
+8. [ **実行** ] タブには、ワークフロー実行の完全な一覧が表示されます。 再処理する実行を選択し、[ **再処理**] を選択します。
+
+    注
+
+    一度に再処理できる実行は 1 つだけです。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/review-recommendations-access-reviews"} -->
+## アクセス レビューのためのレビューの推奨事項 - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews
+- Summary: Microsoft Entra アクセス レビューで、レビューの推奨事項を使ってグループ メンバーのアクセスをレビューする方法について説明します。
+
+ユーザーのアクセスをレビューし、アクセス レビューを実行する意思決定者は、システム ベースの推奨事項を使用して、それらのアクセスを続行するか、またはそのリソースへのアクセスを拒否するかどうかの決定に役立てることができます。 レビューの推奨事項を使用する方法の詳細については、[意思決定ヘルパーの有効化](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review#next-settings)に関するページを参照してください。
+
+### 前提条件
+
+ユーザーからグループへの所属に関する推奨事項を使用してレビューを作成するには、Microsoft Entra ID ガバナンス ライセンスが必要です。
+
+詳細については、「[License requirements ライセンスの要件](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview#license-requirements)」を参照してください。
+
+### 非アクティブなユーザーに関する推奨事項
+
+ユーザーが過去 30 日以内にテナントにサインインしていない場合、そのユーザーは "非アクティブ" と見なされます。 この動作は、アプリケーションの割り当てのレビュー用に調整されます。これにより、テナント全体ではなく、アプリ内の各ユーザーの最後のアクティビティが確認されます。 アクセス レビューで非アクティブなユーザーの推奨事項が有効になっている場合、レビューが開始されると各ユーザーの最後のサインイン日が評価され、30 日以内にサインインしていないユーザーには拒否の推奨アクションが与えられます。 さらに、これらの意思決定ヘルパーが有効になっている場合、レビュー担当者は、レビュー対象のすべてのユーザーの最後のサインイン日付を確認できます。 このサインイン日付と結果として得られるレコメンデーションはレビューが開始されたときに決定され、レビューの進行中は更新されません。
+
+### ユーザー対グループの所属
+
+より簡単で正確なレビュー エクスペリエンスにより、IT 管理者とレビュー担当者は情報に基づいてより多くの意思決定を行うことができます。 この Machine Learning ベースのレコメンデーションを利用すると、アクセス レビューを自動化するための扉が開き、インテリジェントな自動化を実現でき、アクセス権の構成証明の労力が軽減されます。
+
+ユーザーからグループへの所属は、組織のレポート構造で同様の特性を共有する 2 人以上のユーザーとして定義されます。
+
+この推奨では、組織の報告構造の類似性に基づき、グループ内の他のユーザーとのユーザーの関係を検出します。 推奨事項は、グループ内の残りのユーザーからのユーザーの平均距離を計算することによって計算されるスコアリング メカニズムに依存します。 その組織図に基づいて、他のすべてのグループ メンバーから離れているユーザーは、グループ内で "所属度が低い" と見なされます。
+
+アクセス レビューの作成者がこの意思決定ヘルパーを有効にしている場合、レビュー担当者はグループ アクセス レビューのユーザー対グループの所属に関するレコメンデーションを受信できます。
+
+注
+
+この機能はディレクトリ内のユーザーに対してのみ使用できます。 ユーザーにはマネージャー属性が必要であり、ユーザーからグループへの所属が機能するための組織階層の一部である必要があります。
+
+ユーザー数が 600 を超えるグループはサポートされていません。
+
+次の図には、化粧品会社における組織のレポート構造の例が含まれています。
+
+[Image: アクセス レビューの組織例グラフのスクリーンショット。]
+
+この例の画像のレポート構造に基づいて、グループ内の他のユーザーから統計的に有意な距離にあるユーザーは、グループ アクセス レビューのレビュー担当者によってユーザーからグループへの所属の推奨事項が選択された場合、システムによって "*拒否*" の推奨事項を受け取ります。
+
+たとえば、パーソナルケア部門で働いている Phil は、すべて化粧品部門で働いている Debby、Irwin、Emily と共にあるグループにいます。 このグループは*フレッシュスキン*と呼ばれます。 "フレッシュスキン" グループのアクセスレビューが実行された場合、報告構造や他のメンバーからの距離に基づいて、Phil は所属の度合いが低いとされます。 システムは、グループ アクセス レビューで **[拒否]** の推奨事項を作成します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/review-your-access"} -->
+## アクセス レビューでグループおよびアプリに対する自分のアクセスをレビューする - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/review-your-access
+- Summary: グループまたはアプリケーションに対する自分のアクセスをアクセス レビューでレビューする方法について説明します。
+
+企業でアクセス レビューという機能を使用して、Microsoft Entra ID およびその他の Microsoft Online Services 内のグループまたはアプリケーションへのアクセスを管理する方法が、Microsoft Entra ID により簡素化されます。
+
+この記事では、グループまたはアプリケーションに対する自分のアクセスをレビューする方法を説明します。
+
+### マイ アプリを使用して自分のアクセスを確認する
+
+アクセス レビューを実行する最初の手順は、アクセス レビューを見つけて開くことです。
+
+重要
+
+メールの受信に遅延が発生する可能性があり、場合によっては最大 24 時間かかる場合があります。 すべてのメールを確実に受信するため、azure-noreply@microsoft.com を信頼できる宛先のリストに追加してください。
+
+1. アクセス レビューを実行するように求める Microsoft からのメールを見つけます。 グループに対する自分のアクセスをレビューするためのメールの例を次に示します。
+
+    [Image: グループに対する自分のアクセスをレビューするための Microsoft からのメールの例]
+2. **[アクセスのレビュー]** リンクを選択して、アクセス レビューを開きます。
+
+メールが届いていない場合は、次の手順に従って、保留中のアクセス レビューを見つけることができます。
+
+1. https://myapps.microsoft.com から、マイ アプリ ポータルにサインインします。
+
+    [Image: アクセス許可があるアプリの一覧を示すマイ アプリ ポータル]
+2. ページの右上隅で、ユーザー記号を選択すると、自分の名前と既定の組織が表示されます。 複数の組織が一覧表示されている場合は、アクセス レビューの依頼元の組織を選択してください。
+3. ページの右側で、**[アクセス レビュー]** タイルを選択して、保留中のアクセス レビューの一覧を確認します。
+
+    このタイルが表示されない場合は、その組織に対して実施するアクセス レビューがないので、現時点で必要な対応はありません。
+
+    [Image: アプリとグループについての保留中のアクセス レビューの一覧]
+4. 実行するアクセス レビューの **[レビューの開始]** リンクを選びます。
+
+#### アクセス レビューを実行する
+
+アクセス レビューを開いたら、自分のアクセスを確認できます。
+
+1. 自分のアクセスをレビューし、アクセスが引き続き必要かどうかを判断します。
+
+    他のユーザーのアクセスをレビューするように要求した場合は、ページの外観が異なります。 詳細については、[グループまたはアプリケーションに対するアクセスのレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)に関するページを参照してください。
+
+    [Image: 開いているアクセス レビューのスクリーンショット。グループへのアクセスが引き続き必要かどうか確認しています。]
+2. **[はい]** を選択してご自分のアクセスを維持するか、 **[いいえ]** を選択してご自分のアクセスを削除します。
+3. **[はい]** を選択する場合は、**[理由]** ボックスに正当性を指定する必要がある場合があります。
+
+    [Image: グループへのアクセスが引き続き必要かどうか確認するアクセス レビューの完了後のスクリーンショット。[はい] が選択されています。]
+4. **[Submit](https://learn.microsoft.com/ja-jp/entra/id-governance/送信)** をクリックします。
+
+    選択内容が送信され、マイ アプリ ポータルに戻ります。
+
+    ご自分の応答内容を変更する場合は、アクセス レビュー ページをもう一度開き、ご自分の応答内容を更新します。 応答は、アクセス レビューが終了するまではいつでも変更できます。
+
+    注
+
+    アクセスが不要になったことを指定した場合、すぐには削除されません。 レビューが終了したとき、または管理者がレビューを停止すると、削除されます。
+
+### マイ アクセスを使用して自分のアクセス権をレビューする (新機能)
+
+マイ アクセスの更新されたユーザー インターフェイスでの新しいエクスペリエンスは、以下のいくつかの方法でお試しいただけます。
+
+#### マイ アプリ ポータル
+
+1. https://myapps.microsoft.com から、マイ アプリ ポータルにサインインします。
+
+    [Image: アクセス許可があるアプリの一覧を示すマイ アプリ ポータル]
+2. **[アクセス レビュー]** タイルを選んで、保留中のアクセス レビューの一覧を表示します。
+
+    注
+
+    **[アクセス レビュー]** タイルが表示されない場合は、その組織に対して実施するアクセス レビューがないので、現時点で必要な対応はありません。
+3. ページ上部のバナーにある **[試してみる]** を選択して新しいマイ アクセス エクスペリエンスに移動します。
+
+    [Image: プレビュー期間中に表示される、新しいエクスペリエンスが利用可能であることを示すバナーと、アプリとグループに対して保留中になっているアクセス レビューの一覧]
+4. 次に「**アクセス レビューを実行する**」セクションに移ります。
+
+#### Email
+
+重要
+
+メールの受信に遅延が発生する可能性があり、場合によっては最大 24 時間かかる場合があります。 すべてのメールを確実に受信するため、azure-noreply@microsoft.com を信頼できる宛先のリストに追加してください。
+
+1. アクセス レビューを実行するように求める Microsoft からのメールを見つけます。 電子メール メッセージの例は次のとおりです。
+
+[Image: グループに対するアクセスをレビューするための Microsoft からのメールの例]
+
+1. **[アクセスのレビュー]** リンクを選択して、アクセス レビューを開きます。
+2. 次に「**アクセス レビューを実行する**」セクションに移ります。
+
+注
+
+レビューの開始をクリックすると **[マイ アプリ]** に移動する場合は、「**マイ アプリ ポータル**」というタイトルのセクションに記載されている手順のようにします。
+
+#### マイ アクセスから直接
+
+お使いのブラウザーを使用してマイ アクセスを開くと、保留中のご自分のアクセス レビューを表示することもできます。
+
+1. https://myaccess.microsoft.com/ からマイ アクセスにサインインします。
+2. 左側のバーのメニューから **[アクセス レビュー]** を選択すると、割り当てられている保留中のアクセス レビューの一覧が表示されます。
+
+    [Image: メニューの [アクセス レビュー]]
+
+#### アクセス レビューを実行する
+
+1. [グループとアプリ] の下に次が表示されます。
+
+    - **[名前]** : アクセス レビューの名前。
+    - **[期限]** : レビューの期限。 この日付を過ぎると、拒否されたユーザーはレビュー対象のグループまたはアプリから削除される可能性があります。
+    - **[リソース]** : レビュー中のリソースの名前。
+    - **[進行状況]** : このアクセス レビューに関わるユーザーの合計数に対する、レビューされたユーザー数。
+2. アクセス レビューの名前を選択して開始します。
+
+    [Image: アプリとグループについての保留中のアクセス レビューの一覧]
+3. 自分のアクセスをレビューし、アクセスが引き続き必要かどうかを判断します。
+
+    他のユーザーのアクセスをレビューするように要求した場合は、ページの外観が異なります。 詳細については、[グループまたはアプリケーションに対するアクセスのレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)に関するページを参照してください。
+
+    [Image: グループへのアクセスが引き続き必要かどうかを確認する、開かれたアクセス レビュー]
+4. **[はい]** を選択してご自分のアクセスを維持するか、 **[いいえ]** を選択してご自分のアクセスを削除します。
+5. **[はい]** を選択する場合は、**[理由]** ボックスに正当性を指定する必要がある場合があります。
+
+    [Image: グループへのアクセスが引き続き必要かどうかを確認する、完了したアクセス レビュー]
+6. **[Submit](https://learn.microsoft.com/ja-jp/entra/id-governance/送信)** をクリックします。
+
+    選択内容が送信され、マイ アクセス ページに戻ります。
+
+    ご自分の応答内容を変更する場合は、アクセス レビュー ページをもう一度開き、ご自分の応答内容を更新します。 応答は、アクセス レビューが終了するまではいつでも変更できます。
+
+    注
+
+    アクセスが不要になったことを指定した場合、すぐには削除されません。 レビューが終了したとき、または管理者がレビューを停止すると、削除されます。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +2337,6 @@ Pages in this file: 58
 ## SAP アプリケーションへのアクセスを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/sap
-- Service: entra-id-governance
-- Article date: 2024-01-29
 - Summary: SAP SuccessFactors の ID を Microsoft Entra ID に取り込み、SAP ERP Central Component (ECC)、SAP S/4HANA、その他の SAP アプリケーションへのアクセスをプロビジョニングする方法を学習します。
 
 SAP ソフトウェアとサービスは、組織にとって人事や ERP などの重要な機能を実行する可能性があります。 同時に、組織はさまざまな Azure サービス、Microsoft 365、Microsoft Entra ID ガバナンスでアプリケーションへのアクセスを管理することについて、Microsoft に依存しています。 この記事では、Identity Governance を使用して SAP アプリケーション全体の ID を管理する方法について説明します。
@@ -29,10 +2355,10 @@ SAP ソフトウェアとサービスは、組織にとって人事や ERP な�
 
 SAP SuccessFactors を使用しているお客様は、ネイティブ コネクタを使用して、[SuccessFactors から Microsoft Entra ID に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)、または [SuccessFactors からオンプレミスの Active Directory に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) ID を簡単に取り込むことができます。 このコネクタは次のシナリオをサポートします。
 
-- **新しい従業員の雇用**: 新しい従業員が SuccessFactors に追加されると、ユーザー アカウントは Microsoft Entra ID (および必要に応じて Microsoft 365 および [Microsoft Entra ID がサポートするその他サービスとしてのソフトウェア (SaaS) アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)) で自動的に作成されます。 このプロセスには、SuccessFactors へのメール アドレスの書き戻しが含まれます。
-- **従業員の属性とプロファイルの更新**: SuccessFactors で従業員レコード (名前、役職、マネージャーなど) が更新されると、Microsoft Entra ID (および必要に応じて Microsoft 365 や Microsoft Entra ID でサポートされているその他 SaaS アプリケーション) で、その従業員のユーザー アカウントが自動的に更新されます。
-- **従業員の退職**: SuccessFactors で従業員が退職状態になると、Microsoft Entra ID (および必要に応じて Microsoft 365 や Microsoft Entra ID によってサポートされているその他 SaaS アプリケーション) で、その従業員のユーザー アカウントが自動的に無効になります。
-- **従業員の再雇用**: SuccessFactors で従業員が再雇用されると、Microsoft Entra ID および必要に応じて Microsoft 365 や Microsoft Entra ID によってサポートされているその他 SaaS アプリケーションに対して、その従業員の以前のアカウントを (設定に応じて) 自動的に再アクティブ化または再プロビジョニングできます。
+- **新入社員の雇用**: 新しい従業員が SuccessFactors に追加されると、Microsoft Entra ID でユーザー アカウントが自動的に作成され、必要に応じて Microsoft 365 および [Microsoft Entra ID がサポートするその他の SaaS アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) でも自動的に作成されます。 このプロセスには、SuccessFactors へのメール アドレスの書き戻しが含まれます。
+- **従業員の属性とプロファイルの更新**: SuccessFactors で従業員レコード (名前、タイトル、マネージャーなど) が更新されると、従業員のユーザー アカウントはMicrosoft Entra IDで自動的に更新され、必要に応じてMicrosoft 365や、Microsoft Entra IDがサポートするその他の SaaS アプリケーションも更新されます。
+- **従業員の退職**: SuccessFactors で従業員が退職すると、従業員のユーザー アカウントは、Microsoft Entra IDで自動的に無効になり、必要に応じて、Microsoft Entra IDがサポートするMicrosoft 365およびその他の SaaS アプリケーションが無効になります。
+- **従業員の再雇用**: SuccessFactors で従業員が再雇用されると、従業員の古いアカウントを自動的に再アクティブ化または再プロビジョニングして (ユーザーの好みに応じて)、Microsoft Entra ID で、必要に応じて Microsoft 365 や Microsoft Entra ID でサポートされるその他の SaaS アプリケーションでも利用できるようになります。
 
 [Microsoft Entra ID から SAP SuccessFactors に書き戻す](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-writeback-tutorial)こともできます。
 
@@ -59,8 +2385,8 @@ Microsoft Entra ID からシングル サインオンを構成する方法の詳
 - [SAP Analytics Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sapboc-tutorial)
 - [SAP Fiori](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-fiori-tutorial)
 - [SAP Ariba](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ariba-tutorial)
-- [SAP Concur Travel and Expense](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/concur-travel-and-expense-tutorial)
-- [SAP Business Technology Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hana-cloud-platform-tutorial)
+- [SAP Concur 出張および経費](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/concur-travel-and-expense-tutorial)
+- [SAPビジネステクノロジープラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hana-cloud-platform-tutorial)
 - [SAP Business ByDesign](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sapbusinessbydesign-tutorial)
 - [SAP HANA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/saphana-tutorial)
 - [SAP Cloud for Customer](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-customer-cloud-tutorial)
@@ -70,14 +2396,16 @@ Microsoft Entra ID からシングル サインオンを構成する方法の詳
 
 - SAP GUI MFA と Microsoft Entra の [統合と SAP Secure Login Service](https://community.sap.com/t5/technology-blogs-by-members/sap-gui-mfa-with-microsoft-entra-part-i-integration-with-sap-secure-login/ba-p/13605383) の [統合、および Microsoft Entra Private Access との統合](https://community.sap.com/t5/technology-blogs-by-members/sap-gui-mfa-with-microsoft-entra-part-ii-integration-with-microsoft-entra/ba-p/13691141)
 - [SAP BTP へのアクセスの管理](https://community.sap.com/t5/technology-blogs-by-members/identity-and-access-management-with-microsoft-entra-part-i-managing-access/ba-p/13873276)
-- [パブリックおよび内部 SAP URL に対する SAML シングル サインオンの Azure Application Gateway セットアップ](https://blogs.sap.com/2020/12/10/sap-on-azure-single-sign-on-configuration-using-saml-and-azure-active-directory-for-public-and-internal-urls/)
+- [パブリックおよび内部 SAP URL の SAML シングル サインオンのAzure Application Gatewayセットアップ](https://blogs.sap.com/2020/12/10/sap-on-azure-single-sign-on-configuration-using-saml-and-azure-active-directory-for-public-and-internal-urls/)
 - [Microsoft Entra Domain Services と Kerberos を使用したシングル サインオン](https://blogs.sap.com/2018/08/03/your-sap-on-azure-part-8-single-sign-on-using-azure-ad-domain-services/)
+
+SAP の AI アシスタントである Joule は、複数の接続された SAP アプリケーションで機能します。 SAP Cloud Identity Services で Joule を有効にする方法の詳細については、[「Joule の ID とアクセス管理」](https://help.sap.com/docs/cloud-identity-services/cloud-identity-services/identity-and-access-management-for-joule)を参照してください。
 
 #### 最新の SAP アプリケーションに ID をプロビジョニングする
 
 ユーザーが Microsoft Entra ID に追加されたら、アクセスする必要があるさまざまな SaaS およびオンプレミスの SAP アプリケーションにアカウントをプロビジョニングできます。 SAP Cloud Identity Services がサポートする SAP アプリケーションの場合は、Microsoft Entra ID の [SAP Cloud Identity Services](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) エンタープライズ アプリケーションを使用して、Microsoft Entra から SAP Cloud Identity Services にユーザーとグループをプロビジョニングできます。 すべての ID を SAP Cloud Identity Services に取り込んだ後は、SAP Cloud Identity Services - Identity Provisioning を使用して、必要に応じてそこから SAP アプリケーションにアカウントをプロビジョニングできます。
 
-[Image: SAP アプリケーション、SAP Cloud Identity Services、Microsoft Entra の間の SSO とプロビジョニング フローのアーキテクチャの図。]
+[Image: SAP アプリケーション、SAP Cloud Identity Services、および Microsoft Entra 間の SSO とプロビジョニング フローのアーキテクチャの図。]
 
 別のオプションとして、 [SAP Cloud Identity Services - Identity Provisioning 統合を](https://help.sap.com/docs/IDENTITY_PROVISIONING/f48e822d6d484fa5ade7dda78b64d9f5/f2b2df8a273642a1bf801e99ecc4a043.html) 使用して、Microsoft Entra ID から [SAP Cloud Identity Services 統合アプリケーション](https://help.sap.com/docs/IDENTITY_PROVISIONING/f48e822d6d484fa5ade7dda78b64d9f5/ab3f641552464c79b94d10b9205fd721.html)に ID を直接エクスポートできます。 SAP Cloud Identity Services - Identity Provisioning を使用してユーザーをこれらのアプリケーションに取り込む場合、これらのアプリケーションのすべてのプロビジョニング構成は SAP で直接管理されます。 Microsoft Entra ID のエンタープライズ アプリケーションを引き続き使用して SSO を管理し、[Microsoft Entra ID をコーポレート ID プロバイダーとして](https://help.sap.com/docs/IDENTITY_AUTHENTICATION/6d6d63354d1242d185ab4830fc04feb1/058c7b14209f4f2d8de039da4330a1c1.html)使用することができます。
 
@@ -95,7 +2423,7 @@ SAP R/3 および SAP ERP Central Component (SAP ECC) などのアプリケー�
 
 SAP Cloud Identity Services を通じてプロビジョニングされたグループ メンバーシップを使用してユーザーをロールに割り当てるだけでなく、Microsoft Entra エンタイトルメント管理を SAP Cloud Identity Access Governance (IAG) と統合することもできます。 この統合により、SAP IAG ビジネス ロールをエンタイトルメント管理カタログのリソースとして追加できるため、Microsoft Entra アクセス パッケージを介して SAP アプリケーションへのアクセス権をユーザーに付与できます。 その後、Microsoft Entra の承認に基づいて、SAP IAG およびダウンストリーム SAP アプリケーションでのロールの割り当てを自動化できます。
 
-詳細については、 [Microsoft Entra SAP IAG 統合 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration) を参照してください。
+詳細については、[Microsoft Entra SAP IAG integration](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration) を参照してください。
 
 ### カスタム ワークフローをトリガーする
 
@@ -107,15 +2435,15 @@ Microsoft Entra の[エンタイトルメント管理](https://techcommunity.mic
 
 - 管理者とアクセス マネージャーは、既に他のアクセス パッケージに割り当てられているユーザー、または要求されたアクセスと互換性のない他のグループのメンバーであるユーザーが、追加のアクセス パッケージを要求できないようにします。
 - SAP アプリで重要な規制要件を扱う企業は、単一で整合性の確保されたビューをアクセス制御に導入できます。 その後、Microsoft Entra 統合アプリケーションと共に、財務アプリケーション、その他ビジネス クリティカルなアプリケーションの全体で、職務の分離チェックを適用できます。
-- [SAP アクセス ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration)、[Pathlock](https://pathlock.com/applications/microsoft-entra-id-governance/) や他のパートナー製品への Microsoft Entra 統合により、お客様は Microsoft Entra ID Governance のアクセス パッケージを使用して、それらの製品で実行されている追加のリスクおよびきめ細かい職務の分離チェックを活用できます。
+- [SAP アクセス ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration)、[Pathlock](https://pathlock.com/applications/microsoft-entra-id-governance/) や他のパートナー製品への Microsoft Entra 統合により、お客様は Microsoft Entra ID ガバナンス のアクセス パッケージを使用して、それらの製品で実行されている追加のリスクおよびきめ細かい職務の分離チェックを活用できます。
 
 ### その他のガイダンス
 
 Microsoft Entra ID との SAP 統合の詳細については、次のドキュメントを参照してください。
 
-- [SAP Cloud ID サービスと Microsoft Entra ID を使用したアクセスのセキュリティ保護](https://learn.microsoft.com/ja-jp/entra/fundamentals/scenario-azure-first-sap-identity-integration)
-- [SAP ワークロードのセキュリティ - Microsoft Azure Well-Architected Framework](https://learn.microsoft.com/ja-jp/azure/architecture/framework/sap/security)
-- [SAP アプリケーションを使用して Microsoft Entra をデプロイするためのサービスと統合パートナー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/migrate-from-sap-idm#services-and-integration-partners-for-deploying-microsoft-entra-with-sap-applications)
+- [SAP Cloud Identity ServicesとMicrosoft Entra IDによる安全なアクセス](https://learn.microsoft.com/ja-jp/entra/fundamentals/scenario-azure-first-sap-identity-integration)
+- [SAPワークロードセキュリティ - Microsoft Azure Well-Architectedフレームワーク](https://learn.microsoft.com/ja-jp/azure/architecture/framework/sap/security)
+- [SAP アプリケーション向けの Microsoft Entra のデプロイのためのサービスと統合パートナー](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/migrate-from-sap-idm#services-and-integration-partners-for-deploying-microsoft-entra-with-sap-applications)
 <!-- /MSL-PAGE -->
 
 ---
@@ -124,8 +2452,6 @@ Microsoft Entra ID との SAP 統合の詳細については、次のドキュ�
 ## Azure AD Identity Governance を使用して ID ライフサイクル管理を自動化する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/automate-identity-lifecycle
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: Azure AD Identity Governance の ID ライフサイクル管理の概要について説明します。
 
 以下のドキュメントでは、Microsoft Entra ID ガバナンスを使用して [ID ライフサイクル プロセスを自動化](https://youtu.be/NxSu3JEsxmY?si=PELWAnpdI4iAMfki)する方法の概要を説明します。
@@ -188,8 +2514,6 @@ Microsoft Entra ユーザー プロビジョニング サービスを使用す�
 ## SAP NetWeaver AS ABAP 7 をデプロイする
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/deploy-sap-netweaver
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、テスト用に SAP ECC を使用してラボ環境を設定する方法について説明します。
 
 このドキュメントでは、テスト用に SAP ECC を使用してラボ環境を設定する方法について説明します。
@@ -411,8 +2735,6 @@ WSDL フレーバーを次のように構成します。
 ## Entra Suite シナリオ: エンタイトルメント管理での Entra プライベート アクセスの使用
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/entitlement-management-private-access
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-04-09
 - Summary: プライベート アクセスでエンタイトルメント管理を使用する方法について説明します
 
 Microsoft Entra Suite には、最新のリモート作業シナリオでオンプレミスおよびレガシ アプリケーションにアクセスできるユーザーを管理する堅牢なソリューションをデプロイする機能が用意されています。 Microsoft Entra Private Access を使用すると、ユーザーがオンプレミスであるかリモートでアクセスしているかに関係なく、ユーザーがプライベート ネットワーク上の既存の Web アプリ、レガシ アプリ、その他のリソースに安全に接続する方法を最新化できます。 エンタイトルメント管理を使用すると、組織はアクセス要求ワークフロー、アクセス割り当て、レビュー、有効期限を自動化することで、ID とアクセスのライフサイクルを大規模に管理できます。
@@ -480,8 +2802,6 @@ Entra のグループは、Entra グループメンバーシップをオンプ�
 ## Azure Active Directory Identity Governance によるビジネス パートナーと外部ユーザー向けの新しいガバナンス シナリオを計画する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-guest-lifecycle-new-project
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: 新しいビジネスパートナーや外部ユーザーとのシナリオを始めるための概要を説明します。
 
 ::: zone pivot="identity-governance-guest-overview"
@@ -840,8 +3160,6 @@ John は、アクセス パッケージの有効期限が切れたゲストで�
 ## Microsoft Entra ID ガバナンス を使用して従業員のライフサイクルを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle
-- Service: entra-id-governance / entitlement-management
-- Article date: 2026-11-03
 - Summary: ID ライフサイクル管理の概要と、従業員のライフサイクルを管理する目的について説明します。
 
 Identity Governance により、組織は、生産性（例として、従業員が組織に加わったときに必要なリソースにどのくらい速くアクセスできるか）のバランスを達成するのに役立ちます。 *セキュリティ* (従業員の雇用形態の変更などによって、時間の経過に伴いアクセス権をどのように変更すべきか) とのバランスを取ることができます。
@@ -895,8 +3213,6 @@ Identity Governance により、組織は、生産性（例として、従業員
 ## Microsoft Entra ID ガバナンスのユース ケース
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/identity-governance-use-cases
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra ID ガバナンスのユース ケースについて説明します。
 
 Microsoft Entra ID ガバナンスを使うと、セキュリティや従業員の生産性に対す組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 このバランスを実現するには、ID ガバナンスに関する以下のユース ケースを考慮する必要があります。
@@ -917,8 +3233,6 @@ Microsoft Entra ID ガバナンスを使うと、セキュリティや従業員�
 ## Microsoft Entra ID ガバナンス での最小限の特権について
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/least-privileged
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、最小限の特権の概念と、それが Microsoft Entra ID ガバナンス とどのように関連しているかについて説明します。
 
 ID ガバナンス戦略を採用する前に対処する必要がある 1 つの概念は、最小特権 (POLP) の原則です。 最小権限とは、IDガバナンスにおける原則の1つであり、人間のユーザー、アプリケーション、エージェントを含むIDに対して、それぞれの職務の遂行に必要な最小限のレベルのアクセス権と権限のみを付与することを指します。 この考え方は、ユーザー、エージェント、またはアプリケーションが作業を完了できるようにアクセス権を制限するだけでなく、攻撃者によって悪用されたり、セキュリティ侵害につながる可能性のある不要な特権を最小限に抑えたりすることです。
@@ -959,8 +3273,6 @@ Identity Governance で管理タスクを実行するには、最小特権ロー
 ## ID 管理シナリオの SAP IDM から Microsoft Entra への移行
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/migrate-from-sap-idm
-- Service: entra-id-governance
-- Article date: 2024-08-25
 - Summary: 以前は SAP IDM を使用していた組織向けに、SAP SuccessFactors やその他のソースから ID を Microsoft Entra ID に取り込み、それらの ID をプロビジョニングし、SAP ECC、SAP S/4HANA、その他の SAP および SAP 以外のアプリケーションへのアクセスを付与するための詳細な手順について説明します。
 
 ビジネス アプリケーションに加えて、SAP は、[SAP Cloud Identity Services](https://pages.community.sap.com/topics/cloud-identity-services) や [SAP Identity Management](https://pages.community.sap.com/topics/identity-management) (SAP IDM) など、さまざまな ID およびアクセス管理テクノロジを提供し、お客様が SAP アプリケーション内で ID を維持できるようにしています。 組織がオンプレミスにデプロイする SAP IDM では、SAP R/3 デプロイ用に ID およびアクセス管理を以前から提供しています。 SAP は、[SAP Identity Management のメンテナンスを終了します](https://community.sap.com/t5/technology-blogs-by-sap/preparing-for-sap-identity-management-s-end-of-maintenance-in-2027/ba-p/13596101)。 SAP Identity Management を使用していた組織向けに、[Microsoft](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/microsoft-and-sap-collaborate-to-modernize-identity-for-sap/ba-p/4056600) と [SAP](https://community.sap.com/t5/technology-blogs-by-sap/update-on-the-sap-identity-management-migration-to-microsoft-entra/ba-p/13742820) は共同で、それらの組織が ID 管理シナリオを SAP Identity Management から Microsoft Entra に移行するためのガイダンスを開発しています。
@@ -971,13 +3283,13 @@ Microsoft Entra が提供するユニバーサル クラウドホスト型 ID �
 
 ### Microsoft Entra とそのSAP 成果物統合の概要
 
-Microsoft Entra は、Microsoft Entra ID (旧称 Azure Active Directory) や Microsoft Entra ID ガバナンス などの製品ファミリです。 [Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/fundamentals/whatis) は、従業員やゲストがリソースへのアクセスに使用できる、クラウドベースの ID およびアクセス管理サービスです。 強力な認証と安全なアダプティブ アクセスを提供し、オンプレミスのレガシ アプリと数千のサービスとしてのソフトウェア (SaaS) アプリケーションの両方と統合し、シームレスなエンドユーザー エクスペリエンスを提供します。 [Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview) には、ユーザーがアクセスする必要があるアプリでユーザー ID を自動的に確立し、ジョブの状態またはロールの変更に応じてユーザー ID を更新および削除するための追加機能が用意されています。
+Microsoft Entra は、Microsoft Entra ID (旧称 Azure Active Directory) や Microsoft Entra ID ガバナンス などの製品ファミリです。 [Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/fundamentals/whatis)は、従業員とゲストがリソースへのアクセスに使用できるクラウドベースの ID およびアクセス管理サービスです。 強力な認証と安全なアダプティブ アクセスを提供し、オンプレミスのレガシ アプリと数千のサービスとしてのソフトウェア (SaaS) アプリケーションの両方と統合し、シームレスなエンドユーザー エクスペリエンスを提供します。 [Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview)には、ユーザーがアクセスする必要があるアプリでユーザー ID を自動的に確立し、ジョブの状態またはロールの変更に応じてユーザー ID を更新および削除するための追加機能が用意されています。
 
 Microsoft Entra は、Microsoft Entra 管理センター、myapps ポータル、myaccess ポータルなどのユーザー インターフェイスを提供し、ID 管理操作と委任されたエンド ユーザーのセルフサービス用の REST API を提供します。 Microsoft Entra ID には、SuccessFactors、SAP ERP Central Component (SAP ECC) の統合が含まれており、SAP Cloud Identity Services を介して、S/4HANA やその他の多くの SAP アプリケーションへのプロビジョニングとシングル サインオンを提供できます。 こうした統合の詳細については、「[SAP アプリケーションへのアクセスを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/sap)」を参照してください。 Microsoft Entra には、SAML、SCIM、SOAP、OpenID Connect などの標準プロトコルも実装されており、シングル サインオンやプロビジョニング用に他の多くのアプリケーションと直接統合できます。 Microsoft Entra には、[Microsoft Entra Connect クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync)や、Microsoft Entra クラウド サービスを組織のオンプレミスのアプリケーション、ディレクトリ、データベースに接続するための[プロビジョニング エージェント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent)を含むエージェントもあります。
 
 次の図は、ユーザー プロビジョニングとシングル サインオンのトポロジの例を示したものです。 このトポロジでは、作業者は SuccessFactors で表され、Windows Server Active Directory ドメイン、Microsoft Entra、SAP ECC、SAP クラウド アプリケーションにアカウントがある必要があります。 この例では、Windows Server AD ドメインを持つ組織について説明します。ただし、Windows Server AD は必須ではありません。
 
-[Image: 関連する Microsoft および SAP テクノロジとその統合のエンドツーエンドの範囲を示す図。]
+[Image: 関連するMicrosoftおよび SAP テクノロジとその統合のエンドツーエンドの幅を示す図。]
 
 ### ID 管理シナリオの Microsoft Entra への移行の計画
 
@@ -999,11 +3311,11 @@ SAP IDM の移行には、既存の SAP アプリケーションとの統合が�
 | 名前 | 説明 |
 | --- | --- |
 | [アクセンチュアとアバナード](https://www.avanade.com/en/blogs/techs-and-specs/security/sap-to-entra-migration) | "アクセンチュアとアバナードは、Microsoft Security と SAP Services のグローバル リーダーです。 Microsoft と SAP の独自のスキルを組み合わせることで、SAP IdM から Microsoft Entra ID への移行を理解し、適切に計画するのに役立ちます。 アバナードとアクセンチュアは、デリバリー資産と専門知識を活用して、移行プロジェクトを加速し、リスクを押さえながら目標を達成するお手伝いをします。 アクセンチュアは、大規模なグローバル企業を支援する独自の立場をもち、移行の過程で中堅企業と大企業の両方をサポートしてきたアバナードの深い経験がこれを補完しています。 私たちの豊富な知識と経験は、Microsoft Entra ID への投資を最大化しながら、SAP IdM を置き換えるお客様の取り組みを加速するのに役立ちます。" |
-| [ARMIS](https://www.armisgroup.com/services/it-services/security-identity/identity) | 「20 年以上のデジタル変革の経験を持つ ARMIS は、グローバルなテクノロジ ソリューションを提供し、信頼できる Microsoft パートナーです。 Microsoft は、セキュリティ、データ&AI、ビジネス アプリケーションを専門とし、セキュリティと ID ガバナンスを強化するために Microsoft Entra スイート を使用して、効率性と持続可能な成長を強化する革新的なソリューションを提供します。" |
-| [カンパーナ & ショット](https://www.campana-schott.com/de/en/expertise/strategie/cyber-security-services/identity-access-management) | Campana & Schott は、ヨーロッパと米国に 600 人以上の従業員を持つ国際的な管理およびテクノロジ コンサルタントです。私たちは、30 年以上にわたるプロジェクト管理や変革の経験と、Microsoft のテクノロジ、IT 戦略、IT 組織に関する深い専門知識を組み合わせています。 Microsoft Cloud の Microsoft ソリューション パートナーとして、Microsoft 365、SaaS アプリケーション、および従来のオンプレミス アプリケーションに最新のセキュリティを提供しています。" |
-| [DXCテクノロジー](https://dxc.com/us/en/offerings/security/digital-identity#microsoft-entra) | "DXCテクノロジーは、グローバル企業によるミッションクリティカルなシステムと運用の実行、IT の最新化、データ アーキテクチャの最適化、パブリック、プライベート、ハイブリッド クラウド全体のセキュリティとスケーラビリティの確保に役立ちます。 30 年以上にわたる Microsoft および SAP とのグローバルな戦略的パートナーシップにより、DXC は業界をまたいで SAP IDM の実装に関する豊富な経験を持っています。" |
-| [Edgile (Wipro 企業)](https://edgile.com/information-security/microsoft-entra-id-governance/) | "Wipro 企業である Edgile は、 25 年にわたって蓄積されてきた専門知識を SAP と Microsoft 365 の両方で活用し、大切なお客様のために ID およびアクセス管理 (IDM) をシームレスに移行します。 Microsoft Entra Launch Partner および SAP Global Strategic Services Partner (GSSP) として、IAM の最新化と変更管理の分野で際立っています。 Edgile と Wipro の専門家のチームは、独自のアプローチを採用し、お客様のクラウド ID とセキュリティの変革を成功させます。" |
-| [IBSolution](https://www.ibsolution.com/en/cyber-security/identity-and-access-management/sap-identity-management/sap-idm-end-of-maintenance-2027) | "IBSolution は、20 年以上の実績を持つ、世界中で最も経験豊富な SAP ID 管理コンサルティング会社の 1 つです。 戦略的アプローチと事前パッケージ化されたソリューションで、SAP IdM から SAP の最も推奨される IdM の後継者である Microsoft Entra ID ガバナンス へ移行するお客様をサポートしています。" |
+| [ARMIS](https://www.armisgroup.com/services-operations/it-services/security-and-identity/identity) | 「20 年以上のデジタル変革の経験を持つ ARMIS は、グローバルなテクノロジ ソリューションを提供し、信頼できる Microsoft パートナーです。 Microsoft は、セキュリティ、データ&AI、ビジネス アプリケーションを専門とし、セキュリティと ID ガバナンスを強化するために Microsoft Entra スイート を使用して、効率性と持続可能な成長を強化する革新的なソリューションを提供します。" |
+| [Campana & Schott](https://www.campana-schott.com/de/en/services/cyber-security/identity-access-management) | Campana & Schott は、ヨーロッパと米国に 600 人以上の従業員を持つ国際的な管理およびテクノロジ コンサルタントです。私たちは、30 年以上にわたるプロジェクト管理や変革の経験と、Microsoft のテクノロジ、IT 戦略、IT 組織に関する深い専門知識を組み合わせています。 Microsoft Cloud の Microsoft ソリューション パートナーとして、Microsoft 365、SaaS アプリケーション、および従来のオンプレミス アプリケーションに最新のセキュリティを提供しています。" |
+| [DXC Technology](https://dxc.com/us/en/offerings/security/digital-identity#microsoft-entra) | "DXCテクノロジーは、グローバル企業によるミッションクリティカルなシステムと運用の実行、IT の最新化、データ アーキテクチャの最適化、パブリック、プライベート、ハイブリッド クラウド全体のセキュリティとスケーラビリティの確保に役立ちます。 30 年以上にわたる Microsoft および SAP とのグローバルな戦略的パートナーシップにより、DXC は業界をまたいで SAP IDM の実装に関する豊富な経験を持っています。" |
+| [Wipro傘下のEdgile](https://edgile.com/information-security/microsoft-entra-id-governance/) | "Wipro 企業である Edgile は、 25 年にわたって蓄積されてきた専門知識を SAP と Microsoft 365 の両方で活用し、大切なお客様のために ID およびアクセス管理 (IDM) をシームレスに移行します。 Microsoft Entra Launch Partner および SAP Global Strategic Services Partner (GSSP) として、IAM の最新化と変更管理の分野で際立っています。 Edgile と Wipro の専門家のチームは、独自のアプローチを採用し、お客様のクラウド ID とセキュリティの変革を成功させます。" |
+| [IB ソリューション](https://www.ibsolution.com/en/cyber-security/identity-and-access-management/sap-identity-management/sap-idm-end-of-maintenance-2027) | "IBSolution は、20 年以上の実績を持つ、世界中で最も経験豊富な SAP ID 管理コンサルティング会社の 1 つです。 戦略的アプローチと事前パッケージ化されたソリューションで、SAP IdM から SAP の最も推奨される IdM の後継者である Microsoft Entra ID ガバナンス へ移行するお客様をサポートしています。" |
 | [IBM コンサルティング](https://www.ibm.com/services/identity-access-management) | "IBM Consulting は、Microsoft Security および SAP トランスフォーメーション サービスにおけるグローバル リーダーです。 私たちは、お客様の SAP IdM の Microsoft Entra ID への移行のサポートを行っています。 大規模なグローバル企業のお客様のサポートにおける私たちの知識と経験は、サイバーセキュリティ、AI、SAP サービスに関する深い専門知識と組み合わされることで、重要なビジネス サービスと機能の中断を最小限に抑えながらシームレスな移行作業を行う上での助けとなります。" |
 | [KPMG](https://aka.ms/KPMGEntraIDGov) | 「KPMG と Microsoft は、包括的な ID ガバナンスの提案を提供することで、アライアンスをさらに強化します。 Microsoft Entra の高度なツールと KPMG Powered Enterprise の組み合わせにより、ID ガバナンスの複雑さに巧みに対処することで、機能的な変革を推進することが可能となります。 この相乗効果により、デジタル機能を加速させ、運用効率を向上させ、セキュリティを強化し、コンプライアンスを確保することができます。」 |
 | [ObjektKultur](https://objektkultur.de/technologie/microsoft-entra/) | "Objektkultur は、長年の Microsoft パートナーとして、革新的な IT ソリューションのコンサルティング、開発、運用を通じてビジネス プロセスをデジタル化します。 Microsoft Technologies 内での ID およびアクセス管理ソリューションの実装とアプリケーションの統合に関する深い経験を持つ私たちは、段階的に廃止される SAP IDM から堅牢な Microsoft Entra へシームレスにお客様を導き、クラウド上での安全で管理され、合理化された ID およびアクセス管理を保証します。" |
@@ -1023,16 +3335,16 @@ SAP IDM の移行には、既存の SAP アプリケーションとの統合が�
 
 | SAP IDM のシナリオ | Microsoft Entra のガイダンス |
 | --- | --- |
-| SAP IDM ID ストア | Microsoft Entra ID テナントへの ID ストアの移行、既存の IAM データの Microsoft Entra ID テナントへの移行 |
-| SAP IDM でのユーザー管理 | ユーザー管理のシナリオの移行 |
+| SAP IDM ID ストア | ID ストアを Microsoft Entra ID テナントに移行し、既存の IAM データを Microsoft Entra ID テナントに移行する |
+| SAP IDM でのユーザー管理 | ユーザー管理シナリオを移行する |
 | SAP SuccessFactors とその他の HR ソース | SAP HR ソースとの統合 |
-| アプリケーションでのシングル サインオン用の ID のプロビジョニング | SAP システムへのプロビジョニング、SAP 以外のシステムへのプロビジョニングおよび認証とシングル サインオンの移行 |
-| エンド ユーザーのセルフサービス | エンド ユーザー セルフサービスの移行 |
-| ロールの割り当てとアクセスの割り当て | アクセスのライフサイクル管理シナリオを移行する |
-| レポート | レポート用の Microsoft Entra の使用 |
-| ID フェデレーション | 組織の境界を越えた ID 情報の交換の移行 |
-| ディレクトリ サーバー | ディレクトリ サービスが必要なアプリケーションを移行する |
-| 拡張機能 | 統合インターフェイスを介した Microsoft Entra の拡張 |
+| アプリケーションでのシングル サインオン用の ID のプロビジョニング | SAP システムへのプロビジョニング、SAP 以外のシステムへのプロビジョニング、および 認証とシングル サインオンの移行 |
+| エンド ユーザーのセルフサービス | エンド ユーザーのセルフサービスを移行する |
+| ロールの割り当てとアクセスの割り当て | アクセス ライフサイクル管理シナリオを移行する |
+| レポート | レポートにMicrosoft Entraを使用する |
+| ID フェデレーション | 組織の境界を越えた ID 情報交換の移行 |
+| ディレクトリ サーバー | ディレクトリ サービスを必要とするアプリケーションを移行する |
+| 拡張機能 | 統合インターフェイスを使用してMicrosoft Entraを拡張する |
 
 #### Microsoft Entra ID テナントへの ID ストアの移行
 
@@ -1042,8 +3354,8 @@ Microsoft 365、Microsoft Azure、またはその他の Microsoft オンライ�
 
 シナリオを Microsoft Entra テナントに移行する前に、次のステップ バイ ステップ ガイダンスを確認する必要があります。
 
-- [アプリケーションへのアクセスに関するユーザーの前提条件とその他の制約について組織のポリシーを定義する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target#define-the-organizations-policy-with-user-prerequisites-and-other-constraints-for-access-to-an-application)
-- [プロビジョニングと認証のトポロジを決定する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target#decide-on-the-provisioning-and-authentication-topology)。 SAP IDM の「[ID ライフサイクル管理](https://help.sap.com/docs/SAP_IDENTITY_MANAGEMENT/4773a9ae1296411a9d5c24873a8d418c/687dff86043f49e2982ba7942808e0f6.html)」と同様に、1 つの Microsoft Entra ID テナントは、プロビジョニングとシングル サインオンのために複数のクラウドやオンプレミス アプリケーションに接続できます。
+- [アプリケーションへのアクセスに関するユーザーの前提条件とその他の制約を使用して組織のポリシーを定義する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target#define-the-organizations-policy-with-user-prerequisites-and-other-constraints-for-access-to-an-application)
+- [プロビジョニングと認証のトポロジを決定します](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target#decide-on-the-provisioning-and-authentication-topology)。 SAP IDM の「[ID ライフサイクル管理](https://help.sap.com/docs/SAP_IDENTITY_MANAGEMENT/4773a9ae1296411a9d5c24873a8d418c/687dff86043f49e2982ba7942808e0f6.html)」と同様に、1 つの Microsoft Entra ID テナントは、プロビジョニングとシングル サインオンのために複数のクラウドやオンプレミス アプリケーションに接続できます。
 - 使用する機能に対して適切な [Microsoft Entra ライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals#features-by-license)がそのテナントに存在するかなど、そのテナントで組織の前提条件が満たされていることを確認します。
 
 #### Microsoft Entra ID テナントへの既存の IAM データの移行
@@ -1061,17 +3373,17 @@ SAP IDM では、ID ストアは、`MX_PERSON`、`MX_ROLE`、`MX_PRIVILEGE` な�
 
 大規模な運用を有効にするために、組織は Microsoft Entra を使用して ID ライフサイクル プロセスを自動化できます。
 
-[Image: 他のソースとターゲットとのプロビジョニングにおける Microsoft Entra の関係図。]
+[Image: プロビジョニングにおける、Microsoft Entraと他のソースおよびターゲットとの関係性の図。]
 
 Microsoft Entra ID と Microsoft Entra ID Govenance では、次の機能を使用して ID ライフサイクル プロセスを自動化できます。
 
-- [組織の人事ソースからの受信プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-cloud-hr-provision)は、Workday と SuccessFactors から従業員情報を取得して、Active Directory と Microsoft Entra ID の両方でユーザー ID を自動的に保持します。
+- [組織の人事ソースからの受信プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-cloud-hr-provision)では、Workday と SuccessFactors からワーカー情報を取得し、Active DirectoryとMicrosoft Entra IDの両方でユーザー ID を自動的に維持します。
 - [ディレクトリ間のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/what-is-inter-directory-provisioning)を使用することで、Active Directory に既に存在するユーザーを Microsoft Entra ID に自動的に作成して保持できます。
 - Microsoft Entra ID ガバナンス の[ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows)は、組織の中での状態の変更や離職に際して、新しい従業員が組織で働き始める前など、特定の重要なイベントで実行されるワークフロー タスクを自動化できます。 たとえば、新しいユーザーのマネージャーに一時アクセス パスを記載した Email を送信したり、そのユーザーの初日にウェルカム メールを送信するようなワークフローを構成することができます。
-- [エンタイトルメント管理の自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)では、ユーザーの属性変更に基づいて、ユーザーの動的メンバーシップ グループ、アプリケーション ロール、SharePoint サイトのロールを追加および削除できます。 また、[アクセス ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-scenarios)のセクションに示されているように、[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)と Privileged Identity Management を使用すれば、リクエストに応じて、グループやチーム、Microsoft Entra ロール、Azure リソース ロール、SharePoint Online サイトにユーザーを割り当てることができます。
+- ユーザーの属性の変更に基づいて、ユーザーの動的メンバーシップ グループ、アプリケーション ロール、およびSharePoint サイトロールを追加および削除するための[エンタイトルメント管理の自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)。 また、[アクセス ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-scenarios)のセクションに示されているように、[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)と Privileged Identity Management を使用すれば、リクエストに応じて、グループやチーム、Microsoft Entra ロール、Azure リソース ロール、SharePoint Online サイトにユーザーを割り当てることができます。
 - ユーザーが Microsoft Entra ID で適切に動的メンバーシップ グループとアプリのロールが割り当てられると、[ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/id-governance/what-is-provisioning)により、SCIM、LDAP、SQL を介して数百のクラウドおよびオンプレミス アプリケーションに接続するコネクタを使用して、他のアプリケーションのユーザー アカウントを作成、更新、削除できます。
 - ゲスト ライフサイクルでは、ユーザーが組織のリソースへのアクセスを要求できる他の組織を[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)で指定できます。 それらのユーザーのいずれかの要求が承認されると、エンタイトルメント管理によって、そのユーザーは組織のディレクトリに [B2B](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) ゲストとして自動的に追加され、適切なアクセス権が割り当てられます。 またエンタイトルメント管理では、アクセス権の有効期限が切れたり取り消されたりすると、B2B ゲスト ユーザーが組織のディレクトリから自動的に削除されます。
-- [アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)では、組織のディレクトリに既に存在する既存のゲストの定期的なレビューが自動化され、そのユーザーにアクセスが不要になると、そのユーザーが組織のディレクトリから削除されます。
+- [アクセス レビューでは、](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) 組織のディレクトリに既に存在する既存のゲストの定期的なレビューが自動化され、アクセスが不要になったときに、それらのユーザーが組織のディレクトリから削除されます。
 
 別の IAM 製品から移行する場合、Microsoft Entra での IAM 概念の実装は、他の IAM 製品でのこれらの概念の実装とは異なる場合があることに注意してください。 たとえば、組織は、新しい従業員のオンボードなどのライフサイクル イベントのビジネス プロセスを表現し、一部の IAM 製品ではワークフロー基盤内のワークフローを通じてそのプロセスを実装していました。 これに対し、Microsoft Entra には多くの自動化手順が組み込まれているため、ほとんどの ID 管理自動化アクティビティにワークフローを定義する必要はありません。 たとえば、SuccessFactors などのレコードの人事システムで新しいワーカーが検出されると、Windows Server AD と Microsoft Entra ID でその新しいワーカー のユーザー アカウントを自動的に作成し、アプリケーションにプロビジョニングし、グループに追加して適切なライセンスを割り当てるよう Microsoft Entra を構成できます。 同様に、アクセス要求の承認処理では、ワークフローを定義する必要はありません。 Microsoft Entra では、ワークフローは次の状況でのみ必要です。
 
@@ -1082,14 +3394,14 @@ Microsoft Entra ID と Microsoft Entra ID Govenance では、次の機能を使�
 
 SAP SuccessFactors を持つ組織は、SAP IDM を使用して SAP SuccessFactors から [従業員データを取り込む](https://help.sap.com/docs/SAP_IDENTITY_MANAGEMENT/4773a9ae1296411a9d5c24873a8d418c/4c54e007ab414f7da3854952cad00221.html) 可能性があります。 SAP SuccessFactors を使用している組織は、Microsoft Entra ID コネクタを使用して、[SuccessFactors から Microsoft Entra ID に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)、または [SuccessFactors からオンプレミスの Active Directory に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) 従業員の ID を簡単に移行して取り込めます。 このコネクタは次のシナリオをサポートします。
 
-- **新しい従業員の雇用**: 新しい従業員が SuccessFactors に追加されると、ユーザー アカウントは Microsoft Entra ID (および必要に応じて Microsoft 365 および [Microsoft Entra ID がサポートするその他サービスとしてのソフトウェア (SaaS) アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)) で自動的に作成されます。
-- **従業員の属性とプロファイルの更新**: SuccessFactors で従業員レコード (名前、役職、マネージャーなど) が更新されると、Microsoft Entra ID (および必要に応じて Microsoft 365 や Microsoft Entra ID でサポートされているその他 SaaS アプリケーション) で、その従業員のユーザー アカウントが自動的に更新されます。
-- **従業員の退職**: SuccessFactors で従業員が退職状態になると、Microsoft Entra ID (および必要に応じて Microsoft 365 や Microsoft Entra ID によってサポートされているその他 SaaS アプリケーション) で、その従業員のユーザー アカウントが自動的に無効になります。
-- **従業員の再雇用**: SuccessFactors で従業員が再雇用されると、Microsoft Entra ID および必要に応じて Microsoft 365 や Microsoft Entra ID によってサポートされているその他 SaaS アプリケーションに対して、その従業員の以前のアカウントを (設定に応じて) 自動的に再アクティブ化または再プロビジョニングできます。
+- **新入社員の雇用**: 新しい従業員が SuccessFactors に追加されると、Microsoft Entra ID でユーザー アカウントが自動的に作成され、必要に応じて Microsoft 365 および [Microsoft Entra ID がサポートするその他の SaaS アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) でも自動的に作成されます。
+- **従業員の属性とプロファイルの更新**: SuccessFactors で従業員レコード (名前、タイトル、マネージャーなど) が更新されると、従業員のユーザー アカウントはMicrosoft Entra IDで自動的に更新され、必要に応じてMicrosoft 365や、Microsoft Entra IDがサポートするその他の SaaS アプリケーションも更新されます。
+- **従業員の退職**: SuccessFactors で従業員が退職すると、従業員のユーザー アカウントは、Microsoft Entra IDで自動的に無効になり、必要に応じて、Microsoft Entra IDがサポートするMicrosoft 365およびその他の SaaS アプリケーションが無効になります。
+- **従業員の再雇用**: SuccessFactors で従業員が再雇用されると、従業員の古いアカウントを自動的に再アクティブ化または再プロビジョニングして (ユーザーの好みに応じて)、Microsoft Entra ID で、必要に応じて Microsoft 365 や Microsoft Entra ID でサポートされるその他の SaaS アプリケーションでも利用できるようになります。
 
 [Microsoft Entra ID から SAP SuccessFactors プロパティに書き戻す](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-writeback-tutorial)こともできます (メール アドレスなど)。
 
-[Image: 作業者に関するデータの Microsoft Entra ID への取り込みに関連する Microsoft および SAP のテクノロジを示す図。]
+[Image: 作業者に関するデータをMicrosoft Entra IDに取り込むことに関連するMicrosoftおよび SAP テクノロジを示す図。]
 
 Windows Server AD または Microsoft Entra ID で適切な資格情報を使用して新しいユーザーを設定するなど、ソースとしての SAP SuccessFactors を使用した ID ライフサイクルに関する詳細なガイダンスについては、「[SAP ソース アプリケーションとターゲット アプリケーションを使用したユーザー プロビジョニングのために Microsoft Entra のデプロイを計画する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target)」を参照してください。
 
@@ -1107,7 +3419,7 @@ SuccessFactors または SAP HCM 以外のレコード ソースの他のシス�
 
 SAP IDM を使用するほとんどの組織は、SAP ECC、SAP IAS、SAP S/4HANA、またはその他の SAP アプリケーションにユーザーをプロビジョニングするために SAP IDM を使用します。 Microsoft Entra には、SAP ECC、SAP Cloud Identity Services、SAP SuccessFactors へのコネクタがあります。 SAP S/4HANA またはその他のアプリケーションへのプロビジョニングでは、ユーザーはまず Microsoft Entra ID に存在する必要があります。 Microsoft Entra ID にユーザーを作成したら、Microsoft Entra ID から SAP Cloud Identity Services または SAP ECC にそれらのユーザーをプロビジョニングして、ユーザーが SAP アプリケーションにサインインできるようにします。 その後、SAP Cloud Identity Services は、SAP Cloud Identity Directory 内の Microsoft Entra ID から送信されたユーザーを、SAP クラウド コネクタ、AS ABAP などを介して [`SAP S/4HANA Cloud`](https://help.sap.com/docs/identity-provisioning/identity-provisioning/target-sap-s-4hana-cloud) や [`SAP S/4HANA On-premise`](https://help.sap.com/docs/identity-provisioning/identity-provisioning/target-sap-s-4hana-on-premise) を含むダウンストリーム SAP アプリケーションにプロビジョニングします。
 
-[Image: Microsoft Entra ID からの ID のプロビジョニングに関連する Microsoft および SAP のテクノロジを示す図。]
+[Image: Microsoft Entra IDからの ID のプロビジョニングに関連するMicrosoftおよび SAP テクノロジを示す図。]
 
 SAP アプリケーションをターゲットとする ID ライフサイクルの詳細なガイダンスについては、「[SAP ソース アプリケーションとターゲット アプリケーションを使用したユーザー ID プロビジョニングのために Microsoft Entra のデプロイを計画する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target)」を参照してください。
 
@@ -1155,13 +3467,13 @@ Microsoft Entra には、組織が ID およびアクセス管理のシナリオ
 
 - **Microsoft Entra ID セキュリティ グループ管理によるアクセス管理。** 従来の Windows Server AD ベースのアプリケーションでは、認可のためにセキュリティ グループのメンバーシップを確認する必要がありました。 Microsoft Entra では、SAML 要求、プロビジョニング、または [Windows Server AD へのグループの書き込み](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-write-back-portal)により、アプリケーションで動的メンバーシップ グループを使用できます。 OpenID Connect to SAP Cloud Identity Services で要求として送信されたグループ メンバーシップを使用して、SAP [BTP アプリケーションへのアクセスを管理](https://community.sap.com/t5/technology-blogs-by-members/identity-and-access-management-with-microsoft-entra-part-i-managing-access/ba-p/13873276) できます。 Microsoft Entra から SAP Cloud Identity Services にグループをプロビジョニングすることもできます。その後、SAP Cloud Identity Services は、それらのグループをロールとして他の SAP アプリケーションにプロビジョニングできます。
 
-    Microsoft Entra では、管理者は[動的メンバーシップ グループの管理](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-import-members)、[動的メンバーシップ グループのアクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review)の作成、および[セルフサービス グループ管理](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-self-service-management)の有効化ができます。 セルフサービスを使用すると、グループ所有者は、メンバーシップ要求の承認または拒否、および動的メンバーシップ グループの制御の委任ができます。 また、[グループに対して](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups) Privileged Identity Management (PIM) を使用すると、グループ内の Just-In-Time メンバーシップまたはグループの Just-In-Time 所有権を管理できます。
-- **[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)アクセス パッケージを使用したアクセス管理。**. エンタイトルメント管理は、アクセス要求と承認のワークフロー、アクセス割り当て、レビュー、および期限切れ処理を自動化することで、ID とアクセスのライフサイクルを組織が大規模に管理できるようにする、ID ガバナンス機能です。 エンタイトルメント管理は、グループやアプリケーション ロールの割り当てを使用するアプリケーション、または Azure Logic Apps 用のコネクタを持つアプリケーションへのきめ細かいアクセス割り当てに使用できます。
+    Microsoft Entra では、管理者は[動的メンバーシップ グループの管理](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-bulk-import-members)、[動的メンバーシップ グループのアクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review)の作成、および[セルフサービス グループ管理](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-self-service-management)の有効化ができます。 セルフサービスを使用すると、グループ所有者は、メンバーシップ要求の承認または拒否、および動的メンバーシップ グループの制御の委任ができます。 また、[グループに対して](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups) Privileged Identity Management (PIM) を使用すると、グループ内の Just-In-Time メンバーシップまたはグループの Just-In-Time 所有権を管理できます。
+- **[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)アクセス パッケージを使用したアクセス管理.**. エンタイトルメント管理は、アクセス要求と承認のワークフロー、アクセス割り当て、レビュー、および期限切れ処理を自動化することで、ID とアクセスのライフサイクルを組織が大規模に管理できるようにする、ID ガバナンス機能です。 エンタイトルメント管理は、グループやアプリケーション ロールの割り当てを使用するアプリケーション、または Azure Logic Apps 用のコネクタを持つアプリケーションへのきめ細かいアクセス割り当てに使用できます。
 
     エンタイトルメント管理を使用すると、組織は、アクセス パッケージと呼ばれる標準化されたアクセス権のコレクションを使用して、複数のリソースにわたってユーザーにアクセスを割り当てる方法に関するプラクティスを実装できます。 各アクセス パッケージは、グループへのメンバーシップ、アプリケーション ロールへの割り当て、または SharePoint Online サイトのメンバーシップを付与します。 アクセス パッケージを使用してビジネス ロールを表すことができます。ビジネス ロールには、1 つ以上のアプリケーションにわたって技術的なロールまたは特権が組み込まれています。 エンタイトルメント管理を構成すれば、ユーザーが自分の部署やコスト センターなどのユーザー プロパティに基づいてアクセス パッケージの割り当てを自動的に受け取るようにすることができます。 また、ユーザーの参加と脱退時に割り当てを追加または削除するようにライフサイクル ワークフローを構成することもできます。 管理者は、アクセス パッケージへの割り当てをユーザーに要求することもできます。また、ユーザーは自分でアクセス パッケージを持つよう要求することもできます。 ユーザーが要求できるアクセス パッケージは、ユーザーのセキュリティ動的メンバーシップ グループによって決まります。 ユーザーは、すぐに必要なアクセスを要求したり、以後にアクセスを要求したり、時間または日の制限時間を指定したりできます。また、質問への回答を含めたり、追加の属性の値を指定したりもできます。 リクエストは、自動承認されるように設定することも、マネージャー、ロールの所有者、またはその他の承認者による複数段階の承認を経るように設定することもできます。承認者が対応できない場合や応答しない場合は、エスカレーション先の承認者に回付されます。 承認されると、要求者にはアクセス権が割り当てられたことが通知されます。 アクセス パッケージへの割り当ては時間制限付きである場合があり、管理者、リソース所有者、またはその他の承認者が、ユーザーの継続的なアクセスの必要性を定期的に再認定または構成証明し直すように、定期的なアクセス レビューを構成できます。 ロール モデルで表される承認ポリシーをエンタイトルメント管理に移行する方法の詳細については、「[組織のロール モデルを移行する](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-organizational-roles)」を参照してください。 移行プロセスを自動化するには、[PowerShell を使用してアクセス パッケージを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create-app)できます。
 
-    [Image: エンタイトルメント管理の概要の図]
-- **SAP IAG と統合されたエンタイトルメント管理によるアクセス管理**。 SAP Cloud Identity Services を通じてプロビジョニングされたグループ メンバーシップを使用してユーザーをロールに割り当てるだけでなく、Microsoft Entra エンタイトルメント管理を SAP Cloud Identity Access Governance (IAG) と統合することもできます。 この統合により、SAP IAG ビジネス ロールをエンタイトルメント管理カタログのリソースとして追加できるため、Microsoft Entra アクセス パッケージを介して SAP アプリケーションへのアクセス権をユーザーに付与できます。 その後、Microsoft Entra の承認に基づいて、SAP IAG およびダウンストリーム SAP アプリケーションでのロールの割り当てを自動化できます。 詳細については、 [Microsoft Entra SAP IAG 統合 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration) を参照してください。
+    [Image: エンタイトルメント管理の概要図]
+- **SAP IAG と統合されたエンタイトルメント管理によるアクセス管理**。 SAP Cloud Identity Services を通じてプロビジョニングされたグループ メンバーシップを使用してユーザーをロールに割り当てるだけでなく、Microsoft Entra エンタイトルメント管理を SAP Cloud Identity Access Governance (IAG) と統合することもできます。 この統合により、SAP IAG ビジネス ロールをエンタイトルメント管理カタログのリソースとして追加できるため、Microsoft Entra アクセス パッケージを介して SAP アプリケーションへのアクセス権をユーザーに付与できます。 その後、Microsoft Entra の承認に基づいて、SAP IAG およびダウンストリーム SAP アプリケーションでのロールの割り当てを自動化できます。 詳細については、[SAP IAG 統合Microsoft Entra](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration)参照してください。
 - **エンタイトルメント管理と外部 GRC 製品によるアクセス管理。**[Pathlock](https://pathlock.com/applications/microsoft-entra-id-governance/) および他のパートナー製品への Microsoft Entra 統合により、お客様は、Microsoft Entra ID ガバナンスのアクセス パッケージを使用して、これらの製品に適用される追加のリスクときめ細かな職務分離チェックを利用できます。
 
 #### レポート用の Microsoft Entra の使用
@@ -1193,7 +3505,7 @@ Microsoft Entra 外部 ID には、従業員がビジネス パートナー組�
 
 ユーザーまたはグループを読み取るために、LDAP インターフェイスが引き続き必要なアプリケーションに対しては、いくつかのオプションが Microsoft Entra で用意されています。
 
-- [Microsoft Entra Domain Services](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/overview) は、クラウド内のアプリケーションと VM に対し ID サービスを提供します。また、ドメイン参加やセキュアな LDAP の操作などのために、従来型 AD DS 環境との互換性も備えています。 Domain Services では、ID 情報が Microsoft Entra ID からレプリケートされるため、クラウド専用の Microsoft Entra テナントや、オンプレミスの AD DS 環境と同期される Microsoft Entra テナントとも連携します。
+- [Microsoft Entra Domain Services](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/overview)は、クラウド内のアプリケーションと VM に ID サービスを提供し、ドメイン参加やセキュリティで保護された LDAP などの操作のために従来の AD DS 環境と互換性があります。 Domain Services では、ID 情報が Microsoft Entra ID からレプリケートされるため、クラウド専用の Microsoft Entra テナントや、オンプレミスの AD DS 環境と同期される Microsoft Entra テナントとも連携します。
 - Microsoft Entra を使用して、[SuccessFactors からのワーカーをオンプレミスの Active Directory に](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial)追加している場合、アプリケーションは、その Windows Server Active Directory からユーザーを読み取ることができます。 アプリケーションで動的メンバーシップ グループも必要な場合には、Microsoft Entra 内の対応するグループから Windows Server AD グループを生成できます。 詳細情報については、「[Microsoft Entra クラウド同期を使ったグループ書き戻し](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/group-writeback-cloud-sync)」を参照してください。
 - これまで、別の LDAP ディレクトリを使用してきた組織であれば、[その LDAP ディレクトリにユーザーをプロビジョニングするように Microsoft Entra ID を構成](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure)できます。
 
@@ -1213,8 +3525,6 @@ Microsoft Entra には、次のような、サービス全体の統合と拡張�
 ## オンプレミスからのプロビジョニングと Entra Connect クラウド同期を使用してクラウド ユーザーとグループを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-active-directory-to-entra-cloud-sync
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事は、クラウド同期を使用してユーザーとグループをプロビジョニングする方法に関するチュートリアルです。
 
 **シナリオ:** Microsoft Entra クラウド同期を使用して Active Directory からプロビジョニングされたクラウド ユーザーとグループを管理します。
@@ -1353,8 +3663,6 @@ Microsoft Entra Cloud Sync を構成する方法の詳細については、「 [
 ## オンプレミスと Entra Connect Sync からのプロビジョニングを使用してクラウド ユーザーとグループを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-active-directory-to-entra-connect-sync
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、接続同期を使用してユーザーとグループをプロビジョニングする方法に関するチュートリアルです。
 
 **シナリオ：** Microsoft Entra Connect 同期を使用して、Active Directory からプロビジョニングされたクラウド ユーザーとグループを管理します。
@@ -1583,8 +3891,6 @@ Windows Server AD テナントのユーザーが Microsoft Entra テナントと
 ## Microsoft Entra Cloud Sync を使用してオンプレミスの Active Directory ベースのアプリ (Kerberos) を管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-entra-to-active-directory-groups
-- Service: entra-id-governance
-- Article date: 2025-06-09
 - Summary: この記事は、ユーザーとグループを Microsoft Entra ID から Active Directory にプロビジョニングし、Microsoft Entra ID で管理する方法に関するチュートリアルです。
 
 **シナリオ:**クラウドからプロビジョニングされ、クラウドで管理されるActive Directory グループを使用して、オンプレミス アプリケーションを管理します。 Microsoft Entra クラウド同期を使用すると、Microsoft Entra ID ガバナンスの機能を利用してアクセス関連の要求を制御および修復しながら、AD でのアプリケーションの割り当てを完全に管理できます。
@@ -1763,8 +4069,6 @@ Microsoft Entra Connect グループ ライトバック v2 を使用する場合
 ## オンプレミス LDAP ベースのアプリへのプロビジョニングを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-ldap
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、ユーザーをオンプレミスの LDAP ディレクトリにプロビジョニングするために Microsoft Entra ID を構成する方法について説明します。
 
 このドキュメントでは、ユーザーを Microsoft Entra ID から LDAP ディレクトリに自動的にプロビジョニングおよびプロビジョニング解除するために実行する必要がある手順について説明します。 このドキュメントでは、LDAP ディレクトリの例として AD LDS にユーザーをプロビジョニングする方法を説明しますが、プロビジョニングは、サポート対象 (以降のセクションで説明) のあらゆる LDAP ディレクトリ サーバーに対して行うことができます。 このソリューションを使用した Active Directory Domain Services へのユーザーのプロビジョニングはサポートされていません。
@@ -2530,8 +4834,6 @@ AD LDS を確認する方法を次の手順で示します。
 ## Microsoft Identity Manager を使用して Active Directory にプロビジョニングされたオンプレミス ユーザーを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-microsoft-identity-manager-to-active-directory
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事は、MIM を使用して Active Directory にユーザーとグループをプロビジョニングする方法に関するチュートリアルです。
 
 **シナリオ:** Microsoft Identity Manager を使用して Active Directory にプロビジョニングされたオンプレミス ユーザーを管理します。
@@ -2549,8 +4851,6 @@ Microsoft Identity Manager を使って Active Directory にユーザーをプ�
 ## Microsoft Identity Manager を使用してオンプレミスから Microsoft Entra ID にプロビジョニングされたクラウド ユーザーを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-microsoft-identity-manager-to-entra
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事は、MIM を使用してオンプレミスからクラウドにユーザーとグループをプロビジョニングする方法に関するチュートリアルです。
 
 **シナリオ:** Microsoft Identity Manager を使用してオンプレミスから Microsoft Entra ID にプロビジョニングされたクラウド ユーザーを管理します。
@@ -2566,8 +4866,6 @@ Microsoft Entra Connect クラウド同期または Microsoft Entra Connect 同�
 ## NetWeaver AS ABAP 7.0 以降を使用したオンプレミスの SAP ERP Central Component (SAP ECC、旧称 SAP R/3) へのクラウド ユーザーのプロビジョニングを管理します。
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-sap
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、NetWeaver AS ABAP 7.0 以降を使用して、SAP ERP Central Component (SAP ECC、旧称 SAP R/3) にユーザーをプロビジョニングする方法について説明します。
 
 次のドキュメントには、NetWeaver 7.0 以降を使用して、Microsoft Entra ID から SAP ERP Central Component (SAP ECC、旧称 SAP R/3) にユーザーをプロビジョニングする方法を示す構成とチュートリアル情報があります。 SAP R/3 などの他のバージョンを使用している場合でも、[ダウンロード センター](https://www.microsoft.com/download/details.aspx?id=51495)で提供されているガイドを参照として使用して、独自のテンプレートをビルドし、プロビジョニングを構成できます。
@@ -2884,8 +5182,6 @@ SAP ECC に既存のユーザーが存在する場合は、それらの既存の
 ## ECMA コネクタ ホストを使用した、クラウド ユーザーのオンプレミスの SQL ベースのアプリケーションへのプロビジョニングを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-sql
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、ECMA コネクタ ホストを使用して SQL ベースのアプリケーションにプロビジョニングすることで、オンプレミスの使用を管理する方法について説明します
 
 次のドキュメントでは、汎用 SQL コネクタと Extensible Connectivity (ECMA) ホストを SQL Server と共に使用する方法を示す構成およびチュートリアル情報を示します。
@@ -3369,7 +5665,14 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE TABLE [dbo].[Employees]([ContosoLogin] [nvarchar](128) NULL,[FirstName] [nvarchar](50) NOT NULL,[LastName] [nvarchar](50) NOT NULL,[Email] [nvarchar](128) NULL,[InternalGUID] [uniqueidentifier] NULL,[AzureID] [uniqueidentifier] NULL,[textID] [nvarchar](128) NULL
+CREATE TABLE [dbo].[Employees](
+	[ContosoLogin] [nvarchar](128) NULL,
+	[FirstName] [nvarchar](50) NOT NULL,
+	[LastName] [nvarchar](50) NOT NULL,
+	[Email] [nvarchar](128) NULL,
+	[InternalGUID] [uniqueidentifier] NULL,
+	[AzureID] [uniqueidentifier] NULL,
+	[textID] [nvarchar](128) NULL
 ) ON [PRIMARY]
 GO
 
@@ -3385,8 +5688,6 @@ GO
 ## Workday からプロビジョニングされた、Workday での管理対象であるオンプレミスの Active Directory ユーザーを管理します。
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-workday-to-active-directory
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事は、Workday を使用してユーザーとグループを AD にプロビジョニングする方法に関するチュートリアルです。
 
 **シナリオ：** シナリオ: Workday からプロビジョニングされ、Workday で管理されているオンプレミスの Active Directory ユーザーを管理します。
@@ -3835,7 +6136,7 @@ Workday プロビジョニング アプリの構成が完了し、オンデマ�
 
 ##### 送信 HTTP 通信にプロキシ サーバーを使用するようにプロビジョニング エージェントを構成するにはどうすればよいですか。
 
-プロビジョニング エージェントは送信プロキシの使用をサポートしています。 エージェント ** 構成ファイルC:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config**を編集して構成できます。終了 `</configuration>` タグの直前のファイルの末尾に、次の行を追加します。 変数 [proxy-server] と [proxy-port] をお客様のプロキシ サーバー名とポート値に置き換えてください。
+プロビジョニング エージェントは送信プロキシの使用をサポートしています。 エージェント  **構成ファイルC:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config**を編集して構成できます。終了 `</configuration>` タグの直前のファイルの末尾に、次の行を追加します。 変数 [proxy-server] と [proxy-port] をお客様のプロキシ サーバー名とポート値に置き換えてください。
 
 ```xml
     <system.net>
@@ -4030,7 +6331,7 @@ SelectUniqueValue(
 
 1. プロビジョニング エージェントがデプロイされている Windows Server マシンにサインインします。
 2. **サービス Microsoft Entra Connect プロビジョニング エージェントを停止します**。
-3. 元の構成ファイルのコピーを作成 * します:C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config*。
+3. 元の構成ファイルのコピーを作成  *します:C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config*。
 4. 既存の `<system.diagnostics>` セクションを以下の内容に置き換えます。
 
     - リスナー構成 **etw** は EventViewer ログにメッセージを出力します
@@ -4322,8 +6623,6 @@ Microsoft Entra プロビジョニング サービスは、GDPR 分類の **デ�
 ## Workday からプロビジョニングされた、Workday での管理対象クラウド ユーザーを管理します。
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/provision-workday-to-entra
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事は、Workday からユーザーとグループをプロビジョニングし、Workday で管理する方法に関するチュートリアルです。
 
 **シナリオ:** シナリオ: Workday からプロビジョニングされた、Workday での管理対象クラウド ユーザーを管理します。
@@ -4473,8 +6772,6 @@ Workday プロビジョニング アプリの構成が完了したら、プロ�
 ## ECMA2Host 用 SAP ECC 7 テンプレートの作成
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/sap-template
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、SAP ECC ユーザーを管理するための Web サービス ECMA コネクタ用のテンプレートを作成する方法について説明します。
 
 このガイドでは、SAP ECC ユーザーを管理するための Web サービス Extensibility Connectivity Management Agent (ECMA) コネクタ用のテンプレートを作成するプロセスについて説明します。
@@ -4976,8 +7273,6 @@ Export Replace ワークフローの定義を完了しました。
 ## アクセス レビューでリソースへのアクセスを確認する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/self-access-review
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: アクセス レビューでリソースへの独自のアクセス権を確認する方法について説明します。
 
 Microsoft エンタイトルメント管理により、企業がグループ、アプリケーション、および SharePoint サイトへのアクセスを管理する方法が簡略化されます。 この記事では、割り当てられたアクセス パッケージを自己レビューする方法について説明します。
@@ -5044,8 +7339,6 @@ Von Bedeutung
 ## サービスと統合パートナー - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/services-and-integration-partners
-- Service: entra-id-governance
-- Article date: 2023-06-12
 - Summary: ID 管理 (IAM) と ID ガバナンス シナリオのデプロイと統合を支援するパートナーについて説明します。
 
 ### Microsoft Entra ID ガバナンスのサービスと統合パートナー
@@ -5079,8 +7372,6 @@ Microsoft Entra ID ガバナンスでは、何百もの [Microsoft Entra ID ガ�
 ## What-if ツールを使用してワークフローの実行をシミュレートする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/simulate-workflow-execution
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローで What-if ツールを使用して、実際のユーザーに影響を与えずにワークフローの実行をシミュレートし、結果をプレビューする方法について説明します。
 
 ライフサイクル ワークフローの What-if ツールを使用すると、ワークフローの実行をユーザーに対して実行する前に評価できます。 What-if ツールを使用すると、次のことができます。
@@ -5144,8 +7435,6 @@ What-if ツール内で、[What-if]\(What-if\)ページに一覧表示されて�
 ## Microsoft Entra テナント ガバナンスに関するドキュメント - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance
-- Service: entra-id-governance
-- Article date: 2026-03-02
 - Summary: 組織全体の Microsoft Entra テナントを検出、管理、管理する方法について説明します。
 
 Microsoft Entra テナント ガバナンスは、一元化されたポリシーとテナント間の委任された管理を使用して、組織が環境内のテナントを検出、管理、管理するのに役立ちます。
@@ -5190,8 +7479,6 @@ Microsoft Entra テナント ガバナンスは、一元化されたポリシー
 ## ガバナンス関係の自動形成 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/automatic-governance-relationships
-- Service: entra-id-governance
-- Article date: 2026-03-26
 - Summary: セキュリティで保護されたテナントの作成Microsoft Entra使用してアドオン テナントを作成するときに、テナント ガバナンスによってガバナンス関係が自動的に確立される方法について説明します。
 
 組織内のアクセス許可を持つユーザーが、セキュリティで保護されたアドオン テナント作成機能を使用して新しいテナントを作成すると、Microsoft Entraは自動的に新しく作成されたテナントに対するガバナンス関係を自動的に確立できます。
@@ -5209,12 +7496,116 @@ Microsoft Entra テナント ガバナンスは、一元化されたポリシー
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/configuration-baseline-templates"} -->
+## 構成基準テンプレート (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-baseline-templates
+- Summary: 構成基準テンプレートが、Microsoft Entra テナント ガバナンスのモニターとデプロイ全体で構成定義を標準化する方法について説明します。
+
+構成基準テンプレートは、Microsoft Entra テナント ガバナンスの再利用可能なベースライン定義です。 構成基準テンプレートを使用して、モニターとデプロイ全体でベースライン定義を標準化します。
+
+構成管理では、ホーム テナントと、ガバナンス関係を介して接続されている他のテナントでの操作がサポートされます。 共有テンプレートは、これらのターゲットに対して同じ承認済み構成標準を使用するのに役立ちます。
+
+**[テンプレート]** ページでは、構成基準テンプレートとガバナンス ポリシー テンプレートが分離され、各ベースライン テンプレートのバージョンが表示されます。
+
+### テンプレート、ベースライン、スナップショット
+
+ベースラインは、リソースとその期待されるプロパティ値の JSON 定義です。 スナップショットは、特定の時点で実際のリソース設定をキャプチャします。 テンプレートを使用すると、モニターまたはデプロイを作成するときに、レビューされたベースラインを再利用できます。
+
+次のワークフローを使用します。
+
+1. 現在の設定をスナップショットとして保存するか、ベースライン JSON を作成します。
+2. 設定を確認し、標準の一部にすべきでない値を削除または調整します。
+3. 承認済みのベースラインをテンプレートとして保存します。
+4. テンプレートを使用して、選択したテナントのモニターまたはデプロイを作成します。
+
+テンプレート自体は、アクセス許可を付与したり、設定を単独で適用したりすることはありません。 モニターはベースラインを評価します。デプロイはそれを適用します。
+
+Note
+
+構成基準テンプレートは、 [ガバナンス ポリシー テンプレート](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-policy-templates)とは異なります。 ガバナンス ポリシー テンプレートは、ワークロード リソースの必要な構成ではなく、ガバナンス関係を介したアクセスを定義します。
+
+### テナント間での再利用
+
+別のテナントでテンプレートを使用する前に、テナント固有のリソース識別子、依存関係、およびワークロードの可用性を確認します。 1 つのテナントでキャプチャされたベースラインは、すべてのターゲット テナントに自動的に適しているわけではありません。
+
+テンプレートを使用する操作は、その対象テナントにおいて必要なアクセス許可を持っている必要があります。 監視には読み取りアクセスが必要です。 展開には、影響を受ける設定を変更するためのアクセス許可が必要です。
+
+### バージョンと承認を管理する
+
+承認済みのテンプレート リビジョンを、制御された構成変更として扱います。
+
+- 名前付け規則にバージョンまたはリビジョンを含めます。
+- 所有者、承認日、および目的の環境を記録します。
+- レビューされたベースライン JSON をバージョン 管理に格納します。
+- より広範に使用する前に、ターゲット スコープが制限されたリビジョンを検証します。
+- 変更されたテンプレートを採用する場合は、既存のモニターとデプロイを明示的に確認します。既存の運用を更新するためにテンプレートを編集することに依存しないでください。
+
+テンプレートの編集を保存すると、サービスによって新しいバージョンが作成されます。 既存のモニターでは、明示的に更新するまで、選択したバージョンが引き続き使用されます。 テンプレートにリンクされたモニターの場合は、使用可能なときに**最新を適用**を使用して最新バージョンを採用し、そのパラメーター値を確認します。
+
+このサービスでは、テンプレートに保持されるバージョンの数が制限されます。 制限により保存できない場合、エディターは、モニターが参照していない最も古いバージョンを削除して再試行しようとします。 以前のすべてのバージョンが引き続き参照されている場合は、もう一度試す前に、それらのモニターを更新または削除してください。 永続的な変更履歴については、レビューされたベースライン JSON をバージョン管理に保持します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/configuration-deployments"} -->
+## 構成の展開 (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-deployments
+- Summary: 構成デプロイが、Microsoft Entra テナント ガバナンスのホーム テナントとガバナンス対象テナントにベースライン設定を適用する方法について説明します。
+
+構成展開では、ベースライン定義の設定がターゲット テナントに適用されます。 「構成のデプロイ」を使用して、ベースラインで定義された構成をホームテナントまたはガバナンス対象テナントに適用します。
+
+展開を使用して、承認された設定のロールアウト、既知の適切な構成の確立、制御された変更の適用を行います。 構成を評価するモニターとは異なり、デプロイではリソース設定を変更します。
+
+デプロイの一覧には、各デプロイのソース テンプレート、ターゲット テナント、および状態が表示されます。
+
+[Image: ソース テンプレート、ターゲット テナント、および状態を含む構成デプロイのスクリーンショット。]
+
+### サポートされているリソース
+
+構成配置でサポートされているリソースの一覧については、 [修復と applyOnce (プレビュー) に関するサポートされているリソース](https://learn.microsoft.com/ja-jp/graph/utcm-remediation-applyonce-resources)を参照してください。
+
+### ベースラインテナントとターゲットテナント
+
+ベースライン JSON、スナップショット、または構成基準テンプレートからデプロイを作成します。 ベースラインを適用する前に、リソースのプロパティと依存関係を確認します。
+
+構成管理では、ホーム テナントと、ガバナンス関係を介して接続されている他のテナントでの操作がサポートされます。 管理されたテナントの場合は、アクティブな関係、委任されたアクセス、およびワークロードのアクセス許可を確認します。 リレーションシップだけでは、すべてのリソースを変更するアクセス許可は付与されません。
+
+### 展開状況
+
+デプロイは非同期です。 その状態とリソース レベルの結果を使用して、成否を特定します。
+
+デプロイの一覧に **実行中** または **完了** と表示されます。 これらのライフサイクル状態では、すべてのリソースが正常に適用されたかどうかは示されません。 **デプロイ結果**で実行結果を確認し、**リソースのデプロイ失敗**を使用してエラーを検査します。
+
+| 実行結果 | Meaning | 次のアクション |
+| --- | --- | --- |
+| **進行中** | デプロイにより、構成が適用されています。 | 完了するまで待ち、利用可能なリソースの結果を確認します。 |
+| **成功** | 実行は正常に完了したことを報告します。 | モニターを使用してベースラインとの整合性を検証します。 |
+| **部分的に成功** | 構成の変更の中には成功したものもあれば、失敗したものもありました。 | 失敗した各リソースを確認し、再試行する前にエラーを解決します。 |
+| **失敗** | デプロイが正常に完了しませんでした。 | 別のデプロイを計画する前に、エラーと実際のリソースの状態を確認します。 |
+
+失敗または部分的に成功したデプロイは、設定が変更されていないことを証明するものとして扱わないようにしてください。 再試行する前に、リソースの結果とターゲット テナントを調べます。 デプロイの失敗によって成功した変更がロールバックされるとは想定しないでください。
+
+次の詳細ビューは、部分的に成功したデプロイとそのベースライン バージョンを示しています。
+
+[Image: テンプレートのバージョンと部分的に成功した状態を示すデプロイの詳細のスクリーンショット。]
+
+### デプロイ後に検証する
+
+デプロイされたベースラインとターゲット テナントのモニターを作成または更新します。 モニターの実行が成功し、検出されたドリフトがゼロであることを確認して、監視対象の構成がベースラインと一致することを確認します。 正常な実行状態だけでは、ドリフトが検出されなかったというわけではありません。 後の監視実行では、デプロイ後に変更が検出されます。
+
+デプロイ ウィザードの**継続的な監視**で、**はい**を選択すると、同じ構成に基づいて別の監視が作成されます。 モニターの作成に失敗した場合でも、デプロイは引き続き存在する場合があります。警告を確認し、モニターを個別に作成してください。
+
+ワークロード固有のシステムは、リソースの状態の信頼できるソースのままです。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/configuration-management"} -->
 ## テナント ガバナンスでの構成管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-management
-- Service: entra-id-governance
-- Article date: 2026-11-12
 - Summary: Microsoft Entra テナント ガバナンスにおけるベースライン テンプレート、デプロイ、クロステナント モニター、およびドリフト検出について説明します。
 
 Microsoft Entra テナント ガバナンスの構成管理を使用すると、現在の設定のキャプチャ、構成基準の定義、テンプレートとしてのベースラインの標準化、構成のデプロイ、およびテナントのドリフトの監視を行うことができます。
@@ -5310,8 +7701,6 @@ Important
 ## テナント間で委任された管理権限 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/cross-tenant-delegated-administration
-- Service: entra-id-governance
-- Article date: 2026-07-27
 - Summary: テナント間の委任された管理と、Microsoft Entraでテナントを管理するための GDAP ベースのアクセス許可モデルについて説明します。
 
 テナント間の委任された管理は、テナント ガバナンスの機能であり、あるテナントの管理者は、ホーム テナントの資格情報を使用して別のテナントを管理できます。 管理者は、すべてのテナントでローカル アカウントや企業間 (B2B) ゲスト アカウントを必要としません。 この機能では、詳細な委任された管理者特権 (GDAP) テクノロジを使用して、テナントの境界を越えて委任された最小特権の管理とアクセスを提供します。
@@ -5393,8 +7782,6 @@ AzureやDefenderロールの割り当てなど、リモート テナント グ�
 ## Microsoft Entra Tenant Governance をエンドツーエンドで展開する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/deployment-guide
-- Service: entra-id-governance
-- Article date: 2026-07-29
 - Summary: セットアップからテナントの検出、ガバナンス、構成の監視まで Microsoft Entra テナント ガバナンスを展開する方法について説明します
 
 この記事では、組織全体に Microsoft Entra テナント ガバナンスを展開する方法について説明します。 デプロイは、前提条件の確認、関連するテナントの検出、ガバナンス関係の確立、委任された管理の実装、構成監視の設定の 5 つのフェーズに従います。
@@ -5626,8 +8013,6 @@ Important
 ## Microsoft Entra テナント ガバナンスに関してよく寄せられる質問 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/faq
-- Service: entra-id-governance
-- Article date: 2026-11-11
 - Summary: 検出、ガバナンス関係、監視など、Microsoft Entra テナント ガバナンスに関する一般的な質問に対する回答を見つける
 
 この記事では、Microsoft Entra テナント ガバナンスに関してよく寄せられる質問に回答します。
@@ -5761,8 +8146,6 @@ Yes. テナントが別のテナントによって管理されている場合で
 ## ガバナンス ポリシー テンプレート - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-policy-templates
-- Service: entra-id-governance
-- Article date: 2026-11-11
 - Summary: ガバナンス ポリシー テンプレートと、それらを使用して Microsoft Entra のテナント間で一貫したガバナンスを適用する方法について説明します
 
 ガバナンス ポリシー テンプレートは、テナント ガバナンス サービスの基本コンポーネントであり、組織が Microsoft Entra テナントを大規模にセキュリティで保護するのに役立ちます。 テナント間でガバナンス関係を確立する前に、リレーションシップの動作を定義するガバナンス ポリシー テンプレートを作成します。 これらのテンプレートは、異なるガバナンス 関係間で再利用可能であり、テナント間アクセスの一貫性のあるスケーラブルな管理を可能にします。
@@ -5773,9 +8156,10 @@ Note
 
 ### ガバナンス ポリシー テンプレートのしくみ
 
-ガバナンス ポリシー テンプレートは、ガバナンス関係のブループリントとして機能します。 テンプレートを作成するときは、次の 2 つの主要なアクセス領域を定義します。
+ガバナンス ポリシー テンプレートは、ガバナンス関係のブループリントとして機能します。 テンプレートを作成するときに、次の 3 つのアクセス領域を定義できます。
 
 - テナント間の委任された管理ロール - 管理テナントのユーザーが管理テナントに持つ Microsoft Entra 組み込みロールを指定します。
+- テナント構成のアクセス許可 - テナント構成管理のアプリケーションと委任されたアクセス許可を追加します。
 - マルチテナント アプリケーション - テナント間で作成および管理するカスタム アプリケーションを選択します。
 
 テンプレートを作成したら、それを使用して、異なるガバナンス テナントとの複数のガバナンス関係を確立し、組織全体で一貫したアクセス ポリシーを確保できます。
@@ -5800,6 +8184,12 @@ Microsoft Entra 組み込みロールを選択し、それらを管理テナン�
 - そのテナントにローカルまたは企業間 (B2B) アカウントを必要とせずに、管理されたテナントを管理します。
 
 各グループには複数のロールの割り当てを割り当てることができ、各ポリシー テンプレートには複数のグループを定義できます。 ガバナンス関係を作成すると、テナント ガバナンスによって、管理されるテナントに [詳細な委任された管理者特権 (GDAP)](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/cross-tenant-delegated-administration) ロールの割り当てが作成されます。
+
+### テナントの構成のアクセス許可
+
+**ポリシー テンプレートの作成**ウィザードで、オプションのテナント構成手順を使用して、**テナント構成**管理のアプリケーションと委任されたアクセス許可を追加します。
+
+アプリケーションのアクセス許可は、スナップショットのキャプチャやモニターの実行など、アプリ専用の操作をサポートします。 委任のアクセス許可は、サインインした管理者に代わって構成の展開をサポートします。 これらの API アクセス許可は、管理者グループに割り当てられたテナント間の委任された管理ロールとは別です。 ワークロード固有の要件については、「 [構成管理サービスのアクセス許可の構成」](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring)を参照してください。
 
 ### マルチテナント アプリケーションの構成
 
@@ -5837,8 +8227,6 @@ Microsoft Entra 組み込みロールを選択し、それらを管理テナン�
 ## テナント ガバナンスにおけるガバナンス関係 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships
-- Service: entra-id-governance
-- Article date: 2026-11-11
 - Summary: ガバナンス関係と、Microsoft Entra テナント ガバナンスでテナントの一元管理を可能にする方法について説明します
 
 ガバナンス関係により、2 つの Microsoft Entra テナント間に方向接続が確立されます。 1 つのテナント ( *管理* テナント) が別のテナント ( *管理テナント* ) を管理します。 これらの関係により、組織は一元的な場所から複数のテナントを大規模に安全に管理できます。
@@ -5922,12 +8310,95 @@ Microsoft Entra 組み込みロールを選択し、それらを管理テナン�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-create-configuration-deployment"} -->
+## 構成のデプロイを作成する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-configuration-deployment
+- Summary: ホームテナントと管理テナントにベースライン構成をデプロイし、Microsoft Entraテナント ガバナンスで部分的または失敗したデプロイを処理する方法について説明します。
+
+構成デプロイを使用して、ベースライン定義の構成をホーム テナントまたはガバナンス対象テナントに適用します。 デプロイは、ベースライン JSON、スナップショット、または構成基準テンプレートから作成できます。
+
+### Prerequisites
+
+- [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
+- テナントには、 **テナント ガバナンス Basic** または **テナント ガバナンス Premium** のライセンスがあります。 [Microsoft Entra Tenant Governance のライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing)を参照してください。
+- [構成のデプロイでサポートされているリソース](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-deployments#supported-resources)と適用する設定のみを含む、確認済みのベースライン。 現在、サポートされているのは、一覧にある Microsoft Entra のリソースの種類 15 種類と Exchange のリソースの種類 8 種類のみです。
+- 選択したワークロード リソースのテナント構成管理サービスと管理者ロールに付与される委任された書き込みアクセス許可。 デプロイは、サインインしている管理者に代わって実行されます。 アプリケーションのアクセス許可、サービス プリンシパルのロールの割り当て、あるいは監視用の読み取りアクセス許可だけでは不十分です。
+- 別のテナントの場合は、アクティブな [ガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships)、必要な委任アクセス許可、およびターゲット テナントでのワークロードへのアクセスが必要です。
+
+開始する前に、[Tenant Governance のライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing)を確認し、[構成管理サービスのアクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring)を設定してください。
+
+### デプロイを開始する
+
+デプロイの作成を開始するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
+2. **[テナント ガバナンス]** を参照します。 [ **テナント管理**] で、[ホーム テナントの **構成展開** ] を選択します。 **その他のテナント** で、管理対象テナントの **構成デプロイ** を選択します。
+3. **構成のデプロイ** を選択します。
+
+[Image: デプロイ構成コマンドとターゲット テナントを含むデプロイ一覧のスクリーンショット。]
+
+### 展開ウィザードを完了する
+
+ベースラインテナントとターゲットテナントを構成します。
+
+1. ガバナンス対象テナントのデプロイの場合は、**Tenants** でターゲット テナントを選択します。 この手順は、現在のテナントを使用するホーム テナントのデプロイには表示されません。
+2. **[設定]** で、デプロイ名とオプションの説明を入力します。
+3. **構成基準**で、ベースライン JSON をアップロードするか、スナップショットをインポートするか、構成基準テンプレートを選択します。
+4. テナント固有のリソース参照、依存関係、デプロイによって変更される設定を確認します。
+5. **[アクセス許可]** で、選択したワークロードとテナントの委任された書き込みアクセス許可の準備状況を確認します。 サービス プリンシパルに割り当てられたアプリケーションのアクセス許可とロールは、このチェックを満たしていません。 この手順では評価されない、サインインした管理者のワークロード ロールを個別に確認します。
+6. **継続的な監視**では、プロビジョニング後に構成ドリフトを監視するかどうかを選択します。 同じ構成から別のモニターを作成する場合は **[はい]** を選択し、モニターを作成せずに展開する場合は **[いいえ]** を選択します。
+7. [**確認**] で、ターゲット テナント、ベースライン、および継続的な監視の選択を確認し、[**構成のデプロイ**] を選択します。
+
+追加の管理対象テナントに対してプロセスを繰り返し、各ターゲットについてテナント固有の値とアクセス許可を確認します。
+
+Important
+
+デプロイによって、選択したテナントのリソース設定が変更されます。 確認する前に、特に別のテナントからキャプチャされた設定を展開するときに、ベースラインと影響を確認します。
+
+### デプロイの状態を確認する
+
+デプロイの詳細を開き、更新して進行状況を追跡します。 デプロイの一覧には、デプロイ ライフサイクルの **実行中** または **完了** が表示されます。 **完了** でも、すべてのリソースが正常にデプロイされたことを意味するものではありません。 **デプロイの結果**を開いて実行結果を確認し、**リソース デプロイの失敗**を開いて失敗したリソースを調査します。
+
+| Status | 何をすべきか |
+| --- | --- |
+| **進行中** | デプロイが完了するまで進行状況を追跡します。 |
+| **成功** | 結果の構成をモニターで検証します。 |
+| **部分的に成功** | 成功した変更を特定し、失敗したリソースのエラーを確認します。 |
+| **失敗** | 別の試行の前に、エラーの詳細と実際のリソースの状態を確認してください。 |
+
+デプロイが失敗した、または部分的に成功したとしても、変更が一切適用されなかったことを意味するわけではありません。 成功した変更がロールバックされたとは想定しないでください。
+
+詳細ビューには、ベースライン のバージョン、ターゲット テナント、デプロイの結果が表示されます。
+
+[Image: ターゲット テナント、ベースライン バージョン、および実行状態を示すデプロイの詳細のスクリーンショット。]
+
+### 失敗または部分的に成功したデプロイを処理する
+
+デプロイ エラーに対処するには、次の手順に従います。
+
+1. デプロイの詳細を開き、失敗したリソースとそのエラーを特定します。
+2. 成功したリソースを確認し、それらのターゲット テナントでの現在の状態を確認します。
+3. 報告されたアクセス許可、依存関係、またはベースラインの問題を解決します。 別のテナントの場合は、ガバナンス関係と委任されたアクセスも確認します。
+4. 変更を再試行する前に、現在のテナントの状態に対してベースラインを確認します。
+5. ホーム テナントのデプロイが完了したら、**Redeploy** を使用して、保存されている構成を再度適用します。 管理テナント展開の場合は、構成の更新フローを使用するか、新しいデプロイを作成します。スタンドアロンの **再デプロイ** アクションは使用できません。
+6. 新しい結果を確認し、モニターを使用してベースラインとの整合性を確認します。
+
+受け入れられた構成更新プログラムは、別のデプロイの実行が完了したことを証明するわけではありません。 同じ変更をもう一度送信する前に、デプロイを再読み込みし、**デプロイの結果**を確認します。
+
+### デプロイされた構成を確認する
+
+デプロイ ベースラインとターゲット テナントの [構成モニター](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-monitor) を作成または更新します。 完了したモニターの実行と残りのドリフトを確認します。
+
+**進行中の監視** で **はい** を選択した場合は、別のモニターが作成されたことを確認します。 継続的な監視を作成できなかったという警告は、デプロイを元に戻しません。 モニター エラーを解決し、必要に応じてモニターを個別に作成します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-create-monitor"} -->
 ## 構成モニターを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-monitor
-- Service: entra-id-governance
-- Article date: 2026-11-10
 - Summary: Microsoft Entra テナント ガバナンスで、ホーム テナントまたは管理されたテナントの構成モニターを作成する方法について説明します。
 
 構成モニターは、構成基準に対してテナントを評価し、構成の誤差を報告します。 テナントが既知の適切な構成に準拠しているかどうかを追跡する場合は、モニターを使用します。
@@ -5990,8 +8461,6 @@ governed-tenant モニターの一覧には、各モニターのターゲット 
 ## 構成スナップショットを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-snapshots
-- Service: entra-id-governance
-- Article date: 2026-11-10
 - Summary: Microsoft Entra テナント ガバナンスでテナント構成をキャプチャし、ベースライン テンプレート、デプロイ、およびモニターにスナップショットを使用する方法について説明します。
 
 構成スナップショットは、選択したテナント構成リソースの現在の状態をキャプチャします。 既知の適切な構成でテナントの構成ドリフトを監視するための構成基準を確立する場合、または監査証拠の構成データを収集する場合は、スナップショットを作成します。
@@ -6084,8 +8553,6 @@ Important
 ## ガバナンスが適用されたワークフォース テナントを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-tenant
-- Service: entra-id-governance
-- Article date: 2026-08-26
 - Summary: 管理されたMicrosoft Entraワークフォース テナントを安全に作成し、ホーム テナントからガバナンスを確立する方法について説明します。
 
 この記事は、既存のMicrosoft Entra テナントから管理されるアドオン テナントを作成する必要がある IT 管理者向けです。 セキュリティで保護されたアドオン テナント作成フローを使用する前に、前提条件を確認してください。
@@ -6129,8 +8596,6 @@ Microsoft Entra 管理センターの **[Governed Workforce]** オプション�
 ## テナント間の委任された管理を使用する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-delegated-administration
-- Service: entra-id-governance
-- Article date: 2026-11-11
 - Summary: テナント間の委任管理機能を使用して、管理対象テナントの資格情報で管理テナントにサインインし、管理対象テナントを管理する方法について説明します
 
 この記事では、管理下のテナントに委任された管理者としてサインインし、委任された管理ロールを管理する方法について説明します。
@@ -6204,8 +8669,6 @@ Microsoft Entra 管理センターの **[Governed Workforce]** オプション�
 ## テナントの検出を有効にする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-enable-tenant-discovery
-- Service: entra-id-governance
-- Article date: 2026-03-10
 - Summary: Microsoft Entra テナント ガバナンスでテナント検出を有効にして、組織全体の関連テナントを識別する方法について説明します
 
 関連テナントは、管理者が自分のテナントと監視可能な関係を持つ他の Microsoft Entra テナントを検出するのに役立ちます。 Microsoft Entra は、B2B コラボレーション、マルチテナント アプリケーションの同意、共有課金アカウントなどのアクティビティ シグナルからこれらの関係を推測します。 関連するテナントは、所有権や管理制御を意味しません。 これは、Microsoft サービス間で観察された関連付けを示します。
@@ -6247,2447 +8710,4 @@ POST /directory/tenantGovernance/settings/enableRelatedTenants
 
 - この設定は、既定で新しいテナントの `false` に設定されます。
 - 設定を有効にした後、`isRelatedTenantsEnabled`は`true`に変わり、元に戻すことはできません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-interpret-discovery-data"} -->
-## テナント検出データを解釈する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-interpret-discovery-data
-- Service: entra-id-governance
-- Article date: 2026-07-14
-- Summary: Microsoft Entra Tenant Governance でテナント検出データ、シグナル、メトリックを解釈して、関連するテナントを評価する方法について説明します
-
-この記事は、管理者とセキュリティ チームが、Microsoft Entra テナント ガバナンスを通じて検出された関連テナントを分析するのに役立ちます。 関連するテナントシグナルとメトリックを解釈して、次のタイミングを決定する方法について説明します。
-
-- **ガバナンスを求める**: ガバナンス関係を確立することで、テナントを管理下に持ち込みます。
-- **テナントを検疫する**: 承認されていないテナントまたは危険なテナントとの対話を制限します。
-- **確認と無視**: テナントを既知の受け入れ可能なパートナーとして文書化します。
-
-関連するテナントは、テナントの検出と評価の開始点です。
-
-### 背景: 関連するテナント機能が表すもの
-
-関連するテナントは、所有権や強制ではなく、状況認識を提供します。 Microsoft Entra が ID、アプリケーション、または課金システム間の相互作用の証拠を観察したため、関連するテナントが表示されます。 これらの対話には、次のものが含まれます。
-
-- 外部パートナーまたは顧客テナント
-- 内部で作成されたテナントまたはシャドウ IT テナント
-- 開発、テスト、または実験のテナント
-
-"関連" であることは、単独で信頼、リスク、または管理管理を意味するものではありません。 代わりに、次のような答えが返されます。
-
-*"他のどの Microsoft Entra テナントが私のテナントと対話しているのか、そしてどのようなアクティビティがそれらの接続を確立しているのか?"*
-
-### 手順 1: 関連するテナント インベントリを確認する
-
-テナントの検出を有効にした後、管理センターまたは API を使用して、検出されたすべての関連テナントの一覧を表示します。 関連する各テナントには、相互作用の性質と量を説明する集計メトリックが含まれています。
-
-最初に探すべき重要な点:
-
-- **関連するテナントの数**
-- **検出の原因となったシグナル**
-- **テナントがアクティブであるか、履歴のものであるか**
-- **テナントが Microsoft によって管理されているかどうか**（Microsoft 所有のインフラストラクチャ テナント）
-
-この手順では、判断ではなくスコープを確立します。
-
-### 手順 2: リレーションシップの背後にあるシグナルを理解する
-
-関連するテナントは、複数の監視可能なシグナルから推論されます。 検出シグナルのカテゴリは次のとおりです。
-
-- **B2B コラボレーション アクティビティ**
-    - B2B 登録
-    - B2B ログイン
-    - B2B 管理者ログイン
-- **マルチテナント アプリケーション**
-- **請求または商取引関係**
-
-複数のシグナルを介して関連するテナントは、単一のシグナルしか持たないテナントよりも、あなたのテナントとより密接に結びついている可能性があります。 ただし、共有課金アカウントなど、組織のつながりに関しては、特定のシグナルの方が重要な場合があります。 組織にとって最も重要なシグナルを特定したら、関連するテナントの一覧をフィルター処理して、まずそれらのシグナルに焦点を当てます。
-
-### 手順 3: メトリックの傾向を分析する (初期と最近)
-
-各シグナル カテゴリには、初期メトリックと最近のメトリックが含まれます。 この区別は、ガバナンスの決定に不可欠です。 メトリックには次のものが含まれます。
-
-- 受信ユーザーと送信ユーザーの数
-- 関連するアプリケーションの数
-- 毎月のアクティビティ レベル
-- 最終更新日時のタイムスタンプ
-
-使用量の増加から減少に応じてメトリックを並べ替えることができます。 次の比較を使用して回答します。
-
-- 関係は **進行中か休止中**か。
-- 活動は **成長しているか、安定しているか、減少していますか**?
-- 相互作用は **片側か相互**か。
-
-最近、アクティビティが増加しているテナントは、通常、過去に初期シグナルしかないテナントよりも注意深い調査が必要です。 たとえば、アクティブな B2B ゲスト ユーザー、アクティブな管理サインイン、および共有課金アカウントを持つテナントは、より強力な運用関係を表します。 これを、検出時にキャプチャされた B2B ゲスト ユーザープレゼンスの履歴によってのみ表示されるテナントと比較します。
-
-### 手順 4: シグナルの詳細を確認して、基盤となるエンティティを表示する
-
-検出メトリックは桁ごとに集計されます。 たとえば、100 の戻り値は、100 から 999 までの実際の値を表します。 大まかな件数から具体的な根拠を確認するには、シグナルを掘り下げて、そのシグナルの要因となっているユーザーやアプリケーションを確認します。
-
-管理センターで、関連するテナントのメトリックを選択して詳細パネルを開きます。 パネルには、テナントからライブで取得された基になるエンティティが一覧表示されます。
-
-| 信号 | ドリルダウンに表示される内容 |
-| --- | --- |
-| B2B 登録 | 関連テナントのゲスト ユーザー |
-| B2B ログイン | テナント間サインイン アクティビティを持つユーザーまたはアプリケーション |
-| 管理者アプリのサインイン | 管理アプリケーションにサインインしたユーザーまたはアプリケーション |
-| マルチテナント アプリケーション | 関連テナントが所有するアプリケーション (サービス プリンシパル) |
-
-ドリルダウン結果を解釈するときは、次の考慮事項に注意してください。
-
-- **ライブ データと集計データ。** 詳細はライブで取得され、カードの集計メトリックとは異なる場合があります。 集計されたメトリックは、アクティビティが新しい桁に渡ったときにのみ更新されます。
-- **サインインシグナルはプロキシです。** B2B と管理者アプリのサインインの詳細はサインイン ログから取得され、テナントのログ保有期間によって制限されるため、詳細は表示されるメトリックとは異なる場合があります。
-- **プライバシー。** 集計メトリックとは異なり、ドリルインすると、ユーザーレベルおよびアプリケーションレベルの識別子が表示されます。 この情報は、承認された管理者のみが使用できます。
-
-テナントを分類する前に、ドリルインを使用して判断を確認します。 たとえば、管理者アプリのサインインを詳しく調べて、どの管理アプリケーションが誰によって使用されたかを正確に確認します。
-
-同じ基になるデータをプログラムで取得するには、「[Microsoft Graphを使用して関連するテナントシグナルを調査する](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-investigate-related-tenants-api)」を参照してください。
-
-### 手順 5: 関連するテナントを分類する
-
-シグナルとメトリックに基づいて、関連する各テナントを 3 つの実用的なカテゴリのいずれかに分類します。
-
-#### 既知で許容可能: 確認と無視
-
-**特性**:
-
-- 明確に識別可能なパートナー、ベンダー、または顧客 (名前付け、ドメイン、ユーザー)
-- **Microsoftマネージド** (Microsoft所有インフラストラクチャ テナント) としてフラグが設定されている
-- 予想されるB2Bまたはアプリケーションのアクティビティ
-- アクティビティ レベルがビジネス コンテキストに合わせて調整される
-
-**推奨される操作:**
-
-- テナントを既知のリレーションシップとして文書化します。
-- 即時のガバナンスまたは検疫アクションは必要ありません。
-
-この分類は、ノイズを減らし、他の場所で注目を集めるのに役立ちます。
-
-#### ガバナンス レビューが必要
-
-**特性**:
-
-- 内部志向のテナント (名前付け、ドメイン、ユーザー)
-- 中程度または増加中のアクティビティ
-- 不明確な所有権または目的
-
-**推奨される操作:**
-
-- 所有権 (部署、チーム、または開発者) を調査します。
-- IT がテナントを管理する必要があるかどうかを評価します。
-- [ガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-governance-relationship)を確立することを検討してください。
-
-このアプローチは、承認されていないが正当なテナントをブロックするのではなく、ガバナンス下に置くという目標に沿っています。
-
-#### 危険または承認されていない可能性: 検疫候補
-
-**特性**:
-
-- 不明または信頼されていないテナント
-- 予期しないサインインまたはアプリケーション アクティビティ
-- 明確な業務上の正当な理由がない
-- テナントへのアクセス パスを示唆するシグナル
-
-**推奨される操作:**
-
-- リスク評価の入力として、関連するテナント データを使用します。
-- リスクを確認する場合は、テナントの検疫を検討してください。 詳細については、「[未承認テナントの検疫](https://learn.microsoft.com/ja-jp/entra/fundamentals/quarantine-unsanctioned-tenants)」を参照してください。
-
-隔離された分析ではなく、関連するテナントシグナルに基づいて検疫の決定を行います。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-investigate-related-tenants-api"} -->
-## Microsoft Graphを使用して関連するテナントシグナルを調査する (プレビュー) - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-investigate-related-tenants-api
-- Service: entra-id-governance
-- Article date: 2026-07-14
-- Summary: Microsoft Graphを使用して、テナント ガバナンス関連のテナント検出シグナルの背後にある基になるユーザーとアプリケーションを取得する方法について説明します。
-
-Important
-
-Microsoft Entra テナント ガバナンスは現在プレビュー段階です。 この情報は、リリース前に大幅に変更される可能性があるプレリリース製品に関連しています。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
-
-関連テナントに関する検出シグナルは、集計されたオーダー・オブ・マグニチュードの指標として要約されます。 シグナルを詳細に調査するために、それに寄与する基になるユーザーとアプリケーションを取得できます。 管理センターでは、 [ドリルダウン エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-interpret-discovery-data#step-4-drill-into-a-signal-to-see-the-underlying-entities)としてこれを公開しています。 同じデータは、Microsoft Graphを介してプログラムで使用できます。
-
-この記事では、Microsoft Graphを使用して関連するテナントシグナルを調査するためのワークフローについて説明します。 完全な要求と応答のスキーマについては、関連コンテンツにリンクされている Microsoft Graph API リファレンスを参照してください。
-
-### 調査ヒントを使用するタイミング
-
-調査ヒントを使用すると、集約された桁違いのメトリックから、その背後にある特定のユーザーまたはアプリケーションに移動できます。 次の場合に使用します。
-
-- セキュリティまたはガバナンス ワークフローの一部として、関連するテナント調査を自動化します。
-- シグナルの背後にある基になるユーザーまたはアプリケーションをエクスポートして、レポートまたはチケット作成を行います。
-- 関連するテナント アクティビティを環境内の他のシグナルと関連付ける。
-
-[ドリルダウン エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-interpret-discovery-data#step-4-drill-into-a-signal-to-see-the-underlying-entities)と同様に、調査ヒントは集計メトリックとは異なる可能性があるライブ データを返し、サインイン ベースのシグナルはテナントのログ保有期間によって制限されます。 これらの結果の解釈の詳細については、「 [テナント検出データの解釈](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-interpret-discovery-data)」を参照してください。
-
-### 手順 1: 関連するテナントを一覧表示する
-
-自分のテナントに関連付けられたテナントを取得します。 関連する各テナントは、既定で展開された検出メトリック ( `b2BRegistrationMetrics`、 `b2BSignInActivityMetrics`、 `appB2BSignInActivityMetrics`、 `multiTenantApplicationMetrics`、 `billingMetrics`など) を返します。
-
-```http
-GET https://graph.microsoft.com/beta/directory/tenantGovernance/relatedTenants
-```
-
-関連するテナント ( `id` プロパティのテナント ID) と調査するシグナルを特定します。
-
-### 手順 2: シグナルの調査ヒントを要求する
-
-調査ヒントは既定では返されません。 それらを取得するには、関連するテナントを読み取り、調査中のメトリック リレーションシップで入れ子になった `$expand` を使用します。 たとえば、B2B サインイン シグナルの調査手順を取得するには、次のようにします。
-
-```http
-GET https://graph.microsoft.com/beta/directory/tenantGovernance/relatedTenants/{relatedTenantId}?$expand=b2BSignInActivityMetrics($expand=investigationHints)
-```
-
-`investigationHints`リレーションシップは、順序付けられた調査手順のコレクションを返します。 以下の応答は、読みやすくするために説明と短縮されています。
-
-```json
-{
-  "b2BSignInActivityMetrics": {
-    "investigationHints": [
-      {
-        "stepNumber": "1",
-        "text": "Guidance that explains what this step reveals about the metric.",
-        "actionUrl": {
-          "displayName": "b2BSignInActivityMetrics.recent.inboundMonthlyTotalUsers§single§§$output",
-          "url": "https://graph.microsoft.com/beta/..."
-        }
-      }
-    ]
-  }
-}
-```
-
-### 手順 3: 調査手順を実行する
-
-各ステップは [actionStep です](https://learn.microsoft.com/ja-jp/graph/api/resources/tenantgovernanceservices-actionstep?view=graph-rest-beta&preserve-view=true)。
-
-- **stepNumber**: ステップを実行する順序。 後の手順は前の手順の出力に依存する可能性があるため、ステップを昇順で実行します。
-- **text**: ステップが明らかにするものを説明する人間が判読できるガイダンス。
-- **actionUrl**: 呼び出す後続のMicrosoft Graphまたは Azure Resource Manager (ARM) API を識別する [actionUrl](https://learn.microsoft.com/ja-jp/graph/api/resources/tenantgovernanceservices-actionurl?view=graph-rest-beta&preserve-view=true)。
-    - **url**: 呼び出す URL テンプレート。 これには、関連するテナント、呼び出し元のコンテキスト、または前の手順の出力から解決する `{@id}`、 `{startDate}`、 `{endDate}`、または `{sourceDomain}` などのプレースホルダーを含めることができます。 前の手順で返されたデータのみを変換するステップの場合は、値を空にすることができます。
-    - **displayName**: ステップの実行方法と、その出力を後のステップに連結する方法を説明する、 `metricPath§operation§input§output` 形式のマシンが読み取り可能なディレクティブ。
-
-プレースホルダーを解決し、各ステップの `url` を昇順 `stepNumber` 順に呼び出し、結果を組み合わせて、メトリックの背後にある基になるユーザーまたはアプリケーションを明らかにします。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-monitor-governing-activity"} -->
-## 管理されるテナントでの管理テナントの管理者アクティビティを監視する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-monitor-governing-activity
-- Service: entra-id-governance
-- Article date: 2026-03-10
-- Summary: サインインログと監査ログを使用して、管理テナントの管理テナント管理者アクティビティを監視および監査する方法について説明します
-
-管理テナントと管理テナントの間にガバナンス関係を確立した後、管理テナントの管理者は、詳細な委任された管理者特権 (GDAP) を使用して、管理テナントの資格情報を使用して、管理テナントにサインインできます。 管理されたテナント管理者は、サインイン ログと監査ログを使用してこれらのアクティビティを監視します。 この監視は、セキュリティの可視性を維持し、管理テナント管理者が承認されたスコープ内で動作することを保証するのに役立ちます。
-
-この記事では、管理されるテナントでテナント管理者が実行するアクティビティを特定、確認、監視する方法について説明します。
-
-### 前提条件
-
-- 管理するテナントと管理されるテナントの間のアクティブなガバナンス関係。
-- 管理対象のテナントに割り当てられた役割の一つ。
-
-    - [レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)
-    - [セキュリティリーダー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader)
-    - [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)
-    - [グローバル読者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-reader)
-    - [グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)
-- [Microsoft Entra 管理センター](https://entra.microsoft.com)へのアクセス。
-
-### ログで管理テナント管理者を特定する
-
-GDAP を通じて管理されるテナントにサインインする管理者は、ログに表示される際に通常のユーザーとは異なる方法で示されます。 それらを識別する方法を理解することは、アクティビティを監視するための最初のステップです。
-
-支配テナントの管理者が被管理テナントにサインインする場合:
-
-- サインイン ログと監査ログの**ユーザー表示名**は**、"{Governing tenant name} Technician"** と表示されます。 たとえば、管理テナントの名前が "Contoso IT" の場合、表示名は "Contoso IT 技術者" と表示されます。
-- **ユーザー名** は、 **管理テナントの user\_{ユーザー オブジェクト ID (ダッシュなし**) の形式で表示されます。 たとえば、「 `user_a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4` 」のように入力します。
-
-### テナント管理者のアクティビティを管理するためのサインイン ログを確認する
-
-サインイン ログを使用して、管理テナント管理者が管理テナントにサインインするタイミングと方法を監視します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
-2. **アイデンティティ**&gt;**モニタリングとヘルス**&gt;**サインインログ**を表示します。
-3. テナント管理者のサインインを管理するためにフィルター処理するには、[フィルターの **追加]** を選択します。
-4. **[ユーザー**] フィルターを選択し、検索用語として**「技術者**」と入力して、"{Governing tenant name} Technician" 表示名の形式に一致するエントリを検索します。
-5. [ **適用]** を選択して、フィルター処理された結果を表示します。
-6. サインイン エントリを選択して、次のような詳細を表示します。
-
-    - サインインの**日付と時刻**。
-    - 管理者がアクセスした**アプリケーション**。
-    - サインインが成功したか失敗したかを示す**状態**。
-    - Microsoft Entra が評価または適用した**条件付きアクセス** ポリシー。
-
-### テナント管理者アクションを管理するための監査ログを確認する
-
-監査ログを使用して、管理されるテナントでテナント管理者が行う特定のアクションと変更を追跡します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
-2. **Identity**&gt;の**監視と健康**&gt;**監査ログ**に移動します。
-3. テナント管理者を管理して実行されるアクションをフィルター処理するには、[ **フィルターの追加]** を選択します。
-4. **[開始者] (アクター)** フィルターを選択します。 このフィルターでは、 `startsWith` 一致が使用されます。 管理テナントの名前 ( **Contoso IT** など) を入力して、アクターが管理テナント名で始まり、"{Governing tenant name} Technician" の表示名形式と一致するエントリを検索します。
-5. [ **適用]** を選択して、フィルター処理された結果を表示します。
-6. 次のような監査エントリを確認します。
-
-    - 管理者が実行したアクションを説明する**アクティビティ** ("ユーザーの更新"、"ロールへのメンバーの追加" など)。
-    - アクションが発生した**日付と時刻**。
-    - 管理者が変更した**ターゲット リソース**。
-    - アクションが成功したか失敗したかを示す**結果**。
-7. 個々のエントリを選択すると、変更されたプロパティや、その古い値と新しい値など、完全な詳細が表示されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-see-monitor-results"} -->
-## モニターの結果を表示し、モニターを管理する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-see-monitor-results
-- Service: entra-id-governance
-- Article date: 2026-11-12
-- Summary: Microsoft Entra テナント ガバナンスでモニターの結果を表示し、ターゲット テナントごとに誤差をフィルター処理し、モニターを管理する方法について説明します。
-
-モニター エクスペリエンスを使用して、モニター定義の確認、実行結果の監視、構成の誤差、ベースラインの詳細、アクセス許可の準備、設定、監査ログを確認します。 この記事では、モニターの作成後にモニター ページを使用する方法について説明します。
-
-構成管理では、ホーム テナントと、ガバナンス関係を介して接続されている他のテナントでの操作がサポートされます。 モニターの結果とドリフト レコードは、モニターのターゲット テナント内のリソースを記述します。
-
-### 前提条件
-
-- [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
-- テナントには、 **テナント ガバナンス Basic** または **テナント ガバナンス Premium** のライセンスがあります。 Basic には、ホームテナントとガバナンス対象テナントの監視結果とドリフト レポートが含まれます。 [Microsoft Entra Tenant Governance のライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing)を参照してください。
-- テナントに少なくとも 1 つの構成モニターが存在します。
-- テナント構成管理サービスには、モニターを実行するために必要なアクセス許可があります。 サービスのアクセス許可がないためにモニターの実行が失敗した場合は、後 [で実行結果に依存する前にサービスのアクセス許可を更新](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring) してください。
-- 別のテナントのドリフトを表示するには、ガバナンス関係がアクティブであり、必要な委任されたアクセス権があることを確認します。
-
-### モニターを表示
-
-テナントの構成モニターを表示するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
-2. **[テナント ガバナンス]** を参照します。 [ **テナント管理**] で、ホーム テナントの **Monitors** を選択します。 **その他のテナント** で、ガバナンス対象のテナントについて **監視 (プレビュー)** を選択します。
-3. 管理されたテナントの場合は、ターゲット テナント フィルターを使用して、確認するテナントを選択します。
-4. [ **モニター** ] タブで、モニターの定義の確認、モニターの作成、一覧の更新、またはモニターの選択を行って詳細を開きます。
-
-### モニターの結果を表示する
-
-モニターの実行結果を確認するには、次の手順に従います。
-
-1. [ **結果の監視** ] タブを選択します。
-2. ターゲット テナントでフィルター処理して、ホーム テナントまたは管理対象テナントの実行を分離します。
-3. モニター名、モニター ID、ターゲット テナント、開始時刻、完了時間、実行状態、検出されたドリフトの数を確認します。
-
-モニターの結果は、1 つのモニター実行を要約します。 このページを使用して、失敗または部分的に成功した実行を特定し、構成の誤差を検出した実行を見つけます。
-
-[Image: 完了時間、実行状態、検出されたドリフト数を示すモニター結果のスクリーンショット。]
-
-governed-tenant の実行の場合は、結果と共にターゲット テナントを確認します。
-
-[Image: ターゲット テナントと検出されたドリフト数を含む、管理対象テナント モニターの結果のスクリーンショット。]
-
-### 構成の誤差を表示する
-
-モニターが検出された構成ドリフトを確認するには、次の手順に従います。
-
-1. [ **構成の誤差** ] タブを選択します。
-2. ターゲット テナントでフィルター処理して、モニターの結果と同じスコープの誤差を確認します。
-3. モニター、ターゲット テナント、リソース名、リソースの種類、ドリフトプロパティ、初回検出時刻を確認します。
-4. ドリフト レコードを選択して、現在のプロパティ値と予想されるプロパティ値を比較します。
-
-誤差レコードは、ベースラインとは異なるリソースとプロパティを識別します。 ドリフトを確認するときに、ターゲット テナントを確認します。 テナント フィルターを変更する場合は、結果ページと誤差ページの両方で選択したスコープを確認します。テナント フィルターでは、モニターのターゲットまたはベースラインは変更されません。
-
-[Image: 影響を受けるリソース、リソースの種類、およびドリフトされたプロパティを示す構成ドリフトのスクリーンショット。]
-
-### モニターを管理する
-
-個々のモニターを確認して管理するには、次の手順に従います。
-
-1. モニターの一覧からモニターを選択します。
-2. [ **概要**] で、[ **詳細**]、[ **監視]**、[ **監査** ] カードを確認します。 **詳細** には、表示名、説明、作成日、およびリソースが監視されているサービスが表示されます。 **[監視]** カードには、最後のモニターの実行時間、リソースの種類、数、構成の誤差が表示されます。 **[監査**] カードには、過去 30 日間のモニター作成イベントや更新イベントなどの監査イベントと、最後の監査イベントの日付が表示されます。
-3. **[モニターの結果**] で、選択したモニターの実行履歴を確認します。
-4. **[構成の誤差]** で、選択したモニターの誤差レコードを確認します。
-5. **[ベースライン**] で、監視ベースライン JSON を表示、編集、またはダウンロードします。
-6. [ **アクセス許可]** で、ターゲット テナントのアプリケーションと委任されたアクセス許可の準備状況を確認します。
-7. **[設定]** で、モニターの表示名と説明を表示および管理します。
-8. **監査ログ**で、モニターの作成イベントと更新イベントを確認します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-set-up-governance-relationship"} -->
-## ガバナンス関係を設定する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-governance-relationship
-- Service: entra-id-governance
-- Article date: 2026-11-11
-- Summary: Microsoft Entra のハンドシェイク プロセスを使用して、管理テナントと管理テナントの間にガバナンス関係を設定する方法について説明します
-
-ガバナンス関係により、テナント間の一元管理とマルチテナント アプリケーション管理が可能になります。 ガバナンス関係は、2 つのテナント間の方向関係です。1 つのテナントは *管理テナント*として機能し、もう 1 つは *管理テナント*として機能します。
-
-3 段階のハンドシェイク プロセスを使用して、2 つの Microsoft Entra テナント間にガバナンス関係を確立します。テナントが特定の条件を満たしている場合は 2 段階認証ハンドシェイクを確立します。 この記事では、両方のオプションについて説明します。
-
-### 前提条件
-
-- **テナント ガバナンス管理者**ロールが必要です。
-- [Microsoft Entra ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-tenant-governance)でガバナンス要求を送信するためのライセンス要件を確認します。
-- ハンドシェイク プロセスを開始する前に、ガバナンス テナントでガバナンス ポリシー テンプレートを作成する必要があります。
-- 3 段階のハンドシェイクを使用する場合は、ガバナンス対象となるテナントでガバナンス招待を有効にする必要があります。
-
-### ガバナンス ポリシー テンプレートを作成する
-
-ガバナンス関係を設定する前に、ガバナンス テナントにガバナンス ポリシー テンプレートを作成する必要があります。 ポリシー テンプレートは、管理テナントに対するリレーションシップの種類とアクセス レベルを定義します。 異なるリレーションシップ間でテンプレートを再利用します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**Templates** に移動します。
-3. 新しいポリシー テンプレートを作成し、必要に応じてこれらのオプションを構成します。
-
-    - **代理管理**: 1 つ以上の Microsoft Entra 搭載ロールを指定し、それらをガバナンス対象テナント内のロール割り当て可能なセキュリティグループに割り当てます。 このグループのメンバーは、管理テナントの資格情報を使用して、管理テナントのアカウントを必要とせずに、管理テナントにサインインできます。 各グループには複数のロールの割り当てを割り当てることができ、各ポリシー テンプレートには複数のグループを定義できます。
-    - **マルチテナント アプリケーション管理**: カスタムのマルチテナント アプリケーションを選択します。 リレーションシップを確立すると、管理されているテナントは同じアクセス許可を持つサービス プリンシパルを作成します。
-    - **リレーションシップの有効期間 (プレビュー):** 必要に応じて、1 ～ 730 日の整数を設定します。 ガバナンス対象テナントは、要求とともに有効期間を確認、承認します。 設定しないままにすると、有効期限のない関係が作成されます。 詳細については、「 [リレーションシップの有効期限と更新の管理](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-manage-relationship-expiration)」を参照してください。
-
-### 3 段階認証ハンドシェイクを使用してガバナンス関係を設定する
-
-2 つのテナント間に既存の課金シグナルまたはアクティブな関係がない場合は、3 段階認証ハンドシェイクを使用します。
-
-#### ガバナンス対象のテナントでガバナンス招待を有効にする
-
-ハンドシェイクを開始する前に、他のテナントからの招待を受け取れるようにするため、ガバナンステナントで招待機能を有効にしてください。 既定では、この設定はオフです。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**Settings** に移動します。
-3. 招待設定を有効にして、ガバナンスの招待を許可します。 招待を受け取った後、この設定を無効にします。
-
-#### 手順 1: 管理テナントからガバナンスへの招待を送信する
-
-1. 今後管理されるテナントで、少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナント ガバナンス**&gt;**テナントの管理**&gt;**招待の送信**に関するページを参照します。
-3. 今後の管理者テナントにガバナンス招待を送信します。 今後の管理テナントは、招待に関する電子メール通知を受け取ります。
-
-注
-
-ガバナンスへの招待は 30 日間有効です。
-
-#### 手順 2: ガバナンス テナントからガバナンス要求を送信する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**管理されたテナント**&gt;**受け取った招待**を参照してください。
-3. 受信したガバナンスの招待を確認します。
-4. 適切なガバナンス ポリシー テンプレートを選択して、ガバナンス要求をガバナンス テナントに送信します。 将来管理されるテナントは、要求が保留中であることを示す電子メール通知を受け取ります。
-
-注
-
-ガバナンス要求は 14 日間有効です。
-
-#### 手順 3: ガバナンス対象のテナントでガバナンスリクエストを受諾する
-
-1. 管理されるテナントの少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナントのガバナンス**&gt;**テナントの管理**&gt;**受信要求** を参照します。
-3. 要求 ID を選択して、ガバナンス要求を確認します。
-4. ガバナンス関係を作成するためのガバナンス要求を受け入れます。 管理テナントは、要求を受け入れてリレーションシップを作成したことを示す電子メール通知を受け取ります。
-
-### 2 段階ハンドシェイクを使用してガバナンス関係を確立する
-
-次のいずれかの条件が満たされた場合は、2 段階認証ハンドシェイクを使用します。
-
-- 課金シグナルは、ターゲット テナントを関連テナントとして識別します。
-- 2 つのテナント間に既存のアクティブなガバナンス関係があり、それらの間に別の関係を確立しようとしている。
-
-#### 手順 1: ガバナンス テナントからガバナンス リクエストを送信する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**ガバナンス対象テナント**&gt;**ガバナンス要求の送信**に移動します。
-3. 適切なガバナンス ポリシー テンプレートを選択して、ガバナンス要求をガバナンス テナントに送信します。
-
-注
-
-ガバナンス要求は 14 日間有効です。
-
-#### 手順 2: 管理されるテナントでガバナンス要求を受け入れる
-
-1. 管理されるテナントの少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナントのガバナンス**&gt;**テナントの管理**&gt;**受信要求** を参照します。
-3. ガバナンス要求を確認します。
-4. ガバナンス関係を作成するためのガバナンス要求を受け入れます。
-
-### ガバナンス関係を確認する
-
-ガバナンス関係を正常に作成すると、テナント ガバナンスによって次のリソースがプロビジョニングされます。
-
-- 統治テナントと被統治テナントの両方におけるガバナンス関係オブジェクト。
-- ガバナンス対象テナントで次を実行します:
-
-    - 委任された管理を構成した場合、テナント ガバナンスは、テナント間アクセスのパートナー固有の構成を更新し、テナント間ロールの割り当てを作成します。
-    - マルチテナント アプリケーション管理を構成した場合、テナント ガバナンスによって、対応するサービス プリンシパルとそのアクセス許可が作成されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring"} -->
-## 構成管理サービスのアクセス許可を構成する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-set-up-permissions-tenant-monitoring
-- Service: entra-id-governance
-- Article date: 2026-11-12
-- Summary: アプリケーションのアクセス許可、委任されたアクセス許可、およびホームおよび管理されたテナントでの構成管理のロールを構成する方法について説明します。
-
-**[構成管理のアクセス許可]** ページを使用して、テナント構成管理サービスのアクセス許可を割り当てるか削除します。 サービスは、スナップショット、デプロイ、およびモニターにこれらのアクセス許可を使用します。 テンプレートにはベースライン定義が格納されます。これらの定義を使用する操作には、対応するワークロードのアクセス許可が必要です。
-
-対応するワークロード リソースを含む操作を実行する前に、サービスのアクセス許可を構成します。 アクセス許可がない場合、不完全なスナップショット、デプロイエラー、または失敗したモニターの実行が発生する可能性があります。
-
-モニターまたはスナップショットを作成すると、[ **アクセス許可]** ステップに、選択したリソースの種類に対する最小特権のアクセス許可がサービスに付与されているかどうかが表示されます。 この手順は読み取り専用です。 必要な最小特権のアクセス許可が見つからないことがウィザードに表示される場合は、[ **構成管理のアクセス許可]** ページを使用して追加します。
-
-### 前提条件
-
-- 少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)として[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインして、アプリケーションまたは委任されたアクセス許可を付与し、Microsoft Entraロールをサービス プリンシパルに割り当てます。
-- 別のテナントで操作するには、アクティブな [ガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships) と、対象テナントおよびワークロードに対する委任管理アクセスが必要です。 [テナント間の委任された管理](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/cross-tenant-delegated-administration)で、リレーションシップ レベルとワークロード固有のアクセスの両方を確認します。
-
-### アプリケーションまたは委任されたアクセス許可を選択する
-
-サービスがスナップショットをキャプチャしてモニターを実行するために使用するアプリ専用アクセスには、[ **アプリケーションのアクセス許可** ] タブを使用します。 サービス プリンシパルに割り当てられた Microsoft Entra ロールについては、**Entra ロール**を使用してください。
-
-構成の展開では、[**委任のアクセス許可**] タブを使用します。 デプロイは、サインインしている管理者に代わってワークロード API を呼び出すため、委任された書き込みアクセス許可が必要です。 サービス プリンシパルに割り当てられたアプリケーションのアクセス許可とロールは、展開ウィザードの委任されたアクセス許可チェックを満たしていません。 管理者には、必要なワークロード ロールも必要です。
-
-ガバナンス対象テナントの運用については、ガバナンス関係を通じて委任管理も構成します。 このテナント間アクセスは、監視のためのバックグラウンド サービスのアプリケーションのアクセス許可に代わるものではありません。 監視のアクセス許可の準備状況は、選択したテナントでのアプリケーションのアクセス許可とサービス プリンシパルロールの割り当てを確認します。デプロイの準備状況では、委任された書き込みアクセス許可がチェックされます。
-
-### 構成管理のアクセス許可を開く
-
-アクセス許可ページを開くには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
-2. **テナント ガバナンス**&gt;**構成管理のアクセス許可**を参照します。
-
-[Image: アクセス許可と [アクセス許可の追加] コマンドを含む [アプリケーションのアクセス許可] タブのスクリーンショット。]
-
-### アプリケーションのアクセス許可とロールを割り当てる
-
-スナップショット、デプロイ、または監視するリソースを含むワークロードに基づいてアクセス許可を割り当てます。
-
-- **Microsoft Entra IDまたは Intune リソース**: [**アプリケーションのアクセス許可**] タブで、関連するMicrosoft Graph リソースのアプリ専用アクセス許可を追加します。
-
-    - Microsoft Entra リソースのスナップショット作成または監視に必要なアクセス許可については、「[テナント構成管理でサポートされているMicrosoft Entra リソース](https://learn.microsoft.com/ja-jp/graph/utcm-entra-resources)」を参照してください。
-    - Intune リソースのスナップショット作成または監視に必要なアクセス許可については、「[テナント構成管理でサポートされているMicrosoft Intuneリソース](https://learn.microsoft.com/ja-jp/graph/utcm-intune-resources)」を参照してください。
-- **Teams リソース**: [**Entra ロール**] タブで、**Teams 閲覧者**Microsoft Entraロールを割り当てます。
-- **Exchange Onlineリソース**: [**アプリケーションのアクセス許可**] タブで、**Exchange.ManageAsApp** を割り当てます。 次に、Exchange Online PowerShell を使用して、Tenant Configuration Management サービス プリンシパルに Exchange ロールを割り当てます。 手順については、「Exchange Online PowerShell および Security & Compliance PowerShell でのアプリ専用認証」を参照してください。
-
-    Exchangeリソースのスナップショット作成または監視に必要なアクセス許可については、「[テナント構成管理でサポートされているMicrosoft Exchangeリソース](https://learn.microsoft.com/ja-jp/graph/utcm-exchange-resources)」を参照してください。
-- **Defender または Purview リソース**: **アプリケーションのアクセス許可** タブで、**Exchange.ManageAsApp** を割り当てます。 その後、Security & Compliance PowerShell を使用して、Tenant Configuration Management サービス プリンシパルにセキュリティおよびコンプライアンス (Defender および Purview) のロールを割り当てます。 手順については、 [セキュリティへの接続とコンプライアンス PowerShell に関する説明を](https://learn.microsoft.com/ja-jp/powershell/exchange/connect-to-scc-powershell)参照してください。
-
-    Defenderまたは Purview リソースのスナップショット作成または監視に必要なアクセス許可については、「[テナント構成管理でサポートされているMicrosoft Securityとコンプライアンスのリソース](https://learn.microsoft.com/ja-jp/graph/utcm-securityandcompliance-resources)」を参照してください。
-
-注
-
-**[構成管理のアクセス許可]** ページには、Exchange Online、Defender、または Purview 内のサービスに割り当てられているワークロードのアクセス許可は表示されません。 それらのアクセス許可の割り当てと削除には、Exchange Online PowerShell または Security & Compliance PowerShell を使用します。
-
-### 委任されたアクセス許可を割り当てる
-
-**委任されたアクセス許可** タブを使用して、操作および対象のワークロードに必要な委任アクセスを構成します:
-
-1. **構成管理のアクセス許可を**開きます。
-2. [ **委任されたアクセス許可** ] タブを選択します。
-3. **委任されたアクセス許可の追加**を選択します。
-4. 機能とターゲット ワークロードに必要な委任されたアクセス許可を選択します。
-5. [特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)または[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてプロンプトが表示されたら、管理者の同意を付与します。
-6. アクセス許可が一覧に表示されることを確認します。 展開ウィザードの**[アクセス許可]**で付与状態を確認します。
-
-[Image: サンプルのアクセス許可と [アクセス許可の追加] コマンドを含む [委任されたアクセス許可] タブのスクリーンショット。]
-
-その他のテナント操作の場合は、ガバナンス関係がアクティブであり、サインインしているユーザーが管理テナントで必要な委任されたロールを持っていることを確認します。 同意だけでは、ユーザーにワークロードへのアクセス権は付与されません。
-
-準備状況に不足しているアクセス許可が表示される場合は、操作を実行する前に解決してください。 管理対象テナントウィザードのアクセス許可チェックは参考情報です。**レビュー**に到達した場合でも、すべてのアクセス許可や管理者ロールの完全性をが保証するわけではありません。 準備チェックは、Exchange Online、Defender、または Purview でのサービス ローカルアクセス許可の検証に代わるものではありません。
-
-### 権限の削除
-
-必要に応じて、[ **アプリケーションのアクセス許可**]、[ **委任されたアクセス許可**]、または [ **Entra ロール** ] タブを選択します。 アクセス許可またはロールの横にあるチェック ボックスをオンにし、コマンド バーで [ **削除** ] を選択します。
-
-アクセス許可を削除すると、それらに依存するその後の監視の実行やデプロイに影響を与える可能性があります。これには、ガバナンス対象のテナントを対象とする操作も含まれます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-terminate-governance-relationship"} -->
-## ガバナンス関係を終了する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-terminate-governance-relationship
-- Service: entra-id-governance
-- Article date: 2026-11-11
-- Summary: Microsoft Entra テナント ガバナンスでテナント間のガバナンス関係を終了し、削除されるリソースを理解する方法について説明します
-
-この記事では、管理テナントと管理テナントの間のガバナンス関係を終了する方法について説明します。 ガバナンス関係を終了すると、テナント ガバナンスは、その関係を通じてのみ付与されたアクセス権を削除します。 別のリレーションシップで引き続き必要とされるリソース、既存のリソース、および関連のない許可は保持されます。
-
-ガバナンス関係は、管理テナントまたは被管理テナントのどちらが終了を開始するかに応じて、2 つの方法で終了します。
-
-| 開始者 | プロセス |
-| --- | --- |
-| ガバナンス側テナント | 管理されているテナントに終了要求を送信します。 規制対象のテナントは、終了手続きを完了することを確認する必要があります。 |
-| 管理されたテナント | リレーションシップを直接終了します。 管理テナントは、アクションを実行する必要はありません。 |
-
-### 前提条件
-
-- 2 つのテナント間にアクティブなガバナンス関係が必要です。
-- **テナント ガバナンス管理者**ロールが必要です。
-
-### リレーションシップの終了: ガバナンス側テナントの開始
-
-管理する側のテナントは、ガバナンス関係の終了を求めることができます。 このプロセスでは、テナント ガバナンスがリレーションシップとそのリソースを削除する前に、管理されたテナントからの確認が必要です。
-
-#### 統括テナントとして終了手続きを開始する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**管理されているテナント**を参照します。
-3. 終了するアクティブなガバナンス関係を選択します。
-4. [ **ガバナンスの終了]** を選択します。
-
-    リレーションシップの状態が、 **要求された終了**に変わります。 テナント ガバナンスは、終了要求に関する電子メール通知を管理テナントに送信します。
-5. 管理されたテナントが終了を確認するまで待ちます。
-
-    ガバナンス対象テナントが確認を行うと、Tenant Governance は当該ガバナンス対象テナント内の関係に限定されたアクセス権を削除し、リレーションシップの状態が**終了**に変更されます。
-
-#### 管理対象テナントとして終了を確認する
-
-管理テナントが終了を開始すると、管理テナントはプロセスを完了するための要求を確認する必要があります。
-
-1. 管理されるテナントの少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナント ガバナンス**&gt;**テナントのガバナンス**を参照します。
-3. **[リレーションシップの状態**] フィルターを [**要求された終了]** に変更します。
-4. 終了を要求したテナントを選択します。
-5. [ **終了の確認]** を選択します。
-
-    テナントのガバナンスは、ガバナンス対象テナント内の関係に紐づく排他的なアクセス権を削除し、そのリレーションシップの状態を**終了**に変更します。 テナント ガバナンスは、終了が完了したことを示す電子メール通知を管理テナントに送信します。
-
-### リレーションシップを直接終了する: 管理されたテナント
-
-管理テナントとして、ガバナンス テナントからの承認を必要とせずに、ガバナンス関係を直接終了します。
-
-1. 管理されるテナントの少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナント ガバナンス**&gt;**テナントのガバナンス**を参照します。
-3. ガバナンス関係を終了するテナントを選択します。
-4. [ **ガバナンスの終了]** を選択します。
-5. リレーションシップの詳細を確認し、終了を確認します。
-
-    テナントのガバナンスは、ガバナンス対象テナント内の関係に紐づく排他的なアクセス権を削除し、そのリレーションシップの状態を**終了**に変更します。 テナント ガバナンスは、関係が終了したことを示す電子メール通知を管理テナントに送信します。
-
-### ガバナンス関係を終了するとどうなりますか
-
-ガバナンス関係を終了すると、テナント ガバナンスは、管理されるテナントからこれらのリソースを更新または削除します。
-
-- **テナント間アクセス ポリシー**: テナント ガバナンスは、同じテナント ペアの他のリレーションシップに GDAP アクセスが必要ない場合に、サービス プロバイダー設定を無効にします。 パートナー ポリシー全体を削除するのではなく、関係のないパートナーと B2B の設定を保持します。
-- **GDAP ロールの割り当て**: テナント ガバナンスは、終了したリレーションシップによってのみ使用される割り当てを削除し、存続するリレーションシップに必要な割り当てを保持します。 ソース グループまたはそのメンバーシップは削除されません。
-- **サービス プリンシパルとアクセス許可**: テナント ガバナンスでは、クリーンアップの対象となる、特定の関係に限定された権限付与や注入されたアプリケーションを削除します。 共有または既存のアプリケーション、存続中または無関係の許可、およびソース アプリケーションの登録が保持されます。
-
-終了後、ガバナンス テナントのユーザーは、ガバナンス関係を通じて、管理テナントの資格情報を使用してガバナンス テナントにサインインできなくなります。
-
-その他のアクティブなリレーションシップまたは個別に付与されたアクセス許可は、引き続きアクセスを提供できます。 多層配置で 1 つのリンクを終了しても、他のリンクは終了しません。
-
-期限付きリレーションシップは、 [有効期限](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-manage-relationship-expiration)を通じて自動的に終了することもできます。 自動失効の場合、この記事で説明されている手動による確認ワークフローは必要ありません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-update-delete-monitor"} -->
-## モニターを更新または削除する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-update-delete-monitor
-- Service: entra-id-governance
-- Article date: 2026-11-12
-- Summary: ホームテナントとガバナンス対象テナントのモニターを更新または削除する方法、その結果やドリフトレコードに与える影響について説明します。
-
-この記事では、 [Microsoft Entra 管理センター](https://entra.microsoft.com)で構成モニターを更新または削除する方法について説明します。 構成基準が変更されたときにモニターを更新できます。 監視対象のリソースが組織のセキュリティまたはコンプライアンスの要件にとって重要ではなくなった場合は、モニターを削除します。
-
-これらのアクションは、ガバナンス関係を介して接続されたホーム テナントまたは他のテナントを対象とするモニターに適用されます。 モニターのターゲット テナントを更新または削除する前に確認します。
-
-### 前提条件
-
-- [Microsoft Entra 管理センター](https://entra.microsoft.com)に[グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)としてサインインします。
-- テナントには、 **テナント ガバナンス Basic** または **テナント ガバナンス Premium** のライセンスがあります。 Basic には、ホーム テナントとガバナンス対象テナントを対象とするモニターが含まれます。 [Microsoft Entra Tenant Governance ライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing)を参照してください。
-- テナントに少なくとも 1 つの構成モニターが存在する必要があります。
-- 別のテナントを対象とするモニターの場合は、ガバナンス関係と必要な委任されたアクセス許可を確認します。 ワークロードのアクセス許可は、後続の実行に対して有効なままである必要があります。
-
-### モニターを更新する
-
-既存の構成モニターを更新するには:
-
-1. **[テナント ガバナンス]** に移動します。 **テナント管理** で、ホーム テナントの **モニター** を選択します。 [**その他のテナント**] で、管理対象テナントの **[モニター (プレビュー)]** を選択します。
-2. モニターを開き、ターゲット テナントを確認します。
-3. **[設定]** を使用して名前または説明を更新するか、**ベースライン**を使用してその構成を更新します。
-
-更新ウィザードで、モニター設定、ターゲット テナント、ベースライン、およびアクセス許可の準備状況を確認します。 ウィザードで利用可能な方法に応じて、JSON、スナップショット、または構成基準テンプレートを使用してベースラインを更新できます。 ベースラインの選択とテナント スコープの詳細については、[「構成モニターの作成」](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-monitor)を参照してください。
-
-モニターの一覧でテナント フィルターを変更しても、既存のモニターの対象は切り替わりません。 管理対象テナントは、モニターを編集するときに読み取り専用です。 別のテナントを対象とする新しいモニターを作成します。
-
-既存の構成モニターを更新すると、更新された設定によって既存のモニター定義が置き換えられます。
-
-Important
-
-ベースライン更新では、以前のモニター結果とドリフト レコードが非表示になります。 名前または説明の更新は、メタデータのみの変更です。この更新ではベースラインは置き換えられません。 ベースラインを変更する前に、必要なエビデンスを保存してください。
-
-これらの更新の種類は、管理されたテナントを対象とするモニターにも適用されます。 新しい結果とドリフトは、後の実行で生成されます。 モニターを更新すると、モニターがモニターするリソースの構成ではなく、その定義が変更されます。 デプロイを使用してリソース設定を変更します。
-
-テンプレートにリンクされたモニターの場合、ベースラインは読み取り専用です。 ソース テンプレートを編集し、使用可能な場合は **[最新の適用]** を使用して、パラメーター値を確認した後に新しいバージョンを適用します。
-
-### モニターを削除する
-
-モニターの削除を元に戻すことはできません。削除すると、そのモニターの今後の実行は停止します。 削除する前に、関連するモニターの結果やドリフトの記録など、必要なものはすべて保存しておいてください。 削除されたモニターを履歴アーカイブとして使用しないでください。
-
-構成モニターを削除するには:
-
-1. **[テナント ガバナンス]** に移動します。 **テナント管理** で、ホーム テナントの **モニター** を選択します。 [**その他のテナント**] で、管理対象テナントの **[モニター (プレビュー)]** を選択します。
-2. ターゲット テナントを確認します。
-3. 削除するモニターを見つけます。
-4. モニターの名前の横にあるチェック ボックスをオンにし、コマンド バーで [ **削除** ] を選択します。 または、モニター名にカーソルを合わせ、表示される削除アイコンを選択します。
-5. 確認ダイアログで、[削除] を選択 **します**。
-
-[Image: コマンド バーで [削除] コマンドが有効になっている、選択したモニターのスクリーンショット。]
-
-他のテナント モニターを削除すると、選択したモニターがターゲット テナントから削除されます。 管理されたテナント内のリソースを削除したり、以前に適用した構成を元に戻したり、ガバナンス関係を終了したりすることはありません。 他のモニターは影響を受けません。
-
-アクセス許可またはリレーションシップの変更により、管理対象テナント モニターの後続の実行が妨げられることがあります。 モニターを更新するときに、これらの依存関係を確認してください。実行失敗を、ドリフトが存在しないことの確認と受け取らないでください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/how-to-update-governance-relationship"} -->
-## ガバナンス関係を更新する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-update-governance-relationship
-- Service: entra-id-governance
-- Article date: 2026-11-11
-- Summary: Microsoft Entra テナント ガバナンスのガバナンスと管理されるテナントの間の既存のガバナンス関係を更新する方法について説明します
-
-この記事では、管理テナントと管理テナントの間の既存のガバナンス関係を更新する方法について説明します。 委任された管理ロールまたはマルチテナント アプリケーション構成を追加または変更するには、ガバナンス関係の更新が必要になる場合があります。
-
-### 前提条件
-
-- 管理テナントと被管理テナントの間には、アクティブなガバナンス関係が必要です。
-- 既存のリレーションシップの作成に使用したガバナンス ポリシー テンプレートにアクセスできる必要があります。 ポリシー テンプレートを削除した場合は、新しいリレーションシップを作成する必要があります。
-- **テナント ガバナンス管理者**ロールが必要です。
-- [Microsoft Entra ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#microsoft-entra-tenant-governance)でガバナンス要求を送信するためのライセンス要件を確認します。
-
-### ガバナンス ポリシー テンプレートを更新する
-
-ガバナンス関係を更新するには、まず、既存のリレーションシップを確立するために使用したガバナンス ポリシー テンプレートを変更する必要があります。 テンプレートを更新すると、そのバージョン番号は自動的に 1 ずつインクリメントされます。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも管理**テナントのテナント ガバナンス管理者**としてサインインします。
-2. **テナント ガバナンス**&gt;**テンプレート**を参照し、リレーションシップの設定に使用したポリシー テンプレートを選択します。
-3. 必要に応じてテンプレートを変更します。 次の構成の 1 つ以上を更新します。
-
-    - **委任された管理ロール**: 管理テナントのセキュリティ グループに割り当てられたMicrosoft Entra組み込みロールを追加または変更します。 これらのロールは、これらのグループ内のユーザーが管理されるテナントにサインインするときに持つアクセス レベルを決定します。
-    - **マルチテナント アプリケーション管理**: カスタムマルチテナント アプリケーションを追加または更新します。 リレーションシップを更新すると、テナント ガバナンスは、管理されるテナント内の対応するアクセス許可を使用してサービス プリンシパルを作成または更新します。
-    - **リレーションシップの有効期間 (プレビュー)**: アクティブなリレーションシップの有効期間を追加または変更します。 新しい **初期** 要求で同じテンプレート ID を使用して、別のリレーションシップを作成するのではなく、そのリレーションシップを更新します。
-4. 更新されたガバナンス ポリシー テンプレートを保存します。 テンプレートのバージョン番号が 1 ずつインクリメントされます。
-
-注
-
-ガバナンス ポリシー テンプレートを更新しても、ガバナンス関係は自動的に更新されません。 テナント管理者は、ポリシー テンプレートの変更を有効にするために、以下のセクションで説明されているガバナンス要求と承認プロセスを完了する必要があります。
-
-期間限定の関係を更新することと、その条件を変更することは異なります。 **更新を要求**すると、既存のポリシーのスナップショットと有効期間は維持されますが、テンプレートの編集内容は反映されません。 「 [リレーションシップの有効期限と更新の管理](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-manage-relationship-expiration)」を参照してください。
-
-### 更新されたテンプレートを使用して新しいガバナンス要求を送信する
-
-ガバナンス ポリシー テンプレートを更新した後、更新されたテンプレートを使用して、ガバナンス テナントから管理テナントに新しいガバナンス要求を送信します。
-
-1. 管理テナントで、新しいガバナンス要求を作成します。
-2. 更新する既存のリレーションシップを持つ管理テナントを選択します。
-3. 更新されたガバナンス ポリシー テンプレートを選択します。
-4. ガバナンス要求を送信します。 管理されたテナントは、新しいガバナンス要求に関する電子メール通知を受け取ります。
-
-### ガバナンス要求を受け入れる
-
-管理テナントの管理者は、更新を完了するためにガバナンス要求を受け入れる必要があります。
-
-1. 管理されるテナントの少なくとも[テナント ガバナンス管理者](https://entra.microsoft.com)として **Microsoft Entra 管理センター**にサインインします。
-2. **テナント ガバナンス**&gt;**受信した要求**を参照します。
-3. ポリシー テンプレートの変更を含め、更新されたガバナンス要求を確認します。
-4. ガバナンス要求を受け入れます。 システムは、既存のガバナンス関係を新しいポリシー テンプレート構成に更新します。 管理テナントは、受け入れられた要求と更新されたガバナンス関係を確認する電子メールを受信します。
-
-管理されたテナントがガバナンス要求を受け入れると、次の変更が有効になります。
-
-- テナント ガバナンスは、ポリシー テンプレートの最新バージョンを反映するように、既存のガバナンス関係のポリシー スナップショットを更新します。
-- 委任された管理ロールを更新した場合、テナント ガバナンスは、それに応じて、管理されるテナントの GDAP ロールの割り当てを更新します。
-- マルチテナント アプリケーション管理を更新した場合、テナント ガバナンスは、対応するサービス プリンシパルと、管理されるテナント内のアクセス許可を更新します。
-- リレーションシップの有効期間を更新した場合、テナント ガバナンスは、既存のリレーションシップのポリシー スナップショットと同意後の有効期限を更新します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/licensing"} -->
-## Microsoft Entra テナント ガバナンスのライセンス - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing
-- Service: entra-id-governance
-- Article date: 2026-09-14
-- Summary: P1、P2、ID ガバナンスなど、各ライセンス 層で使用できる Microsoft Entra テナント ガバナンス機能について説明します
-
-Microsoft Entra テナント ガバナンス のライセンスは、テナント ガバナンス機能を使用する管理者に適用されます。 この記事は、IT の意思決定者、IT 管理者、パートナーを対象としています。 これを使用して、組織全体または顧客環境全体のテナントを検出、作成、管理、または管理するためのライセンスを評価します。
-
-テナント内のすべてのユーザーにライセンスが必要なわけではありません。 ガバナンス関係の場合、委任された管理アクティビティを実行する管理者には、管理テナントのライセンスが必要です。
-
-### ライセンス別の機能
-
-次の表は、各ライセンスで使用できるテナント ガバナンス機能を示しています。
-
-注
-
-Microsoft Entra P1 は、Microsoft 365 E3 と Microsoft 365 Business Premium にも含まれています。 Microsoft Entra P2 は、Microsoft 365 E5 にも含まれています。 Microsoft Entra ID ガバナンスは、Microsoft Entra スイート と Microsoft 365 E7 にも含まれています。
-
-#### 構成管理
-
-| 特徴 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
-| --- | --- | --- | --- | --- |
-| シングルテナント構成監視とドリフトレポート |  | ✅ テナントあたり 1 日あたり最大 30 台のモニターと 800 個の構成リソース | ✅ テナントあたり 1 日あたり最大 30 台のモニターと 800 個の構成リソース | ✅ 基本容量に加えて、ライセンスごとに 1 日あたり 10 個の追加の構成リソース |
-| シングルテナント用設定スナップショット |  | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ 基本容量に加えて、ライセンスごとに 1 か月あたり 35 個の追加の構成リソース |
-
-#### 関連テナント
-
-| 特徴 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
-| --- | --- | --- | --- | --- |
-| B2B コラボレーション、マルチテナント アプリ、共有課金アカウントを通じて関連テナントを検出する |  |  |  | ✅ |
-
-#### ガバナンス関係
-
-| 特徴 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
-| --- | --- | --- | --- | --- |
-| テナント間の詳細な委任された管理者特権 (GDAP) とのガバナンス関係 |  | ✅ | ✅ | ✅ |
-| カスタム マルチテナント アプリインジェクションとのガバナンス関係 |  |  |  | ✅ |
-
-#### セキュリティで保護されたテナントの作成
-
-| 特徴 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
-| --- | --- | --- | --- | --- |
-| ガバナンス関係を通じて新しいテナントを作成するための方法 | ✅ | ✅ | ✅ | ✅ |
-
-### 機能別のライセンス シナリオ
-
-次のシナリオでは、一般的なテナント ガバナンスの使用に関するライセンスニーズを計算する方法を示します。
-
-#### 構成管理
-
-テナント ガバナンス Basic では、構成の監視とスナップショットの容量が提供されます。 テナント ガバナンス Premium ライセンスでは、より多くの構成リソースをカバーする必要がある組織の容量が追加されます。
-
-##### E3 ライセンスを使用して毎日の構成ドリフトを監視する
-
-**状況：**Contoso には、Microsoft Entra P1 を含むMicrosoft 365 E3があります。 ID チームは、ライセンスを追加購入せずにテナント構成管理を使用したいと考えています。 その監視スコープは、テナントあたり 1 日あたり 800 構成リソースの基本制限内に収まります。
-
-**ライセンスの計算:** Contoso は、既存の E3 ライセンスに含まれる Basic 容量を使用して、毎日最大 800 個の構成リソースを監視できます。 このスコープに追加のライセンスは必要ありません。
-
-**Contoso が容量を使用する方法:** チームは、認証方法、条件付きアクセス ポリシー、ロール設定、およびその他の影響の大きいテナント構成に優先順位を付けます。 監視対象の設定が変更されると、チームはドリフト レポートを確認して、変更の内容と変更が予想されたかどうかを把握します。 承認されていない変更後に承認された構成を復元するか、意図的な変更の後にベースラインを更新します。
-
-**結果：** Contoso は、追加のライセンス コストなしで、最も重要なテナント リソースの日次ドリフトの可視性とより強力な制御を取得します。
-
-##### 基本日次制限を超えて監視を拡張する
-
-**状況：** Fabrikam の環境は、Basic 容量内から、毎日の監視を必要とする 1,000 個の構成リソースに拡張されます。 Basic の 1 日あたりの上限は 800 個のリソースに対応し、監視スコープ外のリソースは 200 個となります。
-
-**ライセンスの決定:** Fabrikam では、200 個のリソースを監視解除したり、Premium ライセンスを追加したりできます。 セキュリティとコンプライアンスの利害関係者は、テナントのセキュリティ体制、監査の準備、運用の一貫性に影響を与えるため、1,000 個のリソースすべてが毎日監視する必要があると判断します。
-
-**ライセンスの計算:** 各 Premium ライセンスでは、1 日あたり 10 個のリソースの容量が追加されます。 200 リソースの不足には、20 個の Premium ライセンスが必要です。
-
-**結果:** 追加ライセンスにより、Fabrikam は毎日のドリフト検出とレポートに 1,000 個のリソースをすべて含めることができます。 重要な構成は除外されません。チームはテナント全体で一貫したドリフトの可視性を維持します。
-
-##### 大規模な月次スナップショットに Premium 容量を使用する
-
-**状況：** Northwind には既に Premium ライセンスがあり、毎日の監視よりも幅広い可視性が必要です。 その ID チームは、レポート、監査証拠、運用レビューのために、基本の月次制限である 20,000 を超える構成リソースをキャプチャしたいと考えています。
-
-**ライセンスの計算:** Northwind には 100 個の Premium ライセンスがあります。 ライセンスごとに 1 か月あたり 35 個のリソースが追加され、これらのライセンスによって 3,500 リソースの容量が追加されます。 Northwind では、毎月最大 23,500 個の構成リソースをキャプチャできます。
-
-**Northwind が容量を使用する方法:** チームには、セキュリティ ポリシー、ID 設定、ロール構成、およびその他のテナント リソースがスナップショット スコープに含まれています。 定期的なスナップショット ジョブをスケジュールして、構成データの履歴を保持し、時間の経過に伴う構成の変化を比較し、予期しない変更や危険な変更を特定します。
-
-**結果:** Northwind は、大規模な月次構成抽出をサポートし、監査、ガバナンス、運用分析に履歴データを使用します。
-
-#### ガバナンス関係
-
-ガバナンス関係ライセンスは、管理テナントでのみ必要です。 管理されるテナントにはライセンスは必要ありません。 たとえば、サービス プロバイダーが顧客とのガバナンス関係を確立する場合、リレーションシップを構成するサービス プロバイダー テナントの管理者のみがライセンスを必要とします。
-
-クロステナントの委任管理には、Microsoft Entra P1、Microsoft Entra P2、または Microsoft Entra ID ガバナンス が必要です。 カスタム マルチテナント アプリケーション プロビジョニングには、Microsoft Entra ID ガバナンスが必要です。
-
-ガバナンス関係を構成する管理者ごとに 1 つのライセンスが必要です。 リレーションシップの数は、ライセンス数には影響しません。
-
-| シナリオ | 計算 | ライセンス数 |
-| --- | --- | --- |
-| 1 人のサービス プロバイダー管理者が、5 つの顧客テナントとのガバナンス関係を構成します。 | リレーションシップを構成する管理者用の 1 つのライセンス。 リレーションシップと顧客テナントの数では、ライセンス要件は追加されません。 | 1 |
-| 3 人のサービス プロバイダー管理者がそれぞれ、顧客とのテナント間の委任された管理関係を構成します。 | 構成管理者ごとに 1 つのライセンス。 | 3 |
-| 1 人の管理者が、組織の管理テナントからマルチテナント アプリケーション プロビジョニングを構成します。 | 構成管理者用の 1 つのMicrosoft Entra ID ガバナンス ライセンス。 管理されるテナントにはライセンスは必要ありません。 | 1 |
-
-#### 関連テナント
-
-1 人の管理者が、そのテナントで関連テナントの検出を有効化します。 検出が有効になった後、関連テナントを使用するすべての管理者は、結果を表示するか、更新をトリガーするか、シグナルに基づいて操作するかに関係なく、ライセンスが必要になります。 検出を有効にする管理者は、この機能を使用するため、ライセンスも必要です。
-
-| シナリオ | 計算 | ライセンス数 |
-| --- | --- | --- |
-| Woodgrove Bank には 12 人の管理者がいます。 1 人の管理者が関連テナントの検出を有効にし、結果を使用する唯一の管理者です。 | 関連テナントを有効にして使用する管理者向けの 1 つのライセンス。 | 1 |
-| Contoso には 30 人の管理者がいます。 5 名の管理者が関連テナントを使用するのは、そのうちの 1 名が検出を有効化してからです。 3つは更新をトリガーしてシグナルに基づいて動作し、2つは結果を表示するだけです。 | 関連テナントを使用する 5 人の管理者ごとに 1 つのライセンス。 | 5 |
-| Fabrikam には 50 人の管理者がいます。 10 人の管理者が関連テナントを使用します。これには、検出を有効にする管理者、シグナルを確認する 6 人、結果のみを表示する 3 人が含まれます。 | 関連テナントを使用する 10 人の管理者ごとに 1 つのライセンス。 この機能を使用しない管理者は、その機能のライセンスを必要としません。 | 10 |
-
-#### セキュリティで保護されたテナントの作成
-
-有料のMicrosoftのお客様は、Microsoft Entra無料でセキュリティで保護されたアドオン テナントの作成を利用できます。 Premium Microsoft Entra ライセンスは必要ありませんが、顧客の既存のテナントは有料のMicrosoft クラウド サブスクリプションに関連付ける必要があります。 無料のテナントまたは試用版サブスクリプションのみを使用しているお客様は、Microsoft Entra 管理センターから追加のテナントを作成することはできません。
-
-一般的なテナント作成要件の詳細については、「[Microsoft Entra ID での新しいテナントの作成](https://learn.microsoft.com/ja-jp/entra/fundamentals/create-new-tenant)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/overview"} -->
-## Microsoft Entra テナント ガバナンスとは - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/overview
-- Service: entra-id-governance
-- Article date: 2026-03-05
-- Summary: Microsoft Entra テナント ガバナンスと、組織が環境全体でテナントを検出、管理、管理するのにどのように役立つかについて説明します
-
-ほとんどの大規模な組織は、合併と買収、セキュリティまたはプライバシーに依存するワークロードのパーティション分割の要件、テスト環境、その他の理由により、複数のテナントで Microsoft サービスを運用しています。 また、ほとんどの組織には、中央 IT が管理せず、多くの場合は知らない、ユーザーが作成した "シャドウ IT" テナントもあります。 多くの環境では、これらの各テナントが適切に構成されていることを確認するのは簡単ではありません。特に、一部のテナントが存在することさえわからない場合です。 これにより、組織のセキュリティとコンプライアンスの目標に対するリスクが生じます。
-
-Microsoft Entra テナント ガバナンスを使用すると、すべてのテナントを可視化し、セキュリティとコンプライアンスの要件を満たすように構成することができます。 これには、現在管理しているテナント、管理していないが組織のリスクを生み出す "シャドウ IT" テナント、ユーザーが作成する新しいテナントが含まれます。
-
-### 関連テナント
-
-関連するテナント機能は、管理する必要があるテナント、または管理するテナントに対するセキュリティまたはプライバシーの露出を持つテナントを特定するのに役立ちます。
-
-主な機能:
-
-- 1 つ以上の検出シグナルに基づいて、テナントに関連するテナントを自動的に検出します。
-- B2B 検出シグナルは、テナントと他のテナント間の受信および送信 B2B アクセス、B2B 登録、および B2B 管理アクセスを識別して測定します。
-- マルチテナント アプリケーション検出シグナルは、テナントにアクセス許可を持つ登録済みのマルチテナント アプリケーションを持つテナント、または登録済みのマルチテナント アプリケーションがアクセスできるテナントを識別します。
-- \*\* 課金識別シグナルは、課金アカウントを共有するテナントを特定します。あなたのテナントまたは関連するテナントがその課金アカウントの関連付けられた課金テナントである場合です。
-- テナントと関連テナント間のリレーションシップの量に関する初期メトリックと最近のメトリックを表示します。
-- 検出シグナルの結果に基づいて関連するテナントの一覧をフィルター処理して並べ替え、組織が優先する特定の種類のリスクを持つテナントに焦点を当てます。
-
-[関連するテナント](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/related-tenants)の詳細を確認します。
-
-### ガバナンス関係
-
-ガバナンス関係機能は、管理する必要があるテナント間のテナント間の管理アクセスを設定および管理するのに役立ちます。
-
-主な機能:
-
-- ガバナンス関係を明確に定義し、既存のテナント間でクロステナントの管理アクセスを設定するための招待、要求、および承認ワークフロー。
-- 課金検出シグナルとの統合により、課金アカウントを共有するテナント間のリレーションシップを設定するためのワークフローが合理化されます。
-- 管理テナント内のユーザーが他の管理されるテナントで管理タスク (構成管理タスクを含む) を実行できるようにする最小権限のテナント間管理アクセス。
-- 管理されたテナントでカスタム アプリケーションのアクセス許可をプロビジョニングおよび維持するための合理化されたアプリ挿入エクスペリエンス。
-- 同じ管理アクセス許可が必要な異なるテナントで同じアクセス許可を簡単に要求するためのガバナンス ポリシー テンプレート。
-
-[ガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships)の詳細を確認します。
-
-### 構成管理
-
-構成管理機能は、管理するテナント内のテナント リソースの構成を監視するのに役立ちます。 Entra、Intune、Exchange Online、Teams、Purview、Defender の 6 つの Microsoft サービスで 200 種類以上のリソースがサポートされています。
-
-主な機能:
-
-- 標準の JSON 形式を使用して、テナント リソースの望ましい状態を表す構成基準を作成します。
-- テナント リソースの現在の状態を文書化する構成スナップショットを作成します。 "既知の正常な" テナントのスナップショットを使用して、構成基準の作成をすぐに開始できます。 スナップショットは、特定の監査要件を満たすのにも役立ちます。
-- テナント リソースの実際の状態と、JSON 構成ベースラインで定義されている目的の状態を自動的に比較するモニターを作成します。
-- モニターを実行するたびに、要約統計を表示するモニター結果を表示します。 現在、各モニターは 6 時間間隔で動作しています。
-- 1 つのモニターまたはテナントで実行されているすべてのモニターの構成ドリフトの一覧を表示します。 各構成ドリフトは、リソースのどのプロパティが構成基準で定義されているものと異なるかを示します。
-
-[構成管理](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-management)の詳細を確認します。
-
-### セキュリティで保護されたテナントの作成
-
-セキュリティで保護されたテナント作成機能を使用すると、新しいアドオン テナントを作成できるユーザーを制御し、それらのテナントとのガバナンス関係を自動的に設定し、必要に応じて組織がそれらのテナントへの管理アクセスを確実に回復できるようにします。
-
-主な機能:
-
-- テナントとユーザーによって作成された新しいテナントの間にガバナンス関係を自動的に作成するガバナンス ポリシー テンプレートを定義します。
-- テナント内のコマース課金アカウントへのアクセスを割り当てたり制限したりして、新しいアドオン テナントを作成できるユーザーを制御します。
-- コマース課金アカウントで Microsoft Entra 資産を使用して、そのテナントの最後の管理者が組織を離れた場合や、脅威アクターがアドオン テナントを侵害したときなど、アドオン テナントへの管理アクセスの回復を効率化します。
-- コマース API または Microsoft Entra 管理センターを使用して、新しいアドオン テナントを作成します。
-
-[管理されたテナントの作成](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-tenant)の詳細を確認します。
-
-### 作業の開始
-
-テナント ガバナンス機能の使用を開始するには、テナント ガバナンス タスクを実行する権限を持つロールを持つ管理者として [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。 **[テナント ガバナンス**] ページに移動します。
-
-### ライセンスとサポート
-
-テナント ガバナンスは、テナント ガバナンス Basic とテナント ガバナンス Premium の 2 つのサービス レベルで利用できます。 各サービス レベルで使用できるテナント ガバナンス機能を確認するには、 [Microsoft Entra のライセンスに関するページを](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing)参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/related-tenants"} -->
-## Tenant Governance 内の関連テナント - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/related-tenants
-- Service: entra-id-governance
-- Article date: 2026-07-14
-- Summary: Microsoft Entra Tenant Governance が、組織全体の ID、アプリケーション、課金シグナルを通じて関連するテナントを検出する方法について説明します
-
-**関連するテナント**機能は、組織が監視可能なアクティビティを通じてテナントと対話する Microsoft Entra テナントを可視化するのに役立つテナント ガバナンス機能です。 これらの対話には、外部のテナント (パートナー、ベンダー、顧客) や、従業員が作成したテストテナントや開発テナントなど、一元的な監視なしで内部的に作成されたテナントが含まれる場合があります。
-
-最新の組織は、1 つの Microsoft Entra テナント内で動作することはめったにありません。 合併、買収、売却、地理的な拡張、開発者の実験、分散型 IT モデルがテナントのスプロールにつながっています。 その結果、Microsoft Entra テナントのエコシステムが拡大し、多くの場合、目に見えないか、十分に理解されていない方法でやり取りされます。
-
-関連するテナント機能は、組織が所有するテナントの権限のあるインベントリではありません。 代わりに、ID、アプリケーション、および課金システム全体に既に存在する証拠に基づいてテナント接続を表示することで、状況認識を提供します。 この認識により、組織はテナント エコシステムを理解し、ガバナンス アクションが適切な場所を決定できます。
-
-その中核となるのは、関連するテナント機能が次の質問に答えます。
-
-*"どの Microsoft Entra テナントと私のテナントが相互作用し、どのような行動がその接続を作成していますか?"*
-
-この可視性は、所有権や強制の決定を前提とせずに、効果的なテナント ガバナンスの基礎を形成します。
-
-### 関連テナントとは？
-
-関連するテナントは、監視可能な検出シグナルに基づいて別のテナントへの検証可能な接続を示す Microsoft Entra テナントです。 これらのシグナルは、実際の構成とアクティビティ データから派生し、時間の経過と同時に更新されます。
-
-テナント ガバナンスは、関連するテナントを検出します。 手動で宣言することはありません。 検出では、意図ではなくコンテキストが確立されます。 関連するテナントは次のようになります。
-
-- 外部パートナー、ベンダー、または顧客テナント
-- マルチテナント アプリケーションを介してアクセスされるサービスとしてのソフトウェア (SaaS) プロバイダー テナント
-- 承認されていないテナントまたはシャドウ IT テナント (テスト、開発、実験のために従業員によって作成されたものなど)
-
-**テナント検出の表示形式**
-
-- どのテナントが関連していますか
-- リレーションシップを確立する発見シグナルまたは信号
-- シグナルに関連するIDの相互作用、アプリケーションの使用状況、請求関連などのアクティビティおよび発見のメトリック
-
-これらのメトリックは、テナントの接続方法を表します。 定性的スコアを割り当てたり、関連するすべてのテナントを管理する必要があることを意味したりすることはありません。 代わりに、ガバナンス アクションが保証されているかどうかを判断するために必要な証拠を提供します。
-
-### Microsoftマネージド テナント
-
-検出された関連テナントの中には、組織やパートナーに属するテナントではなく、Microsoft所有のインフラストラクチャ テナントがあります。 テナント ガバナンスは、これらのテナントを特定し、**Microsoft managed** としてマークします。
-
-Microsoft によって管理されるテナントが表示されるのは、Microsoft クラウドの定常的な運用によって、観測可能なテナント間アクティビティが発生するためです。 これらは想定されており、一般的にガバナンス アクションは必要ありません。 **Microsoftマネージド** インジケーターを使用すると、このクラスの関連テナントをすばやく認識して確保できるため、注意が必要なテナントに集中できます。
-
-Microsoft管理インジケーターは、テナント ガバナンス ライセンスを持ち、関連するテナントを読み取るアクセス許可を持つ管理者が使用できます。
-
-### 関連するテナントが重要な理由
-
-関連するテナントは、承認されていないテナントの表示から、情報に基づくガバナンスの決定を可能にするまで、いくつかの重要な領域で価値を提供します。
-
-#### 外部テナントとシャドウ IT テナントの両方の可視性
-
-多くの場合、組織では、正式なプロビジョニング プロセスの外部に存在するテナントの可視性が制限されています。 従業員は概念実証作業、テスト、または実験用のテナントを作成する場合があります。一方、ビジネス ユニットは、コラボレーションや SaaS の使用のために外部テナントと直接やり取りする場合があります。
-
-検出しないと、次のような場合でも、これらのテナントは非表示のままになります。
-
-- 組織と ID を交換する
-- 従業員が使用するアプリケーションをホストする
-- 共有の請求や商取引関係に関連付ける
-
-関連するテナント機能を使用すると、承認されていないシャドウ IT テナントを含め、これらの相互作用が表示されます。これにより、組織は、予期される外部リレーションシップと、ガバナンスの注意を必要とする可能性がある内部で作成されたテナントを区別できます。
-
-#### テナント間 ID、アプリケーション、課金アクティビティ
-
-最新の ID モデルとアプリケーション モデルは、本質的に複数のテナントを跨ります。 外部コラボレーション、マルチテナント アプリケーション、および共有課金コンストラクトでは、異なる所有権モデルを持つテナントにまたがる相互作用が導入されます。
-
-関連するテナント機能では、次の情報が表示されます。
-
-- テナント間 ID アクティビティ
-- テナント境界を越えたアプリケーションの使用
-- テナント間の財務連携または請求関連付け
-
-この可視性により、組織はどこでどのように対話が行われるかを理解でき、情報に基づくセキュリティとガバナンスの意思決定の基礎を形成できます。
-
-#### ガバナンスは認識から始まる
-
-テナント ガバナンスは、何を管理するかを決定する前に、何が存在するかを把握することに依存します。 関連するテナント機能は、この認識を可能にする探索レイヤーを提供します。
-
-外部テナントと内部で作成されたシャドウ IT テナントの両方を表示することで、関連するテナント機能を使用すると、管理者は次のことができます。
-
-- 想定されるテナントと外部管理されているテナントを特定する
-- 組織のポリシーの外にある可能性があるテナントを検出する
-- ガバナンス アクションを開始するかどうかを決定する
-
-このアプローチにより、ガバナンスはリアクティブではなく、意図的かつ証拠ベースであることが保証されます。
-
-### 関連するテナントがテナント ガバナンスにどのように適合するか
-
-テナント ガバナンスは、組織が複数のテナントをシステムとして管理できるように設計されており、異なるテナントには異なるレベルの監視が必要であることを認識しています。
-
-関連するテナント機能は、テナント ガバナンスの検出レイヤーを表します。
-
-1. **検出**: 自社のテナントとやり取りしているテナントを識別する
-2. **理解**: 検出シグナルとアクティビティ メトリックを確認する
-3. **ガバナンス**: ガバナンス アクションが適切かどうかを判断する
-
-このプロセスによって検出された承認されていないテナントまたはシャドウ IT テナントの場合、組織は、ガバナンス関係の確立や一元的な監視の適用など、テナント ガバナンス機能を使用してガバナンス アクションを開始できます。 外部テナントの場合、検出では、それ以上のアクションを実行せずに、単に認識が提供される場合があります。
-
-### 関連するテナントを識別するために使用される検出シグナル
-
-検出シグナルは、関連するテナントを識別します。 各シグナルは、2 つのテナントが意味のある方法で対話することを監視可能なインジケーターです。 各シグナルには、相互作用の性質を説明する集計されたアクティビティ メトリックが伴います。
-
-メトリックは、正確な値ではなく桁違いに表示され、アクティビティの変化に応じて更新されるため、個々のユーザーのプライバシーを保護しながら継続的な可視性が提供されます。
-
-#### B2B コラボレーション
-
-企業間 (B2B) コラボレーションシグナルは、ゲスト ユーザーの登録やサインイン アクティビティなどのテナント間 ID の相互作用に基づいてテナントの関係を識別します。
-
-これらの信号は一般的に表面化します。
-
-- パートナー、ベンダー、または顧客のテナント
-- コラボレーションまたはテストに使用される従業員が作成したテナント
-
-関連付けられたメトリックは、受信 ID と送信 ID アクティビティを表します。これにより、管理者はテナント間 ID の使用状況が存在する場所と、さらにガバナンスの考慮事項が必要かどうかを把握できます。
-
-#### マルチテナント アプリケーション
-
-マルチテナント アプリケーションは、あるテナントに登録されているアプリケーションが別のテナントのユーザーに同意またはアクセスされる、サーフェスの関係を示します。
-
-これらのシグナルによって、次の情報が表示される場合があります。
-
-- SaaS プロバイダー テナント
-- 共有アプリケーションをホストする内部で作成されたテナント
-
-メトリックは、テナント間のアプリケーション レベルの依存関係を強調表示する、受信および送信マルチテナント アプリケーションの使用状況を表します。
-
-#### 共有課金アカウント
-
-共有課金アカウントシグナルは、1 つ以上の共有課金アカウントを介して接続されているテナントを識別します。
-
-これらのシグナルは、次の識別に特に役立ちます。
-
-- 組織に関連するテナント
-- 一元化された課金に関連付けられている内部で作成されたテナント
-
-関連するメトリックは、課金関係とアクティブな機能を表し、管理者がガバナンス アクションを保証する可能性のある財務リンケージを理解するのに役立ちます。
-
-### 検出からガバナンスまで
-
-**テナントの検出** は意図的に開始点であり、自動強制メカニズムではありません。
-
-関連するテナントが検出されると、組織は次のことができます。
-
-1. 環境と相互作用するテナントをレビューする
-2. 承認されていないテナントまたはシャドウ IT テナントを特定する
-3. 探索メトリックを使用して調査に優先順位を付ける
-4. 監視を必要とするテナントのガバナンス アクションを開始する
-
-一部の関連テナントにはガバナンスが必要な場合があります。他のユーザーは監視を必要とする場合があります。多くは、まったくアクションを必要としない場合があります。 関連するテナント機能を使用すると、最初に可視性を提供し、次に意図的なガバナンスの決定を可能にすることで、この差別化が可能になります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tenant-governance/signals-metrics"} -->
-## テナント検出のシグナルとメトリック - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/signals-metrics
-- Service: entra-id-governance
-- Article date: 2026-03-20
-- Summary: 関連するテナントを識別して評価するために Microsoft Entra テナント ガバナンスで使用されるシグナルとメトリックについて説明します
-
-**テナントの検出** は、テナント ガバナンスの柱内の主要な機能であり、組織が **関連するテナント** (テナントと検出可能な関係を持つテナント) を識別するのに役立ちます。
-
-検出では、既存の Microsoft Entra と Azure プラットフォームの相互作用から派生した **、明確に定義された少数の検出シグナル** が使用されます。 これらのシグナルは、2 つのテナントが関連する *理由* を説明します。 メトリックは、方向、機密性、相対スケールなどの**追加のコンテキストを提供**し、管理者がそれらの関係を解釈し、ガバナンス アクションに優先順位を付けるのに役立ちます。
-
-この記事では、以下に重点を置いています。
-
-- 検出シグナルとその表現
-- 各シグナルの構成方法
-- メトリックの概念が各シグナルにどのように適用されるか
-- シグナルとメトリックを一緒に解釈する方法
-
-### 検出シグナルの概要
-
-| タイプ | 検出シグナル | それが表すもの | 自然 |
-| --- | --- | --- | --- |
-| B2B コラボレーション | **B2B 登録** | テナント間のゲストユーザー対応 | 状態ベース |
-| B2B コラボレーション | **B2B サインイン** | テナント間サインイン アクティビティ | アクティビティに基づく |
-| B2B コラボレーション | **管理者アプリのサインイン** | 事前定義された管理者アプリケーション間でのクロステナントサインイン活動 | アクティビティに基づく |
-| マルチテナント アプリケーション | **マルチテナント アプリケーション** | テナント間のアプリケーションの信頼と同意 | 状態ベース |
-| 共有課金アカウント | **共有課金アカウント** | テナント間の財務と運用上のリンケージ | 状態ベース |
-
-検出シグナルは **説明的であり、規範的ではありません**。 シグナルは、リレーションシップが存在し、その理由が所有権や必要なアクションを意味しないことを説明します。
-
-### 検出シグナル
-
-これらのセクションでは、各探索信号とそのサブ信号について詳しく説明します。
-
-#### B2B コラボレーション 信号
-
-**企業間 (B2B) コラボレーションシグナル**は、関連するテナントとの**テナント間 ID の対話**に参加するテナントを識別します。 Microsoft Entra 外部 ID に基づいて構築され、ユーザーのコラボレーションとテナント間の管理アクティビティの両方をキャプチャします。
-
-概念レベルでは、このシグナルは次の答えを示します。
-
-*あるテナントの ID が別のテナントに対して認証を行っているか、もしくは別のテナントと共同作業をしているか?*
-
-このシグナルは、テナント間の対話の幅と深さの両方を反映するために、複数の ID 入力を意図的に結合します。
-
-B2B コラボレーション信号は、次の 3 つの関連するサブ信号を結合します。
-
-- B2B 登録
-- B2B ログイン
-- 管理者アプリのサインイン
-
-##### B2B 登録
-
-B2B 登録には、別のテナントに登録されているテナントの **ゲスト ユーザーまたは外部メンバー** の存在が反映されます。 これは、多くの場合、テナント間コラボレーションの最初の監視可能なインジケーターです。
-
-**重要な理由**
-
-- 信頼境界が越えられたことを確立します。
-- リソースへの潜在的なアクセスを示します
-- アクティブな使用状況を意味しません
-
-##### B2B ログイン
-
-B2B ユーザー サインインでは、テナント間のゲスト ユーザーまたは外部メンバーによる **認証アクティビティ** がキャプチャされます。 登録とは異なり、サインインはアクティブなコラボレーションを示します。
-
-**重要な理由**
-
-- アクティブなリレーションシップと休止中のリレーションシップを区別する
-- *最近*のアクティビティの主要なシグナルとして機能します
-- テナント関係の運用上の関連性を評価するのに役立ちます
-
-##### 管理者アプリのサインイン
-
-管理者アプリのサインインは、**ユーザーがテナント間で定義済みの Microsoft Entra 管理アプリケーションに対して認証**を行うときに発生する**、B2B サインインの特殊なサブセット**です。通常、これらのサインインは、コラボレーションだけでなく、テナント間の管理アクティビティを示します。
-
-**"管理者アプリ" とは** 管理アプリは、ファースト パーティの Microsoft Entra 管理サーフェイスの定義済みのセットです。 **テナント探索**サービスは、管理者アプリの正確なセットを定義し、維持します。 このセットは、お客様が構成することはできません。
-
-| アプリケーション |
-| --- |
-| Azure portal |
-| Microsoft Entra 管理センター |
-| Intune 管理センター |
-| Exchange 管理センター |
-| Windows Admin Center |
-| SharePoint テナント管理センター |
-| Microsoft Teams 管理ポータル サービス |
-| Microsoft 365 管理 ポータル |
-| Microsoft Office 365 ポータル |
-
-**重要な理由**
-
-- テナント間の信頼性と権限の向上を示します
-- 管理ワークフローがテナントの境界をまたがっていることを提案する
-- 多くの場合、ガバナンスの関連性が高いと関連付けられる
-
-##### B2B コンポーネントの連携方法
-
-| 観察 | 解釈 |
-| --- | --- |
-| 登録のみ | 信頼が確立され、アクティビティが不明 |
-| ユーザーサインインがあります | アクティブなコラボレーション |
-| 管理者アプリのサインインが記録されている | 管理上の結合と増大した影響 |
-
-これらの入力を組み合わせることで、ユーザー レベルのデータを公開することなく、階層化されたコンテキストが提供されます。
-
-#### マルチテナントアプリケーションの信号
-
-**マルチテナント アプリケーション シグナルは、マルチテナント アプリケーション**の登録とテナント間の同意とインスタンス化を通じて、関連するテナントとの**アプリケーション レベルの信頼関係**を確立しているテナントを識別します。
-
-概念レベルでは、このシグナルは次の答えを示します。
-
-*アプリケーションは 1 つのテナントに登録され、別のテナントで信頼され、インスタンス化されていますか?*
-
-このシグナルは、人間以外の信頼関係をキャプチャします。多くの場合、長く保持され、ユーザーの共同作業よりも監査が困難です。
-
-**重要な理由**
-
-- アプリケーションには広範なアクセス許可がある場合があります
-- 信頼関係は永続的
-- アクティブなユーザー コラボレーションがなくてもリスクが存在する可能性がある
-
-#### 共有課金アカウントシグナル
-
-**課金シグナル**は、Azure MCA エンタープライズ課金アカウントの**プライマリテナントと関連する課金テナント**の基本概念を通じて接続されているテナントを識別します。
-
-概念レベルでは、このシグナルは次の答えを示します。
-
-*これらのテナントは、財務上または運用上リンクされていますか?*
-
-このシグナルは、ID やアプリケーションの信頼ではなく、組織の所属を反映しています。
-
-現時点では、Enterprise Agreement (EA) と従来のコマース コンストラクトはサポートされていません。 課金シグナルを使用して関連するテナントを検出するには、Microsoft 顧客契約 (MCA) エンタープライズ課金アカウントが必要です。
-
-**重要な理由**
-
-- 内部所有権または整合の強力なインジケーター
-- 多くの場合、一元的に資金を提供される環境と関連付けます
-- 優先順位付けの信頼性の高い入力
-
-### メトリックの概念
-
-メトリックは、探索シグナルの追加のコンテキストを提供します。 管理者が次のことを理解するのに役立ちます。
-
-- リレーションシップが現在のものか過去のものか
-- 信頼とアクセスの方向性
-- リレーションシップの相対的な強さ
-
-すべてのメトリックの概念がすべてのシグナルに適用されるわけではありません。
-
-#### 初期メトリックと最近のメトリック
-
-アクティビティ ベースのシグナルの場合、 **テナント検出** では **初期** メトリックと **最近** のメトリックが区別されます。
-
-| メトリクス | 説明 |
-| --- | --- |
-| 初期 | 対象となるアクティビティの最初に観察されたインスタンス |
-| 最近 | ローリング ウィンドウ内で発生中または新たに観察されたアクティビティ |
-
-この区別の答えは次のとおりです。
-
-*このリレーションシップが検出されたのはいつですか。このリレーションシップは現在もアクティブに使用されていますか?*
-
-**シグナルの適用可能性**
-
-| 信号 | 初期 | 最近 |
-| --- | --- | --- |
-| B2B コラボレーション | ✅ | ✅ |
-| マルチテナント アプリケーション | ✅ | ✅ |
-| 共有課金アカウント | ✅ | ✅ |
-
-#### 受信メトリックと送信メトリック
-
-受信メトリックと送信メトリックは **、対話の方向**を表します。
-
-| 方向 | 定義 |
-| --- | --- |
-| 受信 | 関連するテナントからのアクティビティまたは構成。 |
-| 送信 | 呼び出し元のテナントから発信されたアクティビティまたは構成。 |
-
-この回答は次のとおりです。
-
-*信頼やアクセスの方向性は何ですか?*
-
-**シグナルの適用可能性**
-
-| 信号 | 受信/送信 |
-| --- | --- |
-| B2B コラボレーション | ✅ |
-| マルチテナント アプリケーション | ✅ |
-| 共有課金アカウント | ❌ |
-
-#### Aggregations
-
-**テナント検出** では、未加工のカウントではなく、 **集計されたメトリック**が表示されます。 値は、正確な数値ではなく、**桁**で返されます。
-
-集計の結果:
-
-*この関係は高いレベルでどの程度重要ですか?*
-
-**集計の動作**
-
-| 実際の値の範囲 | 返される値 |
-| --- | --- |
-| 1-9 | 1 |
-| 10-99 | 10 |
-| 100-999 | 100 |
-| 1,000-9,999 | 1,000 |
-| 10,000-99,999 | 1万 |
-
-最近のメトリックは、アクティビティが新しい桁に入ったときにのみ更新されます。
-
-**例 (B2B サインイン)**
-
-- 初期検出: 50 ユーザー →戻り値 10
-- 後で 101 ユーザーに増加→、値 100 が返され、タイムスタンプが更新されます
-
-**シグナルの適用可能性**
-
-| 信号 | Aggregations |
-| --- | --- |
-| B2B コラボレーション | ✅ |
-| マルチテナント アプリケーション | ✅ |
-| 共有課金アカウント | ✅ |
-
-課金は、アクティビティベースではなくプレゼンスベースです。
-
-#### シグナル メトリック マッピングの概要
-
-| メトリックの概念 | B2B | マルチテナント アプリ | 請求書 |
-| --- | --- | --- | --- |
-| 初期と最近のバージョン | ✅ | ✅ | ✅ |
-| インバウンドとアウトバウンド | ✅ | ✅ | ❌ |
-| 集計されたカウント | ✅ | ✅ | ✅ |
-| アクティビティに基づく | ✅ | ❌ | ❌ |
-| 設定ベース | ✅ | ✅ | ✅ |
-
-シグナルは、テナントが関連する ***理由*** を説明し、メトリックでは ***、方法*、 *量*、および *最近の状態を説明します*。** どちらも意図的に規範的ではない。 ガバナンス アクションを実施することなく、調査と優先順位付けを通知します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/trigger-custom-task"} -->
-## カスタム タスク拡張機能に基づいて Logic Apps をトリガーする - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/trigger-custom-task
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2024-12-10
-- Summary: カスタム タスク拡張機能に基づいて Logic Apps をトリガーする
-
-ライフサイクル ワークフローを使用すると、Azure Logic Apps の拡張機能を使用してカスタム タスクをトリガーできます。 これを使用して、組み込みのタスクを超えてライフサイクル ワークフローの機能を拡張できます。 カスタム タスク拡張機能に基づいてロジック アプリをトリガーする手順は次のとおりです。
-
-- カスタム タスク拡張機能を作成します。
-- カスタム タスク拡張機能で実行する動作を選択します。
-- カスタム タスク拡張機能を新規または既存の Azure Logic App にリンクします。
-- カスタム タスクをワークフローに追加します。
-
-ライフサイクル ワークフローの拡張性の詳細については、「 [ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility)の拡張性」を参照してください。
-
-### Microsoft Entra 管理センターを使用してカスタム タスク拡張機能を作成する
-
-ワークフローでカスタム タスク拡張機能を使用するには、最初にカスタム タスク拡張機能を作成して、Azure Logic App にリンクする必要があります。 カスタム タスク拡張機能の作成と同時にロジック アプリを作成できます。 これを行うには、次の手順を実行します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)としてサインインします。
-2. **ID ガバナンス**&gt;**ライフサイクル ワークフロー**&gt;**ワークフロー**にアクセスします。
-3. [ライフサイクル ワークフロー] 画面で、[カスタム タスク拡張機能 を選択します。
-4. [カスタム タスク拡張機能] ページで、[カスタム タスク拡張機能の作成] 選択します。 [Image: カスタム タスク拡張機能の選択を作成するためのスクリーンショット。]
-5. [基本] ページで、カスタム タスク拡張機能の一意の表示名と説明を入力し、[次へ] 選択します。 [Image: カスタム タスク拡張機能を作成するための [基本] セクションのスクリーンショット。]
-6. [タスクの動作 ] ページで、Azure Logic App の実行後にカスタム タスク拡張機能がどのように動作するかを指定します。 **[起動**] を選択して続行した場合は、[**次へ: 詳細**] をすぐに選択できます。 [Image: カスタム タスク拡張機能のタスクの選択動作のスクリーンショット。]
-7. [起動 待機] を選択すると、タスクが失敗と見なされるまでロジック アプリからの応答を待機する期間、および応答承認 設定するオプションが表示されます。 これらのオプションを選択すると、[次へ: 詳細] 選択できるようになります。 [Image: カスタム タスク拡張機能の起動と待機オプションのスクリーンショット。]
-
-    手記
-
-    カスタム タスク拡張機能の動作の詳細については、「ライフサイクル ワークフローの拡張性 」を参照してください。
-8. **[ロジック アプリの詳細**] ページで、[**新しいロジック アプリの作成**] を選択し、配置するサブスクリプションとリソース グループを指定します。 また、新しい Azure ロジック アプリに名前を付けます。 [Image: カスタム タスク拡張機能用の新しいロジック アプリの作成を示す画面。]
-
-    重要
-
-    ロジック アプリは、カスタム タスク拡張機能と互換性を持つよう構成する必要があります。 詳細については、「[ライフサイクル ワークフローを使用するためのロジック アプリの構成](https://learn.microsoft.com/ja-jp/entra/id-governance/configure-logic-app-lifecycle-workflows)」を参照してください。
-9. 正常にデプロイされた場合は、 **すぐにロジック アプリの詳細** ページに確認が表示され、[ **次へ**] を選択できます。
-10. [ **確認** ] ページでは、カスタム タスク拡張機能と作成した Azure ロジック アプリの詳細を確認できます。 詳細がカスタム タスク拡張機能に必要な内容と一致する場合は、[ **作成** ] を選択します。
-
-### カスタム タスク拡張機能をワークフローに追加する
-
-カスタム タスク拡張機能を作成したら、ワークフローに追加できるようになりました。 カテゴリに一致するワークフロー テンプレートにのみ追加できる一部のタスクとは異なり、カスタム タスク拡張機能は、カスタム ワークフローの作成元として選択した任意のテンプレートに追加できます。
-
-カスタム タスク拡張機能をワークフローに追加するには、次の手順を実行します。
-
-1. 左側のメニューで、[ **ライフサイクル ワークフロー**] を選択します。
-2. 左側のメニューで、[ワークフロー] 選択します。
-3. カスタム タスク拡張機能を追加するワークフローを選択します。
-4. ワークフロー画面で、[タスク] を選択 **します**。
-5. [タスク] 画面で、[タスク 追加] を選択します。
-6. [ **タスクの選択** ] サイド メニューで、[ **カスタム タスク拡張機能の実行**] を選択し、[ **追加**] を選択します。
-7. カスタム タスク拡張機能ページでは、タスクに名前と説明を付けることができます。 また、使用する構成済みのカスタム タスク拡張機能の一覧から選択することもできます。 [Image: カスタム タスク拡張機能をワークフローに追加するスクリーンショット。]
-8. 完了したら、[ **保存]** を選択します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tutorial-mover-custom-workflow-portal"} -->
-## Microsoft Entra 管理センターを使って従業員が仕事を変えたときの異動に関するタスクを自動化する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-mover-custom-workflow-portal
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
-- Summary: Microsoft Entra 管理センターでのライフサイクル ワークフローを使用して仕事を変えるユーザーを移動するためのチュートリアル。
-
-このチュートリアルでは、Microsoft Entra 管理センターでライフサイクル ワークフローを使用して異動に関するタスクを自動化する方法のステップバイステップ ガイドを提供します。 このチュートリアルのユース ケースでは、既存のユーザーを新しい部署に追加します。
-
-この異動者のシナリオでは、スケジュールされたワークフローを実行して、次のタスクを行います。
-
-1. マネージャーにユーザーの移動を通知するメールを送信する
-2. ユーザーのすべてのアクセス パッケージの割り当てを削除します (削除は既定で 15 日後にスケジュールされます)
-3. グループにユーザーを追加する
-
-### 前提条件
-
-この機能を使用するには、Microsoft Entra ID ガバナンス または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、 [Microsoft Entra ID ガバナンス のライセンスの基礎を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
-
-### 開始する前に
-
-このチュートリアルを完了するには、チュートリアルを開始する前に、このセクションに記載されている前提条件を満たす必要があります。これらの前提条件は実際のチュートリアルには含まれていません。 2 つのアカウントが必要です。1 つは、ユーザーが正社員になるアカウント (ジョブ プロファイルの変更) と、そのマネージャーとして機能するもう 1 つのアカウントです。 ユーザー アカウントには、次の属性を設定しておく必要があります。
-
-- マネージャー属性を設定した、ワークフローの実行対象とする既存のユーザー、およびマネージャー アカウントにメールを受信するためのメールボックスが必要です。
-- テナント内の "Sales" という名前のセキュリティ グループ。
-
-関連する属性の詳細な内訳は次のとおりです。
-
-| 属性 | 説明 | 設定対象 |
-| --- | --- | --- |
-| メール | 新しい従業員の一時的なアクセス パスをマネージャーに通知するために使用されます | 両方 |
-| マネージャー | この属性は、ライフサイクル ワークフローによって使用されます | 従業員 |
-| 部署 | ワークフローのスコープを指定するために使います | 従業員 |
-
-異動者のシナリオは次の手順に分けることができます。
-
-- **前提：** 2 つのユーザー アカウントを作成します。1 つは従業員を表し、1 つはマネージャーを表します
-- **前提：** ユーザーを追加するグループを作成する
-- **前提：** 管理センターでこのシナリオに必要な属性を編集する
-- **前提：** Microsoft Graph Explorer を使用してこのシナリオの属性を編集する
-- ワークフローを作成する
-- ワークフローをトリガーする
-- ワークフローが正常に実行されたことを確認する
-
-### 異動者テンプレートを使用してワークフローを作成する
-
-属性の変更によってトリガーされる異動を行うユーザーの異動者ワークフローを作成するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)としてサインインします。
-2. **[ID ガバナンス]**&gt;**[ライフサイクル ワークフロー]**&gt;**[ワークフローを作成]** の順に参照します。
-3. テンプレートから、 **従業員のジョブ プロファイルの変更**を選択します。 [Image: 従業員のジョブ プロファイル変更テンプレートを選択するスクリーンショット。]
-4. 次に、ワークフローに関する基本情報を構成します。 この情報には、名前、説明、 [および管理スコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-delegate-workflow)が含まれます。 また、ワークフローの **トリガーの種類** (この場合は **属性変更** トリガー) を選択することもできます。 **[トリガー属性**] では、変更する属性を定義してワークフローをトリガーできます。この場合は**部門**です。 トリガーが設定されたら、[スコープの **構成]** を選択します。 [Image: テンプレートで属性変更メンバーシップ トリガーを設定するスクリーンショット。]
-5. 次の画面では、スコープを構成します。 スコープによって、このワークフローの実行対象のユーザーが決まります。 この場合は、営業部門に追加されるすべてのユーザーが対象です。 スコープの構成画面で、[ **ルール** ] で次の設定を追加し、[ **タスクの確認**] を選択します。 サポートされているユーザー プロパティの完全な一覧については、「 [サポートされているユーザー プロパティとクエリ パラメーター](https://learn.microsoft.com/ja-jp/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&preserve-view=true#supported-user-properties-and-query-parameters)」を参照してください。 [Image: 属性変更スコープの設定のスクリーンショット。]
-6. [ **タスクの確認** ] 画面では、タスクを追加、編集、または削除できます。 既定のタスクから、 **選択したグループからユーザーを削除**し、 **選択した Teams からユーザーを削除**し、リストから **ユーザー アクセス パッケージの割り当てを要求** し、[タスクの追加] 画面から **グループにユーザーを** 追加します。 **ユーザーのすべてのアクセス パッケージの割り当てを削除** タスクは、既定で含まれており、スケジュールされた削除は 15 日に設定されているため、そのまま保持します。 [グループ **にユーザーを追加] タスクを編集して** 、Sales グループが選択されるようにします。 完了したら、[ **確認と作成**] を選択します。 [Image: ジョブ変更テンプレート タスクのスクリーンショット。]
-7. 確認画面で、情報が正しいことを確認し、ワークフローのスケジュールを有効にすることを選択します。 確認したら、[ **作成**] を選択します。 [Image: ジョブ変更テンプレートの確認のスクリーンショット。]
-
-### ワークフローを実行する
-
-ワークフローが作成されたので、ワークフローを実行する対象のユーザーに移動し、それらを Sales 部署に追加します。 30 分以内に、ユーザーはワークフローの実行条件のスコープに表示されます。 ライフサイクル ワークフローは、関連付けられた実行条件でユーザーを 3 時間ごとにチェックし、それらのユーザーに対して構成されたタスクを実行します。
-
-### ワークフローの状態とタスクを確認する
-
-ユーザーの属性を設定した後、ワークフローの状態、そのスコープを満たすユーザー、およびそのタスクを確認できます。 注意として、現在使用できるユーザー、実行、タスクという 3 つの異なるデータ ピボットがあります。 詳細については、ワークフローの状態の確認に関 [する](https://learn.microsoft.com/ja-jp/entra/id-governance/check-status-workflow)ハウツー ガイドを参照してください。 このチュートリアルでは、ユーザーに焦点を当てたレポートを使用して状態を確認します。
-
-1. 作成したワークフローで、[ **実行条件** ] を選択し、[ **実行ユーザー スコープ** ] セクションに移動します。
-2. [ **実行ユーザー スコープ]** ページには、現在実行ユーザー スコープを満たしているユーザーが表示され、次回の実行時にワークフローが実行されます。 [Image: 実行ユーザー スコープのスクリーンショット。]
-3. ユーザーのワークフローが実行されたら、[ **ワークフロー履歴** ] タブを選択して、ユーザーの概要と関連するワークフロー タスクと状態を表示します。
-4. [ **ワークフロー履歴** ] タブに、ワークフロー履歴ページが表示されます。 [Image: ワークフロー履歴ページのスクリーンショット。]
-5. このページでは、ユーザーに基づいて、処理された合計数、正常に処理された数、処理に失敗した数、成功したタスク数、失敗したタスク数の概要を確認できます。
-6. 処理されたユーザー数の一覧から、ユーザーを選択し、ユーザーに対して実行されたタスクやそれらのタスクが正常に実行されたかどうかを確認することもできます。 タスクが失敗した場合は、その理由を確認できます。 [Image: ユーザーのタスクの状態のスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tutorial-offboard-custom-workflow-portal"} -->
-## ライフサイクル ワークフローを使用して従業員の退職タスクを実行する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-offboard-custom-workflow-portal
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
-- Summary: Microsoft Entra 管理センターのライフサイクル ワークフローを使用して、在籍最終日にユーザーを組織からリアルタイムで削除する方法について説明します。
-
-このチュートリアルでは、Microsoft Entra 管理センターでライフサイクル ワークフローを使用して従業員の退職をリアルタイムで実行する方法のステップバイステップ ガイドを提供します。
-
-この "退職者" シナリオでは、ワークフローをオンデマンドで実行し、次のタスクを実行します。
-
-- ユーザーをすべてのグループから削除します。
-- ユーザーをすべての Microsoft Teams メンバーシップから削除します。
-- ユーザー アカウントを削除します。
-
-詳しくは、「[ワークフローをオンデマンドで実行する](https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow)」を参照してください。
-
-### 前提条件
-
-この機能を使用するには、Microsoft Entra ID Governance または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
-
-### 開始する前に
-
-このチュートリアルを完了するには、チュートリアルを開始する前に、このセクションの中に記載されている前提条件を満たす必要があります (この実際のチュートリアルにはそれらが含まれていないため)。 このチュートリアルを行うための前提条件の 1 つとして、グループと Teams のメンバーシップを持ち、チュートリアルの間に削除できるアカウントが必要です。 これらの前提条件の手順を実行する方法の包括的な手順については、[ライフサイクル ワークフローのユーザー アカウントの準備](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-prepare-user-accounts)に関する記事を参照してください。
-
-この退職者シナリオには、次の手順が含まれています。
-
-1. 前提条件: 組織を辞める従業員を表すユーザー アカウントを作成する。
-2. 前提条件: グループと Teams メンバーシップでユーザー アカウントを準備する。
-3. ライフサイクル管理ワークフローを作成する。
-4. オンデマンドでワークフローを実行する。
-5. ワークフローが正常に実行されたことを確認する。
-
-### 退職者テンプレートを使用してワークフローを作成する
-
-次の手順に従って、Microsoft Entra 管理センター内でライフサイクル ワークフローを使用してリアルタイムで従業員の退職を実行する、退職者オンデマンド ワークフローを作成します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)以上としてサインインします。
-2. **ID ガバナンス** を選択します。
-3. **[ライフサイクル ワークフロー]** を選択します。
-4. **[概要]** タブで **[新しいワークフロー]** を選択します。
-
-    [Image: 新しいワークフローを作成するための [概要] タブとボタンのスクリーンショット。]
-5. テンプレートのコレクションから、**[リアルタイムの従業員の退職]** の **[選択]** を選びます。
-
-    [Image: 従業員のリアルタイムの退職のワークフロー テンプレートを選択しているスクリーンショット。]
-6. ワークフローに関する基本情報 (名前、説明、 [管理スコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-delegate-workflow)など) を構成し、[ **次へ: タスクの確認**] を選択します。
-
-    [Image: ワークフローの基本情報のタブのスクリーンショット。]
-7. 必要に応じてタスクを検査しますが、追加の構成は必要ありません。 終わったら、**[次へ: ユーザーの選択]** を選択します。
-
-    [Image: テンプレートの確認タスクのタブのスクリーンショット。]
-8. **[ユーザーの選択]** ページ上の **[選択の種類]** で、**[今すぐ実行するユーザーを選択]** を選択します。 これにより、作成直後にワークフローを実行するユーザーを選択できます。 選択に関係なく、後で必要に応じていつでもワークフローをオンデマンドで実行できます。
-
-    [Image: 今すぐ実行するユーザーを選択するためのオプションのスクリーンショット。]
-9. **[ユーザーの追加]** を選択して、このワークフローのユーザーを指定します。
-
-    [Image: ユーザーを追加するためのボタンのスクリーンショット。]
-10. 選択可能なユーザーの一覧を含むパネルが、ウィンドウの右側に表示されます。 選択が完了したら、**[選択]** を選択します。
-
-    [Image: 選択可能なユーザーの一覧のスクリーンショット。]
-11. ユーザーの選択に問題がなければ、**[次へ: 確認と作成]** を選択します。
-
-    [Image: 追加されたユーザーのスクリーンショット。]
-12. 情報が正しいことを確認し、 **[作成]** を選択します。
-
-    [Image: ワークフローの選択を確認するためのタブと、ワークフローを作成するためのボタンのスクリーンショット。]
-
-### ワークフローを実行する
-
-このワークフローは作成されると、3 時間ごとに自動的に実行されます。 ライフサイクル ワークフローは、関連する実行条件のユーザーを 3 時間ごとにチェックし、それらのユーザーに対して構成されたタスクを実行します。
-
-ワークフローをすぐに実行するには、オンデマンド機能を使用できます。
-
-注
-
-現在、**[無効]** に設定されているワークフローをオンデマンドで実行することはできません。 オンデマンド機能を使うには、ワークフローを **[有効]** に設定する必要があります。
-
-Microsoft Entra 管理センターを使って、ユーザーに対してワークフローをオンデマンドで実行するには:
-
-1. ワークフロー画面で、実行する特定のワークフローを選びます。
-2. **[オンデマンドで実行]** を選びます。
-3. **[ユーザーの選択]** タブで、**[ユーザーの追加]** を選びます。
-4. ユーザーを追加する。
-5. **[ワークフローの実行]** を選びます。
-
-### タスクとワークフローの状態を調べる
-
-いつでも、ワークフローとタスクの状態を監視できます。 現在、3 つのデータ ピボット、ユーザー、実行、タスクを使用できます。 詳しくは、ハウツー ガイド「[ワークフローの状態を確認する](https://learn.microsoft.com/ja-jp/entra/id-governance/check-status-workflow)」をご覧ください。 このチュートリアルでは、ユーザーに重点を置いたレポートを使用して状態を確認します。
-
-1. ワークフローの **[概要]** ページで、**[Workflow history] (ワークフロー履歴)** を選択します。
-
-    [Image: ワークフローの [概要] ページのスクリーンショット。]
-
-    **[ワークフロー履歴]** ページが表示されます。
-
-    [Image: リアルタイム ワークフロー履歴のスクリーンショット。]
-2. ユーザーの **[合計タスク数]** を選んで、作成されたタスクの合計数とその状態を表示します。
-
-    [Image: リアルタイム ワークフローの合計タスク数のスクリーンショット。]
-3. 細分性のレイヤーを追加するには、ユーザーの **[失敗したタスク]** を選んで、そのユーザーに割り当てられた失敗したタスクの合計数を表示します。
-
-    [Image: リアルタイム ワークフローの失敗したタスクのスクリーンショット。]
-4. ユーザーに割り当てられた未処理または取り消されたタスクの合計数を表示するには、そのユーザーの **[未処理のタスク]** を選択します。
-
-    [Image: リアルタイム ワークフローの未処理タスクのスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tutorial-onboard-custom-workflow-portal"} -->
-## 初出勤日前に従業員のオンボーディング タスクを Microsoft Entra 管理センターを使って自動化する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-onboard-custom-workflow-portal
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
-- Summary: Microsoft Entra 管理センターでのライフサイクル ワークフローを使用した組織へのユーザーのオンボードに関するチュートリアル。
-
-このチュートリアルでは、Microsoft Entra 管理センターでライフサイクル ワークフローを使用して雇用前タスクを自動化する方法のステップバイステップ ガイドを提供します。
-
-この前雇用シナリオでは、新しい従業員の一時的なアクセス パスが生成され、ユーザーの新しいマネージャーに電子メールで送信されます。
-
-[Image: ライフサイクル ワークフロー シナリオのスクリーンショット。]
-
-### 前提条件
-
-この機能を使用するには、Microsoft Entra ID ガバナンス または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、 [Microsoft Entra ID ガバナンス のライセンスの基礎を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
-
-### 開始する前に
-
-このチュートリアルを完了するには、チュートリアルを開始する前に、このセクションに一覧表示されている前提条件を満たす必要があります。これらは実際のチュートリアルには含まれていないためです。 このチュートリアルには 2 つのアカウントが必要です。1 つは新規従業員用のアカウント、もう 1 つは新規従業員のマネージャーとして機能するアカウントです。 新入社員アカウントには、次の属性を設定しておく必要があります。
-
-- employeeHireDate は today に設定する必要があります
-- department は sales に設定する必要があります
-- manager 属性を設定する必要があり、manager アカウントにはメールを受信するためのメールボックスが必要です。
-
-これらの前提条件の手順を完了する方法に関するより包括的な手順については、 [ライフサイクル ワークフローのユーザー アカウントの準備に関するチュートリアルを](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-prepare-user-accounts)参照してください。 このチュートリアルを実行するには、 [TAP ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy) も有効にする必要があります。
-
-関連する属性の詳細な内訳は次のとおりです。
-
-| 属性 | 説明 | 設定対象 |
-| --- | --- | --- |
-| メール | 新しい従業員の一時的なアクセス パスをマネージャーに通知するために使用されます | 両方 |
-| マネージャー | この属性は、ライフサイクル ワークフローによって使用されます | 社員 |
-| 従業員採用日 | ワークフローをトリガーするために使います | 社員 |
-| 部署 | ワークフローのスコープを指定するために使います | 社員 |
-
-雇用前のシナリオは、次のセクションに分けることができます。
-
-- **前提条件:** 2 つのユーザー アカウントを作成する。1 つは従業員を表し、1 つはマネージャーを表します
-- **前提条件:** 管理センターでこのシナリオに必要な属性を編集すること
-- **前提条件:** Microsoft Graph Explorer を使用してこのシナリオの属性を編集
-- **前提条件:** 一時アクセス パス (TAP) を有効にして使う
-- ライフサイクル管理ワークフローを作成する
-- ワークフローをトリガーする
-- ワークフローが正常に実行されたことを確認する
-
-### Prehire テンプレートを使用してワークフローを作成する
-
-次の手順を使用して、TAP を生成し、Microsoft Entra 管理センターを使用してユーザーのマネージャーに電子メールで送信する事前雇用ワークフローを作成します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)としてサインインします。
-2. **ID ガバナンス** を選択します。
-3. **ライフサイクル ワークフロー**を選択します。
-4. [ **概要** ] ページで、[ **新しいワークフロー**] を選択します。 [Image: 新しいワークフローを選択するスクリーンショット。]
-5. テンプレートから **[Onboard pre-hire employee] (雇用前の従業員をオンボードする)** の **[選択]** を選びます。 [Image: ワークフロー テンプレートの選択のスクリーンショット。]
-6. 次に、ワークフローがいつトリガーするかを含むワークフローに関する基本情報を構成します ( **イベントからの日数**と呼ばれます)。 この場合、従業員の入社日の 2 日前にこのワークフローがトリガーされます。 従業員の事前雇用のオンボード画面で、次の設定を追加し、[ **次へ: スコープの構成**] を選択します。
-
-    [Image: 構成スコープの選択のスクリーンショット。]
-7. 次に、スコープを構成します。 スコープによって、このワークフローの実行対象のユーザーが決まります。 この場合は、Sales 部署のすべてのユーザーになります。 [スコープの構成] 画面の [ **ルール**] で、次の設定を追加し、[ **次へ: タスクの確認**] を選択します。 サポートされているユーザー プロパティの完全な一覧については、「 [サポートされているユーザー プロパティとクエリ パラメーター](https://learn.microsoft.com/ja-jp/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&preserve-view=true#supported-user-properties-and-query-parameters)」を参照してください。
-
-    [Image: レビュータスクを選択している画面のスクリーンショット。]
-8. 次のページでは、必要に応じてタスクを調べることができますが、追加の構成は必要ありません。 完了したら、[ **次へ: 確認と作成** ] を選択します。 [Image: オンボード ワークフローの確認のスクリーンショット。]
-9. レビュー画面で、情報が正しいことを確認し、[ **作成**] を選択します。 [Image: オンボード ワークフローの作成のスクリーンショット。]
-
-### ワークフローを実行する
-
-これでワークフローが作成されました。ワークフローは 3 時間ごとに自動的に実行されます。 つまり、ライフサイクル ワークフローは、関連する実行条件のユーザーについて 3 時間ごとにチェックし、それらのユーザーに対して構成されたタスクを実行します。 ただし、このチュートリアルでは、すぐに実行します。 ワークフローをすぐに実行するには、オンデマンド機能を使用できます。
-
-注意
-
-現在、ワークフローが無効に設定されている場合は、オンデマンドでそれを実行できないことに注意してください。 オンデマンド機能を使うには、ワークフローを有効に設定する必要があります。
-
-Microsoft Entra 管理センターを使用してユーザーのワークフローをオンデマンドで実行するには、次の手順を実行します。
-
-1. ワークフロー画面で、実行する特定のワークフローを選びます。
-2. [ **オンデマンドで実行**] を選択します。
-3. [ **ユーザーの選択** ] タブで、[ **ユーザーの追加]** を選択します。
-4. ユーザーを追加します。
-5. [ **ワークフローの実行]** を選択します。
-
-### タスクとワークフローの状態を調べる
-
-ワークフローとタスクの状態は、いつでも監視できます。 注意として、現在使用できるユーザー、実行、タスクという 3 つの異なるデータ ピボットがあります。 詳細については、ワークフローの状態の確認に関 [する](https://learn.microsoft.com/ja-jp/entra/id-governance/check-status-workflow)ハウツー ガイドを参照してください。 このチュートリアルでは、ユーザーに焦点を当てたレポートを使用して状態を確認します。
-
-1. 開始するには、[ **ワークフロー履歴** ] タブを選択して、ユーザーの概要と関連するワークフロー タスクと状態を表示します。[Image: ワークフロー履歴の状態のスクリーンショット。]
-2. [ **ワークフロー履歴** ] タブが選択されると、次のようにワークフロー履歴ページに移動します。 [Image: ワークフロー履歴の概要のスクリーンショット]
-3. 次に、ユーザー Jane Smith の **[合計タスク]** を選択して、作成されたタスクの合計数とその状態を表示できます。 この例では、ユーザー Jane Smith には全部で 3 つのタスクが割り当てられています。[Image: ワークフロー合計タスクの概要のスクリーンショット。]
-4. 細分性のレイヤーを追加するには、ユーザー Jeff Smith の **[失敗したタスク** ] を選択して、ユーザー Jeff Smith に割り当てられた失敗したタスクの合計数を表示できます。 [Image: ワークフローの失敗したタスクのスクリーンショット。]
-5. 同様に、ユーザー Jeff Smith の **[未処理のタスク** ] を選択すると、ユーザー Jeff Smith に割り当てられている未処理または取り消されたタスクの合計数を表示できます。 [Image: ワークフローの未処理タスクの概要のスクリーンショット。]
-
-### ワークフローのスケジュールを有効にする
-
-ワークフローをオンデマンドで実行し、すべてが問題なく動作していることを確認したら、ワークフローのスケジュールを有効にすることができます。 ワークフロー スケジュールを有効にするには、[プロパティ] ページの [ **スケジュールを有効にする** ] チェック ボックスをオンにします。
-
-[Image: ワークフロー スケジュールを有効にする画面のスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tutorial-prepare-user-accounts"} -->
-## チュートリアル: ライフサイクル ワークフローのユーザー アカウントの準備 - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-prepare-user-accounts
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2025-08-27
-- Summary: ライフサイクル ワークフローのユーザー アカウントの準備に関するチュートリアル。
-
-オンボーディングとオフボーディングのチュートリアルでは、ワークフローを実行するアカウントが必要です。 このセクションでは、それらのアカウントを準備する方法について説明します。以下の要件を満たすテスト アカウントを既に持っている場合は、オンボーディングとオフボーディングのチュートリアルに直接進むことができます。 オンボードのチュートリアルには 2 つのアカウントが必要です。1 つは新入社員用のアカウント、もう 1 つは新入社員のマネージャーとして機能するアカウントです。 新入社員アカウントには、次の属性を設定しておく必要があります。
-
-- employeeHireDate は today に設定する必要があります
-- department は sales に設定する必要があります
-- manager 属性を設定する必要があり、manager アカウントにはメールを受信するためのメールボックスが必要です
-
-オフボード チュートリアルには、グループと Teams のメンバーシップを持つ 1 つのアカウントのみが必要ですが、このアカウントはチュートリアルの間に削除されます。
-
-### 前提条件
-
-この機能を使用するには、Microsoft Entra ID Governance または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
-
-- Microsoft Entra テナント
-- Microsoft Entra テナントに対する適切なアクセス許可を持つ管理者アカウント。 このアカウントは、ユーザーとワークフローを作成するために使います。
-
-### 開始する前に
-
-ほとんどの場合、ユーザーは、オンプレミス ソリューション (Microsoft Entra Connect、Cloud sync など) から、または HR ソリューションを使って Microsoft Entra ID にプロビジョニングされます。 これらのユーザーには、作成時に属性と値が設定されます。 ユーザーをプロビジョニングするインフラストラクチャの設定については、このチュートリアルでは説明しません。 詳細については、「[チュートリアル: Active Directory の基本的な環境](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-basic-ad-azure)」と「[チュートリアル: 単一のフォレストを単一の Microsoft Entra テナントに統合する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-single-forest)」を参照してください。
-
-### Microsoft Entra ID でユーザーを作成する
-
-チュートリアルのライフサイクル ワークフローの実行に必要な 2 人のユーザーを簡単に作成するために、Graph エクスプローラーを使います。 1 人のユーザーは新入社員を、もう 1 人は新入社員のマネージャーを表します。
-
-POST を編集して、&lt;your tenant name here&gt; の部分をお使いのテナント名に置き換える必要があります。 例: $UPN\_manager = "bsimon@&lt;your tenant name here&gt;" を $UPN\_manager = "bsimon@contoso.onmicrosoft.com" にします。
-
-注意
-
-従業員の雇用日 (イベントからの日数) がワークフロー作成日より前の場合、ワークフローはトリガーされません。 設計上、employeeHiredate を未来に設定する必要があります。 このチュートリアルで使われる日付はスナップショットです。 そのため、この状況に対応するために、日付を適宜変更する必要があります。
-
-まず、従業員の Melva Prince を作成します。
-
-1. 次に [Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)に移動します。
-2. テナントのユーザー管理者アカウントを使用して Graph エクスプローラーにサインインします。
-3. 上部にある **[GET]** を **[POST]** に変更し、ボックスに「`https://graph.microsoft.com/v1.0/users/`」を追加します。
-4. **[要求本文]** に次のコードを入力します。
-5. 次のコードの `<your tenant here>` を実際の Microsoft Entra テナントの値に置き換えます。
-6. **[クエリの実行]** 選びます
-7. 結果で返された ID をコピーします。 これは、後でマネージャーを割り当てるために使います。
-
-```json
-{
-  "accountEnabled": true,
-  "displayName": "Melva Prince",
-  "mailNickname": "mprince",
-  "department": "sales",
-  "mail": "mprince@<your tenant name here>",
-  "employeeHireDate": "2022-04-15T22:10:00Z",
-  "userPrincipalName": "mprince@<your tenant name here>",
-  "passwordProfile" : {
-    "forceChangePasswordNextSignIn": true,
-    "password": "<Generated Password>"
-  }
-}
-```
-
-[Image: Graph エクスプローラーで POST を使って Melva を作成するスクリーンショット。]
-
-次に Britta Simon を作成します。 このアカウントは、マネージャーとして使用されます。
-
-1. まだ [Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を表示している状態です。
-2. 上部がまだ **[POST]** に設定され、「`https://graph.microsoft.com/v1.0/users/`」がボックスに入力されていることを確認します。
-3. **[要求本文]** に次のコードを入力します。
-4. 次のコードの `<your tenant here>` を実際の Microsoft Entra テナントの値に置き換えます。
-5. **[クエリの実行]** 選びます
-6. 結果で返された ID をコピーします。 この ID は、後でマネージャーを割り当てるために使います。
-
-    ```json
-    {
-      "accountEnabled": true,
-      "displayName": "Britta Simon",
-      "mailNickname": "bsimon",
-      "department": "sales",
-      "mail": "bsimon@<your tenant name here>",
-      "employeeHireDate": "2021-01-15T22:10:00Z",
-      "userPrincipalName": "bsimon@<your tenant name here>",
-      "passwordProfile" : {
-        "forceChangePasswordNextSignIn": true,
-        "password": "<Generated Password>"
-      }
-    }
-    ```
-
-注意
-
-このコードの &lt;your tenant name here&gt; セクションを、実際の Microsoft Entra テナントに合わせて変更する必要があります。
-
-ライフサイクル ワークフローの実行に必要な 2 人のユーザーを簡単に作成するもう 1 つの方法として、次の PowerShell スクリプトを使うこともできます。 1 人のユーザーは新入社員を、もう 1 人は新入社員のマネージャーを表します。
-
-重要
-
-このチュートリアルに必要な 2 人のユーザーを簡単に作成できる次の PowerShell スクリプトが用意されています。 これらのユーザーは、Microsoft Entra 管理センターで作成することもできます。
-
-この手順を作成するために、Azure にアクセスできるマシンに次の PowerShell スクリプトを保存します。
-
-次に、スクリプトを編集して &lt;your tenant name here&gt; の部分をお使いのテナント名に置き換える必要があります。 例: $UPN\_manager = "bsimon@&lt;your tenant name here&gt;" を $UPN\_manager = "bsimon@contoso.onmicrosoft.com" にします。
-
-このアクションは、$UPN\_employee と $UPN\_manager の両方に対して実行する必要があります。
-
-スクリプトを編集したら、保存して次の手順を実行します。
-
-1. Microsoft Entra 管理センター にアクセスできるマシンから、管理者特権を使って Windows PowerShell コマンド プロンプトを開きます。
-2. 保存した PowerShell スクリプトの場所に移動し、実行します。
-3. PowerShell モジュールのインストール時にプロンプトが表示されたら、**[すべてはい]** を選びます。
-4. プロンプトが表示されたら、テナントのグローバル管理者で Microsoft Entra 管理センターにサインインします。
-
-```powershell
-#
-# DISCLAIMER:
-# Copyright (c) Microsoft Corporation. All rights reserved. This 
-# script is made available to you without any express, implied or 
-# statutory warranty, not even the implied warranty of 
-# merchantability or fitness for a particular purpose, or the 
-# warranty of title or non-infringement. The entire risk of the 
-# use or the results from the use of this script remains with you.
-#
-#
-#
-#
-#Declare variables
-
-$Displayname_employee = "Melva Prince"
-$UPN_employee = "mprince<your tenant name here>"
-$Name_employee = "mprince"
-$Password_employee = "Pass1w0rd"
-$EmployeeHireDate_employee = "04/10/2022"
-$Department_employee = "Sales"
-$Displayname_manager = "Britta Simon"
-$Name_manager = "bsimon"
-$Password_manager = "Pass1w0rd"
-$Department = "Sales"
-$UPN_manager = "bsimon@<your tenant name here>"
-
-Install-Module -Name Microsoft.Graph
-Connect-MgGraph -Confirm
-
-$PasswordProfile = @{
-  Password = "$Password_manager"
-  }
-
-New-MgUser -DisplayName $Displayname_manager -PasswordProfile $PasswordProfile -UserPrincipalName $UPN_manager -AccountEnabled $true -MailNickName $Name_manager -Department $Department
-
-$PasswordProfile = @{
-  Password = "$Password_employee"
-  }
-
-New-MgUser -DisplayName $Displayname_employee -PasswordProfile $PasswordProfile -UserPrincipalName $UPN_employee -AccountEnabled $true -MailNickName $Name_employee -Department $Department
-```
-
-Microsoft Entra ID に 1 人以上のユーザーが作成されたら、ライフサイクル ワークフローのチュートリアルに従ってワークフローを作成できます。
-
-### 雇用前シナリオのその他の手順
-
-[Microsoft Entra 管理センターでライフサイクル ワークフローを使用して組織にユーザーをオンボーディングする](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-onboard-custom-workflow-portal)チュートリアルと [Microsoft Graph でライフサイクル ワークフローを使用して組織にユーザーをオンボーディングする](https://learn.microsoft.com/ja-jp/graph/tutorial-lifecycle-workflows-onboard-custom-workflow)チュートリアルのいずれかでテストするときに注意する必要がある他の手順があります。
-
-#### Microsoft Entra 管理センターを使用してユーザー属性を編集する
-
-雇用前オンボードのチュートリアルに必要な属性の一部は Microsoft Entra 管理センターに表示され、そこで設定することができます。
-
-次のような属性です。
-
-| 属性 | 説明 | 設定対象 |
-| --- | --- | --- |
-| メール | 新入社員の一時的なアクセス パスをマネージャーに通知するために使います。 | マネージャー |
-| マネージャー | この属性はライフサイクル ワークフローに使用します | 社員 |
-
-このチュートリアルでは、**mail** 属性をマネージャー アカウントにのみ設定し、**manager** 属性を従業員アカウントに設定する必要があります。 次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)以上でサインインしてください。
-2. &gt; **Entra ID**&gt;**Users**」を参照します。
-3. **"Melva Prince"** を選びます。
-4. 上部にある **[編集]** を選びます。
-5. マネージャーの下にある **[変更]** を選び、**"Britta Simon"** を選びます。
-6. 上部にある **[保存]** を選択します。
-7. ユーザーに戻り、**"Britta Simon"** を選びます。
-8. 上部にある **[編集]** を選びます。
-9. **[メール]** に有効なメール アドレスを入力します。
-10. **[保存]** を選択します。
-
-#### employeeHireDate を編集します
-
-employeeHireDate 属性は、Microsoft Entra ID の新しい属性です。 UI には表示されないので、Graph を使って更新する必要があります。 この属性を編集するには、[Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を使用できます。
-
-注意
-
-従業員の雇用日 (イベントからの日数) がワークフロー作成日より前の場合、ワークフローはトリガーされません。 設計上、`employeeHireDate` を現在より後の日付に設定する必要があります。 このチュートリアルで使われる日付はスナップショットです。 そのため、この状況に対応するために、日付を適宜変更する必要があります。
-
-このためには、ユーザー Melva Prince のオブジェクト ID を取得する必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)以上でサインインしてください。
-2. &gt; **Entra ID**&gt;**Users**」を参照します。
-3. **"Melva Prince"** を選びます。
-4. **[オブジェクト ID]** の横にあるコピー記号を選びます。
-5. 次に [Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)に移動します。
-6. テナントのグローバル管理者アカウントで Graph エクスプローラーにサインインします。
-7. 上部にある **[GET]** を **[PATCH]** に変更し、ボックスに「`https://graph.microsoft.com/v1.0/users/<id>`」を追加します。 「`<id>`」を先ほどコピーした値に置き換えます。
-8. **[要求本文]** に以下をコピーして、**[クエリの実行]** を選びます。
-
-    ```Example
-    {
-    "employeeHireDate": "2022-04-15T22:10:00Z"
-    }
-    ```
-
-    [Image: PATCH employeeHireDate のスクリーンショット。]
-9. **PATCH** を **GET** に戻し、**v1.0** を **beta** にして変更を検証します。 **[クエリの実行]** を選択します。 設定された Melva の属性を確認できます。[Image: GET employeeHireDate のスクリーンショット。]
-
-#### 従業員アカウントの manager 属性を編集する
-
-manager 属性はメール通知タスクに使います マネージャーに新しい従業員の一時的なパスワードをメールで送信します。 次の手順に従って、Microsoft Entra ユーザーに manager 属性の値が設定されていることを確認します。
-
-1. まだ [Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を表示している状態です。
-2. 上部がまだ **[PUT]** に設定され、「`https://graph.microsoft.com/v1.0/users/<id>/manager/$ref`」がボックスに入力されていることを確認します。 「`<id>`」を Melva Prince の ID に変更します。
-3. **[要求本文]** に次のコードをコピーします。
-4. 次のコードの「`<managerid>`」を Britta Simons の ID の値に置き換えます。
-5. **[クエリの実行]** 選びます
-
-    ```Example
-    {
-      "@odata.id": "https://graph.microsoft.com/v1.0/users/<managerid>"
-    }
-    ```
-
-    [Image: Graph エクスプローラーでマネージャーを追加するスクリーンショット。]
-6. 次に、**[PUT]** を **[GET]** に変更することで、マネージャーが正しく設定されたことを確認できます。
-7. 「`https://graph.microsoft.com/v1.0/users/<id>/manager/`」がボックスに入力されていることを確認します。 「`<id>`」はまだ Melva Prince のものです。
-8. **[クエリの実行]** を選択します。 その応答では Britta Simon が返されるはずです。
-
-    [Image: Graph エクスプローラーでマネージャーを取得するスクリーンショット。]
-
-Graph API でユーザーのマネージャー情報を更新する方法については、[マネージャーの割り当て](https://learn.microsoft.com/ja-jp/graph/api/user-post-manager?view=graph-rest-1.0&tabs=http&preserve-view=true)のドキュメントを参照してください。 この属性は、Azure 管理センターで設定することもできます。 詳細については、[プロファイル情報の追加または変更](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-user-profile-info?context=azure/active-directory/users-groups-roles/context/ugr-context)に関する記事を参照してください。
-
-#### 一時アクセス パス (TAP) の有効化
-
-一時アクセス パス は、管理者が発行する期限付のパスであり、強力な認証要件を満たすものです。
-
-このシナリオでは、Microsoft Entra ID のこの機能を使って、新入社員のための一時的なアクセス パスを生成します。 これはその従業員のマネージャーにメールで送信されます。
-
-この機能を使うには、Microsoft Entra テナントでこの機能を有効にする必要があります。 この機能を有効にするには、以下の手順を実行します。
-
-1. 少なくとも[認証ポリシー管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)にサインインします。
-2. **Entra ID**&gt;**認証方法**&gt;**一時アクセスパスを参照します。**
-3. **[はい]** を選んでポリシーを有効にし、Britta Simons を追加し、ポリシーが適用されているユーザーと、**[全般]** の設定を選びます。
-
-### 退職者シナリオに関する考慮事項
-
-Microsoft Entra 管理センター チュートリアルまたは Microsoft Graph で Lifecycle ワークフローを使用して組織からオフボーディングするユーザーのチュートリアルをテストするときに、注意する必要がある追加の手順があります。
-
-#### グループと Teams のチーム メンバーシップをユーザーに設定する
-
-退職者シナリオのチュートリアルを始める前に、グループと Teams メンバーシップを持つユーザーが必要です。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/tutorial-scheduled-leaver-portal"} -->
-## 従業員の在籍最終日の後のオフボーディング タスクを Microsoft Entra 管理センターで自動化する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-scheduled-leaver-portal
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2024-11-25
-- Summary: Microsoft Entra 管理センターでのライフサイクル ワークフローを使用した組織からのユーザーのオフボーディング後に関するチュートリアル。
-
-このチュートリアルでは、従業員の在籍最終日の後のオフボーディング タスクを Microsoft Entra 管理センターを使ってライフサイクル ワークフローで構成する方法の手順を説明します。
-
-このオフボーディング後のシナリオでは、スケジュールされたワークフローを実行して、次のタスクを行います。
-
-1. ユーザーのすべてのライセンスを削除する
-2. すべての Teams からユーザーを削除する
-3. ユーザー アカウントの削除
-
-### 前提条件
-
-この機能を使用するには、Microsoft Entra ID Governance または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
-
-### 開始する前に
-
-このチュートリアルを完了するには、チュートリアルを開始する前に、このセクションに一覧表示されている前提条件を満たす必要があります。これらは実際のチュートリアルには含まれていないためです。 このチュートリアルを完了するための前提条件の一部として、ライセンスと Teams のメンバーシップが設定された、チュートリアルの間に削除できるアカウントが必要です。 これらの前提条件の手順を完了する方法に関するより包括的な説明については、「[ライフサイクル ワークフローのユーザー アカウントの準備に関するチュートリアル](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-prepare-user-accounts)」を参照してください。
-
-スケジュールされた退職者のシナリオは、次のセクションに分けることができます。
-
-- **前提条件:** 組織を辞める従業員を表すユーザー アカウントを作成する
-- **前提条件:** ライセンスと Teams メンバーシップでユーザー アカウントを準備する
-- ライフサイクル管理ワークフローを作成する
-- 在籍最終日の後にスケジュールされたワークフローを実行する
-- ワークフローが正常に実行されたことを確認する
-
-### スケジュールされた退職者テンプレートを使用してワークフローを作成する
-
-Microsoft Entra 管理センターを使ってライフサイクル ワークフローで、在職最終日の後の従業員のオフボーディング タスクを自動的に実行するスケジュールされた退職者ワークフローを作成するには、次の手順を使用します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)以上としてサインインします。
-2. **ID ガバナンス** を選択します。
-3. **[ライフサイクル ワークフロー]** を選択します。
-4. **[概要]** ページで、**[New workflow] (新しいワークフロー)** を選択します。 [Image: 新しいワークフローの選択のスクリーンショット。]
-5. テンプレートから、**[従業員の事後オフボーディング]** の **[選択]** を選びます。 [Image: 退職者ワークフローの選択のスクリーンショット。]
-6. 次に、ワークフローに関する基本情報を構成します。 この情報には、**[イベントからの日数]** という名前で、ワークフローがトリガーされるタイミングが含まれます。 そのため、この場合、ワークフローは従業員の退職日から 7 日後にトリガーされます。 [従業員の事後オフボーディング] 画面で、次の設定を追加して、**[Next: Configure Scope] (次へ: スコープの構成)** を選びます。 [Image: ワークフローの退職者テンプレート基本情報のスクリーンショット。]
-7. 次に、スコープを構成します。 スコープによって、このワークフローの実行対象のユーザーが決まります。 この場合は、マーケティング部門のすべてのユーザーになります。 スコープの構成画面の **[ルール]** を次のように追加して、**[次へ: タスクの確認]** を選択します。 サポートされているユーザー プロパティの完全な一覧については、「[サポートされているユーザー プロパティとクエリのパラメーター](https://learn.microsoft.com/ja-jp/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&preserve-view=true#supported-user-properties-and-query-parameters)」を参照してください。[Image: leaver ワークフローのスコープの詳細を確認するスクリーンショット。]
-8. 次のページでは、必要に応じてタスクを調べることができますが、追加の構成は必要ありません。 終わったら、**[次へ: ユーザーの選択]** を選択します。 [Image: 退職者ワークフローのタスクのスクリーンショット。]
-9. 確認画面で、情報が正しいことを確認して、**[作成]** を選択します。 [Image: 作成中の退職者ワークフローのスクリーンショット。]
-
-注意
-
-ワークフローをオンデマンドで実行するには、**[スケジュールを有効にする]** チェック ボックスをオフにして **[作成]** を選びます。 この設定は、後ほどタスクとワークフローの状態を調べた後で有効にすることができます。
-
-### ワークフローを実行する
-
-これでワークフローが作成されました。ワークフローは 3 時間ごとに自動的に実行されます。 つまり、ライフサイクル ワークフローでは、関連付けられた実行条件でユーザーが 3 時間ごとにチェックされ、それらのユーザーに対して構成されたタスクが実行されます。 ただし、このチュートリアルではすぐに実行します。 ワークフローをすぐに実行する場合は、オンデマンド機能を使用できます。
-
-注意
-
-現在、ワークフローが無効に設定されている場合は、オンデマンドでそれを実行できないことに注意してください。 オンデマンド機能を使うには、ワークフローを有効に設定する必要があります。
-
-Microsoft Entra 管理センターを使って、ユーザーに対してワークフローをオンデマンドで実行するには、次の手順を行います。
-
-1. ワークフロー画面で、実行する特定のワークフローを選びます。
-2. **[オンデマンドで実行]** を選びます。
-3. **[ユーザーの選択]** タブで、**[ユーザーの追加]** を選びます。
-4. ユーザーを追加します。
-5. **[ワークフローの実行]** を選びます。
-
-### タスクとワークフローの状態を調べる
-
-ワークフローとタスクの状態は、いつでも監視できます。 なお、現在利用できる 3 つの異なるデータ ピボット、ユーザー実行、タスクがあります。 詳しくは、ハウツー ガイド「[ワークフローの状態を確認する](https://learn.microsoft.com/ja-jp/entra/id-governance/check-status-workflow)」をご覧ください。 このセクションでは、ユーザーに重点を置いたレポートを使用して状態を確認します。
-
-1. まず、**[Workflow history] (ワークフロー履歴)** タブを選択して、ユーザーの概要および関連するワークフロー タスクと状態を表示します。 [Image: ワークフローの履歴のサマリーのスクリーンショット。]
-2. **[ワークフロー履歴]** タブが選択されると、次のようなワークフロー履歴ページに移動します。[Image: ワークフローの履歴の概要のスクリーンショット。]
-3. 次に、ユーザー Jane Smith の **[合計タスク数]** を選択すると、作成されたタスクの合計数とその状態が表示されます。 この例では、ユーザー Jane Smith には全部で 3 つのタスクが割り当てられています。[Image: ワークフローの合計タスク数のスクリーンショット。]
-4. さらに細分化するために、ユーザー Wade Warren の **[失敗したタスク]** を選択すると、ユーザー Wade Warren に割り当てられた失敗したタスクの合計数が表示されます。 [Image: ワークフローの失敗したタスクのスクリーンショット。]
-5. 同様に、ユーザー Wade Warren の **[未処理のタスク]** を選択すると、ユーザー Wade Warren に割り当てられている未処理のタスクまたは取り消されたタスクの合計数が表示されます。 [Image: ワークフローの未処理タスクのスクリーンショット。]
-
-### ワークフローのスケジュールを有効にする
-
-ワークフローをオンデマンドで実行し、すべてが問題なく動作していることを確認したら、ワークフローのスケジュールを有効にすることができます。 ワークフローのスケジュールを有効にするには、[プロパティ] ページの **[スケジュールの有効化]** チェック ボックスをオンにします。
-
-[Image: スケジュールが有効にされたワークフローのスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/understanding-lifecycle-workflows"} -->
-## ライフサイクル ワークフローについて - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-10
-- Summary: ライフサイクル ワークフローとそのさまざまな部分の概要について説明します。
-
-以下のドキュメントでは、ライフサイクル ワークフローを使って作成されるワークフローの概要について説明します。 ワークフローは、ライフサイクル管理の joiner-mover-leaver (JML) サイクルに基づいてタスクを自動化し、ユーザーのタスクを組織のライフサイクルに含まれるカテゴリに分割します。 これらのカテゴリはテンプレートに拡張され、組織内のユーザーのニーズに合わせてすばやくカスタマイズできます。 詳しくは、「[ライフサイクル ワークフローとは](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows)」をご覧ください。
-
-[Image: ライフサイクルワークフローの図。]
-
-注
-
-ライフサイクル ワークフローは、ルーチン プロセスを自動化することで、Microsoft Entra ID ガバナンスの[人事主導のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/what-is-hr-driven-provisioning)を強化します。 HR プロビジョニングではユーザー アカウントの作成と属性の更新が管理されますが、ライフサイクル ワークフローではタスクの追加の自動化が提供されます。
-
-### ライセンス要件
-
-この機能を使用するには、Microsoft Entra ID ガバナンス または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
-
-### アクセス許可とロール
-
-ライフサイクル ワークフローを使用するために必要なサポートされている委任およびアプリケーションのアクセス許可の完全な一覧については、「[ライフサイクル ワークフローのアクセス許可](https://learn.microsoft.com/ja-jp/graph/permissions-reference#lifecycle-workflows-permissions)」を参照してください。
-
-委任されたシナリオの場合、管理者は少なくともライフサイクル ワークフロー管理者 [Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)を持っている必要があります。
-
-### 制限
-
-ライフサイクル ワークフロー サービスの制限の詳細な一覧については、[ライフサイクル ワークフロー サービスの制限](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-service-limits#lifecycle-workflows)に関する記事を参照してください。
-
-### ワークフローの各部分
-
-ワークフローは、次の 3 つの主要な部分に分けることができます。
-
-| ワークフローの部分 | 説明 |
-| --- | --- |
-| 一般情報 | ワークフローのこの部分には、表示名などの基本的な情報と、ワークフローの機能の説明が含まれます。 |
-| タスク | タスクは、ワークフローの実行時に行われるアクションです。 |
-| 実行条件 | スケジュールされたワークフローを実行するタイミング (トリガー)、およびユーザー (スコープ) を定義します。 これら 2 つのパラメータについて詳しくは、「[トリガーの詳細](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#trigger-details)」と「[スコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#scope)」をご覧ください。 |
-
-### テンプレート
-
-Microsoft Entra 管理センターでワークフローを作成するには、テンプレートを使用する必要があります。 ライフサイクル ワークフロー テンプレートは、事前定義済みのタスクに使われ、ワークフローの作成の自動化に役立つフレームワークです。
-
-[Image: ワークフロー テンプレート図を理解する。]
-
-テンプレートは、そのカテゴリに応じて、使用できるタスクを定義し、ワークフローの作成をガイドします。 テンプレートには、基本説明、実行条件、タスク情報の入力が用意されています。
-
-ID 検証オンボード テンプレート (プレビュー) では、目的が `all` または `onboarding` である ID 検証プロファイルを選択します。 これらのテンプレートでは、スコープの構成とタスクのレビューの間に **ID 確認プロファイルの選択** ステップが追加されます。 このプロファイル選択ステップは、本人確認テンプレートに固有のものです。 構成、登録パス、制約については、「 [ID 検証を使用したユーザーのオンボード (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)を参照してください。
-
-注
-
-どのテンプレートを選ぶかにより、使用できるオプションが異なる場合があります。 このドキュメントの画像では、 [**オンボーディングの採用前従業員テンプレートを**](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates#onboard-pre-hire-employee) 使用して、ワークフローの各部分を示します。
-
-詳しくは、「[ライフサイクル ワークフロー テンプレート](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates)」をご覧ください。
-
-### ワークフローの概要
-
-各ワークフローには、この概要セクションがあり、ワークフローに関するクイック アクションを実行したり、詳細を確認したりできます。 この概要セクションは、次の 3 つのパートに分かれています。
-
-- 基本情報
-- マイ フィード
-- クイック アクション
-
-このセクションでは、各セクションの説明と、この情報から得られるアクションについて説明します。
-
-#### 基本情報
-
-ワークフローを選ぶと、概要の **[基本情報]** セクションに基本情報の一覧が表示されます。 これらの基本情報には、ワークフロー カテゴリ、その ID、変更された日時、再実行がスケジュールされている日時などの情報が表示されます。 この情報は、管理目的のために現在の使用状況に関する詳細情報をすばやく提供する上で重要です。 基本情報はライブ データでもあります。つまり、概要ページで実行したクイック アクションは、このセクション内ですぐに表示されます。
-
-**[基本情報]** では、次の情報を見ることができます。
-
-| 名前 | 説明 |
-| --- | --- |
-| 名前 | ワークフローの名前。 |
-| 説明 | ワークフローの簡単な説明。 |
-| カテゴリ | ワークフローのカテゴリを示す文字列。 |
-| 作成日 | ワークフローが作成された日付。 |
-| ワークフロー ID | ワークフローのユニークな識別子です。 |
-| スケジュール | ワークフローの実行が現在スケジュールされているかどうかを定義します。 |
-| 前回の実行日 | ワークフローが最後に実行された日付と時刻。 |
-| 更新日時 | ワークフローが最後に変更された日付と時刻。 |
-
-#### マイ フィード
-
-ワークフローの概要の **[マイ フィード]** セクションでは、ワークフローがいつ、どのように実行されたかを簡単に確認できます。 このセクションでは、対象領域にすばやく移動して詳細を確認することもできます。 次の情報が提供されます。
-
-- 次のターゲット実行: 次に予定されているワークフローの実行日。
-- 処理されたユーザーの合計数: ワークフローで処理されたユーザーの合計数。
-- 処理が失敗したユーザー数: ワークフローで処理されたユーザーのうち、失敗したユーザーの合計数。
-- 失敗したタスク: 失敗したタスクの合計数。
-- タスクの数: ワークフロー内のタスクの合計数。
-- 現在のバージョン: 作成されたワークフローの新しいバージョンの数。
-
-#### クイック アクション
-
-**クイック アクション** セクションでは、ワークフローですばやくアクションを実行できます。 これらのクイック アクションは、ワークフローに何かをさせるか、履歴や編集のために使うことができます。 実行できるアクションは次のとおりです。
-
-- オンデマンドで実行: オンデマンドでワークフローをすばやく実行できます。 このプロセスの詳細については、「[ワークフローをオンデマンドで実行する](https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow)」を参照してください
-- タスクの編集: ワークフロー内のタスクを追加、削除、編集、並べ替えできます。 このプロセスの詳細については、「[Microsoft Entra 管理センターを使ってワークフローのタスクを編集する](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-tasks#edit-the-tasks-of-a-workflow-using-the-microsoft-entra-admin-center)」を参照してください
-- ワークフローの履歴を表示: ワークフローの履歴を表示します。 3 つの履歴パースペクティブの詳細については、「[ライフサイクル ワークフローの履歴](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-history)」を参照してください
-
-ワークフローの概要からアクションを実行することで、通常、ワークフローの管理セクションから実行するタスクを、すばやく完了できます。
-
-[Image: ワークフロー管理セクションの更新のレビュー。]
-
-### ワークフローの基本
-
-テンプレートを選んだ後、基本画面で次のようにします。
-
-- ワークフローの説明部分で使われる情報を指定します。
-- 実行条件が発生するタイミングを定義するトリガーを選択します。
-
-[Image: ワークフローの基本。]
-
-### 実行条件
-
-ワークフローの基本画面では、ワークフローの実行条件に関する最初の詳細 (トリガー) を設定することもできます。 ワークフローの実行条件では、ワークフローを、いつ、誰に対して実行するかを定義します。 それは、トリガーとスコープと呼ばれる 2 つの異なる部分で構成されます。
-
-### トリガーの詳細
-
-ワークフローのトリガーは、ワークフローのスコープ内のユーザーに対してスケジュールされたワークフローが、いつ実行されるかを定義します。 ワークフローのトリガーは、実行するワークフローの種類によって異なります。
-
-次に示すスケジュール設定されたトリガーがサポートされています。
-
-- 属性の変更
-- グループ メンバーシップの変更
-- 時間ベースの属性
-- サインインの無操作状態
-
-選択するワークフローの種類によって、使用するトリガーが決まります。
-
-Important
-
-**時間ベースの属性**トリガーでは、正確な日オフセットと相対時間範囲がサポートされます。 サポートされている比較と構成の詳細については、「 [時間ベースの属性トリガー](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-conditions#time-based-attribute-trigger)」を参照してください。
-
-### Scope
-
-スコープは、スケジュールされたワークフローが誰に対して実行されるかを定義します。 このパラメーターを構成することで、ワークフローが実行されるユーザーをさらに絞り込むことができます。 ライフサイクル ワークフローでは、スコープを構成するための[豊富なユーザー プロパティ セット](https://learn.microsoft.com/ja-jp/graph/api/resources/identitygovernance-rulebasedsubjectset#supported-user-properties-and-query-parameters)がサポートされます。
-
-スコープは、使用するトリガーによって異なります。
-
-- **属性の変更**の場合、トリガーはルール ベースであり、定義した属性がユーザーに対して変更されるとトリガーされます。
-- **グループ メンバーシップの変更**の場合、トリガーはグループ ベースであり、特定のグループのユーザーが追加または削除された場合にトリガーされます。
-- **時間ベースの属性**の場合、トリガーはルールベースであり、ユーザーの日付属性が構成されたポイントインタイムまたは相対比較を満たす場合にトリガーされます。
-- **サインイン非アクティブ**の場合、トリガーはルールベースであり、ユーザーが特定の期間サインインしていない場合にトリガーされます。
-
-ワークフローの実行条件設定の詳細なガイドについては、「[ライフサイクル ワークフローを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/create-lifecycle-workflow)」を参照してください。
-
-### スケジュール設定
-
-新規作成されたワークフローは既定で有効になりますが、スケジュールは手動で有効にする必要があるオプションです。 ワークフローがスケジュールされているかどうかは、**[スケジュール設定]** 列で確認できます。
-
-スケジュールが有効になると、ワークフローはワークフロー設定内で設定された間隔 (既定値は 3 時間) に基づいて評価され、実行条件に基づいて実行する必要があるかどうかを判断します。
-
-[Image: ワークフロー テンプレートのスケジュール。]
-
-注
-
-**時間ベースの属性**トリガーは、日付属性が構成済みの **Equal to**、**Between**、または **Within** 比較を満たし、そのアカウントがスコープ ルールを満たしているユーザーを処理します。 ユーザーが実行条件を満たす必要がある前に、関連するトリガーとスコープ属性を構成します。 更新されたトリガーを使用する新しいワークフローには、3 日間の自動キャッチアップ ウィンドウはありません。 既存のワークフローはこの変更の影響を受けず、現在のキャッチアップ動作を維持します。 新しいワークフローにおけるユーザーデータの更新の遅延に対応するには、**Between** または **Within** を使用して相対的な時間範囲を設定します。 詳細と例については、「 [時間ベースの属性トリガー](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-conditions#time-based-attribute-trigger)」を参照してください。
-
-ワークフローのスケジュールのカスタマイズに関する詳細なガイドについては、「[ワークフローのスケジュールをカスタマイズする](https://learn.microsoft.com/ja-jp/entra/id-governance/customize-workflow-schedule)」をご覧ください。
-
-#### オンデマンド スケジュール
-
-ワークフローは、テストのため、または必要に応じて、オンデマンドで実行できます。
-
-ワークフローをすぐに実行するには、**[オンデマンドで実行]** 機能を使います。 ワークフローは、オンデマンドで実行する前に有効にする必要があります。
-
-注
-
-任意のユーザーに対してオンデマンドで実行されるワークフローでは、ユーザーがワークフローの実行条件を満たしているかどうかは考慮されません。 ユーザーが実行条件を満たしているかどうかに関係なく、タスクが適用されます。
-
-詳しくは、「[ワークフローをオンデマンドで実行する](https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow)」を参照してください
-
-### 履歴
-
-ワークフローを選ぶと、ユーザー、実行、タスクのレンズを通じて履歴情報を見ることができます。 これらの観点から情報を見ることで、ワークフローがどのように処理されたかに関して、具体的な情報をすばやく絞り込むことができます。
-
-詳細については、「[ライフサイクル ワークフローの履歴](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-history)」を参照してください
-
-### バージョン管理
-
-ワークフローのバージョンは、元のワークフローと同じ情報を使って構築された別のワークフローですが、タスクまたはスコープが更新されているため、ログ内で異なって報告されます。 ワークフローのバージョンでは、既存のワークフローのアクションやスコープを変更できます。
-
-[Image: ワークフローのバージョン管理の選択を管理します。]
-
-詳しくは、「[ライフサイクル ワークフローのバージョン管理](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-versioning)」に関する記事を参照してください
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/using-multi-stage-reviews"} -->
-## 多段階のアクセス レビューを活用して、証明および認証の要件を満たす - Microsoft Entra - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/using-multi-stage-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2024-07-15
-- Summary: マルチステージ アクセス レビューを使用して、Microsoft Entraを使用してより効率的なレビューを設計する方法について説明します。
-
-Microsoft Entra アクセス レビューは、最大 3 つのレビュー ステージをサポートし、複数の種類のレビュー担当者が、まだ会社のリソースにアクセスする必要があるユーザーの決定に取り組みます。 これらのレビューは、グループやチームのメンバーシップ、アプリケーションへのアクセス、特権ロールへの割り当て、またはアクセス パッケージの割り当てのために行われる可能性があります。 レビュー管理者が決定を自動的に適用するようにレビューを構成した場合、レビュー期間の終了時に、拒否されたユーザーのアクセスは取り消されます。
-
-### マルチステージ アクセス レビューのユース ケース
-
-複数ステージのアクセス レビューにより、複数のレビュー担当者が特定の順序でユーザーのアクセスを証明することが求められる再認定や監査要件を満たす複雑なワークフローを、個人や組織で実現することができます。 また、各レビュー担当者が責任を負う決定事項の数を減らすことで、リソース所有者や監査担当者がより効率的なレビューを設計するのにも役立ちます。 このアプローチでは、同じリソースに対して、本来なら別々に行われるレビューを、1 つのアクセス レビューにまとめることができます。
-
-[Image: マルチステージ アクセス レビューを構成するための管理者エクスペリエンスのスクリーンショット。]
-
-考慮する必要があるいくつかのシナリオを次に示します。
-
-- **複数のレビュー担当者グループ間で合意を得る:** 2 つのレビュー担当者グループが、リソースへのアクセスをそれぞれ独立してレビューできるようにします。 両方のレビュー段階の担当者が、互いの判断結果を見ずに *Approved* に同意する必要があるようにレビューを設定できます。
-- **未レビューの決定に介入する、別のレビュー担当者を割り当てる:** まず、リソース所有者にリソースへのアクセスを証明させます。 次に、決定が記録されていないユーザーは、ユーザーのマネージャーや監査チームなどの第 2 ステージのレビュー担当者に送られ、レビュー担当者が未決定の要求をレビューします。
-- **後の段階の校閲者の負担を軽減します。** レビューは、以前のステージで拒否されたユーザーが後のステージでレビューされないように構成できます。これにより、後のステージのレビュー担当者はフィルター選択された一覧を表示できます。 このシナリオを使用して、ステージごとにレビュー対象のユーザーをフィルターで絞り込みます。
-
-### 複数のレビュー担当者のセットで合意を得る
-
-ユーザーへの適切なアクセスについて、定足数に達することは困難な場合があります。 多くのユーザーがアクセス権を持つリソースや、レビューが必要な多様なユーザーについては、1 人のレビュー担当者がすべてのレビュー対象者に対して正しい選択をすることは特に困難です。 最大 3 つの異なるレビュー担当者グループに決定を記録する機会を与え、前のレビュー担当者グループの判断内容を示すことによって合意を得ることは、どのユーザーがリソースへのアクセス権を持つべきかに関する合意を促進するのに役立ちます。
-
-たとえば、3 つのステージからなるレビューで、リソースへのアクセスを管理するグループへのメンバーシップを決定する場合です。 レビューの設定で、管理者は前のステージのレビュー担当者の決定を表示しないことを選びます。 この構成により、たとえばユーザーのマネージャー、グループ所有者、セキュリティ担当者など、あらゆるレビュー対象者が独立してアクセスをレビューできるようになります。 3 つのステージでは、順にレビュー担当者の対象ユーザーの重みの重要性が高まるようになっていて、最後のレビュー担当者の決定によって、以前のステージのレビュー担当者の決定が上書きされる可能性があります。
-
-このシナリオの構成は、次のようになります。
-
-| 属性 | 構成 |
-| --- | --- |
-| 多段階レビュー | 有効化済み |
-| 第1ステージのレビュー担当者 | ユーザーのマネージャー |
-| 第2段階のレビュー担当者 | グループ所有者 |
-| 第3段階のレビュー担当者 | ユーザーまたはグループの選択 - "Contoso 監査グループ" |
-| 後のレビュー担当者に前のステージの決定を表示する | 有効化済み |
-| 次のステージに進むレビュー対象者 | すべて選択 |
-| レビュー担当者が応答しない場合 | アクセス権の削除 |
-
-### 未レビューの決定に介入する、別のレビュー担当者を割り当てる
-
-意思決定を記録する必要があり、適切なユーザーに対してアクセスが保持されていることを確認する必要があるシナリオでは、複数ステージのアクセス レビューを使用すると、レビュー担当者のサブセットを次のステージに進めることができます。この場合、二重チェックまたは意思決定のために 2 番目のレビュー担当者の対象ユーザーが必要になる可能性があります。 このパターンを使用して、レビュー対象者を別のステージに進め、別のレビュー担当者グループに意思決定させることで、未レビューのユーザーまたは**不明**とマークされたユーザーの数を減らすことができます。
-
-例として、アプリケーションへのアクセスを決定する 2 つのステージを含むレビューがあります。 レビュー設定で、レビュー管理者は **[前のステージの決定を後のステージのレビュー担当者に表示する]** を選びます。 **次のステージに進むレビュー対象者**に対して、確認が必要な決定を追加します。すべてのレビュー対象者に決定が行われるように、**'不明' とマークされたレビュー対象者**と**未レビューのレビュー対象者**を選び、後のステージのレビュー担当者に、未定または不明のレビュー対象者だけを表示して正しいアクセスを保持するように設定します。
-
-| 属性 | 構成 |
-| --- | --- |
-| 複数ステージのレビュー | 有効化済み |
-| 第 1 ステージのレビュー担当者 | ユーザーまたはグループを選択 – アプリケーションの所有者 |
-| 第2段階のレビュー担当者 | [ユーザーの管理者] |
-| 後のレビュー担当者に前のステージの決定を表示する | 無効 |
-| 次のステージに進むレビュー対象者 | **未レビューのレビュー対象者**と **'不明' とマークされたレビュー対象者**を選びます |
-| レビュー担当者が応答しない場合 | アクセスを承認する |
-
-### 後のステージのレビュー担当者の負担を軽減する
-
-多くのレビュー対象者を含む、またはレビューと証明の対象となるユーザーを含むレビューでは、リソース所有者やそのマネージャーが後のステージで確認する前に、すべてのエンド ユーザーに自己証明を求めることができます。 このモデルでは、ステージごとにレビュー対象者をフィルター処理し、自己承認したレビュー対象者のみを進行させることができます。
-
-ユーザーのマネージャーやリソース所有者など、後のステージのレビュー担当者は、前回承認されたレビュー担当者など、少なくなったレビュー対象者一覧だけが表示されます。 ステージごとのレビュー対象者の数は、ステージごとに減少します。 3 つのステージすべてで承認されたユーザーだけが、アクセスを維持します。
-
-たとえば、IT 例外を許可しているグループについて、管理者が定期的にレビューしたい場合がこれに当たります。 その例外は一般的であるので、まずユーザーに回答を求め、それでも例外が必要だと回答したユーザーだけが、マネージャーが決定する 2 番目のステージに進みます。 ユーザーとマネージャーが承認した場合のみ、その例外の IT 所有者は、まだ例外が必要なユーザーと例外を希望するユーザーの一覧を見ることができ、レビュー対象者の一覧を減らして表示します。
-
-| 属性 | 構成 |
-| --- | --- |
-| 複数ステージのレビュー | 有効化済み |
-| 第 1 ステージのレビュー担当者 | [ユーザーによる自分のアクセスのレビュー] |
-| 第 2 ステージのレビュー担当者 | [ユーザーの管理者] |
-| 第 3 ステージのレビュー担当者 | グループ所有者 |
-| 後のレビュー担当者に前のステージの決定を表示する | 無効 |
-| 次のステージに進むレビュー対象者 | **承認されたレビュー対象者**を選ぶ |
-| レビュー担当者が応答しない場合 | アクセス権の削除 |
-
-[Image: マルチステージ アクセス レビューのスクリーンショット。]
-
-### ゲスト ユーザーのレビュー
-
-ゲスト ユーザーのレビューは、コラボレーションに Microsoft Entra B2B を使用する組織に役立ちます。 これらのゲスト ユーザーのアクセスを定期的に確認して、ゲスト ユーザーに適切なアクセス権があるかどうか、およびコラボレーションがまだ必要かどうかを確認し、不要になったアクセス権の取り消しやゲスト ユーザー アカウントのクリーンアップを行うことができます。
-
-このシナリオは、"後のステージレビュー担当者の負担を軽減する" シナリオと同様に、複数ステージのアクセス レビューを使用して構成できます。 まず、ゲスト ユーザーに自己レビューを依頼し、業務上の正当な理由を提供する要件を含め、継続的な関心とコラボレーションの必要性を証明します。 自己承認だけを行ったゲストは後のステージに進み、そこでスポンサーまたはその他従業員が継続的なアクセスやコラボレーションを承認または拒否します。
-
-ゲスト ユーザーのレビューの場合は、**[非アクティブ ユーザー (テナント レベル) のみ]** の設定を利用することも検討してください。 これにより、指定した日数の間リソース テナントにサインインしていない非アクティブな外部ユーザーにレビューのスコープが設定されます。
-
-ゲスト ユーザーのシナリオでは、アクセス レビューにおいて **[拒否されたゲスト ユーザーに適用するアクション]** という追加の構成オプションがサポートされています。その結果、次のいずれかが行われる場合があります。
-
-- ユーザーのメンバーシップをリソースから削除する
-- ユーザーのサインインを 30 日間ブロックした後、テナントからユーザーを削除する
-
-レビューのニーズに応じて、レビュー要求に対応しないゲスト ユーザーや、それ以上のコラボレーションを拒否するゲスト ユーザーを、テナントから自動的に削除できます。 これにより、アカウントの削除後、B2B ゲスト ユーザーのアカウントが 30 日間ブロックされます。
-
-| 属性 | 構成 |
-| --- | --- |
-| 非アクティブなユーザー (テナント レベル) のみ | 180日 |
-| 複数ステージのレビュー | 有効化済み |
-| 第1段階のレビュー担当者 | [ユーザーによる自分のアクセスのレビュー] |
-| 第2段階のレビュー担当者 | グループ所有者 |
-| 後続ステージのレビュー担当者に前のステージでの決定を表示する | 無効 |
-| 次のステージに進むレビュー対象者 | **承認されたレビュー対象者**を選択します |
-| レビュー担当者が応答しない場合 | アクセス権の削除 |
-| アクセスを拒否されたゲスト ユーザーに適用するアクション | ユーザーのサインインを 30 日間ブロックした後、テナントからユーザーを削除する |
-
-Note
-
-**[拒否されたゲスト ユーザーに適用するアクション]** 設定は、アクセス レビュー スコープが **[ゲスト ユーザーのみ]** として構成されている場合にのみ、レビュー作成プロセスで表示されます。
-
-### レビュー ステージの期間
-
-レビュー管理者は、各レビュー ステージの期間を定義し、したがって、そのステージのレビュー担当者が決定を記録しなければならない時間を定義します。 各ステージは、レビュー担当者の都合や想定に応じて、独自の期間を持つように構成できます。
-
-[Image: マルチステージ アクセス レビューの使用のスクリーンショット。]
-
-各レビュー ステージは、期間中、レビュー担当者が決定を入力できるように公開されたままです。 レビュー管理者は、レビュー担当者の概要ページで **[現在のステージの停止]** を選ぶことで、実行中のステージを停止し、レビュー全体を次のレビュー ステージに自動的に進行させることができます。
-
-### 結果の適用
-
-Microsoft Entra アクセス レビューは、不要になったユーザーをリソースから削除することで、リソースへのアクセスに関する決定を適用できます。 決定は、レビュー期間の終了時またはレビュー管理者がレビューを手動で終了したときに常に適用されます。 結果の自動適用は、レビュー管理者が **[リソースに結果を自動適用する] ** 設定で定義するか、レビューの概要ページの **[結果の適用]** ボタンで手動で行います。
-
-決定事項はステージごとにレビュー担当者が収集します。 **次のステージに進むレビュー対象者**の設定は、どのレビュー対象者が後のステージのレビュー担当者に表示され、決定を記録するように要求されるかを定義しています。 全体のレビューが終了した時点で、リソースに決定が適用されます。
-
-すべての決定について、あるレビュー対象者に対して最後に記録された決定が、レビューの終了時に適用されます。 レビューの最初のステージで Jane について下された決定は、ステージ 2 とステージ 3 では、後続ステージのレビュー担当者によって上書きされることがあります。
-
-レビュー対象者の一部のみが後のステージに進むように**次のステージに進むレビュー対象者**設定が設定されている場合、最初のステージで行われた決定がレビューの最後に適用されることがあります。 レビュー管理者が 3 ステージのレビューを構成し、**拒否**と**未レビュー**のレビュー対象者だけを次のステージに進行させたい場合、Jane が最初のステージで承認されると、後のステージに進行せず、**承認**の決定が記録され、レビューの最後の時点で適用されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/what-are-lifecycle-workflows"} -->
-## ライフサイクル ワークフローとは - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-03
-- Summary: Microsoft Entra IDのライフサイクル ワークフロー機能の概要について説明します。
-
-ライフサイクル ワークフロー (LCW) は、組織が組織とのユーザーのライフサイクルの 3 つのフェーズにわたってMicrosoft Entraユーザーを管理できるようにする ID ガバナンス機能です。
-
-- **入社者**: 個人がアクセス権を必要とする対象範囲に含まれるようになった場合。 たとえば、会社や組織に参加する新入社員です。
-- **Mover**: 組織内の境界間を個人が移動する場合。 この移動には、より多くのアクセスまたは認可が必要になる場合があります。 たとえば、マーケティングに所属していたユーザーが、営業組織のメンバーになった場合などです。
-- **退職者**: 個人がアクセス権を必要とする範囲外となった場合。 この移動には、アクセスの削除が必要になる場合があります。 たとえば、退職する従業員や解雇された従業員などです。
-
-ワークフローには、ライフサイクルの遷移に合わせてユーザーに対して自動的に実行される特定のプロセスが含まれています。 ワークフローは、[タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks)と[実行条件](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#understanding-lifecycle-workflows)で構成されています。
-
-タスクは、ワークフローがトリガーされたときに自動的に実行される特定のアクションです。 実行条件には、誰が影響を受けるかのスコープと、いつワークフローを実行するかのトリガーを定義します。 たとえば、新しい従業員の `employeeHireDate` 属性値の 7 日前にマネージャーにメールを送信することをワークフローとして記述できます。 構成は次のとおりです。
-
-- タスク: メールを送信する。
-- 誰が（対象）: 新入社員。
-- いつ (トリガー): `employeeHireDate` 属性値の 7 日前。
-
-自動ワークフローでは、ユーザー属性に基づいて[トリガー](https://learn.microsoft.com/ja-jp/entra/id-governance/understanding-lifecycle-workflows#trigger-details)をスケジュールします。 自動ワークフローのスコープを設定するには、ユーザーが所属する部署など、さまざまなユーザーおよび拡張属性を使うことができます。
-
-ライフサイクル ワークフローによって、既存のロジック アプリを使ってより複雑なシナリオ用に[ワークフローを拡張するために、ロジック アプリ タスク機能と統合する](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility)こともできます。
-
-[Image: ライフサイクル ワークフローの図。]
-
-### ライフサイクル ワークフローを使う理由
-
-従業員の ID ライフサイクル管理プロセスをモダン化するには、次のことが確実に行われるようにする必要があります。
-
-- ユーザーが組織に参加するとき、初日からすぐに業務を開始できる状態になっている。 必要な情報、グループのメンバーシップ、アプリケーションに対する適切なアクセス権が付与されている。
-- さまざまな理由 (退職、離脱、休職、引退) で会社から離れたユーザーに対して、迅速にアクセスを取り消す。
-- アクセスを付与したり取り消したりするプロセスが、管理者にとって過度の負担や時間がかからない。
-- 管理者とその他の許可されているユーザーは問題のトラブルシューティングを簡単に行うことができ、ログがトラブルシューティング、監査、コンプライアンスに十分に役立つ。
-
-ライフサイクル ワークフローを使用する主な理由は次のとおりです。
-
-- タスクを簡素化および自動化する他のワークフローにより、人事主導のプロビジョニング プロセスを拡張します。
-- ワークフロー プロセスを一元化して、ワークフローの作成と管理を 1 か所で簡単に行うことができるようにします。
-- ワークフローの履歴と監査ログを使って、ワークフローのシナリオのトラブルシューティングを簡単に行います。
-- 大規模なユーザー ライフサイクルを管理します。 組織が成長しても、ユーザーのライフサイクルの管理に必要な他のリソースは減ります。
-- 手動タスクを減らすか排除します。
-- ロジック アプリを適用し、既存のロジック アプリを使ってワークフローをさらに複雑なシナリオ用に拡張します。
-- [Microsoft Security Copilotを使用して、自然言語を使用してライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-lifecycle-workflows)を作成および管理します。
-
-これらの機能により、他の依存関係やアプリケーションを削除しても同じ結果を実現し、包括的なエクスペリエンスを確保できます。 その後、新入社員向けのオリエンテーションの際や、元従業員をシステムから削除する際の効率を高めることができます。
-
-### ライフサイクル ワークフローを使うタイミング
-
-ライフサイクル ワークフローは、次のような条件に対応するために使用できます。
-
-- **ユーザーオリエンテーションと人事プロビジョニングの自動化と拡張**: 一時的なパスワードの生成やマネージャーへのメール送信などのタスクを自動化して、HR プロビジョニング シナリオを拡張する場合は、ライフサイクル ワークフローを使用します。 現在、オリエンテーションに手動プロセスを使っている場合は、自動化プロセスの一部としてライフサイクル ワークフローを使います。
-- **オンボーディング時の ID 検証 (プレビュー)**: ID 検証用のテンプレートとタスクを使用して、採用前の ID 検証を開始し、Verified ID と FaceCheck による新入社員の資格情報登録を構成します。 登録パス、デバイスの制約、アカウントの適格性に関する考慮事項については、「[ID 確認を使用してユーザーをオンボードする (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)」を参照してください。
-- **動的グループ メンバーシップの自動化**: 組織内のグループが適切に定義されている場合は、それらのグループのユーザー メンバーシップを自動化できます。 その利点と、動的グループとの相違点には次のようなものがあります。
-    - ライフサイクル ワークフローでは静的グループを管理し、動的グループ ルールは必要ありません。
-    - グループごとに 1 つのルールを使用する必要はありません。 ライフサイクル ワークフロー ルールは、グループではなく、ワークフローを実行する対象となるユーザーのスコープを決定します。
-    - ライフサイクル ワークフローは、動的グループでサポートされている属性を超えてユーザーのライフサイクルを管理するのに役立ちます。たとえば、`employeeHireDate` 属性値までの特定の日数などです。
-    - ライフサイクル ワークフローを使うと、メンバーシップだけでなく、グループに対してアクションを実行できます。
-- **ワークフロー履歴と監査**: ユーザー ライフサイクル プロセスの監査証跡を作成する必要がある場合は、ライフサイクル ワークフローを使用します。 Microsoft Entra 管理センターを使用すると、オリエンテーションと出発のシナリオの履歴と監査を表示できます。
-- **ユーザー アカウント管理の自動化**: ID ライフサイクル プロセスの重要な部分は、退出するユーザーがリソースへのアクセス権を取り消すことです。 ライフサイクル ワークフローを使うと、ユーザー アカウントの無効化と削除を自動化できます。
-- **アクセス パッケージの割り当ての自動化**: ライフサイクル ワークフローを使用して、ユーザーのアクセス パッケージの割り当てと削除を自動化できます。
-- **Logic Apps との統合**: Logic Apps を適用して、より複雑なシナリオに合わせてワークフローを拡張できます。
-
-### ライセンス要件
-
-この機能を使用するには、Microsoft Entra ID ガバナンスまたはMicrosoft Entra スイートライセンスが必要です。 要件に適したライセンスを見つけるには、[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
-
-ライフサイクル ワークフローを使うと、次のことができます。
-
-- 合計 100 ワークフローまで作成、管理、削除できます。
-- オンデマンドおよびスケジュールされたワークフロー実行をトリガーします。
-- 既存のタスクを管理および構成して、ニーズに固有のワークフローを作成します。
-- ワークフローで使用するカスタム タスク拡張機能を最大 100 個作成します。
 <!-- /MSL-PAGE -->

@@ -1,83 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 基礎・アーキテクチャ・標準・その他 (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 55
-
----
-
-<!-- MSL-PAGE {"url":"entra/architecture/id-protection-guide-investigate"} -->
-## リスク テレメトリを調査するための Microsoft Entra ID Protection - Microsoft Entra
-
-- Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-investigate
-- Service: entra-id-protection
-- Article date: 2025-10-31
-- Summary: Security Operations Center (SOC) 管理者が Microsoft Entra ID Protection を使用して ID リスク関連のテレメトリをセキュリティ調査に取り込む方法について説明します。
-
-この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID Protection を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。
-
-ガイダンスの概要は、 [Microsoft Entra ID Protection の概念実証ガイダンスの概要](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-introduction)から始まります。
-
-詳細なガイダンスは、次のシナリオで引き続き行われます。
-
-- [リアルタイム リスク検出を使用して保護されたリソースへのアクセスを許可する](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-detect)
-- [効果的な修復のためのリスク分析を習得する](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-analyze)
-- [ユーザーがエンタープライズで管理されるリソースの ID リスクを自己修復できるようにする](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-remediate)
-
-この記事は、Security Operations Center (SOC) 管理者が ID リスク関連のテレメトリをセキュリティ調査に取り込むのに役立ちます。
-
-Microsoft Entra ID Protection を使用して ID リスク関連テレメトリ用に次の機能を構成します。
-
-- ID ベースのインシデントを調査する
-- Microsoft Security Copilot を使用して調査する
-- 修復と対応
-- 監査とコンプライアンスの確認
-- マルチテナント環境でアクセスを構成する
-
-### ID ベースのインシデントを調査する
-
-Microsoft Entra 管理センターまたは Microsoft Graph API を使用して、ID の脅威を検出して調査します。
-
-1. [あり得ない移動](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risky-sign-ins)、[匿名 IP、マルウェアにリンクされた IP](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#atypical-travel-detections) などの[危険なサインイン](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#malicious-ip-address-detections)。
-2. [資格情報の漏洩](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risky-users)や[疑わしい動作](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#leaked-credentials-detections)を持つアカウントなど、危険な[ユーザー](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#password-spray-detections)。
-3. [トークンの再生](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risk-detections)や未知のサインイン プロパティなどの[リスク検出](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)。
-
-### Microsoft Entra で Microsoft Security Copilot を使用して調査する
-
-Microsoft Entra の Microsoft Security は、人工知能 (AI) と人間の専門知識を組み合わせて、管理者とセキュリティ チームが脅威や攻撃に迅速に対応できるように支援します。 埋め込みエクスペリエンスを通じて、ID リスクの調査と解決、ID の評価、完全な複雑なタスクへの迅速なアクセスを行うことができます。
-
-[Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-investigate-incident) で自然言語プロンプトを使用する:
-
-- ユーザーが危険である理由を要約します。
-- サインイン ログ、監査証跡、およびグループ メンバーシップを取得します。
-- 修復に関する推奨事項とドキュメントへのリンクを取得します。
-
-Microsoft Entra の [Microsoft Security Copilot シナリオ](https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-security-scenarios) の詳細について説明します。
-
-### 修復と対応
-
-脅威を確認した後:
-
-1. アクセスをブロックまたはチャレンジするためにトリガーされた [リスクベースの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies) を追跡します。
-2. [リスクを修復し、ユーザーのブロックを解除するには、](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#administrator-manual-remediation)侵害を手動で無視または確認します。
-3. [セキュリティで保護されたパスワード リセットまたは MFA の再登録を開始](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience)します。
-4. 応答プレイブックを使用して、次の手順をガイドします。
-
-### 監査とコンプライアンスの確認
-
-Microsoft Entra のすべての SOC アクションをログに記録して監査し、次の手順を実行します。
-
-1. Microsoft Entra 管理センターでログを確認します。
-2. 関連付けとストレージの場合は、 [Azure Monitor Log Analytics](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics)、 [Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview?tabs=defender-portal)、または専用のセキュリティ情報およびイベント管理 (SIEM) システムにログをエクスポートします。
-3. ポリシーの変更、ユーザーのブロック解除などの特定のアクションに対するアラートを生成します。
-
-### マルチテナント環境でアクセスを構成する
-
-[マルチテナント環境](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/defender-xdr-microsoft-entra-mto)の場合:
-
-1. [テナント間アクセス ポリシーを構成します](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview)。
-2. スコープを制限するには、 [ロールベースのアクセス制御](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-overview) (セキュリティ閲覧者、セキュリティ オペレーターなど) を使用します。
-3. [PowerShell または Microsoft Graph API を](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-graph-api)使用してデプロイを自動化します。
-<!-- /MSL-PAGE -->
+Pages in this file: 54
 
 ---
 
@@ -85,8 +9,6 @@ Microsoft Entra のすべての SOC アクションをログに記録して監�
 ## ユーザー リスクを自己回復するための Microsoft Entra ID Protection - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-remediate
-- Service: entra-id-protection
-- Article date: 2025-10-31
 - Summary: IT 管理者が Microsoft Entra ID Protection を使用して、エンタープライズ管理リソースにアクセスするユーザーの ID リスクを特定して修復する方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID Protection を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。
@@ -144,8 +66,6 @@ Microsoft Entra ID Protection に登録する Microsoft 365 ユーザーに、 [
 ## Microsoft Entra Suite のサービスと統合パートナー - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/locate-integration-partners
-- Service: entra
-- Article date: 2025-06-18
 - Summary: Microsoft Entra の展開に関するガイダンスについては、パートナーを探して関与させます。
 
 パートナーは、次のような [Microsoft Entra Suite での Microsoft Entra](https://learn.microsoft.com/ja-jp/entra/fundamentals/what-is-entra) シナリオの計画と展開を組織で支援できます。
@@ -207,8 +127,6 @@ Microsoft Entra ID Protection に登録する Microsoft 365 ユーザーに、 [
 ## アプリケーションと認証を Microsoft Entra ID に移行するためのベスト プラクティス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/migration-best-practices
-- Service: entra / architecture
-- Article date: 2023-02-14
 - Summary: Active Directory フェデレーション サービス (AD FS) を Microsoft Entra ID のクラウド認証に移行するためのベスト プラクティスについて説明します。
 
 [Azure Active Directory が Microsoft Entra ID に変わった](https://www.microsoft.com/security/business/identity-access/microsoft-entra-id)と聞き、今が Active Directory フェデレーション サービス (AD FS) を [Microsoft Entra ID のクラウド認証 (AuthN)](https://learn.microsoft.com/ja-jp/azure/active-directory/hybrid/connect/migrate-from-federation-to-cloud-authentication) に移行する良い機会であると考えている方もいらっしゃるでしょう。 オプションを確認する際は、[アプリを Microsoft Entra ID に移行するための広範なリソース](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/migration-resources)とベスト プラクティスを参照してください。
@@ -425,8 +343,6 @@ Update-AzureADSSOForest -OnPremCredentials $creds -PreserveCustomPermissionsOnDe
 ## Microsoft Entra ID で回復性のためにアプリケーションのサインインの正常性を監視する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/monitor-sign-in-health-for-resilience
-- Service: entra / architecture
-- Article date: 2023-06-16
 - Summary: クエリと通知を作成して、アプリケーションのサインインの正常性を監視します。
 
 インフラストラクチャの回復性を向上させるには、重要なアプリケーションを対象にアプリケーション サインイン 正常性の監視を設定します。 影響を及ぼすインシデントが発生したときに、アラートを受け取ることができます。 この記事では、ユーザーのサインインへの障害を監視するために、アプリ サインイン正常性ブックを設定する手順について説明します。
@@ -632,8 +548,6 @@ on rn
 ## Microsoft Entra ID でのマルチテナント ユーザー管理の一般的な考慮事項 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multi-tenant-common-considerations
-- Service: entra / architecture
-- Article date: 2026-02-04
 - Summary: ゲスト アカウントによる複数の Microsoft Entra テナントへのユーザー アクセスを設計するときの一般的な考慮事項について説明します
 
 この記事は、Microsoft Entra マルチテナント環境でユーザー ライフサイクル管理を構成、提供するためのガイダンスを提供するシリーズ記事の第 3 回目です。 シリーズ記事の次回以降は、下記のとおり、さらに詳しい情報について説明します。
@@ -903,8 +817,6 @@ Office 365 ワークロードで Azure B2B を使用する場合、ゲスト ユ
 ## Microsoft Entra ID でのマルチテナント ユーザー管理の一般的なソリューション - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multi-tenant-common-solutions
-- Service: entra / architecture
-- Article date: 2023-04-19
 - Summary: ゲスト アカウントを使用して、Microsoft Entra テナント間でユーザー アクセスを構成するために使用する一般的なソリューションについて学習する
 
 この記事は、Microsoft Entra マルチテナント環境でのユーザー ライフサイクル管理の構成と提供に関するガイダンスを提供する一連の記事の 4 番目です。 シリーズ記事の次回以降は、下記のとおり、さらに詳しい情報について説明します。
@@ -1006,8 +918,6 @@ A 社は、次の図に示すように、Azure アプリケーション プロ�
 ## Microsoft Entra ID でのマルチテナント ユーザー管理の構成 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multi-tenant-user-management-introduction
-- Service: entra / architecture
-- Article date: 2023-04-19
 - Summary: ゲスト アカウントを使用して Microsoft Entra テナント全体でユーザー アクセスを構成するために使用されるさまざまなパターンについて学習する
 
 この記事は、Microsoft Entra マルチテナント環境でユーザー ライフサイクル管理を構成および提供するためのガイダンスを説明するシリーズ記事の第 1 回目です。 シリーズ記事の次回以降は、下記のとおり、さらに詳しい情報について説明します。
@@ -1127,8 +1037,6 @@ Microsoft コンテンツの次の用語は、Microsoft Entra ID のマルチテ
 ## Microsoft Entra ID でマルチテナント ユーザー管理を使用する一般的なシナリオ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multi-tenant-user-management-scenarios
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: Microsoft Entra テナント間のユーザー アクセスをゲスト アカウントを使用して構成する一般的なシナリオについて説明します
 
 この記事は、Microsoft Entra マルチテナント環境でユーザー ライフサイクル管理を構成、提供するためのガイダンスを提供するシリーズ記事の第 2 回目です。 シリーズ記事の次回以降は、下記のとおり、さらに詳しい情報について説明します。
@@ -1387,8 +1295,6 @@ Microsoft Entra Connect では、そのままの状態ですぐに外部ユー�
 ## 大学の多国間フェデレーションのベースライン設計 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-baseline
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: 大学向けの多国間フェデレーション ソリューションのベースライン設計について説明します。
 
 Microsoft は、多くの場合、アプリケーションがクラウドベースまたはオンプレミスでホストされているハイブリッド環境で動作する研究大学と話します。 どちらの場合も、アプリケーションではさまざまな認証プロトコルが使用される可能性があります。 これらのプロトコルは、サポート終了が間近であったり、必要なレベルのセキュリティを提供していなかったりする場合があります。
@@ -1435,8 +1341,6 @@ Microsoft は、多くの場合、アプリケーションがクラウドベー�
 ## 大学の多国間フェデレーションのデシジョン ツリー - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-decision-tree
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: このデシジョン ツリーを使用して、大学向けの多国間フェデレーション ソリューションを設計します。
 
 このデシジョン ツリーを使用して、環境に最適な多国間フェデレーション ソリューションを決定します。
@@ -1464,8 +1368,6 @@ Microsoft は、多くの場合、アプリケーションがクラウドベー�
 ## 大学の多国間フェデレーション ソリューションの設計 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-introduction
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: 大学向けの多国間フェデレーション ソリューションの設計方法を説明します。
 
 研究大学は相互のコラボレーションを必要としています。 コラボレーションを実現するには、グローバルな大学間の認証とアクセスを可能にするための、多国間フェデレーションが必須です。
@@ -1495,8 +1397,6 @@ Microsoft Entra ID では多国間フェデレーションがネイティブに�
 ## 解決策 1: Cirrus Bridge を使用した Microsoft Entra ID - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-solution-one
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: この記事では、大学の多国間フェデレーション ソリューションとして、Cirrus Bridge で Microsoft Entra ID を使用する場合の設計上の考慮事項について説明します。
 
 ソリューション 1 では、すべてのアプリケーションのプライマリ ID プロバイダー (IdP) として Microsoft Entra ID を使用します。 マネージド サービスは、多国間フェデレーションを提供します。 この例では、Cirrus Bridge は、中央認証サービス (CAS) と多国間フェデレーション アプリを統合するためのマネージド サービスです。
@@ -1568,8 +1468,6 @@ Cirrus Bridge で Microsoft Entra ID を実装する利点の一部を次に示�
 ## ソリューション 3: Microsoft Entra ID、ADFS、Shibboleth - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-solution-three
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: この記事では、Microsoft Entra ID、AD FS、Shibboleth を大学向けの多国間フェデレーション ソリューションとして使う場合の設計上の考慮事項について説明します。
 
 ソリューション 3 では、フェデレーション プロバイダーがプライマリ ID プロバイダー (IdP) です。 この例では、Shibboleth は、多国間フェデレーション アプリ、オンプレミス Central Authentication Service (CAS) アプリ、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) ディレクトリを統合するためのフェデレーション プロバイダーです。
@@ -1613,8 +1511,6 @@ Cirrus Bridge で Microsoft Entra ID を実装する利点の一部を次に示�
 ## ソリューション 2: Microsoft Entra ID と SAML プロキシとしての Shibboleth - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/multilateral-federation-solution-two
-- Service: entra / architecture
-- Article date: 2023-04-01
 - Summary: この記事では、Microsoft Entra ID と SAML プロキシとしての Shibboleth を大学向けの多国間フェデレーション ソリューションとして使う場合の設計上の考慮事項について説明します。
 
 ソリューション 2 では、Microsoft Entra ID はプライマリ ID プロバイダー (IdP) として動作します。 フェデレーション プロバイダーは、中央認証サービス (CAS) アプリと多国間フェデレーション アプリへの Security Assertion Markup Language (SAML) プロキシとして機能します。 この例では、参照リンクを提供するために [Shibboleth が SAML プロキシとして動作](https://shibboleth.atlassian.net/wiki/spaces/KB/pages/1467056889/Using+SAML+Proxying+in+the+Shibboleth+IdP+to+connect+with+Azure+AD)します。
@@ -1658,8 +1554,6 @@ Shibboleth の SAML プロキシ機能は、Microsoft Entra ID と統合され�
 ## Microsoft Entra 認証管理操作リファレンス ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-auth
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: この運用リファレンス ガイドでは、認証管理をセキュリティで保護するために実行する必要がある検査とアクションについて説明します
 
 [Microsoft Entra 運用リファレンス ガイド](https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-intro)のこのセクションでは、企業のセキュリティ体制に基づいた資格情報のセキュリティ保護と管理、認証 (AuthN) エクスペリエンスの定義、割り当ての委任、使用状況の測定、およびアクセス ポリシーの定義に必要な検査と操作について説明します。
@@ -2039,8 +1933,6 @@ Microsoft Entra ID のサインイン アクティビティや監査とリスク
 ## Microsoft Entra ID ガバナンス運用リファレンス ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-govern
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: この運用リファレンス ガイドでは、ガバナンス管理をセキュリティで保護するために実行する必要がある検査とアクションについて説明します。
 
 [Microsoft Entra 運用リファレンス ガイド](https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-intro)のこのセクションでは、非特権および特権 ID が付与されたアクセスを評価および証明し、環境への変更を監査および管理するために行う必要があるチェックとアクションについて説明します。
@@ -2169,8 +2061,6 @@ Microsoft Entra のエンタイトルメント管理には、Microsoft Entra ID 
 ## Microsoft Entra ID とアクセス管理の運用リファレンス ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-iam
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: この運用リファレンス ガイドでは、ID およびアクセス管理をセキュリティで保護するために実行する必要がある検査とアクションについて説明します
 
 [Microsoft Entra 運用リファレンス ガイド](https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-intro)のこのセクションでは、ID とその割り当てのライフサイクルのセキュリティ保護と管理のために考慮する必要がある検査とアクションについて説明します。
@@ -2368,8 +2258,6 @@ Microsoft Entra ID のグループベースのライセンスでは、ユーザ�
 ## Microsoft Entra 操作参照ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-intro
-- Service: entra / architecture
-- Article date: 2022-08-17
 - Summary: この運用リファレンス ガイドでは、ID とアクセスの管理、認証、ガバナンス、操作をセキュリティで保護して維持するために実行する必要があるチェックとアクションについて説明します。
 
 この運用リファレンス ガイドでは、次の領域をセキュリティ保護して維持するために実行する必要があるチェックとアクションについて説明します。
@@ -2404,8 +2292,6 @@ Microsoft Entra ID のグループベースのライセンスでは、ユーザ�
 ## Microsoft Entra の一般的な運用ガイド リファレンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-ops
-- Service: entra / architecture
-- Article date: 2022-08-17
 - Summary: この操作リファレンス ガイドでは、一般的な操作をセキュリティで保護するために実行する必要があるチェックとアクションについて説明します
 
 [Microsoft Entra 操作リファレンス ガイド](https://learn.microsoft.com/ja-jp/entra/architecture/ops-guide-intro)のこのセクションでは、Microsoft Entra ID の一般的な操作を最適化するために実行する必要があるチェックとアクションについて説明します。
@@ -2581,8 +2467,6 @@ Active Directory 管理層モデルは、環境 (階層 0) のフル コント�
 ## 並列および結合された ID インフラストラクチャ オプション - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/parallel-identity-options
-- Service: entra / architecture
-- Article date: 2022-08-17
 - Summary: この記事では、組織が複数のテナントとマルチクラウド シナリオを実行するために使用できるさまざまなオプションについて説明します
 
 Microsoft は、さまざまなオンプレミスコンポーネントと ID インフラストラクチャのクラウド コンポーネントの間に統合するためのさまざまなテクノロジとソリューションを提供しています。 多くの場合、お客様はどのテクノロジが最も適切か不明であり、"最新のリリースは以前のテクノロジ リリースのすべてのシナリオを対象としています" と誤って考える可能性があります。
@@ -2834,8 +2718,6 @@ Litware が独自のテナントを実行している場合、Contoso はその�
 ## オンプレミスの攻撃から Microsoft 365 を保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/protect-m365-from-on-premises-attacks
-- Service: entra / architecture
-- Article date: 2025-01-03
 - Summary: オンプレミスの侵害から Microsoft 365 のクラウド環境を保護するためにシステムを構成する方法について説明します。
 
 多くのお客様は、プライベートな企業ネットワークを Microsoft 365 に接続して、ユーザー、デバイス、アプリケーションがベネフィットを得られるようにしています。 脅威アクターは、よく文書化された方法でこれらのプライベート ネットワークを侵害する可能性があります。 Microsoft 365 は、クラウドへの環境の最新化に投資した組織にとって、一種の神経系として機能します。 オンプレミスのインフラストラクチャの侵害から Microsoft 365 を保護することが重要です。
@@ -3033,8 +2915,6 @@ Microsoft 365 をオンプレミスの侵害から保護するように環境を
 ## Microsoft Entra ID での削除からの回復 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions
-- Service: entra / architecture
-- Article date: 2026-05-06
 - Summary: 論理的な削除とハード削除の違いと、Microsoft Entra ID でオブジェクトを回復または再作成する方法について説明します。
 
 Microsoft Entra ID での削除の管理は、組織の ID インフラストラクチャの整合性と可用性を維持するうえで重要な側面です。 この記事では、論理的な削除とハード削除の違いを理解し、削除の監視を行い、Microsoft Entra テナント内のオブジェクトを回復または再作成するための包括的なガイドを提供します。 誤削除に対処する場合でも、復旧戦略を準備する場合でも、このガイドでは、中断を最小限に抑え、継続性を確保するための知識とツールを提供します。 基本的な分析情報については、 [回復性のベスト プラクティス](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview)から始めます。
@@ -3261,8 +3141,6 @@ Warnung
 ## Microsoft Entra ID の構成ミスから復旧する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-misconfigurations
-- Service: entra / architecture
-- Article date: 2022-08-26
 - Summary: 構成の誤りから回復する方法について説明します。
 
 Microsoft Entra ID の構成設定は、対象を絞った管理アクション、またはテナント全体の管理アクションを通じて、Microsoft Entra テナント内のすべてのリソースに影響を与える可能性があります。
@@ -3422,8 +3300,6 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 ## Microsoft Entra ID での回復可能性のベスト プラクティス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview
-- Service: entra / architecture
-- Article date: 2025-11-03
 - Summary: リカバリ性を高めるためのベスト プラクティスについて説明します。
 
 テナントには、意図しない削除や構成の誤りが生じます。 こうした意図しないイベントの影響を最小限に抑えるためには、その発生に備える必要があります。
@@ -3442,7 +3318,7 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 削除の影響は、オブジェクトの種類によって異なります。
 
-ユーザー、Microsoft 365 グループ、クラウド セキュリティ グループ、アプリケーションを含むオブジェクトの種類を論理的に削除できます。 論理的に削除されたアイテムは、Microsoft Entra IDのごみ箱に移動します。 ごみ箱では、アイテムは使用できませんが、すべてのプロパティが保持されます。 Microsoft Graph API呼び出しまたはMicrosoft Entra 管理センターから復元できます。 ソフト削除状態のアイテムを 30 日以内に復元しない場合、Microsoft Entra ID はそれらを完全にハード削除します。 [Microsoft Entra ID での削除からの回復](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions#properties-maintained-with-soft-delete) では、論理削除をサポートするオブジェクトの一覧表を提供します。
+ユーザー、Microsoft 365 グループ、クラウド セキュリティ グループ、アプリケーションを含むオブジェクトの種類を論理的に削除できます。 論理的に削除されたアイテムは、Microsoft Entra IDのごみ箱に移動します。 ごみ箱では、アイテムは使用できませんが、すべてのプロパティが保持されます。 Microsoft Graph API呼び出しまたはMicrosoft Entra 管理センターから復元できます。 ソフト削除状態のアイテムを 30 日以内に復元しない場合、Microsoft Entra ID はそれらを完全にハード削除します。 [論理的な削除をサポートする](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions#properties-maintained-with-soft-delete)オブジェクトのテーブルを提供Microsoft Entra IDの削除からの回復。
 
 [Image: ユーザー、Microsoft 365 グループ、クラウド セキュリティ グループ、アプリケーションが論理的に削除され、30 日後にハード削除されることを示す図。]
 
@@ -3469,9 +3345,11 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 回復性は、クラウド サービス プロバイダーとしての Microsoft とお客様の組織とが共同で担う責任です。
 
-[Image: 計画と回復に関して Microsoft とお客様との間で分担される責任を示す図。]
+[Image: 計画と復旧に関するMicrosoftと顧客の間で共有される責任を示す図。]
 
 削除や構成の誤りには、Microsoft から提供されるツールとサービスを使用して備えることができます。
+
+復旧方法の選択と顧客所有の Runbook の定義に関するガイダンスについては、テナントの [復旧に関してよく寄せられる質問](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-tenant#frequently-asked-questions-about-tenant-recovery)を参照してください。
 
 ### ビジネス継続性と障害計画
 
@@ -3512,11 +3390,33 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 デプロイされたリソースに基づいて、必要な API を選択し、テクノロジをエクスポートします。 リソース固有のMicrosoft Graph API を直接呼び出すことができますが、他のMicrosoftやMicrosoft以外のオプションを使用すると、構成のエクスポートとダウンロードのプロセスを抽象化して効率化できます。
 
-- **構成スナップショット**—Microsoft Graph の統合 [テナント構成管理 (TCM) API](https://learn.microsoft.com/ja-jp/graph/unified-tenant-configuration-management-concept-overview) に含まれる [スナップショット API](https://learn.microsoft.com/ja-jp/graph/api/resources/configurationsnapshotjob) は、テナント内の複数のワークロード (Microsoft Entra、Microsoft Intune、Exchange Online など) にまたがる現在の構成の抽出を簡素化します。 テナントでは、外部保管用にスナップショットをダウンロードできるよう、スナップショットを 7 日間保存します。 TCM スキーマは、Microsoft Entraリソースとプロパティのサブセットをサポートします。 サブセットの一覧を確認して、MICROSOFT GRAPH API を直接呼び出すのではなく、TCM が十分なカバレッジを提供しているかどうかを判断します。
+- **構成スナップショット**: 統合[テナント構成管理 (TCM) API](https://learn.microsoft.com/ja-jp/graph/unified-tenant-configuration-management-concept-overview)[のスナップショット API Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/configurationsnapshotjob)、テナント内の複数のワークロード (Microsoft Entra、Microsoft Intune、およびExchange Online)。 テナントでは、外部保管用にスナップショットをダウンロードできるよう、スナップショットを 7 日間保存します。 TCM スキーマは、Microsoft Entraリソースとプロパティのサブセットをサポートします。 サブセットの一覧を確認して、MICROSOFT GRAPH API を直接呼び出すのではなく、TCM が十分なカバレッジを提供しているかどうかを判断します。
 - \* **Microsoft Graph API** - Microsoft Graph API を使用して、TCM がまだサポートしていないすべての重要なディレクトリ オブジェクトの構成を定期的にエクスポートします。 構成設定をエクスポートするには、オープン ソース ツール[である Exporter Microsoft Entra](https://github.com/microsoft/entraexporter)使用します。
 - **サード パーティのソリューション** - 宣言形式でMicrosoft Entra構成をエクスポート、正規化、および格納するには、Microsoft以外の構成管理およびコードとしてのインフラストラクチャ ツールを評価します。 これらのソリューションは、基になる API を抽象化し、大規模な構成キャプチャを簡略化し、回復ワークフローの一部として反復可能な比較と設定の再適用をサポートする場合があります。
 
 十分な保有期間を持つバージョン管理されたリポジトリ (Azure DevOpsやGitHubなど) に構成基準を格納します。 さまざまなキャプチャ メカニズムを使用して取得した構成抽出を論理的に分離し、個別に管理します。 たとえば、TCM スナップショットと直接の Microsoft Graph API エクスポートは、全体的な既知の良好な状態に貢献できますが、同じ形式 (JSON など) がある場合でも、それらを組み合わせないでください。 その理由は、TCM スナップショット スコープによって、サポートされているリソースとプロパティに制限されているため、サポートされているスコープ外の構成を再作成または再適用するために使用することはできません。
+
+#### バックアップと回復の対象範囲外の重要な構成をキャプチャする
+
+次の例を使用して、ビジネス継続性計画用に個別にキャプチャする構成を特定します。 一覧をテナントの依存関係に合わせて調整し、復旧訓練中[Microsoft Entraバックアップと回復の対象範囲](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)を確認します。
+
+カバレッジは、オブジェクトの種類だけでなく、プロパティとリレーションシップによって異なります。 ネイティブの論理的な削除の復元では、追加のオブジェクトの状態を保持できます。
+
+- **グループ所有者**: 所有者リンクが見つからないと、回復したグループが、意図した代理管理者なしで残され、メンバーシップとアクセス管理のタスクが遅れる可能性があります。 [グループと所有者](https://learn.microsoft.com/ja-jp/graph/api/group-list-owners)のオブジェクト ID を含む、グループ所有者のリレーションシップをエクスポートします。
+- **動的なグループ メンバーシップ ルールと処理状態**: ルールが正しくないか、処理が一時停止されると、グループが復旧された後でも、ユーザーは意図しないグループベースのアクセス権を持つ可能性があります。 [グループ API](https://learn.microsoft.com/ja-jp/graph/api/resources/group) を使用してメンバーシップ ルールと処理状態をエクスポートします。
+- **ユーザー マネージャーとスポンサーの関係**: リンクが見つからないと、マネージャーまたはスポンサーに依存するワークフローが中断され、ユーザーの継続的なアクセスを担当するユーザーがわかりにくくなります。 関連オブジェクト ID を含む、 [マネージャー](https://learn.microsoft.com/ja-jp/graph/api/user-list-manager) リレーションシップと [スポンサー関係](https://learn.microsoft.com/ja-jp/graph/api/user-list-sponsors)をエクスポートします。
+- **カスタム ディレクトリ ロールの定義と割り当て: 割り当**てが不足していると、管理者が回復タスクを実行できなくなる可能性があります。 ロールの定義またはスコープが正しくないと、意図したよりも広範なアクセス許可が付与される可能性があります。 [ロール管理 API (](https://learn.microsoft.com/ja-jp/graph/api/resources/rolemanagement)アクセス許可、プリンシパル ID、ロール定義 ID、スコープなど) を使用して定義と割り当てをエクスポートします。
+- **管理単位、メンバーシップ、スコープ付きロールの割り当て**: メンバーシップまたはロールのスコープが正しくないと、委任された管理者が必要なリソースを管理したり、権限を意図した境界を超えて拡張されたりする可能性があります。 [管理単位 API を](https://learn.microsoft.com/ja-jp/graph/api/resources/administrativeunit)使用して、プロパティ、メンバーシップ、動的ルール、スコープ付きロールの割り当てをエクスポートします。
+- **テナント間アクセス設定**: パートナーの制限または信頼設定が失われると、正当なコラボレーションがブロックされたり、組織が制限することを意図した外部アクセスが許可されたりする可能性があります。 [クロステナント アクセス ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/crosstenantaccesspolicy) を使用して、パートナー テナント ID を含め、既定の構成とパートナー構成をエクスポートします。
+- **アプリケーション リダイレクト URI と公開されている API 定義**: リダイレクト URI が正しくないと、アプリケーションのサインインが中断される可能性があります。 公開されている API 定義が見つからないと、依存クライアントの承認とアクセスが中断される可能性があります。 [application API](https://learn.microsoft.com/ja-jp/graph/api/resources/application) を介して関連するプロパティをエクスポートします。 アプリケーション側の依存関係を記録します。
+- **アプリケーション クレーム ポリシー、ホーム領域検出ポリシー、および関連付け**: ポリシーまたは関連付けが見つからないと、アプリケーションが受け取るクレームや、ユーザーに認証を指示する方法が変更され、サインインと認可が中断される可能性があります。 ポリシー定義とアプリケーションの関連付けをキャプチャします。 [アプリケーションの回復に関する考慮事項を参照してください](https://learn.microsoft.com/ja-jp/entra/backup/recover-applications#application-and-service-principal-properties-not-supported-by-backup-and-recovery)。
+- **アプリケーション プロキシ 構成情報**: 発行設定またはコネクタの依存関係が欠落していると、ディレクトリ オブジェクトが回復されていても、アプリケーションが外部から利用できなくなる可能性があります。 エクスポート可能な `onPremisesPublishing` 設定とコネクタの依存関係をキャプチャします。 [アプリケーション プロキシ の回復に関する考慮事項](https://learn.microsoft.com/ja-jp/entra/backup/recover-applications#application-and-service-principal-properties-not-supported-by-backup-and-recovery)を参照してください。
+
+復旧目標に合わせてリテンション期間を設定して、アクセス制御されたバージョン管理されたリポジトリにベースラインを格納します。 参照先のオブジェクト ID とリレーションシップを含め、テナントサインインの中断中に管理者アクセスを計画します。
+
+RECOVERY Runbook を使用して、API がエクスポートしない設定と、追加の特権アクセス構成を文書化します。 保持された情報と再適用手順が復旧のニーズを満たしていることをテストします。
+
+構成エクスポートやソース コントロール リポジトリに、パスワード、秘密鍵、またはクライアント シークレットの値を保存しないでください。 適切にセキュリティで保護されたシークレット管理システム (Azure Key Vaultなど) に保持されているシークレットを保持し、資格情報のローテーションまたは再登録の手順を個別に文書化します。 アプリケーション シークレットについては、「 [アプリケーションの回復の準備」](https://learn.microsoft.com/ja-jp/entra/backup/recover-applications#prepare-for-recovery)を参照してください。
 
 #### よく使用される Microsoft Graph API
 
@@ -3528,11 +3428,11 @@ Microsoft Graph API は、組織のニーズに応じて細かくカスタマイ
 
 | リソースの種類 | リファレンスのリンク |
 | --- | --- |
-| ユーザー、グループなどのディレクトリ オブジェクト | [directoryObject API](https://learn.microsoft.com/ja-jp/graph/api/resources/directoryobject)[user API](https://learn.microsoft.com/ja-jp/graph/api/resources/user)[グループ API](https://learn.microsoft.com/ja-jp/graph/api/resources/group)[application API](https://learn.microsoft.com/ja-jp/graph/api/resources/application)[servicePrincipal API](https://learn.microsoft.com/ja-jp/graph/api/resources/serviceprincipal) |
+| ユーザー、グループなどのディレクトリ オブジェクト | [directoryObject API](https://learn.microsoft.com/ja-jp/graph/api/resources/directoryobject)[ユーザー API](https://learn.microsoft.com/ja-jp/graph/api/resources/user)[グループ API](https://learn.microsoft.com/ja-jp/graph/api/resources/group)[application API](https://learn.microsoft.com/ja-jp/graph/api/resources/application)[servicePrincipal API](https://learn.microsoft.com/ja-jp/graph/api/resources/serviceprincipal) |
 | ディレクトリ ロール | [directoryRole API](https://learn.microsoft.com/ja-jp/graph/api/resources/directoryrole)[roleManagement API](https://learn.microsoft.com/ja-jp/graph/api/resources/rolemanagement) |
 | 条件付きアクセス ポリシー | [条件付きアクセス ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/conditionalaccesspolicy) |
-| デバイス | [デバイス API](https://learn.microsoft.com/ja-jp/graph/api/resources/device) |
-| ドメイン | [ドメイン API](https://learn.microsoft.com/ja-jp/graph/api/domain-list?tabs=http) |
+| デバイス | [devices API](https://learn.microsoft.com/ja-jp/graph/api/resources/device) |
+| ドメイン | [domains API](https://learn.microsoft.com/ja-jp/graph/api/domain-list?tabs=http) |
 | 管理単位 | [管理単位 API](https://learn.microsoft.com/ja-jp/graph/api/resources/administrativeunit) |
 | 削除済みアイテム\* | [deletedItems API](https://learn.microsoft.com/ja-jp/graph/api/resources/directory) |
 
@@ -3611,7 +3511,7 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 「[テナント間アクセス アクティビティ ブック](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-cross-tenant-access-activity)」は、外部テナント内のどのアプリケーションにユーザーがアクセスしているか、また外部ユーザーが自分のテナント内のどのアプリケーションにアクセスしているかを監視するのに役立ちます。 このワークブックを使用して、テナント間で受信または送信アプリケーションアクセスにおける異常な変更を検出します。
 
-[Microsoft Entraバックアップと回復](https://learn.microsoft.com/ja-jp/entra/backup/overview)は、サポートされているオブジェクトの種類とその保持期間内の構成変更に対して、最も低い労力で忠実度の高い復元パスを提供する組み込み機能です。 Microsoft Entraバックアップと回復では、一連のテナント オブジェクトの[種類](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)と回復可能なプロパティがサポートされます。 サポートされているオブジェクトのバックアップは、Microsoft定義された固定間隔で自動的に作成されます。 使用可能なバックアップの表示、差分レポートの作成、復旧オブジェクトの作成、復旧履歴の確認を行うことができます。
+[Microsoft Entraバックアップと回復](https://learn.microsoft.com/ja-jp/entra/backup/overview)は、サポートされているオブジェクトの種類とそのリテンション期間内の構成変更に対して、最も低い労力で最も忠実な復元パスを提供する組み込みの機能です。 Microsoft Entraバックアップと回復では、一連のテナント オブジェクトの[種類](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)と回復可能なプロパティがサポートされます。 サポートされているオブジェクトのバックアップは、Microsoft定義された固定間隔で自動的に作成されます。 使用可能なバックアップの表示、差分レポートの作成、復旧オブジェクトの作成、復旧履歴の確認を行うことができます。
 
 ### 運用上のセキュリティ
 
@@ -3619,7 +3519,7 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 - 最小特権モデルを使用する。 チームの各メンバーが、通常のタスクを完了するために必要な最小限の特権を持っていることを確認します。 通常とは異なるタスクのために、特権をエスカレートするプロセスが必要です。
 - 構成と削除は、オブジェクトの管理制御で有効にする。 作成、更新、削除 (CRUD) の操作を必要としないタスクには、[セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader)のような、より特権の少ないロールを使用します。 CRUD 操作が必要な場合は、可能な限り、オブジェクト固有のロールを使用します。 たとえば、ユーザー管理者はユーザーのみを削除でき、アプリケーション管理者はアプリケーションのみを削除できます。 可能な限り、こうしたより制限されたロールを使用してください。
-- [Privileged Identity Management (PIM) を使用する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)。 PIM を使用すると、権限の Just-In-Time エスカレーションによって物理的な削除などのタスクを許可できます。 PIM を構成することで、特権エスカレーションの通知を受け取ったり承認を行ったりすることができます。
+- [Privileged Identity Management (PIM) を使用](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)します。 PIM を使用すると、権限の Just-In-Time エスカレーションによって物理的な削除などのタスクを許可できます。 PIM を構成することで、特権エスカレーションの通知を受け取ったり承認を行ったりすることができます。
 - [Microsoft Entra ID で保護されたアクション](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-overview)を使用して、使用されているロールやユーザーにアクセス許可が付与された方法に関係なく、条件付きアクセス ポリシー保護の追加レイヤーを適用します。 保護されたアクションは、ハード削除、認証コンテキストの変更、条件付きアクセスの変更などの機密性の高い操作に適用する必要があります。
 <!-- /MSL-PAGE -->
 
@@ -3629,8 +3529,6 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 ## テナントの回復可能性を計画する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-tenant
-- Service: entra / architecture
-- Article date: 2026-06-25
 - Summary: 共有責任モデルでテナント スコープの復旧を準備して実行する方法について説明します。
 
 テナント オブジェクト Microsoft Entraに対する誤った削除、構成の誤り、または悪意のある変更により、ユーザーのサインインが中断され、ビジネスクリティカルなアプリケーションへのアクセスがブロックされ、ダウンストリームの操作に迅速に影響する可能性があります。 この記事では、 [共有責任モデル](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview)の下でテナント スコープの復旧を準備して実行する方法について説明します。 次の図は、障害モード全体のカバレッジを最大化する階層化されたアプローチを示しています。
@@ -3646,10 +3544,10 @@ Azure Monitor ワークブックは、構成変更を監視するのに役立ち
 
 - **共同責任モデルを念頭に置いて設計**します。 Microsoftは、サービス レベルの冗長性、分離、自動化された軽減策を提供します。 侵害によってテナント オブジェクトまたは構成が変更されたときに、既知の良好なテナント状態を復元する準備を整えます。
 - **外部のバージョン管理された既知の正常な状態を維持します**。 テナント構成管理 (TCM) API とMicrosoft Graphエクスポートを使用して、構成を定期的にキャプチャします。 必要に応じて、手動またはプログラムで設定を再適用できます。
-- **Microsoft がサポートしている場合は、組み込みの回復オプションを優先してください**。 Microsoft Entraバックアップと復旧では、サポートされているオブジェクトとそのリテンション期間内の構成変更に対して、最も低い作業量の復元パスが提供されます。
+- **Microsoft がサポートしている場合は、組み込みの回復オプションを優先します**。 [Microsoft Entraバックアップと回復では、](https://learn.microsoft.com/ja-jp/entra/backup/overview)サポートされているオブジェクトとそのリテンション期間内の構成変更に対して、最も低い作業量の復元パスが提供されます。
 - **復旧シナリオで必要な場合は、組み込みの機能を超えてカバレッジを拡張します**。 Microsoft以外のバックアップと回復のソリューションを評価します。 サポートされていないオブジェクトの種類、詳細な属性のロールバック、保持期間の延長、およびハード削除されたオブジェクトを再作成する必要があるシナリオのオプションについて説明します。
-- **復旧を運用化します**。 既定のウィンドウを超えて監査ログとサインイン ログを保持します。 目標復旧時間 (RTO) と目標復旧ポイント (RPO) を定義します。 通常の復旧訓練を実行して、復旧が負荷の下で実行可能になるようにします。
-- **回復イベントを回避 (および簡略化) するために、ブラスト半径を減らします**。 最小限の特権管理、Microsoft Entra Privileged Identity Management (PIM)、Just-In-Time (JIT)、保護されたアクション、緊急アクセス アカウント、および重要[なワークロードのテナント分離](https://learn.microsoft.com/ja-jp/entra/architecture/secure-single-tenant) (保証されている場合) を実装します。
+- **復旧を運用化する**。 既定のウィンドウを超えて監査ログとサインイン ログを保持します。 目標復旧時間 (RTO) と目標復旧ポイント (RPO) を定義します。 通常の復旧訓練を実行して、復旧が負荷の下で実行可能になるようにします。
+- **回復イベントを回避（および簡略化）するために、影響範囲を抑えます**。 最小限の特権管理、Microsoft Entra Privileged Identity Management (PIM)、Just-In-Time (JIT)、保護されたアクション、緊急アクセス アカウント、および重要[なワークロードのテナント分離](https://learn.microsoft.com/ja-jp/entra/architecture/secure-single-tenant) (保証されている場合) を実装します。
 
 ### 回復性と回復性を比較する
 
@@ -3688,8 +3586,8 @@ Microsoft Entraには、99.99% 可用性 SLA が、階層化された冗長性�
 
 - [Microsoft Entra IDを使用した ID およびアクセス管理の回復性](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-overview) (概要)
 - [Microsoft Entra アーキテクチャの概要](https://learn.microsoft.com/ja-jp/entra/architecture/architecture)
-- Microsoft Entra ID (インフラストラクチャ パターンと依存関係の最小化) を[使用して IAM インフラストラクチャに回復性を構築](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-infrastructure)する
-- [アプリケーションの認証と承認の回復性の向上 (アプリケーション開発の](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-app-development-overview) 回復性)
+- [Microsoft Entra ID で IAM インフラストラクチャの回復性を高める](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-infrastructure) (インフラストラクチャ パターンと依存関係の最小化)
+- [アプリケーションの認証と承認の回復性の向上](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-app-development-overview) (アプリケーション開発の回復性)
 - [Microsoft Entra IDバックアップ認証システム](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system) (サポートされているアプリとサービスがプライマリ サービスの中断中にサインイン継続性を維持する方法)
 
 Microsoft Entra回復性の結果は、テナントの構成と統合の選択によって異なります。 例えば次が挙げられます。
@@ -3710,11 +3608,11 @@ Microsoftと組織[は、回復性に対する責任を共有します](https://
 
 1. テナントの既知の良好な状態を定義して文書化します。 復旧できるのは、復元できる明確なベースラインがある場合のみです。 永続的なオブジェクトの削除後の迅速な再構築を容易にするには、環境の正常な構成の外部バージョン管理されたレコードを維持します。 階層化されたキャプチャ アプローチを採用する。 復旧計画に必要なスコープと忠実性を提供するメカニズムを選択します。
 
-- **テナント構成管理 (TCM) スナップショットは、**Microsoft Graphサポートされているリソースとプロパティの定義済みのサブセットに対して、ワークロード間のカバレッジを提供します。
-- **Microsoft Graph API の直接エクスポート**は、TCM のスコープ外にあるオブジェクトを補完的にカバーします。
+- **テナント構成管理 (TCM) スナップショット**は、Microsoft Graph でサポートされるリソースとプロパティの定義済みサブセットに対して、複数のワークロードにわたるカバレッジを提供します。
+- **直接の Microsoft Graph API エクスポート**では、TCM スコープ外のオブジェクトに対して補足的なカバレッジが提供されます。
 - **非Microsoft構成管理ツールは**、抽象化、正規化、宣言型の再適用ワークフローをサポートします。
 
-異なるメカニズムからのエクスポートを、バージョン管理された外部リポジトリに格納します。 組織の目標復旧ポイント (RPO) を満たすように保持期間を設定します。 エクスポートとキャプチャ メカニズムを論理的に分離します。 TCM スナップショットはサポートされているリソースのみを対象とし、そのスコープ外の構成を再適用できないことに注意してください。 [回復性のベスト プラクティスでは](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview) 、API の例とツール オプションが提供されます。
+異なるメカニズムからのエクスポートを、バージョン管理された外部リポジトリに格納します。 組織の目標復旧ポイント (RPO) を満たすように保持期間を設定します。 エクスポートとキャプチャ メカニズムを論理的に分離します。 TCM スナップショットはサポートされているリソースのみを対象とし、そのスコープ外の構成を再適用できないことに注意してください。 [回復性のベスト プラクティス](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview) では、API の例とツールのオプションを紹介しています。 [重要な構成インベントリ](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-overview#capture-critical-configurations-outside-backup-and-recovery-coverage)を使用して、個別にキャプチャする価値の高い設定を特定します。
 
 Note
 
@@ -3729,30 +3627,30 @@ GitHubやAzure DevOpsなどの外部リポジトリを使用して復旧する�
 
 1. 復旧計画を策定し、定期的にテストします。 技術ツールは、組織が復旧プロセスを定義してテストする場合にのみ機能します。 危機が発生する前の回復の人間の要素を定義します。
 
-- **RTO/RPO を定義**します。 ID サービスの目標復旧時間 (RTO) と目標復旧ポイント (RPO) を確立します。 IT の取り組みを組織の要件に合わせるために、ビジネス関係者にこれらのメトリックに同意するよう依頼します。
+- **RTO/RPO を定義します**。 ID サービスの目標復旧時間 (RTO) と目標復旧ポイント (RPO) を確立します。 IT の取り組みを組織の要件に合わせるために、ビジネス関係者にこれらのメトリックに同意するよう依頼します。
 - **通信テンプレート**。 エンドユーザーと事業主向けのドラフト作成前の通知。 ID の停止中に明確な通信を行うと、ヘルプ デスクのボリュームが減少し、技術チームは修復に集中できます。
 - **定期的な復旧訓練**。 定期的に [ゲームの日の演習を](https://learn.microsoft.com/ja-jp/azure/well-architected/reliability/disaster-recovery) 実施して、復旧計画を検証します。 非運用環境のテナントを使用して、意図しない悪意のあるディレクトリの変更からの復旧をシミュレートしてテストし、運用ディレクトリのデータやMicrosoft Entraに依存するリソースに影響を与えないようにします。
 
-1. エンドツーエンドの復旧プロセスを迅速化するには、サポートされているオブジェクトに対して組み込みの差分レポートを準備します。 API を使用してMicrosoft Entraバックアップと回復の相違レポートを事前に作成します。 [データの読み込み時間は、テナントのサイズと最近の変更によって異なります](https://learn.microsoft.com/ja-jp/entra/backup/backup-difference-report-recovery-model)。特に、初めてバックアップ用のレポートを生成する場合です。
+1. エンドツーエンドの復旧プロセスを迅速化するには、サポートされているオブジェクトに対して組み込みの差分レポートを準備します。 API を使用してMicrosoft Entraバックアップと回復の相違レポートを事前に作成します。 [データの読み込み時間は、テナントのサイズと最近の変更によって異なります](https://learn.microsoft.com/ja-jp/entra/backup/backup-difference-report-recovery-model)。特に、バックアップのレポートを初めて生成する場合はそうです。
 
 Important
 
 変更されたオブジェクトのうち、現在もテナントに存在するものだけが、Microsoft Entra Backup and Recovery の差分レポートに表示されます。 Microsoft Entraは、監査ログにハード削除イベントを記録します。
 
 1. 大規模なテナントの変更を計画する場合は、Microsoft Entraバックアップ スケジュールを検討してください。 Microsoft Entraバックアップと復旧では、Microsoft定義された固定間隔でバックアップが自動的に作成されます。 スケジュールを決定するには、Microsoft Entra 管理センターまたは Microsoft Graph APIで[バックアップタイムスタンプを表示](https://learn.microsoft.com/ja-jp/entra/backup/view-available-backups)します。 復旧ポイント目標 (RPO) を満たすために、変更スケジュールで許可されている場合は、バックアップの作成直後に大規模なテナントの変更が行われるよう計画します。
-2. テナントの爆発半径を減らします。
+2. テナント内の影響範囲を縮小します。
 
 ### テナントを対象とした復旧を実行
 
-回復が必要な場合は、Microsoft Entra の機能と API を使用して、オブジェクト回復アクションを識別して実行します。 このセクションでは、テナントの変更を識別し、復旧オプションを選択するためのオブジェクト ライフサイクルの状態を決定する方法について説明します。
+回復が必要な場合は、Microsoft Entra機能と API を使用して、オブジェクト回復アクションを識別して実行します。 このセクションでは、テナントの変更を識別し、オブジェクトのライフサイクルの状態を決定し、復旧アクションの優先順位を付ける方法について説明します。
 
 #### テナントの変更を特定する
 
 復旧アクションを必要とする可能性があるテナントの変更を特定します。 次の方法を使用すると、問題が発生したときに変更を簡単に識別できるため、回復性を向上させることができます。
 
-- **Entra Backup と Recovery の相違レポート**。 レポートを作成して、前回のバックアップ以降の重要なディレクトリ オブジェクトに対するディレクトリの変更 (追加、属性の編集、リンクの編集、論理的な削除など) を特定します。 組み込みのMicrosoft Entra回復ジョブを使用して、復元できるオブジェクトまたはプロパティを決定します。
+- **[Microsoft Entraバックアップと回復の相違レポート](https://learn.microsoft.com/ja-jp/entra/backup/create-review-difference-reports)**。 レポートを作成して、前回のバックアップ以降の重要なディレクトリ オブジェクトに対するディレクトリの変更 (追加、属性の編集、リンクの編集、論理的な削除など) を特定します。 組み込みのMicrosoft Entra回復ジョブを使用して、復元できるオブジェクトまたはプロパティを決定します。
 - **文書化された既知の良好な状態を使用したポイントインタイム比較**。 変更された内容を正確に特定するには、TCM API (またはMicrosoft Graph エクスポート) からの構成スナップショットを現在のテナントの状態と比較します。 TCM では、サポートされているオブジェクト属性の異なるサブセットがサポートされているにもかかわらず、Microsoft Entra Backup and Recovery と比較して、より広範なオブジェクトの種類 (リソース) がサポートされています。
-- **Microsoft Entra 監査ログ**。 組み込みの回復ツールで回復できない場合でも、Microsoft Entra テナント内[のすべてのトレース可能な](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities)アクティビティ (ハード削除アクティビティを含む) を収集します。 [削除](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions) と [構成変更](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-misconfigurations) の監査ログ イベントは、復旧シナリオに関連します。
+- **Microsoft Entra の監査ログ**。 組み込みの回復ツールで回復できない場合でも、Microsoft Entra テナント内[のすべてのトレース可能な](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities)アクティビティ (ハード削除アクティビティを含む) を収集します。 [削除](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions) と [構成変更](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-misconfigurations) の監査ログ イベントは、復旧シナリオに関連します。
 - **その他のバックアップと回復のソリューション**。 特に長いドウェルまたは遅延検出のシナリオで、何がいつ変更されたかを特定するのに役立つ、Microsoft以外のバックアップおよび回復ソリューションを評価します。 次のセクションでは、Microsoft以外のソリューションのユース ケースについて説明します。
 
 Note
@@ -3767,19 +3665,31 @@ Note
 
 Microsoft Entraバックアップと回復では、[定義されたテナント オブジェクトの種類のセットと、それらのオブジェクトで選択されたプロパティの](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)復旧がサポートされます。 Microsoft Entra Backup and Recovery の対象外である [ユーザー認証方法の回復](https://learn.microsoft.com/ja-jp/entra/backup/recover-user-secrets) および [アプリケーション シークレットの回復](https://learn.microsoft.com/ja-jp/entra/backup/recover-applications) については、ガイダンスに従ってください。
 
+#### 復旧アクションに優先順位を付ける
+
+Microsoft Entraバックアップと回復では、元のオブジェクト ID が保持されるため、サポートされている論理的に削除されたオブジェクトを復元するための特定の順序は必要ありません。 サポートされている静的グループ メンバーシップ リンクは、両方のオブジェクトが復元された場合に、ユーザーをそのグループの前または後に復元した場合に関係なく回復されます。 次のシーケンスは、技術的な復元順序の要件ではなく、推奨されるビジネスの優先順位を反映しています。
+
+1. 業務上重要なアプリケーションに優先順位を付けます。 アプリケーションとそれに関連するサービス プリンシパルの両方を復旧スコープに含めます。
+2. 重要なユーザー アカウントを早期に回復します。 特権管理者、経営幹部アカウント、および組織が重要と識別するその他のアカウントに優先順位を付けます。
+3. 次に、条件付きアクセス ポリシーと名前付き場所を回復します。 これらはアクセス制御を定義し、ポリシー数が比較的少ないため、回復をすばやく完了できます。
+4. 次に、グループを回復します。 グループは、アプリケーションとリソースへのアクセスも決定します。
+5. 残りのユーザー アカウントを最後に復元します。 これにより、ユーザーがサインインするときに必要なアクセス構成が確実に設定されます。 復元されたユーザーが目的のアクセス権を持っていることを検証します。
+
+サポートされているオブジェクトの場合、[バックアップ ジョブと復旧ジョブMicrosoft Entra](https://learn.microsoft.com/ja-jp/entra/backup/recover-objects)、必要に応じて、選択したオブジェクトの種類または特定のオブジェクト ID にスコープを設定します。
+
 #### ソフト削除からの復旧
 
 いくつかのコア オブジェクトの種類の場合、Microsoft Entraは、オブジェクトが完全なプロパティ、メンバーシップ、および構成を保持する 30 日間の論理的な削除セーフティ ネットを提供します。
 
 - **サポートされているオブジェクト**。 [Microsoft Entra IDの削除からの復旧](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions#properties-maintained-with-soft-delete)では、論理的な削除をサポートするオブジェクトについて説明します。
 - **復元の忠実性**。 ごみ箱からオブジェクトを復元すると、Microsoftはグループ メンバーシップ、ロールの割り当て、サービス プリンシパル リンクを保持するため、手動による再リンクが減ります。
-- **操作パス**。 ソフト削除されたオブジェクトは、Microsoft Entra Backup and Recovery、Microsoft Entra 管理センターの[削除されたオブジェクト ページ](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions)、[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/directory)、または[Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/restore-mgdirectorydeleteditem)を使用して復元できます。
+- **操作パス**。 論理的に削除されたオブジェクトは[、Microsoft Entraバックアップと回復、Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/backup/soft-deletion)、[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/directory)、またはMicrosoft Graph PowerShell SDKの[削除されたオブジェクト ページ](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions)[を使用](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/restore-mgdirectorydeleteditem)して復元できます。
 
 #### 構成ミスからのリカバリ
 
 削除とは異なり、構成の誤り (不適切な範囲の条件付きアクセス ポリシーやフェデレーション設定の変更など) は、オブジェクトをごみ箱に移動しません。 代わりに、何が変更されたかを特定し、現在の状態を既知の適切な構成と比較し、影響を受ける設定を意図的にロールバックまたは再構築します。
 
-- **構成変更の回復**。 前回のバックアップ以降の構成の変更 (属性の編集、リンクの編集) から重要なディレクトリ オブジェクトに回復できます。 Microsoft Entra のバックアップ ジョブと復旧ジョブを使用して、サポートされているオブジェクトを以前の時点に復元します。 このオプションを使用すると、意図しない変更が発生したときに手動で再構成する必要が減ります。
+- **構成変更の回復**。 前回のバックアップ以降の構成の変更 (属性の編集、リンクの編集) から重要なディレクトリ オブジェクトに回復できます。 [Microsoft Entra のバックアップおよび復旧ジョブ](https://learn.microsoft.com/ja-jp/entra/backup/recover-objects)を使用して、サポートされているオブジェクトを以前の時点に復元します。 このオプションを使用すると、意図しない変更が発生したときに手動で再構成する必要が減ります。
 - **スクリプト化された修復と再デプロイ**。 構成をバージョン管理された成果物 (GitHub や Azure DevOps の JSON ファイルなど) として格納する場合は、スクリプト化されたワークフローまたはコードとしてのインフラストラクチャワークフローを使用して、最新の既知の適切なバージョンを再デプロイして復旧します。 条件付きアクセス ポリシー、認証方法の構成、テナント間アクセス設定などの複雑なオブジェクト構成を効率的に回復するには、このオプションを使用します。
 - **対象を絞った手動ロールバックまたは再構築**。 小規模な復旧の場合は、Microsoft Entra 管理センター、Microsoft Graph、または自動化スクリプトを使用して、個々の設定を手動で元に戻すか、以前の構成を再適用できます。
 
@@ -3790,7 +3700,7 @@ Microsoft Entraバックアップと回復では、[定義されたテナント 
 ハード削除により、Microsoft Entraから完全に削除されます。 ハード削除後は、オブジェクトを復元したり、削除を取り消したりすることはできません。 回復するには、削除する前にキャプチャした既知の適切な構成からオブジェクトを再作成します。 ハード削除の再作成オプションには、次のものがあります。
 
 - **文書化されたベースラインを使用して手動で再作成します**。 削除前にキャプチャした構成スナップショットまたはエクスポートされた定義を使用して、削除されたオブジェクトを再作成できます。 新しく作成されたオブジェクトは、アクセスの再割り当てなど、さらに修復が必要になる可能性がある新しいオブジェクト ID を受け取ります。
-- **構成スナップショットとエクスポートを使用してプログラムで再作成します**。 TCM スナップショットまたはMicrosoft Graphエクスポートを使用して構成データをキャプチャした後、スクリプトまたは自動化されたワークフローを使用してディレクトリ オブジェクトを再作成できます。
+- **構成スナップショットとエクスポートを使用したプログラムによる再作成** TCM スナップショットまたはMicrosoft Graphエクスポートを使用して構成データをキャプチャした後、スクリプトまたは自動化されたワークフローを使用してディレクトリ オブジェクトを再作成できます。
 - **依存する構成を再リンクします**。 オブジェクト識別子は再作成後に変更されるため、元のオブジェクト ID を参照していた依存関係を再確立します。 たとえば、ハード削除されたグループを再作成するには、グループ メンバーの再割り当てが必要です。 その後、以前に元のオブジェクトを対象とした条件付きアクセス ポリシー、アプリケーションの割り当て、ロールの割り当て、またはアクセス パッケージにグループを再リンクします。
 
 #### パートナー主導のバックアップと回復ソリューション
@@ -3807,13 +3717,7 @@ Microsoft以外のソリューションでは、組み込みのMicrosoft Entra�
 
 ### 主要な障害シナリオと回復オプション
 
-次の大まかな手順を使用して、主要な障害シナリオから復旧します。 この記事の「テナント スコープの復旧の準備 」セクションを参照してください。 テナント単位の復旧シナリオの場合:
-
-1. 適切な [インシデント対応プロセス](https://learn.microsoft.com/ja-jp/security/operations/incident-response-overview)に従います。
-2. アカウントを復元します。
-3. アプリケーションとその他のディレクトリ オブジェクトを回復します。
-4. CA ポリシーを再度有効にします。
-5. BCDR プランの一部として、既知の適切な状態を使用してセキュリティ設定を再構築します。
+適切な [インシデント対応プロセス](https://learn.microsoft.com/ja-jp/security/operations/incident-response-overview) に従い、テスト済みの復旧計画を使用します。 計画 ガイダンスについては、「テナントスコープの復旧の準備 」を参照してください。 管理アクセスを確立したら、ビジネスへの影響と依存関係に基づいて 復旧アクションに優先順位 を付けます。 BCDR プランの一部として、既知の適切な状態を使用してセキュリティ設定を再構築します。
 
 #### 顧客Microsoft Entra IDテナントの破損またはデータ損失から復旧する
 
@@ -3821,7 +3725,7 @@ Microsoft以外のソリューションでは、組み込みのMicrosoft Entra�
 
 Microsoft Entra の復旧機能、構成ベースライン、運用ランブックを使用することで、このシナリオから復旧できます。
 
-インシデント対応中に、復旧を必要とするインシデントの範囲と影響を特定します。 バックアップと回復の相違レポートMicrosoft Entra、Microsoft Graph API を使用した構成エクスポート、監査ログのMicrosoft Entra、一部のMicrosoft以外のソリューションは、回復オプションの選択に役立ちます。
+インシデント対応中に、復旧を必要とするインシデントの範囲と影響を特定します。 [Microsoft Entra Backup and Recovery の差分レポート](https://learn.microsoft.com/ja-jp/entra/backup/create-review-difference-reports)、Microsoft Graph API を使用した構成のエクスポート、Microsoft Entra の監査ログ、一部の Microsoft 以外のソリューションは、回復オプションの選択に役立ちます。
 
 回復が必要なオブジェクトと設定を特定したら、変更の性質と影響を受けるオブジェクトの状態に基づいて回復アクションを選択します。
 
@@ -3865,6 +3769,40 @@ Microsoftは、重大な障害が発生した場合でも、大規模な停止�
 
 より広範な環境でインシデントが発生したときに最も機密性の高いシステムを保護するには、重要なワークロードを専用テナントに分離します。 専用テナントでは、より厳密なセキュリティ制御とガバナンスが適用されるため、組織は、最適なセキュリティ体制であっても、重要な資産をプライマリ テナントの爆発半径に公開する残りのリスクを受け入れる必要はありません。
 
+### テナントの復旧に関してよく寄せられる質問
+
+これらの回答を使用して、復旧アプローチを選択し、テナントの正常であることが確認された状態を復元する責任を明確にします。
+
+#### Microsoft Entra IDを別のテナントに回復できますか?
+
+[Microsoft Entraバックアップと回復](https://learn.microsoft.com/ja-jp/entra/backup/overview)では、Microsoft Entra IDを別のテナントに復元することはできません。 Microsoft Entra IDには、オンプレミスの Active Directoryとは異なる復旧モデルがあり、テナント ID とオブジェクト ID に依存しています。 ターゲット テナントには異なるテナント ID があり、そこで再作成されたオブジェクトには新しいオブジェクト ID があります。 元の識別子を参照するサービス、アクセス許可、リレーションシップを再構成する必要があります。 すべての依存関係を再作成することは実用的ではない可能性があり、ユーザーがリソースにアクセスできなくなる可能性があります。
+
+元のテナント内で復旧します。 ロックアウトされている場合は、 テナント ロックアウト復旧のガイダンス に従って、既存のテナントへのアクセスを回復します。
+
+#### どのような場合に Microsoft Entra Backup and Recovery で回復を実行する必要がありますか。
+
+影響[を](https://learn.microsoft.com/ja-jp/entra/backup/overview)受けるオブジェクト、プロパティ、および回復シナリオがサービスによってサポートされ、適切なバックアップがそのリテンション期間内で使用できる場合は常に、Microsoft Entraバックアップと復旧を使用します。 これは、偶発的または悪意のある変更の後に、サポートされているMicrosoft Entra リソースを既知の正常な状態に復元するための主要な回復メカニズムである必要があります。 [回復を開始する前に、サポートされているオブジェクト、回復可能なプロパティ、および制限事項を確認します。](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)
+
+#### テナント ガバナンスの再デプロイを通じて復旧を実行する必要があるのはいつですか？
+
+[Microsoft Entraテナント ガバナンス構成のデプロイ](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-deployments)を使用して、管理する構成を再デプロイできます。また、サポートされているディレクトリ ロール定義など、Microsoft Entraバックアップと復旧ではまだサポートされていない構成を再デプロイできます。 ただし、テナント ガバナンスは構成管理機能であり、復旧ソリューションではありません。 サポートされている復旧シナリオでは、Microsoft Entra Backup and Recovery を置き換えるべきではありません。
+
+#### コードとしてのインフラストラクチャを状態の信頼できる情報源と見なすべきなのはいつですか?
+
+そのシステムを使用して構成を意図的に定義、バージョン管理、検証、および一貫して管理している場合は、インフラストラクチャをコードとして信頼できるものとして扱うことができます。 これは、Microsoft Entra Backup and Recovery でまだカバーされていないリソースに特に関連します。 宣言された状態が完了し、最新であり、必要な構成を復元するのに十分であることを確認します。
+
+#### 直接 Microsoft Graph による修復はいつ使用すべきですか。
+
+影響を受けるリソース、プロパティ、復旧シナリオが Microsoft Entra Backup and Recovery でサポートされておらず、確立された構成管理またはコードとしてのインフラストラクチャ プロセスを通じて復元できない場合は、直接Microsoft Graph呼び出しなどの独自のスクリプトまたは自動化を使用します。 組織が所有する適切な検証、アクセス許可、安全策を備えた、テスト済みの運用 runbook を通じて、この修復を管理します。 このガイダンスは、カスタム修復に関します。Microsoft Graphでは、[サポートされているソフト削除の復元 API も提供されます](https://learn.microsoft.com/ja-jp/entra/architecture/recover-from-deletions)。
+
+#### 顧客が所有し、運用 Runbook に依存している領域はどれですか?
+
+Microsoft Entra Backup and Recovery でまだサポートされていないリソースや構成を含め、お客様の特定のテナントの正常性と回復可能性については、引き続きお客様が責任を負います。 重要なテナント情報を特定し、テナント ガバナンス、コードとしてのインフラストラクチャ、Microsoft Graphなどの機能を使用して既知の良好な状態をキャプチャする方法を決定し、復元するためのテスト済み手順を維持します。 Microsoftは、サービスの正常性と、該当する[可用性サービス レベル アグリーメント (SLA)](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-sla-performance) を満たす責任を負います。
+
+#### 複数の機能が重複している場合、どの機能を基準とすべきものとして扱う必要がありますか?
+
+[Microsoft Entraのバックアップと回復でサポートされるオブジェクト、プロパティ、および回復のシナリオ](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)では、適切な保持バックアップが使用可能な場合は、それをプライマリ復旧メカニズムとして使用します。 これにより、目的の構成に対してどのシステムが権限を持つのかは変わりません。 サポートされていない復旧シナリオの場合は、検証済みのInfrastructure as Code (IaC) リポジトリやテナント ガバナンス構成など、適切に管理された単一の信頼できる唯一の正本情報源を指定します。 その決定を復旧ランブックに記録します。
+
 ### まとめ
 
 Microsoft Entraは、サービス レイヤーでの冗長性、分離、自動化された軽減策を備えたクラウド ネイティブのサービス レベルの回復性を通じて高可用性を提供します。 組織とMicrosoftがテナント レベルの回復性に対する責任を共有していることを認識しながら、これらの機能を ID の可用性の基礎として扱います。 誤った削除、構成の誤り、悪意のある変更を行うには、回復の準備を積極的に行う必要があります。
@@ -3888,8 +3826,6 @@ Microsoft Entraは、サービス レイヤーでの冗長性、分離、自動�
 ## 開発する認証と認可のアプリケーションの回復性を向上させる - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-app-development-overview
-- Service: entra / architecture
-- Article date: 2023-03-02
 - Summary: Microsoft Entra ID と Microsoft ID プラットフォームを使用したアプリケーションの開発に関する回復性ガイダンス
 
 [Microsoft ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-overview)は、ユーザーと顧客が自分の Microsoft ID またはソーシャル アカウントを使用してサインインできるアプリケーションを構築するのに役立ちます。 Microsoft ID プラットフォームでは、トークンベースの認証と承認フローを使用してアプリケーションと通信します。 クライアント アプリケーションは、ID プロバイダー (IdP)、Microsoft Entra、Azure AD B2C からトークンを取得して、ユーザーを認証し、保護された API を呼び出すアプリケーションを承認します。 サービスはトークンを検証します。 詳細については、「 [セキュリティ トークン](https://learn.microsoft.com/ja-jp/entra/identity-platform/security-tokens)」を参照してください。
@@ -3912,8 +3848,6 @@ Microsoft Entraは、サービス レイヤーでの冗長性、分離、自動�
 ## Microsoft Entra ID を使って外部ユーザー認証の回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-b2b-authentication
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: IT 管理者とアーキテクトが外部ユーザーに対する回復力のある認証を構築するためのガイド
 
 [Microsoft Entra B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) (Microsoft Entra B2B) は、他の組織や個人との共同作業を可能にする[外部 ID](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure) の機能です。 これにより、資格情報を管理することなく、ゲスト ユーザーを Microsoft Entra テナントに安全にオンボードすることができます。 外部ユーザーは、外部 ID プロバイダー (IdP) から ID と資格情報を取得するため、新しい資格情報を覚える必要がありません。
@@ -3954,8 +3888,6 @@ Microsoft Entra B2B には、任意の [Microsoft Entra ID](https://learn.micros
 ## Azure AD B2C を使用して、顧客の ID とアクセスの管理で回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-b2c
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: Azure AD B2C を使用して顧客の ID とアクセスの管理 (CIAM) で回復性を強化する方法について説明します。
 
 Von Bedeutung
@@ -3991,8 +3923,6 @@ Von Bedeutung
 ## Azure AD B2C を使用した開発者ベスト プラクティスによるレジリエンス向上 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-b2c-developer-best-practices
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: Azure AD B2C を使用した顧客 ID およびアクセス管理での開発者のベスト プラクティスによる回復性
 
 Von Bedeutung
@@ -4095,8 +4025,6 @@ Azure AD B2C では、アプリケーション、API、ポリシー、および�
 ## 開発するクライアント アプリケーションで認証と認可の回復性を向上させる - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-client-app
-- Service: entra / architecture
-- Article date: 2023-03-02
 - Summary: Microsoft ID プラットフォームを使用してクライアント アプリケーションで認証と認可の回復性を向上させる方法を学習します
 
 Microsoft ID プラットフォームと Microsoft Entra ID を使用してユーザーのサインインを行い、それらのユーザーに代わってアクションを実行するクライアント アプリケーションで回復性を強化する方法を学習します。
@@ -4309,8 +4237,6 @@ MSAL では、ブローカー認証がサポートされています。 詳細�
 ## 開発するデーモン アプリケーションでの認証と承認の回復性を高める - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-daemon-app
-- Service: entra / architecture
-- Article date: 2023-03-03
 - Summary: Microsoft ID プラットフォームを使用してデーモン アプリケーションの認証と承認の回復性を向上させる方法について説明します
 
 Microsoft ID プラットフォームと Microsoft Entra ID を使用して、デーモン アプリケーションの回復性を高める方法について説明します。 バックグラウンド プロセス、サービス、サーバー間アプリ、およびユーザーなしのアプリケーションに関する情報を検索します。
@@ -4375,8 +4301,6 @@ HTTP 429 および 5xx エラー コードについては、次のセクショ�
 ## フェデレーション アプリケーションが配置されているサイトでの共同配置ユーザー向けの認証の堅牢性を向上させる - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-for-federated-applications-with-colocated-users
-- Service: entra / architecture
-- Article date: 2025-02-19
 - Summary: 依存パーティセキュリティトークンサービスのIDプロバイダーを変更するためのオーケストレーションを伴うアプリケーション展開のレジリエンスガイダンス
 
 ID およびアクセス管理アーキテクチャの [回復性のために構築](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-overview) する多くの組織が対応する必要があるシナリオの 1 つは、一時的なサイトの切断中のアプリケーション アクセスの継続性です。 組織には、アプリケーションを展開する 1 つ以上の物理サイトがある場合があります。 一部のユーザーは、これらのサイトに併置され、ローカル アプリケーションにアクセスできる必要があります。 たとえば、工場や店舗の従業員は、そのサイトで運用を管理する社内開発のビジネス アプリケーションにサインインできる必要がある場合があります。
@@ -4618,8 +4542,6 @@ Microsoft Entra と証明書利用者 STS でアプリケーションを構成�
 ## Microsoft Entra ID で資格情報管理を使用して回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-credentials
-- Service: entra / architecture
-- Article date: 2026-04-03
 - Summary: 回復性がある資格情報戦略の構築に関する、アーキテクトおよび IT 管理者向けのガイド。
 
 トークン要求で Microsoft Entra ID に資格情報が提示された場合、検証に使用できなければならない複数の依存関係があるはずです。 1 つ目の認証要素は、Microsoft Entra 認証 (および場合によってはオンプレミス インフラストラクチャなどの外部 (Entra ID 以外の) 依存関係) に依存しています。 ハイブリッド認証アーキテクチャの詳細については、「[ハイブリッド インフラストラクチャでの回復性の強化](https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-hybrid)」に関する記事を参照してください。
@@ -4679,8 +4601,6 @@ Microsoft Entra と証明書利用者 STS でアプリケーションを構成�
 ## Microsoft Entra IDで回復性の高いハイブリッド認証を構築する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-hybrid
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: 回復性があるハイブリッド インフラストラクチャの構築に関する、アーキテクトおよび IT 管理者向けのガイド。
 
 ハイブリッド インフラストラクチャには、クラウドとオンプレミスの両方のコンポーネントが含まれています。 ハイブリッド認証を使用すると、ユーザーはオンプレミスから発信された ID を使用してクラウドベースのリソースにアクセスしたり、クラウドベースの ID を使用してオンプレミスのリソースにアクセスしたりできます。
@@ -4774,8 +4694,6 @@ PHS を使用できないという要件がある場合は、パススルー認�
 ## Microsoft Entra ID の IAM インフラストラクチャで回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-in-infrastructure
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: 設計担当者と IT 管理者のための、IAM インフラストラクチャ障害に対する回復性の構築ガイド。
 
 Microsoft Entra ID は、組織のリソースに対する認証や認可などの重要なサービスを提供する、グローバル クラウドの ID およびアクセス管理システムです。 この記事では、Microsoft Entra ID に依存するリソースの認証または認可サービスが中断されるリスクを理解し、封じ込め、軽減するためのガイダンスを提供します。
@@ -4813,8 +4731,6 @@ Microsoft Entra ID のようなトークンベースの認証システムでは�
 ## アプリケーション プロキシを使用したアプリケーション アクセスで回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-on-premises-access
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: オンプレミスのアプリケーションへの回復性のあるアクセスのためにアプリケーション プロキシを使用することに関するアーキテクトと IT 管理者向けのガイド
 
 アプリケーション プロキシとは、ユーザーがリモート クライアントからオンプレミス Web アプリケーションにアクセスできるようにする Microsoft Entra ID の機能です。 アプリケーション プロキシには、クラウド内のアプリケーション プロキシ サービスと、オンプレミス サーバーで実行されるプライベート ネットワーク コネクタが含まれます。
@@ -4843,8 +4759,6 @@ Microsoft Entra アプリケーション プロキシを使用したリモート
 ## Microsoft Entra ID を使用したアイデンティティおよびアクセス管理のレジリエンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-overview
-- Service: entra / architecture
-- Article date: 2022-08-26
 - Summary: ID およびアクセス管理の回復性を強化する方法について説明します。 回復性は、システム コンポーネントの中断に耐えて最小限の労力で復旧するのに役立ちます。
 
 ID 管理とアクセス管理 (IAM) は、プロセス、ポリシー、テクノロジのフレームワークです。 IAM によって、ID とそれらがアクセスするものの管理が容易になります。 これには、システム内のユーザーおよびその他のアカウントの認証と認可をサポートする多くのコンポーネントが含まれます。
@@ -4882,8 +4796,6 @@ IAM ソリューションの回復性を計画するときは、次の要素を�
 ## Microsoft Entra ID で継続的アクセス評価を使用して回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-with-continuous-access-evaluation
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: アーキテクトと IT 管理者を対象とした CAE の使用に関するガイド
 
 [継続的アクセス評価](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation) (CAE) を使用すると、Microsoft Entra アプリケーションで重要なイベントをサブスクライブし、それらのイベントを評価して適用することができます。 CAE には次のイベントの評価が含まれます。
@@ -4920,8 +4832,6 @@ Microsoft は業界と連携して、サードパーティのアプリケーシ�
 ## Microsoft Entra ID でデバイスの状態を使用して回復性を強化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-with-device-states
-- Service: entra / architecture
-- Article date: 2022-11-16
 - Summary: アーキテクトと IT 管理者を対象とした、デバイスの状態を使用して回復性を強化するためのガイド
 
 管理者は、Microsoft Entra ID で[デバイスの状態](https://learn.microsoft.com/ja-jp/entra/identity/devices/overview)を有効にすることで、デバイスの状態に基づいてアプリケーションへのアクセスを制御する[条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)を作成できます。 デバイスの状態を有効にすると、リソース アクセスの強力な認証要件が満たされ、多要素認証要求が削減され、回復性が向上します。
@@ -4951,8 +4861,6 @@ PRT がアプリケーションへのアクセスを要求すると、デバイ�
 ## Azure AD B2C を使用した監視と分析による回復性 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilience-with-monitoring-alerting
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: Azure AD B2C を使用した監視と分析による回復性
 
 Von Bedeutung
@@ -4998,8 +4906,6 @@ Von Bedeutung
 ## Azure AD B2C を使用した回復性のあるエンドユーザー エクスペリエンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilient-end-user-experience
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: Azure AD B2C を使用してエンドユーザー エクスペリエンスで回復性を強化する方法を学びます
 
 Von Bedeutung
@@ -5077,8 +4983,6 @@ Azure AD B2C サービスには、電話ベースの MFA プロバイダーが�
 ## Azure AD B2C を使用した外部プロセスとの回復性のあるインターフェイス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/resilient-external-processes
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: 外部プロセスとの、回復性があるインターフェイスを構築する方法について説明します。
 
 Von Bedeutung
@@ -5134,8 +5038,6 @@ API ごとに何度も呼び出すのではなく、適切なトークンを取�
 ## クラウドへの道 - 従来のオンプレミス Active Directory サービスへの依存関係を減らすためのケース スタディ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-ad-minimization
-- Service: entra / architecture
-- Article date: 2026-01-04
 - Summary: 従来のオンプレミス Active Directory サービスへの依存関係を減らすためのケース スタディについて説明します。
 
 Active Directory の最小化とは、ID とデバイスの管理をクラウドベースのプラットフォームに移行することで、従来のオンプレミス Active Directory サービスへの依存関係を戦略的に削減することを指します。 この記事では、企業がセキュリティと運用効率を維持しながら Active Directory 最小化戦略を正常に実装した方法を示す、実際のケース スタディを示します。
@@ -5197,8 +5099,6 @@ Active Directory の最小化には、次の利点があります。
 ## クラウドへの道 - ID とアクセス管理を Active Directory から Microsoft Entra ID に移行するためのフットプリントを確立する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-establish
-- Service: entra / architecture
-- Article date: 2023-07-27
 - Summary: Active Directory から Microsoft Entra ID への IAM の移行を計画する一環として、Microsoft Entra フットプリントを確立します。
 
 ID とアクセス管理 (IAM) を Active Directory から Microsoft Entra ID に移行する前に、Microsoft Entra ID を設定する必要があります。
@@ -5238,8 +5138,6 @@ Important
 ## クラウドへの道 - ID とアクセス管理を Active Directory Domain Services (AD DS) から Microsoft Entra ID に移行する場合に、クラウド優先のアプローチを実装する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-implement
-- Service: entra / architecture
-- Article date: 2025-07-30
 - Summary: Active Directory Domain Services (AD DS) から Microsoft Entra ID への IAM の移行を計画する一環として、クラウド優先のアプローチを実装します。
 
 これは主に、Active Directory Domain Services (AD DS) に新しい依存関係を追加し、IT ソリューションの新しい需要に対してクラウド優先のアプローチを実装して、可能な限り停止または制限するプロセスとポリシー主導のフェーズです。
@@ -5330,8 +5228,6 @@ Active Directory へのアプリケーションの依存関係がないユーザ
 ## クラウドへの移行 - ID およびアクセス管理の AD から Microsoft Entra ID への移行の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-introduction
-- Service: entra / architecture
-- Article date: 2023-07-27
 - Summary: Active Directory から Microsoft Entra ID への IAM の移行を計画する方法について説明します。
 
 組織は、オンプレミスの Active Directoryへの依存を減らし、Microsoft Entra IDでクラウドネイティブ機能を採用することで、ID、アクセス、およびデバイス管理をますます最新化しています。 目標が Active Directory の完全な廃止であっても、より小規模で安全性の高いオンプレミス環境への移行であっても、このガイダンスはその変革の計画と実行に役立ちます。
@@ -5364,8 +5260,6 @@ Active DirectoryからMicrosoft Entra IDへの移行は、5 つの段階を経�
 ## クラウドへの道 - ID とアクセス管理を Active Directory Domain Services (AD DS) から Microsoft Entra 移行ワークストリームに移動する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-migrate
-- Service: entra / architecture
-- Article date: 2025-07-30
 - Summary: Active Directory Domain Services (AD DS) から Microsoft Entra ID への IAM の移行ワークストリームを計画する方法について説明します。
 
 Active Directory Domain Services (AD DS) フットプリントの増加の停止に向けて組織を調整したら、既存のオンプレミス ワークロードを Microsoft Entra ID に移行することに集中できます。 この記事ではさまざまな移行ワークストリームについて説明します。 この記事のワークストリームは、ユーザーの優先順位とリソースに基づいて実行できます。
@@ -5642,8 +5536,6 @@ Microsoft Entra Domain Services を使用すると、Microsoft Entra アプリ�
 ## クラウドへの移行 - ID およびアクセス管理を Active Directory から Microsoft Entra ID に移行する場合にクラウドへの変革の体制を決定する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-posture
-- Service: entra / architecture
-- Article date: 2023-07-27
 - Summary: IAM を Active Directory から Microsoft Entra ID に移行する計画を立てるときに、クラウドへの変革の体制を決定します。
 
 Active Directory、Microsoft Entra ID、およびその他の Microsoft ツールは、ID およびアクセス管理 (IAM) の中核です。 たとえば、Active Directory Domain Services (AD DS) と Microsoft Configuration Manager では、Active Directory でのデバイス管理を提供します。 Microsoft Entra ID では、Intune は同じ機能を提供します。
@@ -5795,8 +5687,6 @@ IT 環境で Microsoft の製品とサービスを使用している企業のほ
 ## Microsoft Entra ID でセキュリティ保護するためのベスト プラクティス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-best-practices
-- Service: entra / architecture
-- Article date: 2025-05-21
 - Summary: Microsoft Entra ID 内の分離された環境をセキュリティで保護するために従うことが推奨されるベスト プラクティス。
 
 すべての分離構成に関する設計上の考慮事項を次に示します。 このコンテンツの全体を通して、多くのリンクがあります。 ここでは内容を複製するのではなく、コンテンツにリンクするようにしているため、常に最新の情報にアクセスできます。
@@ -6176,8 +6066,6 @@ Azure Lighthouse を使用してテナント間の管理を有効にしている
 ## Microsoft Entra B2B コラボレーションのデプロイを計画する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-external-access-resources
-- Service: entra / architecture
-- Article date: 2023-04-28
 - Summary: 内部リソースへの外部アクセスをセキュリティで保護し、管理するためのアーキテクトと IT 管理者向けのガイド
 
 外部パートナーとの安全なコラボレーションにより、予想される期間にわたって、内部リソースへの適切なアクセス権を保証します。 セキュリティ リスクを軽減し、コンプライアンス目標を達成し、正確なアクセス権を保証するためのガバナンス プラクティスについて説明します。
@@ -6226,8 +6114,6 @@ Microsoft Entra B2B は、Microsoft Entra ID、および Microsoft 365 サービ
 ## Microsoft Entra ID を使用したセキュリティ保護の基礎 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-fundamentals
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: Microsoft Entra ID でのテナントのセキュリティ保護の基礎。
 
 Microsoft Entra ID は、Azure リソースと信頼アプリケーションの ID とアクセスの境界を提供します。 ほとんどの環境分離要件は、シングル Microsoft Entra テナントでの委任された管理で満たすことができます。 この構成により、システムの管理オーバーヘッドが軽減されます。 ただし、リソースと ID の完全な分離などの特定のケースでは、マルチ テナントが必要です。
@@ -6267,7 +6153,7 @@ Microsoft Entra ID は、Azure リソースと信頼アプリケーションの 
 
 **人間に与えられる ID** は、通常、組織内のユーザーを表すユーザー オブジェクトです。 これらの ID は、Microsoft Entra ID で直接作成され管理されるか、特定の組織のオンプレミスの Active Directory から Microsoft Entra ID に同期されます。 これらの種類の ID は **ローカル ID** と呼ばれます。 [Microsoft Entra B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)を使用して、パートナー組織またはソーシャル ID プロバイダーから招待されたユーザー オブジェクトもある可能性があります。 このコンテンツでは、これらの種類の ID を**外部 ID** と呼びます。
 
-**人間以外に与えられる ID **には、人間に関連付けられていないすべての ID が含まれます。 この種類の ID は、実行に ID を必要とするアプリケーションなどのオブジェクトです。 このコンテンツでは、この種類の ID を**ワークロード ID** と呼びます。 この種類の ID は、[アプリケーション オブジェクトやサービス プリンシパル](https://learn.microsoft.com/ja-jp/partner-center/marketplace/manage-aad-apps)など、さまざまな用語を使用して表現されます。
+**人間以外に与えられる ID** には、人間に関連付けられていないすべての ID が含まれます。 この種類の ID は、実行に ID を必要とするアプリケーションなどのオブジェクトです。 このコンテンツでは、この種類の ID を**ワークロード ID** と呼びます。 この種類の ID は、[アプリケーション オブジェクトやサービス プリンシパル](https://learn.microsoft.com/ja-jp/partner-center/marketplace/manage-aad-apps)など、さまざまな用語を使用して表現されます。
 
 - **アプリケーション オブジェクト**。 Microsoft Entra アプリケーションは、それ自身のアプリケーション オブジェクトで定義されます。 オブジェクトはアプリケーションが登録された Microsoft Entra テナントに存在します。 テナントは、アプリケーションの "ホーム" テナントと呼ばれます。
 
@@ -6374,8 +6260,6 @@ Microsoft Entra ID では、Microsoft Entra ID 内で実行されているアク
 ## Microsoft Entra を使用して生成 AI をセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-generative-ai
-- Service: entra / architecture
-- Article date: 2025-06-20
 - Summary: Microsoft Entra を使用して、Generative AI (Gen AI) がもたらす特定のセキュリティ上の課題を軽減し、組織のセキュリティを確保する方法について説明します。
 
 デジタル環境が急速に進化するにつれて、さまざまな業界で、イノベーションを促進し、生産性を向上するために [生成人工知能](https://learn.microsoft.com/ja-jp/ai/playbook/technology-guidance/generative-ai/) (Gen AI) を採用する企業が増えています。 最近の[調査](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/security-for-ai-how-to-secure-and-govern-ai-usage/ba-p/4082269)によると、企業の 93% が AI 戦略を実装中または開発中であることが示されています。 リスクリーダーのほぼ同割合が、関連するリスクに対処するための準備が不十分、またはある程度しかできていないと感じていると報告しています。 Gen AI を業務に統合する際には、重大なセキュリティとガバナンスのリスクを軽減する必要があります。
@@ -6507,8 +6391,6 @@ Microsoft Entra アクセス レビューを使用すると、外部 ID がテ�
 ## 委任された管理と分離された環境の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-introduction
-- Service: entra / architecture
-- Article date: 2024-10-08
 - Summary: Microsoft Entra ID での委任された管理と分離された環境の概要。
 
 Microsoft Entra のシングルテナント アーキテクチャは、委任された管理の機能を備えており、多くの場合、環境を分離するのに十分です。 組織では、単一のテナントでは不可能なレベルの分離が必要になる場合があります。
@@ -6700,8 +6582,6 @@ Microsoft Entra テナントとそのリソース間の相互依存関係を考�
 ## Microsoft Entra ID でセキュリティ保護するための複数のテナントでのリソースの分離 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-multiple-tenants
-- Service: entra / architecture
-- Article date: 2022-07-05
 - Summary: Microsoft Entra ID の複数のテナントを使用したリソース分離の概要。
 
 1 つのテナント境界内で管理を委任してもニーズを満たさない、特定のシナリオがあります。 このセクションでは、マルチテナント アーキテクチャの作成が必要になる場合がある要件について説明します。 組織の中には、2 つ以上の Microsoft Entra テナントを使用しているマルチテナントの組織もあります。 この場合、テナント間で独自のコラボレーションを行ったり、独自の管理要件を設定したりすることが必要な場合があります。 マルチテナント アーキテクチャでは、管理のオーバーヘッドと複雑さが増すため、注意して使用する必要があります。 シングル テナントでニーズを満たすことができる場合は、そのアーキテクチャを使用することをお勧めします。 詳しくは、「[マルチテナント ユーザー管理](https://learn.microsoft.com/ja-jp/entra/architecture/multi-tenant-user-management-introduction)」をご覧ください。

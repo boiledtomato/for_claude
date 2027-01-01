@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / ID ガバナンス (PIM・アクセスレビュー等) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 46
+Pages in this file: 47
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 46
 ## Microsoft Entra ID ガバナンスのドキュメント - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance
-- Service: entra-id-governance / entitlement-management
-- Article date: 2024-11-25
 - Summary: 重要な資産へのアクセスを保護、監視、監査する方法について説明します。
 
 Microsoft Entra ID ガバナンスは、重要な資産へのアクセスを保護、監視、監査するのに役立ちます。
@@ -124,8 +122,6 @@ Microsoft Entra ID ガバナンスは、重要な資産へのアクセスを保�
 ## アプリケーションへのユーザーアクセスレビューの準備をする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-application-preparation
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: 特定のアプリケーションのアクセス レビュー キャンペーンが成功するように計画するには、Microsoft Entra ID でそのアプリケーションのアクセスをモデル化する方法を理解することから始めます。
 
 [Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview) を使用すると、セキュリティと従業員の生産性に対する組織のニーズと、適切なプロセスと可視性のバランスを取ることができます。 適切なリソースに対する適切なアクセス権を適切なユーザーに付与できるようになります。
@@ -263,8 +259,6 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 ## ダウンロード可能なアクセス レビュー履歴レポートの作成と管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-downloadable-review-history
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra アクセス レビューを使って、組織内のアクセス レビューのレビュー履歴をダウンロードできます。
 
 アクセス レビューを使ってダウンロード可能なレビュー履歴を作成すると、組織はより多くの分析情報を得られるようになります。 レポートは、レポートが作成された時にレビュー担当者による決定事項を抽出します。 これらのレポートは、特定の時間枠の特定のアクセス レビューを含めるように構築でき、また、さまざまなレビューの種類とレビューの結果を含められるようフィルタリングできます。
@@ -275,7 +269,7 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 
 ### レビュー履歴レポートを作成する方法
 
-**前提条件の役割:** アクセスレビューの表示が許可されたすべてのユーザー
+**前提条件ロール:** アクセス レビューを表示する権限を持つすべてのユーザー
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
 2. **ID ガバナンス**&gt;**アクセス レビュー**&gt;**Review 履歴**を参照します。
@@ -289,6 +283,10 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 ### レビュー履歴レポートをダウンロードする方法
 
 レビュー履歴レポートを作成したら、ダウンロードできます。 作成されたレポートはすべて、CSV 形式で 30 日間ダウンロードできます。
+
+Note
+
+アクセス レビュー データは、ローリング 12 か月間保持されます。 12 か月より前のデータは利用できません。
 
 1. **[ID ガバナンス]** の **[履歴の確認]** を選択します。 作成したレビュー履歴レポートはすべて使用できます。
 2. ダウンロードするレポートを選択します。
@@ -337,8 +335,6 @@ Microsoft Entra ID でさまざまなアプリケーションや IT 要件に対
 ## Microsoft Entra ID ガバナンス を使用し、リソースへのアクセス権がなくなった外部ユーザーを確認し削除する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-external-users
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: アクセス レビューを使用して、パートナー組織のメンバーのアクセスを拡張または削除します。
 
 この記事では、外部 ID を特定して選択できるようにするための機能と方法について説明します。これにより、それらが不要になった場合に Microsoft Entra ID で確認したり、削除したりすることができます。 クラウドを使用すると、内部または外部のユーザーとの共同作業をこれまで以上に簡単に行うことができます。 Office 365 を導入すると、ユーザーがデータ、ドキュメント、または Teams などのデジタル ワークスペースで共同作業を行うため、組織で外部 ID (ゲストを含む) が急増するようになります。 組織は、共同作業を可能にし、セキュリティとガバナンスの要件を満たすために、バランスを取る必要があります。 これらの取り組みの一環として、パートナー組織からの外部ユーザーで、コラボレーションのためにテナントに招待されたユーザーの評価と管理を行い、不要になった際には Microsoft Entra ID から削除することが含まれます。
@@ -410,8 +406,6 @@ Microsoft Entra アクセス レビューを使用するには、有効な Micro
 ## アクセスレビュー よくある質問 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-faqs
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: アクセス レビューに関してよく寄せられる質問。
 
 この記事では、アクセス レビューに関してよく寄せられる質問に対する回答 [を紹介します](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)。 このページは変更頻度が高く、継続的に回答が追加されているため、頻繁に参照してください。
@@ -464,8 +458,6 @@ Microsoft Entra アクセス レビューを使用するには、有効な Micro
 ## アクセス レビューとは - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: アクセス レビューを使用すると、組織のガバナンス、リスク管理、コンプライアンスの取り組みを満たすように、グループ メンバーシップとアプリケーションのアクセスを制御できます。
 
 Microsoft Entra ID のアクセス レビューは Microsoft Entra の一部であり、組織はこれを使用することで、グループ メンバーシップ、エンタープライズ アプリケーションへのアクセス、ロールの割り当てを効率的に管理できます。 ユーザーのアクセスを定期的にレビューし、適切なユーザーのみが継続的なアクセス権を持っていることを確認できます。
@@ -524,8 +516,6 @@ Microsoft Entra ID を使用すると、組織内のユーザーおよび外部�
 ## Microsoft Entra エージェント ID の既定の非アクティブ ポリシー - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/agent-default-inactivity-policy
-- Service: entra-id-governance
-- Article date: 2026-10-13
 - Summary: 非アクティブなエージェント ID を自動的に無効にするように既定のMicrosoft Entra エージェント ID非アクティブ ポリシーを構成する
 
 Microsoftユーザーのエージェント ID のセキュリティと管理性を確保するために、Microsoft Entra エージェント IDはすべてのテナントに既定の非アクティブ ポリシーを提供します。 このポリシーは、非アクティブなエージェント ID を識別し、関連するユーザーに通知した後、新しいアクティビティが検出されない場合は ID の無効化に進みます。 組織では、この既定のポリシーを使用して、ライセンスの状態に関係なく、非アクティブなエージェント ID をクリーンアップできます。
@@ -613,8 +603,6 @@ Important
 ## エージェントの ID とアクセスの管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview
-- Service: entra-id-governance
-- Article date: 2026-11-16
 - Summary: この記事では、エージェント ID の管理について説明します。
 
 Microsoft Entraを使用すると、適切なユーザーが適切なアプリとサービスに適切なタイミングで適切なアクセス権を持っていることを確認できます。 Microsoft Entra ID ガバナンス の機能では、従業員とビジネスゲストの ID とアクセスのライフサイクルを管理できます。 Microsoft エージェント ID プラットフォームを追加することで、同じ方法でエージェントのアクセス権を管理することは、組織の ID のガバナンス ライフサイクルでも同様に重要です。 Microsoft エージェント ID プラットフォームでは、エージェント ID (ID) の概念が導入されています。 エージェント ID は、AI エージェントの一意の識別、認証、および承認機能を提供するMicrosoft Entra ID内のアカウントです。
@@ -715,15 +703,9 @@ Microsoft Entra エージェント ID プラットフォームを使用してい
 ## Entra エージェント IDライフサイクル ポリシー - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-10-06
 - Summary: Microsoft Entra エージェント ID ライフサイクル ポリシーを構成して、エージェント ID のライフサイクル管理を自動化する
 
 AI エージェントの導入が加速し、重要なリソースにアクセスできるエージェント ID の数が増えています。 明確なライフサイクル制御がないと、これらの ID は有用性を超えて保持され、セキュリティ リスクが生じる可能性があります。 エージェント ID が不要になったときにエージェント ID を保持すると、忘れた ID が攻撃者にとって簡単なターゲットになる可能性があるため、セキュリティ インシデントにつながる可能性があります。一方、明確なアカウンタビリティのないエージェント ID は、アクセスを無期限に保持し続ける可能性があります。 組織がより多くの AI エージェントをデプロイするにつれて、これらのリスクが増幅されます。 そのため、セキュリティ管理者と ID 管理者は、監視されていない、非アクティブ、または孤立したエージェント ID を管理する際のエージェントの急増を回避するために、自動化されたライフサイクル管理を必要とします。
-
-Important
-
-エージェント ID ライフサイクル ポリシーはプレビュー段階です。 プレビュー機能は、サービス レベル アグリーメントなしで提供され、運用環境のワークロードには推奨されません。 一部の機能はサポートされていないか、機能が限られている可能性があります。
 
 ### Prerequisites
 
@@ -748,7 +730,7 @@ Important
 ポリシーを作成して、評価する必要があるエージェント ID と、エージェント ID が有効になっているルールを満たしていない場合の動作を定義します。
 
 1. 少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)または[AI 管理者](https://entra.microsoft.com)として[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)にサインインします。
-2. **[ID ガバナンス]**&gt;**[ライフサイクル ワークフロー]**&gt;**[ライフサイクル ポリシー]**&gt;**[エージェント ID (エージェント)]** に移動します。
+2. **ID ガバナンス**&gt;**Lifecycle ワークフロー**&gt;**Lifecycle ポリシー**&gt;**Agent ID** に移動します。
 3. **[新しいポリシー]** を選択します。
 4. 一意のポリシー名と説明を入力してください。
 5. ライフサイクル ポリシーを有効にします。
@@ -866,8 +848,6 @@ Important
 ## ライフサイクル ワークフローにおけるエージェント識別子支援者のタスク - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2025-10-25
 - Summary: この記事では、エージェント ID のスポンサーを含むワークフロー タスクについて説明します。
 
 組織内でライフサイクル ガバナンスとアクセス制御を維持するためには、エージェント ID とそのスポンサーを管理することが重要な側面です。 エージェントアイデンティティスポンサーは、エージェントアイデンティティのライフサイクルとアクセス決定を監督する責任があります。 スポンサー情報を最新の状態に保つことは、効果的なガバナンスとコンプライアンスに役立ちます。 アクセス パッケージやスポンサーの責任を含むエージェント ID ガバナンスの概要については、「 [エージェント ID の管理」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)参照してください。
@@ -914,11 +894,9 @@ Important
 ## Microsoft Entra ID ガバナンス統合 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/apps
-- Service: entra-id-governance
-- Article date: 2025-12-03
 - Summary: このページでは、プロビジョニングとガバナンスの制御を自動化するために使用できる Microsoft Entra ID ガバナンス統合の概要について説明します。
 
-[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare) を使うと、セキュリティや従業員の生産性に対する組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 このページでは、利用可能な数百の Microsoft Entra ID ガバナンス統合の概要について説明します。 これらのアプリケーション連携は、従業員の [ID ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle)を自動化し、組織全体にわたるガバナンス管理を実施するために活用されます。 これらの豊富な統合により、ユーザーに対する[アプリケーションへのアクセス権](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)付与の自動化、アプリケーションへのアクセス権を持つユーザーの[定期的なレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)の実行、多要素認証などの機能によるセキュリティ保護が可能になります。 また、Microsoft Entra ID ガバナンスを拡張して、ここに記載されていないオンプレミスおよびプライベート クラウド アプリケーションなど、追加のアプリケーションに適用範囲を拡張することもできます。
+[Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare)を使用すると、セキュリティと従業員の生産性に対する組織のニーズと、適切なプロセスと可視性のバランスを取ることができます。 このページでは、利用可能な数百の Microsoft Entra ID ガバナンス統合の概要について説明します。 これらのアプリケーション連携は、従業員の [ID ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle)を自動化し、組織全体にわたるガバナンス管理を実施するために活用されます。 これらの豊富な統合により、ユーザーに対する[アプリケーションへのアクセス権](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)付与の自動化、アプリケーションへのアクセス権を持つユーザーの[定期的なレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)の実行、多要素認証などの機能によるセキュリティ保護が可能になります。 また、Microsoft Entra ID ガバナンスを拡張して、ここに記載されていないオンプレミスおよびプライベート クラウド アプリケーションなど、追加のアプリケーションに適用範囲を拡張することもできます。
 
 ### おすすめの統合
 
@@ -928,8 +906,9 @@ Important
 | --- | --- |
 | 人事 | [SuccessFactors - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) |
 | 人事 | [Workday - ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-inbound-cloud-only-tutorial) |
-| 人事 | [任意の人事ソースからの API 駆動型コネクタ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts)[HCM をMicrosoft Entra ID/Active Directory プロビジョニングに取り込む](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rippling-hcm-microsoft-entra-id-integration-tutorial)[HiBob から Microsoft Entra ID/Active Directory へのプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hibob-to-active-directory-user-provisioning-tutorial)[Oracle HCM API 駆動型コネクタ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-hcm-provisioning-tutorial)[Darwinbox から Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/darwinbox-entra-integration-tutorial)[SAP HCM と Microsoft Entra ID の統合](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hcm-microsoft-entra-identity-provisioning) |
+| 人事 | [任意の人事ソースからの API 駆動型コネクタ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts)[Rippling HCM から Microsoft Entra ID/Active Directory へのプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rippling-hcm-microsoft-entra-id-integration-tutorial)[HiBob から Microsoft Entra ID/Active Directory へのプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hibob-to-active-directory-user-provisioning-tutorial)[Oracle HCM API 駆動コネクタ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-hcm-provisioning-tutorial)[ダーウィンボックスから Microsoft Entra ID へ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/darwinbox-entra-integration-tutorial)[SAP HCM からMicrosoft Entra IDへ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hcm-microsoft-entra-identity-provisioning) |
 | 人事 | [学校データ同期](https://learn.microsoft.com/ja-jp/schooldatasync/school-data-sync-overview)を使用した学生情報システム |
+| データ プラットフォーム | [Snowflake - アクセス ガバナンス (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-snowflake-configure) |
 | [LDAP ディレクトリ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | OpenLDAPMicrosoft Active Directory ライトウェイト ディレクトリ サービス (AD LDS)389 ディレクトリ サーバーApache ディレクトリ サーバーIBM Tivoli DSIsode ディレクトリNetIQ eDirectoryNovell eDirectoryDJ を開くDS を開くOracle (以前は Sun ONE) Directory Server Enterprise EditionRadiantOne 仮想ディレクトリ サーバー (VDS) |
 | [SQL データベース](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | Microsoft SQL Server と Azure SQLIBM DB2 10.xIBM DB2 9.xOracle 10g および 11gOracle 12c および 18cMySQL 5.xMySQL 8.xPostgres |
 | クラウド プラットフォーム | [AWS IAM Identity Center](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-provisioning-tutorial) |
@@ -951,15 +930,15 @@ Important
 | [10,000 ft Plans](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/10000ftplans-tutorial) |  | ● |
 | [15five](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/15five-provisioning-tutorial) | ● | ● |
 | [123FormBuilder](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/123formbuilder-tutorial) |  | ● |
-| [389 Directory Server (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
+| [389 ディレクトリ サーバー (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [4me](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/4me-provisioning-tutorial) | ● | ● |
 | [8x8](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/8x8-provisioning-tutorial) | ● | ● |
-| [クラウドの達人](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/a-cloud-guru-tutorial) |  | ● |
+| [A Cloud Guru](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/a-cloud-guru-tutorial) |  | ● |
 | [ABBYY FlexiCapture クラウド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/abbyy-flexicapture-cloud-tutorial) |  | ● |
 | [Abintegro](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/abintegro-tutorial) |  | ● |
-| [アカデミー出席](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/academy-attendance-tutorial) |  | ● |
+| [Academy Attendance](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/academy-attendance-tutorial) |  | ● |
 | [Acadia](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acadia-tutorial) |  | ● |
-| [アクセンチュア アカデミー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/accenture-academy-tutorial) |  | ● |
+| [Accenture Academy](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/accenture-academy-tutorial) |  | ● |
 | [Acoustic Connect](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acoustic-connect-tutorial) |  | ● |
 | [Acunetix 360](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acunetix-360-provisioning-tutorial) | ● | ● |
 | [アダプティブ シールド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adaptive-shield-tutorial) |  | ● |
@@ -989,7 +968,7 @@ Important
 | [Alvao](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alvao-provisioning-tutorial) | ● |  |
 | [Amazon Business](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-business-provisioning-tutorial) | ● | ● |
 | [Amazon マネージド Grafana](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-managed-grafana-tutorial) |  | ● |
-| [アマゾン ウェブ サービス (AWS) - ロール プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-web-service-tutorial) | ● | ● |
+| [アマゾン ウェブ サービス (AWS) - ロールプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-web-service-tutorial) | ● | ● |
 | [Amplitude](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amplitude-tutorial) |  | ● |
 | [ANAQUA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/anaqua-tutorial) |  | ● |
 | [Andromeda](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/andromedascm-tutorial) |  | ● |
@@ -1011,10 +990,10 @@ Important
 | [Aruba User Experience Insight](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aruba-user-experience-insight-tutorial) |  | ● |
 | [Asana](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/asana-provisioning-tutorial) | ● | ● |
 | [AskSpoke](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/askspoke-provisioning-tutorial) | ● | ● |
-| [資産バンク](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/assetbank-tutorial) |  | ● |
+| [Asset Bank](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/assetbank-tutorial) |  | ● |
 | [Asset Planner](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/asset-planner-tutorial) |  | ● |
 | [AssetSonar](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/assetsonar-tutorial) |  | ● |
-| [Astra スケジュール](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/astra-schedule-tutorial) |  | ● |
+| [Astra Schedule](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/astra-schedule-tutorial) |  | ● |
 | [Astro](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/astro-provisioning-tutorial) | ● | ● |
 | [Atea](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/atea-provisioning-tutorial) | ● |  |
 | [Atlassian Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/atlassian-cloud-provisioning-tutorial) | ● | ● |
@@ -1025,7 +1004,7 @@ Important
 | [Authomize](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/authomize-tutorial) |  | ● |
 | [Autodesk SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/autodesk-sso-provisioning-tutorial) | ● | ● |
 | [AwardSpring](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/awardspring-tutorial) |  | ● |
-| [AWS クライアントVPN](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-clientvpn-tutorial) |  | ● |
+| [AWS ClientVPN](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-clientvpn-tutorial) |  | ● |
 | [AWS IAM Identity Center](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aws-single-sign-on-provisioning-tutorial) | ● | ● |
 | [Axiad Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/axiad-cloud-provisioning-tutorial) | ● | ● |
 | [Azure Databricks SCIM コネクタ](https://learn.microsoft.com/ja-jp/azure/databricks/administration-guide/users-groups/scim/aad) | ● |  |
@@ -1036,8 +1015,8 @@ Important
 | [Beekeeper Microsoft Entra Data Connector](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/beekeeper-azure-ad-data-connector-tutorial) |  | ● |
 | [Benchling](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/benchling-tutorial) |  | ● |
 | [BenQ IAM](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/benq-iam-provisioning-tutorial) | ● | ● |
-| [Bentley - 自動ユーザー供給](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bentley-automatic-user-provisioning-tutorial) | ● |  |
-| [より良いスタック](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/better-stack-provisioning-tutorial) | ● |  |
+| [Bentley - 自動ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bentley-automatic-user-provisioning-tutorial) | ● |  |
+| [Better Stack](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/better-stack-provisioning-tutorial) | ● |  |
 | [BeyondTrust リモート サポート](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bomgarremotesupport-tutorial) |  | ● |
 | [BIC クラウド設計](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bic-cloud-design-provisioning-tutorial) | ● | ● |
 | [BigPanda](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bigpanda-tutorial) |  | ● |
@@ -1045,14 +1024,14 @@ Important
 | [BitaBIZ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bitabiz-provisioning-tutorial) | ● | ● |
 | [Bitly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bitly-tutorial) |  | ● |
 | [Bizagi Studio for Digital Process Automation](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bizagi-studio-for-digital-process-automation-provisioning-tutorial) | ● | ● |
-| [ブラックボード学習 - シボレス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blackboard-learn-shibboleth-tutorial) |  | ● |
+| [Blackboard Learn - Shibboleth](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blackboard-learn-shibboleth-tutorial) |  | ● |
 | [Blackboard Learn](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blackboard-learn-tutorial) |  | ● |
-| [BLDNG アプリ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bldng-app-provisioning-tutorial) | ● |  |
+| [BLDNG APP](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bldng-app-provisioning-tutorial) | ● |  |
 | [Blink](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blink-provisioning-tutorial) | ● | ● |
 | [Blinq](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blinq-provisioning-tutorial) | ● |  |
 | [Blockbax](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blockbax-tutorial) |  | ● |
 | [BlogIn](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blogin-provisioning-tutorial) | ● | ● |
-| [青い海の脳](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blue-ocean-brain-tutorial) |  | ● |
+| [Blue Ocean Brain](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/blue-ocean-brain-tutorial) |  | ● |
 | [Bonusly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bonusly-provisioning-tutorial) | ● | ● |
 | [BorrowBox](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/borrowbox-tutorial) |  | ● |
 | [ボックス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/box-userprovisioning-tutorial) | ● | ● |
@@ -1070,7 +1049,7 @@ Important
 | [Bugsnag](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bugsnag-tutorial) |  | ● |
 | [BullseyeTDP](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bullseyetdp-provisioning-tutorial) | ● | ● |
 | [バープ スイート Enterprise Edition](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/burp-suite-enterprise-edition-tutorial) |  | ● |
-| [ブッスルB2B輸送システム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bustle-b2b-transport-systems-provisioning-tutorial) | ● |  |
+| [Bustle B2B Transport Systems](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bustle-b2b-transport-systems-provisioning-tutorial) | ● |  |
 | [Bynder](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bynder-tutorial) |  | ● |
 | [C3M クラウド コントロール](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/c3m-cloud-control-tutorial) |  | ● |
 | [Canva](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/canva-provisioning-tutorial) | ● | ● |
@@ -1088,7 +1067,7 @@ Important
 | [Chatwork](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/chatwork-provisioning-tutorial) | ● | ● |
 | [Check Point Infinity Portal](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/checkpoint-infinity-portal-tutorial) |  | ● |
 | [CheckProof](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/checkproof-provisioning-tutorial) | ● | ● |
-| [ベネルクス向けチーター](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cheetah-for-benelux-tutorial) |  | ● |
+| [Cheetah For Benelux](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cheetah-for-benelux-tutorial) |  | ● |
 | [Chengliye スマート SMS プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/chengliye-smart-sms-platform-tutorial) |  | ● |
 | [ChronicX®](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/chronicx-tutorial) |  | ● |
 | [Chronus SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/chronus-saml-tutorial) |  | ● |
@@ -1099,13 +1078,13 @@ Important
 | [Cisco セキュア ファイアウォール - セキュア クライアント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-secure-firewall-secure-client) |  | ● |
 | [Cisco Umbrella](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-umbrella-tutorial) |  | ● |
 | [Cisco Unified Communications Manager](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-unified-communications-manager-tutorial) |  | ● |
-| [Cisco Unity 接続](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-unity-connection-tutorial) |  | ● |
-| [セキュリティで保護されたアクセスのための Cisco ユーザ管理](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-user-management-for-secure-access-provisioning-tutorial) | ● | ● |
+| [Cisco Unity Connection](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-unity-connection-tutorial) |  | ● |
+| [Secure Access 向けの Cisco ユーザー管理](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-user-management-for-secure-access-provisioning-tutorial) | ● | ● |
 | [Cisco Webex Meetings](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-webex-tutorial) |  | ● |
 | [Cisco Webex](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cisco-webex-provisioning-tutorial) | ● | ● |
-| [Citrix ADC 用 Microsoft Entra ID 向け SAML コネクタ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/citrix-netscaler-tutorial) |  | ● |
+| [Citrix ADC SAML Connector for Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/citrix-netscaler-tutorial) |  | ● |
 | [ClarivateWOS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/clarivatewos-tutorial) |  | ● |
-| [クラリゼン ワン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/clarizen-one-provisioning-tutorial) | ● | ● |
+| [Clarizen One](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/clarizen-one-provisioning-tutorial) | ● | ● |
 | [Claromentis](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/claromentis-tutorial) |  | ● |
 | [Cleanmail](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alinto-protect-provisioning-tutorial) | ● |  |
 | [Cleanmail Swiss](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cleanmail-swiss-provisioning-tutorial) | ● |  |
@@ -1117,15 +1096,15 @@ Important
 | [Cofense Recipient Sync](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cofense-provision-tutorial) | ● |  |
 | [Coggle](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/coggle-tutorial) |  | ● |
 | [Cognidox](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cognidox-tutorial) |  | ● |
-| [Cognism](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cognism-tutorial) |  | ● |
+| [コグニズム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cognism-tutorial) |  | ● |
 | [CoLab](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/colab-tutorial) |  | ● |
-| [コラボレーション イノベーション](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/collaborativeinnovation-tutorial) |  | ● |
+| [Collaborative Innovation](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/collaborativeinnovation-tutorial) |  | ● |
 | [Collibra](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/collibra-tutorial) |  | ● |
 | [Colloquial](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/colloquial-provisioning-tutorial) | ● | ● |
 | [Comeet Recruiting Software](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/comeet-recruiting-software-provisioning-tutorial) | ● | ● |
 | [Communifire](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/communifire-tutorial) |  | ● |
 | [Community Spark](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/community-spark-tutorial) |  | ● |
-| [コンプライアンスジーニー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/compliance-genie-tutorial) |  | ● |
+| [Compliance Genie](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/compliance-genie-tutorial) |  | ● |
 | [Condeco](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/condeco-tutorial) |  | ● |
 | [Confirmit Horizons](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/confirmit-horizons-tutorial) |  | ● |
 | [Connecter](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/connecter-provisioning-tutorial) | ● |  |
@@ -1141,26 +1120,26 @@ Important
 | [Coupa リスク評価](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/coupa-risk-assess-tutorial) |  | ● |
 | [Coupa](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/coupa-tutorial) |  | ● |
 | [courses.work](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/courseswork-tutorial) |  | ● |
-| [Crayon](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/crayon-tutorial) |  | ● |
+| [クレヨン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/crayon-tutorial) |  | ● |
 | [CultureHQ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/culturehq-provisioning-tutorial) | ● | ● |
 | [Curator](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/curator-tutorial) |  | ● |
 | [サイボウズ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cybozu-provisioning-tutorial) | ● | ● |
 | [CybSafe](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cybsafe-provisioning-tutorial) | ● |  |
 | [Dagster Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/dagster-cloud-provisioning-tutorial) | ● | ● |
-| [Databook](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/databook-tutorial) |  | ● |
+| [データブック](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/databook-tutorial) |  | ● |
 | [DataCamp](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/datacamp-tutorial) |  | ● |
 | [Datadog](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/datadog-provisioning-tutorial) | ● | ● |
 | [Datava Enterprise Service Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/datava-enterprise-service-platform-tutorial) |  | ● |
 | [deBroome ブランド ポータル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/debroome-brand-portal-tutorial) |  | ● |
 | [Degreed](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/degreed-tutorial) |  | ● |
-| [配信ソリューション](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/delivery-solutions-tutorial) |  | ● |
-| [Deputy](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/deputy-tutorial) |  | ● |
+| [配送ソリューション](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/delivery-solutions-tutorial) |  | ● |
+| [代理](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/deputy-tutorial) |  | ● |
 | [Descartes](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/descartes-tutorial) |  | ● |
-| [Dialpad](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/dialpad-provisioning-tutorial) | ● |  |
+| [ダイヤルパッド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/dialpad-provisioning-tutorial) | ● |  |
 | [Diffchecker](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/diffchecker-provisioning-tutorial) | ● | ● |
 | [DigiCert](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/digicert-tutorial) |  | ● |
 | [デジタルピジョン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/digital-pigeon-tutorial) |  | ● |
-| [Directory Services 保護機能](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/directory-services-protector-tutorial) |  | ● |
+| [Directory Services Protector](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/directory-services-protector-tutorial) |  | ● |
 | [ディレクトリ サービス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/directory-services-tutorial) |  | ● |
 | [directprint.io クラウド印刷管理](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/directprint-io-cloud-print-administration-tutorial) |  | ● |
 | [Directprint.io](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/directprint-io-provisioning-tutorial) | ● | ● |
@@ -1191,11 +1170,11 @@ Important
 | [Egnyte](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/egnyte-provisioning-tutorial) | ● | ● |
 | [エグレス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/egress-tutorial) |  | ● |
 | [eKincare](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ekincare-tutorial) |  | ● |
-| [Eletive](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/eletive-provisioning-tutorial) | ● |  |
+| [選択科目](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/eletive-provisioning-tutorial) | ● |  |
 | [Elia](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/elia-provisioning-tutorial) | ● | ● |
 | [Elium](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/elium-provisioning-tutorial) | ● | ● |
-| [サイネージの埋め込み](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/embed-signage-provisioning-tutorial) | ● | ● |
-| [スプラウトソーシャルによる従業員支援](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bambubysproutsocial-tutorial) |  | ● |
+| [埋め込みサイネージ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/embed-signage-provisioning-tutorial) | ● | ● |
+| [従業員アドボカシー by Sprout Social](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bambubysproutsocial-tutorial) |  | ● |
 | [エンタープライズアドバンテージ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/enterprise-advantage-tutorial) |  | ● |
 | [Envoy](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/envoy-provisioning-tutorial) | ● | ● |
 | [Equifax Workforce Solutions](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/equifax-workforce-solutions-tutorial) |  | ● |
@@ -1204,9 +1183,9 @@ Important
 | [Exium](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/exium-provisioning-tutorial) | ● | ● |
 | [EZOfficeInventory](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ezofficeinventory-tutorial) |  | ● |
 | [EZRentOut](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ezrentout-tutorial) |  | ● |
-| [Facebook の職場アカウント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/facebook-work-accounts-provisioning-tutorial) | ● | ● |
+| [Facebook Work Accounts](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/facebook-work-accounts-provisioning-tutorial) | ● | ● |
 | [FAX.PLUS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fax-plus-tutorial) |  | ● |
-| [フェデレーション ディレクトリ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/federated-directory-provisioning-tutorial) | ● |  |
+| [フェデレーテッド ディレクトリ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/federated-directory-provisioning-tutorial) | ● |  |
 | [Fexa](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fexa-tutorial) |  | ● |
 | [Figma](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/figma-provisioning-tutorial) | ● | ● |
 | [FileCloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/filecloud-tutorial) |  | ● |
@@ -1217,7 +1196,7 @@ Important
 | [Fivetran](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fivetran-tutorial) |  | ● |
 | [Flexera One](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/flexera-one-tutorial) |  | ● |
 | [Flipsnack SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/flipsnack-saml-tutorial) |  | ● |
-| [群れの安全](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/flock-safety-tutorial) |  | ● |
+| [Flock Safety](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/flock-safety-tutorial) |  | ● |
 | [Flock](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/flock-provisioning-tutorial) | ● | ● |
 | [Folloze](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/folloze-tutorial) |  | ● |
 | [Foodee](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/foodee-provisioning-tutorial) | ● | ● |
@@ -1227,28 +1206,28 @@ Important
 | [Fortes Change Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fortes-change-cloud-provisioning-tutorial) | ● | ● |
 | [FortiGate SSL VPN](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fortigate-ssl-vpn-tutorial) |  | ● |
 | [FortiSASE](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fortisase-sia-tutorial) |  | ● |
-| [Fountain](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fountain-tutorial) |  | ● |
-| [FourKitesのトラッキング用SAML2.0 SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fourkites-tutorial) |  | ● |
+| [ファウンテン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fountain-tutorial) |  | ● |
+| [FourKites SAML2.0 SSO for Tracking](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fourkites-tutorial) |  | ● |
 | [Frankli.io](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/frankli-io-provisioning-tutorial) | ● |  |
 | [貨物監査](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/freight-audit-tutorial) |  | ● |
-| [Freightender SSO for TRP (入札応答プラットフォーム)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/freightender-sso-for-trp-tender-response-platform-tutorial) |  | ● |
-| [最新の関連性](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fresh-relevance-tutorial) |  | ● |
+| [Freightender SSO for TRP (入札回答プラットフォーム)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/freightender-sso-for-trp-tender-response-platform-tutorial) |  | ● |
+| [Fresh Relevance](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fresh-relevance-tutorial) |  | ● |
 | [Freshservice Provisioning](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/freshservice-provisioning-tutorial) | ● | ● |
 | [FTAPI](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ftapi-tutorial) |  | ● |
 | [Fulcrum](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fulcrum-tutorial) |  | ● |
 | [Fullstory SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fullstory-saml-tutorial) |  | ● |
-| [ファンネルリース](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/funnel-leasing-provisioning-tutorial) | ● | ● |
+| [Funnel Leasing](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/funnel-leasing-provisioning-tutorial) | ● | ● |
 | [Fuze](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/fuze-provisioning-tutorial) | ● | ● |
 | [GaggleAMP](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/gaggleamp-tutorial) |  | ● |
 | [Genesys Cloud for Azure](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/purecloud-by-genesys-provisioning-tutorial) | ● | ● |
 | [getAbstract](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/getabstract-provisioning-tutorial) | ● | ● |
-| [ゲッティイメージズ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/getty-images-tutorial) |  | ● |
+| [Getty Images](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/getty-images-tutorial) |  | ● |
 | [GitHub Enterprise Cloud - Enterprise アカウント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-cloud-enterprise-account-tutorial) |  | ● |
 | [GitHub Enterprise Managed User (OIDC)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-managed-user-oidc-provisioning-tutorial) | ● | ● |
-| [GitHub Enterprise マネージド ユーザー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-managed-user-provisioning-tutorial) | ● | ● |
-| [GitHub エンタープライズサーバー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-server-provisioning-tutorial) | ● | ● |
+| [GitHub Enterprise Managed User](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-managed-user-provisioning-tutorial) | ● | ● |
+| [GitHub Enterprise Server](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-enterprise-server-provisioning-tutorial) | ● | ● |
 | [GitHub](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/github-provisioning-tutorial) | ● | ● |
-| [グローバル リレー ID 同期](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/global-relay-identity-sync-provisioning-tutorial) | ● |  |
+| [Global Relay Identity Sync](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/global-relay-identity-sync-provisioning-tutorial) | ● |  |
 | [GlobalOne](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/globalone-tutorial) |  | ● |
 | [GlobeSmart](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/globesmart-tutorial) |  | ● |
 | [goFLUENT](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/gofluent-tutorial) |  | ● |
@@ -1258,9 +1237,9 @@ Important
 | [GoProfiles](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/goprofiles-tutorial) |  | ● |
 | [GoSearch](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/gosearch-tutorial) |  | ● |
 | [GoTo](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/goto-provisioning-tutorial) | ● | ● |
-| [globalCONNECT を利用した Graebel Single Sign On](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/graebel-single-sign-on-with-globalconnect-tutorial) |  | ● |
+| [globalCONNECT での Graebel シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/graebel-single-sign-on-with-globalconnect-tutorial) |  | ● |
 | [Grammarly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/grammarly-provisioning-tutorial) | ● | ● |
-| [Granite](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/granite-tutorial) |  | ● |
+| [花崗岩](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/granite-tutorial) |  | ● |
 | [GreenOrbit](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/greenorbit-tutorial) |  | ● |
 | [Grok Learning](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/grok-learning-tutorial) |  | ● |
 | [GroupTalk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/grouptalk-provisioning-tutorial) | ● |  |
@@ -1272,10 +1251,10 @@ Important
 | [HappyFox](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/happyfox-tutorial) |  | ● |
 | [Harness](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/harness-provisioning-tutorial) | ● | ● |
 | [hCaptcha Enterprise](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hcaptcha-enterprise-tutorial) |  | ● |
-| [Headspace](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/headspace-provisioning-tutorial) | ● | ● |
+| [ヘッドスペース](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/headspace-provisioning-tutorial) | ● | ● |
 | [HelloID](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/helloid-provisioning-tutorial) | ● |  |
 | [Help Scout](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/helpscout-tutorial) |  | ● |
-| [Helper Helper](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/helper-helper-tutorial) |  | ● |
+| [ヘルパー ヘルパー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/helper-helper-tutorial) |  | ● |
 | [Heroku](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/heroku-tutorial) |  | ● |
 | [HeyBuddy](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/heybuddy-tutorial) |  | ● |
 | [Hightail](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hightail-tutorial) |  | ● |
@@ -1290,7 +1269,7 @@ Important
 | [Hoxhunt](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hoxhunt-provisioning-tutorial) | ● | ● |
 | [HSB ThoughtSpot](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hsb-thoughtspot-tutorial) |  | ● |
 | [Humbol](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/humbol-provisioning-tutorial) | ● |  |
-| [Hype](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hype-tutorial) |  | ● |
+| [話題](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hype-tutorial) |  | ● |
 | [Hypervault](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/hypervault-provisioning-tutorial) | ● |  |
 | [IamIP プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/iamip-patent-platform-tutorial) |  | ● |
 | [IBM DB2 (SQL コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | ● |  |
@@ -1303,21 +1282,21 @@ Important
 | [iGrafx Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/igrafx-platform-tutorial) |  | ● |
 | [iHASCO トレーニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ihasco-training-tutorial) |  | ● |
 | [iLMS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ilms-tutorial) |  | ● |
-| [Imagen](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/imagen-tutorial) |  | ● |
+| [画像](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/imagen-tutorial) |  | ● |
 | [Infogix Data3Sixty Govern](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/infogix-tutorial) |  | ● |
 | [Infor CloudSuite](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/infor-cloudsuite-provisioning-tutorial) | ● | ● |
 | [InformaCast](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/informacast-provisioning-tutorial) | ● | ● |
 | [Informatica Intelligent データ管理 Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/informatica-intelligent-data-management-cloud-tutorial) |  | ● |
 | [Innotas](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/innotas-tutorial) |  | ● |
-| [イノベーション ハブ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/innovationhub-tutorial) |  | ● |
+| [イノベーションハブ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/innovationhub-tutorial) |  | ● |
 | [Insider](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/insider-tutorial) |  | ● |
 | [Insight4GRC](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/insight4grc-provisioning-tutorial) | ● | ● |
 | [InSightly SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/insightly-saml-provisioning-tutorial) | ● | ● |
 | [Insightsfirst](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/insightsfirst-tutorial) |  | ● |
 | [Insite LMS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/insite-lms-provisioning-tutorial) | ● |  |
 | [InstaVR ビューアー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/instavr-viewer-tutorial) |  | ● |
-| [国際 SOS アシスタンス製品](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/international-sos-assistance-products-tutorial) |  | ● |
-| [introDus プレ・オンボーディング・プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/introdus-pre-and-onboarding-platform-provisioning-tutorial) | ● |  |
+| [International SOS Assistance Products](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/international-sos-assistance-products-tutorial) |  | ● |
+| [introDus Pre and Onboarding Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/introdus-pre-and-onboarding-platform-provisioning-tutorial) | ● |  |
 | [IntSights](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/intsights-tutorial) |  | ● |
 | [Invision](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/invision-provisioning-tutorial) | ● | ● |
 | [InviteDesk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/invitedesk-provisioning-tutorial) | ● |  |
@@ -1327,8 +1306,8 @@ Important
 | [Iris Intranet](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/iris-intranet-provisioning-tutorial) | ● | ● |
 | [IriusRisk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/iriusrisk-tutorial) |  | ● |
 | [ISG GovernX フェデレーション](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/isg-governx-federation-tutorial) |  | ● |
-| [Island](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/island-provisioning-tutorial) | ● | ● |
-| [Isode directory server (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
+| [島](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/island-provisioning-tutorial) | ● | ● |
+| [Isode ディレクトリ サーバー (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [IT-Conductor](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/it-conductor-tutorial) |  | ● |
 | [Ivanti Service Manager (ISM)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ivanti-service-manager-tutorial) |  | ● |
 | [Javelo](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/javelo-tutorial) |  | ● |
@@ -1338,17 +1317,17 @@ Important
 | [Jostle](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/jostle-provisioning-tutorial) | ● | ● |
 | [Joyn FSM](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/joyn-fsm-provisioning-tutorial) | ● |  |
 | [Juno Journey](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/juno-journey-provisioning-tutorial) | ● | ● |
-| [カイロスビジネス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kairos-business-tutorial) |  | ● |
+| [Kairos Business](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kairos-business-tutorial) |  | ● |
 | [Kanbanize](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kanbanize-tutorial) |  | ● |
 | [Keepabl](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/keepabl-provisioning-tutorial) | ● | ● |
 | [Keeper Password Manager & Digital Vault](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/keeper-password-manager-digitalvault-provisioning-tutorial) | ● | ● |
 | [Kendis - Microsoft Entra 統合](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kendis-scaling-agile-platform-tutorial) |  | ● |
 | [Keystone](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/keystone-provisioning-tutorial) | ● | ● |
-| [コロスケア](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/khoros-care-tutorial) |  | ● |
+| [Khoros Care](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/khoros-care-tutorial) |  | ● |
 | [Kindling](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kindling-tutorial) |  | ● |
 | [Kintone](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kintone-provisioning-tutorial) | ● | ● |
 | [Kion](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/cloudtamer-io-tutorial) |  | ● |
-| [Kisi の物理的なセキュリティ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kisi-physical-security-provisioning-tutorial) | ● | ● |
+| [Kisi Physical Security](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kisi-physical-security-provisioning-tutorial) | ● | ● |
 | [Kiteworks](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/kiteworks-tutorial) |  | ● |
 | [Klaxoon SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/klaxoon-saml-provisioning-tutorial) | ● | ● |
 | [Klaxoon](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/klaxoon-provisioning-tutorial) | ● | ● |
@@ -1377,7 +1356,7 @@ Important
 | [Lexonis TalentScape](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/lexonis-talentscape-provisioning-tutorial) | ● | ● |
 | [LimbleCMMS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/limblecmms-provisioning-tutorial) | ● |  |
 | [LinkedIn Elevate](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/linkedinelevate-provisioning-tutorial) | ● | ● |
-| [LinkedIn 学習](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/linkedinlearning-tutorial) |  | ● |
+| [LinkedIn Learning](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/linkedinlearning-tutorial) |  | ● |
 | [LinkedIn Sales Navigator](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/linkedinsalesnavigator-provisioning-tutorial) | ● | ● |
 | [LinkedIn Talent Solutions](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/linkedin-talent-solutions-tutorial) |  | ● |
 | [Litmos](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/litmos-provisioning-tutorial) | ● | ● |
@@ -1401,35 +1380,35 @@ Important
 | [Mercell](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mercell-tutorial) |  | ● |
 | [MerchLogix](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/merchlogix-provisioning-tutorial) | ● | ● |
 | [Meta Networks Connector](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/meta-networks-connector-provisioning-tutorial) | ● | ● |
-| メタタスク(Metatask) |  | ● |
+| [Metatask](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/metatask-tutorial) |  | ● |
 | [Mevisio](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mevisio-tutorial) |  | ● |
 | [MIC SAAS ポータル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mic-saas-portal-tutorial) |  | ● |
 | [MicroFocus Novell eDirectory (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [Microsoft 365](https://learn.microsoft.com/ja-jp/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true) | ● | ● |
-| [Microsoft Active Directory ライトウェイト ディレクトリ サーバー (ADAM) (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
+| [Microsoft Active Directory Lightweight Directory Server (ADAM) (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [Microsoft Azure SQL (SQL コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | ● |  |
 | [Microsoft Azure](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/role-assignments-portal) | ● | ● |
 | [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/manage-admins) | ● | ● |
 | [Microsoft Dynamics 365 Commerce](https://learn.microsoft.com/ja-jp/dynamics365/commerce/dev-itpro/arch-auth-flow) |  | ● |
-| [Microsoft Dynamics 365 の財務と運用](https://learn.microsoft.com/ja-jp/dynamics365/guidance/implementation-guide/security-strategy-product-oa) |  | ● |
-| [Microsoft Entra ドメイン サービス](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/synchronization) | ● | ● |
+| [Microsoft Dynamics 365 Finance and Operations](https://learn.microsoft.com/ja-jp/dynamics365/guidance/implementation-guide/security-strategy-product-oa) |  | ● |
+| [Microsoft Entra Domain Services](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/synchronization) | ● | ● |
 | [Microsoft Intune](https://learn.microsoft.com/ja-jp/intune/intune-service/fundamentals/role-based-access-control#microsoft-entra-roles-with-intune-access) | ● | ● |
-| [オンプレミスの Microsoft SharePoint Server](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sharepoint-on-premises-tutorial) |  | ● |
+| [オンプレミスのMicrosoft SharePoint Server](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sharepoint-on-premises-tutorial) |  | ● |
 | [Microsoft SQL Server (SQL コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | ● |  |
 | [Microsoft Viva Engage](https://learn.microsoft.com/ja-jp/viva/engage/manage-viva-engage-groups/create-a-dynamic-group) | ● | ● |
 | [Microsoft Windows Server Active Directory](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/govern-on-premises-groups) | ● | ● |
-| [MindTickle](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mindtickle-provisioning-tutorial) | ● | ● |
+| [Mindtickle](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mindtickle-provisioning-tutorial) | ● | ● |
 | [Miro](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/miro-provisioning-tutorial) | ● | ● |
 | [Mixpanel](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mixpanel-provisioning-tutorial) | ● | ● |
 | [MobileIron](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mobileiron-provisioning-tutorial) | ● | ● |
 | [Monday.com](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mondaycom-provisioning-tutorial) | ● | ● |
 | [MongoDB Atlas - SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mongodb-cloud-tutorial) |  | ● |
-| [MongoDBアトラス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mongodb-cloud-tutorial) |  | ● |
+| [MongoDB Atlas](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mongodb-cloud-tutorial) |  | ● |
 | [Moqups](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/moqups-provisioning-tutorial) | ● | ● |
-| [project44 による移動](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/movement-by-project44-tutorial) |  | ● |
+| [project44 の Movement](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/movement-by-project44-tutorial) |  | ● |
 | [Moveworks](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/moveworks-tutorial) |  | ● |
 | [Mural Identity](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mural-identity-provisioning-tutorial) | ● | ● |
-| [MX3 診断](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mx3-diagnostics-connector-provisioning-tutorial) | ● |  |
+| [MX3 Diagnostics](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mx3-diagnostics-connector-provisioning-tutorial) | ● |  |
 | [My IBISWorld](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/my-ibisworld-tutorial) |  | ● |
 | [myPolicies](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/mypolicies-provisioning-tutorial) | ● | ● |
 | [MySQL (SQL コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | ● |  |
@@ -1452,7 +1431,7 @@ Important
 | [Novatus](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/novatus-tutorial) |  | ● |
 | [Novell eDirectory (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [Nuclino](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/nuclino-tutorial) |  | ● |
-| [O'Reilly 学習プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oreilly-learning-platform-provisioning-tutorial) | ● | ● |
+| [O'Reilly Learning Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oreilly-learning-platform-provisioning-tutorial) | ● | ● |
 | [OfficeSpace Software](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/officespace-software-provisioning-tutorial) | ● | ● |
 | [Olfeo SAAS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/olfeo-saas-provisioning-tutorial) | ● | ● |
 | [OneDesk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/onedesk-tutorial) |  | ● |
@@ -1461,28 +1440,28 @@ Important
 | [OneTrust Privacy Management Software](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/onetrust-tutorial) |  | ● |
 | [Onshape](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/onshape-tutorial) |  | ● |
 | [Onyxia](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/onyxia-tutorial) |  | ● |
-| [Open DJ (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
-| [Open DS (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
+| [OPEN DJ (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
+| [OPEN DS (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [OpenAthens](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/openathens-tutorial) |  | ● |
 | [OpenLDAP](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [OpenText Directory Services](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/open-text-directory-services-provisioning-tutorial) | ● | ● |
-| [OptiTurn](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/optiturn-tutorial) |  | ● |
+| [オプティターン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/optiturn-tutorial) |  | ● |
 | [Oracle E-Business Suite 用 Oracle Access Manager](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-access-manager-for-oracle-ebs-tutorial) |  | ● |
-| [オラクル小売商品管理向けOracle Access Manager](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-access-manager-for-oracle-retail-merchandising-tutorial) |  | ● |
+| [Oracle Access Manager for Oracle Retail Merchandising](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-access-manager-for-oracle-retail-merchandising-tutorial) |  | ● |
 | [Oracle Cloud Infrastructure Console](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-cloud-infrastructure-console-provisioning-tutorial) | ● | ● |
 | [Oracle Database (SQL コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector) | ● |  |
 | [Oracle E-Business Suite](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-web-services-connector) | ● | ● |
 | [Oracle Fusion ERP](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-fusion-erp-provisioning-tutorial) | ● | ● |
 | [Oracle IDCS for E-Business Suite](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-idcs-for-ebs-tutorial) |  | ● |
 | [Oracle IDCS for JD Edwards](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-idcs-for-jd-edwards-tutorial) |  | ● |
-| [PeopleSoft 向け Oracle IDCS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-idcs-for-peoplesoft-tutorial) |  | ● |
+| [PeopleSoft 用 Oracle IDCS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/oracle-idcs-for-peoplesoft-tutorial) |  | ● |
 | [Oracle PeopleSoft ERP](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-web-services-connector) | ● | ● |
 | [Oracle SunONE Directory Server Enerprise Edition (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
-| [その他の職場スケジューラー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/othership-workplace-scheduler-tutorial) |  | ● |
+| [Othership Workplace Scheduler](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/othership-workplace-scheduler-tutorial) |  | ● |
 | [OutSystems](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/outsystems-tutorial) |  | ● |
 | [Overdrive](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/overdrive-books-tutorial) |  | ● |
 | [PagerDuty](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/pagerduty-tutorial) |  | ● |
-| [パランティア鋳造所](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/palantir-foundry-tutorial) |  | ● |
+| [Palantir Foundry](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/palantir-foundry-tutorial) |  | ● |
 | [Palo Alto Networks - Admin UI](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/paloaltoadmin-tutorial) |  | ● |
 | [Palo Alto Networks - Captive Portal](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/paloaltonetworks-captiveportal-tutorial) |  | ● |
 | [Palo Alto Networks - GlobalProtect](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/palo-alto-networks-globalprotect-tutorial) |  | ● |
@@ -1516,7 +1495,7 @@ Important
 | [PrinterLogic SaaS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/printer-logic-saas-provisioning-tutorial) | ● | ● |
 | [PrinterLogic](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/printerlogic-saas-tutorial) |  | ● |
 | [Printix](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/printix-tutorial) |  | ● |
-| [優先度マトリックス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/priority-matrix-provisioning-tutorial) | ● |  |
+| [Priority Matrix](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/priority-matrix-provisioning-tutorial) | ● |  |
 | [Prisma Cloud SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/prisma-cloud-tutorial) |  | ● |
 | [ProcessUnity](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/processunity-tutorial) |  | ● |
 | [ProdPad](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/prodpad-provisioning-tutorial) | ● | ● |
@@ -1539,21 +1518,21 @@ Important
 | [QuickHelp](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/quickhelp-tutorial) |  | ● |
 | [Qumu Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/qumucloud-tutorial) |  | ● |
 | [Radancy の従業員紹介](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/radancys-employee-referrals-tutorial) |  | ● |
-| [ラディアント IOT ポータル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/radiant-iot-portal-tutorial) |  | ● |
+| [Radiant IOT Portal](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/radiant-iot-portal-tutorial) |  | ● |
 | [RadiantOne Virtual Directory Server (VDS) (LDAP コネクタ)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure) | ● |  |
 | [raum\]für\[raum](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/raumfurraum-tutorial) |  | ● |
-| [360 に到達する](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/reach-360-tutorial) |  | ● |
-| [ReadCube の論文](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/readcube-papers-tutorial) |  | ● |
+| [Reach 360](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/reach-360-tutorial) |  | ● |
+| [ReadCube Papers](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/readcube-papers-tutorial) |  | ● |
 | [実際のリンク](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/real-links-provisioning-tutorial) | ● | ● |
 | [Recnice](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/recnice-provisioning-tutorial) | ● |  |
 | [Redocly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/redocly-tutorial) |  | ● |
-| [リプリント デスク - アーティクル ギャラクシー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/reprints-desk-article-galaxy-tutorial) |  | ● |
+| [Reprints Desk - Article Galaxy](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/reprints-desk-article-galaxy-tutorial) |  | ● |
 | [Rescana](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rescana-tutorial) |  | ● |
-| [Resource Central – 会議室予約システムのSAML SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/resource-central-tutorial) |  | ● |
-| [RetailZipline](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/retail-zipline-tutorial) |  | ● |
+| [Resource Central – SAML SSO for Meeting Room Booking System](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/resource-central-tutorial) |  | ● |
+| [Retail Zipline](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/retail-zipline-tutorial) |  | ● |
 | [RevSpace](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/revspace-tutorial) |  | ● |
 | [Reward Gateway](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/reward-gateway-provisioning-tutorial) | ● | ● |
-| [Rewatch](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rewatch-tutorial) |  | ● |
+| [もう一度見る](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rewatch-tutorial) |  | ● |
 | [RFPIO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rfpio-provisioning-tutorial) | ● | ● |
 | [Rhombus Systems](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rhombus-systems-provisioning-tutorial) | ● | ● |
 | [RightCrowd Workforce Management](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rightcrowd-workforce-management-tutorial) |  | ● |
@@ -1565,7 +1544,7 @@ Important
 | [Rollbar](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rollbar-provisioning-tutorial) | ● | ● |
 | [Rootly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rootly-provisioning-tutorial) | ● | ● |
 | [Rouse Sales](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rouse-sales-provisioning-tutorial) | ● |  |
-| [RSA アーチャー スイート](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rsa-archer-suite-tutorial) |  | ● |
+| [RSA Archer Suite](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rsa-archer-suite-tutorial) |  | ● |
 | [RStudio Connect SAML 認証](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/rstudio-connect-tutorial) |  | ● |
 | [S4 - Digitsec](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/s4-digitsec-tutorial) |  | ● |
 | [Saba Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/saba-cloud-tutorial) |  | ● |
@@ -1573,15 +1552,15 @@ Important
 | [Salesforce Sandbox](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-sandbox-provisioning-tutorial) | ● | ● |
 | [Salesforce](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/salesforce-provisioning-tutorial) | ● | ● |
 | [Samanage](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/samanage-provisioning-tutorial) | ● | ● |
-| [resolution GmbH による SAML SSO for Bamboo](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bamboo-tutorial) |  | ● |
-| [解決策GmbHによるBitbucket用SAML SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bitbucket-tutorial) |  | ● |
-| [resolution GmbH が提供する Jira の SAML SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/samlssojira-tutorial) |  | ● |
-| [SAML ベースのアプリ](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-setup-sso) |  | ● |
+| [SAML SSO for Bamboo by resolution GmbH](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bamboo-tutorial) |  | ● |
+| [SAML SSO for Bitbucket by resolution GmbH](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/bitbucket-tutorial) |  | ● |
+| [SAML SSO for Jira by resolution GmbH](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/samlssojira-tutorial) |  | ● |
+| [SAML ベースのアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-setup-sso) |  | ● |
 | [Samsara](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/samsara-tutorial) |  | ● |
 | [SAP Analytics Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-analytics-cloud-provisioning-tutorial) | ● | ● |
 | [SAP Ariba Spend Management ソリューション](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-ariba-spend-management-solutions-provisioning-tutorial) | ● | ● |
 | [SAP Business ByDesign](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sapbusinessbydesign-tutorial) |  | ● |
-| [SAP Business Technology Platform (BTP)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hana-cloud-platform-tutorial) |  | ● |
+| [SAPビジネステクノロジープラットフォーム(BTP)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-hana-cloud-platform-tutorial) |  | ● |
 | [SAP Cloud for Customer](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-customer-cloud-tutorial) |  | ● |
 | [SAP Cloud Identity Services](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) | ● | ● |
 | [SAP Concur](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-concur-provisioning-tutorial) | ● | ● |
@@ -1592,8 +1571,8 @@ Important
 | [SAP NetWeaver](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-sap-connector-configure) | ● | ● |
 | [SAP R/3 と ERP Central Component (ECC)](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-sap-connector-configure) | ● | ● |
 | [SAP S/4HANA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-s4hana-provisioning-tutorial) | ● | ● |
-| [SAP SuccessFactors から アクティブ ディレクトリへ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) | ● | ● |
-| [SAP SuccessFactors と Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial) | ● | ● |
+| [SAP SuccessFactors から Active Directory へ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial) | ● | ● |
+| [SAP SuccessFactors から Microsoft Entra ID へ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial) | ● | ● |
 | [SAP SuccessFactors ライトバック](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sap-successfactors-writeback-tutorial) | ● | ● |
 | [Sapient](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sapient-tutorial) |  | ● |
 | [SAS Viya](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sas-viya-sso-provisioning-tutorial) | ● | ● |
@@ -1603,7 +1582,7 @@ Important
 | [SchoolStream ASA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/schoolstream-asa-provisioning-tutorial) | ● | ● |
 | [Sciforma](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sciforma-tutorial) |  | ● |
 | [Scilife Microsoft Entra SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/scilife-azure-ad-sso-tutorial) |  | ● |
-| [クラウド上の SCIM ベースのアプリ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups) | ● |  |
+| [クラウド内の SCIM ベースのアプリ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups) | ● |  |
 | [オンプレミスの SCIM ベースのアプリ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-scim-provisioning) | ● |  |
 | [SciQuest Spend Director](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sciquest-spend-director-tutorial) |  | ● |
 | [ScreenPal](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/screencast-tutorial) |  | ● |
@@ -1614,7 +1593,7 @@ Important
 | [Secure Deliver](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/securedeliver-tutorial) |  | ● |
 | [SecureLogin](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/secure-login-provisioning-tutorial) | ● |  |
 | [SeekOut](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/seekout-tutorial) |  | ● |
-| [Segment](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/segment-provisioning-tutorial) | ● | ● |
+| [セグメント](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/segment-provisioning-tutorial) | ● | ● |
 | [SendSafely](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sendsafely-tutorial) |  | ● |
 | [Sentry](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sentry-provisioning-tutorial) | ● | ● |
 | [ServiceChannel](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/servicechannel-tutorial) |  | ● |
@@ -1630,20 +1609,20 @@ Important
 | [Sigma Computing](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sigma-computing-provisioning-tutorial) | ● | ● |
 | [Signagelive](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/signagelive-provisioning-tutorial) | ● | ● |
 | [SignalFx](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/signalfx-tutorial) |  | ● |
-| [シニアント メディア シャトル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/signiant-media-shuttle-tutorial) |  | ● |
+| [Signiant Media Shuttle](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/signiant-media-shuttle-tutorial) |  | ● |
 | [Sigstr](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sigstr-tutorial) |  | ● |
-| [単純な入力/出力](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/simple-in-out-provisioning-tutorial) | ● |  |
+| [Simple In/Out](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/simple-in-out-provisioning-tutorial) | ● |  |
 | [SIS Enterprise](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sis-enterprise-tutorial) |  | ● |
-| [概要](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sketch-tutorial) |  | ● |
+| [Sketch](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sketch-tutorial) |  | ● |
 | [Skilljar](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/skilljar-tutorial) |  | ● |
-| [スキル ベース](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/skillsbase-tutorial) |  | ● |
+| [Skills Base](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/skillsbase-tutorial) |  | ● |
 | [Skopenow](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/skopenow-tutorial) |  | ● |
 | [SKYSITE](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/skysite-tutorial) |  | ● |
 | [Slack](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/slack-provisioning-tutorial) | ● | ● |
 | [Smallstep SSH](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smallstep-ssh-provisioning-tutorial) | ● |  |
 | [Smart360](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smart360-tutorial) |  | ● |
 | [SmartDraw](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smartdraw-tutorial) |  | ● |
-| [SmartFile](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smartfile-provisioning-tutorial) | ● | ● |
+| [Smartfile](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smartfile-provisioning-tutorial) | ● | ● |
 | [SmartHub INFER](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smarthub-infer-tutorial) |  | ● |
 | [Smartlook](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smartlook-tutorial) |  | ● |
 | [Smartplan](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/smartplan-tutorial) |  | ● |
@@ -1651,7 +1630,7 @@ Important
 | [Snackmagic](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/snackmagic-tutorial) |  | ● |
 | [Snowflake](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/snowflake-provisioning-tutorial) | ● | ● |
 | [Softeon WMS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/softeon-tutorial) |  | ● |
-| [ソフトウェア AG クラウド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/software-ag-cloud-tutorial) |  | ● |
+| [Software AG Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/software-ag-cloud-tutorial) |  | ● |
 | [Soloinsight-CloudGate SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/soloinsight-cloudgate-sso-provisioning-tutorial) | ● | ● |
 | [SoSafe](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sosafe-provisioning-tutorial) | ● | ● |
 | [SpaceIQ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/spaceiq-provisioning-tutorial) | ● | ● |
@@ -1662,32 +1641,32 @@ Important
 | [SquaREcruit](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/squarecruit-tutorial) |  | ● |
 | [Jama Connect® の SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/sso-for-jama-connect-tutorial) |  | ● |
 | [Stackby](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stackby-tutorial) |  | ● |
-| [ステージと画面](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stage-and-screen-tutorial) |  | ● |
+| [舞台とスクリーン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stage-and-screen-tutorial) |  | ● |
 | [StarLeaf](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/starleaf-provisioning-tutorial) | ● |  |
 | [Starmind](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/starmind-provisioning-tutorial) | ● | ● |
 | [Stonebranch Universal Automation Center (SaaS Cloud)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stonebranch-universal-automation-center-saas-cloud-tutorial) |  | ● |
 | [Storegate](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/storegate-provisioning-tutorial) | ● |  |
-| [Stormboard](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stormboard-tutorial) |  | ● |
+| [ストームボード](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/stormboard-tutorial) |  | ● |
 | [Striim Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/striim-cloud-tutorial) |  | ● |
 | [Striim Platform](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/striim-platform-tutorial) |  | ● |
-| [Superluminal](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/superluminal-tutorial) |  | ● |
+| [スーパールミナル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/superluminal-tutorial) |  | ● |
 | [Supermood](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/supermood-tutorial) |  | ● |
-| [サプライ チェーン触媒](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/supply-chain-catalyst-tutorial) |  | ● |
+| [Supply Chain Catalyst](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/supply-chain-catalyst-tutorial) |  | ● |
 | [SURFconext](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surfconext-tutorial) |  | ● |
 | [SurveyMonkey Enterprise](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/surveymonkey-enterprise-provisioning-tutorial) | ● | ● |
 | [Swit](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/swit-provisioning-tutorial) | ● | ● |
 | [Symantec Web Security Service (WSS)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/symantec-web-security-service) | ● | ● |
 | [Syndio](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syndio-tutorial) |  | ● |
-| [Synerise AI Growth オペレーティング システム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/synerise-ai-growth-ecosystem-tutorial) |  | ● |
+| [Synerise AI Growth オペレーティングシステム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/synerise-ai-growth-ecosystem-tutorial) |  | ● |
 | [Syniverse カスタマー ポータル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/syniverse-customer-portal-tutorial) |  | ● |
 | [Tableau Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tableau-online-provisioning-tutorial) | ● | ● |
 | [Tailscale](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tailscale-provisioning-tutorial) | ● |  |
 | [Talent Palette](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talent-palette-tutorial) |  | ● |
 | [Talentech](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/talentech-provisioning-tutorial) | ● |  |
 | [Tanium SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tanium-sso-provisioning-tutorial) | ● | ● |
-| [\[App Security\] をタップする](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tap-app-security-provisioning-tutorial) | ● | ● |
+| [Tap App Security](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tap-app-security-provisioning-tutorial) | ● | ● |
 | [TargetProcess](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/target-process-tutorial) |  | ● |
-| [TASC (ベータ版)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tasc-beta-tutorial) |  | ● |
+| [TASC (ベータ)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tasc-beta-tutorial) |  | ● |
 | [Taskize Connect](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/taskize-connect-provisioning-tutorial) | ● | ● |
 | [Team Today](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/team-today-provisioning-tutorial) | ● |  |
 | [TeamAlert SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/teamalert-sso-tutorial) |  | ● |
@@ -1705,7 +1684,7 @@ Important
 | [tesma](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tesma-tutorial) |  | ● |
 | [TestingBot](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/testingbot-tutorial) |  | ● |
 | [TextExpander](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/textexpander-tutorial) |  | ● |
-| [Textline](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/textline-tutorial) |  | ● |
+| [テキストライン](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/textline-tutorial) |  | ● |
 | [TextMagic](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/textmagic-tutorial) |  | ● |
 | [TheOrgWiki](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/theorgwiki-provisioning-tutorial) | ● |  |
 | [Thoropass](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/thoropass-tutorial) |  | ● |
@@ -1722,9 +1701,9 @@ Important
 | [TiViTz](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tivitz-tutorial) |  | ● |
 | [TonicDM](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tonicdm-tutorial) |  | ● |
 | [Torii](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/torii-provisioning-tutorial) | ● | ● |
-| [トラッカー ソフトウェア テクノロジ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tracker-software-technologies-tutorial) |  | ● |
+| [Tracker Software Technologies](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tracker-software-technologies-tutorial) |  | ● |
 | [TrackVia](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/trackvia-tutorial) |  | ● |
-| [トレーニング プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/training-platform-tutorial) |  | ● |
+| [トレーニングプラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/training-platform-tutorial) |  | ● |
 | [TransPerfect GlobalLink ダッシュボード](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/transperfect-globallink-dashboard-tutorial) |  | ● |
 | [Tranxfer](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tranxfer-tutorial) |  | ● |
 | [TravelPerk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/travelperk-provisioning-tutorial) | ● | ● |
@@ -1740,7 +1719,7 @@ Important
 | [uni-tel A/S](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/uni-tel-as-provisioning-tutorial) | ● |  |
 | [UNIFI](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/unifi-provisioning-tutorial) | ● | ● |
 | [uniFlow Online](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/uniflow-online-provisioning-tutorial) | ● | ● |
-| [私たちを統一する](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/unite-us-tutorial) |  | ● |
+| [Unite Us](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/unite-us-tutorial) |  | ● |
 | [Upwork Enterprise](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/upwork-enterprise-tutorial) |  | ● |
 | [ユーザー インタビュー](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/user-interviews-tutorial) |  | ● |
 | [V-Client](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/v-client-provisioning-tutorial) | ● | ● |
@@ -1748,7 +1727,7 @@ Important
 | [Vbrick Rev Cloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vbrick-rev-cloud-provisioning-tutorial) | ● | ● |
 | [Velpic SAML](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/velpicsaml-tutorial) |  | ● |
 | [Velpic](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/velpic-provisioning-tutorial) | ● | ● |
-| [ベラ スイート](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vera-suite-tutorial) |  | ● |
+| [Vera Suite](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vera-suite-tutorial) |  | ● |
 | [Verity](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/verity-tutorial) |  | ● |
 | [Veza](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/veza-tutorial) |  | ● |
 | [VIDA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vida-tutorial) |  | ● |
@@ -1757,29 +1736,29 @@ Important
 | [目に見えて](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/visibly-provisioning-tutorial) | ● | ● |
 | [Visitly](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/visitly-provisioning-tutorial) | ● | ● |
 | [Visma](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/visma-tutorial) |  | ● |
-| [VMware ID サービス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vmware-identity-service-tutorial) |  | ● |
+| [VMware Identity Service](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vmware-identity-service-tutorial) |  | ● |
 | [Vonage](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vonage-provisioning-tutorial) | ● | ● |
 | [Voyance](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/voyance-tutorial) |  | ● |
 | [Vtiger CRM (SAML)](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/vtiger-crm-saml-tutorial) |  | ● |
 | [WalkMe SAML2.0](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/walkme-saml-tutorial) |  | ● |
 | [WATS](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wats-provisioning-tutorial) | ● |  |
-| [ウェイ ウィ ドゥ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/waywedo-tutorial) |  | ● |
+| [私たちのやり方](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/waywedo-tutorial) |  | ● |
 | [Web Cargo Air](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/web-cargo-air-provisioning-tutorial) | ● | ● |
 | [WebCE](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/webce-tutorial) |  | ● |
-| [Webroot セキュリティ認識トレーニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/webroot-security-awareness-training-provisioning-tutorial) | ● |  |
+| [Webroot セキュリティ意識向上トレーニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/webroot-security-awareness-training-provisioning-tutorial) | ● |  |
 | [WebTMA](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/webtma-tutorial) |  | ● |
 | [WEDO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wedo-provisioning-tutorial) | ● | ● |
 | [Weekdone](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/weekdone-tutorial) |  | ● |
-| [Whimsical](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/whimsical-provisioning-tutorial) | ● | ● |
+| [風変わりな](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/whimsical-provisioning-tutorial) | ● | ● |
 | [WiggleDesk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wiggledesk-provisioning-tutorial) | ● | ● |
 | [WireWheel](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wirewheel-tutorial) |  | ● |
 | [Wistia](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wistia-tutorial) |  | ● |
 | [Wiz SSO](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wiz-sso-tutorial) |  | ● |
 | [Wootric](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/wootric-tutorial) |  | ● |
-| [実用的](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workable-tutorial) |  | ● |
-| [Workday から Active Directory](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-inbound-tutorial) | ● | ● |
+| [Workable](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workable-tutorial) |  | ● |
+| [Workday to Active Directory](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-inbound-tutorial) | ● | ● |
 | [Workday から Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-inbound-cloud-only-tutorial) | ● | ● |
-| [ワークデイ・ライトバック](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-writeback-tutorial) | ● | ● |
+| [Workday Writeback](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-writeback-tutorial) | ● | ● |
 | [Workday](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workday-tutorial) |  | ● |
 | [Workgrid](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workgrid-provisioning-tutorial) | ● | ● |
 | [Workpath](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/workpath-tutorial) |  | ● |
@@ -1791,17 +1770,17 @@ Important
 | [XM FAX と XM SendSecure](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/xm-fax-and-xm-send-secure-provisioning-tutorial) | ● | ● |
 | [Yardi eLearning](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/yardielearning-tutorial) |  | ● |
 | [YardiOne](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/yardione-provisioning-tutorial) | ● | ● |
-| [Yellowbox](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/yellowbox-provisioning-tutorial) | ● |  |
+| [イエローボックス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/yellowbox-provisioning-tutorial) | ● |  |
 | [Yonyx 対話型ガイド](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/yonyx-tutorial) |  | ● |
-| [大学のあなた](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/you-at-college-tutorial) |  | ● |
+| [YOU at College](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/you-at-college-tutorial) |  | ● |
 | [Zapier](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zapier-provisioning-tutorial) | ● |  |
 | [Zendesk](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zendesk-provisioning-tutorial) | ● | ● |
 | [Zenya](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zenya-provisioning-tutorial) | ● | ● |
-| [Zero](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zero-provisioning-tutorial) | ● | ● |
+| [ゼロ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zero-provisioning-tutorial) | ● | ● |
 | [Zip](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zip-provisioning-tutorial) | ● | ● |
 | [Zoho One](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoho-one-provisioning-tutorial) | ● | ● |
-| [政府向けのズーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoom-for-government-tutorial) |  | ● |
-| [ズーム](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoom-provisioning-tutorial) | ● | ● |
+| [政府向け Zoom](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoom-for-government-tutorial) |  | ● |
+| [Zoom](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zoom-provisioning-tutorial) | ● | ● |
 | [Zscaler B2B ユーザー ポータル](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zscaler-b2b-user-portal-tutorial) |  | ● |
 | [Zscaler Beta](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zscaler-beta-provisioning-tutorial) | ● | ● |
 | [Zscaler Internet Access ZSCloud](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/zscaler-internet-access-zscloud-tutorial) |  | ● |
@@ -1835,8 +1814,6 @@ Important
 ## Microsoft Entra ID ガバナンスを安全に展開するためのベスト プラクティス - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/best-practices-secure-id-governance
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra ID ガバナンスの展開をセキュリティで保護するためのベスト プラクティスについて説明します。
 
 このドキュメントでは、Microsoft Entra ID ガバナンスの展開をセキュリティで保護するためのベスト プラクティスについて説明します。
@@ -1957,8 +1934,6 @@ IT 環境のこの重要なコンポーネントのセキュリティ攻撃対�
 ## ライフサイクル ワークフローを使用してワークフローの実行を取り消す - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/cancel-workflow-runs
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-07-27
 - Summary: 自動化エラーや構成ミスの影響を防ぐために、ライフサイクル ワークフローで進行中またはキューに登録されたワークフローの実行を取り消す方法について説明します。
 
 ライフサイクル ワークフローを使用すると、管理者は進行中またはキューに入ったワークフローの実行を取り消して、自動化エラーや構成ミスによる広範な影響を防止または軽減できます。
@@ -2000,8 +1975,6 @@ IT 環境のこの重要なコンポーネントのセキュリティ攻撃対�
 ## カタログ アクセス レビュー - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/catalog-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: この記事では、カタログ アクセス レビューの内容、カタログ アクセス レビューの作成方法、およびレビューを完了する方法について説明します。
 
 Microsoft Entra ID ガバナンスのカタログ アクセス レビューを使用すると、レビュー担当者が複数のリソースの種類 (グループ、アプリケーション、カスタム切断リソースなど) へのユーザー アクセスを一度にレビューする方法を簡略化できます。 これにより、マネージャーとリソース所有者がマルチステージ プロセスを通じて効率的にアクセスをレビューできるようにしながら、適切なユーザーのみがアクセスを保持できるようになります。
@@ -2069,8 +2042,6 @@ Microsoft Graph を使用してプログラムでアクセス レビューを作
 ## カタログ アクセス レビューにアクセス パッケージを含める (プレビュー) - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/catalog-access-reviews-access-packages
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-10-29
 - Summary: Microsoft Entra のカタログ アクセス レビューにアクセス パッケージを含める方法、レビュー担当者を割り当てる方法、アクセス パッケージを拒否した場合の影響を理解する方法について説明します。
 
 Microsoft Entra ID ガバナンス、カタログ アクセス レビュー (プレビュー) にアクセス パッケージを含める機能がサポートされるようになりました。 ユーザーがアクセス パッケージを介してMicrosoft EntraアプリケーションまたはMicrosoft Entra グループにアクセスできる場合、レビュー担当者は、含まれるリソースごとに個別のエントリではなく、アクセス パッケージを表示します。
@@ -2125,8 +2096,6 @@ Note
 ## ライフサイクル ワークフローの状態を確認する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/check-status-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ユーザーがライフサイクル ワークフローの状態を確認する方法について説明します
 
 ワークフローを作成するときは、スケジュールとオンデマンドの両方で処理したユーザーに対して、ワークフローの状態と実行履歴を確認して適切に実行されていることを確認することが重要です。 ワークフローの状態に関する情報を取得するために、ライフサイクル ワークフローでは、実行とユーザー処理の履歴を確認できます。 この履歴では、ワークフローが実行された頻度と、正常に実行された対象ユーザーを確認するための概要も示されます。 また、ワークフローとそのタスクの両方の状態を確認することもできます。 ワークフローとそのタスクの状態を確認すると、実行中に発生するおそれがある潜在的な問題をトラブルシューティングすることができます。
@@ -2195,8 +2164,6 @@ Microsoft Graph の API を使用してユーザー処理結果のタスク処�
 ## ワークフローの実行ユーザー スコープを確認する - Microsoft Entra ID - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/check-workflow-execution-scope
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローの実行スコープに該当するユーザーを確認する方法について説明します。
 
 ワークフロースケジュールは、ワークフローの実行条件を満たすユーザーのワークフローを自動的に処理します。 この記事では、ワークフローの実行スコープに該当するユーザーを確認する手順について説明します。 実行条件の詳細については、「ワークフローの基本 」を参照してください。
@@ -2227,8 +2194,6 @@ Microsoft Graph を介して API を使用してワークフローの実行ユ�
 ## グループと & アプリケーションのアクセス レビューを完了する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/complete-access-review
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: グループ メンバーまたはアプリケーション アクセスのアクセス レビューを Microsoft Entra アクセス レビューで完了する方法について説明します。
 
 管理者は、 [グループまたはアプリケーションのアクセス レビューを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review) し、レビュー担当者 [がアクセス レビューを実行](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)します。 この記事では、アクセス レビューの結果を確認し、その結果を適用する方法について説明します。
@@ -2360,8 +2325,6 @@ Note
 ## 条件付きアクセス ポリシーから除外されたユーザーの管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/conditional-access-exclusion
-- Service: entra-id-governance / access-reviews
-- Article date: 2025-06-18
 - Summary: 条件付きアクセス ポリシーから除外されているユーザーを管理するためのアクセス レビューの使用方法について説明します
 
 理想的な世界では、すべてのユーザーが、組織のリソースへのアクセスをセキュリティで保護するアクセス ポリシーに従います。 ただし、ビジネス ケースには、例外を認める必要がある場合もあります。 この記事では、場合によっては除外が必要になる状況の例について説明します。 IT 管理者として、Microsoft Entra アクセス レビューを使用すると、このタスクを管理する、ポリシーの例外の見落としを防止する、これらの例外が定期的にレビューされていることの証明を監査人に提供することができます。
@@ -2485,8 +2448,6 @@ IT 管理者は、ポリシーに照らした除外グループの管理が、�
 ## ライフサイクル ワークフローで使用するためにロジック アプリを構成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/configure-logic-app-lifecycle-workflows
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローで使用するために Azure ロジック アプリを構成する
 
 既存の Azure ロジック アプリをライフサイクル ワークフローのカスタム タスク拡張機能で使う前に、まず互換性を持たせる必要があります。 このリファレンス ガイドでは、Azure ロジック アプリに互換性を持たせるために必要な手順の一覧を示します。 ライフサイクル ワークフロー ポータルを使って新しい互換性のあるロジック アプリを作成するためのガイドについては、「[カスタム タスク拡張機能に基づいて Logic Apps をトリガーする](https://learn.microsoft.com/ja-jp/entra/id-governance/trigger-custom-task)」を参照してください。
@@ -2767,8 +2728,6 @@ Azure ロジック アプリを**カスタム タスク拡張機能**で実行�
 ## グループとアプリケーションのアクセス レビューを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: グループ メンバーまたはアプリケーション アクセスのアクセス レビューを Microsoft Entra ID で作成する方法について説明します。
 
 従業員およびゲストに対するグループやアプリケーションへのアクセスは、時間の経過と共に変化します。 アクセスの割り当てが古いことで生じるリスクを軽減するために、管理者は Microsoft Entra ID を使用して、グループ メンバーまたはアプリケーションのアクセスに対するアクセス レビューを作成することができます。
@@ -3054,8 +3013,6 @@ Graph を使用してアクセス レビューを作成するには、Graph API 
 ## グループの PIM のアクセス レビューを作成する (プレビュー) - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review-pim-for-groups
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra ID でグループの PIM のアクセス レビューを作成する方法について説明します。
 
 この記事では、グループのアクティブメンバーと資格のあるメンバーを含む、グループの PIM の 1 つ以上のアクセス レビューを作成する方法について説明します。 レビューは、グループのアクティブなメンバー、レビューの作成時にアクティブなメンバー、グループの有資格のメンバーの両方に対して実行できます。
@@ -3110,8 +3067,6 @@ Graph を使用してアクセス レビューを作成するには、Graph API 
 ## ライフサイクル ワークフローを作成する - Microsoft Entra ID - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/create-lifecycle-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-03
 - Summary: テンプレートからライフサイクル ワークフローを作成するか、既存のワークフローを複製するか、Microsoft Graphを使用します。 本人確認テンプレートのプロファイルを構成します。
 
 ライフサイクル ワークフローを使用すると、ライフサイクル プロセスに関連付けられているタスクを、組織内で自分のライフサイクルを進めているユーザーに対して自動的に実行できます。 ワークフローは次のもので構成されます。
@@ -3215,8 +3170,6 @@ Microsoft Graphベータ API は変更される可能性があります。 運�
 ## カタログ ユーザー アクセス レビュー用のカスタム データ提供リソースをカタログに含める - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/custom-data-resource-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra カタログにカスタム データ提供リソースを含めて、切断されたアプリケーションのユーザー アクセス レビューを作成する方法について説明します。
 
 多くの場合、組織には、まだ Microsoft Entra と統合されていないが、引き続き管理する必要があるアプリケーションがあります。 カスタム データ提供のリソースを使用して、これらの切断されたアプリケーションを Microsoft Entra ID アクセス レビューに含めるには、アクセス データをカタログに直接アップロードします。
@@ -3264,11 +3217,11 @@ Microsoft Graphベータ API は変更される可能性があります。 運�
 8. **[Next: Details](次へ: 詳細)** を選択します。
 9. **[詳細]** タブで、次を入力します。
 
-    - **[サブスクリプション** ] - サブスクリプションを選択します。
-    - **リソース グループ - リソース** グループを選択します。
+    - **Subscription** - サブスクリプションを選択します。
+    - **リソース グループ** - リソース グループを選択します。
     - **ロジック アプリ名** - ロジック アプリの名前。
 
-    [Image: 指定されたカスタム データ リソースの一部としてロジック アプリの詳細を入力するスクリーンショット。]
+    [Image: 提供されたカスタム データ リソースの一部としてロジック アプリの詳細を入力するスクリーンショット。]
 10. [ **ロジック アプリの作成** ] を選択して、新しいロジック アプリをデプロイします。
 11. **保存** を選択します。
 12. [**] を選択し、[**] を追加します。
@@ -3280,7 +3233,14 @@ Microsoft Graphベータ API は変更される可能性があります。 運�
 3. [Access reviews template]\(アクセス レビュー テンプレート\) 画面で、**カタログ内で複数のリソースタイプにわたるユーザーアクセスをレビューする** を選択し、**カタログレビュー テンプレート**を選択します。 [Image: アクセス レビュー テンプレート ページのスクリーンショット。]
 4. ワークフローに関する [基本情報](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review) を入力し、[ **次へ**] を選択します。
 5. [リソース] タブで、 **リソース** を追加したカタログを選択し、[ **次へ**] を選択します。
-6. [ **校閲者とスケジュール** ] タブで、アクセス レビューを実施するレビュー担当者を選択します。 現時点では、アクセス レビューの対象となるユーザーのマネージャーをレビュー担当者として設定できる単一ステージ レビューのみです。
+6. [ **校閲者とスケジュール** ] タブで、校閲者を選択します。 2 段階のレビューを構成できます。 ステージごとに、**ユーザーのマネージャー**、**リソース所有者**、または**ユーザーが自分のアクセス権を確認**を選択します。 リソース所有者は、リソースの種類によって異なります。
+
+    - アプリケーションの場合、アプリケーション所有者はアクセスを確認します。
+    - グループの場合、グループ所有者はアクセス権を確認します。
+    - アクセス パッケージの場合、アクセス パッケージの割り当てマネージャーはアクセスを確認します。
+    - カスタムの切断されたリソースの場合、CSV テンプレートの `EntitlementOwners_Users` 列と `EntitlementOwners_Groups` 列で指定されたリソース所有者がアクセスを確認します。
+
+    プライマリ レビュー担当者を特定できない場合は、フォールバック レビュー担当者として任意のユーザーまたはグループを選択できます。
 7. **を選択して**を作成します。
 
 Microsoft Graph を使用してプログラムでアクセス レビューを作成することもできます。 詳細については、「 [カタログでの単一ステージのアクセス レビューの作成」を](https://learn.microsoft.com/ja-jp/graph/api/accessreviewset-post-definitions?view=graph-rest-beta&tabs=http&preserve-view=true#example-6-create-a-single-stage-access-review-on-a-catalog)参照してください。
@@ -3289,7 +3249,7 @@ Microsoft Graph を使用してプログラムでアクセス レビューを作
 
 [Image: ロジック アプリのトリガー履歴のスクリーンショット。]
 
-ロジック アプリは、アクセス レビューが開始されると通知を受け取り、レビュー用のカスタム データを自動的にアップロードするように構成できます。 ロジック アプリは、レビューが完了したときにも通知を受け取り、未確認または拒否の決定に適用結果を設定するように構成できます。 詳細については、「決定を [アップロードおよび修復するためのロジック アプリの構成」](https://github.com/Azure/azure-quickstart-templates/blob/master/application-workloads/identity-governance/byod-logic-app/README.md)を参照してください。
+ロジック アプリは、アクセス レビューが開始されると通知を受け取り、レビュー用のカスタム データを自動的にアップロードするように構成できます。 ロジック アプリは、レビューが完了したときにも通知を受け取り、未確認または拒否の決定に適用結果を設定するように構成できます。 詳細については、[「決定をアップロードおよび修復するためのロジック アプリの構成」](https://github.com/Azure/azure-quickstart-templates/blob/master/application-workloads/identity-governance/byod-logic-app/README.md)を参照してください。
 
 ### カスタム データを手動でアップロードする
 
@@ -3326,7 +3286,7 @@ Microsoft Graph を使用してプログラムでアクセス レビューを作
 
 注
 
-レビューの開始時にファイルを自動的にアップロードするもう 1 つのオプションは、ロジック アプリテンプレートを使用[することです。](https://github.com/Azure/azure-quickstart-templates/blob/master/application-workloads/identity-governance/byod-logic-app/README.md)
+レビューの開始時にファイルを自動的にアップロードするもう 1 つのオプションは、ロジック アプリを使用する方法です: [logic app template](https://github.com/Azure/azure-quickstart-templates/blob/master/application-workloads/identity-governance/byod-logic-app/README.md)。
 
 ### 結果を手動で適用する
 
@@ -3335,14 +3295,14 @@ Microsoft Graph を使用してプログラムでアクセス レビューを作
 1. **ID ガバナンス**&gt;**アクセス レビュー**を参照します。
 2. 作成したカタログ アクセス レビューを選択します。
 3. アクセス レビューの概要画面で、アクセス レビューの現在のインスタンスを選択します。
-4. 結果ページでは、修復する 1 つ以上の決定を選択できます。
+4. 結果ページでは、対処する 1 つ以上の判定を選択できます。
 
     [Image: 修復する決定を選択するスクリーンショット。]
-5. [ **結果の適用** ] を選択して、適用結果を **[正常に適用] に設定します**。
+5. [ **結果の適用** ] を選択して、適用結果を **[正常に適用]** に設定します。
 
 注
 
-修復は、カスタム データ提供のリソースに対して行われ、結果が **承認**されない決定に対してのみ実行できます。
+修復は、カスタム データで提供されるリソースに対して行われ、結果が **Approve** ではない決定に対してのみ実行できます。
 
 ### アクセス CSV フィールドのカスタム データ
 
@@ -3362,8 +3322,8 @@ Microsoft Graph を使用してプログラムでアクセス レビューを作
 | 権限タイプ | アクセス許可のカテゴリを示します。 |
 | ScopeId | アプリケーションの一意識別子。 |
 | ScopeDisplayName | アプリケーションの表示名。 |
-| EntitlementOwners\_Users | アクセス許可の**ユーザー ID 所有者Microsoft Entra ID**コンマ区切りのリスト。 |
-| EntitlementOwners\_Groups | アクセス許可の**グループ ID グループ所有者Microsoft Entra ID**コンマ区切りのリスト。 |
+| EntitlementOwners\_Users | アクセス許可の所有者である**Microsoft Entra ID ユーザー ID**のコンマ区切りリスト。 |
+| EntitlementOwners\_Groups | アクセス許可の**Microsoft Entra ID Group ID**のグループ所有者のコンマ区切りリスト。 |
 | カスタムデータ | 意思決定を行うときにレビュー担当者により多くのコンテキストを提供できる追加情報。 |
 
 注
@@ -3429,8 +3389,6 @@ Content-Type: application/json
 ## Microsoft Entra とアプリケーション データを使用してカスタム レポートを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/custom-entitlement-report-with-adx-and-entra-id
-- Service: entra-id-governance
-- Article date: 2025-04-09
 - Summary: このチュートリアルでは、Microsoft Entra のデータを使用して、Azure Data Explorer でカスタマイズされたレポートを作成する方法について説明します。
 
 このチュートリアルでは、Microsoft Entra ID および Microsoft Entra ID ガバナンス サービスのデータを使用して [、Azure Data Explorer](https://learn.microsoft.com/ja-jp/azure/data-explorer/data-explorer-overview) でカスタマイズされたレポートを作成する方法について説明します。
@@ -4283,8 +4241,6 @@ Microsoft Entra 以外のソースから Azure Data Explorer にデータを取�
 ## アプリケーション データを使用してカスタム レポートを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/custom-entitlement-report-with-other-sources
-- Service: entra-id-governance
-- Article date: 2025-04-11
 - Summary: このチュートリアルでは、Microsoft Entra に加えて、より多くのソースからのデータを使用して、Azure Data Explorer でカスタマイズされたレポートを作成する方法について説明します
 
 チュートリアル「 [Microsoft Entra のデータを使用して Azure Data Explorer でカスタマイズされたレポートを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/custom-entitlement-report-with-adx-and-entra-id) する」では、Microsoft Entra ID および Microsoft Entra ID ガバナンス サービスのデータを使用して [、Azure Data Explorer で](https://learn.microsoft.com/ja-jp/azure/data-explorer/data-explorer-overview) カスタマイズされたレポートを作成する方法について説明します。
@@ -4381,8 +4337,6 @@ EntraUsers
 ## Azure Logic Apps に対するカスタム拡張機能の拡張性をセキュリティで保護する際のベスト プラクティス - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/custom-extension-security
-- Service: entra-id-governance
-- Article date: 2024-08-28
 - Summary: Azure Logic Apps に対するカスタム拡張機能の拡張性をセキュリティで保護する際のベスト プラクティスに関するリファレンス ガイドです。
 
 この記事では、Azure Logic Apps に対する Microsoft Entra ID Governance カスタム拡張機能の拡張性をセキュリティで保護するためのベスト プラクティスについて説明します。 このガイダンスは、 [エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logic-apps-integration)、 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility)に固有であり、Azure Logic Apps 用に公開されている [一般的なセキュリティ ガイダンス](https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-securing-a-logic-app?tabs=azure-portal) を補完するものです。
@@ -4481,8 +4435,6 @@ Logic Apps では、[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra
 ## ワークフロー タスクから送信されるメールをカスタマイズする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/customize-workflow-email
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフロー内のタスクを使用して送信するメールをカスタマイズするためのステップ バイ ステップ ガイドを取得します。
 
 ライフサイクル ワークフローには、メール通知を送信するいくつかのタスクが用意されています。 メール通知は、特定のワークフローのニーズに合わせてカスタマイズできます。 これらのタスクの一覧については、「 [ライフサイクル ワークフローの組み込みタスク](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks)」を参照してください。
@@ -4622,8 +4574,6 @@ Microsoft Graph API を使用してライフサイクル ワークフローで�
 ## ワークフロー スケジュールをカスタマイズする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/customize-workflow-schedule
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローのスケジュールをカスタマイズする方法について説明します。
 
 ライフサイクル ワークフローを使用してワークフローを作成する場合、組織のニーズに合ったスケジュールに合わせて完全にカスタマイズできます。 既定では、ワークフローは 3 時間ごとに実行されるようにスケジュールされています。 最小1時間から最大24時間までの間隔で設定できます。
@@ -4651,8 +4601,6 @@ Microsoft Graph API を使用してワークフロー設定をスケジュール
 ## マイ アクセス (プレビュー) で承認とアクセス レビューを委任する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/delegate-approvals-my-access
-- Service: entra-id-governance
-- Article date: 2026-06-03
 - Summary: マイ アクセスで承認とアクセス レビューを別のユーザーに委任する方法について説明します。
 
 マイ アクセスでの承認委任を使用すると、承認者は、アクセス パッケージの承認要求とマルチリソース アクセス レビューに応答するように別の個人を割り当てることができます。 この機能は、休暇、旅行、またはその他のコミットメントのために承認者が利用できない場合の生産性を維持するのに役立ちます。
@@ -4770,8 +4718,6 @@ Microsoft Graph API を使用してワークフロー設定をスケジュール
 ## ライフサイクル ワークフローを削除する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/delete-lifecycle-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローを削除する方法について説明します。
 
 不要になったワークフローは削除できます。 このようなワークフローを削除することで、ライフサイクル戦略を最新の状態に維持できます。
@@ -4832,8 +4778,6 @@ Microsoft Graph 経由で API を使用して削除されたワークフロー�
 ## Microsoft Entra アクセス レビューの展開を計画する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/deploy-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: アクセス レビューのデプロイを成功させるための計画ガイド。
 
 [Microsoft Entra アクセス レビューは、](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)[リソース アクセス ライフサイクル](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview)を管理することで、組織の企業の安全性を高めるのに役立ちます。 アクセス レビューでは、次のことができます。
@@ -5274,8 +5218,6 @@ Microsoft Entra IDと統合されたリソースのアクセスをレビュー�
 ## ワークフロー履歴レポートをダウンロードする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/download-workflow-history
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ライフサイクル ワークフローの履歴をダウンロードする方法について説明します。
 
 ライフサイクル ワークフロー履歴機能を使用すると、ワークフローの実行、タスクの処理、ユーザーの処理など、ワークフローのアクションに関する詳細を表示できます。 Microsoft Entra 管理センターから、アクションが実行されてから最大 30 日間、この情報をフィルター処理できます。 この情報を長期間保存するには、履歴を CSV レポートとして保存します。 この記事では、これらのレポートをダウンロードする方法について説明します。
@@ -5302,13 +5244,618 @@ Microsoft Entra 管理センターを使用してワークフローの履歴レ�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-data-collection"} -->
+## 動的アクセス許可のデータ収集 - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-data-collection
+- Summary: 動的アクセス許可Microsoft Entra ID ガバナンス収集される Snowflake データ (ID、アクセス、構成、アクティビティのメタデータなど) について説明します。
+
+このリファレンスでは、Snowflake アプリケーションからアクセス許可を修復するために、Microsoft Entra ID ガバナンス動的アクセス許可によって読み取られたデータについて説明します。 この情報は、人間以外の ID を分析し、最小限の特権を確保するためにMicrosoft Entraによって利用されます。
+
+動的アクセス許可はプレビュー段階であり、機能は変更される可能性があります。 動的アクセス許可のライセンス要件はまだ発表されていません。 プレビュー期間中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7**。エージェント 365 とMicrosoft Entra スイートが含まれます。
+
+### 動的アクセス許可に必要なアクセス許可
+
+動的アクセス許可は、サポートされている各アプリケーションの接続 ID の有効な特権に依存して、次の操作を行います。
+
+- **過剰なアクセスを検出する:** エージェントのアクセスを評価するために必要な ID、ロール、アクセス許可、およびアクティビティのメタデータを読み取る。
+- **過剰なアクセスを修復する:** サポートされているロールの割り当てを取り消すか、適切なサイズのアクセスに調整するか、サポートされている ID を無効にします。
+- **タスク スコープのアクセス許可を割り当てます。** 承認されたタスクに対してサポートされているアクセス権を付与および取り消します。
+
+必要な特権とサポートされる操作は、アプリケーションによって異なります。
+
+### Snowflake
+
+Microsoft Entraが動的アクセス許可のために Snowflake と統合されている場合、Microsoft Entraは、ユーザー、ロール、アクセス許可、オブジェクト、セキュリティ構成、およびアクティビティに関する Snowflake メタデータを読み取ります。 コレクションは、コネクタの特権、Snowflake の可視性ルール、およびアカウントで使用できる機能によって異なります。
+
+#### ID と構成データ
+
+次の表は、収集される可能性があるメタデータの形式をまとめたものです。
+
+| Category | 収集されるデータ |
+| --- | --- |
+| ユーザー | ユーザー識別子、名前、電子メール アドレス、ユーザーの種類、アカウントの状態、タイムスタンプ、セッションの既定値、所有権、コメント、認証構成インジケーター。 |
+| ロールと許可 | アカウント、データベース、アプリケーション、およびインスタンス ロール。ロールのプロパティ。特権の付与。ユーザーとロールの割り当て。ロール階層。Snowflake Native Apps に付与します。 許可の詳細には、特権、オブジェクト、受信者、許可オプション、権限付与ロール、タイムスタンプが含まれます。 |
+| 今後の付与 | 受信者ロール、オブジェクトの種類、データベースまたはスキーマのスコープなど、新しいオブジェクトに自動的に適用する権限の定義。 これらは既存のオブジェクトには付与されません。 |
+| オブジェクトとアカウント情報 | データベースおよびデータ オブジェクト、コンピューティング リソース、処理オブジェクト、関数、プロシージャ、AI オブジェクト、アプリケーション、セキュリティ オブジェクトのインベントリとプロパティ。 メタデータには、名前、識別子、所有者、コメント、タイムスタンプ、オブジェクト定義、サービス エンドポイントの詳細を含めることができます。 アカウント コンテキストには、組織、アカウント、リージョン、Snowflake バージョンが含まれます。 |
+| セキュリティ構成 | 統合の種類や有効な状態など、Snowflake によって公開されるセキュリティ統合プロパティ。外部 OAuth で特権ロールをブロックするためのアカウント設定。およびネットワークと認証ポリシーのインベントリ。 コレクションには、すべてのネットワークまたは認証ポリシーの完全な定義が含まれるわけではありません。 |
+| 選択したタグ | 選択した秘密度、分類、重要度、環境、認定、プライバシー、セマンティック タグ。 収集されるデータには、すべてのタグ値や継承された関連付けではなく、タグ値と直接のオブジェクトまたは列の関連付けが含まれます。 |
+
+ユーザー認証インジケーターは、資格情報または認証方法が構成されているかどうかを示します。 パスワード、秘密キー、トークン値ではありません。
+
+ロールレコードと許可レコードは、すべてのユーザーの有効な特権の事前計算されたリストではなく、割り当てと階層を記述します。
+
+#### 活動データ
+
+既定のアクティビティのルックバックは 90 日です。 このウィンドウは、すべてのメタデータ コレクションではなく、アクティビティ クエリに適用されます。
+
+| アクティビティ ソース | 収集されるデータ |
+| --- | --- |
+| [ログイン履歴](https://docs.snowflake.com/en/sql-reference/account-usage/login_history) | すべてのログイン試行ではなく、コレクション ウィンドウ内で特定されたユーザーごとに成功した最新のログイン。 詳細には、イベント時間、ユーザー名、クライアント IP アドレス、クライアントの種類、認証要素、接続情報が含まれます。 |
+| [クエリ履歴](https://docs.snowflake.com/en/sql-reference/account-usage/query_history) | ユーザー、ロール、クエリの種類、実行状態、エラー、およびウェアハウス別に集計されたクエリ アクティビティ。 サマリーには、クエリ数と、最初と最後の出現時刻が含まれます。 成功したアクティビティと失敗したアクティビティの両方を表すことができます。 実行された SQL テキストが選択されていません。 |
+| [アクセス履歴](https://docs.snowflake.com/en/sql-reference/account-usage/access_history) | 直接参照されるオブジェクト、基になるオブジェクト、および変更されたオブジェクトの集計アクティビティ。 詳細には、ユーザー、オブジェクト識別子と型、クエリ数、最新のアクティビティ時間、アクセスまたは変更された列名が含まれます。 |
+
+アクセス履歴コレクションには、ソース ビューのすべてのフィールドが含まれているわけではありません。 収集された列名は、すべてのテーブルのすべての列の完全なインベントリではありません。
+
+#### データの境界と制限事項
+
+このコレクションでは、Snowflake の顧客定義テーブルからビジネス データ行に対してクエリを実行したり、クエリ履歴から実行された SQL テキストを選択したりすることはありません。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-manage-catalog-settings"} -->
+## カタログの動的アクセス許可設定を管理する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-manage-catalog-settings
+- Summary: Microsoft Entra 管理センターを使用して、Microsoft Entra ID ガバナンスのカタログに対する動的アクセス許可の修復を有効または無効にする方法について説明します。
+
+Identity Governance 管理者は、Microsoft Entra ID ガバナンス では、カタログの動的アクセス許可の修復機能を有効または無効にできます。 この記事では、Microsoft Entra 管理センター の**[アクセス許可の修復]**設定を変更する方法について説明します。
+
+動的アクセス許可とそのアクセス許可の修復の詳細については、「[動的アクセス許可とは](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview)」を参照してください。
+
+アクセス許可の修復機能は、カタログ内の特定のリソースで使用できます。 使い始めたばかりの場合は、「[チュートリアル: Microsoft Entra の動的アクセス許可を使用して Snowflake のエージェントのアクセス許可リスクを軽減する](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-dynamic-permissions-prevent-excessive-permissions)」を参照してください。
+
+### Prerequisites
+
+動的アクセス許可はプレビュー段階であり、機能は変更される可能性があります。 動的アクセス許可のライセンス要件は、まだ発表されていません。 プレビュー中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7**（Agent 365 と Microsoft Entra スイート を含む）
+
+### カタログの動的アクセス許可の修復を有効にする
+
+Important
+
+各アプリケーションには独自の 90 日間のレポート期間があり、アクセス許可の修復が有効になっているカタログ内のアプリケーションに対してアクセス許可の修復が構成された時点から始まります。 この期間中、動的アクセス許可レポートは検知結果と計画されている是正措置を表示しますが、それらを自動的に適用することはありません。
+
+Microsoft では、個々の検出の例外を承認して、それらの検出の修復を防ぐ機能を開発しています。 レポートから修復への自動切り替えは、この機能が使用可能になるまで開始されません。
+
+カタログのアクセス許可の修復を有効にするには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**動的なアクセス許可 (プレビュー)**を参照します。
+3. [**リソース**] を選択し、[**動的アクセス許可を有効にする**] を選択します。
+
+    [Image: [動的アクセス許可を有効にする] ボタンが強調表示されている [動的なアクセス許可リソース] ページのスクリーンショット。]
+4. アクセス許可の修復を有効にするカタログを選択します。
+5. カタログに適切なリソースがあることを確認し、**[アクセス許可の修復]** を **[有効]** に設定します。
+6. [**動的アクセス許可を有効にする**] を選択します。
+
+    [Image: 最後の [動的なアクセス許可を有効にする] ボタンが強調表示されている、カタログに対して有効になっているアクセス許可の修復のスクリーンショット。]
+
+### カタログの動的アクセス許可の修復を無効にする
+
+カタログのアクセス許可の修復を無効にするには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**Entitlement 管理**に移動します。
+3. **カタログ** を選択します。
+4. 動的アクセス許可機能を無効にする対象のカタログを選択します。
+5. **編集**を選択します。
+6. **アクセス許可の修復を** **[有効]** から **[無効]** に変更します。
+
+    [Image: [アクセス許可の修復] 設定が [無効] 状態で強調表示されているカタログ設定のスクリーンショット。]
+7. **保存** を選択します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-manage-separation-duties"} -->
+## 動的アクセス許可の職務の分離の管理 - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-manage-separation-duties
+- Summary: Microsoft Entra ID ガバナンスで、動的アクセス許可の職務の分離ルールをインポート、更新、有効化、無効化、および削除する方法について説明します。
+
+Identity Governance 管理者は、Microsoft Entra ID ガバナンス で動的アクセス許可の職務分掌ルールを管理できます。
+
+Note
+
+動的アクセス許可 (プレビュー) における職務の分離により、組織はアプリケーションとリソースの認可モデルおよび構成要素を使用して、ルールを定義することができます。 これらのプレビュー機能は、エンタイトルメント管理における[アクセス パッケージ向けの一般提供されている職務の分離機能](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)とは別です。
+
+この記事では、ルールをインポート、更新、有効化、無効化、削除する方法と、影響を受けるエージェントの非人間 ID を確認できる場所について説明します。
+
+### Prerequisites
+
+動的アクセス許可はプレビュー段階であり、機能は変更される可能性があります。 動的アクセス許可のライセンス要件は、まだ公表されていません。 プレビュー中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7** には、Agent 365 と Microsoft Entra スイート が含まれます。
+
+職務の分離をサポートするリソースをあらかじめ設定しておきます。 これから使用を開始しようとしている場合は、「[チュートリアル: Microsoft Entra の動的アクセス許可を使用して Snowflake 内のエージェントのアクセス許可のリスクを軽減する](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-dynamic-permissions-prevent-excessive-permissions)」を参照してください。
+
+### 職務分掌ルールの詳細を表示する
+
+職務分掌ルールの詳細を確認するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**動的アクセス許可 (プレビュー)**&gt;**職務の分離** に移動します。
+
+    [Image: カタログの 2 つの職務の分離ルールのスクリーンショット。説明、リソース、および有効な状態が示されています。]
+3. ルールの名前を選択します。
+
+    [Image: オブジェクト ID と競合する Snowflake アカウント ロールの 2 つのセットを示す職務の分離ルールのスクリーンショット。]
+
+### 職務の分離ルールをインポートする
+
+CSV ファイルから職務分掌ルールをインポートするには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **[ID ガバナンス]**&gt;**[動的アクセス許可 (プレビュー)]**&gt;**[職務の分離]** に移動します。
+3. **ルールのインポート** を選択します。
+
+    [Image: 選択したカタログにルールを追加するための [Import rules (ルールのインポート)] が強調表示されている [Separation of duties (職務の分離)] ページのスクリーンショット。]
+4. **テンプレートをダウンロード** を選択して、CSV テンプレートをダウンロードします。
+5. CSV テンプレートを使用する職務の分離ルールで更新します。 Snowflake の例については、 Snowflake の CSV の例を参照してください。
+6. [ **ファイルの選択]** を選択し、CSV ファイルを選択してアップロードします。
+7. 作成または更新されるルール数が示されたインポート メッセージを確認します。 検証でエラーが報告された場合、CSV ファイルを修正して、再度アップロードしてください。
+8. **[確認とインポート]** を選択します。
+9. インポートするルールの一覧を確認します。
+10. **インポート** を選択します。
+11. インポート結果を確認します。 すべてのルールが正常にインポートされた場合は、[ **ルールに戻る**] を選択します。
+
+#### Snowflake の CSV の例
+
+この例では、例示用のカスタム Snowflake アカウント ロールに対して 2 つのルールを定義します。 リソース識別子とロール名を環境の値に置き換えます。
+
+- `PermissionSet1` と `PermissionSet2`: ID が一緒に保持してはならない Snowflake アカウント ロールの正確な名前を使用します。
+- `ResourceOriginId`: リソースの `originId` ではなく、Microsoft Graph [List resources API](https://learn.microsoft.com/ja-jp/graph/api/accesspackagecatalog-list-resources?tabs=http) によって返される `id` を使用します。 または、カタログ内のリソースの正確な表示名を使用します。
+- `Status`: `active` を使用してルールを有効にするか、 `inactive` を使用して無効にします。
+- `incompatiblePermissionSetId`: ルールを作成するには、この値を空のままにします。 既存のルールを更新するには、その **オブジェクト ID** を使用します。 この値を見つけるには、[ **職務の分離** ] ページでルール名を選択して、ルールの詳細を開きます。
+
+次の CSV では、リソースの配信元 ID を使用して、有効な財務ルールと無効なマスク ルールを作成します。
+
+```csv
+Name,Description,ResourceOriginId,PermissionSet1,PermissionSet2,Status,incompatiblePermissionSetId
+"Separate finance data changes and auditing","Prevent the same identity from modifying finance data and independently auditing that data.","a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1","FINANCE_DATA_WRITER","FINANCE_AUDITOR","active",""
+"Separate masking administration and sensitive data access","Prevent the same identity from managing masking policies and reading the sensitive data those policies protect.","a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1","MASKING_POLICY_ADMIN","SENSITIVE_DATA_READER","inactive",""
+```
+
+または、次の CSV は、カタログ内のリソースの正確な表示名を使用して同じルールを定義します。
+
+```csv
+Name,Description,ResourceOriginId,PermissionSet1,PermissionSet2,Status,incompatiblePermissionSetId
+"Separate finance data changes and auditing","Prevent the same identity from modifying finance data and independently auditing that data.","Snowflake for Microsoft Entra ID","FINANCE_DATA_WRITER","FINANCE_AUDITOR","active",""
+"Separate masking administration and sensitive data access","Prevent the same identity from managing masking policies and reading the sensitive data those policies protect.","Snowflake for Microsoft Entra ID","MASKING_POLICY_ADMIN","SENSITIVE_DATA_READER","inactive",""
+```
+
+### 職務の分離ルールの更新
+
+職務の分離ルールが互換性がないと宣言するロールを変更するには、[職務の分離ルールのインポート] を使用します。 CSV ファイル内の `incompatiblePermissionSetId` をルールのオブジェクト ID に設定します。この **ID は**、ルール名を選択してその詳細を表示するときに表示されます。
+
+ルールの名前、説明、または有効/無効の状態を更新するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**動的アクセス許可 (プレビュー)**&gt;**職務の分離** に移動します。
+3. 更新するルールの名前を選択します。
+4. **編集**を選択します。
+5. 名前、説明、または有効な状態を更新します。
+6. **次へ** を選択します。
+7. **確認して保存** を選択します。
+8. **変更を保存**を選択します。
+
+### 職務分掌ルールを有効、無効、または削除する
+
+職務分掌のルールを有効、無効、または削除するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**動的アクセス許可 (プレビュー)**&gt;**職務の分離** に移動します。
+3. 有効、無効、または削除するルールのチェック ボックスをオンにします。
+4. **[選択項目を有効にする]**、**[選択項目を無効にする]**、または **[選択項目を削除]** を選択します。
+
+### 職務分掌の競合を表示する
+
+有効な職務の分離ルールと競合するアクセス許可が ID に保持されている場合、競合は **検出**に表示されます。 詳細については、「[検出と修復を表示する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-review-detections-remediations)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-overview"} -->
+## 動的アクセス許可とは (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview
+- Summary: Microsoft Entraが AI エージェントのアクセス許可を管理する方法について説明します。
+
+Microsoft Entra Dynamic permissions は、組織が自社のアプリケーション内の ID に割り当てられたアクセス許可について最小特権を確保するのに役立つ、新しい ID ガバナンス機能です。
+
+多くの組織では、従業員がアプリケーションを利用する際に、すでにゼロ トラスト モデルを導入していますが、エージェントの登場により、ゼロ トラストの原則はさらに重要になっています。 エージェントが従業員を支援している場合、エージェントは、それを使用する従業員のすべての永続的なアクセス権を自動的に継承しないようにする必要があります。 エージェントは、最初は何の権限も持たず、承認されたタスクの実行に必要な権限だけを、そのタスクに必要な期間に限って付与されるべきです。 同様に、独自のIDを持つ自律エージェントには、そのタスクの実行に必要な権限のみを付与するべきであり、悪用されるおそれのある権限を割り当てるべきではありません。
+
+動的アクセス許可アプローチでは、組織全体のポリシーがエージェントに対する外側の境界線となるガードレールを定め、エージェントに持つべきでないアクセス許可が付与されるのを防ぎます。 その後、アクセス許可は、タスクに対してさらにスコープが設定され、期限付きになり、タスクが変更または完了すると縮小または削除されます。 従業員に割り当てられたアクセス許可は変更されませんが、エージェントは、タスクをスコープとする独自のアクセス許可を持つ独自の ID を受け取る場合があります。 この新機能は、動的エージェント リスクと動的な条件付きアクセスによって強化されます。
+
+新しい ID ガバナンス プレビューでは、ビジネス アプリケーションの自律 AI エージェントの非人間 ID に割り当てられている過剰なアクセス許可が検出されます。
+
+### Prerequisites
+
+動的アクセス許可は、プロビジョニング アカウントの検出やエンタイトルメント管理など、Microsoft Entra の機能を基盤としており、アプリケーションへの接続を通じて ID を検出し、それらのアクセスを評価し、サポートされている修復を実行します。
+
+動的アクセス許可はプレビュー段階であり、機能は変更される可能性があります。 動的アクセス許可のライセンス要件はまだ発表されていません。 プレビュー中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7** には、Agent 365 と Microsoft Entra スイート が含まれます。
+
+### 過剰な特権を持つエージェント ID の検出と修復 (プレビュー)
+
+エージェントのアクセスは、エージェントが実行されるプラットフォームに限定されるわけではありません。 動的なアクセス許可は、アクセスするアプリケーションとリソースでエージェントがどのように表されるか、およびそれらの ID で実行できる内容に焦点を当てています。
+
+#### エージェントの実行場所とアクセスするもの
+
+エージェント プラットフォームとリソース アプリケーションは、エージェントに関するさまざまな観点を提供します。
+
+| Perspective | 説明内容 |
+| --- | --- |
+| エージェント プラットフォーム | エージェントが実行される場所とそのランタイム コンテキスト。 |
+| アプリケーションとリソース | エージェントが ID、ロール、アクセス許可、およびその他の承認コンストラクトを介してアクセスするシステムとデータ。 |
+
+[Microsoft Agent 365 の接続プラットフォーム](https://learn.microsoft.com/ja-jp/microsoft-agent-365/admin/connected-platforms)では、サポートされているエージェント プラットフォームからのエージェントの検出と管理に重点を置いています。 動的アクセス許可は、重要なビジネス アプリケーションとリソースで表される ID とアクセスをより深く理解して、プラットフォームの観点を補完します。
+
+エージェントは、あるプラットフォーム上で実行され、別のアプリケーションのリソースにアクセスできます。 そのリソース アプリケーションでのロールとアクセス許可を理解すると、エージェントの実行場所に関係なく、過剰なアクセスを特定するのに役立ちます。
+
+[Image: ターゲット リソースへのエージェント アクセス、エージェント 365 を使用したエージェント プラットフォームの登録、およびMicrosoft Entraへの接続の図。]
+
+#### プレビューでのエージェント ID カバレッジ
+
+プレビューでは、Snowflake のエージェント ID がサポートされています。 サポートされている ID の種類、接続要件、およびセットアップ手順については、「[チュートリアル: Microsoft Entra の動的アクセス許可を使用して Snowflake 内のエージェントのアクセス許可リスクを軽減する](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-dynamic-permissions-prevent-excessive-permissions)」を参照してください。
+
+#### 過剰なアクセスの入力
+
+プレビューは、2 つのチェックから始まります。エージェントが過剰な **特権レベル** を持たず、**職務の分離の競合**の対象とならないことを確認します。 これらにより、強力なアクセス許可や、組織のルールに違反するアクセスの組み合わせを持つエージェントを特定できます。
+
+- **特権レベル:** 動的アクセス許可では、アプリケーション固有のアクセス許可とロールを **低**、**中**、**高**、または **重大** に対応付ける正規の特権分類モデルが導入されています。 これにより、それらを置き換えることなく、異なる認可モデル間で権限を一貫した方法で理解できます。 分類は、リソースの機密性やビジネスの重要度に関係なく、アクセス許可またはロールが許可する内容を反映します。 プレビュー期間中、動的アクセス許可は、所有権の取得、アクセス権の付与、またはセキュリティ制御の変更を行う権限など、**重大** に分類された権限またはロールを持つエージェントにフラグを付けます。 詳細については、「[動的アクセス許可の特権レベル](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-privilege-levels)」を参照してください。
+- **職務分掌の競合:** 組織は、アプリケーションとリソースの認可モデルとコンストラクトを使用して、相反するアクセスを定義できます。 たとえば、ルールは、ID が財務データを変更し、そのデータを個別に監査できるようにするロール間の競合を識別できます。 これにより、各ロールの権限のみを個別に評価するのではなく、同時に保持すべきではないアクセス権の組み合わせが評価されます。 詳細については、[動的アクセス許可の職務の分離を管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-manage-separation-duties)を参照してください。
+
+職務の分離プレビューは、一般提供されている[アクセス パッケージ向けの職務の分離機能](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)とは別です。 これらの機能は、ユーザーがアクセス パッケージを要求するときに、互換性のないアクセス パッケージの割り当てとグループ メンバーシップをチェックします。 動的アクセス許可により、接続されたアプリケーションの独自の承認モデルで表現される規則が追加されます。
+
+### 意図に基づく、タスクに範囲が設定されているアクセス許可の割り当て
+
+検出と修復のプレビューに加えて、2 つ目の動的アクセス許可プレビューでは、タスク スコープのアクセス許可の割り当てが可能になり、エージェントは特定のタスクのアクセス許可を動的に要求できます。 動的アクセス許可は、エージェントの意図と、実行しようとしているタスクを、そのタスクを完了するために必要な最小限の特権のアクセス許可に変換します。 このアプローチは、Microsoft Ignite で示され、Microsoft Security ブログで説明されています。[Agents は最新のインサイダーです。セキュリティはそのスピードに対応しなければなりません。](https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/)
+
+特権レベルと職務の分離の競合は、過剰なアクセス評価とタスク スコープのアクセス許可要求の両方の判断材料となります。 組織のポリシーがその範囲を定めます。 これらの境界内では、エージェントは、必要な期間だけ、タスクに必要なアクセス許可のみを受け取ります。 タスクの変更や完了に応じて、アクセス許可を削減または削除できます。
+
+関心のある顧客と ISV は、タスク スコープのアクセス許可の割り当てをプレビューするために、Microsoft と提携するよう招待されています。 このプレビューへの参加を要求するには、[動的アクセス許可の更新にサインアップします](https://aka.ms/DynamicPermissionsPreview)。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-privilege-levels"} -->
+## 動的アクセス許可の特権レベル - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-privilege-levels
+- Summary: Microsoft Entra ID ガバナンスで特権レベルを分類する方法と、プレビュー中に重大としてフラグが設定される Snowflake のアクセス許可とロールについて説明します。
+
+Microsoft Entra ID ガバナンス動的アクセス許可では、正規の特権分類モデルを使用して、アクセス許可とロールを**低**、**中**、**高**、**重大**の 4 つのレベルに分類します。
+
+アプリケーションとリソースは、独自のアクセス許可、ロール、および承認コンストラクトを使用して、異なる方法でアクセスを表現します。 正規モデルは、これらのアプリケーション固有のコンストラクトを共通の特権レベルのセットにマップします。 これにより、組織は、ネイティブ承認モデルを置き換えることなく、サポートされているMicrosoftおよびMicrosoft以外のアプリケーションとリソース全体の特権を理解し、評価するための一貫した方法が提供されます。
+
+このモデルは、アプリケーションとリソースの種類にまたがってスケーリングするように設計されています。 特権レベルは、アプリケーションまたはリソースの機密性やビジネス上の重要度とは無関係に、アクセス許可またはロールが付与する組み込み権限を反映します。 これは、ターゲット リソースまたはそのデータの機密性ではなく、アクセス許可によって ID に許可される内容について説明します。
+
+たとえば、他のユーザーへのアクセスを許可したり、セキュリティ制御を変更したりできるため、 **Critical** として分類されたアクセス許可は、テスト データのみを含むテスト サブスクリプションでは **Critical** のままです。 その環境の感度が低いほど、アクセス許可の組み込み権限は低下しません。
+
+アクセス許可の分類レベルだけでは、特定の環境でアクセスが発生するリスクの完全な評価ではありません。 特権レベルは、リソースの機密性など、動的アクセス許可が他のユーザーと共に使用する複数の入力の 1 つです。
+
+プレビュー期間中、動的アクセス許可は、アクセス許可またはロールが **重大**として分類されている AI エージェントにフラグを設定します。 このリファレンスでは、現在重大として分類されている Snowflake のアクセス許可とロールの一覧 **を**示します。
+
+Microsoft、特権レベルの分類を継続的に再評価して更新します。 このリファレンスの分類は、 **2026-11-12** で最後に更新されました。
+
+動的アクセス許可はプレビュー段階であり、機能は変更される可能性があります。 動的アクセス許可のライセンス要件はまだ発表されていません。 プレビュー期間中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7**。エージェント 365 とMicrosoft Entra スイートが含まれます。
+
+### 特権レベルの決定方法
+
+Microsoftは、各アクセス許可またはロールの文書化された機能を評価し、それらの機能が提供する機関にレビュー済みの分類規則を適用します。 次の表は、各レベルの一般的な機能をまとめたものです。
+
+| 特権レベル | 一般的な権限 |
+| --- | --- |
+| **Low** | コンテンツの読み取りや変更を行わずに、リソースに関するメタデータを表示します。 |
+| **Medium** | コンテンツの読み取り、サービスまたは関数の使用、制限付き操作の実行、境界スコープ内でのオブジェクトの作成、またはより広範なメタデータの表示。 |
+| **高** | 既存のリソースの変更、自動化の実行、より広範な操作の制御、または破壊的ライフサイクル アクションの実行。 |
+| **重大** | リソースの所有、他のユーザーへのアクセスの許可、資格情報の制御、セキュリティ ポリシーまたは境界の変更、組織の制御、所有者のアクセス許可を使用したコードの実行。 |
+
+アクセス許可が複数のレベルで機能を提供する場合、適用可能な最高レベルがその分類を決定します。 ロールの場合、動的アクセス許可は、権限と機能を、関連するロール階層と継承リレーションシップと共に評価して、全体的な特権レベルを決定します。
+
+これらの説明では、4 つのレベルすべてに分類モデルについて説明します。 現在、この記事のアプリケーション固有のリファレンスには、プレビュー中に **重大** として分類された Snowflake のアクセス許可とロールのみが一覧表示されています。
+
+### Snowflake の重要な特権
+
+展開可能なセクションに一覧表示されている 197 個の Snowflake アクセス許可と 5 つのアカウント ロールはすべて、動的アクセス許可プレビュー中に **重大** として分類されます。 セクションを展開して識別子を表示します。
+
+#### 重要なアカウントのアクセス許可
+
+47 の重要なアカウントのアクセス許可を表示する
+
+これらのアカウント レベルのアクセス許可識別子には、 **重大な** 特権レベルがあります。
+
+- `snowflake:account:apply-aggregation-policy`
+- `snowflake:account:apply-authentication-policy`
+- `snowflake:account:apply-backup-retention-lock`
+- `snowflake:account:apply-data-movement-policy`
+- `snowflake:account:apply-join-policy`
+- `snowflake:account:apply-legal-hold`
+- `snowflake:account:apply-maintenance-policy`
+- `snowflake:account:apply-masking-policy`
+- `snowflake:account:apply-multi-party-approval-policy`
+- `snowflake:account:apply-packages-policy`
+- `snowflake:account:apply-password-policy`
+- `snowflake:account:apply-privacy-policy`
+- `snowflake:account:apply-projection-policy`
+- `snowflake:account:apply-resource-group`
+- `snowflake:account:apply-row-access-policy`
+- `snowflake:account:apply-session-policy`
+- `snowflake:account:apply-snapshot-retention-lock`
+- `snowflake:account:attach-policy`
+- `snowflake:account:bind-service-endpoint`
+- `snowflake:account:create-account`
+- `snowflake:account:create-external-access-integration`
+- `snowflake:account:create-integration`
+- `snowflake:account:create-organization-user`
+- `snowflake:account:create-organization-user-group`
+
+- `snowflake:account:create-security-integration`
+- `snowflake:account:full-management`
+- `snowflake:account:grant-management`
+- `snowflake:account:import-organization-user-groups`
+- `snowflake:account:manage-accounts`
+- `snowflake:account:manage-application-specifications`
+- `snowflake:account:manage-caller-grants`
+- `snowflake:account:manage-cortex-extension-security-scan`
+- `snowflake:account:manage-event-sharing`
+- `snowflake:account:manage-firewall-configuration`
+- `snowflake:account:manage-grants`
+- `snowflake:account:manage-listing-auto-fulfillment`
+- `snowflake:account:manage-organization-access`
+- `snowflake:account:manage-organization-terms`
+- `snowflake:account:manage-organization-user-groups`
+- `snowflake:account:manage-organization-users`
+- `snowflake:account:manage-postgres-private-connectivity`
+- `snowflake:account:manage-service-caller-access`
+- `snowflake:account:manage-share-target`
+- `snowflake:account:manage-tenants`
+- `snowflake:account:override-share-restrictions`
+- `snowflake:account:ownership`
+- `snowflake:account:read-unredacted-error-table`
+
+#### 重要なオブジェクトのアクセス許可
+
+150 個の重要なオブジェクト権限を表示する
+
+これらのオブジェクト レベルのアクセス許可識別子には、 **重大な** 特権レベルがあります。
+
+- `snowflake:agent:ownership`
+- `snowflake:aggregation-policy:apply`
+- `snowflake:aggregation-policy:ownership`
+- `snowflake:ai-gateway:ownership`
+- `snowflake:alert:ownership`
+- `snowflake:application-package:grant-management`
+- `snowflake:application-package:ownership`
+- `snowflake:application-service:ownership`
+- `snowflake:application:grant-management`
+- `snowflake:application:ownership`
+- `snowflake:artifact-repository:ownership`
+- `snowflake:authentication-policy:apply`
+- `snowflake:authentication-policy:ownership`
+- `snowflake:backup-policy:apply`
+- `snowflake:backup-policy:ownership`
+- `snowflake:backup-set:ownership`
+- `snowflake:budget:ownership`
+- `snowflake:class:ownership`
+- `snowflake:code-bundle:ownership`
+- `snowflake:compute-pool:ownership`
+- `snowflake:connection:ownership`
+- `snowflake:contact:ownership`
+- `snowflake:cortex-agent-server:ownership`
+- `snowflake:cortex-extension:ownership`
+- `snowflake:cortex-search-service:ownership`
+- `snowflake:custom-runtime-environment:ownership`
+- `snowflake:data-connectivity-proxy:ownership`
+- `snowflake:data-exchange-listing:ownership`
+- `snowflake:data-exchange-profile:ownership`
+- `snowflake:data-exchange:ownership`
+- `snowflake:data-metric-function:ownership`
+- `snowflake:data-movement-policy:ownership`
+- `snowflake:data-movement-rule:ownership`
+- `snowflake:database-role:ownership`
+- `snowflake:database:grant-management`
+- `snowflake:database:manage-grants`
+- `snowflake:database:ownership`
+- `snowflake:dataset:ownership`
+- `snowflake:dbt-project-object:ownership`
+- `snowflake:dbt-project:ownership`
+- `snowflake:dcm-project:ownership`
+- `snowflake:directory-table:ownership`
+- `snowflake:dynamic-table:ownership`
+- `snowflake:event-table:ownership`
+- `snowflake:experiment:ownership`
+- `snowflake:external-consumer:ownership`
+- `snowflake:external-function:ownership`
+- `snowflake:external-table:ownership`
+- `snowflake:external-volume:ownership`
+- `snowflake:failover-group:ownership`
+- `snowflake:feature-policy:ownership`
+- `snowflake:file-format:ownership`
+- `snowflake:function:ownership`
+- `snowflake:gateway:ownership`
+- `snowflake:git-repository:ownership`
+- `snowflake:gscluster:ownership`
+- `snowflake:gssubcluster:ownership`
+- `snowflake:hybrid-table:ownership`
+- `snowflake:iceberg-table:ownership`
+- `snowflake:image-repository:ownership`
+- `snowflake:integration:ownership`
+- `snowflake:integration:use-any-role`
+- `snowflake:interactive-table:ownership`
+- `snowflake:internal-marketplace-config:ownership`
+- `snowflake:join-policy:apply`
+- `snowflake:join-policy:ownership`
+- `snowflake:machine-learning-experiment:ownership`
+- `snowflake:maintenance-policy:apply`
+- `snowflake:maintenance-policy:ownership`
+- `snowflake:masking-policy:apply`
+- `snowflake:masking-policy:ownership`
+- `snowflake:materialized-view:ownership`
+- `snowflake:mcp-server:ownership`
+- `snowflake:metadata-connector:ownership`
+- `snowflake:migration:ownership`
+
+- `snowflake:model-monitor:ownership`
+- `snowflake:model:ownership`
+- `snowflake:multi-party-approval-policy:apply`
+- `snowflake:native-app:ownership`
+- `snowflake:network-policy:ownership`
+- `snowflake:network-policy:usage`
+- `snowflake:network-rule:ownership`
+- `snowflake:notebook:ownership`
+- `snowflake:online-feature-table:ownership`
+- `snowflake:openflow-deployment:ownership`
+- `snowflake:openflow-runtime:ownership`
+- `snowflake:organization-profile:ownership`
+- `snowflake:packages-policy:apply`
+- `snowflake:packages-policy:ownership`
+- `snowflake:password-policy:apply`
+- `snowflake:password-policy:ownership`
+- `snowflake:pipe:ownership`
+- `snowflake:postgres-instance:ownership`
+- `snowflake:privacy-policy:apply`
+- `snowflake:privacy-policy:ownership`
+- `snowflake:procedure:ownership`
+- `snowflake:projection-policy:apply`
+- `snowflake:projection-policy:ownership`
+- `snowflake:provisioned-throughput:ownership`
+- `snowflake:replication-group:ownership`
+- `snowflake:resource-group:ownership`
+- `snowflake:resource-monitor:ownership`
+- `snowflake:restricted-session-scope:ownership`
+- `snowflake:role:ownership`
+- `snowflake:row-access-policy:apply`
+- `snowflake:row-access-policy:ownership`
+- `snowflake:schema-variable:ownership`
+- `snowflake:schema:create-function`
+- `snowflake:schema:create-procedure`
+- `snowflake:schema:grant-management`
+- `snowflake:schema:manage-grants`
+- `snowflake:schema:ownership`
+- `snowflake:secret:modify`
+- `snowflake:secret:ownership`
+- `snowflake:secret:read`
+- `snowflake:secret:usage`
+- `snowflake:semantic-view:ownership`
+- `snowflake:sequence:ownership`
+- `snowflake:service-class:ownership`
+- `snowflake:service:ownership`
+- `snowflake:session-policy:apply`
+- `snowflake:session-policy:ownership`
+- `snowflake:share:attach-listing`
+- `snowflake:share:ownership`
+- `snowflake:snapshot-policy:ownership`
+- `snowflake:snapshot-set:ownership`
+- `snowflake:snapshot:ownership`
+- `snowflake:snowflake-intelligence:ownership`
+- `snowflake:stage:ownership`
+- `snowflake:storage-lifecycle-policy:ownership`
+- `snowflake:stored-procedure:ownership`
+- `snowflake:stream:ownership`
+- `snowflake:streamlit:ownership`
+- `snowflake:table:ownership`
+- `snowflake:tag:ownership`
+- `snowflake:task:ownership`
+- `snowflake:type:ownership`
+- `snowflake:user-defined-function:ownership`
+- `snowflake:user-defined-types:ownership`
+- `snowflake:user:apply-authentication-policy`
+- `snowflake:user:apply-password-policy`
+- `snowflake:user:apply-session-policy`
+- `snowflake:user:impersonate`
+- `snowflake:user:modify-programmatic-authentication-methods`
+- `snowflake:user:ownership`
+- `snowflake:view:ownership`
+- `snowflake:volume:ownership`
+- `snowflake:warehouse:ownership`
+- `snowflake:workspace:ownership`
+- `snowflake:zerocopy-connector:ownership`
+
+#### 重要なアカウント ロール
+
+5 つの重要なアカウント ロールを表示する
+
+これらのアカウント ロール識別子には **、重大な** 特権レベルがあります。
+
+- `snowflake:account-role:accountadmin`
+- `snowflake:account-role:globalorgadmin`
+- `snowflake:account-role:orgadmin`
+- `snowflake:account-role:securityadmin`
+- `snowflake:account-role:useradmin`
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/dynamic-permissions-review-detections-remediations"} -->
+## 検出と修復措置の表示 (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-review-detections-remediations
+- Summary: Microsoft Entra ID ガバナンス のカタログ リソース内の人間以外の ID の動的なアクセス許可検出結果と修復の詳細を確認する方法について説明します。
+
+Identity Governance 管理者は、Microsoft Entra ID ガバナンス のカタログ内のリソースにまたがる人間以外の ID の動的アクセス許可検出の結果を確認できます。 その後、ID を選択すると、計画された修復アクションや修復状態など、検出の詳細情報を表示できます。
+
+この機能は、過剰な権限が付与された非ヒューマン ID を対象としています。 検出されたユーザーとグループをアプリケーションで表示する方法については、「[アカウント検出を使用してターゲット アプリケーション内の ID を見つける](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)」を参照してください。
+
+### Prerequisites
+
+#### ライセンス
+
+動的アクセス許可機能は現在プレビュー中であり、機能は変更される場合があります。 動的アクセス許可のライセンス要件は、まだ発表されていません。 プレビュー中、エージェント ID の動的アクセス許可には、次のいずれかのライセンス プランが必要です。
+
+- **Microsoft 365 E7** には、Agent 365 と Microsoft Entra スイート が含まれます。
+
+#### リソースのセットアップ
+
+検出を表示する前に、以下を行う必要があります。
+
+- カタログ内で、アクセス許可の修正用に 1 つ以上のリソースをあらかじめ設定しておきます。
+- 必要に応じて、[人間以外の ID の職務分掌ルールを](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-manage-separation-duties)構成しておきます。
+
+使い始める場合は、「[チュートリアル: Microsoft Entra の動的アクセス許可を使用して Snowflake のエージェントのアクセス許可リスクを軽減する](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-dynamic-permissions-prevent-excessive-permissions)」を参照してください。
+
+### 検出と修復を表示する
+
+カタログ内のリソースの検出と修復の詳細を表示するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に、少なくとも [Identity Governance Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) としてサインインします。
+2. **ID ガバナンス**&gt;**動的なアクセス許可 (プレビュー)**を参照します。
+3. **検出** を選択します。
+4. 目的のリソースを含むカタログを選択します。
+
+    - **検出** を初めて表示する場合は、求められたらカタログを選択してください。
+    - 既にカタログを選択していて、別のカタログからの検出を表示する場合は、[カタログの **変更**] を選択してから、もう一方のカタログを選択します。
+5. 検出は、ルールの影響を受けたリソース内の ID ごとに表示されます。 ID を選択して、設定されている場合は予定されている修復アクションや修復ステータスを含む、検出の詳細を表示します。
+
+    [Image: ID のリスク カテゴリ、リソース、修復状態を示す [検出] ページのスクリーンショット。]
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-approval-policy"} -->
 ## エンタイトルメント管理でアクセス パッケージの承認設定を変更する - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-26
-- Summary: エンタイトルメント管理でアクセス パッケージの承認および要求元情報設定を変更する方法について説明します。
+- Summary: エンタイトルメント管理でアクセス パッケージの承認設定と要求元情報の設定を変更する方法について説明します。
 
 ID にアクセスを割り当てるには、各アクセス パッケージに 1 つ以上のアクセス パッケージ割り当てポリシーが必要です。 アクセス パッケージが Microsoft Entra 管理センターで作成されると、Microsoft Entra 管理センターによって、そのアクセス パッケージの最初のアクセス パッケージ割り当てポリシーが自動的に作成されます。 このポリシーによって、アクセスを要求できるユーザーと、アクセスを承認する必要があるユーザー (存在する場合) が決定されます。
 
@@ -5324,6 +5871,8 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
 - 要求を次の段階に進めるための複数段階の承認では、各段階から選択された承認者のうち 1 人だけが、要求を承認する必要があります。
 - ステージで選択された承認者のいずれかが、そのステージの別の承認者がそれを承認する前に要求を拒否した場合、または誰も承認しなかった場合、要求は終了し、ID はアクセスを受け取りません。
 - ポリシーによって誰のアクセスを管理しているかに応じて、承認者は特定のIDやグループのメンバー、リクエスト元のマネージャー、内部スポンサー、または外部スポンサーのいずれかに指定できます。
+
+また、 **カタログ所有者**、 **Access パッケージ マネージャー**、または **Access パッケージ割り当てマネージャー** を承認者 (プレビュー) として選択することもできます。 これらのオプションは、アクセス パッケージのカタログで選択したロールが割り当てられているユーザーに要求をルーティングします。 これらのカタログ固有のロールの詳細については、「 [エンタイトルメント管理での委任とロール](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-delegate#entitlement-management-roles)」を参照してください。
 
 要求ポリシーに承認者を追加する方法のデモについては、次のビデオをご覧ください。
 
@@ -5351,7 +5900,7 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
 5. [ **要求** ] タブに移動します。
 6. ID へのアクセスを要求できるユーザーを設定するには、[セルフ]、[管理者]、または [マネージャー] を選択します。
 7. アクセス パッケージを要求するための正当な理由をユーザーに提供するよう要求するには、[ **要求者の理由を要求** する] トグルを **[はい**] に設定します。
-8. 次に、要求で必要な承認が単一ステージか複数ステージかを決定します。 [ **ステージの数** ] を、必要な承認のステージ数に設定します。
+8. 次に、リクエストに単一段階承認または複数段階承認が必要かを決定します。 [ **ステージの数** ] を、必要な承認のステージ数に設定します。
 
     [Image: アクセス パッケージ - 要求 - 承認設定]
 
@@ -5381,21 +5930,21 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
 
 #### 複数段階の承認
 
-複数ステージの承認を選んだ場合は、追加する各ステージの承認者を追加する必要があります。
+多段階承認を選択した場合、追加の各ステージに承認者を追加する必要があります。
 
 1. **2 番目の承認者**を追加します。
 
     ユーザーがディレクトリ内にある場合は、[特定の承認者の選択] で [承認者の **追加** ] を選択して、特定のユーザーを 2 番目の承認者として追加します。
 
-    [Image: アクセスパッケージ - 要求 - ディレクトリユーザー向け - 第二承認者]
+    [Image: アクセス パッケージ - 要求 - ディレクトリ内のユーザーの場合 - 2 番目の承認者]
 
     ユーザーがディレクトリにない場合は、2 番目の承認者として **[内部スポンサー** ] または [ **外部スポンサー** ] を選択します。 承認者を選択した後、フォールバック承認者を追加します。
 
-    [Image: アクセス パッケージ - 要求 - ディレクトリ外のユーザーの場合 - 2 番目の承認者]
+    [Image: アクセス パッケージ - 要求 - ディレクトリ外のユーザー向け - 第 2 承認者]
 2. 2 番目の承認者が [決定を行う必要がある日数] の下のボックスに、要求を承認 **する必要がある日数**を指定します。
 3. [承認者の理由を要求する] トグルを **[はい** ] または **[いいえ**] に設定します。
 
-    また、3 ステージの承認プロセスにステージを追加することもできます。 たとえば、従業員のマネージャーをアクセス パッケージの第 1 段階の承認者にすることができます。 ただし、アクセス パッケージ内のリソースの 1 つには機密情報が含まれています。 この場合は、リソース所有者を 2 番目の承認者として、セキュリティ レビューアーを 3 番目の承認者として指定できます。 これにより、セキュリティ チームは、プロセスを監視することができます。また、たとえば、リソース所有者に知られていないリスク基準に基づいて、要求を拒否することができます。
+    また、3 ステージの承認プロセスにステージを追加することもできます。 たとえば、従業員のマネージャーをアクセス パッケージの第 1 段階の承認者にしたい場合があります。 ただし、アクセス パッケージ内のリソースの 1 つには機密情報が含まれています。 この場合は、リソース所有者を 2 番目の承認者として、セキュリティ レビューアーを 3 番目の承認者として指定できます。 これにより、セキュリティ チームは、プロセスを監視することができます。また、たとえば、リソース所有者に知られていないリスク基準に基づいて、要求を拒否することができます。
 4. **3 番目の承認者**を追加します。
 
     ユーザーがディレクトリ内にある場合は、[特定の承認者の選択] で [承認者の **追加** ] をクリックして、特定のユーザーを 3 番目の承認者として追加します。
@@ -5406,25 +5955,25 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
 
 第 2 段階と同様に、ユーザーがディレクトリにいて、承認の最初または 2 番目のステージで [承認者としてマネージャー] が選択されている場合は、承認の第 3 段階に特定の承認者を選択するオプションのみが表示されます。
 
-マネージャーを 3 番目の承認者として指定する場合は、それ以前の承認ステージで選択内容を調整して、[承認者としてのマネージャー] が選択されないようにすることができます。 この場合、[承認者としてのマネージャー] がオプションとしてドロップダウンに表示されます。
+マネージャーを 3 人目の承認者として指定する場合は、前の承認ステージでの選択内容を調整して、\*\*Manager as approver\*\* が選択されないようにできます。 次に、ドロップダウンに \*\*Manager as approver\*\* がオプションとして表示されます。
 
 ユーザーがディレクトリに存在せず、前の段階で承認者として \*\*内部スポンサー\*\* または \*\*外部スポンサー\*\* を選択していない場合は、\*\*第 3 承認者\*\* のオプションとして表示されます。 それ以外の場合は、[特定の承認者の選択] のみを選択できます。
 5. 3 番目の承認者が [決定を行う必要がある日数] の下のボックスに、要求を承認 **する必要がある日数**を指定します。
 6. [承認者の理由を要求する] トグルを **[はい** ] または **[いいえ**] に設定します。
 
-#### 代理承認者
+#### 代替承認者
 
-各段階で要求を承認できるプライマリ承認者を指定するのと同じように、代理承認者を指定できます。 代わりの承認者を指定すると、有効期限が切れる (タイムアウトする) 前に確実に要求を承認または拒否できます。 各段階のプライマリ承認者と共に代替承認者を一覧表示できます。
+各段階で要求を承認できるプライマリ承認者を指定するのと同じように、代理承認者を指定できます。 代わりの承認者を指定すると、要求の有効期限が切れる (タイムアウトする) 前に、要求が承認または拒否されるようにするのに役立ちます。 各段階のプライマリ承認者と共に代替承認者を一覧表示できます。
 
-段階の代理承認者を指定すると、プライマリ承認者が要求を承認または拒否できなかった場合、保留中の要求は、ポリシーの設定時に指定した転送スケジュールに従って、代理承認者に転送されます。 彼らは、保留中の要求を承認または拒否するための電子メールを受信します。
+ステージで代理承認者を指定すると、主承認者がリクエストを承認または拒否できない場合、保留中のリクエストは、ポリシーの設定時に指定した転送スケジュールに従って、代理承認者に転送されます。 保留中のリクエストを承認または却下するためのメールを受け取ります。
 
-要求が代理承認者に転送された後でも、プライマリ承認者は引き続き要求を承認または拒否できます。 代理承認者は、最初の承認者または 2 番目の承認者と同じマイ アクセス サイトを使用して、保留中の要求を承認または拒否します。
+リクエストが代理承認者に転送された後でも、主承認者は引き続きそのリクエストを承認または拒否できます。 代理承認者は、保留中の要求を承認または拒否するために、同じ My Access サイトを使用します。
 
-承認者と代理承認者となる個人またはグループを一覧表示できます。 最初の承認者、2 番目の承認者、代理承認者には、必ず別のメンバー セットを指定してください。 たとえば、Alice と Bob を第 1 段階の承認者として指定した場合、代理承認者には Carol と Dave を指定します。 次の手順を使用して、アクセス パッケージに代理承認者を追加します。
+承認者および代理承認者として、個人またはグループを指定できます。 最初の承認者、2 番目の承認者、代理承認者には、必ず別のメンバー セットを指定してください。 たとえば、Alice と Bob を第 1 段階の承認者として指定した場合、代理承認者には Carol と Dave を指定します。 次の手順を使用して、アクセス パッケージに代理承認者を追加します。
 
 1. ステージの承認者の下で、[ **要求の詳細設定の表示**] を選択します。
 
-    [Image: アクセス パッケージ - ポリシー - 要求の詳細設定を表示する]
+    [Image: アクセス パッケージ - ポリシー - 要求の詳細設定を表示]
 2. **[アクションが実行されない場合は、代替承認者に転送する]** を [**はい**] に切り替えます。
 3. [ **代替承認者の追加]** を選択し、一覧から代替承認者を選択します。
 
@@ -5433,7 +5982,7 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
     最初の承認者の承認者としてマネージャーを選択した場合、代替承認者フィールドで選択できる追加のオプションとして、**第2レベルマネージャーを代替承認者**として選ぶことができます。 このオプションを選択した場合は、システムが第 2 レベルのマネージャーを見つけられない場合に、要求の転送先のフォールバック承認者を追加する必要があります。
 4. [日数 **が経過した後に別の承認者に転送** ] ボックスに、承認者が要求を承認または拒否する必要がある日数を入力します。 要求期間内に承認者が要求を承認または拒否しなかった場合、要求の有効期限が切れ (タイムアウトし)、ユーザーはアクセス パッケージに対する別の要求を送信する必要があります。
 
-    要求が開始された翌日以降からのみ、代理承認者へ要求を転送できるようになります。 別の承認を使うには、要求のタイムアウトを 4 日以上にする必要があります。
+    要求が開始された翌日以降からのみ、代理承認者へ要求を転送できるようになります。 代理承認を使うには、要求のタイムアウトを 4 日以上にする必要があります。
 
 ### アクセスを要求できるユーザー
 
@@ -5442,18 +5991,18 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
     **[なし] (管理者の直接割り当てのみ)** を選択し、[**いいえ**] に設定した場合、管理者はこのアクセス パッケージを直接割り当てることはできません。
 
     [Image: アクセス パッケージ - ポリシー - ポリシー設定を有効にする]
-2. 新しい要求が有効になっている場合は、 **マネージャーが従業員に代わって要求**できるようにするかどうかを指定できます (プレビュー)。 [Image: 要求オプションのマネージャー承認のスクリーンショット。]
+2. 新しい要求が有効になっている場合は、 **マネージャーが従業員に代わって要求**できるようにするかどうかを指定できます (プレビュー)。 [Image: マネージャーによる要求承認オプションのスクリーンショット。]
 3. [ **次へ**] を選択します。
 
-### 承認するための追加の要求元情報を収集する
+### 承認のための追加の要求者情報を収集する
 
 ユーザーが適切なアクセス パッケージへのアクセスを確実に取得できるように、要求元に、要求の時点でカスタム テキスト フィールドまたは複数選択の質問に回答するよう要求することができます。 これらの質問はその後、承認者に示され、承認者の意思決定に役立ちます。
 
 1. [ **要求者情報** ] タブに移動し、[ **質問** ] サブタブを選択します。
 2. 質問ボックスに、要求者に質問する内容 (表示文字列とも呼ばれます) を **入力** します。
 
-    [Image: アクセス パッケージ - ポリシー - 要求者情報の設定を有効にする]
-3. アクセス パッケージにアクセスする必要があるユーザーのコミュニティに共通の優先言語がない場合は、myaccess.microsoft.com でアクセスを要求するユーザーのエクスペリエンスを向上させることができます。 エクスペリエンスを向上させるには、異なる言語に対して代わりの表示文字列を表示できます。 たとえば、ユーザーの Web ブラウザーがスペイン語に設定されていて、スペイン語の表示文字列を構成してある場合は、それらの文字列が要求するユーザーに表示されます。 要求のローカライズを構成するには、[ **ローカライズの追加**] を選択します。
+    [Image: アクセス パッケージ - ポリシー - 要求者情報設定の有効化]
+3. アクセス パッケージにアクセスする必要があるユーザーのコミュニティに共通の優先言語がない場合は、myaccess.microsoft.com でアクセスを要求するユーザーのエクスペリエンスを向上させることができます。 エクスペリエンスを向上させるには、各言語向けに代替の表示文字列を指定できます。 たとえば、ユーザーの Web ブラウザーがスペイン語に設定されていて、スペイン語の表示文字列を構成してある場合は、それらの文字列が要求するユーザーに表示されます。 要求のローカライズを構成するには、[ **ローカライズの追加**] を選択します。
 
     1. **質問のローカライズの追加**ウィンドウで、質問をローカライズする**言語**の言語コードを選択します。
     2. 構成した言語で、[ **ローカライズされたテキスト** ] ボックスに質問を入力します。
@@ -5462,7 +6011,7 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
     [Image: アクセス パッケージ - ポリシー - ローカライズされたテキストを構成する]
 4. 要求者に回答を求める回答 **形式** を選択します。 回答形式には、 *短いテキスト*、 *複数の選択肢*、 *長いテキストが含まれます*。
 
-    [Image: アクセス パッケージ - ポリシー - [編集] を選択し、複数の選択肢の回答形式をローカライズする]
+    [Image: アクセス パッケージ - ポリシー - [編集とローカライズ] - 複数選択式の回答形式]
 5. 複数選択を選択する場合は、[ **編集とローカライズ** ] ボタンを選択して回答オプションを構成します。
 
     1. [編集とローカライズ] を選択すると、[ **質問の表示/編集** ] ウィンドウが開きます。
@@ -5486,8 +6035,6 @@ ID にアクセスを割り当てるには、各アクセス パッケージに 
 ## エンタイトルメント管理でアクセス パッケージの割り当てを表示、追加、削除する - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments
-- Service: entra-id-governance / entitlement-management
-- Article date: 2026-05-07
 - Summary: エンタイトルメント管理でアクセス パッケージの割り当てを表示、追加、削除する方法について説明します。
 
 エンタイトルメント管理では、アクセス パッケージに割り当てられているユーザー、そのポリシー、状態、ID ライフサイクル (プレビュー) を確認できます。 アクセス パッケージに適切なポリシーがある場合は、アクセス パッケージに ID を直接割り当てることもできます。 この記事では、アクセス パッケージの割り当てを表示、追加、および削除する方法について説明します。
@@ -5747,8 +6294,6 @@ Microsoft Entra のライフサイクル ワークフロー機能では、オン
 ## エンタイトルメント管理でアクセス パッケージの自動割り当てポリシーを構成する - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy
-- Service: entra-id-governance / entitlement-management
-- Article date: 2026-08-05
 - Summary: エンタイトルメント管理でアクセス パッケージのルールに基づいて自動割り当てを構成する方法について説明します。
 
 ルールを使用して、Microsoft Entra の一部である Microsoft Entra ID の ID プロパティに基づいてアクセス パッケージの割り当てを決定できます。 エンタイトルメント管理では、アクセス パッケージに複数のポリシーを設定できます。各ポリシーは、ID がアクセス パッケージへの割り当てを取得する方法と期間を確立します。 管理者であるユーザーは、自動的に割り当てを作成および削除するためにエンタイトルメント管理が従うメンバーシップ ルールを指定することで、自動割り当てのポリシーを確立できます。 [動的グループ](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-create-rule)と同様に、自動割り当てポリシーが作成されると、ID 属性はポリシーのメンバーシップ ルールとの一致について評価されます。 ID の属性が変更されると、アクセス パッケージ内のこれらの自動割り当てポリシー ルールがメンバーシップの変更に対して処理されます。 その後、ID への割り当ては、規則の条件を満たしているかどうかに応じて追加または削除されます。
@@ -5910,8 +6455,6 @@ if ($results.Count -eq 0) {
 ## エンタイトルメント管理でアクセス パッケージを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create
-- Service: entra-id-governance / entitlement-management
-- Article date: 2024-08-25
 - Summary: Microsoft Entra エンタイトルメント管理で共有するリソースのアクセス パッケージを作成する方法について説明します。
 
 アクセス パッケージを使用すると、リソースとポリシーを 1 回だけ設定して、アクセス パッケージの存続期間中にアクセスを自動的に管理できます。 この記事では、アクセス パッケージの作成方法について説明します。
@@ -5991,7 +6534,7 @@ if ($results.Count -eq 0) {
     [Image: 新しいアクセス パッケージ用のリソース ロール選択を示すスクリーンショット。]
 
     多数のロールを持つ SharePoint Online サイトの場合は、検索ボックスを使用して、アクセス パッケージに追加するロールを見つけます。 検索では、使用可能なすべてのロールが最初に一覧に表示されない場合でも、一致するSharePointロールが返されます。
-4. [Privileged Identity Management によって管理されるグループ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)の場合、アクティブロールと有資格ロールの両方をオプションとして使用できます。 [Image: アクセス パッケージで グループ リソースの PIM に割り当てる使用可能なロールのスクリーンショット。]
+4. [Privileged Identity Management (PIM) で有効になっているグループ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups#groups-enabled-in-privileged-identity-management)の場合、アクティブおよび適格なメンバーシップ/所有権の両方をオプションとして使用できます。 eligible ロールをアクセス パッケージに追加する前に、PIM でグループを有効にする必要があります。 [Image: アクセス パッケージで グループ リソースの PIM に割り当てる使用可能なロールのスクリーンショット。]
 5. [Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-roles)場合は、アクティブなメンバーと資格のあるメンバーの両方の割り当てをオプションとして使用できます。
 6. サービス プリンシパルまたはエージェント ID のアクセス パッケージのリソース ロールとして [API アクセス許可を含める](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-api-permission) 場合は、一覧から 1 つ以上の API アクセス許可を選択します。 API のアクセス許可は、エージェントがユーザーと共に動作しているか、単独で自律的に動作しているかに応じて、委任またはアプリケーションのアクセス許可のいずれかになります。 [Image: アクセス パッケージにリソース ロールとして API アクセス許可を追加するスクリーンショット。]
 7. **[Next: Requests](次へ: 要求)** を選択します。
@@ -6092,6 +6635,8 @@ if ($results.Count -eq 0) {
 - 1 段階または 2 段階の承認では、選択したすべての承認者から承認を受ける必要はありません。
 - 承認の決定は、最初に要求をレビューする承認者に基づいて行われます。
 
+また、 **カタログ所有者**、 **Access パッケージ マネージャー**、または **Access パッケージ割り当てマネージャー** を承認者 (プレビュー) として選択することもできます。 これらのオプションは、アクセス パッケージのカタログで選択したロールが割り当てられているユーザーに要求をルーティングします。 これらのカタログ固有のロールの詳細については、「 [エンタイトルメント管理での委任とロール](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-delegate#entitlement-management-roles)」を参照してください。
+
 要求ポリシーに承認者を追加する方法のデモについては、次のビデオをご覧ください。
 
 要求ポリシーに複数段階の承認を追加する方法のデモについては、次のビデオをご覧ください。
@@ -6153,7 +6698,7 @@ if ($results.Count -eq 0) {
 
 1. **[3 番目の承認者]** 情報を追加します。
 
-    ユーザーがディレクトリ内にいる場合は、**[特定の承認者の選択]**&gt;** [承認者の追加]** を選択して、3 番目の承認者として特定のユーザーを追加します。
+    ユーザーがディレクトリ内にいる場合は、**[特定の承認者の選択]**&gt; **[承認者の追加]** を選択して、3 番目の承認者として特定のユーザーを追加します。
 
     [Image: ポリシーがディレクトリ内のユーザーに設定されている場合の 3 番目の承認者のオプションを示すスクリーンショット。]
 2. **[決定は何日以内に行わなければなりませんか?]** ボックスで、2 番目の承認者が要求を承認しなければならない日数を指定します。
@@ -6426,8 +6971,6 @@ New-MgEntitlementManagementAssignmentPolicy -BodyParameter $pparams
 ## PowerShell を使用して 1 つのロールを持つアプリケーションの Microsoft Entra エンタイトルメント管理アクセス パッケージを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create-app
-- Service: entra-id-governance
-- Article date: 2026-04-22
 - Summary: Microsoft Entra エンタイトルメント管理を使用して、アプリケーションへのアクセス権を割り当てることができるユーザーのポリシーを適用できます。
 
 Microsoft Entra エンタイトルメント管理では、アクセス パッケージには、ユーザーが 1 つ以上のリソース ロールの割り当てを取得する方法に関するポリシーが含まれています。 リソースには、グループ、アプリケーション、SharePoint Online サイトを含められます。
@@ -7076,8 +7619,6 @@ if ($assignment -ne $null) {
 ## エンタイトルメント管理でアクセス パッケージを非表示または削除する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-edit
-- Service: entra-id-governance / entitlement-management
-- Article date: 2024-07-15
 - Summary: Microsoft Entra のエンタイトルメント管理でアクセス パッケージを非表示化または削除する方法について説明します。
 
 アクセス パッケージを作成するときに、既定で検出できます。 つまり、ポリシーでユーザーにアクセス パッケージの要求が許可されている場合、そのユーザーには自動的に、マイ アクセス ポータルにアクセス パッケージの一覧が表示されます。 ただし、[ **非表示** ] 設定を変更して、アクセス パッケージがユーザーのマイ アクセス ポータルに一覧表示されないようにすることができます。 ユーザーには、マイ アクセス ポータルで特定のテナントからのアクセス パッケージのみが表示されます。 ユーザーは、マイ アクセス ポータルの右上にある組織/テナント スイッチャー、またはテナント ヒントを含むマイ アクセス ポータルのリンクを使用できます。 詳細については、「 [アクセス パッケージを要求するための共有リンク」を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-settings)参照してください。
@@ -7124,11 +7665,9 @@ if ($assignment -ne $null) {
 ## グループの Privileged Identity Management を使用してアクセス パッケージの対象となるグループ メンバーシップと所有権を割り当てる - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-11-04
 - Summary: このハウツー記事では、アクセス パッケージの Privileged Identity Management を使用して、資格のあるメンバーシップと所有権をグループに割り当てる方法について説明します。
 
-アクセス パッケージ マネージャーとして、アクセス パッケージ内のグループにユーザーを提供するロールを割り当てることができます。 [Privileged Identity Management (PIM) を使用してグループを管理](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)することで、グループ アクセスがジャスト イン タイムで行われるように指定することで、セキュリティを強化できます。 この記事では、グループに対して PIM を有効にする方法、アクセス パッケージにグループを追加する方法、および適格な割り当てが使用可能であることを確認する方法について説明します。
+アクセス パッケージを使用すると、[Privileged Identity Management (PIM) for Groups](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups) を通じて、ID にグループに対する適格なメンバーシップと所有者権限を付与できます。 対象となるグループ メンバーと所有者は、必要に応じてメンバーシップまたは所有権をアクティブ化できます。 この記事では、グループを作成し、グループに対して PIM を有効にし、対象となるグループ メンバーシップと所有権をリソース ロールとしてアクセス パッケージに追加する方法について説明します。
 
 ### [前提条件]
 
@@ -7136,7 +7675,7 @@ if ($assignment -ne $null) {
 
 ### グループの作成
 
-このセクションでは、PIM で管理できるようにするグループを作成する手順について説明します。 PIM で管理するグループを既に作成している場合は、「PIM を使用した [グループの管理を有効にする」](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible#enable-management-of-group-with-pim)にスキップしてください。
+このセクションでは、PIM で使用するグループを作成する手順について説明します。 グループを既に作成している場合は、「 グループ PIM を有効にする」に進む必要があります。
 
 グループを作成するには、次の手順を実行します。
 
@@ -7145,27 +7684,22 @@ if ($assignment -ne $null) {
 3. **新しいグループ**を選択します。
 4. グループに名前と説明を付け、その他の必要なオプションを完了します。
 
-    - **グループの種類:** 安全
+    - **グループの種類:** セキュリティ
     - **メンバーシップの種類:** [ *割り当て済み]* を選択します。 [Image: アクセス パッケージのグループを作成する画像。]
 5. **を選択して**を作成します。
 
-### PIM を使用してグループの管理を有効にする
+### グループ PIM を有効にする
 
-グループの PIM 管理を有効にするには、次の手順を実行します。
+適格なグループのメンバーシップまたは所有権をアクセス パッケージに追加する前に、次のいずれかの方法で PIM でグループを有効にします。
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Groups** を参照します。
-3. **[グループを検出する]** を選択し、PIM で管理下に置くグループを選択します。
-4. **[グループの管理]** を選択し、**[OK]** を選択します。
-5. [ **グループ]** を選択して、グループに対して PIM で有効になっているグループの一覧に戻り、追加したグループが一覧に表示されていることを確認します。 [Image: PIM リストによって管理されるグループのスクリーンショット。]
+- PIM インターフェイスを使用して、グループの最初の資格のあるメンバーまたは所有者を直接追加します。 [「グループの所有者またはメンバーを割り当てる」の手順に](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-assign-member-owner#assign-an-owner-or-member-of-a-group)従います。
+- グループの PIM ポリシーを変更します。 [「ロール設定の更新」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings#update-role-settings)の手順に従います。
 
-Von Bedeutung
-
-グループは、いったん管理されると、管理から除外することはできません。 これにより、別のリソース管理者が PIM 設定を削除することを防ぎます。 Microsoft Entra ID からグループが削除された場合、グループが **PIM for Groups** オプションから削除されるまでに最大 24 時間かかることがあります。
+どちらの操作でも、PIM でそのグループが自動的に有効になります。 詳細については、「[Privileged Identity Management で有効化されたグループ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups#groups-enabled-in-privileged-identity-management)」を参照してください。
 
 ### アクセス パッケージにリソースを追加する
 
-リソースが PIM によって管理されると、対象となるロールをアクセス パッケージ内のロールの割り当てとして追加できます。 これを確認するには、次の操作を行います。
+アクセス パッケージに、対象となるグループ メンバーシップと所有権をリソース ロールとして追加するには、次の手順に従います。
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に最低でも [ID ガバナンス 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) 以上としてサインインします。
 
@@ -7177,13 +7711,13 @@ Von Bedeutung
 4. 左側のメニューで、[ **リソース ロール**] を選択します。
 5. [ **リソース ロールの追加]** を選択して、[アクセス パッケージへのリソース ロールの追加] ページを開きます。
 6. [リソースロール] ページで、[ **グループとチーム**] を選択します。
-7. 追加するグループを選択し、[ロール] で、アクティブロールと有資格ロールの両方を割り当てることができることを確認します。 ロールを選択したら、[ **次へ**] を選択します。 [Image: グループの対象となるロールの一覧のスクリーンショット。]
+7. 追加するグループを選択し、資格のあるメンバーシップまたは所有権ロールを選択します。 **次へ** を選択します。 [Image: グループの対象となるロールの一覧のスクリーンショット。]
 8. 必要な **要求** 情報の入力が完了したら、[ライフサイクル] に移動 **します**。
-9. PIM マネージド グループで設定した後、アクセス パッケージの有効期限が **期限切れの対象割り当てを** 超えていないことを確認します。
+9. グループの PIM ポリシーで設定した後、アクセス パッケージの有効期限が **期限切れの対象割り当てを** 超えないようにします。
 
 注
 
-アクセス パッケージの有効期限が PIM マネージド グループの "*期限切れの対象割り当て後に期限切れ*" ポリシー設定を超えた場合、エンタイトルメント管理と Privileged Identity Management の間で不一致が発生し、EM が割り当てられていることを示している間に ID がアクセスを失う可能性があります。 詳細については、「 [アクセス パッケージでの Privileged Identity Management によって管理されるグループの使用」を参照してください](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-pim-reference)。
+アクセス パッケージの有効期限がグループの PIM ポリシーの [*対象となる割り当ての有効期限*] 設定を超えた場合、エンタイトルメント管理とPrivileged Identity Managementの間に不一致が発生し、EM が割り当てられていることを示している間に ID ユーザーがアクセスを失う可能性があります。 詳しくは、[アクセス・パッケージ内のPrivileged Identity Managementでの適格なグループ・メンバーシップ/所有権の使用](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-pim-reference)を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -7192,8 +7726,6 @@ Von Bedeutung
 ## チュートリアル - エンタイトルメント管理でリソースへのアクセスを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-first
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-26
 - Summary: エンタイトルメント管理で Microsoft Entra 管理センターを使用して最初のアクセス パッケージを作成する方法に関する順を追ったチュートリアル。
 
 グループ、アプリケーション、サイトなど、従業員が必要とするすべてのリソースに対するアクセスを管理することは、組織にとって重要な機能の 1 つです。 従業員に生産性の向上に必要となる適切なレベルのアクセス権を付与し、必要なくなったらそれらのアクセス権を削除する必要があります。
@@ -7235,7 +7767,7 @@ Von Bedeutung
     | --- | --- |
     | **管理者1** | 少なくとも ID ガバナンス管理者。 このユーザーは、現在サインインしているユーザーでかまいません。 |
     | **リクエスター 1** | ユーザー |
-4. **メンバーシップの種類が [\[割り当て済み\]](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-groups) である Marketing resources という名前の Microsoft Entra セキュリティ グループ ** を作成します。 このグループは、エンタイトルメント管理のターゲット リソースになります。 開始するためには、グループのメンバーが空である必要があります。
+4. **メンバーシップの種類が [\[割り当て済み\]](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-groups) である Marketing resources という名前の Microsoft Entra セキュリティ グループ**  を作成します。 このグループは、エンタイトルメント管理のターゲット リソースになります。 開始するためには、グループのメンバーが空である必要があります。
 
 ### 手順 2:アクセス パッケージを作成します。
 
@@ -7376,613 +7908,4 @@ Von Bedeutung
 8. **[Marketing Campaign]** では、省略記号 (**...**) を選択してから **[削除]** を選択します。 表示されるメッセージで、 **[はい]** を選択します。
 9. **[ID]** で、**Requestor1**、**Admin1** などの、作成したユーザーをすべて削除します。
 10. **Marketing resources** グループを削除します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-incompatible"} -->
-## エンタイトルメント管理でアクセス パッケージに対する職務の分離を構成する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible
-- Service: entra-id-governance / entitlement-management
-- Article date: 2024-08-23
-- Summary: エンタイトルメント管理で、アクセス パッケージの要求に対して職務の分離の適用を構成する方法を説明します。
-
-エンタイトルメント管理では、アクセス パッケージを使用して、アクセスする必要があるユーザー コミュニティごとに異なる設定を指定して複数のポリシーを構成できます。 たとえば、従業員は特定のアプリへのアクセスを取得するためにマネージャーの承認のみを必要とすると考えられますが、他の組織のクラウドから来るゲストには、スポンサーと、リソース チームの部門マネージャーの両方による承認が必要な場合があります。 ディレクトリに既に存在するユーザーのポリシーでは、アクセスを要求できる特定のユーザー グループを指定できます。 また、ユーザーが過剰なアクセスを取得しないようにするという要件もあり得ます。 この要件を満たすには、要求者が既に持っているアクセスに基づいて、アクセスを要求できるユーザーをさらに制限する必要があります。
-
-アクセス パッケージの職務設定を分離することで、セキュリティ グループのメンバーであるユーザーまたは既に 1 つのアクセス パッケージへの割り当てを持っているユーザーが別のアクセス パッケージを要求できないことを構成できます。
-
-[Image: 互換性のないアクセス要求を試みた際のmyaccess体験]
-
-### 職務の分離を確認する場合のシナリオ
-
-たとえば、マーケティング キャンペーンの実施中は、組織全体のユーザーと他の組織のユーザーが組織のマーケティング部門へのアクセスを要求して共同作業することができる、*Marketing Campaign* というアクセス パッケージがあるとします。 マーケティング部門の従業員は既にそのマーケティング キャンペーン資料へのアクセスを持っているはずなので、マーケティング部門の従業員が、そのアクセス パッケージへのアクセスを要求する必要はありません。 または、マーケティング部門の従業員全員が属する動的なグループ *Marketing department employees* が、既に存在しているかもしれません。 アクセス パッケージが、その動的メンバーシップ グループと互換性がないことを示せます。 その後は、マーケティング部門の従業員は要求するアクセス パッケージを探していても、*Marketing campaign* アクセス パッケージへのアクセスを要求できません。
-
-同様に、**Western Sales** と **Eastern Sales** という販売区域を示す 2 つのアプリ ロールを持つアプリケーションがあるとして、ユーザーが一度に 1 つの販売区域しか担当できないようにしたいということもあります。 2 つのアクセス パッケージを用意し、1 つのアクセス パッケージ **Western Territory** では **Western Sales** ロールを付与し、別のアクセス パッケージ **Eastern Territory** では **Eastern Sales** ロールを付与すると、以下の構成が可能です。
-
-- **Western Territory** アクセス パッケージは **Eastern Territory** パッケージと互換性がありませんが、
-- **Eastern Territory** アクセス パッケージには **Western Territory** パッケージとは互換性がないと指定します。
-
-オンプレミス アプリへのアクセスを自動化するために、Microsoft Identity Manager や、その他のオンプレミス ID 管理システムを使用してきた場合は、それらのシステムをエンタイトルメント管理に統合することもできます。 エンタイトルメント管理を通じて Microsoft Entra 統合アプリへのアクセスを制御していて、ユーザーが互換性のないアクセス権を持つことを防ぐ場合は、アクセス パッケージがセキュリティ グループと互換性を持たないように構成できます。 これは、オンプレミスの ID 管理システムが Microsoft Entra Connect を介して Microsoft Entra ID に送信する AD セキュリティ グループである可能性があります。 このチェックにより、ユーザーがオンプレミス アプリで持っているものとの互換性がないアクセスを付与するアクセス パッケージについて、そのアクセス パッケージをユーザーが要求することを無効にできます。
-
-### 前提条件
-
-エンタイトルメント管理を使用し、ユーザーをアクセス パッケージに割り当てるには、次のいずれかのライセンスが必要です。
-
-- Microsoft Entra ID P2 または Microsoft Entra ID Governance
-- Enterprise Mobility + Security (EMS) E5 ライセンス
-
-### アクセス パッケージへのアクセスを要求する別のアクセス パッケージまたはグループ メンバーシップには互換性がないと構成する
-
-以下の手順に従って、既存のアクセス パッケージとは互換性のないグループまたはその他のアクセス パッケージの一覧を変更します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. **[アクセス パッケージ]** ページで、ユーザーが要求するアクセス パッケージを開きます。
-4. 左側のメニューで、**[職務の分離]** を選択します。
-5. **[互換性のないアクセス パッケージ]** タブの一覧は、他のアクセス パッケージのものです。 ユーザーがその一覧にあるアクセス パッケージに既に割り当てられている場合、このアクセス パッケージの要求は許可されません。
-6. 既に別のアクセス パッケージの割り当てを持っているユーザーが、このアクセス パッケージを要求しないようにする場合は、**[アクセス パッケージの追加]** を選択し、そのユーザーに既に割り当てられているアクセス パッケージを選択します。 その後、そのアクセス パッケージは **[互換性のないアクセス パッケージ]** タブのアクセス パッケージの一覧に追加されます。
-
-    [Image: 互換性のないアクセス パッケージの構成]
-7. 既存のグループ メンバーシップを持つユーザーがこのアクセス パッケージを要求できないようにするには、[グループの追加]選択し、ユーザーが既に存在するセキュリティが有効なグループを選択します。 その後、そのグループは **[互換性のないグループ]** のタブのグループの一覧に追加されます。
-8. それぞれの互換性のないアクセス パッケージの関係性は一方向です。そのため、このアクセス パッケージに割り当てられたユーザーがそのアクセス パッケージを要求できないようにするには、そのアクセス パッケージに変更して、このアクセス パッケージを互換性のないものとして追加します。 たとえば、**Western Territory** のアクセス パッケージを持つユーザーが、**Eastern Territory** のアクセス パッケージを要求できないようにして、**Eastern Territory** のアクセス パッケージを持つユーザーが、**Western Territory** のアクセス パッケージを要求できないようにするとします。 最初に **Western Territory** のアクセス パッケージで **Eastern Territory**のアクセス パッケージを互換性のないものとして追加した場合は、次に **Eastern Territory** のアクセス パッケージに変更して、**Western Territory** のアクセス パッケージを互換性のないものとして追加します。
-
-#### Graph を使用して互換性のないアクセス パッケージをプログラムで構成する
-
-Microsoft Graph を使用して、アクセス パッケージと互換性のないグループおよびその他のアクセス パッケージを構成できます。 委任された `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーション、 `EntitlementManagement.ReadWrite.All` アプリケーションアクセス許可を持つアプリケーション、またはカタログ ロールを持つアプリケーションを持つ適切なロールのユーザーは、API を呼び出して、アクセス パッケージの互換性のないグループとアクセス [パッケージを](https://learn.microsoft.com/ja-jp/graph/api/resources/accesspackage)追加、削除、および一覧表示できます。
-
-#### Microsoft PowerShell を使用して互換性のないアクセス パッケージを構成する
-
-また、[Identity Governance 用の Microsoft Graph PowerShell コマンドレット](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) モジュール バージョン 1.16.0 以降からのコマンドレットを使用して、PowerShell のアクセス パッケージと互換性のないグループやその他のアクセス パッケージを構成することもできます。
-
-次のスクリプトは、Graph の `v1.0` プロファイルを使用して、別のアクセス パッケージを互換性のないものとして示すリレーションシップを作成する方法を示しています。
-
-```powershell
-Connect-MgGraph -Scopes "EntitlementManagement.ReadWrite.All"
-
-$apid = "00001111-aaaa-2222-bbbb-3333cccc4444"
-$otherapid = "11112222-bbbb-3333-cccc-4444dddd5555"
-
-$params = @{
-   "@odata.id" = "https://graph.microsoft.com/v1.0/identityGovernance/entitlementManagement/accessPackages/" + $otherapid
-}
-New-MgEntitlementManagementAccessPackageIncompatibleAccessPackageByRef -AccessPackageId $apid -BodyParameter $params
-```
-
-### このアクセス パッケージとは互換性がないと構成されている他のアクセス パッケージを表示する
-
-既存のアクセス パッケージとは互換性がないことが示されたその他のアクセス パッケージの一覧を表示するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、アクセス パッケージを開きます。
-4. 左側のメニューで、**[職務の分離]** を選択します。
-5. **[互換性なし]** を選択します。
-
-### 別のアクセス パッケージへの互換性のないアクセス権を既に持っているユーザーの識別
-
-ユーザーが既に割り当てられているアクセス パッケージで互換性のないアクセス設定を構成している場合は、その追加アクセス権を持つユーザーの一覧をダウンロードできます。 互換性のないアクセス パッケージにも割り当てられているユーザーは、アクセスを再要求できません。
-
-以下の手順に従って、2 つのアクセス パッケージへの割り当てがあるユーザーの一覧を表示します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、別のアクセス パッケージを互換性なしとして構成したアクセス パッケージを開きます。
-4. 左側のメニューで、**[職務の分離]** を選択します。
-5. テーブルで、2 つ目のアクセス パッケージの [追加アクセス] 列に 0 以外の値がある場合は、割り当てのあるユーザーが 1 人以上存在することを意味します。
-
-    [Image: 既存のアクセス割り当てとの互換性なしとしてマークされたアクセス パッケージのスクリーンショット。]
-6. その数を選択して、互換性のない割り当ての一覧を表示します。
-7. 必要に応じて、**[ダウンロード]** ボタンを選択して、割り当ての一覧を CSV ファイルとして保存できます。
-
-### 別のアクセス パッケージに対して互換性のないアクセスを持つユーザーを特定する
-
-既にユーザーが割り当てられているアクセス パッケージに対して、互換性のないアクセス設定を構成しようとしている場合、互換性のないアクセス パッケージやグループへの割り当ても持っているユーザーはすべて、アクセスを再要求できなくなります。
-
-以下の手順に従って、2 つのアクセス パッケージへの割り当てがあるユーザーの一覧を表示します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. 互換性のない割り当てを構成しているアクセス パッケージを開きます。
-4. 左側のメニューで、**[割り当て]** を選びます。
-5. **[状態]** フィールドで、**[Delivered]** 状態が選択されていることを確認します。
-6. **[ダウンロード]** ボタンを選択し、結果の CSV ファイルを、割り当ての一覧が含まれる最初のファイルとして保存します。
-7. ナビゲーション バーで、[ **ID ガバナンス**] を選択します。
-8. 左側のメニューで **[アクセス パッケージ]** を選択してから、互換性がないと指定しようとしているアクセス パッケージを開きます。
-9. 左側のメニューで、**[割り当て]** を選びます。
-10. **[状態]** フィールドで、**[Delivered]** 状態が選択されていることを確認します。
-11. **[ダウンロード]** ボタンを選択し、結果の CSV ファイルを、割り当ての一覧が含まれる 2 番目のファイルとして保存します。
-12. Excel などのスプレッドシート プログラムを使用して、2 つのファイルを開きます。
-13. 両方のファイルの一覧に記載されているユーザーは、既にある互換性がない割り当てを持つことになります。
-
-#### 互換性のないアクセスを既に持っているユーザーをプログラムで識別する
-
-Microsoft Graph を使用してアクセス パッケージへの割り当てを取得できます。割り当てのスコープは、別のアクセス パッケージにも割り当てられているユーザーのみに設定されています。 委任された `EntitlementManagement.Read.All` または `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーションを有する管理ロールのユーザーは、API を呼び出して[追加アクセスを一覧表示する](https://learn.microsoft.com/ja-jp/graph/api/accesspackageassignment-additionalaccess?view=graph-rest-1.0&preserve-view=true)ことができます。
-
-#### 互換性のないアクセスを既に持っているユーザーを PowerShell を使用して識別する
-
-`Get-MgEntitlementManagementAssignment` モジュール バージョン 2.1.0 以降の [Microsoft Graph PowerShell cmdlets for Identity Governance](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) コマンドレットを使用して、アクセス パッケージに対する割り当てを持っているユーザーについてのクエリを行うこともできます。
-
-たとえば、ID が `00aa00aa-bb11-cc22-dd33-44ee44ee44ee` のアクセス パッケージと、ID が `11bb11bb-cc22-dd33-ee44-55ff55ff55ff` のアクセス パッケージの 2 つがある場合は、最初のアクセス パッケージへの割り当てがあるユーザーを取得してから、それらのユーザーを、2 つ目のアクセス パッケージへの割り当てがあるユーザーと比較することができます。 次のような PowerShell スクリプトを使用して、両方に出力された割り当てを持っているユーザーを報告することもできます。
-
-```powershell
-$c = Connect-MgGraph -Scopes "EntitlementManagement.Read.All"
-
-$ap_w_id = "00aa00aa-bb11-cc22-dd33-44ee44ee44ee"
-$ap_e_id = "11bb11bb-cc22-dd33-ee44-55ff55ff55ff"
-$apa_w_filter = "accessPackage/id eq '" + $ap_w_id + "' and state eq 'Delivered'"
-$apa_e_filter = "accessPackage/id eq '" + $ap_e_id + "' and state eq 'Delivered'"
-$apa_w = @(Get-MgEntitlementManagementAssignment -Filter $apa_w_filter -ExpandProperty target -All)
-$apa_e = @(Get-MgEntitlementManagementAssignment -Filter $apa_e_filter -ExpandProperty target -All)
-$htt = @{}; foreach ($e in $apa_e) { if ($null -ne $e.Target -and $null -ne $e.Target.Id) {$htt[$e.Target.Id] = $e} }
-foreach ($w in $apa_w) { if ($null -ne $w.Target -and $null -ne $w.Target.Id -and $htt.ContainsKey($w.Target.Id)) { write-output $w.Target.Email } }
-```
-
-### オーバーライド シナリオのために複数のアクセス パッケージを構成する
-
-あるアクセス パッケージが、互換性がないものとして構成されている場合、その互換性のないアクセス パッケージへの割り当てを持っているユーザーは、そのアクセス パッケージを要求することができず、管理者は、互換性がなくなる新しい割り当てを行うことができません。
-
-たとえば、**運用環境**アクセス パッケージで**開発環境**パッケージが "互換性がない" とマークされていて、あるユーザーが、その**開発環境**アクセス パッケージへの割り当てを持っている場合、**運用環境**アクセス パッケージのマネージャーは、そのユーザーのために**運用環境**への割り当てを作成することができません。 その割り当てを続行するには、まず、そのユーザーの**開発環境**アクセス パッケージへの既存の割り当てを削除する必要があります。
-
-職務規則の分離をオーバーライドする必要がある例外的状況がある場合は、重複するアクセス権を持っているユーザーをキャプチャする追加のアクセス パッケージを構成すれば、承認者、レビュー担当者、監査者に対して、それらの割り当ての例外的な性質が明確に示されることになります。
-
-たとえば、一部のユーザーが運用環境とデプロイ環境の両方に同時にアクセスする必要があるシナリオがあるとすれば、新しいアクセス パッケージとして**運用と開発の環境**を作成できます。 そのアクセス パッケージは、そのリソース ロールとして、**運用環境**アクセス パッケージのリソース ロールの一部と、**開発環境**アクセス パッケージのリソース ロールの一部を持つようにできます。
-
-1 つのリソースのロールに問題があることが互換性のないアクセスの誘因となっている場合は、そのリソースを、他のものと一緒になっているアクセス パッケージから取り除き、そのリソースのロールへのユーザーの割り当てについては、管理者が明示的に行うよう求めることもできます。 それがサード パーティのアプリケーションや独自のアプリケーションである場合は、次のセクションで説明する*アプリケーション ロールの割り当てアクティビティ* ブックを使用してそれらのロールの割り当てを監視すれば、確実に監視を行えます。
-
-ガバナンス プロセスによっては、そうした組み合わせアクセス パッケージのポリシーとして、次のいずれかが適用される場合があります。
-
-- アクセス パッケージ マネージャーだけがアクセス パッケージを操作することになるようにする**直接割り当てポリシー**。
-- **ユーザーがアクセスを要求できるポリシー**は、ユーザーが要求できるように設定されており、場合によっては追加の承認ステージが必要です。
-
-このようなポリシーについては、ライフサイクル設定として、他のアクセス パッケージのポリシーよりも有効期限の日数を短くしたり、ユーザーが必要以上に長くアクセスを保持しないように、定期的な監視によってより頻繁なアクセス レビューを求めたりする場合があります。
-
-### アクセスの割り当てを監視してレポートを表示する
-
-Azure Monitor ブックを使用して、ユーザーがどのようにアクセスを取得してきたかに関する分析情報を得ることができます。
-
-1. [Azure Monitor に監査イベントを送信する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logs-and-reporting)ように Microsoft Entra ID を構成します。
-2. *Access Package Activity* という名前のブックには、特定のアクセス パッケージに関連する各イベントが表示されます。
-
-    [Image: アクセス パッケージ イベントを表示する]
-3. あるアプリケーションについて、アクセス パッケージの割り当てが理由で作成されたのではないアプリケーション ロールの割り当に対して変更があったかどうかを確認するには、*Application role assignment activity* という名前のブックを選択します。 エンタイトルメント アクティビティを省略することを選択した場合は、エンタイトルメント管理によって作成されたのではないアプリケーション ロールに対する変更のみが表示されます。 たとえば、全体管理者がユーザーを特定のアプリケーション ロールに直接割り当てた場合は、行が表示されます。
-
-    [Image: アプリ ロールの割り当てを表示する]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-lifecycle-policy"} -->
-## エンタイトルメント管理でアクセス パッケージのライフサイクル設定を変更する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-26
-- Summary: エンタイトルメント管理でアクセス パッケージの要求元情報とライフサイクル設定を変更する方法について説明します。
-
-アクセス パッケージ管理者は、既存のポリシーを編集することで、アクセス パッケージでの割り当てのライフサイクル設定をいつでも変更できます。 ポリシーの割り当ての有効期限を変更する場合、既に承認待ちまたは承認済みの状態になっている要求の有効期限は変更されません。
-
-この記事では、既存のアクセス パッケージ割り当てポリシーのライフサイクル設定を変更する方法について説明します。
-
-### 要求元情報を開く
-
-ID がアクセス パッケージへの適切なアクセス権を持っていることを確認するために、特定のアクセス パッケージへのアクセスを要求する ID を要求するようにカスタムの質問を構成できます。 構成オプションには、ローカライズ、必須または任意、テキストまたは複数選択式の回答形式などがあります。 要求元には、パッケージを要求したときにこの質問が表示されます。承認者には質問に対する回答が表示されるため、それを意志決定に役立てます。 アクセス パッケージの質問は次の手順で構成します。
-
-### ライフサイクル設定を開く
-
-アクセス パッケージのライフサイクル設定を変更するには、対応するポリシーを開く必要があります。 次の手順を実行して、アクセス パッケージのライフサイクル設定を開きます。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    Tip
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、編集するアクセス パッケージを開きます。
-4. **[ポリシー]** を選択して、編集するライフサイクル設定があるポリシーを選びます。
-
-    ページの下部で [ポリシーの詳細] ウィンドウが開きます。
-
-    [Image: アクセス パッケージ - [ポリシーの詳細] ウィンドウ]
-5. **[編集]** を選択してポリシーを編集します。
-
-    [Image: アクセス パッケージ - ポリシーの編集]
-6. **[ライフサイクル]** タブを選択して、ライフサイクル設定を開きます。
-
-### ライフサイクルを指定する
-
-[ **ライフサイクル** ] タブでは、アクセス パッケージへの ID の割り当ての有効期限を指定します。 ID が割り当てを拡張できるかどうかを指定することもできます。
-
-1. **[有効期限]** セクションで、**[Access package assignments expires](アクセス パッケージ割り当ての有効期限)** を **[日付]**、**[日数]**、**[時間数]** または **[なし]** に設定します。
-
-    - **[日付]** の場合、将来の有効期限の日付を選択します。
-    - **[日数]** の場合、0 日から 3660 日までの数値を指定します。
-    - **[時間数]** には、時間数を指定します。
-
-    選択内容に基づき、ユーザーがアクセス パッケージに割り当てられる期限は、ある特定の日付か、承認後数日後に切れるか、または期限がない場合があります。
-2. アクセス権について特定の開始日と終了日をユーザーに要求するようにする場合は、**[ユーザーは特定のタイムラインを要求できる]** トグルで **[はい]** を選択します。
-3. **[詳細な有効期限の設定を表示する]** を選択して、他の設定を表示します。
-
-    [Image: アクセス パッケージのライフサイクル有効期限設定を示すスクリーンショット。]
-4. ユーザーが割り当てを延長できるようにするには、**[ユーザーがアクセス権を延長することを許可する]** を **[はい]** に設定します。
-
-    ポリシーで延長が許可されている場合、アクセス パッケージの割り当ての有効期限が切れる 14 日前と 1 日前にユーザーにメールが送信されます。 この電子メールで、ユーザーに割り当ての延長を求めるメッセージが表示されます。 ユーザーは、延長を要求する時点で、引き続きポリシーのスコープ内にいる必要があります。
-
-    また、ポリシーで割り当ての明示的な終了日が設定されていて、ユーザーがアクセス権の延長を求める要求を送信する場合、要求内の延長の日付は割り当ての有効期限が切れる日か、それより前とする必要があります。 アクセス パッケージへのアクセス権をユーザーに付与するために使用したポリシーは、延長の日付が割り当ての有効期限またはそれより前の日付であるかを定義します。 たとえば、割り当ての有効期限が 6 月 30 日に切れることがポリシーで示されている場合、ユーザーが要求できる最大の延長は 6 月 30 日です。
-
-    ユーザーのアクセス権が延長された場合、そのユーザーは、指定された延長の日付 (ポリシーを作成したユーザーのタイムゾーンで設定された日付) より後にアクセス パッケージを要求することはできません。
-5. 延長を許可するための承認を要求するには、**[Require approval to grant extension](https://learn.microsoft.com/ja-jp/entra/id-governance/延長許可の承認を要求する)** を **[はい]** に設定します。
-
-    この承認では、**[Requests](https://learn.microsoft.com/ja-jp/entra/id-governance/要求)** タブで指定したのと同じ承認設定が使用されます。
-6. この **アクセス パッケージのアクセス レビューを要求** する場合は、トグルを **[はい**] に移動します。 [アクセス レビューの構成に関する詳細な記事を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-reviews-create)参照し、ここに戻ってアクセス パッケージの設定を完了してください。
-7. アクセス レビューが不要な場合、または構成したら、[ **次へ** ] または [ **更新**] を選択します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-manage-lifecycle"} -->
-## エンタイトルメント管理でゲスト ユーザー ライフサイクルを変換する - Microsoft Entra - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-manage-lifecycle
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-25
-- Summary: エンタイトルメント管理において、アクセス パッケージのゲスト ユーザーへの割り当てを変更する方法について説明します。
-
-エンタイトルメント管理では、次の観点からゲスト ユーザーのライフサイクルの状態を可視化できます。
-
-- **[Governed] (管理対象)** - ゲスト ユーザーは管理対象に設定されています。
-- **[Ungoverned] (非管理対象)** - ゲスト ユーザーは非管理対象に設定されています。
-- **空白** - ゲスト ユーザーのライフサイクルは決定されていません。 これは、ユーザー ライフサイクルの管理が可能となる前にゲスト ユーザーにアクセス パッケージが割り当てられたときに発生します。
-
-注
-
-ゲスト ユーザーが **[Governed] (管理対象)** に設定されている場合、エンタイトルメント管理テナント全体の設定に基づいて、そのアカウントは、最後のアクセス パッケージの割り当ての有効期限が切れた後、指定日数が経過すると削除または無効になります。 エンタイトルメント管理の設定について詳しくは、「[Microsoft Entra のエンタイトルメント管理を使用して外部アクセスを管理する](https://learn.microsoft.com/ja-jp/entra/architecture/6-secure-access-entitlement-managment)」をご覧ください。
-
-招待されてテナントに既に存在しているゲスト ユーザーは、管理されません。 アクセス パッケージを要求する管理されていないゲストは、最後のアクセス パッケージの割り当てを失った後も、無期限にテナントに残ります。 アクセス パッケージが割り当てられており、そのアクセス パッケージからのアクセスのみを必要とするゲストが存在し、そのゲストがテナントに留まる必要がない場合には、そのアクセス パッケージの割り当てがある期間中にそのゲストを管理対象に変換できます。 上部のメニュー バーの **[Mark Guests as Governed] (管理対象としてゲストをマークする)** 機能を使用して、非管理対象のユーザーを管理対象に直接変換できます。
-
-注
-
-Microsoft Entra 管理センターでアクセス パッケージの割り当てからゲスト ユーザーのライフサイクルを管理するには、サインインしているユーザーが管理センターにアクセスできる必要があります。 Access パッケージの割り当てマネージャーなどのエンタイトルメント管理ロールは、エンタイトルメント管理内で割り当て管理アクションを承認しますが、それ自体では管理センターのテナント全体のアクセス設定を変更しません。 [**Microsoft Entra管理ポータルへのアクセスを制限する**] ユーザー設定が有効になっている場合は、委任されたユーザーが管理センターにアクセスできることを確認するか、承認されたプログラムによる方法を使用します。 この設定の詳細については、「 [既定のユーザーアクセス許可](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions)」を参照してください。
-
-### Microsoft Entra管理センターでゲスト ユーザーのライフサイクルを管理する
-
-ユーザーのライフサイクルを管理するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者、アクセス パッケージ マネージャー、アクセス パッケージ割り当てマネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. **[アクセス パッケージ]** ページ上で、ゲスト ユーザーのライフサイクルを管理するアクセス パッケージを開きます。
-4. 左側のメニューで、**[割り当て]** を選びます。
-5. [割り当て] 画面で、ライフサイクルを管理するユーザーを選択し、**[管理対象としてゲストをマークする]** を選択します。 アクセス パッケージに割り当てられたユーザーではなく、自分自身でアクセスを要求したユーザーのみ変更できます。 [Image: 管理対象のユーザー ライフサイクルの選択のスクリーンショット。]
-6. [保存] を選択します。
-
-### ゲスト ユーザー ライフサイクルをプログラムで管理する
-
-Microsoft Graph を使用してプログラムでユーザー ライフサイクルを管理するには、「[`accessPackageSubject` リソースの種類](https://learn.microsoft.com/ja-jp/graph/api/resources/accesspackagesubject)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-pim-reference"} -->
-## アクセス パッケージでの Privileged Identity Management によって管理されるグループの使用 - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-pim-reference
-- Service: entra-id-governance
-- Article date: 2025-06-26
-- Summary: この記事は、アクセス パッケージと PIM ポリシーの割り当て期間が一致しない場合の Microsoft Entra ID 動作のリファレンスとして機能します。
-
-この記事には、PIM によって管理されるグループとアクセス パッケージの有効期限が異なるシナリオでの Microsoft Entra ID の動作に関する情報が含まれています。 PIM によって管理されるグループをアクセス パッケージに割り当てることで、アクセス パッケージが要求されたときに適格なロールを割り当てることができます。 アクセス パッケージを使用して対象のロールを割り当てるグループの設定に関するガイドをお探しの場合は、「 [Privileged Identity Management for Groups (プレビュー)」を使用して、アクセス パッケージの対象となるグループ メンバーシップと所有権を割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible)方法に関するページを参照してください。
-
-### アクセス パッケージの有効期限の短縮
-
-アクセスパッケージの有効期限がPIMの「*期限切れの対象割り当て後に期限切れ*」の期間より短い場合、アクセスパッケージの期限が切れると同時にPIMの割り当ても失効します。
-
-#### 例
-
-| アクセス パッケージ ポリシーの割り当ての有効期限 | PIM ポリシーの最大割り当て期間 | Microsoft Entra ID の動作 |
-| --- | --- | --- |
-| 30 日間 | 365 日 | エンタイトルメント管理では、アクセス ポリシーの割り当てが作成されるときに PIM 割り当ての有効期限が 365 日に設定されますが、アクセス ポリシーの割り当てが 30 日後に期限切れになると PIM 割り当てが削除されます。 |
-
-### PIM 期間の短縮
-
-アクセス パッケージ*の割り当て前に PIM の "対象の割り当ての*有効期限が切れる" 期間が経過すると、アクセス パッケージの有効期限に関係なく PIM の割り当ての有効期限が切れると、アクセスは取り消されます。
-
-#### 例
-
-| アクセス パッケージ ポリシーの割り当ての有効期限 | PIM ポリシーの最大割り当て期間 | Microsoft Entra ID の動作 |
-| --- | --- | --- |
-| 180 日 | 40 日 | エンタイトルメント管理では、アクセス ポリシーの割り当ての作成時に PIM 割り当てに 40 日間の有効期限が設定されます。 41 日目に、アクセス パッケージは引き続き割り当てられますが、アクセスは取り消されます。 |
-
-### 永続的なアクセス パッケージの割り当て
-
-アクセス パッケージの割り当てが永続的な場合、PIM の "*対象となる割り当ての有効期限が切れる" 割り当ての*有効期限に基づいてアクセスが取り消されます。
-
-#### 例
-
-| アクセス パッケージ ポリシーの割り当ての有効期限 | PIM ポリシーの最大割り当て期間 | Microsoft Entra ID の動作 |
-| --- | --- | --- |
-| なし (永続的に許可) | 40 日 | エンタイトルメント管理では、アクセス ポリシーの割り当ての作成時に PIM 割り当てに 40 日間の有効期限が設定されます。 41 日目に、アクセス パッケージは引き続き割り当てられますが、アクセスは取り消されます。 |
-
-### 永続的な PIM 割り当て
-
-PIM の "*有資格割り当ての有効期限*が切れた後に" 割り当てが永続的である場合、アクセス パッケージの割り当ての有効期限が切れた場合にのみ削除されます。
-
-#### 例
-
-| アクセス パッケージ ポリシーの割り当ての有効期限 | PIM ポリシーの最大割り当て期間 | Microsoft Entra ID の動作 |
-| --- | --- | --- |
-| 60 日 | なし (永続的に許可) | エンタイトルメント管理では、PIM 割り当てが作成され、アクセス パッケージ ポリシーの割り当て時に永続的に設定されます。 アクセス パッケージ ポリシーの割り当てが期限切れになった後、61 日目にアクセスが取り消されます。 |
-
-### 永続的なアクセス パッケージと PIM の割り当て
-
-アクセス パッケージと PIM "*対象の割り当てを期限切れにする条件*" の両方の割り当てが永続的な場合、PIM の割り当てもアクセス パッケージの割り当てと同じ期間、維持されます。
-
-#### 例
-
-| アクセス パッケージ ポリシーの割り当ての有効期限 | PIM ポリシーの最大割り当て期間 | Microsoft Entra ID の動作 |
-| --- | --- | --- |
-| なし (永続的に許可) | なし (永続的に許可) | エンタイトルメント管理により、PIM の割り当てが作成され、永続的に設定されます。 PIM の割り当ては、アクセス パッケージの割り当てが削除要求などの他の方法で削除された場合にのみ削除されます。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/entitlement-management-access-package-request-policy"} -->
-## エンタイトルメント管理でアクセス パッケージの要求設定を変更する - Microsoft Entra - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-request-policy
-- Service: entra-id-governance / entitlement-management
-- Article date: 2025-06-26
-- Summary: エンタイトルメント管理でアクセス パッケージの要求設定を変更する方法について説明します。
-
-アクセス パッケージ マネージャーは、アクセス パッケージの割り当て要求のポリシーを編集するか、アクセス パッケージに新しいポリシーを追加することで、アクセス パッケージを要求できる ID をいつでも変更できます。 この記事では、既存のアクセス パッケージ割り当てポリシーの要求設定を変更する方法について説明します。
-
-### 1 つまたは複数のポリシーを選択する
-
-アクセス パッケージを要求できるユーザーを指定するには、ポリシーを使用します。 アクセス パッケージで新しいポリシーを作成したり、既存のポリシーを編集したりする前に、アクセス パッケージに必要なポリシーの数を決定する必要があります。
-
-アクセス パッケージを作成するときは、アクセス パッケージの最初のポリシーに格納される要求、承認、ライフサイクルの設定を指定できます。 ほとんどのアクセス パッケージには、アクセスを要求する ID のポリシーが 1 つだけありますが、1 つのアクセス パッケージに複数のポリシーを設定できます。 要求と承認の設定が異なるさまざまな ID セットに割り当てを許可する場合は、アクセス パッケージに対して複数のポリシーを作成します。
-
-たとえば、1 つのポリシーを使用して、内部 ID と外部 ID を同じアクセス パッケージに割り当てることはできません。 ただし、同じアクセス パッケージに 2 つのポリシーを作成できます。1 つは内部 ID 用、1 つは外部 ID 用です。 要求するユーザーに適用されるポリシーが複数ある場合は、要求時に、割り当てるポリシーを選択するように求められます。 次の図は、2 つのポリシーがあるアクセス パッケージを示しています。
-
-[Image: アクセス パッケージ内に含めることができる複数のポリシーを複数のリソース ロールとともに示す図。]
-
-アクセスを要求する ID のポリシーに加えて、 [自動割り当ての](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)ポリシーと、管理者またはカタログ所有者による直接割り当てのポリシーを設定することもできます。
-
-#### 必要なポリシーの数
-
-| シナリオ | ポリシーの数 |
-| --- | --- |
-| ディレクトリ内のすべてのアイデンティティに対し、アクセスパッケージの申請と承認の設定を同一にする | 1 つ |
-| 特定の接続された組織のすべての ID がアクセス パッケージを要求できるようにする | 1 つ |
-| ディレクトリ内の ID とディレクトリ外の ID がアクセス パッケージを要求できるようにする | 2つ |
-| 一部の ID に対して異なる承認設定を指定する | ID のグループごとに 1 つ |
-| 一部の ID アクセス パッケージの割り当てを期限切れにし、他の ID がアクセスを拡張できるようにする | ID のグループごとに 1 つ |
-| 一部の ID にアクセス権を要求し、他の ID に管理者がアクセス権を割り当てる必要がある | 2つ |
-| 組織内の一部の ID が自動的にアクセスを受け取り、組織内の他の ID が要求できるようにし、他の ID に管理者がアクセス権を割り当てる必要がある | 3 |
-
-複数のポリシーが適用されるときに使用される優先度ロジックについては、[複数のポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-troubleshoot#multiple-policies)を参照してください。
-
-### 既存のアクセス パッケージを開き、異なる要求設定の新しいポリシーを追加します
-
-要求と承認の設定が異なる必要がある ID のセットがある場合は、新しいポリシーを作成する必要があります。 既存のアクセス パッケージに新しいポリシーを追加するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、編集したいアクセス パッケージを開きます。
-4. **[ポリシー]**、**[ポリシーの追加]** の順に選択します。
-5. **[基本]** タブで、ポリシーの名前と説明を入力します。
-
-    [Image: 名前と説明を含むポリシーを作成する]
-6. **[次へ]** を選択して、**[要求]** タブを開きます。
-7. **[アクセス権を要求できるユーザー]** 設定を変更します。 次のセクションの手順を使用して、設定を次のいずれかのオプションに変更します。
-
-    - ディレクトリ内のユーザー、サービス プリンシパル、およびエージェント ID の場合
-    - 自分のディレクトリ内以外のユーザーの場合
-    - なし (管理者直接割り当てのみ)
-
-### ディレクトリ内のユーザー、サービス プリンシパル、およびエージェント ID の場合
-
-ディレクトリ内の ID がこのアクセス パッケージを要求できるようにする場合は、次の手順に従います。 要求ポリシーを定義する場合は、個々の ID、またはより一般的な ID のグループを指定できます。 たとえば、組織には、"**すべての従業員**" などのグループが既に存在する場合があります。 アクセスを要求できる ID のポリシーにそのグループが追加された場合、そのグループのメンバーはアクセスを要求できます。
-
-1. [ **アクセスを要求できるユーザー** ] セクションで、 **ディレクトリ内のユーザー、サービス プリンシパル、およびエージェント ID** を選択します。
-
-    このオプションを選択すると、ディレクトリ内でこのアクセス パッケージを要求できるユーザーをさらに絞り込むための新しいオプションが表示されます。
-
-    [Image: アクセス パッケージ - リクエスト - あなたのディレクトリのユーザー]
-2. 以下のオプションの 1 つを選択します。
-
-    | - | 説明 |
-    | --- | --- |
-    | **特定のユーザーとグループ** | 指定したディレクトリ内のユーザーとグループのみがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
-    | **All members (excluding guests) (すべてのメンバー (ゲストを除く))** | ディレクトリ内のすべてのメンバー ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 このオプションには、ディレクトリに招待したゲスト ユーザーは含まれません。 |
-    | **All users (including guests) (すべてのユーザー (ゲストを含む))** | ディレクトリ内のすべてのメンバー ユーザーとゲスト ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
-    | **すべてのサービス プリンシパル** | ディレクトリ内のすべてのサービス プリンシパルがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 |
-    | **すべてのエージェント** | ディレクトリ内のすべてのエージェントにアクセス権を割り当てることができるようにする場合は、このオプションを選択します。 |
-
-    ゲスト ユーザーとは、[Microsoft Entra B2B](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) でディレクトリに招待された外部ユーザーのことです。 メンバー ユーザーとゲスト ユーザーの違いについて詳しくは、「[Microsoft Entra ID の既定のユーザー アクセス許可とは](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions)」をご覧ください。
-
-    **すべてのサービス プリンシパル**および**すべてのエージェント**オプションには Microsoft Entra エージェント ID が必要です。 詳細については、「 [エージェント ID の管理」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)参照してください。
-3. **[特定のユーザーとグループ]** を選択した場合は、**[ユーザーとグループの追加]** を選択します。
-4. [ユーザーとグループの選択] ウィンドウで、追加するユーザーとグループを選択します。
-
-    [Image: アクセス パッケージ - 要求 - ユーザーとグループの選択]
-5. **[選択]** を選択して、ユーザーとグループを追加します。
-6. 承認を要求する場合は、「[エンタイトルメント管理でアクセス パッケージの承認設定を変更する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy)」の手順を使用して、承認設定を構成します。
-7. [アクセス権を 要求できるユーザー ] セクションに移動します。
-
-### ディレクトリ内にいないユーザーの場合
-
-**ディレクトリ内にいないユーザー**とは、別の Microsoft Entra ディレクトリまたはドメイン内のユーザーのことです。 これらのユーザーは、ディレクトリにまだ招待されていない可能性があります。 Microsoft Entra ディレクトリは、**[コラボレーションの制限]** で招待を許可するように構成されている必要があります。 詳細については、[外部コラボレーション設定の構成](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure)を参照してください。
-
-注意
-
-要求が承認されるか自動承認される、ディレクトリ内にまだ存在しないユーザーについて、ゲスト ユーザー アカウントが作成されます。 ゲストは招待されますが、招待メールは届きません。 その代わりに、自分のアクセス パッケージの割り当てが配信されるときに電子メールを受け取ります。 既定では、後でそのゲスト ユーザーがアクセス パッケージの割り当てを持っていない場合、最後の割り当てが期限切れになったかキャンセルされたため、そのゲスト ユーザー アカウントはサインインをブロックされ、その後削除されます。 アクセス パッケージの割り当てがない場合でも、ゲスト ユーザーがディレクトリ内に無期限に残るようにしたい場合は、エンタイトルメント管理構成の設定を変更できます。 ゲスト ユーザー オブジェクトについて詳しくは、「[Microsoft Entra B2B コラボレーション ユーザーのプロパティ](https://learn.microsoft.com/ja-jp/entra/external-id/user-properties)」をご覧ください。
-
-ディレクトリ内にいないユーザーがこのアクセス パッケージを要求できるようにする場合は、次の手順に従います。
-
-1. **[Users who can request access](https://learn.microsoft.com/ja-jp/entra/id-governance/アクセスを要求できるユーザー)** セクションで、**[For users not in your directory](https://learn.microsoft.com/ja-jp/entra/id-governance/ディレクトリ内にいないユーザー)** を選択します。
-
-    このオプションを選択すると、新しいオプションが表示されます。
-
-    [Image: ディレクトリに含まれていないユーザーのアクセス パッケージの選択のスクリーンショット。]
-2. アクセスを要求できるユーザーが、既存の接続されている組織に所属している必要があるか、インターネット上の誰でも良いのかかを選択します。 接続されている組織とは、既存の関係を持つ組織であり、外部の Microsoft Entra ディレクトリまたは別の ID プロバイダーがある可能性があります。 以下のオプションの 1 つを選択します。
-
-    | - | 説明 |
-    | --- | --- |
-    | **Specific connected organizations (特定の接続済み組織)** | 管理者が以前に追加した組織の一覧から選択する場合は、このオプションを選択します。 選択された組織のすべてのユーザーは、このアクセス パッケージを要求できます。 |
-    | **構成済みの接続されたすべての組織** | 構成済みのすべての接続済み組織のすべてのユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 構成済みの接続された組織のユーザーのみがアクセス パッケージを要求できるため、既存の接続された組織に関連付けられている Microsoft Entra テナント、ドメイン、または ID プロバイダーからのユーザーではない場合、要求を行うことはできません。 |
-    | **すべてのユーザー (すべての接続済み組織 + 新しい外部ユーザー)** | インターネット上のすべてのメンバー ユーザーがこのアクセス パッケージを要求できるようにする場合は、このオプションを選択します。 ディレクトリ内の接続された組織に属していない場合は、パッケージを要求すると、接続された組織が自動的に作成されます。 自動的に作成された接続組織は、**提案済み**の状態になります。 提案された状態の詳細については、「[接続された組織の状態プロパティ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-organization#state-property-of-connected-organizations)」を参照してください。 |
-3. **[Specific connected organizations](https://learn.microsoft.com/ja-jp/entra/id-governance/特定の接続済み組織)** を選択した場合は、**[Add directories](https://learn.microsoft.com/ja-jp/entra/id-governance/ディレクトリの追加)** を選択して、管理者が以前に追加した、接続済み組織の一覧から選択します。
-4. 以前に接続されていた組織を検索するには、名前またはドメイン名を入力します。
-
-    [Image: アクセス パッケージ - 要求 - ディレクトリの選択]
-
-    共同作業したい組織が一覧にない場合、接続済み組織としてそれを追加することを管理者に依頼することができます。 詳細については、[接続されている組織の追加](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-organization)に関する記事を参照してください。
-5. すべての接続済み組織を選択したら、**[選択]** を選択します。
-
-    注意
-
-    選択した接続済み組織のすべてのユーザーは、このアクセス パッケージを要求できます。 Microsoft Entra ディレクトリを持つ接続された組織の場合、Microsoft Entra ディレクトリに関連付けられているすべての検証済みドメインのユーザーは、それらのドメインが Azure B2B 許可またはブロックリストによってブロックされない限り、要求できます。 詳細については、「[B2B ユーザーに対する特定組織からの招待を許可またはブロックする](https://learn.microsoft.com/ja-jp/entra/external-id/allow-deny-list)」を参照してください。
-6. 次に、「[エンタイトルメント管理のアクセス パッケージの承認設定の変更](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy)」の手順を使用して、承認設定を構成し、自分の組織に含まれていないユーザーからの要求を誰が承認するかを指定します。
-7. [アクセス権を 要求できるユーザー ] セクションに移動します。
-
-### なし (管理者直接割り当てのみ)
-
-アクセス要求をバイパスし、管理者が特定のユーザーをこのアクセス パッケージに直接割り当てることを許可する場合は、次の手順に従います。 ユーザーは、アクセス パッケージを要求する必要はありません。 ライフサイクルの設定を行うこともできますが、要求の設定はありません。
-
-1. **[Users who can request access](https://learn.microsoft.com/ja-jp/entra/id-governance/アクセスを要求できるユーザー)** セクションで、**[None (administrator direct assignments only)](なし (管理者直接割り当てのみ))** を選択します。
-
-    [Image: [None administrator direct assignments only] (管理者の直接割り当てなしのみ) を選択したアクセス パッケージのスクリーンショット。]
-
-    アクセス パッケージを作成したら、ディレクトリに既に存在するゲスト ユーザーを含む特定のユーザーを直接割り当てることができます。 ただし、 **アクセス権を取得できるユーザー** が **[なし] に設定されている場合 (管理者の直接割り当てのみ)**、ディレクトリにまだいない外部ユーザーは割り当てを通じて招待できません。 アクセス パッケージの割り当てを通じて外部ユーザーを招待するには、ディレクトリにないユーザーを許可するポリシーを使用します。 外部ユーザーは、スコープ内で構成された接続された組織の一部であるか、 **すべてのユーザー (すべての接続された組織 + 外部ユーザー)** によって許可されるなど、ポリシーのスコープ内にある必要があります。 外部ユーザーがアクセス パッケージを要求しないようにするには、[アクセスを **要求できるユーザー** ] のすべてのオプションをオフのままにします ( **管理者**を除く)。ユーザーを直接割り当てる方法については、「 [アクセス パッケージの割り当てを表示、追加、および削除する」を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments)参照してください。
-2. [アクセスを 要求できるユーザー ] セクションに進みます。
-
-注意
-
-ユーザーをアクセス パッケージに割り当てる際、管理者は、そのユーザーが既存のポリシー要件に基づいてそのアクセス パッケージの対象となっていることを確認する必要があります。 そうしない場合、ユーザーはアクセス パッケージに正常に割り当てられません。 ユーザー リクエストの承認を必要とするポリシーがアクセス パッケージに含まれている場合、指定された承認者による必要な承認を得ずに、ユーザーを直接アクセス パッケージに割り当てることはできません。
-
-### 既存ポリシーの要求設定を開いて編集する
-
-アクセス パッケージの要求と承認の設定を変更するには、それらの設定を含む対応するポリシーを開く必要があります。 次の手順を実行して、アクセス パッケージ割り当てポリシーの要求設定を開いて編集します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に [Identity Governance 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)以上としてサインインします。
-
-    ヒント
-
-    このタスクを完了できる他の最小特権ロールには、カタログ所有者とアクセス パッケージ マネージャーがあります。
-2. **ID ガバナンス**&gt;**エンタイトルメント管理**&gt;**アクセスパッケージ**に移動します。
-3. [アクセス パッケージ] ページで、ポリシー要求設定を編集したいアクセス パッケージを開きます。
-4. **[ポリシー]** を選択してから、編集するポリシーを選択します。
-
-    ページの下部で [ポリシーの詳細] ウィンドウが開きます。
-
-    [Image: アクセス パッケージ - [ポリシーの詳細] ウィンドウ]
-5. **[編集]** を選択してポリシーを編集します。
-
-    [Image: アクセス パッケージ - ポリシーの編集]
-6. **[要求]** タブを選択して、要求設定を開きます。
-7. 前のセクションの手順を使用して、要求設定を必要に応じて変更します。
-8. [アクセス権を 要求できるユーザー ] セクションに移動します。
-
-### アクセスを要求できるユーザー
-
-注意
-
-以前は、"*新しい要求と割り当てを有効にする*" という設定によって、セルフサービス アクセス要求が制御されました。 この機能は、"*Self*" オプションによってより正確に反映されるようになりました。
-
-1. アクセスできるユーザーとスコープを選択したら、アクセス パッケージへのアクセスを要求できるユーザーを指定できます。 ここでは、セルフ、管理者、またはマネージャーにアクセス パッケージへのアクセスを要求する権限を付与できます。
-
-    アクセス パッケージの作成が完了した後は、これをいつでも有効にすることができます。
-
-    **[なし] (管理者の直接割り当てのみ)** を選択した場合、アクセス セクション ボックスを要求できるユーザーは選択できません。
-
-    [Image: アクセスを要求できるアクセス パッケージ ポリシーのスクリーンショット。]
-2. [**次へ**] を選択します。
-3. アクセス パッケージへのアクセスを要求するときに、追加情報を提供するように要求元に要求する場合、「[エンタイトルメント管理でアクセス パッケージの承認および要求元情報設定を変更する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy#collect-additional-requestor-information-for-approval)」の手順を使用して、要求元情報を構成します。
-4. ライフサイクルの設定を構成します。
-5. ポリシーを編集する場合は、**[更新]** を選択します。 新しいポリシーを追加する場合は、**[作成]** を選択します。
-
-### プログラムでアクセス パッケージ割り当てポリシーを作成する
-
-プログラムでアクセス パッケージ割り当てポリシーを作成するには、2 つの方法 (Microsoft Graph の使用と、Microsoft Graph 用の PowerShell コマンドレットの使用) があります。
-
-#### Graph を使用してアクセス パッケージ割り当てポリシーを作成する
-
-Microsoft Graph を使用して、ポリシーを作成できます。 委任された `EntitlementManagement.ReadWrite.All` アクセス許可を持つアプリケーション、カタログ ロール内のアプリケーション、または `EntitlementManagement.ReadWrite.All` アプリケーションのアクセス許可を持つアプリケーションを持つ適切なロールのユーザーは、 [create a assignmentPolicy](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-assignmentpolicies?tabs=http&view=graph-rest-1.0&preserve-view=true) API を呼び出すことができます。
-
-#### PowerShell を使用してアクセス パッケージ割り当てポリシーを作成する
-
-PowerShell で [Identity Governance 用の Microsoft Graph PowerShell コマンドレット](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/)モジュール バージョン 2.1.x 以降のコマンドレットを使って、アクセス パッケージを作成することもできます。
-
-次のスクリプトは、アクセス パッケージに対する直接割り当てのポリシーを作成する方法を示しています。 このポリシーでは、管理者のみがアクセス権を割り当てることができ、承認やアクセス レビューはありません。 自動割り当てポリシーを作成する方法の例については、「[自動割り当てポリシーを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy#create-an-access-package-assignment-policy-through-powershell)」を参照し、その他の例については「[assignmentPolicy の作成](https://learn.microsoft.com/ja-jp/graph/api/entitlementmanagement-post-assignmentpolicies?tabs=http&view=graph-rest-1.0&preserve-view=true)」に関する記事を参照してください。
-
-```powershell
-Connect-MgGraph -Scopes "EntitlementManagement.ReadWrite.All"
-
-$apid = "00001111-aaaa-2222-bbbb-3333cccc4444"
-
-$params = @{
-    displayName = "New Policy"
-    description = "policy for assignment"
-    allowedTargetScope = "notSpecified"
-    specificAllowedTargets = @(
-    )
-    expiration = @{
-        endDateTime = $null
-        duration = $null
-        type = "noExpiration"
-    }
-    requestorSettings = @{
-        enableTargetsToSelfAddAccess = $false
-        enableTargetsToSelfUpdateAccess = $false
-        enableTargetsToSelfRemoveAccess = $false
-        allowCustomAssignmentSchedule = $true
-        enableOnBehalfRequestorsToAddAccess = $false
-        enableOnBehalfRequestorsToUpdateAccess = $false
-        enableOnBehalfRequestorsToRemoveAccess = $false
-        onBehalfRequestors = @(
-        )
-    }
-    requestApprovalSettings = @{
-        isApprovalRequiredForAdd = $false
-        isApprovalRequiredForUpdate = $false
-        stages = @(
-        )
-    }
-    accessPackage = @{
-        id = $apid
-    }
-}
-
-New-MgEntitlementManagementAssignmentPolicy -BodyParameter $params
-```
-
-### 互換性のないアクセス権を持つ ID からの要求を防止する
-
-要求できるユーザーに関するポリシー チェックに加えて、グループまたは別のアクセス パッケージを介して既にアクセス権を持っている ID が過剰なアクセスを取得しないように、アクセスをさらに制限することが必要になる場合があります。
-
-ID がアクセス パッケージを要求できないことを構成する場合、既に別のアクセス パッケージへの割り当てがある場合、またはグループのメンバーである場合は、「 [アクセス パッケージの職務の分離チェックを構成する」の手順を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)使用します。
 <!-- /MSL-PAGE -->

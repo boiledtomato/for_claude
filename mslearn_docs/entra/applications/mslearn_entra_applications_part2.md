@@ -9,8 +9,6 @@ Pages in this file: 27
 ## オンプレミス アプリケーションへのプロビジョニングに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ecma-troubleshoot
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: ECMA Connector Host をインストールして使用するときに発生する可能性のあるさまざまな問題のトラブルシューティング方法について説明します。
 
 ### テスト接続の問題をトラブルシューティングする
@@ -299,8 +297,6 @@ Microsoft Entra ID を使用することにより、クラウドでプロビジ�
 ## LDAP ディレクトリへの Microsoft Entra のプロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、ユーザーを LDAP ディレクトリにプロビジョニングするために Microsoft Entra ID を構成する方法について説明します。
 
 次のドキュメントには、ユーザーを Microsoft Entra ID から LDAP ディレクトリにプロビジョニングする方法を示す構成とチュートリアル情報があります。
@@ -1068,8 +1064,6 @@ OpenLDAP を確認する方法を次の手順で示します。
 ## Linux 認証用の LDAP ディレクトリへの Microsoft Entra プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-linux
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、ユーザーがプラグ可能な認証を使用して Linux またはその他の POSIX システムにサインインできるように、ユーザーを LDAP ディレクトリにプロビジョニングするように Microsoft Entra ID を構成する方法について説明します。
 
 次のドキュメントは、Linux システムへのアクセスを管理する方法を示すチュートリアルです。 Microsoft Entra は、その Linux システムによって信頼されているオンプレミスの LDAP ディレクトリにユーザーをプロビジョニングします。 これにより、ユーザーは、ユーザー認証のためにその LDAP ディレクトリに依存する Linux システムにログインできます。 ユーザーが Microsoft Entra ID から削除されると、Linux システムにログインできなくなります。
@@ -1784,8 +1778,6 @@ LDAP ディレクトリ内の既存のユーザーをまだ更新しない場合
 ## Active Directory Lightweight Directory Services への Microsoft Entra プロビジョニングの準備 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-prepare-directory
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、LDAP ディレクトリの例として、Active Directory Lightweight Directory Services にユーザーをプロビジョニングするように Microsoft Entra ID を構成する方法について説明します。
 
 以下のドキュメントでは、Active Directory Lightweight Directory Services (AD LDS) のインストールを準備する方法を示すチュートリアル情報を提供します。 これは、トラブルシューティング用の LDAP ディレクトリの例として、または [Microsoft Entra ID から LDAP ディレクトリにユーザーをプロビジョニングする方法](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-ldap-connector-configure)を示すために使用できます。
@@ -2004,8 +1996,6 @@ Write-Output "Adding service account to Administrators role"
 ## Microsoft Entra ECMA コネクタ ホストで使用するために Microsoft Identity Manager コネクタをエクスポートする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-migrate-microsoft-identity-manager
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: Microsoft Entra ECMA コネクタ ホストで使用するために MIM Sync からコネクタを作成およびエクスポートする方法を説明します。
 
 Microsoft Identity Manager 同期サービス (MIM 同期) のインストールから、特定のコネクタの構成を Microsoft Entra ECMA コネクタ ホストにインポートできます。
@@ -2048,8 +2038,6 @@ Microsoft Identity Manager 同期サービス (MIM 同期) のインストール
 ## PowerShell を使用したアプリケーションに対する Microsoft Entra プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-powershell-connector
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Windows PowerShell ベースの API を提供する外部システムでユーザーをプロビジョニングするために、Microsoft Entra ID を構成する方法について説明します。
 
 次のドキュメントでは、構成とチュートリアルの情報を提供します。 ここでは、汎用 PowerShell コネクタと拡張接続 (ECMA) コネクタ ホストを使用して、Microsoft Entra ID を Windows PowerShell ベースの API を提供する外部システムと統合する方法を示します。
@@ -2424,8 +2412,6 @@ InputFile.txt に既存のユーザーが存在する場合は、それらの既
 ## NetWeaver AS ABAP 7.0 以降を使用した SAP ERP Central Component (SAP ECC、旧称 SAP R/3) への Microsoft Entra プロビジョニング。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-sap-connector-configure
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、NetWeaver AS ABAP 7.0 以降を使用して、SAP ERP Central Component (SAP ECC、旧称 SAP R/3) にユーザーをプロビジョニングするように Microsoft Entra ID を構成する方法について説明します。
 
 次のドキュメントには、NetWeaver 7.0 以降を使用して、Microsoft Entra ID から SAP ERP Central Component (SAP ECC、旧称 SAP R/3) にユーザーをプロビジョニングする方法を示す構成とチュートリアル情報があります。 他のバージョンの SAP R/3 を使用している場合でも、[Connectors for Microsoft Identity Manager 2016](https://www.microsoft.com/download/details.aspx?id=51495) のダウンロードで提供されているガイドを参照し、プロビジョニング用の独自のテンプレートを作成できます。
@@ -2748,8 +2734,6 @@ SAP ECC に既存のユーザーが存在する場合は、それらの既存の
 ## SCIM 対応アプリへのオンプレミス アプリ プロビジョニングのMicrosoft Entra - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-scim-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra プロビジョニング サービスを使用して、SCIM が有効になっているオンプレミス アプリにユーザーをプロビジョニングする方法について説明します。
 
 Microsoft Entra プロビジョニング サービスでは、ユーザーをクラウドまたはオンプレミスのアプリケーションに自動的にプロビジョニングするために使用できる [SCIM 2.0](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/provisioning-with-scim-getting-started/ba-p/880010) クライアントがサポートされています。 この記事では、Microsoft Entra プロビジョニング サービスを使用して、SCIM が有効になっているオンプレミス アプリケーションにユーザーをプロビジョニングする方法について説明します。 SQL をデータ ストアとして使用する SCIM 以外のオンプレミス アプリケーションにユーザーをプロビジョニングする場合は、[Microsoft Entra ECMA Connector Host Generic SQL Connector チュートリアル](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/tutorial-ecma-sql-connector)を参照してください。 DropBox や Atlassian などのクラウド アプリにユーザーをプロビジョニングする場合は、アプリ固有のチュートリアルを確認 [してください](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)。
@@ -2823,8 +2807,6 @@ Microsoft Entra プロビジョニング サービスでは、ユーザーをク
 ## ECMA Connector Host を使用して SQL ベースのアプリケーションにユーザーをプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-sql-connector-configure
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: ECMA Connector Host を使用して SQL ベースのアプリケーションにユーザーをプロビジョニングする
 
 次のドキュメントでは、汎用 SQL コネクタと Extensible Connectivity (ECMA) ホストを SQL Server と使用する方法を示す構成およびチュートリアル情報を示します。
@@ -3308,7 +3290,14 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
-CREATE TABLE [dbo].[Employees]([ContosoLogin] [nvarchar](128) NULL,[FirstName] [nvarchar](50) NOT NULL,[LastName] [nvarchar](50) NOT NULL,[Email] [nvarchar](128) NULL,[InternalGUID] [uniqueidentifier] NULL,[AzureID] [uniqueidentifier] NULL,[textID] [nvarchar](128) NULL
+CREATE TABLE [dbo].[Employees](
+	[ContosoLogin] [nvarchar](128) NULL,
+	[FirstName] [nvarchar](50) NOT NULL,
+	[LastName] [nvarchar](50) NOT NULL,
+	[Email] [nvarchar](128) NULL,
+	[InternalGUID] [uniqueidentifier] NULL,
+	[AzureID] [uniqueidentifier] NULL,
+	[textID] [nvarchar](128) NULL
 ) ON [PRIMARY]
 GO
 
@@ -3324,8 +3313,6 @@ GO
 ## Web サービス コネクタを使用してアプリケーションに Microsoft Entra をプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-web-services-connector
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Web サービス ベースの API を提供する外部システムでユーザーをプロビジョニングするために、Microsoft Entra ID を構成する方法について説明します。
 
 次のドキュメントでは、汎用 Web サービス コネクタについて説明します。 Microsoft Entra ID ガバナンス では、 [SAP ECC](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-sap-connector-configure)、Oracle E-Business Suite、REST または SOAP API を公開する基幹業務アプリケーションなどのさまざまなアプリケーションへのアカウントのプロビジョニングがサポートされています。 これらのアプリケーションに接続するために MIM を以前デプロイしたことのあるお客様は、MIM 用に構築された同じ Web サービス コネクタを再利用しながら、軽量の Microsoft Entra プロビジョニング エージェントの使用に簡単に切り替えることができます。
@@ -3633,8 +3620,6 @@ Microsoft Entra ECMA コネクタ ホストが Microsoft Entra ID と通信し�
 ## パートナー主導の統合を使用して、すべてのアプリケーションにアカウントをプロビジョニングします - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/partner-driven-integrations
-- Service: entra-id / app-provisioning
-- Article date: 2025-07-24
 - Summary: パートナー主導の統合を使用して、すべてのアプリケーションにアカウントをプロビジョニングします。
 
 Microsoft Entra プロビジョニング サービスを使用すると、[SaaS](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) と[オンプレミス](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-scim-provisioning)の両方のアプリケーションにユーザーとグループをプロビジョニングできます。 次の 4 つの統合パスがあります。
@@ -3826,8 +3811,6 @@ Microsoft は、独自の裁量により、お客様の提案された統合を�
 ## Microsoft Entra ID の自動ユーザー プロビジョニングのデプロイを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-auto-user-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID の自動ユーザー プロビジョニングの計画と実行に関するガイダンス
 
 多くの組織は、エンドユーザーの生産性に関して、ServiceNow、Zscaler、Slack などのサービスとしてのソフトウェア (SaaS) アプリケーションに依存しています。 従来、IT スタッフは、各 SaaS アプリケーションのユーザー ID を安全に管理するために、CSV ファイルをアップロードしたりカスタム スクリプトを使用したりするなどの手動のプロビジョニング方法に依存してきました。 これらのプロセスは、エラーが発生しやすく、安全でなく、管理が困難です。
@@ -4110,8 +4093,6 @@ Microsoft Entra ID では、プロビジョニング ログとレポートを利
 ## Microsoft Entra のユーザー プロビジョニングに対するクラウド人事アプリケーションを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-cloud-hr-provision
-- Service: entra-id / app-provisioning
-- Article date: 2025-07-24
 - Summary: この記事では、Workday や SuccessFactors などのクラウド人事システムを Microsoft Entra ID と統合するデプロイ プロセスについて説明します。 Microsoft Entra ID とクラウド人事システムを統合することで、完全な ID ライフサイクル管理システムが実現します。
 
 従来、IT スタッフは、手動による社員の作成、更新、削除の方法に依存していました。 これらは、CSV ファイルのアップロードや、カスタム スクリプトなどの方法を使用して社員データを同期しています。 これらのプロビジョニング プロセスは、エラーが発生しやすく、安全でなく、管理が困難です。
@@ -4669,8 +4650,6 @@ Microsoft Entra プロビジョニング サービスでは、レポートの生
 ## SAP ソース アプリケーションとターゲット アプリケーションを使用したユーザー プロビジョニングのために Microsoft Entra のデプロイを計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-sap-user-source-and-target
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: SAP SuccessFactors やその他のソースの ID を Microsoft Entra ID に取り込み、SAP ECC、SAP S/4HANA、およびその他のアプリにアクセスできるようにする方法について説明します。
 
 組織は、さまざまな Azure サービスや Microsoft 365 について Microsoft に依存しています。 SAP ソフトウェアとサービスは、組織の人事 (HR) やエンタープライズ リソース プランニング (ERP) などの重要な機能も提供する場合があります。 Microsoft Entra を使用して、従業員、請負業者、およびその他のユーザーの ID と、SAP および非 SAP アプリケーション全体のアクセスを調整できます。
@@ -5110,8 +5089,6 @@ Azure AD Identity Governance を使用している場合、Azure AD Identity Gov
 ## HR ソースからカスタム セキュリティ属性をプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-custom-security-attributes
-- Service: entra-id / app-provisioning
-- Article date: 2025-06-24
 - Summary: HR ソースからカスタム セキュリティ属性をプロビジョニングする方法について説明します。
 
 カスタム セキュリティ属性のプロビジョニングにより、お客様は Microsoft Entra 受信プロビジョニング機能を使用してカスタム セキュリティ属性を自動的に設定できます。 この機能を使用すると、人事システムなどの権限のあるソースからカスタム セキュリティ属性の値をソースできます。 カスタム セキュリティ属性のプロビジョニングでは、Workday、SAP SuccessFactors、および API 駆動型プロビジョニングを使用するその他の統合 HR システムのソースがサポートされます。 プロビジョニング ターゲットは、Microsoft Entra ID テナントです。
@@ -5351,7 +5328,9 @@ HR ソース属性をカスタム セキュリティ属性にマップしたら�
                     "EEOStatus":"Semi-skilled",
                     "FLSAStatus":"Non-exempt",
                     "PayGrade":"IC-Level5",
-                    "PayScaleType":"Revenue-based",				"IsRehire": false,				"EmployeeLevel": 64					
+                    "PayScaleType":"Revenue-based",
+					"IsRehire": false,
+					"EmployeeLevel": 64					
                 }
             }
         }, {
@@ -5419,7 +5398,9 @@ HR ソース属性をカスタム セキュリティ属性にマップしたら�
                     "EEOStatus":"Skilled",
                     "FLSAStatus":"Exempt",
                     "PayGrade":"Manager-Level2",
-                    "PayScaleType":"Profit-based",				"IsRehire": true,				"EmployeeLevel": 63
+                    "PayScaleType":"Profit-based",
+					"IsRehire": true,
+					"EmployeeLevel": 63
                 }
                 
             }
@@ -5485,8 +5466,6 @@ HR ソース属性をカスタム セキュリティ属性にマップしたら�
 ## Microsoft Entra プロビジョニング サービスを使用してユーザーまたはグループをオンデマンドでプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-on-demand
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID でユーザーをオンデマンドでプロビジョニングする方法について説明します。
 
 数秒でユーザーまたはグループをプロビジョニングするには、オンデマンド プロビジョニングを使用します。 この機能を使用すると、特に以下のことが可能です。
@@ -5661,8 +5640,6 @@ HR ソース属性をカスタム セキュリティ属性にマップしたら�
 ## 式ビルダーを使用してユーザーをプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provision-user-with-expression-builder
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Expression Builder を使用してユーザー プロビジョニングを簡略化し、重複するユーザーを処理し、シームレスな統合のためにユーザー属性を変換する方法について説明します。
 
 Microsoft Entra ID を使用するエンタープライズ アプリケーションに重複するユーザーが存在する場合など、ユーザー プロビジョニングが困難な場合があります。 式ビルダー ツールを使用すると、このプロセスが簡略化され、ユーザー属性を柔軟に変換およびマップできます。
@@ -5760,8 +5737,6 @@ Append(Mid([objectId], 1, 8), [userPrincipalName])
 ## Microsoft Entra Connect プロビジョニング エージェント - バージョンリリース履歴 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provisioning-agent-release-version-history
-- Service: entra-id / app-provisioning
-- Article date: 2026-04-14
 - Summary: この記事では、Microsoft Entra Connect プロビジョニング エージェントのすべてのリリースの一覧を示し、新機能と修正された問題について説明します。
 
 この記事では、プロビジョニング エージェント リリースのバージョンと機能Microsoft Entra一覧表示します。 Microsoft Entra チームは、新しい機能を使用してプロビジョニング エージェントを定期的に更新します。
@@ -6104,8 +6079,6 @@ URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS 
 ## プロビジョニング分析情報ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/provisioning-workbook
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: この記事では、プロビジョニングの Azure Monitor ブックについて説明します。
 
 プロビジョニング ブックにより、データ分析のための柔軟なキャンバスが提供されます。 このブックには、さまざまなソースからのすべてのプロビジョニング ログがまとめられ、1 つの領域で分析情報を得ることができます。 ブックを使うと、Azure portal 内で高度なビジュアルのレポートを作成できます。 詳細については、[Microsoft Entra ブックの概要](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-workbooks)に関するページを参照してください。
@@ -6242,8 +6215,6 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 ## Microsoft Entra ID の SAP SuccessFactors 属性リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/sap-successfactors-attribute-reference
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID での SuccessFactors-HR ドリブン プロビジョニングでサポートされる SuccessFactors の属性について説明します。
 
 この記事では、次の情報を確認できます。
@@ -6376,8 +6347,6 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 ## Microsoft Entra ID と SAP SuccessFactors の統合のリファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/sap-successfactors-integration-reference
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-20
 - Summary: Microsoft Entra ID 向け SAP SuccessFactors-HR 駆動のプロビジョニングに関する技術的な詳細を掘り下げます。
 
 [Microsoft Entra ユーザー プロビジョニング サービス](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) は [、SAP SuccessFactors Employee Central](https://www.sap.com/products/hcm/employee-central-payroll.html) と統合され、ユーザーの ID ライフ サイクルを管理します。 Microsoft Entra ID では、次の 3 つの統合があらかじめ構築されています。
@@ -6859,8 +6828,6 @@ SuccessFactors 書き戻しアプリでユーザー オブジェクトの属性�
 ## Microsoft Entra ID での SCIM サポート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/scim-support-in-entra-id
-- Service: entra-id / app-provisioning
-- Article date: 2026-03-31
 - Summary: Microsoft Entra ID が、SaaS アプリケーションのプロビジョニング クライアントとして、また SCIM API を通じて SCIM サービス プロバイダーとして SCIM 標準をサポートする方法について説明します。
 
 Microsoft Entra ID は、プロビジョニング シナリオに応じて、複数の方法で **クロスドメイン ID 管理 (SCIM) 2.0 標準のシステム** をサポートしています。 Microsoft Entra は次のように機能します。
@@ -6966,8 +6933,6 @@ Microsoft Entra ID は、SCIM を 2 つの補完的な役割でサポートす�
 ## チュートリアル - Microsoft Entra プロビジョニング サービスとの互換性について SCIM エンドポイントをテストします。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/scim-validator-tutorial
-- Service: entra-id / app-provisioning
-- Article date: 2025-10-06
 - Summary: このチュートリアルでは、Microsoft Entra SCIM Validator を使って、プロビジョニング サーバーが Azure SCIM クライアントと互換性があることを検証する方法について説明します。
 
 このチュートリアルでは、Microsoft Entra SCIM Validator を使って、プロビジョニング サーバーが Azure SCIM クライアントと互換性があることを検証する方法について説明します。 このチュートリアルは、SCIM 互換サーバーを構築して、Microsoft Entra プロビジョニング サービスで ID を管理する必要がある開発者を対象としています。
@@ -7168,8 +7133,6 @@ SCIM Validator では、式を使用して属性に必要な値を生成でき�
 ## Microsoft Entra アプリケーション プロビジョニングでスコープ外のユーザーの削除をスキップする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/skip-out-of-scope-deletions
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra IDのスコープ外ユーザーのプロビジョニング解除の既定の動作をオーバーライドする方法について説明します。
 
 既定では、Microsoft Entra プロビジョニング エンジンは、スコープ外のユーザーを論理的に削除または無効にします。 ただし、Workday to AD User Inbound Provisioning などの特定のシナリオでは、この動作が予期されていない場合があり、この既定の動作をオーバーライドしたいことがあります。
@@ -7255,8 +7218,6 @@ URL で、[servicePrincipalId] を**手順 1** で抽出した ServicePrincipalI
 ## Microsoft Entra ID プロビジョニングの SuccessFactors 式マッピング関数 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/successfactors-expression-mapping-functions-guide
-- Service: entra-id / app-provisioning
-- Article date: 2025-08-12
 - Summary: SuccessFactors を Microsoft Entra ID ユーザー プロビジョニングに構成するときによく使用される式マッピング関数の包括的なガイド。 これらの関数は、SuccessFactors からデータを変換してマップし、Microsoft Entra ID で適切なユーザー属性を作成するのに役立ちます。
 
 この記事では、SuccessFactors を Microsoft Entra ID ユーザー プロビジョニングに構成するときによく使用される式マッピング関数に関する包括的なガイドを提供します。 これらの関数は、SuccessFactors からデータを変換してマップし、Microsoft Entra ID で適切なユーザー属性を作成するのに役立ちます。
@@ -8269,8 +8230,6 @@ IgnoreFlowIfNullOrEmpty(IIF(IsPresent([extensionAttribute9]),IIF(DateDiff("d", N
 ## Microsoft Entra ギャラリー アプリへのプロビジョニングのトラブルシューティングを行います。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/troubleshoot
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra アプリケーション ギャラリーに既に一覧表示されているアプリケーションへのユーザー プロビジョニングを構成するときに発生する一般的な問題のトラブルシューティング方法。
 
 アプリケーション プロビジョニングの構成のトラブルシューティングを行います。 詳細については、「 [自動ユーザー プロビジョニング」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)参照してください。
@@ -8312,8 +8271,6 @@ Microsoft Entra ID には、プロビジョニングに有効な資格情報が�
 ## Microsoft Entra ID SCIM API エラーのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/troubleshoot-scim-api-errors
-- Service: entra-id / app-provisioning
-- Article date: 2026-03-31
 - Summary: ユーザーとグループの管理のために Microsoft Entra ID SCIM API を呼び出すときに発生する一般的なエラーのトラブルシューティングを行います。
 
 この記事は、ユーザーとグループの管理のために Microsoft Entra ID SCIM API を呼び出すときに発生する一般的な問題のトラブルシューティングに役立ちます。

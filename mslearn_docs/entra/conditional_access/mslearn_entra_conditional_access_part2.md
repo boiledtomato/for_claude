@@ -1,7 +1,425 @@
 # Microsoft Learn — Microsoft Entra / 条件付きアクセス (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 6
+Pages in this file: 9
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/conditional-access/reference-office-365-application-contents"} -->
+## 条件付きアクセスでのアプリのOffice 365リファレンス - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/reference-office-365-application-contents
+- Summary: Microsoft Entra 条件付きアクセス のOffice 365 アプリに含まれるすべてのサービスとは
+
+Microsoft 365では、Exchange、SharePoint、Microsoft Teamsなどのクラウドベースの生産性とコラボレーション サービスが提供されます。 条件付きアクセスでは、アプリケーションのMicrosoft 365 スイートが **Office 365** の下に表示されます。 これらのクラウド サービスは深く統合されているため、Microsoft Teamsのような一部のアプリは、SharePointやExchangeなどの他のアプリに依存します。
+
+Office 365 アプリのグループ化により、これらのサービスを一度にすべて対象にできます。 個々のクラウド アプリをターゲットにするのではなく、Office 365グループ化を使用して、[サービスの依存関係](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/service-dependencies)に関する問題を回避します。 このグループをターゲットにすると、一貫性のないポリシーと依存関係から発生する可能性のある問題を回避できます。 たとえば、Exchange Onlineはメール、予定表、連絡先情報などの従来のExchange Online データに関連付けられていますが、関連するメタデータは検索などのさまざまなリソースを通じて公開される可能性があります。 Office 365 アプリにポリシーを割り当てると、関連するすべてのメタデータが意図したとおりに保護されます。
+
+このアプリグループを使用するタイミングの詳細については、「[Office 365](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365)を参照してください。
+
+### この一覧について
+
+次の一覧には、条件付きアクセスのOffice 365 アプリに含まれるすべてのサービスとアプリケーションが含まれています。 この一覧は、サービスを追加または削除Microsoft変更される可能性があります。 テナント内のアプリケーションの現在の一覧を表示するには、Microsoft Entra 管理センターProtectionconditional AccessPolicies ターゲット リソース構成で Office 365 クラウド アプリを選択します。
+
+注
+
+この一覧には、ユーザー向けのアプリケーションとバックエンド サービスの両方が含まれます。 一部のエントリは、エンド ユーザーに直接表示されない内部サービス名である可能性があります。
+
+### 含まれるアプリケーション
+
+- AI Hub Services
+- App Studio for Microsoft Teams
+- 拡張ループ
+- 呼び出しレコーダー
+- コネクタ
+- Copilot データ プラットフォーム
+- データセキュリティ調査
+- デバイス管理 サービス
+- EDU の割り当て
+- エンリッチメントSvc
+- エンタープライズ Copilot プラットフォーム
+- Groups サービス
+- IC3 ゲートウェイ
+- IC3 ゲートウェイ (Cae 以外)
+- インサイトサービス
+- INT 拡張ループ 1P
+- 従来のスマート作成
+- ループ
+- ループ Web アプリケーション
+- ループ Web サービス
+- M365 管理サービス
+- M365 Auditing Public Protected Web API アプリ
+- M365チャットクライアント
+- make.gov.powerapps.us
+- make.powerapps.com
+- メディア分析と変換サービス
+- メッセージの取り消し
+- メッセージング非同期メディア
+- メッセージング非同期メディア製品
+- eSignature のMicrosoft 365
+- Microsoft 365電子署名 PPE
+- Microsoft 365 Reporting Service
+- Microsoft Discovery Service
+- Microsoft Exchange Online 保護
+- Microsoft Flow ポータル
+- Microsoft Flow ポータル GCC
+- Microsoft Forms
+- Microsoft Forms Web
+- Microsoft Information Protection API
+- Microsoft Office
+- Microsoft Office 365 ポータル
+- Microsoft People Cards サービス
+- マイクロソフトプランナー
+- Microsoft Planner クライアント
+- Microsoft Office SharePoint Online - SharePoint ホーム
+- Microsoft Stream ポータル
+- Microsoft Stream サービス
+- Microsoft Teams
+- Microsoft Teams - T4L Web クライアント
+- Microsoft Teams - Teams とチャネル サービス
+- Microsoft Teams Analytics
+- Microsoft Teams チャット アグリゲーター
+- Microsoft Teams Graph サービス
+- mailhook のMicrosoft Teams
+- Microsoft Teamsリテール サービス
+- Microsoft Teams サービス
+- Microsoft Teams ターゲット アプリケーション
+- Microsoft Teams UIS
+- Microsoft Teams Web クライアント
+- Microsoft To-Do Web アプリ
+- Microsoft Todo Web アプリ
+- Microsoft 仮想イベント ポータル
+- 仮想イベント サービスのMicrosoft
+- Microsoft Visio データ ビジュアライザー
+- Microsoft Whiteboard サービス
+- MSAI 基板会議インテリジェンス
+- 自然言語エディター
+- O365 診断サービス
+- O365 スイート UX
+- O365 スイート UX パスファインダー
+- OCPS チェックイン サービス
+- オフィス365
+- Office 365 Exchange マイクロサービス
+- Office 365 Exchange Online
+- Office 365 Search Service
+- オンラインOffice 365 SharePoint
+- Office Collab アクション
+- オフィス デルブ
+- オフィスハイブ
+- オフィスハイブフェアファックス
+- Office MRO デバイス マネージャー サービス
+- Office Notification Service
+- Office オンライン アドイン SSO
+- Office オンライン拡張ループ SSO
+- Office オンライン コア SSO
+- Office オンライン Loki SSO
+- Office Online Maker SSO
+- Office オンライン プリント SSO
+- Office オンライン検索 SSO
+- Office オンライン サービス
+- Office オンライン音声 SSO
+- Office スクリプト サービス
+- Office スクリプト サービス - INT
+- Office スクリプト サービス - ローカル
+- Office Scripts Service - テスト
+- オフィスシュレッダーサービス
+- Office.com
+- Office365シェルDoD WCSS-Client
+- Office365 シェル WCSS-Client
+- OfficeClientService (オフィス クライアント サービス)
+- オフィスホーム
+- オフィスPowerPointSGS
+- オフィスサービスマネージャー
+- オリンポス
+- OMEX外部
+- One Outlook Web
+- OneDrive
+- OneDrive 同期エンジン
+- OneNote
+- OneOutlook
+- ブラウザー拡張機能のOutlook
+- ExchangeのOutlook サービス
+- PowerApps サービス
+- Project for the Web
+- プロジェクトワークマネジメント
+- ProjectWorkManagement\_AdminTools
+- ProjectWorkManagement\_USGov
+- 保護センター
+- 返信 -At-Mention
+- SharePoint Notification Services
+- SharePoint Notification Services Fairfax
+- SharePoint オンライン Web クライアントの機能拡張
+- 分離された SharePoint Online Web クライアントの拡張機能
+- Skypeと Teams テナント管理 API
+- Skype for Business
+- Skype for Business Online
+- Skype プレゼンス サービス
+- 揺れる
+- 対象のメッセージング サービス
+- Teams CMD サービス アーティファクト
+- Teams デバイス管理 Services
+- Teams トランシーバー サービス
+- Teams トランシーバー サービス - GCC
+- Viva Engage
+
+### テナントでアプリケーション ID を検索する
+
+これらのアプリのアプリケーション ID (クライアント ID とも呼ばれます) はシークレットではありません。 これらはパブリック識別子であるため、独自のテナント内のMicrosoft アプリを検索できます。 次のメソッドは、テナント内のMicrosoft サービス プリンシパルの名前と ID を示しています。
+
+#### 管理センター Microsoftアプリケーションを参照する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Entra ID**&gt;**Enterprise アプリケーションに移動します**。
+3. **[アプリケーションの種類**] フィルターを **[アプリケーション] Microsoft設定します**。
+4. **[アプリケーション ID**] 列を追加して、各アプリの ID を表示名の横に表示します。
+
+#### サインイン ログでアプリケーション ID を検索する
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**監視と正常性**&gt;**サインイン ログに移動します**。
+2. **アプリケーション**と**アプリケーション ID** の列を確認して、アプリ名とその ID を一致させます。
+3. サインインを選択すると、アプリケーション ID を含む詳細が表示されます。
+
+#### Microsoft Graph PowerShell を使用してアプリケーションMicrosoft一覧表示する
+
+Microsoftファースト パーティのサービス プリンシパルは、Microsoft Services テナント `f8cdef31-a31e-4b4a-93e4-5f571e91255a`によって所有されます。 このテナント ID をフィルター処理して、テナント内のMicrosoft アプリを一覧表示します。
+
+```powershell
+Connect-MgGraph -Scopes "Application.Read.All"
+
+# List Microsoft applications in your tenant by display name and application ID.
+Get-MgServicePrincipal -All |
+    Where-Object { $_.AppOwnerOrganizationId -eq 'f8cdef31-a31e-4b4a-93e4-5f571e91255a' } |
+    Select-Object DisplayName, AppId |
+    Sort-Object DisplayName
+```
+
+サインイン ログで見つけた 1 つのアプリケーション ID を解決するには、その ID でフィルター処理します。
+
+```powershell
+Get-MgServicePrincipal -Filter "appId eq '<application-id>'" |
+    Select-Object DisplayName, AppId
+```
+
+注
+
+これらのメソッドは、テナントに存在するMicrosoftサービス プリンシパルを返します。 このセットは、Office 365アプリ スイートを近似しますが、完全には一致しない可能性があります。 この記事の一覧には、スイートを構成するアプリが反映されています。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/conditional-access/resilience-defaults"} -->
+## Microsoft Entra の条件付きアクセスに関するレジリエンスのデフォルト設定 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/resilience-defaults
+- Summary: Microsoft Entra で回復性の既定値を構成して、停止中にセキュリティで保護されたアクセスを確保しながら、リアルタイムのポリシー評価のニーズを分散する方法について説明します。
+
+### 概要
+
+プライマリ認証サービスが使用できない場合、Microsoft Entra Backup 認証サービスは、既存のセッションのアプリケーションにアクセス トークンを自動的に発行します。 この機能により、Microsoft Entra の回復性が大幅に向上します。既存のセッションの再認証では、Microsoft Entra ID に対する認証が 90% を超えるためです。 ゲスト ユーザーによる新しいセッションや認証は、Backup Authentication Service ではサポートされません。
+
+条件付きアクセスによって保護されている認証の場合、アクセス トークンが発行される前に、ポリシーが再評価されて以下のことが決定されます。
+
+1. 適用される条件付きアクセス ポリシー
+2. 適用されるポリシーの場合、必要なコントロールは満たされていますか?
+
+停止中、Backup 認証サービスでは、条件付きアクセス ポリシーが適用されるかどうかを判断するために、すべての条件をリアルタイムで評価することはできません。 条件付きアクセスの回復性の既定値は、管理者が次のいずれかを決定できる新しいセッション制御です。
+
+- ポリシーの条件をリアルタイムで評価できない場合には常に、停止中に認証をブロックするかどうか。
+- ユーザーのセッションの開始時に収集されたデータを使用してポリシーを評価できるようにするかどうか。
+
+重要
+
+回復性の既定値は、すべての新規および既存のポリシーに対して自動的に有効になります。 Microsoft では、障害の影響を軽減するために、回復性の既定値を有効にしておくことをお勧めします。 管理者は、個々の条件付きアクセス ポリシーの回復性の既定値を無効にすることができます。
+
+### しくみ
+
+停止中、バックアップ認証サービスは、特定のセッションのアクセス トークンを再発行します。
+
+| Session description (セッションの説明) | アクセスが許可されます |
+| --- | --- |
+| 新しいセッション | いいえ |
+| 既存のセッション – 条件付きアクセス ポリシーが構成されていない | はい |
+| 既存のセッション – 条件付きアクセス ポリシーが構成されており、MFA などの必要な制御が既に満たされた | はい |
+| 既存のセッション – 条件付きアクセス ポリシーが構成されており、MFA などの必要な制御がまだ満たされていない | レジリエンスのデフォルト設定によって決定されます |
+
+Microsoft Entra の停止中に既存のセッションが期限切れになると、新しいアクセス トークンの要求がバックアップ認証サービスにルーティングされ、すべての条件付きアクセス ポリシーが再評価されます。 条件付きアクセス ポリシーがない場合、または MFA などの必要なすべての制御がセッションの開始時に満たされた場合、Backup Authentication Service は新しいアクセス トークンを発行してセッションを拡張します。
+
+ポリシーの必要な制御がまだ満たされていない場合は、アクセスを許可するか拒否するかを判断するため、ポリシーが再評価されます。 停止中にすべての条件をリアルタイムで再評価できるわけではありません。 これらの条件には次のようなものがあります。
+
+- グループのメンバーシップ
+- ロールのメンバーシップ
+- サインイン リスク
+- ユーザー リスク
+- 国/リージョンの場所 (新しい IP または GPS 座標の解決)
+- 認証強度
+
+アクティブな場合、バックアップ認証サービスでは、 [認証の強度](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths)に必要な認証方法は評価されません。 停止前にフィッシング非対応の認証方法を使用した場合、停止中は、フィッシングに強い認証強度を持つ条件付きアクセス ポリシーによって保護されたリソースにアクセスする場合であっても、多要素認証を求められません。
+
+### レジリエンスの既定値が有効
+
+回復性の既定値が有効になっている場合、Backup Authentication Service はセッションの開始時に収集されたデータを使用して、ポリシーがリアルタイム データなしで適用されるかどうかを評価します。 既定では、すべてのポリシーに対して回復性の既定値が有効になっています。 停止中に機密性の高いアプリケーションにアクセスするためにリアルタイム ポリシー評価が必要な場合は、個々のポリシーの設定を無効にすることができます。
+
+**例**: 回復性の既定値が有効になっているポリシーでは、Microsoft 管理ポータルにアクセスする [特権ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) が割り当てられているすべてのユーザーが MFA を実行する必要があります。 障害が発生する前に、管理者ロールのないユーザーが Azure portal にアクセスした場合、ポリシーは適用されず、ユーザーは MFA プロンプトなしでアクセスできます。 停止中、バックアップ認証サービスはポリシーを再評価して、ユーザーに MFA プロンプトが必要かどうかを判断します。 **Backup Authentication Service はロール メンバーシップをリアルタイムで評価できないため、ユーザーのセッションの開始時に収集されたデータを使用して、ポリシーがまだ適用されないと判断します。 その結果、ユーザーには MFA の入力を求められることなくアクセス権が付与されます。**
+
+### レジリエンスの既定値が無効
+
+回復性の既定値が無効になっている場合、バックアップ認証サービスは、セッションの開始時に収集されたデータを使用して条件を評価しません。 停止中に、ポリシー条件をリアルタイムで評価できない場合、アクセスは拒否されます。
+
+**例**: 回復性の既定値が無効になっているポリシーでは、MICROSOFT 管理ポータルにアクセスする [特権ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) が割り当てられているすべてのユーザーが MFA を完了する必要があります。 停止前に、管理者ロールが割り当てられていないユーザーが Azure portal にアクセスした場合、ポリシーは適用されず、MFA を求められることなくアクセス権がユーザーに付与されます。 停止中は、Backup Authentication Service によってポリシーが再評価され、ユーザーに MFA を求めるかどうか判断されます。 **Backup Authentication Service はロール メンバーシップをリアルタイムで評価できないため、ユーザーが Azure portal にアクセスするのをブロックします。**
+
+警告
+
+グループまたはロールに適用されるポリシーの回復性の既定値を無効にすると、テナント内のすべてのユーザーの回復性が低下します。 停止中にグループとロールのメンバーシップをリアルタイムで評価できないため、ポリシーの割り当てでグループまたはロールに属していないユーザーであっても、ポリシーのスコープ内でアプリケーションへのアクセスが拒否されます。 ポリシーのスコープ内にないすべてのユーザーの回復性を低下させないようにするには、グループまたはロールではなく、個々のユーザーにポリシーを適用します。
+
+### 回復力の既定値テスト
+
+バックアップ認証サービスを使用してドライ ランを実行したり、回復性の既定値が有効または無効になっているポリシーの結果をシミュレートしたりすることはできません。 Microsoft Entra は、バックアップ認証サービスを使用して毎月のテストを実行します。 これらのテストの範囲は異なります。 毎月すべてのテナントをテストするわけではありません。 テナント内のバックアップ認証サービスを介してトークンが発行されたかどうかを確認するには、サインイン ログを使用できます。 **Entra ID**&gt;**Monitoring & health**&gt;**Sign-in Logs** で、フィルター "Token issuer type == Microsoft Entra Backup Auth" を追加して、Microsoft Entra Backup Authentication Service によって処理されたログを表示します。
+
+### 回復力の既定値の設定
+
+Microsoft Entra 管理センター、Microsoft Graph API、または PowerShell を使用して、条件付きアクセスの回復性の既定値を設定します。
+
+#### Microsoft Entra 管理センター
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)としてサインインします。
+2. **Entra ID**&gt;**Conditional Access**&gt;**Policies** に移動します。
+3. 新しいポリシーを作成するか、既存のポリシーを選択します。
+4. セッション制御の設定を開きます。
+5. [ **回復性の既定値を無効にする** ] を選択して、このポリシーの設定を無効にします。 ポリシーのスコープ内のサインインは、Microsoft Entra の停止中にブロックされます。
+6. ポリシーへの変更を保存します。
+
+#### Microsoft Graph API
+
+MS Graph API と [Microsoft Graph Explorer](https://learn.microsoft.com/ja-jp/graph/graph-explorer/graph-explorer-overview) を使用して、条件付きアクセス ポリシーの回復性の既定値を管理します。
+
+要求 URL の例:
+
+```http
+PATCH https://graph.microsoft.com/beta/identity/conditionalAccess/policies/policyId
+```
+
+要求本文の例:
+
+```json
+
+{
+"sessionControls": {
+"disableResilienceDefaults": true
+}
+}
+```
+
+#### PowerShell
+
+Microsoft.Graph.Authentication モジュールをインストールした後、Microsoft PowerShell を使用してこのパッチ操作をデプロイします。 管理者特権の PowerShell プロンプトを開いて実行して、このモジュールをインストールします。
+
+```powershell
+Install-Module Microsoft.Graph.Authentication
+```
+
+Microsoft Graph に接続し、必要なスコープを要求します。
+
+```powershell
+Connect-MgGraph -Scopes Policy.Read.All,Policy.ReadWrite.ConditionalAccess,Application.Read.All -TenantId <TenantID>
+```
+
+メッセージが表示されたらサインインします。
+
+PATCH 要求の JSON 本文を作成します。
+
+```powershell
+$patchBody = '{"sessionControls": {"disableResilienceDefaults": true}}'
+```
+
+パッチ操作を実行します。
+
+```powershell
+Invoke-MgGraphRequest -Method PATCH -Uri https://graph.microsoft.com/beta/identity/conditionalAccess/policies/<PolicyID> -Body $patchBody
+```
+
+### 推奨事項
+
+Microsoft は、障害復旧の既定設定を有効にすることをお勧めします。 直接的なセキュリティ上の問題はありませんが、停止中にバックアップ認証サービスが条件付きアクセス ポリシーをリアルタイムではなく、セッション開始時に収集されたデータを使用して評価するかどうかを検討する必要があります。
+
+セッションが開始した後で、ユーザーのロールまたはグループのメンバーシップが変更された可能性があります。 [継続的アクセス評価 (CAE) では](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation)、アクセス トークンは 24 時間有効なままですが、即時失効イベントの対象となります。 Backup Authentication Service は同じ失効イベント CAE に参加しています。 CAE の一部としてユーザーのトークンが取り消された場合、ユーザーは停止中にサインインできません。 回復性の既定値が有効になっている場合、停止中に有効期限が切れるセッションが拡張されます。 ポリシーがセッション コントロールを使用してサインイン頻度を適用するように構成されている場合でも、セッションは拡張されます。 たとえば、復元の既定値群が有効になっているポリシーでは、ユーザーは SharePoint サイトにアクセスするために 1 時間ごとに再認証が必要になる場合があります。 停止中は、Microsoft Entra ID を使用してユーザーを再認証できない場合でも、ユーザーのセッションが拡張されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/conditional-access/service-dependencies"} -->
+## 条件付きアクセスのサービスの依存関係 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/service-dependencies
+- Summary: Microsoft Entra 条件付きアクセスのサービス依存関係と、それらがポリシーの適用にどのように影響するかについて説明します。
+
+### 概要
+
+条件付きアクセス ポリシーでは、Web サイトとサービスを使用するための要件を指定します。 たとえば、要件には、多要素認証 (MFA) または [マネージド デバイス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)の要求が含まれる場合があります。
+
+サイトまたはサービスを直接使用すると、通常、関連するポリシーがユーザーに与える影響を簡単に確認できます。 たとえば、SharePoint Online の多要素認証 (MFA) を必要とするポリシーを設定した場合、SharePoint Web ポータルへのサインインごとに MFA が必要になります。 ただし、一部のクラウド アプリは他のクラウド アプリに依存しているため、ポリシーの影響を把握するのが難しい場合があります。 たとえば、Microsoft Teamsでは SharePoint Online のリソースを使用できます。 そのため、このシナリオでMicrosoft Teamsを使用すると、SharePoint MFA ポリシーも適用されます。
+
+ヒント
+
+[Office 365](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365) アプリを使用して、すべての Office アプリを対象とし、Office スタック内のサービスの依存関係に関する問題を回避します。
+
+### ポリシーの適用
+
+サービス依存関係を構成している場合は、事前バインディングまたは遅延バインディングを使用してポリシーを適用できます。
+
+- **早期バインド ポリシーの適用** とは、呼び出し元アプリを使用する前に、ユーザーが依存サービス ポリシーを満たす必要があるということです。 たとえば、ユーザーは、Microsoft Teamsにサインインする前に SharePoint ポリシーを満たす必要があります。
+- **遅延バインディング ポリシー適用** は、ユーザーが呼び出し元アプリにサインインした後に行われます。 呼び出し元アプリがダウンストリーム サービスのトークンを要求するまで、適用は延期されます。 たとえば、Microsoft Teams は Planner にアクセスし、Office.com は SharePoint にアクセスします。
+
+次の図は、Microsoft Teamsサービスの依存関係を示しています。 実線矢印は事前バインディング適用を示し、Planner を指す破線矢印は遅延バインディング適用を示します。
+
+[Image: Microsoft Teams サービスの依存関係を示す図。]
+
+可能な限り、関連するアプリとサービス間で一般的なポリシーを設定します。 一貫したセキュリティ体制により、最適なユーザー エクスペリエンスが得られます。 たとえば、Exchange Online、SharePoint Online、Microsoft Teams全体で共通のポリシーを設定すると、ダウンストリーム サービスに適用されるさまざまなポリシーから得られるプロンプトが減ります。
+
+Microsoft 365 アプリの共通ポリシーを設定するには、個々のアプリケーションを対象とするのではなく [、Office 365 アプリ](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365) を使用します。
+
+次の表に、クライアント アプリが満たす必要があるその他のサービスの依存関係を示します。 この一覧はすべてを網羅したものではありません。
+
+| クライアント アプリ | ダウン ストリーム サービス | 適用 |
+| --- | --- | --- |
+| Azure Data Lake | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
+| Azure portal | Exchange | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+|  | Microsoft 365 Reporting Service | 事前バインディング |
+|  | Windows 365 | 事前バインディング |
+| Microsoft Classroom | Exchange | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+| Microsoft Intune ポータル拡張機能 | Microsoft Intune | 事前バインディング |
+|  | Windows 365 | 事前バインディング |
+| Microsoft Teams | Exchange | 事前バインディング |
+|  | MS プランナー | 遅延バインディング |
+|  | Microsoft Stream | 遅延バインディング |
+|  | SharePoint | 事前バインディング |
+|  | Microsoft Whiteboard | 遅延バインディング |
+| Microsoft 365 ポータル | Exchange | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+|  | Microsoft Teams サービス | 事前バインディング |
+|  | Microsoft 365 Reporting Service | 事前バインディング |
+|  | Windows 365 | 事前バインディング |
+| Outlook Groups | Exchange | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+| Power Apps | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
+|  | Windows Azure Active Directory | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+|  | Exchange | 事前バインディング |
+| Power Automate | Power Apps | 事前バインディング |
+| プロジェクト | Dynamics CRM | 事前バインディング |
+| Visual Studio | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
+| Microsoft Forms | Exchange | 事前バインディング |
+|  | SharePoint | 事前バインディング |
+| Microsoft To Do タスク管理 | Exchange | 事前バインディング |
+| SharePoint | SharePoint Online Web クライアントの拡張機能 | 事前バインディング |
+|  | 分離された SharePoint Online Web クライアントの拡張機能 | 事前バインディング |
+|  | SharePoint クライアント拡張機能 Web アプリケーション プリンシパル (存在する場合) | 事前バインディング |
+
+### サービスの依存関係のトラブルシューティング
+
+Microsoft Entra サインイン ログは、環境内で条件付きアクセス ポリシーが適用される理由と方法をトラブルシューティングするときに役立つ情報ソースです。 サインイン ログには、アプリケーション、リソース、対象ユーザーなどの役に立つ情報が含まれます。 条件付きアクセスに関連する予期しないサインイン結果のトラブルシューティングの詳細については、「[条件付きアクセスでのサインインに関する問題のトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/troubleshoot-conditional-access#service-dependencies)」の記事を参照してください。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +427,6 @@ Pages in this file: 6
 ## Microsoft Entraの使用条件を条件付きアクセスで設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセスMicrosoft Entra使用条件を設定して、リソース アクセスの前にポリシーの受け入れを要求します。 前提条件、詳細な構成、トラブルシューティングのヒントを含む完全なガイド。
 
 ### 概要
@@ -349,8 +765,6 @@ Edge プロファイルにサインインしないと、各認証に適切なセ
 ## 条件付きアクセスでのサインインに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/troubleshoot-conditional-access
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: この記事では、条件付きアクセス ポリシーによって予期しない結果が発生した場合の対処方法について説明します。
 
 ### 概要
@@ -469,8 +883,6 @@ Edge プロファイルにサインインしないと、各認証に適切なセ
 ## 条件付きアクセス ポリシーの変更に関するトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/troubleshoot-policy-changes-audit-log
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra 監査ログを使用して、環境内の条件付きアクセス ポリシーの変更を特定してトラブルシューティングする方法について説明します。
 
 ### 概要
@@ -651,8 +1063,6 @@ AuditLogs
 ## Microsoft Security Copilotの条件付きアクセス ポリシーのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/troubleshoot-security-copilot-policies
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Security Copilot条件付きアクセス - 保護を強化するために、カスタム セキュリティ属性を使用してポリシーを作成、割り当て、トラブルシューティングする方法について説明します。
 
 ### 概要
@@ -740,8 +1150,6 @@ Von Bedeutung
 ## 条件付きアクセスの What If ツール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/what-if-tool
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセス ポリシーの結果を What If ツールを使用してシミュレートし、環境のトラブルシューティングと最適化を行います。
 
 ### 概要
@@ -833,8 +1241,6 @@ ID、ターゲット リソース、デバイス プラットフォーム、ク�
 ## ワークロード ID 用の Microsoft Entra 条件付きアクセス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/workload-identity
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセス ポリシーを使用したワークロード ID の保護
 
 ### 概要

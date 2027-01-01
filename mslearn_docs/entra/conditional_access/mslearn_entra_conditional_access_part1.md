@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 条件付きアクセス (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 68
+Pages in this file: 67
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 68
 ## Microsoft Entra 条件付きアクセスのドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access
-- Service: entra-id / conditional-access
-- Article date: 2025-07-03
 - Summary: Microsoft Entra 条件付きアクセスの構成とテストする方法について説明します
 
 Microsoft Entra 条件付きアクセスの構成とテストする方法について説明します
@@ -69,8 +67,6 @@ Microsoft Entra 条件付きアクセスの構成とテストする方法につ�
 ## Microsoft Entraのエージェントの条件付きアクセス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id
-- Service: entra-id / conditional-access
-- Article date: 2026-07-31
 - Summary: Microsoft Entra IDのエージェントの条件付きアクセスによって、ZERO TRUST原則が AI エージェントに拡張され、セキュリティで保護されたアクセスとガバナンスが確保されるしくみについて説明します。 各エージェント アクセス パターンに適したポリシー ガイダンスを選択します。
 
 エージェントの条件付きアクセスは、エージェントがMicrosoft Entra IDによって保護されているリソースにアクセスする方法を制御する条件付きアクセス ポリシー エンジンの拡張機能です。 これにより、ユーザーとエージェントのコンテキスト、デバイス、場所、リスク情報などのリアルタイムシグナルがまとめられ、アクセスを許可、ブロック、または制限するタイミングを決定したり、より多くの検証手順が必要になったりします。
@@ -81,15 +77,15 @@ Microsoft Entra 条件付きアクセスの構成とテストする方法につ�
 
 - 条件付きアクセスの概要: [条件付きアクセスとは](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)
 - 組織全体でエージェント ID を管理するためのガイド: [組織内のエージェント ID を管理](https://learn.microsoft.com/ja-jp/entra/agent-id/manage-agent-identities-admin)します。
-- [条件付きアクセスでエージェント ID をターゲットにする方法](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-target-agent-identities)
-- [条件付きアクセスを使用して自律エージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents)
+- [条件付きアクセスでエージェント ID を対象にする方法](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-target-agent-identities)
+- [Conditional Access で自律エージェントを保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents)
 - [Microsoft Entra 条件付きアクセスを使用してエージェント ユーザーをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-agent-user)
 
 ### 要件とライセンス
 
 エージェントの条件付きアクセスMicrosoft Entra IDには、次のいずれかのライセンス プランが必要です。
 
-- **Microsoft 365 E7**。エージェント 365 とMicrosoft Entra スイートが含まれます。
+- **Microsoft 365 E7**（Agent 365 と Microsoft Entra スイート を含む）
 - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
 
 詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。
@@ -104,11 +100,11 @@ SharePoint ファイル、MCP サーバー、Open API サービスなどのリ�
 
 各アクセス トークンには、1 つのサブジェクトと 1 人の対象ユーザーがあります。
 
-- **件名**: トークンを受け取る ID。
+- **主体**: トークンを受け取る ID。
     - 委任されたアクセスでは、トークンはユーザーを表し、呼び出し元のアプリケーションまたはエージェントも識別します。
     - アプリケーションのみのアクセスでは、エージェント ID がサブジェクトです。
     - エージェント ユーザー アクセスでは、エージェントのユーザー アカウントがサブジェクトです。
-- **対象ユーザー**: トークンの対象となるターゲット リソース。Entra IDに登録する必要があります。 サブジェクトが複数のリソースにアクセスする場合、通常はリソースごとに個別のトークンが必要です。
+- **対象リソース**: トークンの対象となるターゲット リソース。Entra ID に登録されている必要があります。 サブジェクトが複数のリソースにアクセスする場合、通常はリソースごとに個別のトークンが必要です。
 
 条件付きアクセスは、アクセスを要求するサブジェクトとアクセスする対象ユーザーの両方を評価します。 Microsoft Entra IDがアクセス トークンを発行または更新すると、ポリシーが評価されます。 一部のリソースでは、特定のイベントに対するほぼリアルタイムの適用をトリガーできる継続的アクセス評価もサポートされています。
 
@@ -132,23 +128,25 @@ SharePoint ファイル、MCP サーバー、Open API サービスなどのリ�
 
 | エージェントが | アクセス パターン | ポリシー ターゲット | Guidance |
 | --- | --- | --- | --- |
-| サインインしているユーザーのダウンストリーム リソースにアクセスする | On-behalf-of (OBO)、別名: 委任アクセス | ユーザーとグループ | [エージェント OAuth フロー: 代理](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow) |
-| 独自のエージェント ID を持ち、サインインしているユーザーなしでリソースにアクセスする | アプリケーションのみ(クライアント資格情報またはアプリ専用アクセスとも呼ばれます) | エージェントの識別情報またはエージェントの識別情報の設計図 | [条件付きアクセスを使用して自律エージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents) |
+| 人間のユーザーに代わってリソースにアクセスする | 委任されたアクセス | ユーザーとグループ | [条件付きアクセスを使用して支援エージェントをセキュリティで保護する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents); その特定の実装に対する [OAuth の On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow) |
+| 独自のエージェント ID を持ち、サインインしているユーザーなしでリソースにアクセスする | アプリケーションのみ(クライアント資格情報またはアプリ専用アクセスとも呼ばれます) | エージェントの識別情報またはエージェントの識別情報の設計図 | [Conditional Access で自律エージェントを保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents) |
 | 独自のユーザー アカウントを使用してリソースにアクセスする | エージェントユーザーのアクセス | エージェントのユーザー アカウント | [条件付きアクセスを使用してユーザーとして機能するエージェントをセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-agent-user) |
 
 エージェントは複数のアクセス パターンを使用できます。 エージェントが使用するトークンサブジェクトごとに個別のポリシーを作成します。 エージェント ID を対象とするポリシーはエージェントのユーザー アカウントには適用されません。また、エージェントのユーザー アカウントを対象とするポリシーはエージェント ID には適用されません。
 
 #### ユーザーに代わって動作するエージェント
 
-最も一般的なアクセス パターンは、代理アクセス (OBO) フローです。 OBO フローでは、ユーザーはエージェント アプリケーションにサインインします。 エージェントは、ユーザーの ID と委任されたアクセス許可を使用してダウンストリーム リソースにアクセスします。 たとえば、エージェントが電子メールを読み取ると、ユーザー *に代わってメールボックスに*アクセスします。 エージェントに対して OBO フローがどのように機能するかの詳細については、「[Agent OAuth flows: On-behalf-of](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow)」を参照してください。
+委任されたアクセスでは、エージェントは人間のユーザーの ID と委任されたアクセス許可を使用してリソースにアクセスします。 人間のユーザーはトークンのサブジェクトです。 条件付きアクセスは、その **ユーザー** に割り当てられているポリシーを評価します。 割り当ては、ユーザーを直接、グループを通じて、またはサポートされている別のユーザー ターゲット メカニズムを通じてターゲットにすることができます。 ポリシーのサブジェクトとしてエージェント ID を選択しても、ユーザーに代わって行われたエージェント要求はカバーされません。
+
+支援エージェントはこのアクセス モデルを使用し、ローカルまたはクラウドで実行できます。 Microsoft Entra 条件付きアクセスの支援エージェント保護はプレビュー段階です。 既存のユーザー ポリシーと共に、保護レイヤーとより正確なスコープを追加します。 たとえば、追加のポリシーでは、サポートされている高リスク支援エージェントを介したアクセスをブロックすることができます。 ユーザーの直接アクセスは、引き続き該当するユーザー ポリシーの対象となります。 構成ガイダンスについては、「 [条件付きアクセスを使用した支援エージェントのセキュリティ保護 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents)を参照してください。
 
 注
 
-On-Behalf-Of フローは、委任されたアクセスとも呼ばれます。 "On-behalf-of" は、エージェントの種類ではなく、認証フローを表します。 これらの対話型エージェントには、人間とのやり取りのためのユーザー インターフェイスが含まれます。 サインインしているユーザーが存在し、エージェントがそのユーザーの ID とアクセス許可を持つリソースにアクセスする必要がある場合、どのエージェントでもこのフローを使用できます。
+ユーザーに代わって行動することは、アクセス関係を説明します。 OAuth On-Behalf-of (OBO) フローは、エージェントの種類ではなく、特定の認証フローです。 すべての委任されたアクセスがこのフローを使用するわけではありません。
 
-このフローでは、エージェントは別の対象ユーザーに対して発行されたため、ユーザーの元のトークンを再利用できません。 代わりに、エージェントは OBO フローを使用してトークンをMicrosoft Entra IDと交換し、ターゲット リソースをスコープとする新しいトークンを取得します。 このトークン交換は条件付きアクセスによっても評価され、管理者は、エージェントがユーザーに代わってアクセスできるリソースをきめ細かく制御できます。
+最も一般的なアクセス パターンは、代理アクセス (OBO) フローです。 このフローでは、ユーザーはエージェント アプリケーションにサインインします。
 
-サインインしているユーザーはこのフローのトークンのサブジェクトであるため、条件付きアクセスは、その**ユーザー**が直接、グループ経由、またはその他のサポートされているユーザー ターゲティング メカニズム経由で対象となっているかどうかにかかわらず、そのユーザーに割り当てられているポリシーを評価します。 ポリシーのサブジェクトとしてエージェント ID を選択しても、ユーザーに代わって行われたエージェント要求はカバーされません。
+エージェントは、異なる対象者に対して発行されたため、ユーザーの元のトークンを再利用できません。 代わりに、エージェントは OBO フローを使用してトークンをMicrosoft Entra IDと交換し、ターゲット リソースをスコープとする新しいトークンを取得します。 このトークン交換は条件付きアクセスによっても評価され、管理者は、エージェントがユーザーに代わってアクセスできるリソースをきめ細かく制御できます。 この特定のフローの詳細については、「 [エージェント OAuth フロー: On-behalf-of](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-on-behalf-of-oauth-flow)」を参照してください。
 
 #### アプリケーションとして機能するエージェント
 
@@ -175,13 +173,22 @@ On-Behalf-Of フローは、委任されたアクセスとも呼ばれます。 
 
 [Windows 365 エージェント用クラウド PC](https://learn.microsoft.com/ja-jp/windows-365/agents/introduction-windows-365-for-agents) などのマネージド エンドポイントで実行されているエージェントは、デバイスのコンプライアンスと準拠したネットワーク制御の対象となる場合もあります。 **エージェント実行環境 (プレビュー)** 条件を使用して、これらのポリシーのスコープをエンドポイントベースのセッションのみに限定します。 詳細については、「 [エージェントのユーザー アカウントに準拠しているデバイスを要求する」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents#require-a-compliant-device-for-agents-user-accounts)を参照してください。
 
+#### 例: ブラウザーのサインイン後に適用されるポリシーを確認する
+
+ユーザーはブラウザーでエージェントにサインインし、SharePoint ファイルの読み取りを要求します。 どのポリシーが適用されるかを判断するには、ユーザーがどのようにサインインしたかだけでなく、エージェントがどのようにSharePointへのアクセスを要求するかを確認します。
+
+- エージェントがユーザーの代わりにファイルを読み取る場合は、**サインインしているユーザー**とSharePoint リソースを対象とするポリシーを確認します。
+- エージェントが独自のアプリケーション ID を使用してファイルを読み取る場合は、**エージェント ID またはそのブループリント**とSharePoint リソースを対象とするポリシーを確認します。
+
+既存の接続を確認している場合は、最初のブラウザー サインインと、新しいアクセス トークンまたは更新されたアクセス トークンの要求を区別します。 条件付きアクセスが評価されるタイミングを参照してください。
+
 ### 条件付きアクセス ポリシーとエージェント ID ブループリント
 
 特定のエージェント アクセス パターンに加えて、 [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-blueprint) を選択して、条件付きアクセス ポリシーをエージェントのクラスに適用することもできます。 エージェント ID ブループリントは、そこから作成されたエージェント ID の構成とガバナンス モデルを定義します。 ブループリントを対象とするポリシーは、後で作成されたエージェント ID を含め、そのブループリントから作成されたすべてのエージェント ID に適用されます。
 
 次の図は、ブループリント "A" に関連付けられているエージェント ID にのみアクセス権が付与されることを示しています。他のすべてのエージェントは除外され、ブロックされます。
 
-[Image: 1 つのブループリントからエージェント ID に適用される条件付きアクセス ポリシーを示す図。]
+[Image: 1 つのブループリントからのエージェント ID 群に適用される条件付きアクセス ポリシーを示す図。]
 
 たとえば、複数のエージェントがあり、それぞれが独自の目的を持つプロジェクトがあるとします。 一部は独立して動作し、他のエージェント (A2A) と共同作業してタスクを完了するものもあります。 すべてが同じブループリントで作成されている場合、そのブループリントに適用される 1 つのポリシーによって、コレクション全体で一貫したアクセス制御が適用されます。
 
@@ -195,6 +202,8 @@ On-Behalf-Of フローは、委任されたアクセスとも呼ばれます。 
 
 ### 境界と制限事項
 
+支援エージェントの条件は、エージェントの ID 情報を Microsoft Entra に渡す、サポートされている認証パスにのみ適用されます。 エージェントを検出したり、エージェント ID を割り当てたりしても、単独ではこのカバレッジは確立されません。 エージェントの ID 情報が使用できず、支援エージェントの条件が適用されない場合は、該当するユーザー ベースのポリシーによって引き続き要求が管理されます。 詳細については、「 [支援エージェント ポリシーでサポートされるシナリオと制限事項](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents#supported-scenarios-and-limitations)」を参照してください。
+
 条件付きアクセス ポリシーは、次の場合には適用されません。
 
 - エージェント ID ブループリントは、エージェント ID またはエージェントのユーザー アカウントを作成するためのMicrosoft Graphのトークンを取得します。
@@ -203,7 +212,7 @@ On-Behalf-Of フローは、委任されたアクセスとも呼ばれます。 
 - エージェント ID ブループリントまたはエージェント ID は、`AAD Token Exchange Endpoint: Public` エンドポイント (リソース ID: `fb60f99c-7a34-4190-8149-302f77469936`) で中間トークン exchangeを実行します。
     - `AAD Token Exchange Endpoint: Public` スコープのトークンは、Microsoft Graphを呼び出すことはできません。
     - 条件付きアクセスは、エージェント ID またはエージェントのユーザー アカウントからトークンの取得を保護するため、エージェント フローは保護されます。
-- [セキュリティの既定値](https://learn.microsoft.com/ja-jp/entra/fundamentals/security-defaults) が有効になっています。
+- [Security defaults](https://learn.microsoft.com/ja-jp/entra/fundamentals/security-defaults) が有効になっています。
 - 条件付きアクセスは、Microsoft Entra IDによってセキュリティ保護されたリソースのみを保護します。 たとえば、エージェントが API キーを使用してリソースにアクセスすると、Microsoft Entra ID認証とトークン発行パイプラインが完全にバイパスされ、条件付きアクセス ポリシーは適用されません。
 
 現在、次の構成はサポートされていません。
@@ -222,8 +231,6 @@ On-Behalf-Of フローは、委任されたアクセスとも呼ばれます。 
 ## 条件付きアクセス ポリシー: ネットワーク 信号の使用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-assignment-network
-- Service: entra-id / conditional-access
-- Article date: 2026-04-01
 - Summary: 信頼できる場所、IP 範囲、GPS ベースの設定など、ネットワークベースの信号を使用して条件付きアクセス ポリシーを構成する方法について説明します。
 
 ### 概要
@@ -413,8 +420,6 @@ GPS の場所は、MFA プッシュ通知も有効になっている場合にの
 ## 条件付きアクセス ポリシーの条件としての認証フロー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-authentication-flows
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 認証フローがどのようにすべてのアプリケーションとデバイスの種類にわたってシームレスなエクスペリエンスを提供するかを学習する
 
 ### 概要
@@ -471,8 +476,6 @@ Microsoft Entra ID は、さまざまな認証と承認フローをサポート�
 ## モバイル ユーザーをセキュリティで保護する条件としての認証転送 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-authentication-transfer
-- Service: entra-id / conditional-access
-- Article date: 2026-04-22
 - Summary: 認証転送によって、サポートされているアプリ、エンド ユーザー エクスペリエンス、制限事項、トラブルシューティングなど、デスクトップおよびモバイル デバイス間でユーザーをアプリに接続する方法について説明します。
 
 認証転送は、MICROSOFT アプリ用の PC からモバイルへのクロスデバイス サインインを簡略化する認証フローです。 ユーザーは、PC 上の認証済み Microsoft アプリの QR コードを使用して、資格情報を再入力せずにモバイル デバイス上の同じアプリにサインインできます。 認証転送では、複数のプラットフォームでユーザーを接続することで、ユーザーエンゲージメントが向上します。
@@ -619,8 +622,6 @@ Microsoft では、組織がユーザーに対して認証転送が必要かど�
 ## 条件付きアクセス ポリシーの条件としてのデバイスのフィルター - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-condition-filters-for-devices
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセスでデバイスのフィルターを使用すると、セキュリティ態勢を強化できます。
 
 ### 概要
@@ -786,8 +787,6 @@ Microsoft Entra IDでは、デバイス認証を使用してデバイス フィ�
 ## 条件付きアクセス ポリシーでのリソースのターゲット設定 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra IDで特定のリソース、アクション、認証コンテキストを対象とするように条件付きアクセス ポリシーを構成する方法について説明します。
 
 ### 概要
@@ -886,7 +885,7 @@ Note
 
 条件付きアクセス ポリシーはサービスにアクセスするための要件を設定するため、クライアント (パブリック/ネイティブ) アプリケーションに適用することはできません。 つまりポリシーは、クライアント (パブリック/ネイティブ) アプリケーションに直接設定されませんが、クライアントがサービスを呼び出すときに適用されます。 たとえば、SharePoint サービスに設定されたポリシーは、SharePointを呼び出すすべてのクライアントに適用されます。 Exchangeに設定されたポリシーは、Outlookクライアントを使用して電子メールにアクセスしようとする試行に適用されます。 このため、アプリ ピッカーでクライアント (パブリック/ネイティブ) アプリケーションを選択できず、テナントに登録されているクライアント (パブリック/ネイティブ) アプリケーションのアプリケーション設定で [条件付きアクセス] オプションを選択できません。
 
-一部のアプリケーションは、ピッカーにまったく表示されません。 これらのアプリケーションを条件付きアクセス ポリシーに含める唯一の方法は、**すべてのリソース (以前の "すべてのクラウド アプリ") **を含めるか、>を使用して不足しているサービス プリンシパルを追加することです。 [New-MgServicePrincipal](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) PowerShell コマンドレットを使用するか、[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-post-serviceprincipals) を使用します。
+一部のアプリケーションは、ピッカーにまったく表示されません。 これらのアプリケーションを条件付きアクセス ポリシーに含める唯一の方法は、**すべてのリソース (以前の "すべてのクラウド アプリ")** を含めるか、>を使用して不足しているサービス プリンシパルを追加することです。 [New-MgServicePrincipal](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) PowerShell コマンドレットを使用するか、[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-post-serviceprincipals) を使用します。
 
 #### さまざまなクライアントの種類の条件付きアクセス
 
@@ -959,7 +958,7 @@ Note
 
 次のセクションは、低特権スコープの適用変更のロールアウトが完了するまで適用されます。
 
-[リソースを除外せずに推奨されるベースライン MFA ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-mfa-strength)をビジネス上の理由で構成できない場合、 組織のセキュリティ ポリシーには、ディレクトリ関連の低い特権スコープ (`User.Read`、`User.Read.All`、`User.ReadBasic.All`、`People.Read`、`People.Read.All`、`GroupMember.Read.All`、`Member.Read.Hidden`) が含まれている必要があります。 `Windows Azure Active Directory` (00000002-0000-0000-c000-00000000000) を対象とする別の条件付きアクセス ポリシーを作成します。 Windows Azure Active Directory (Azure AD Graph とも呼ばれます) は、ユーザー、グループ、アプリケーションなどのディレクトリに格納されているデータを表すリソースです。 Windows Azure Active Directory リソースは ** すべてのリソース** に含まれますが、次の手順を使用して、条件付きアクセス ポリシーで個別に対象にすることができます。
+[リソースを除外せずに推奨されるベースライン MFA ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-mfa-strength)をビジネス上の理由で構成できない場合、 組織のセキュリティ ポリシーには、ディレクトリ関連の低い特権スコープ (`User.Read`、`User.Read.All`、`User.ReadBasic.All`、`People.Read`、`People.Read.All`、`GroupMember.Read.All`、`Member.Read.Hidden`) が含まれている必要があります。 `Windows Azure Active Directory` (00000002-0000-0000-c000-00000000000) を対象とする別の条件付きアクセス ポリシーを作成します。 Windows Azure Active Directory (Azure AD Graph とも呼ばれます) は、ユーザー、グループ、アプリケーションなどのディレクトリに格納されているデータを表すリソースです。 Windows Azure Active Directory リソースは  **すべてのリソース** に含まれますが、次の手順を使用して、条件付きアクセス ポリシーで個別に対象にすることができます。
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に [Attribute Definition Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attribute-definition-administrator) および [Attribute Assignment Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) としてサインインします。
 2. **Entra ID**&gt;**カスタム セキュリティ属性**に移動します。
@@ -1072,8 +1071,6 @@ Note
 ## 条件付きアクセス ポリシーで条件を使用する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions
-- Service: entra-id / conditional-access
-- Article date: 2026-06-02
 - Summary: リスク、デバイス、ネットワーク、エージェント実行環境のシグナルなどの条件付きアクセス条件を調べて、調整されたポリシーを使用して組織のリソースをセキュリティで保護します。
 
 ### 概要
@@ -1324,8 +1321,6 @@ Apple デバイスの場合、Microsoft Entra IDがデバイス ID キーのス�
 ## Microsoft Entra で許可コントロールを構成する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant
-- Service: entra-id / conditional-access
-- Article date: 2026-10-06
 - Summary: 組織のリソースへのアクセスを効果的にセキュリティで保護するために、Microsoft Entra 条件付きアクセス ポリシーで許可制御を構成する方法について説明します。
 
 ### 概要
@@ -1594,8 +1589,6 @@ MFA、Device State、ToU を必要とするユーザーに複数のポリシー�
 ## Microsoft Entra で条件付きアクセス ポリシーを構築する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policies
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra での条件付きアクセス ポリシーの適用フェーズと、それらを適用してユーザー アクセスをセキュリティで保護する方法について説明します。
 
 ### 概要
@@ -1746,8 +1739,6 @@ MFA、Device State、ToU を必要とするユーザーに複数のポリシー�
 ## 条件付きアクセス テンプレート: セキュリティを簡素化する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-common
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセス テンプレートが、Microsoft の推奨事項に沿って環境をセキュリティで保護するための事前構成済みポリシーを提供する方法について説明します。
 
 ### 概要
@@ -1887,8 +1878,6 @@ Warning
 ## Microsoft Entra 条件付きアクセスポリシー プランとは (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-plans
-- Service: entra-id / conditional-access
-- Article date: 2026-10-21
 - Summary: Microsoft Entra 条件付きアクセス ポリシー プランが、共有条件の下で関連する適用規則をグループ化することで、重複するターゲット設定や除外を減らす仕組みについて説明します。
 
 Microsoft Entra 条件付きアクセスポリシー プランは、共有の割り当てと条件の下で関連するルールをグループ化します。 管理者は、一般的なターゲット設定と除外を 1 回定義し、特定のシナリオに合わせて各ルールを構成できます。 プランを使用して、準拠デバイスを必須にすることやエージェント アクティビティのセキュリティ保護など、セキュリティ目標に関連するコントロールを整理します。
@@ -1972,8 +1961,6 @@ Note
 ## 条件付きアクセス ポリシーの分析情報: 監視と評価 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-report-only
-- Service: entra-id / conditional-access
-- Article date: 2026-06-01
 - Summary: ポリシー管理を改善するために、Azure Monitor や分析情報ブックなどのツールを使用して条件付きアクセス ポリシーの結果を分析する方法について説明します。
 
 ### 概要
@@ -2054,8 +2041,6 @@ Note
 ## 条件付きアクセス: セッション制御を効果的に管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-session
-- Service: entra-id / conditional-access
-- Article date: 2026-11-04
 - Summary: Microsoft Entra 条件付きアクセス ポリシーのセッション制御によって、デバイスのコンプライアンスに基づいてクラウド アプリのセキュリティで保護された制限付きエクスペリエンスを実現する方法について説明します。
 
 ### 概要
@@ -2144,8 +2129,6 @@ Microsoft Edge for Business の場合は、 [Microsoft Purview データ損失�
 ## 条件付きアクセスのセットアップ: ユーザー、グループ、エージェント、ワークロード ID - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: セキュリティで保護された柔軟なアクセス管理のために、条件付きアクセス ポリシーにユーザー、グループ、ワークロード ID を含めるか除外する方法について説明します。
 
 ### 概要
@@ -2258,8 +2241,6 @@ B2B 直接接続外部ユーザーを対象とするポリシーの場合、こ�
 ## Microsoft Entra での継続的アクセス評価 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation
-- Service: entra-id / conditional-access
-- Article date: 2026-04-08
 - Summary: Microsoft Entra の継続的アクセス評価で、ユーザーの状態の変化にほぼリアルタイムで対応することでセキュリティがどのように強化されるかについて説明します。
 
 ### 概要
@@ -2508,8 +2489,6 @@ CAE はゲスト ユーザー アカウントをサポートしていません�
 ## Microsoft Entra ID における厳密な場所制限を伴う継続アクセス評価 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation-strict-enforcement
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID での継続的アクセス評価の厳密な場所の適用により、ユーザー状態の変化に迅速に対応
 
 ### 概要
@@ -2613,8 +2592,6 @@ CAE はゲスト ユーザー アカウントをサポートしていません�
 ## Microsoft Entra ID でのワークロード ID の継続的なアクセス評価 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation-workload
-- Service: entra-id / conditional-access
-- Article date: 2026-04-22
 - Summary: ワークロード ID の継続的アクセス評価によって、条件付きアクセス ポリシーがリアルタイムで適用され、トークンが即座に取り消され、サービス プリンシパルのセキュリティが向上する方法について説明します。
 
 [ワークロード ID](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identities-overview) の継続的アクセス評価 (CAE) は、条件付きアクセスの場所とリスク ポリシーをリアルタイムで適用することで、組織のセキュリティを向上させます。 CAE は、ワークロード ID にトークン失効イベントを即座に適用し、侵害されたサービス プリンシパルがリソースにアクセスするのを防ぐのに役立ちます。
@@ -2749,8 +2726,6 @@ CAE のトラブルシューティングの詳細については、 [継続的�
 ## 条件付きアクセスでのベースライン スコープの適用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-enforcement-resource-exclusions
-- Service: entra-id / conditional-access
-- Article date: 2026-06-19
 - Summary: リソースの除外を使用してすべてのリソースを対象とする場合のベースライン スコープの条件付きアクセスの適用動作について説明します。
 
 ### 概要
@@ -2965,8 +2940,6 @@ https://aka.ms/BaselineScopesSettingsUXに移動し、[**強制を有効にす�
 ## 条件付きアクセス ポリシーでのアプリケーションのフィルター - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-filter-for-applications
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: アプリケーションに条件付きアクセス フィルターを使用して、ポリシー管理を効率化し、Microsoft Entra IDのセキュリティを強化する方法について説明します。
 
 ### 概要
@@ -3081,8 +3054,6 @@ https://aka.ms/BaselineScopesSettingsUXに移動し、[**強制を有効にす�
 ## 条件付きアクセスのアダプティブ セッションの有効期間ポリシー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-session-lifetime
-- Service: entra-id / conditional-access
-- Article date: 2026-11-01
 - Summary: 組織内の重要なアプリ、機密データ、および影響の大きいユーザーを保護するために、条件付きアクセスアダプティブ セッション有効期間ポリシーを構成する方法について説明します。
 
 ### 概要
@@ -3238,8 +3209,6 @@ Microsoft Entra ID のブラウザー セッション永続化の既定値を使
 ## トークン保護による条件付きアクセス ポリシーの強化方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-token-protection
-- Service: entra-id / conditional-access
-- Article date: 2026-08-10
 - Summary: 条件付きアクセス ポリシーでトークン保護を使用してリソースを保護します。 要件、制限事項、デプロイのベスト プラクティスについて説明します。
 
 ### 概要
@@ -3322,8 +3291,6 @@ Windowsでは、次の場合にも適用がサポートされます。
 ## Microsoft Entra 条件付きアクセスのカスタム コントロール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/controls
-- Service: entra-id / conditional-access
-- Article date: 2026-05-19
 - Summary: Microsoft Entra 条件付きアクセスでのカスタム コントロールのしくみについて学習します。
 
 ### 概要
@@ -3386,8 +3353,6 @@ JSON データをコピーし、関連するテキスト ボックスに貼り�
 ## トークン保護の展開ガイド - Apple Platforms - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/deployment-guide-token-protection-apple
-- Service: entra-id / conditional-access
-- Article date: 2026-08-14
 - Summary: macOS、iOS、iPadOS のMicrosoft Entra条件付きアクセスを使用してトークン保護を展開する
 
 ### 概要
@@ -3725,8 +3690,6 @@ AADNonInteractiveUserSignInLogs
 ## トークン保護の展開ガイド - Web アプリ (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/deployment-guide-token-protection-web-apps
-- Service: entra-id / conditional-access
-- Article date: 2026-08-06
 - Summary: Azure Resource Managerにアクセスする Web アプリのMicrosoft Entra 条件付きアクセスを使用してトークン保護を展開する
 
 このガイドでは、Azure Resource Manager (ARM) にアクセスする Web (ブラウザー ベース) アプリケーションで使用されるサインイン セッション トークンのトークン保護をデプロイして適用するために必要な手順について説明します。
@@ -4023,8 +3986,6 @@ AADNonInteractiveUserSignInLogs
 ## トークン保護の展開ガイド - Windows - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/deployment-guide-token-protection-windows
-- Service: entra-id / conditional-access
-- Article date: 2026-09-21
 - Summary: WindowsのMicrosoft Entra条件付きアクセスを使用してトークン保護を展開する
 
 ### 概要
@@ -4308,8 +4269,6 @@ AADNonInteractiveUserSignInLogs
 ## 条件付きアクセス ポリシー プランを作成する (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/how-to-create-conditional-access-policy-plan
-- Service: entra-id / conditional-access
-- Article date: 2026-10-21
 - Summary: テンプレートから、またはMicrosoft Entra 管理センターでゼロから条件付きアクセス ポリシー プランを作成する方法について説明します。
 
 この記事では、組み込みのテンプレートまたはゼロから、Microsoft Entra 管理センターで条件付きアクセス ポリシー プランを作成する方法について説明します。 プランのしくみとなぜ使用するのかについては、「[条件付きアクセス ポリシー プランとは？](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-plans)」を参照してください。
@@ -4400,8 +4359,6 @@ Note
 ## 条件付きアクセス ポリシーをポリシー プランに移行する (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/how-to-migrate-conditional-access-policy-plan
-- Service: entra-id / conditional-access
-- Article date: 2026-10-21
 - Summary: 既存の条件付きアクセス ポリシーをポリシー 計画に統合し、適用前に新しいルールを検証する方法について説明します。
 
 この記事では、組み込みの移行機能を使用して、既存の条件付きアクセス ポリシーをポリシー プランに統合する方法について説明します。 移行ツールは、選択したポリシーを分析し、共通の条件を識別し、コミットする前に確認するためのプラン構造を提案します。 このプロセス中、元のポリシーは変更されません。
@@ -4485,8 +4442,6 @@ Important
 ## 条件付きアクセスでカスタム コントロールから外部 MFA に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/how-to-migrate-custom-controls-external-mfa
-- Service: entra-id / conditional-access
-- Article date: 2026-05-19
 - Summary: Microsoft Entra 条件付きアクセスでカスタム コントロールから外部多要素認証に移行する方法について説明します。
 
 外部多要素認証 (MFA) を使用すると、ユーザーは職場または学校アカウントでサインインするときに MFA 要件を満たすために外部プロバイダーを選択できます。 Microsoft Entra 条件付きアクセスのカスタム コントロールは以前も同様の機能を提供しましたが、外部 MFA (以前は外部認証方法) の一般提供により、カスタム コントロールは非推奨となり、廃止される予定です。 このガイドでは、既存のカスタム コントロール条件付きアクセス ポリシーを外部 MFA に移行する手順について説明します。
@@ -4870,8 +4825,6 @@ Warning
 ## 条件付きアクセスに関する分析情報とレポートのブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-insights-reporting
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra の条件付きアクセスに関する分析情報とレポートのブックを使用した、ポリシーのトラブルシューティング
 
 ### 概要
@@ -4896,7 +4849,7 @@ Microsoft Entra ログを Azure Monitor ログと統合していない場合は�
 分析情報とレポートのブックにアクセスするには、次の手順に従います。
 
 1. 少なくとも[セキュリティ閲覧者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader)にサインインし、[Log Analytics ワークスペースに対する適切なアクセス許可を付与します](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/manage-access#workspace-permissions)。
-2. **[Entra ID] **&gt;** [条件付きアクセス] **&gt;** [分析情報とレポート] ** に移動します。
+2. **[Entra ID]** &gt; **[条件付きアクセス]** &gt; **[分析情報とレポート]**  に移動します。
 
 #### パラメーターを選択する
 
@@ -5018,7 +4971,7 @@ Microsoft Entra サインイン ログを Log Analytics ワークスペースに
 
 #### パラメーターの選択内容を保存するか、ブックをカスタマイズできますか?
 
-ワークブックの上部でパラメーターの選択を保存し、ワークブックをカスタマイズできます。 **[Entra ID] **&gt;** [監視とヘルス] **&gt;** [ワークブック] **&gt;** [条件付きアクセスのインサイトとレポート]** に移動します。 ここにはブック テンプレートがあり、ブックを編集したり、パラメーターの選択も含めたコピーをワークスペースの **[個人用レポート]** または **[共有レポート]** に保存したりすることができます。 クエリの編集を開始するには、ブックの上部にある **[編集]** を選択します。
+ワークブックの上部でパラメーターの選択を保存し、ワークブックをカスタマイズできます。 **[Entra ID]** &gt; **[監視とヘルス]** &gt; **[ワークブック]** &gt; **[条件付きアクセスのインサイトとレポート]** に移動します。 ここにはブック テンプレートがあり、ブックを編集したり、パラメーターの選択も含めたコピーをワークスペースの **[個人用レポート]** または **[共有レポート]** に保存したりすることができます。 クエリの編集を開始するには、ブックの上部にある **[編集]** を選択します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5027,8 +4980,6 @@ Microsoft Entra サインイン ログを Log Analytics ワークスペースに
 ## 適応型セッション有効期間ポリシーを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-session-lifetime
-- Service: entra-id / conditional-access
-- Article date: 2026-04-02
 - Summary: サインインの頻度とブラウザー セッションの永続化を効果的に管理するために、Microsoft Entraでアダプティブ セッション有効期間ポリシーを構成する方法について説明します。
 
 ### 概要
@@ -5135,8 +5086,6 @@ Note
 ## Microsoft Entra ID での継続的アクセス評価によるサインインの監視とトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-continuous-access-evaluation-troubleshoot
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID での継続的なアクセス評価により、ユーザーの状態の変化に対するトラブルシューティングと対応をより迅速に行うことができます。
 
 ### 概要
@@ -5217,20 +5166,22 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 ## Microsoft Entra 条件付きアクセス ポリシーのターゲット エージェント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-target-agent-identities
-- Service: entra-id / conditional-access
-- Article date: 2026-07-31
 - Summary: オブジェクト ピッカー、ブループリント、およびカスタム セキュリティ属性を使用して、Microsoft Entra 条件付きアクセス ポリシーでエージェント ID を選択してターゲットにする方法について説明します。
 
 この記事では、条件付きアクセス ポリシーでエージェント ID またはエージェント ユーザー アカウントを選択し、ターゲット リソースを選択し、サポートされている条件を構成し、アクセス制御を選択します。
 
-使用可能な条件とコントロールは、トークンのサブジェクトによって異なります。 ポリシーを作成する前に適切なサブジェクトを選択するには、「 [エージェントの条件付きアクセスの概要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)」を参照してください。
+この記事では、支援エージェントを介してリソースにアクセスする人間のユーザーではなく、エージェント ID またはエージェント ユーザー アカウントを対象とするポリシーについて説明します。 人間のユーザーに代わって動作するサポートされている支援エージェントのポリシーを構成するには、「 [条件付きアクセスによる支援エージェントのセキュリティ保護 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents)を参照してください。 このガイダンスでは、ユーザーの割り当て、サポートされている認証パス、および独自の前提条件について説明します。
 
 ### Prerequisites
+
+使用可能な条件とコントロールは、トークンのサブジェクトによって異なります。 ポリシーを作成する前に適切なサブジェクトを選択するには、「 [エージェントの条件付きアクセスの概要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)」を参照してください。
+
+この記事のエージェント ID またはエージェント ユーザー アカウントの手順を実行するには、次のものが必要です。
 
 - 次のいずれかのライセンス プラン:
     - **Microsoft 365 E7** (エージェント 365 とMicrosoft Entra スイートを含む) は、ユーザー ID とエージェント ID のガバナンスを提供します。
     - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra P1 または Microsoft 365 E3 とペアリングされています。
-- [条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) を作成および管理するための条件付きアクセス管理者
+- [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) が条件付きアクセス ポリシーを作成および管理する
 - テナントに少なくとも 1 つのエージェント ID が登録されている
 
 ### エージェント ID の条件付きアクセス ポリシーを作成する
@@ -5265,7 +5216,7 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 
 - すべてのユーザーを対象とするポリシーには、エージェントのユーザー アカウントは含まれません。
 - **エージェント ユーザー** オプションは、エージェントのユーザー アカウントを対象とします。 このオプションは現在プレビュー段階です。
-- エージェントベースのポリシーは、エージェントがユーザーの代わりにではなく、独自の ID を使用してリソースにアクセスする場合に適用されます。
+- **エージェント**の割り当ては、エージェント ID とエージェント ユーザー アカウントを対象としており、人間のユーザーに代わって委任されたアクセスは対象としません。 人間のユーザーに代わってサポートされる支援エージェント アクセスについては、「 [条件付きアクセスによる支援エージェントのセキュリティ保護 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents)を参照してください。
 - ブループリントをターゲットに設定すると、そのブループリントから派生したすべてのエージェント ID が自動的に対象になります。これには、今後追加されたものも含まれます。 詳細については、「 [エージェント ID ブループリント」を](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id#conditional-access-policies-and-agent-identity-blueprints)参照してください。
 
 ### 対象リソース
@@ -5276,15 +5227,15 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 
 1. [ **ターゲット リソース**] で、保護するリソースを選択します。
 2. [ **含める**] で、次のいずれかを選択します。
-    - **すべてのエージェント リソース: エージェント**がエージェント固有のリソースにアクセスするときにポリシーを適用します。
-    - **すべてのリソース (旧称 "すべてのクラウド アプリ")**: エージェントがMicrosoft Entra IDによって保護されているリソースにアクセスするときにポリシーを適用します。
+    - **すべてのエージェント リソース**: エージェントがエージェント固有のリソースにアクセスするときにポリシーを適用します。
+    - **すべてのリソース (以前の "すべてのクラウド アプリ"):** エージェントがMicrosoft Entra IDによって保護されているリソースにアクセスするときにポリシーを適用します。
     - **リソースの選択**: エージェントがアクセスする必要がある特定のリソースを選択します。
 
 ### Network
 
 ネットワーク設定は、クラウドでホストされる仮想マシンやグローバル セキュリティで保護されたアクセス クライアントを使用するエンドポイントなど、実行場所に基づいてエージェントのアクセスを制御します。 このオプションは、ポリシーが **すべてのエージェント ユーザー (プレビュー)** とエージェント ユーザーの **選択 (プレビュー**) を対象とする場合にのみ使用できます。
 
-**準拠しているネットワーク** は、エンドポイント上のエージェントのユーザー アカウントに対して機能します。これは、ホストされている環境に [グローバル セキュリティで保護されたアクセス](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) クライアントがインストールされている可能性があるためです。 グローバル セキュリティで保護されたアクセス クライアントは、条件付きアクセスが評価するネットワークの場所のシグナルを提供します。 グローバル セキュア アクセス クライアントなしでクラウド インフラストラクチャで実行されているエージェントは、このシグナルを提供できません。
+**準拠しているネットワーク** は、エンドポイント上のエージェントのユーザー アカウントに対して機能します。これは、ホストされている環境に [Global Secure Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) クライアントがインストールされている可能性があるためです。 グローバル セキュリティで保護されたアクセス クライアントは、条件付きアクセスが評価するネットワークの場所のシグナルを提供します。 グローバル セキュア アクセス クライアントなしでクラウド インフラストラクチャで実行されているエージェントは、このシグナルを提供できません。
 
 1. [ **ネットワーク**] で、[ **構成]** を **[はい** ] に設定して、ネットワークの場所のオプションを有効にします。
 2. [ **含める**] で、次のいずれかを選択します。
@@ -5293,7 +5244,9 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 
 ### Conditions
 
-条件は、ポリシーを適用するかどうかを決定するときに条件付きアクセスが評価するシグナルです。 使用可能な条件は、ポリシーがエージェント ID、エージェントのユーザー アカウント、または OBO フローのユーザーのいずれを対象としているかによって異なります。
+条件は、ポリシーを適用するかどうかを決定するときに条件付きアクセスが評価するシグナルです。 このセクションでは、エージェント ID とエージェント ユーザー アカウントの条件について説明します。
+
+人間のユーザーに代わって動作するサポートされる支援エージェントの条件と制御については、「 [条件付きアクセスによる支援エージェントのセキュリティ保護 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents)を参照してください。
 
 すべてのエージェントが同じように実行されるわけではありません。 一部のエージェントは、SaaS アプリケーションと同様に、関連付けられたデバイスなしでクラウド上で直接実行されます（たとえば、Copilot Studio でホストされるエージェント）。 他のものは、マネージド エンドポイント上で実行されます。 この区別によって、適用できる条件付きアクセス制御が決まります。 エージェントの詳細については、「[エージェントのWindows 365](https://learn.microsoft.com/ja-jp/windows-365/agents/introduction-windows-365-for-agents)」を参照>。
 
@@ -5312,10 +5265,10 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 
 条件付きアクセスでエージェントのユーザー アカウントをターゲットにすると、次の条件を使用できます。 これらの条件は、エージェント ID またはエージェント ID ブループリントには適用されません。 条件の完全なリファレンスについては、「 [条件付きアクセス: 条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions)」を参照してください。
 
-- **エージェント リスク (プレビュー):** エージェントが侵害される可能性があるかどうかを評価し、リスクベースのアクセス決定を適用します。
-- **エージェント実行環境 (プレビュー):** エンドポイントから開始されたエージェントのユーザー アカウント セッションにポリシーをスコープします。
+- **エージェント リスク (プレビュー)**: エージェントが侵害される可能性があるかどうかを評価し、リスクベースのアクセス決定を適用します。
+- **エージェント実行環境 (プレビュー)**: エンドポイントから開始されたエージェントのユーザー アカウント セッションにポリシーをスコープします。
 - **デバイス プラットフォーム**: エージェントを特定のオペレーティング システムに制限します。 エンドポイントで実行されているエージェントにのみ適用されます。
-- **デバイスのフィルター**処理: エージェントを特定の管理者が承認したデバイスに制限します。 エンドポイントで実行されているエージェントにのみ適用されます。
+- **デバイス用フィルター**: エージェントを特定の管理者が承認したデバイスに制限します。 エンドポイントで実行されているエージェントにのみ適用されます。
 - **ネットワーク**: 準拠しているネットワークの場所を強制します。 グローバル セキュア アクセス クライアントを使用するエンドポイント上のエージェントにのみ適用されます。
 
 エージェントのユーザー アカウントの条件を選択する場合は、次の重要な詳細に注意してください。
@@ -5361,8 +5314,8 @@ ID プロバイダーとリソース プロバイダーには、異なる IP ア
 #### エージェント ユーザーのコントロール
 
 - **アクセスをブロック**する: リソースへのエージェント ユーザー アカウントのアクセスを拒否します。
-- **次の方法でアクセス**権を付与します。
-    - **デバイスを準拠としてマークすることを必須にする**: エージェントは、Agents 向け Windows 365 クラウド PC など、Intune で管理されている準拠デバイス上で実行する必要があります。 詳細については、「[Windows 365 for Agentsとは」](https://learn.microsoft.com/ja-jp/windows-365/agents/introduction-windows-365-for-agents)を参照してください。 [Image: デバイス コンプライアンスの許可オプションを示す条件付きアクセス ポリシー ビルダーのスクリーンショット。]
+- **アクセスを許可**:
+    - **デバイスを準拠としてマークする必要がある**: エージェント用のクラウド PC Windows 365など、Intune で管理されている準拠デバイスでエージェントを実行する必要があります。 詳細については、「[Windows 365 for Agentsとは」](https://learn.microsoft.com/ja-jp/windows-365/agents/introduction-windows-365-for-agents)を参照してください。 [Image: デバイス コンプライアンスの許可オプションを示す条件付きアクセス ポリシー ビルダーのスクリーンショット。]
 
 Important
 
@@ -5375,8 +5328,6 @@ Important
 ## Microsoft-Managed セキュリティ強化のための条件付きアクセス ポリシー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/managed-policies
-- Service: entra-id / conditional-access
-- Article date: 2026-05-28
 - Summary: Microsoft が管理する条件付きアクセス ポリシーを使用してリソースをセキュリティで保護します。 侵害リスクを軽減するために多要素認証を必要とします。
 
 ### 概要
@@ -5385,7 +5336,7 @@ Microsoft は毎日、エンドポイント、クラウド サービス、ID シ
 
 この作業の一環として、Microsoft が管理するポリシーは、世界中の Microsoft Entra テナントで利用できます。 これらの 簡略化された条件付きアクセス ポリシー には多要素認証が必要です。これにより、99%を超える侵害のリスクを引き続き軽減できます。
 
-[Image: Microsoft Entra 管理センターの Microsoft が管理する条件付きアクセス ポリシーのスクリーンショット。]
+[Image: Microsoft Entra 管理センターのMicrosoft管理された条件付きアクセス ポリシーのスクリーンショット。]
 
 ### 前提条件
 
@@ -5417,15 +5368,16 @@ Microsoft が管理するポリシーは、一般的な ID リスクからユー
 これらの Microsoft マネージド ポリシーを使用すると、管理者はユーザーを除外したり、レポート専用モードからオンまたはオフに切り替えたりするなどの簡単な変更を行うことができます。 組織は、Microsoft マネージド ポリシーの名前変更や削除を行うことはできません。
 
 - すべてのリスクの高いエージェントがすべてのリソースにアクセスできないようにする (プレビュー)
-- レガシ認証をブロックする (ベースライン セキュリティ モード ポリシーも)
+- レガシ認証をブロックする（ベースライン セキュリティ モード ポリシーでもある）
 - デバイス コード フローをブロックする
-- Microsoft 管理ポータルにアクセスする管理者向けの多要素認証
+- Microsoft管理ポータルにアクセスする管理者向けの多要素認証
 - すべてのユーザーの多要素認証
-- ユーザーごとの多要素認証ユーザーに対する多要素認証
-- 危険なサインインの多要素認証と再認証
+- ユーザーごとの多要素認証を使用するユーザー向けの多要素認証
+- リスクの高いサインインの多要素認証と再認証
 - リスクの高いユーザーのアクセスをブロックする
-- 危険度の高いユーザーに修復を要求する
-- [管理者にフィッシング対策認証を要求する](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings) (ベースライン セキュリティ モード ポリシー)
+- 危険度の高いユーザーに改善措置を要求する
+- リスクの高いサービス プリンシパルをブロックする
+- [管理者にフィッシング耐性のある認証を要求する](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings) (ベースライン セキュリティ モード ポリシー)
 
 ### Microsoft が管理するポリシーにアクセスして管理する方法
 
@@ -5435,13 +5387,13 @@ Microsoft が管理するポリシーは、他のすべての条件付きアク�
 2. **Entra ID**&gt;**Conditional Access**&gt;**Policies** に移動します。
 3. [**作成者**] 列に **Microsoft** を表示するポリシーを選択します。
 
-[Image: Microsoft が管理するポリシーが強調表示されている条件付きアクセス ポリシーのスクリーンショット。]
+[Image: Microsoft管理ポリシーが強調表示されている条件付きアクセス ポリシーのスクリーンショット。]
 
 ポリシーの状態と、ポリシーで除外する必要がある ID を編集できます。 他の条件付きアクセス ポリシーと同様に、マネージド ポリシーから[ブレークグラス（緊急時）アクセスアカウント](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)を除外します。 Microsoft が管理するポリシーで許可されている変更よりも多くの変更を行う必要がある場合は、これらのポリシーを複製することを検討してください。
 
 #### ベースライン セキュリティ モード ポリシー
 
-Microsoft 365 管理センターの[ベースライン セキュリティ モード (BSM)](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings) には、Microsoft 365 ワークロードに推奨されるセキュリティ設定とポリシーがバンドルされています。 次の 2 つの設定が条件付きアクセス ポリシーとして表示されます。
+ Microsoft 365 管理センター バンドルの[ベースライン セキュリティ モード (BSM)](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings) は、Microsoft 365 ワークロードに推奨されるセキュリティ設定とポリシーをバンドルします。 次の 2 つの設定が条件付きアクセス ポリシーとして表示されます。
 
 - 管理者にフィッシングに対する耐性のある認証を要求する
 - レガシ認証をブロックする
@@ -5507,7 +5459,7 @@ Microsoft の分析に基づいて、パスワード スプレー攻撃の 99% �
 このポリシーは、セキュリティの既定値群が有効になっていない Microsoft Entra ID P2 テナントを対象とします。 このポリシーは、ユーザーよりも多くの P2 ライセンスを持っているか、P2 ライセンスよりも多くのユーザーがいるかどうかに応じて、2 つの異なる方法でユーザーを対象とします。 ゲスト ユーザーはポリシーに含まれません。
 
 - アクティブなすべてのユーザーが MFA を持ち、P2 ライセンスがアクティブなユーザーの合計数以上の場合、ポリシーは *[すべてのユーザー]*を対象とします。
-    - *すべてのユーザー*には、サービス アカウントやブレークグラスアカウントが含まれる可能性があるため、それらを除外することを検討するかもしれません。
+    - *すべてのユーザー* には、サービス アカウントや緊急アクセス用アカウントが含まれる可能性があるため、それらを除外することをお勧めします。
 - 一部のアクティブ ユーザーが MFA を持っていない場合、またはすべての MFA 登録済みユーザーに対応できる十分な P2 ライセンスがない場合は、使用可能な P2 ライセンスに制限されている "条件付きアクセス: 危険なサインイン多要素認証" というセキュリティ グループにポリシーを作成して割り当てます。
     - ポリシーはそのセキュリティ グループにのみ適用されるため、グループ自体を変更してポリシーのスコープを設定できます。
     - グループを設定するために、MFA を満たすことができるユーザーを選択し、直接割り当てられた P2 ライセンスを持つユーザーに優先順位を付ける。
@@ -5548,12 +5500,34 @@ Microsoft の分析に基づいて、パスワード スプレー攻撃の 99% �
 
 管理者は、レポート専用モードでポリシーの影響を確認し、緊急アクセスアカウントを除外し、スケジュールされた適用日より前にポリシーをオンにすることができます。 ポリシーがレポート専用のままである場合、Microsoft により、テナントに通知されたスケジュールに従って自動的に有効になります。
 
+#### リスクの高いサービス プリンシパルをブロックする
+
+このポリシーは、リスクの高いサービス プリンシパルからのトークン要求をブロックすることで、組織を保護するのに役立ちます。 Microsoft Entra ID 保護では、漏洩した資格情報や疑わしいサインインなどの[ワークロード ID リスク検出](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-workload-identity-risk#workload-identity-risk-detections)を使用して、サービス プリンシパルが侵害された可能性を評価します。
+
+注
+
+このポリシーは、テナントに登録されているアプリケーションの **シングルテナント サービス プリンシパル** にのみ適用されます。 **マルチテナント サービス プリンシパル**は、Microsoft Entra ID 保護が高リスクとして識別した場合でも対象になりません。
+
+このポリシーの対象は次のとおりです。
+
+- テナントでサポートされているすべてのサービス プリンシパル (除外するサービス プリンシパルを除く)
+- すべてのリソースとクライアント アプリの種類
+
+主な考慮事項:
+
+- このポリシーは、ユーザー リスクやサインイン リスクではなく、サービス プリンシパルのリスクを評価します。
+- ユーザー アカウント、マネージド ID、またはMicrosoft アプリケーションには適用されません。
+- 管理者は、個々のサービス プリンシパルを除外したり、カスタム セキュリティ属性に基づいてフィルターを使用したりできます。 ポリシーの状態と除外のみが編集可能です。
+- トークン要求をブロックすると、アプリケーションと自動化されたプロセスが中断される可能性があります。 適用前に、アプリケーション所有者と協力して[危険なワークロード ID を調査してください](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-workload-identity-risk#investigate-risky-workload-identities)。
+
+対象となるテナントでは、ポリシーは **Report-only** モードで開始され、アクセスはブロックされません。 管理者は、**サービス プリンシパルのサインイン ログ**の[\[レポートのみ\]](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/workload-identity#sign-in-logs)タブを確認して、ポリシーがブロックする要求を確認できます。 ポリシーが**レポート専用**のままの場合、テナントに通知されたスケジュールに従って、Microsoft によって自動的に有効になります。
+
 ### セキュリティの既定値からのアップグレード
 
 セキュリティの既定値群の使用からアップグレードする場合は、次のポリシーを使用できます。
 
-- レガシ認証をブロックする
-- Azure 管理に多要素認証を要求する
+- レガシー認証をブロックする
+- Azure管理に多要素認証を要求する
 - 管理者に多要素認証を要求する
 - すべてのユーザーに多要素認証を要求する
 
@@ -5620,10 +5594,10 @@ Microsoft の分析に基づいて、パスワード スプレー攻撃の 99% �
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
 2. **Entra ID**&gt;に移動し、**モニタリングとヘルス**&gt;の**サインイン ログ**を参照します。
 3. 次のフィルターの一部またはすべてを使用します。
-    - 調査する特定のイベントがある場合の**関連付け ID**。
-    - ポリシーの失敗と成功を確認するための**条件付きアクセス**。
-    - **特定のユーザー** に関連する情報を表示するユーザー名。
-    - **対象** の期間にスコープが設定された日付。
+    - 調査する特定のイベントがある場合は**関連付け ID**。
+    - **条件付きアクセス** で、ポリシーの失敗と成功を確認します。
+    - **ユーザー名** で特定のユーザーに関連する情報を表示します。
+    - **日付** は、対象の期間に限定されます。
 4. 特定のサインイン イベントを選択し、[ **条件付きアクセス**] を選択します。
     - さらに調査するには、 **ポリシー名** を選択してポリシーの構成をドリルダウンします。
 5. 他のタブを調べて、条件付きアクセス ポリシーの評価に使用された **クライアント ユーザー** と **デバイスの詳細** を確認します。
@@ -5647,7 +5621,7 @@ Microsoft の分析に基づいて、パスワード スプレー攻撃の 99% �
 
 これらのポリシーは、論理的な if-then ステートメントと考えることができます。
 
-割り当て (ユーザー、リソース、条件) が true の**場合** **は、ポリシー**のアクセス制御 (許可またはセッション) を適用します。 Microsoft 管理ポータルのいずれかにアクセスする管理者**の場合** **は、多**要素認証を実行して実際に自分であることを証明する必要があります。
+**割り当て (ユーザー、リソース、条件) が満たされている場合** **は**、ポリシーのアクセス制御 (許可またはセッション) を適用します。 Microsoft管理ポータルのいずれかにアクセスする管理者**の場合** **は、多**要素認証を実行して実際に自分であることを証明する必要があります。
 
 #### さらに変更を加えたい場合はどうすればよいですか?
 
@@ -5685,7 +5659,7 @@ Certificate-Based 認証 (CBA) の構成によっては、 [単一または多�
 
 #### カスタム コントロールを使用する場合
 
-[カスタム コントロールは、多要素認証要求の要件を満たしていません](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/controls#creating-custom-controls)。 組織でカスタム コントロールを使用している場合は、カスタム コントロールの代わりに [、外部認証方法に移行](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-external-method-manage)する必要があります。 外部認証プロバイダーは、外部認証方法をサポートし、統合に必要な構成ガイダンスを提供する必要があります。
+[カスタム コントロールは、多要素認証クレーム要件を満たしていません](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/controls#creating-custom-controls)。 組織でカスタム コントロールを使用している場合は、カスタム コントロールの代わりに [、外部認証方法に移行](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-external-method-manage)する必要があります。 外部認証プロバイダーは、外部認証方法をサポートし、統合に必要な構成ガイダンスを提供する必要があります。
 
 #### Microsoft がこれらのポリシーに変更を加えたり、新しいポリシーを追加したり、削除したりするタイミングを監視するにはどうすればよいですか?
 
@@ -5698,8 +5672,6 @@ Certificate-Based 認証 (CBA) の構成によっては、 [単一または多�
 ## 条件付きアクセスで承認済みクライアント アプリをアプリケーション保護ポリシーに移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/migrate-approved-client-app
-- Service: entra-id / conditional-access
-- Article date: 2026-05-29
 - Summary: 承認済みのクライアント アプリ コントロールはなくなります。 アプリ保護 ポリシーに移行します。
 
 ### 概要
@@ -5776,8 +5748,6 @@ iOS/iPadOS または Android デバイスの使用時は、次の手順を実行
 ## Microsoft Entra 条件付きアクセス: ゼロ トラスト ポリシーエンジン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview
-- Service: entra-id / conditional-access
-- Article date: 2026-04-27
 - Summary: Microsoft Entraがシグナルを統合してリソースへのアクセスをセキュアにする、ゼロ トラストモデルの基盤となるポリシー エンジンである条件付きアクセスを探求します。
 
 ### 概要
@@ -5895,8 +5865,6 @@ iOS/iPadOS または Android デバイスの使用時は、次の手順を実行
 ## Microsoft Entra 条件付きアクセス展開を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/plan-conditional-access
-- Service: entra-id / conditional-access
-- Article date: 2026-06-01
 - Summary: セキュリティと生産性のバランスを取るために条件付きアクセス ポリシーを計画します。 組織の効果的なポリシーを設計して展開する方法について説明します。
 
 ### 概要
@@ -6228,8 +6196,6 @@ Important
 ## Microsoft Entra 管理者ロールに対してフィッシングに強い多要素認証が必要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-admin-phish-resistant-mfa
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 組織内の高い特権を持つロールに対して、より強力な認証方法を必要とする条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -6319,8 +6285,6 @@ Microsoft では、少なくとも次のロールに対してフィッシング�
 ## Microsoft Entra 条件付きアクセスを使用してエージェント ユーザーをセキュリティで保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-agent-user
-- Service: entra-id / conditional-access
-- Article date: 2026-07-31
 - Summary: 独自のエージェント ユーザー アカウントを使用してリソースにアクセスするエージェントのMicrosoft Entra 条件付きアクセス ポリシーを構成する方法について説明します。
 
 条件付きアクセスを使用して、エージェント ID ではなく 、独自の [エージェント ユーザー アカウント](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-users)を使用してリソースにアクセスするエージェントを保護します。このアクセス パターンは、メールボックス、チャットへのアクセス、またはチーム メンバーとして共同作業ワークフローに参加する機能を必要とするエージェントをサポートします。
@@ -6442,8 +6406,6 @@ Note
 ## アプリケーションによって適用される制限を使用して、アンマネージド デバイスからのアクセスを保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: アンマネージド デバイス用のカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -6492,8 +6454,6 @@ Note
 ## 条件付きアクセス - 承認済みのアプリまたはアプリ保護ポリシーを必須にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection
-- Service: entra-id / conditional-access
-- Article date: 2026-11-16
 - Summary: カスタム条件付きアクセス ポリシーを作成するには承認済みのアプリまたはアプリ保護ポリシーが必要です
 
 ### 概要
@@ -6589,8 +6549,6 @@ app protection ポリシーを使用する利点の詳細については、[ア�
 ## 条件付きアクセスでデバイスのコンプライアンスを要求する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-device-compliance
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセス ポリシーにデバイスコンプライアンスを適用する方法について説明します。 組織の構成要件を満たすことで、リソースへの安全なアクセスを確保します。
 
 ### 概要
@@ -6669,8 +6627,6 @@ iOS、Android、macOS、および一部の Microsoft 以外の Web ブラウザ�
 ## デバイス登録に MFA を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-device-registration
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 条件付きアクセスを使用して可視性を向上させ、デバイス登録プロセスをより細かく制御します。
 
 ### 概要
@@ -6710,7 +6666,7 @@ iOS、Android、macOS、および一部の Microsoft 以外の Web ブラウザ�
 
 警告
 
-条件付きアクセス ポリシーが **デバイスの登録または参加**ユーザー アクションで構成されている場合、 **Entra ID**&gt;**Devices**&gt;**Overview を設定する必要があります **&gt;**Device Settings** - `Require Multifactor Authentication to register or join devices with Microsoft Entra` to **No**。 そうしないと、このユーザー操作による条件付きアクセス ポリシーが適切に適用されません。 このデバイス設定に関するより詳細な情報は、「[デバイス設定の構成](https://learn.microsoft.com/ja-jp/entra/identity/devices/manage-device-identities#configure-device-settings)」に記載されています。
+条件付きアクセス ポリシーが **デバイスの登録または参加**ユーザー アクションで構成されている場合、 **Entra ID**&gt;**Devices**&gt;**Overview を設定する必要があります** &gt;**Device Settings** - `Require Multifactor Authentication to register or join devices with Microsoft Entra` to **No**。 そうしないと、このユーザー操作による条件付きアクセス ポリシーが適切に適用されません。 このデバイス設定に関するより詳細な情報は、「[デバイス設定の構成](https://learn.microsoft.com/ja-jp/entra/identity/devices/manage-device-identities#configure-device-settings)」に記載されています。
 
 [Image: Microsoft Entra コントロールでデバイスの登録または参加に多要素認証を必要としないように設定したスクリーンショット。]
 <!-- /MSL-PAGE -->
@@ -6721,8 +6677,6 @@ iOS、Android、macOS、および一部の Microsoft 以外の Web ブラウザ�
 ## 条件付きアクセスを使用してサポートされていないプラットフォームをブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-device-unknown-unsupported
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: サポートされていないプラットフォームをブロックするカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -6778,8 +6732,6 @@ iOS、Android、macOS、および一部の Microsoft 以外の Web ブラウザ�
 ## 条件付きアクセスですべてのユーザーに対して MFA を必須にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-mfa-strength
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: カスタムの条件付きアクセス ポリシーを作成して、すべてのユーザーに対して多要素認証の実行を必須にします。
 
 ### 概要
@@ -6867,8 +6819,6 @@ Microsoft の Identity Security ディレクターである Alex Weinert 氏は�
 ## 条件付きアクセスで再認証を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-persistent-browser
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 再認証を必要とするカスタムの条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -6919,8 +6869,6 @@ Microsoft の Identity Security ディレクターである Alex Weinert 氏は�
 ## Microsoft管理ポータルへのサインイン時に使用条件を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-require-terms-of-use
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 選択したクラウド アプリへのアクセスがMicrosoft Entra 条件付きアクセスで付与される前に利用規約への同意を要求する方法。
 
 ### 概要
@@ -6986,8 +6934,6 @@ Microsoft の Identity Security ディレクターである Alex Weinert 氏は�
 ## 条件付きアクセスを使用してセキュリティ情報登録を制御する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-security-info-registration
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: セキュリティ情報登録のためのカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7086,8 +7032,6 @@ Important
 ## 条件付きアクセス - Windowsにアプリ保護ポリシーを要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-windows-app-protection
-- Service: entra-id / conditional-access
-- Article date: 2026-11-16
 - Summary: Windowsのアプリ保護ポリシーを要求する条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7096,7 +7040,7 @@ Important
 
 ::[Image: アプリケーションにアクセスするために、ユーザーがMicrosoft Edgeプロファイルにサインインすることを求められるブラウザーのスクリーンショットです]
 
-[!重要] Windows アプリ の Windows MAM とアプリ保護ポリシーのサポートはプレビュー段階です。 可用性とサポートされる環境は、一般的に利用可能なシナリオとは異なる場合があります。 構成要件やサポートされるシナリオなど、Windows パブリック プレビューの Windows アプリ の詳細については、「[ローカル クライアント デバイスのセキュリティ コンプライアンスを要求する](https://learn.microsoft.com/ja-jp/windows-app/require-device-security-compliance-intune.md)」を参照してください。
+[!重要] Windows アプリ の Windows MAM とアプリ保護ポリシーのサポートはプレビュー段階です。 可用性とサポートされる環境は、一般的に利用可能なシナリオとは異なる場合があります。 構成要件やサポートされるシナリオなど、Windows パブリック プレビューの Windows アプリ の詳細については、「[ローカル クライアント デバイスのセキュリティ コンプライアンスを要求する](https://learn.microsoft.com/ja-jp/windows-app/require-device-security-compliance-intune)」を参照してください。
 
 ### 前提条件
 
@@ -7143,7 +7087,7 @@ Important
         3. **完了**を選択します。
     2. **クライアント アプリ**は、**[構成する]** を **[はい]**に設定します。
         1. **[ブラウザー]** のみを選択します。
-        2. Windows アプリプレビューの場合は、[**モバイル アプリとデスクトップ クライアント**] を選択します。 構成要件やサポートされているシナリオなど、Windows プレビューでのWindows アプリと MAM の詳細については、「[ローカル クライアント デバイスのセキュリティ コンプライアンスを要求する」](https://learn.microsoft.com/ja-jp/windows-app/require-device-security-compliance-intune.md)を参照してください。
+        2. Windows アプリプレビューの場合は、[**モバイル アプリとデスクトップ クライアント**] を選択します。 構成要件やサポートされているシナリオなど、Windows プレビューでのWindows アプリと MAM の詳細については、「[ローカル クライアント デバイスのセキュリティ コンプライアンスを要求する」](https://learn.microsoft.com/ja-jp/windows-app/require-device-security-compliance-intune)を参照してください。
 8. **[アクセス制御]**&gt;**[許可]** で、 **[アクセス権の付与]**を選択します。
     1. **[アプリの保護ポリシーを必須にする]** と **[デバイスは準拠としてマーク済みである必要がある]** を選択します。
     2. **複数のコントロールの場合は**、[**選択したコントロールの 1 つを必須にする**] を選択します
@@ -7208,8 +7152,6 @@ Microsoft Edgeに`user@contoso.com`などの既存の未登録のアカウント
 ## 管理者に対して準拠しているデバイスまたはハイブリッド参加済みデバイスの使用を必須とする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-alt-admin-device-compliand-hybrid
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 管理者に対して、準拠しているデバイスまたはハイブリッド参加済みデバイスを必須とするためにカスタムの条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7296,8 +7238,6 @@ Windows 7、iOS、Android、macOS、および一部の Microsoft 以外の Web �
 ## 準拠しているデバイス、ハイブリッド参加済みデバイス、または MFA を必須にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: カスタム条件付きアクセス ポリシーを作成し、準拠デバイス、ハイブリッド参加済みデバイス、または多要素認証を必須にします。
 
 ### 概要
@@ -7387,12 +7327,118 @@ Windows 11 バージョン 23H2 [KB5034848](https://support.microsoft.com/help/5
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/conditional-access/policy-assistive-agents"} -->
+## 条件付きアクセスを使用して支援エージェントをセキュリティで保護する (プレビュー) - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-assistive-agents
+- Summary: 直接ユーザー アクセスを不必要に制限することなく、ユーザーに代わって動作するサポート対象の支援エージェントのMicrosoft Entra 条件付きアクセス ポリシーを構成します。
+
+Microsoft Entra 条件付きアクセスを使用して、ユーザーを不必要に制限することなく、エンタープライズ リソースへのエージェント アクセスを制御します。 ユーザー ポリシーでエージェント仲介型アクセスをターゲットにし、直接アクセスと比較して追加の保護を適用できます。 この記事では、サポートされている高リスク支援エージェントを介してアクセスをブロックするリスクベースのポリシーを構成する方法について説明します。
+
+支援エージェントは、ユーザーの委任された ID とアクセス許可を使用して、ユーザーに代わってリソースにアクセスします。 ローカルまたはクラウドで実行されているエージェントは、このアクセス モデルを使用できます。 ユーザーは、エージェント自身の ID またはエージェント ユーザー アカウントを介したアクセスとは異なり、ポリシーのサブジェクトのままです。 この記事で説明する認証要件は、Windowsのローカル支援エージェントに適用されます。
+
+支援エージェント ポリシーは、既存のユーザーベースの条件付きアクセス ポリシーに対して、保護レイヤーとより正確なスコープを追加します。 たとえば、ユーザーのアクセスは準拠デバイスの要件の対象のままで、追加のポリシーによってリスクの高い支援エージェントを介したアクセスがブロックされる場合があります。 ユーザーが該当するユーザー ポリシーを満たしている場合、ユーザーは引き続きリソースに直接アクセスできます。
+
+Note
+
+Microsoft Entra 条件付きアクセスの支援エージェント保護はプレビュー段階です。
+
+### Prerequisites
+
+- 次のいずれかのライセンス プラン:
+    - ユーザーとエージェントの両方のアクセスを保護するための、Agent 365 と Microsoft Entra スイート を含む Microsoft 365 E7。
+    - Microsoft Agent 365、次と組み合わせて使用:
+        - 条件付きアクセスには Microsoft Entra ID P1 または Microsoft 365 E3 が必要です。
+        - エージェントのリスクベースの条件付きアクセスを使用する場合は、Microsoft Entra ID P2 または Microsoft 365 E5 が必要です。
+- 少なくとも [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) ロール。
+
+Windowsのローカル支援エージェントについては、以下も確認してください。
+
+- **エージェントの識別:** エージェントの検出が ID の割り当てにどのように関連しているかについて、[Microsoft Agent 365 との Agent Registry コンバージェンス](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-registry-convergence)で確認します。
+- **エンドポイントのセットアップ:**Microsoft Defender for Endpointを使用した[ローカル AI エージェントの検出](https://learn.microsoft.com/ja-jp/defender-endpoint/discover-local-ai-agents#prerequisites)に関するセクションの検出とエンドポイントの前提条件を満たす。 このガイダンスでは、サポートされているオペレーティング システムとDefenderバージョンについて説明します。
+- **動的エージェント リスク:** エージェントのリスクベースのポリシーで [動的エージェント リスク](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)を使用するには、
+    - Microsoft 365 E7 が必要です
+    - [Microsoft Defender for Endpoint (プレビュー) を使用した AI エージェント ランタイム保護を有効にする](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-runtime-protection-overview)。 悪意のあるプロンプトと危険なアクションが検出され、Windows上のローカル エージェントの[動的エージェント リスク](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)に寄与します。
+
+### サポートされているシナリオと制限事項
+
+ポリシーが人間のユーザー、エージェント ID、またはエージェント ユーザー アカウントを対象とするタイミングを理解するには、「 [エージェントのアクセス パターン](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id#agent-access-patterns)」を参照してください。
+
+#### WAM を使用したローカル支援エージェント認証
+
+Web アカウント マネージャー (WAM) は、認証ブローカーとして機能するWindows コンポーネントです。 サポートされているローカル支援エージェント のシナリオでは、WAM は認証時にエージェント ID をMicrosoft Entraに渡します。 背景については、「[Web アカウント マネージャー](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-acquire-token-wam)」を参照してください。
+
+WAM のみを使用しても、対象範囲は確立されません。 支援エージェント ポリシーでローカル エージェントの要求をブロックするには:
+
+- エージェントは識別要件を満たし、エージェント ID を受け取る必要があります。 検出だけでは不十分です。
+- エージェント ID は、認証プロセスに関連付けられている必要があります。
+- 認証要求では WAM を使用し、エージェント ID をMicrosoft Entraに伝達する必要があります。
+- 強制ポリシーまたはルールは、人間のユーザー、ターゲット リソース、および関連する支援エージェントの条件に適用する必要があります。
+
+Windowsでの WAM サインイン エクスペリエンスの例については、「[Azure CLIを使用して WAM でサインインする](https://learn.microsoft.com/ja-jp/cli/azure/authenticate-azure-cli-interactively#sign-in-with-web-account-manager-wam-on-windows)」を参照してください。
+
+#### サポートされていないローカル認証パス
+
+Important
+
+Windowsのローカル支援エージェントの場合、エージェント ID は、サポートされている WAM 認証パスを介してのみ、支援エージェント条件で利用可能です。 デバイス コード フローとブラウザーベースのシングル サインオン (SSO) では、そのエージェント ID コンテキストは提供されません。 支援エージェント ポリシーを構成しても、エージェントが WAM を使用したり、支援エージェントの条件が他の認証方法に適用されたりすることはありません。
+
+エージェント ID が使用できず、支援エージェントの条件が適用されない場合は、該当するユーザー ベースの条件付きアクセス ポリシーによって要求が引き続き管理されます。
+
+既存のユーザーベースの条件付きアクセス ポリシーを設定し、支援エージェント ポリシーを使用して、サポートされているエージェント仲介型アクセスに追加の制御を適用します。
+
+既存のデバイス コード フローの使用状況を監査し、不要な場所でブロックします。 ポリシーの構成、セキュリティで保護された例外、ロールアウトのガイダンスについては、「 [デバイス コード フロー ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-block-authentication-flows#device-code-flow-policies)」を参照してください。 デバイス コード フローのブロックは別の制御です。 これらの要求は、支援エージェントの条件の対象になりません。また、ブラウザーの SSO の制限に対処することもありません。
+
+### リスクの高い支援エージェント アクセスをブロックする
+
+動的エージェント リスクを使用して、ユーザーの直接アクセスを自動的にブロックすることなく、エージェントによって仲介される対話を制限します。 エージェント リスクは、ユーザー リスクとサインイン リスクとは異なります。エージェントは、ユーザーのリスクが変更されていない場合でも高リスクになる可能性があります。
+
+リスク評価、サポートされているエージェントの種類、およびリスク検出の背景については、「 [動的エージェント リスク](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents)」を参照してください。
+
+次の例では、従来の条件付きアクセス ポリシーとポリシー プランを使用して、同じポリシー意図を表します。 ポリシーの対象を、人間のユーザー、意図したリソース、認識された支援エージェントによるアクセスに限定します。
+
+#### 従来の条件付きアクセス ポリシーを構成する
+
+エージェントのリスクが高い場合にサポートされる支援エージェント アクセスをブロックする、ユーザー スコープのポリシーを作成します。 既存のユーザー ポリシーを削除したり弱めたりすることなく、それを既存のユーザー ポリシーと共に使用します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも**条件付きアクセス管理者**としてサインインします。
+2. 条件付きアクセス ポリシーの作成を開き、ユーザー スコープ ポリシーを作成します。 *リスクの高い支援エージェント アクセスのブロック*など、わかりやすい名前を付けます。
+3. [ **ユーザー、エージェント、またはワークロード ID]** で、スコープ内のユーザーとグループを構成します。
+4. **支援エージェントの保護 (プレビュー)** で、**構成** を **はい** に設定します。
+5. [ **ターゲット リソース]** で、スコープ内のリソースを構成します。
+6. [ **条件]** で、 **エージェント リスク (プレビュー)** を構成し、[ **高**] を選択します。
+7. **Grant** で、**アクセスをブロック** を選択します。
+8. **[ポリシーの有効化]** を **[レポートのみ]** に設定し、ポリシーを作成します。
+
+レポート専用ポリシーでは、そのブロック制御は適用されません。 適用を有効にする前に、サポートされているアクセス パスへの影響を確認してください。
+
+#### ポリシー プランで支援エージェントルールを構成する
+
+共有条件とルールの背景については、[「条件付きアクセス ポリシー プランとは？」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-plans)を参照してください。
+
+AI エージェント テンプレートの支援エージェント ルールを使用して、同じユーザー スコープの制限を表します。 共有条件と個々のルールの状態を確認する。テンプレートが存在しても、ルールが適用されていることが確立されません。
+
+除外やルールの状態など、一般的なセットアップ手順については、「 [テンプレートからポリシー プランを作成する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/how-to-create-conditional-access-policy-plan#create-a-policy-plan-from-a-template)」を参照してください。
+
+1. **ポリシー プラン**&gt;**テンプレートから作成**&gt;**AI エージェント**を開きます。
+2. リスクの **高い支援エージェントをブロック** するルールを見つけます。
+3. 対象のユーザーとリソースがスコープ内になるように、含まれているユーザーとアプリケーションを確認します。
+4. **支援エージェント**の条件を確認し、支援エージェントが選択されていることを確認します。
+5. 共有エージェントの **リスク** 条件を確認し、[ **高**] を選択していることを確認します。
+6. コントロールが **[ブロック**] であることを確認します。
+7. ルールの状態を **レポート専用**に設定します。 状態を **[オン]** に切り替える前に、サインイン ログと影響を確認します。
+
+支援エージェント ルールは、人間のユーザーを対象として保持します。 エージェント ID とエージェント ユーザーのルールは、さまざまなアクセス パターンを保護します。は、支援エージェント スコープを構成する代わりに有効にしないでください。
+
+新しいトークン要求をブロックしても、既存のトークン、セッション、またはダウンストリーム アクションの即時終了は確立されません。 アクセスが続行される場合は、要求が既存のトークンを使用したかどうか、エージェント コンテキストがMicrosoft Entraに達したかどうか、および関連するポリシーまたはルールが適用されているかどうかを確認します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/conditional-access/policy-autonomous-agents"} -->
 ## 条件付きアクセスを使用して自律エージェントをセキュリティで保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-autonomous-agents
-- Service: entra-id / conditional-access
-- Article date: 2026-07-31
 - Summary: 独自のエージェント ID を使用してリソースにアクセスする自律エージェントのMicrosoft Entra 条件付きアクセス ポリシーを構成する方法について説明します。
 
 条件付きアクセスを使用して、独自のエージェント ID で認証され、サインインしているユーザーがいない自律エージェントのアクセスを制御します。 このアクセス パターンには、バックグラウンドで実行するエージェント、イベントに応答するエージェント、スケジュールに従って実行するエージェント、または委任されたユーザー コンテキストなしでパブリックに使用するために発行されるエージェントが含まれます。
@@ -7536,8 +7582,6 @@ Windows 11 バージョン 23H2 [KB5034848](https://support.microsoft.com/help/5
 ## 条件付きアクセス ポリシーを使用して認証フローをブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-block-authentication-flows
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: デバイス コード フローと認証転送をブロックして、組織をセキュリティで保護します。 条件付きアクセス ポリシーを効果的に構成する方法について説明します。
 
 ### 概要
@@ -7604,8 +7648,6 @@ Windows 11 バージョン 23H2 [KB5034848](https://support.microsoft.com/help/5
 ## 条件付きアクセス - 場所ごとにアクセスをブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-block-by-location
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: カスタムの条件付きアクセス ポリシーを作成して、IP の場所によってリソースへのアクセスをブロックします。
 
 ### 概要
@@ -7665,8 +7707,6 @@ Windows 11 バージョン 23H2 [KB5034848](https://support.microsoft.com/help/5
 ## 条件付きアクセス - アクセスをブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-block-example
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: アクセスをブロックするためにカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7744,8 +7784,6 @@ Windows 11 バージョン 23H2 [KB5034848](https://support.microsoft.com/help/5
 ## 条件付きアクセスでレガシー認証をブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-block-legacy-authentication
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: カスタムの条件付きアクセス ポリシーを作成して、レガシ認証プロトコルをブロックします 。
 
 ### 概要
@@ -7814,8 +7852,6 @@ Microsoft では組織に対して、多要素認証をサポートしていな�
 ## 条件付きアクセス - 外部ユーザー向けの認証強度 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-guests-mfa-strength
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 外部ユーザー向けの多要素認証 (MFA) 方法を要求するために、認証強度を使用したカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7840,7 +7876,7 @@ Microsoft Entra IDでは、次の 3 つの組み込みの認証強度
 
 認証強度ポリシーは、クロステナント アクセス設定の [MFA 信頼設定](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims)と連携して、外部ユーザーが MFA を実行する場所と方法を決定します。 Microsoft Entra ユーザーは、最初にホーム テナント内の自分のアカウントで認証を行います。 その後、このユーザーがリソースにアクセスしようとすると、Microsoft Entra ID認証強度の条件付きアクセス ポリシーが適用され、MFA 信頼が有効になっているかどうかを確認します。
 
-- ** MFA 信頼が有効になっている場合**、Microsoft Entra IDは、ユーザーのホーム テナントで MFA が満たされたことを示す要求について、ユーザーの認証セッションを確認します。
+- **MFA 信頼が有効になっている場合**、Microsoft Entra IDは、ユーザーのホーム テナントで MFA が満たされたことを示す要求について、ユーザーの認証セッションを確認します。
 - **MFA 信頼が無効な場合**、リソース テナントは、受け入れ可能な認証方法を使用してリソース テナントで MFA を完了するチャレンジをユーザーに提示します。
 
 外部ユーザーが MFA 要件を満たすために使用できる認証方法は、ユーザーがホーム テナントとリソース テナントのどちらで MFA を完了しようとしているかによって違ってきます。 「[条件付きアクセスの認証強度](https://aka.ms/b2b-auth-strengths)」の表を参照してください。
@@ -7890,8 +7926,6 @@ Microsoft Entra IDでは、次の 3 つの組み込みの認証強度
 ## 条件付きアクセスを使用して管理者に対して MFA を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-old-require-mfa-admin
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: 管理者に多要素認証の実行を要求するカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -7963,8 +7997,6 @@ Microsoft では、少なくとも次のロールに対してフィッシング�
 ## Microsoft 管理ポータルに多要素認証を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-old-require-mfa-admin-portals
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft 管理ポータルにアクセスする管理者に多要素認証を必要とする条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -8028,8 +8060,6 @@ Microsoft では、少なくとも次のロールに対してフィッシング�
 ## 条件付きアクセスを使用したAzure管理に MFA を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-old-require-mfa-azure-mgmt
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Azure管理タスクに多要素認証を要求するカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -8090,8 +8120,6 @@ Windows Azure Service Management API へのアクセスを管理するポリシ�
 ## 条件付きアクセスを使用してゲスト ユーザーに対して MFA を必須にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-old-require-mfa-guest
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: ゲスト ユーザーに多要素認証の実行を求めるカスタム条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -8135,12 +8163,267 @@ Warnung
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/conditional-access/policy-require-identity-verification"} -->
+## 条件付きアクセスによる本人確認 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification
+- Summary: リソース アクセス、オンボーディング、アカウント回復、リスクベースのシナリオ向けの条件付きアクセスの ID 検証ポリシーを構成してテストします。
+
+条件付きアクセスを使用して、保護されたリソース アクセスについて本人確認を要求するか、オンボードとアカウントの回復にセキュリティを追加します。 ポリシーのシナリオを選択し、適格な確認プロファイルを構成して、ロールアウト前にユーザー体験とポリシーの成果をテストします。
+
+### Prerequisites
+
+プレビュー期間中、これらの ID 検証体験では、招待されたゲスト ユーザーや外部ゲスト ユーザー (B2B コラボレーション ゲストを含む)、またはフェデレーションを通じて認証するユーザーはサポートされません。 本人確認ポリシーを[対象ユーザー](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance#user-eligibility)に限定します。 サポートされていないユーザーに対して既存のリソース アクセス保護を維持する。それらのユーザーを、この制限を回避するために関連のないポリシーから除外しないでください。
+
+パイロットを構成する前に、次を準備します。
+
+- 本人確認の制御と目的のターゲットを利用できるテスト環境。
+- 該当する [ID 検証ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)。
+- ご利用のシナリオに必要なプロバイダーまたは発行者の設定が完了した、要件を満たす[本人確認プロファイル](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles)。
+- ユーザーの確認状態と履歴を確認するには、[確認用データ コレクション](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#prerequisites)を有効にします。
+
+    Note
+
+    本人確認プロファイルを自動的に作成すると、**[本人確認履歴の収集]** が有効になります。それ以外の場合は、認証方法ポリシーの **[確認済み ID]**&gt;**[構成]**&gt;**[データ コレクション]** で有効にします。
+- オンボードまたは回復の場合は、構成された[ライフサイクル ワークフローのオンボード体験](https://learn.microsoft.com/ja-jp/entra/id-governance/tutorial-onboard-custom-workflow-portal)または[アカウント回復体験](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable)。 条件付きアクセス ポリシーでは、そのセットアップは置き換えられません。
+- 承認されたパイロット ユーザー、選択したリソースまたはアクション、サポート所有者、記録されたポリシー ベースラインとロールバック計画。
+- 「[緊急アクセス アカウントの管理](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)」に従って、パイロットから除外された機能している緊急アクセス アカウント。
+- Microsoft Authenticator を使用する体験の場合は、「[Microsoft Authenticator でパスキーを有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey)」の要件を満たします。 体験にパスキーの登録が含まれている場合は、プラットフォーム固有の passkey-provider のセットアップも完了します。
+
+### シナリオとターゲットを選択する
+
+シナリオを使用してポリシー境界を選択します。
+
+| Scenario | ポリシーの意図 | 構成ガイダンス |
+| --- | --- | --- |
+| リソース アクセス | 保護されたリソースの初期認証後に検証を要求する。 | リソース アクセス ポリシーを構成します。 |
+| オンボードと回復 | ユーザーが資格情報を確立または復元する前に、ブートストラップ体験を保護します。 | オンボードと回復ポリシーを構成します。 |
+| リスクベースの確認 | サポートされているユーザー リスクまたはサインイン リスク条件が適用される場合は、検証が必要です。 | リスクベースのポリシーを構成します。 |
+
+1. 保護されたリソースまたはジャーニーと、それを必要とするパイロット ユーザーを特定します。
+2. [資格情報とプロファイルの利用可否](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#credential-support-by-scenario)を確認します。 1 つのシナリオで受け入れられるプロファイルまたは資格情報は、必ずしも別のシナリオの対象であるとは限りません。
+3. すべてのリソースを対象とするポリシーを含め、該当するすべてのポリシーを確認します。 オンボードまたは復旧が完了する前に、ユーザーが満たせない要件を特定します。
+4. 包含、除外、およびその他の適用可能な許可とセッション制御を記録します。 選択したターゲットでサポートされている組み合わせのみを使用してください。
+
+リソースアクセス ポリシーの場合、本人確認は初期認証の後に続き、追加の MFA または認証強度の要件に先行します。 その順序によって、オンボーディング ポリシーと回復ポリシーで認証強度がサポートされることにはなりません。
+
+### リソース アクセス ポリシーを構成する
+
+小規模なパイロット スコープから始めます。
+
+1. 承認されたパイロット ユーザーとテスト リソースを選択します。 緊急アクセスを含む、含める対象と除外対象を記録します。
+2. プロファイルがリソース アクセスの検証の対象となっており、想定しているユーザーに割り当てられているかどうかを確認します。
+3. 選択したリソース範囲に対して **[本人確認を要求する]** を構成します。 **[リスクの修復が必要]** に置き換えないでください。これは別個の動作をします。
+
+    [Image: [アクセスの許可] が選択され、[ID 検証が必要] がオンになっている [条件付きアクセス許可] ペインのスクリーンショット。]
+4. [**条件**&gt;**Client アプリ**] で、[**構成**] を [**はい**] に設定し、[**ブラウザー**] と [**モバイル アプリとデスクトップ クライアント**] のみを選択します。 すべてのクライアント アプリの種類を対象とするポリシーのままにしないでください。
+5. 有効なポリシー セットを確認します。 他のポリシーが確認の完了やサポートされているインライン発行体験を妨げていないことを確認します。
+6. サポートされている場合は、初期影響評価には[レポート専用モード](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-report-only)を使用します。 パイロット レビューが完了するまで、ポリシーを運用環境の適用から除外します。
+
+Important
+
+新しい条件付きアクセス ポリシーは、レガシ クライアントを含め、既定ですべてのクライアント アプリの種類に適用されます。 レガシ クライアントの種類は、ID 検証のステップアップではサポートされていないため、それらを含めるとフローが失敗する可能性があります。 ポリシーをテストする前に [、クライアント アプリの条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions#client-apps) を明示的に構成します。
+
+テスト時に、既存の検証がポリシーを満たしているかどうか、および新しいチャレンジが必要な場合を確認します。 資格情報の発行だけでは、検証の再利用、鮮度、有効期限、または失効の動作を推測しないでください。
+
+#### Windows互換性へのリンク
+
+Note
+
+モバイル アプリから開始された場合、[Windows にリンク] がデバイス上でアクティブなブローカーである間は、本人確認のステップアップと回復は現在サポートされていません。 両方の機能のサポートは、Link to Windows バージョン **1.26111.xxx** で予定されており、**11 月 30 日**から開始予定です。 使用可能になったら、[Windows にリンク] をそのバージョンに更新します。
+
+#### プレビュー中の Android 仕事用プロファイルの互換性
+
+条件付きアクセス ポリシーで「**デバイスを準拠としてマークする必要がある**」も使用している Android ユーザーに対して、本人確認のステップアップを有効にする前に、ワークプロファイル登録が Android Management API (AM API) と Enterprise Mobility Management API (EMM API) のどちらを使用しているかを特定してください。
+
+AM API の仕事用プロファイルのセットアップ中に、ユーザーは作業アプリをインストールする前にサインインする必要があります。 検証済み ID のプレゼンテーションは、そのセットアップ コンテキストでは完了できません。両方のポリシーが適用されると登録がブロックされる可能性があります。 プレビュー期間中は、AM API 仕事用プロファイルセットアップ フローに ID 検証ステップアップ ポリシーを適用しないでください。 必要なデバイス保護を保持します。
+
+| 仕事用プロファイルの登録 | デバイス準拠要件を使用した本人確認のステップアップ | デプロイ ガイダンス |
+| --- | --- | --- |
+| Android 管理 API (AM API) | プレビュー期間中、この組み合わせはサポートされていません。 | このユーザー グループの ID 検証ステップアップ ポリシーを有効にしないでください。 |
+| Enterprise Mobility Management API (EMM API) | 前提条件が満たされている場合にサポートされます。 | Intune を使用して、ID 検証ステップアップ ポリシーを有効にする前に、Microsoft Authenticatorとサポートされているブラウザーを仕事用プロファイルに展開します。 いずれかのアプリが使用できない場合、ユーザーは検証を完了できない可能性があります。 |
+
+この制限は、Android Management API (AM API) ユーザーのオンボードと回復がサポートされていないことを意味するものではありません。 パスキーのセットアップを必要とするのではなく、完了時に一時アクセス パス (TAP) を発行するようにこれらのフローを構成します。 個人プロファイルで作成されたデバイス バインド パスキーは、現在、仕事用プロファイルから使用できません。 「[Microsoft Authenticatorでパスキーを有効にする」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey)を参照してください。
+
+TAP ガイダンスは、仕事用プロファイルのセットアップ中のステップアップ ブロックではなく、パスキーの登録に対処します。 オンボードと回復をグローバルに除外しても、このリソースとアクセスのステップアップの組み合わせに対してサポートが確立されることはありません。
+
+### オンボードと回復ポリシーを構成する
+
+通常のリソース アクセスとは別にブートストラップを保護するには、「**アカウントのオンボードと回復**」のユーザー アクションを使用します。 ID 検証済みのオンボーディングとアカウントの回復には、条件付きアクセス ポリシーで必要かどうかに関係なく、ID 検証が必要です。
+
+1. パイロットがオンボーディング、復旧、またはその両方をカバーしているかどうかを特定します。 使用可能なアクション範囲を確認します。組み合わされたアクションが各体験の独立した割り当てをサポートしていると想定しないでください。
+2. パイロット グループ、緊急アクセスの除外、および非対話型アカウントの承認された処理を記録します。
+3. **[ターゲット リソース]** で **[ユーザー アクション]** を選択してから、次のスクリーンショットに示されているように、**[アカウントのオンボードと回復]** を選択します。
+
+    [Image: [ユーザー アクション] が選択され、[アカウントのオンボードと回復] がオンになっている条件付きアクセス ターゲット リソースのスクリーンショット。コールアウトには、ID 検証許可コントロールと ID 検証プロファイルが必要です。]
+4. **条件**&gt;**Client アプリ** で、**構成** を **はい** に設定し、**ブラウザー** と **モバイル アプリとデスクトップ クライアント** を明示的に選択して、**完了** を選択します。
+5. 目的の本人確認フローと対象プロファイルを構成します。 回復には ID 検証が必要です。ポリシーのスコープ設定は、回復セットアップの代わりではありません。
+6. [\[Microsoft Authenticator でパスキーを有効にする\]](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey) で前提条件を確認します。 Android Management API (AM API) を使用して登録されたユーザーの場合は、パスキーのセットアップを必要とするのではなく、完了時に TAP 発行を構成してください。
+7. 制限事項を確認します。 このアクションに対して未サポートのコントロールを要求しないでください。
+8. アクション ポリシーと合わせて該当するリソース ポリシーを確認します。 **すべてのリソース** ポリシーからオンボードと復旧のアクションを除外するには、テナント全体の影響を確認して承認してから、グローバル除外を有効にします。 ユーザー アクションを対象とするポリシーは引き続き適用されます。
+9. 適用テストを実施する前に、構成とロールバック レコードを保存します。
+
+アクションの境界は、汎用的なアクセス制御のバイパスではありません。 オンボードまたは復旧後も、通常のリソース アクセス ポリシーは引き続きアプリケーション アクセスを保護します。 ブートストラップを機能させるためだけに、これらのポリシーからユーザーを除外しないでください。
+
+オンボードまたはアカウントの回復を有効にする前に、該当する条件付きアクセス ポリシーを確認し、少数のユーザーグループでそれぞれの目的の体験をテストします。 本人確認が成功しただけでは、資格情報の登録または回復を完了できることは確認できません。 保存されたポリシーがフローをブロックしている場合は、サインイン ログで条件付きアクセスの結果を確認し、ブロックしているポリシーを特定します。
+
+### グローバル オンボーディングと復旧の除外を有効にする (プレビュー)
+
+この除外がない場合、**[すべてのリソース]** ターゲットとするポリシーは、オンボードとアカウント回復のイベントにも適用されます。 これらのポリシーを使用すると、ユーザーが資格情報を設定または回復できなくなります。 除外を有効にすると、 **アカウントのオンボードと回復** のユーザー アクション **がすべてのリソース** ポリシーから削除されます。ユーザー アクションを直接対象とするポリシーは引き続き適用されます。
+
+Important
+
+この設定は、パイロットで使用されるポリシーだけでなく、 **すべてのリソース**を対象とするすべてのポリシーに影響します。 変更する前に、テナント全体の影響を確認して承認してください。 除外をオンボーディングと復旧を保護するための代替として扱うのではなく、目的のユーザー アクション ポリシーを構成してテストします。
+
+#### 除外されたアプリとアクセス許可を確認する
+
+グローバルな除外には、次のクライアントからリソースへの要求と、オンボードとアカウント回復のための明示的な範囲またはアクセス許可が含まれます。 除外の影響を評価するときは、クライアント アプリとリソース アプリの両方を確認します。
+
+| クライアント アプリ | リソース アプリ | スコープまたはアクセス許可 |
+| --- | --- | --- |
+| マイ Sign-Ins (`19db86c3-b2b9-44cc-b339-36da233a3be2`) | Microsoft Graph (`00000003-0000-0000-c000-000000000000`) | `AuditLog.Read.All`、 `Directory.Read.All`、 `email`、 `openid`、 `Policy.Read.All`、 `profile`、 `User.Read`、 `UserAuthenticationMethod.Read`、 `UserAuthenticationMethod.ReadWrite`、 `AgentIdentity.Read.All`、 `CrossTenantInformation.ReadBasic.All`、 `User.RevokeSessions.All`、 `offline_access`、 `Organization.Read.All`、 `OrganizationalBranding.Read.All`。 |
+| マイ Sign-Ins (`19db86c3-b2b9-44cc-b339-36da233a3be2`) | マイ Sign-Ins (`19db86c3-b2b9-44cc-b339-36da233a3be2`) | `UserAuthenticationMethod.Read`、 `AuditLog.Read.All`、 `Directory.Read.All`、 `Policy.Read.All`、 `User.Read`、 `UserAuthenticationMethod.ReadWrite`、 `AgentIdentity.Read.All`、 `CrossTenantInformation.ReadBasic.All`、 `User.RevokeSessions.All`、 `Organization.Read.All`、 `OrganizationalBranding.Read.All`。 |
+| Azure ESTS サービス (`00000001-0000-0000-c000-000000000000`) | Microsoft Graph (`00000003-0000-0000-c000-000000000000`) | `UserAuthMethod-TAP.ReadWrite`。 |
+
+次の表は、除外の対象となるすべての要求ではなく、明示的なスコープとアクセス許可を示しています。 Microsoft Graphまたはマイ Sign-Ins に対するすべての要求が除外されるわけではありません。 この設定は条件付きアクセスの除外であり、記載された API アクセス許可の付与ではありません。
+
+このグローバル ユーザー アクションの除外は、個々のポリシーでリソースを除外する場合とは別です。 リソース除外がスコープの評価に与える影響の背景については、[「リソース除外があるすべてのリソース ポリシーに対する適用の強化」](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-enforcement-resource-exclusions)を参照してください。 オンボードと復旧の除外のスコープとして、その記事のベースライン スコープ リストを使用しないでください。
+
+#### 除外を有効にして検証する
+
+1. 条件付きアクセス設定の管理が許可されているアカウントを使用して、[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Entra ID**&gt;**Conditional Access**&gt;**Settings (プレビュー)** に移動します。
+3. [ **グローバル除外**] で、 **アカウントのオンボードと回復 (プレビュー)** の除外を有効にします。
+4. 行の **ポリシーの状態** に **[有効] と**表示されていることを確認します。
+
+[Image: ポリシーの状態が有効になっているアカウントのオンボードと回復のグローバル除外を示す条件付きアクセス設定 (プレビュー) のスクリーンショット。]
+
+設定ページでは、除外項目に **アカウントのオンボードと回復 (プレビュー)** というラベルが付けられています。 これは、ポリシーのターゲット設定で使用される **アカウントのオンボードと回復** のユーザー アクションに適用されます。
+
+除外を有効にした後、承認されたパイロット ユーザーを使用してオンボードと回復をテストします。 サインイン ログで条件付きアクセスの結果を確認して、次のことを確認します:
+
+- **すべてのリソース** ポリシーは、オンボーディングと復旧のユーザー アクションには適用されなくなりました。
+- ユーザー アクションを対象とするポリシーは、ユーザーがその要件を満たさない場合でも適用されます。
+- オンボードまたは復旧後の通常のアプリケーション アクセスは、引き続き該当するリソース アクセス ポリシーの対象となります。
+
+ロールバック 計画で除外の以前の状態を記録します。 除外を無効にすると、 **すべてのリソース** ポリシーがオンボードイベントと復旧イベントに再び適用されます。
+
+### コントロールの制限事項を確認する
+
+オンボードと回復のユーザー アクションを対象とするポリシーでは、通常のリソース アクセスに使用できる完全なコントロールセットはサポートされていません。 これらの体験では、次のコントロールはサポートされていません。
+
+- **使用条件**。
+- **認証強度を要求する**。
+
+他のMicrosoft Entra固有のコントロールも、このアクションではサポートされていません。 ポリシーで構成できるため、コントロールがサポートされていると想定しないでください。 これらの例は完全な互換性マトリックスではありません。
+
+Note
+
+これらのコントロールのサポートを追加するための現在の計画やタイムラインはありません。 それらに依存するオンボードまたは回復のポリシーは設計しないでください。
+
+回復の場合、サポートされていない条件または制御によって、体験がブロックされたり、目的の要件が適用されない状態に放置されたりする可能性があります。 ユーザーが回復を終了できるかどうかだけでなく、適用されるポリシーと結果として生じる適用強制をテストします。
+
+これらの制限は、ユーザーアクション ポリシーのオンボードと回復に適用されます。 通常のリソース アクセス ポリシーでのこれらの制御のサポートは削除されません。
+
+#### オンボードと回復のポリシーに関する構成エラーをトラブルシューティングする
+
+アカウント回復ユーザー アクションの条件付きアクセス ポリシーを作成または更新すると、次の検証エラーが発生する可能性があります。 ポリシー保存エラーは、ユーザーの回復試行をブロックする保存されたポリシーとは異なります。 アカウント回復アクションのエラーによって、通常のリソース アクセス ポリシーに対して同じ制限が確立されると想定しないでください。
+
+| Error | Message | 確認すべきこと |
+| --- | --- | --- |
+| 1329 | アカウント回復ユーザー アクションでは、"browser" と "mobileAppsAndDesktopClients" クライアント アプリの種類のみがサポートされます。 | **クライアント アプリ**の条件を明示的に構成し、[アカウントの回復] ユーザー アクションに [**ブラウザー**] と [**モバイル アプリとデスクトップ クライアント**] を選択します。 この条件は未構成のままにしないでください。 ロールアウトの前にポリシーを保存できることを確認します。 |
+| 1248 | GPS ベースの名前付き場所は、アカウント回復ユーザーアクション条件ではサポートされていません。 | 名前付き場所で GPS 座標または IP アドレスが使用されているかどうかを確認します。 場所が IP ベースであっても同じエラーが表示される場合は、ポリシー検証の詳細をサポートにお問い合わせください。 エラーだけでは、IP ベースの場所の除外がサポートされていないことが確認されません。 |
+
+関連のないポリシーを無効にしたり、検証エラーを回避するためにユーザーを広く除外したりしないでください。 構成を変更する前に、ポリシー所有者と共に目的の回復スコープを確認します。
+
+### リスクベースのポリシーを構成する
+
+サポートされている**ユーザー リスク**または**サインイン リスク**の条件と、**[本人確認の要求 (プレビュー)]** を使用します。 検証が成功すると、トリガー ポリシーの対象となるリスク (ユーザー リスクまたはサインイン リスク) が解消されます。 検証に失敗しても、リスクは修復されません。
+
+現在、リスクベースの条件付きアクセス ポリシーはオンボーディング アクションには適用されません。
+
+1. パイロットのリスク条件とユーザーを選択します。 ユーザー リスクとサインイン リスクの条件を別々のポリシーに保持します。
+2. **プロファイルの目的**が **[すべて**] または [**検証**] に設定され、リスク シナリオの対象となる資格情報の種類、パイロット ユーザーを含むスコープを使用して、[ID 検証プロファイルを作成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles)します。 テナントが発行した資格情報の場合は、**[確認]** を選択します。 このリソースアクセス ポリシーには、**オンボード**や**回復**を目的としたプロファイルを使用しないでください。
+3. 検証要件を構成し、有効なポリシー セットを確認します。
+4. 完了した確認、アクセスの判定、および該当するリスクの成果について、個別の成功基準を定義します。
+5. スコープを拡張する前に、承認済みのパイロット ユーザーでサポートされている修復フローをテストします。
+
+**リスク修復の要求**は、個別のアダプティブ コントロールであることに変わりはありません。 それを選択しても、本人確認が自動的に不要になるわけではありません。 そのセッションの失効、パスワード変更、または再認証の動作を本人確認ポリシーにコピーしないでください。
+
+製品によって提供される修復ガイダンスについては、[Identity Protection ポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies)と[リスク ポリシーの構成](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies)に関するページを参照してください。
+
+### 本人確認と資格情報の発行をテストする
+
+レポート専用モードでは、ポリシーを適用したり、ID 検証をトリガーしたりすることなく、適用できるポリシーを評価します。 パイロット範囲を使用して、個別に承認された適用テストを実施します。
+
+1. 対象となる資格情報を既に持っているユーザーと、持っていないユーザーをテストします。
+2. 資格情報のプレゼンテーションと検証を完了し、保護されたリソースのアクセスの決定を確認します。
+3. サポートされている場合は、チャレンジ上で **[確認済み ID の取得]** を使用して、結果として生じた資格情報のインライン発行とプレゼンテーションをテストします。
+4. キャンセル、タイムアウト、プロバイダーの失敗、資格情報の不足、再試行をテストします。 これらの結果が、満たされていない要件によって保護されたアクセス権を付与していないことを確認します。
+5. ユーザーが元のアクセス試行に戻る方法、または最初からやり直す方法を確認します。 発行によって自動リターンまたはアクセスが保証されると想定しないでください。
+6. ポリシーの結果と検証の証拠を個別に確認します。 リスクベースのポリシーの場合は、関連するリスク レコードも調べます。
+
+#### インライン発行を個別に検証する
+
+プレゼンテーションでは、ユーザーが保持している資格情報が使用されます。発行により、ユーザーに資格情報が付与されます。 発行の成功だけでは、元の検証チャレンジは満たされません。
+
+- **テナントによって発行されたカスタム検証済み ID:** チャレンジは、テナントが構成した発行サイトにリダイレクトされます。
+- **サード パーティの ID 検証:** このチャレンジでは、オンボードと復旧によっても使用されるインライン統合パターンが使用されます。
+- **検証済み従業員:** インライン発行は延期されます。 従業員 ID プレゼンテーションの適格性によって、インライン発行またはリスク修復のサポートが確立されることはありません。
+
+条件付きアクセスのステップアップでは、発行サーフェイスとしてマイ アカウントではなくインライン発行が使用されます。 マイ アカウントのセルフサービス発行は別のタスクです。 発行ループを回避するために、広範なMy Accountまたは依存関係の除外を追加しないでください。
+
+#### オンボーディングと回復の強制をテストする
+
+本人確認済みのオンボードとアカウント回復には、条件付きアクセス ポリシーの要件とは別に、常に本人確認が必要です。 レポート専用ポリシーでは、その確認はトリガーされません。オンボードまたはアカウント体験によって行われます。
+
+[レポート専用モード](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-report-only) では、ユーザー アクション スコープ内のポリシーが評価から除外されます。 お使いの環境でサポートが確認されない限り、これを、このアクションを検証する手段として当てにしないでください。
+
+1. サポートされている場合は、レポート専用モードで通常のリソース ポリシーの影響を評価します。
+2. レポート専用がサポートされていない場合は、承認済みの分離適用パイロットをアクション ポリシーに使用します。 結果が欠落している場合は、試験に合格したことにはなりません。
+3. 通常のアクセスに必要な資格情報を確立していないユーザーでオンボードをテストします。
+4. 既存の資格情報を使用できないユーザーで回復をテストします。 関連のないリソース要件でエントリが妨げられないことを確認します。
+5. Android Management API (AM API) を使用して登録された Android ユーザーの場合は、パスキーのセットアップを必要とするのではなく、TAP 発行でオンボードと回復が完了していることを確認します。 デバイス コンプライアンス要件を持つ Enterprise Mobility Management API (EMM API) ステップアップ パイロットの場合は、Authenticator とサポートされているブラウザーが仕事用プロファイルで使用できるかどうかを確認します。
+6. 失敗した検証、キャンセル、再試行をテストしてから、各成功体験の後にアプリケーション アクセスをテストします。
+7. 通常のリソース ポリシーと緊急アクセスが有効であることを確認します。
+
+[回復セットアップ ガイド](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable)を確認し、パイロットのデバイスと登録のサポートを検証します。独自の要件を確認せずに、復旧プラットフォームの動作をオンボードに適用しないでください。
+
+### 証拠を確認し、エラーを解決する
+
+ポリシーの結果、検証レコード、およびジャーニーのステージを使用して、調査を絞り込みます。 プレビュー中は、資格情報プロバンスはパスキー資格情報に対してのみ記録されます。プロバンス レポートでは、資格情報プロバンス ポリシーの適用は行われません。
+
+| 現象 | 次のチェック |
+| --- | --- |
+| 確認を利用できません。 | ポリシーのスコープ、プロファイルの適格性と割り当て、およびポリシーがレポート専用モードであるかどうかを確認します。 |
+| `AADSTS10020005: No valid VidProfile data found for the tenant.` でサインインが失敗する | 有効な ID 検証プロファイルがオンボード、復旧、またはステップアップのためにユーザーが使用できるかどうかを確認します。 [使用できない ID 検証プロファイルのトラブルシューティングを](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#troubleshoot-an-unavailable-identity-verification-profile)参照してください。 |
+| ID 検証のステップアップは、既定のクライアント アプリの選択で失敗します。 | **条件**&gt;**クライアント アプリ** で、**ブラウザー** と **モバイル アプリとデスクトップ クライアント** のみを選択します。 このステップアップ フローでは、従来のクライアントの種類はサポートされていません。 |
+| 仕事用プロファイルを使用する Android デバイスでは、ID 検証のステップアップを完了できません。 | Android 仕事用プロファイルの互換性を確認します。 プレビュー期間中、Android Management API (AM API) の登録では、ステップアップポリシーとマネージドデバイスポリシーの組み合わせはサポートされていません。 Enterprise Mobility Management API (EMM API) 登録の場合は、Authenticator とサポートされているブラウザーの両方が仕事用プロファイルにデプロイされていることを確認します。 |
+| 発行処理は別のチャレンジに戻るか、もう一度認証を要求します。 | 承認された発行者とリターン パスのコントラクトを確認します。 これによって確認エラーが証明されると想定しないでください。 |
+| 検証は完了しますが、アクセスに失敗します。 | その他の適用可能なポリシーと検証結果を個別に確認します。 |
+| オンボードまたは復旧を開始できません。 | **すべてのソース**のポリシーがブートストラップの妨げになっているかどうかを確認し、オンボードと回復のグローバルな除外を確認します。 除外が有効になっている場合、ユーザー アクションを対象とするポリシーは引き続き適用されます。 すべてのリソース保護を一括削除しないでください。 |
+| 回復は完了しますが、想定される要件は適用されません。 | 制御の 制限 事項と該当するすべてのポリシーを確認します。 完了したことは、構成済みのすべての要件が適用されたことの証明にはなりません。 |
+| レポートのみにはアクションの結果がありません。 | 評価スコープを確認します。 結果が存在しないことは、適用が成功した証拠にはなりません。 |
+| 検証は成功しますが、リスクは残ります。 | [リスク調査](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk)を続行します。 パイロットを合格させるためだけに、リスクを無視しないでください。 |
+| ユーザーは本人確認を完了できません。 | 承認済みのサポート パスを使用します。サポート チケットで生の ID ドキュメントや生体認証資料を収集しないでください。 |
+
+[\[条件付きアクセスの分析情報とレポート\]](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-insights-reporting)、[サインイン ログの詳細](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-in-log-activity-details)、製品側が所有する証拠ガイダンスの[監査アクティビティ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities)を確認します。 アカウント検証の証拠を確認するには[認証方法アクティビティ](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-methods-activity)を使用し、資格情報レベルの証拠を確認するには[パスキー (FIDO2)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)を使用します。
+
+ジャーニー イベントとそのシナリオ マーカーについては、[Verified ID 監査アクティビティ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities#verified-id)を参照してください。 `Verified ID verification completed` イベントでは、条件付きアクセス許可またはリスク修復は確立されません。 サインイン レコードとリスク レコードを個別に確認します。
+
+### パイロットをロールアウトまたは復元する
+
+サポートされているターゲット設定、検証と発行の結果、該当する場合の修復結果、リソース保護、障害処理、緊急アクセステストが成功した後にのみ展開します。 除外は常に範囲を設定し、文書化し、承認します。
+
+テストが失敗した場合は、記録されたポリシー構成を復元し、拡張を停止します。 承認された緊急アクセスを保持しながら、テスト後にパイロットのみの割り当てまたは除外を削除します。 復旧の回避策として、関連のない運用ポリシーを弱めないでください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/conditional-access/policy-risk-based-insider-block"} -->
 ## インサイダー リスクの高いユーザーのアクセスをブロックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-risk-based-insider-block
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Purviewのアダプティブ保護からのシグナルを使用して条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -8200,8 +8483,6 @@ Warnung
 ## サインイン リスク ベースの多要素認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-risk-based-sign-in
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
 - Summary: Microsoft Entra ID 保護 を使用してサインインリスクに対処する条件付きアクセス ポリシーを実装して、組織を保護します。
 
 ### 概要
@@ -8280,8 +8561,6 @@ Warnung
 ## 危険なユーザーに修復を要求する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-risk-based-user
-- Service: entra-id / conditional-access
-- Article date: 2026-10-06
 - Summary: Microsoft Entra ID 保護 ユーザー リスクを使用して条件付きアクセス ポリシーを作成します。
 
 ### 概要
@@ -8345,8 +8624,6 @@ ID 検証は、リスクの修復のための別の手段となります。 ポ�
 ## 条件付きアクセスを使用してMicrosoft Teamsデバイスのデバイス コード フローを制限する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-teams-devices-device-code-flow
-- Service: entra-id / conditional-access
-- Article date: 2026-05-27
 - Summary: 条件付きアクセスを使用して、既定でデバイス コード フローをブロックし、Microsoft Teamsデバイス リソース アカウントに永続的なアカウント ベースの例外を付与します。
 
 デバイス コード フローを使用すると、ユーザーはブラウザーや豊富な入力エクスペリエンスを持たないデバイスにサインインできます。 一部のMicrosoft Teamsデバイスは、初回登録、再プロビジョニング、および一部の再認証シナリオでデバイス コード フローを使用します。
@@ -8522,428 +8799,4 @@ Teams デバイスが予期せずブロックされた場合:
 | **元の転送方法**がデバイス コード フローであるサインインを監視します。 | プロトコル追跡セッションを調査する場合は、 **認証** プロトコルのみに依存します。 |
 | より安全な認証方法が利用できる場合は、Teams 以外の依存関係をデバイス コード フローから移動します。 | Teams 以外のアカウントを Teams デバイス例外グループに追加します。 |
 | 特権ユーザー、緊急アクセス アカウント、未知のアプリ、または予期しない場所によって使用される予期しないデバイス コード フローに関するアラート。 | 承認された例外は、定期的なレビューなしで安全なままであると想定します。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/conditional-access/reference-office-365-application-contents"} -->
-## 条件付きアクセスでのアプリのOffice 365リファレンス - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/reference-office-365-application-contents
-- Service: entra-id / conditional-access
-- Article date: 2026-06-05
-- Summary: Microsoft Entra 条件付きアクセス のOffice 365 アプリに含まれるすべてのサービスとは
-
-Microsoft 365では、Exchange、SharePoint、Microsoft Teamsなどのクラウドベースの生産性とコラボレーション サービスが提供されます。 条件付きアクセスでは、アプリケーションのMicrosoft 365 スイートが **Office 365** の下に表示されます。 これらのクラウド サービスは深く統合されているため、Microsoft Teamsのような一部のアプリは、SharePointやExchangeなどの他のアプリに依存します。
-
-Office 365 アプリのグループ化により、これらのサービスを一度にすべて対象にできます。 個々のクラウド アプリをターゲットにするのではなく、Office 365グループ化を使用して、[サービスの依存関係](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/service-dependencies)に関する問題を回避します。 このグループをターゲットにすると、一貫性のないポリシーと依存関係から発生する可能性のある問題を回避できます。 たとえば、Exchange Onlineはメール、予定表、連絡先情報などの従来のExchange Online データに関連付けられていますが、関連するメタデータは検索などのさまざまなリソースを通じて公開される可能性があります。 Office 365 アプリにポリシーを割り当てると、関連するすべてのメタデータが意図したとおりに保護されます。
-
-このアプリグループを使用するタイミングの詳細については、「[Office 365](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365)を参照してください。
-
-### この一覧について
-
-次の一覧には、条件付きアクセスのOffice 365 アプリに含まれるすべてのサービスとアプリケーションが含まれています。 この一覧は、サービスを追加または削除Microsoft変更される可能性があります。 テナント内のアプリケーションの現在の一覧を表示するには、Microsoft Entra 管理センターProtectionconditional AccessPolicies ターゲット リソース構成で Office 365 クラウド アプリを選択します。
-
-注
-
-この一覧には、ユーザー向けのアプリケーションとバックエンド サービスの両方が含まれます。 一部のエントリは、エンド ユーザーに直接表示されない内部サービス名である可能性があります。
-
-### 含まれるアプリケーション
-
-- AI Hub Services
-- App Studio for Microsoft Teams
-- 拡張ループ
-- 呼び出しレコーダー
-- コネクタ
-- Copilot データ プラットフォーム
-- データセキュリティ調査
-- デバイス管理 サービス
-- EDU の割り当て
-- エンリッチメントSvc
-- エンタープライズ Copilot プラットフォーム
-- Groups サービス
-- IC3 ゲートウェイ
-- IC3 ゲートウェイ (Cae 以外)
-- インサイトサービス
-- INT 拡張ループ 1P
-- 従来のスマート作成
-- ループ
-- ループ Web アプリケーション
-- ループ Web サービス
-- M365 管理サービス
-- M365 Auditing Public Protected Web API アプリ
-- M365チャットクライアント
-- make.gov.powerapps.us
-- make.powerapps.com
-- メディア分析と変換サービス
-- メッセージの取り消し
-- メッセージング非同期メディア
-- メッセージング非同期メディア製品
-- eSignature のMicrosoft 365
-- Microsoft 365電子署名 PPE
-- Microsoft 365 Reporting Service
-- Microsoft Discovery Service
-- Microsoft Exchange Online 保護
-- Microsoft Flow ポータル
-- Microsoft Flow ポータル GCC
-- Microsoft Forms
-- Microsoft Forms Web
-- Microsoft Information Protection API
-- Microsoft Office
-- Microsoft Office 365 ポータル
-- Microsoft People Cards サービス
-- マイクロソフトプランナー
-- Microsoft Planner クライアント
-- Microsoft Office SharePoint Online - SharePoint ホーム
-- Microsoft Stream ポータル
-- Microsoft Stream サービス
-- Microsoft Teams
-- Microsoft Teams - T4L Web クライアント
-- Microsoft Teams - Teams とチャネル サービス
-- Microsoft Teams Analytics
-- Microsoft Teams チャット アグリゲーター
-- Microsoft Teams Graph サービス
-- mailhook のMicrosoft Teams
-- Microsoft Teamsリテール サービス
-- Microsoft Teams サービス
-- Microsoft Teams ターゲット アプリケーション
-- Microsoft Teams UIS
-- Microsoft Teams Web クライアント
-- Microsoft To-Do Web アプリ
-- Microsoft Todo Web アプリ
-- Microsoft 仮想イベント ポータル
-- 仮想イベント サービスのMicrosoft
-- Microsoft Visio データ ビジュアライザー
-- Microsoft Whiteboard サービス
-- MSAI 基板会議インテリジェンス
-- 自然言語エディター
-- O365 診断サービス
-- O365 スイート UX
-- O365 スイート UX パスファインダー
-- OCPS チェックイン サービス
-- オフィス365
-- Office 365 Exchange マイクロサービス
-- Office 365 Exchange Online
-- Office 365 Search Service
-- オンラインOffice 365 SharePoint
-- Office Collab アクション
-- オフィス デルブ
-- オフィスハイブ
-- オフィスハイブフェアファックス
-- Office MRO デバイス マネージャー サービス
-- Office Notification Service
-- Office オンライン アドイン SSO
-- Office オンライン拡張ループ SSO
-- Office オンライン コア SSO
-- Office オンライン Loki SSO
-- Office Online Maker SSO
-- Office オンライン プリント SSO
-- Office オンライン検索 SSO
-- Office オンライン サービス
-- Office オンライン音声 SSO
-- Office スクリプト サービス
-- Office スクリプト サービス - INT
-- Office スクリプト サービス - ローカル
-- Office Scripts Service - テスト
-- オフィスシュレッダーサービス
-- Office.com
-- Office365シェルDoD WCSS-Client
-- Office365 シェル WCSS-Client
-- OfficeClientService (オフィス クライアント サービス)
-- オフィスホーム
-- オフィスPowerPointSGS
-- オフィスサービスマネージャー
-- オリンポス
-- OMEX外部
-- One Outlook Web
-- OneDrive
-- OneDrive 同期エンジン
-- OneNote
-- OneOutlook
-- ブラウザー拡張機能のOutlook
-- ExchangeのOutlook サービス
-- PowerApps サービス
-- Project for the Web
-- プロジェクトワークマネジメント
-- ProjectWorkManagement\_AdminTools
-- ProjectWorkManagement\_USGov
-- 保護センター
-- 返信 -At-Mention
-- SharePoint Notification Services
-- SharePoint Notification Services Fairfax
-- SharePoint オンライン Web クライアントの機能拡張
-- 分離された SharePoint Online Web クライアントの拡張機能
-- Skypeと Teams テナント管理 API
-- Skype for Business
-- Skype for Business Online
-- Skype プレゼンス サービス
-- 揺れる
-- 対象のメッセージング サービス
-- Teams CMD サービス アーティファクト
-- Teams デバイス管理 Services
-- Teams トランシーバー サービス
-- Teams トランシーバー サービス - GCC
-- Viva Engage
-
-### テナントでアプリケーション ID を検索する
-
-これらのアプリのアプリケーション ID (クライアント ID とも呼ばれます) はシークレットではありません。 これらはパブリック識別子であるため、独自のテナント内のMicrosoft アプリを検索できます。 次のメソッドは、テナント内のMicrosoft サービス プリンシパルの名前と ID を示しています。
-
-#### 管理センター Microsoftアプリケーションを参照する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**Enterprise アプリケーションに移動します**。
-3. **[アプリケーションの種類**] フィルターを **[アプリケーション] Microsoft設定します**。
-4. **[アプリケーション ID**] 列を追加して、各アプリの ID を表示名の横に表示します。
-
-#### サインイン ログでアプリケーション ID を検索する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**監視と正常性**&gt;**サインイン ログに移動します**。
-2. **アプリケーション**と**アプリケーション ID** の列を確認して、アプリ名とその ID を一致させます。
-3. サインインを選択すると、アプリケーション ID を含む詳細が表示されます。
-
-#### Microsoft Graph PowerShell を使用してアプリケーションMicrosoft一覧表示する
-
-Microsoftファースト パーティのサービス プリンシパルは、Microsoft Services テナント `f8cdef31-a31e-4b4a-93e4-5f571e91255a`によって所有されます。 このテナント ID をフィルター処理して、テナント内のMicrosoft アプリを一覧表示します。
-
-```powershell
-Connect-MgGraph -Scopes "Application.Read.All"
-
-# List Microsoft applications in your tenant by display name and application ID.
-Get-MgServicePrincipal -All |
-    Where-Object { $_.AppOwnerOrganizationId -eq 'f8cdef31-a31e-4b4a-93e4-5f571e91255a' } |
-    Select-Object DisplayName, AppId |
-    Sort-Object DisplayName
-```
-
-サインイン ログで見つけた 1 つのアプリケーション ID を解決するには、その ID でフィルター処理します。
-
-```powershell
-Get-MgServicePrincipal -Filter "appId eq '<application-id>'" |
-    Select-Object DisplayName, AppId
-```
-
-注
-
-これらのメソッドは、テナントに存在するMicrosoftサービス プリンシパルを返します。 このセットは、Office 365アプリ スイートを近似しますが、完全には一致しない可能性があります。 この記事の一覧には、スイートを構成するアプリが反映されています。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/conditional-access/resilience-defaults"} -->
-## Microsoft Entra の条件付きアクセスに関するレジリエンスのデフォルト設定 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/resilience-defaults
-- Service: entra-id / conditional-access
-- Article date: 2026-03-24
-- Summary: Microsoft Entra で回復性の既定値を構成して、停止中にセキュリティで保護されたアクセスを確保しながら、リアルタイムのポリシー評価のニーズを分散する方法について説明します。
-
-### 概要
-
-プライマリ認証サービスが使用できない場合、Microsoft Entra Backup 認証サービスは、既存のセッションのアプリケーションにアクセス トークンを自動的に発行します。 この機能により、Microsoft Entra の回復性が大幅に向上します。既存のセッションの再認証では、Microsoft Entra ID に対する認証が 90% を超えるためです。 ゲスト ユーザーによる新しいセッションや認証は、Backup Authentication Service ではサポートされません。
-
-条件付きアクセスによって保護されている認証の場合、アクセス トークンが発行される前に、ポリシーが再評価されて以下のことが決定されます。
-
-1. 適用される条件付きアクセス ポリシー
-2. 適用されるポリシーの場合、必要なコントロールは満たされていますか?
-
-停止中、Backup 認証サービスでは、条件付きアクセス ポリシーが適用されるかどうかを判断するために、すべての条件をリアルタイムで評価することはできません。 条件付きアクセスの回復性の既定値は、管理者が次のいずれかを決定できる新しいセッション制御です。
-
-- ポリシーの条件をリアルタイムで評価できない場合には常に、停止中に認証をブロックするかどうか。
-- ユーザーのセッションの開始時に収集されたデータを使用してポリシーを評価できるようにするかどうか。
-
-重要
-
-回復性の既定値は、すべての新規および既存のポリシーに対して自動的に有効になります。 Microsoft では、障害の影響を軽減するために、回復性の既定値を有効にしておくことをお勧めします。 管理者は、個々の条件付きアクセス ポリシーの回復性の既定値を無効にすることができます。
-
-### しくみ
-
-停止中、バックアップ認証サービスは、特定のセッションのアクセス トークンを再発行します。
-
-| Session description (セッションの説明) | アクセスが許可されます |
-| --- | --- |
-| 新しいセッション | いいえ |
-| 既存のセッション – 条件付きアクセス ポリシーが構成されていない | はい |
-| 既存のセッション – 条件付きアクセス ポリシーが構成されており、MFA などの必要な制御が既に満たされた | はい |
-| 既存のセッション – 条件付きアクセス ポリシーが構成されており、MFA などの必要な制御がまだ満たされていない | レジリエンスのデフォルト設定によって決定されます |
-
-Microsoft Entra の停止中に既存のセッションが期限切れになると、新しいアクセス トークンの要求がバックアップ認証サービスにルーティングされ、すべての条件付きアクセス ポリシーが再評価されます。 条件付きアクセス ポリシーがない場合、または MFA などの必要なすべての制御がセッションの開始時に満たされた場合、Backup Authentication Service は新しいアクセス トークンを発行してセッションを拡張します。
-
-ポリシーの必要な制御がまだ満たされていない場合は、アクセスを許可するか拒否するかを判断するため、ポリシーが再評価されます。 停止中にすべての条件をリアルタイムで再評価できるわけではありません。 これらの条件には次のようなものがあります。
-
-- グループのメンバーシップ
-- ロールのメンバーシップ
-- サインイン リスク
-- ユーザー リスク
-- 国/リージョンの場所 (新しい IP または GPS 座標の解決)
-- 認証強度
-
-アクティブな場合、バックアップ認証サービスでは、 [認証の強度](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths)に必要な認証方法は評価されません。 停止前にフィッシング非対応の認証方法を使用した場合、停止中は、フィッシングに強い認証強度を持つ条件付きアクセス ポリシーによって保護されたリソースにアクセスする場合であっても、多要素認証を求められません。
-
-### レジリエンスの既定値が有効
-
-回復性の既定値が有効になっている場合、Backup Authentication Service はセッションの開始時に収集されたデータを使用して、ポリシーがリアルタイム データなしで適用されるかどうかを評価します。 既定では、すべてのポリシーに対して回復性の既定値が有効になっています。 停止中に機密性の高いアプリケーションにアクセスするためにリアルタイム ポリシー評価が必要な場合は、個々のポリシーの設定を無効にすることができます。
-
-**例**: 回復性の既定値が有効になっているポリシーでは、Microsoft 管理ポータルにアクセスする [特権ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) が割り当てられているすべてのユーザーが MFA を実行する必要があります。 障害が発生する前に、管理者ロールのないユーザーが Azure portal にアクセスした場合、ポリシーは適用されず、ユーザーは MFA プロンプトなしでアクセスできます。 停止中、バックアップ認証サービスはポリシーを再評価して、ユーザーに MFA プロンプトが必要かどうかを判断します。 **Backup Authentication Service はロール メンバーシップをリアルタイムで評価できないため、ユーザーのセッションの開始時に収集されたデータを使用して、ポリシーがまだ適用されないと判断します。 その結果、ユーザーには MFA の入力を求められることなくアクセス権が付与されます。**
-
-### レジリエンスの既定値が無効
-
-回復性の既定値が無効になっている場合、バックアップ認証サービスは、セッションの開始時に収集されたデータを使用して条件を評価しません。 停止中に、ポリシー条件をリアルタイムで評価できない場合、アクセスは拒否されます。
-
-**例**: 回復性の既定値が無効になっているポリシーでは、MICROSOFT 管理ポータルにアクセスする [特権ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) が割り当てられているすべてのユーザーが MFA を完了する必要があります。 停止前に、管理者ロールが割り当てられていないユーザーが Azure portal にアクセスした場合、ポリシーは適用されず、MFA を求められることなくアクセス権がユーザーに付与されます。 停止中は、Backup Authentication Service によってポリシーが再評価され、ユーザーに MFA を求めるかどうか判断されます。 **Backup Authentication Service はロール メンバーシップをリアルタイムで評価できないため、ユーザーが Azure portal にアクセスするのをブロックします。**
-
-警告
-
-グループまたはロールに適用されるポリシーの回復性の既定値を無効にすると、テナント内のすべてのユーザーの回復性が低下します。 停止中にグループとロールのメンバーシップをリアルタイムで評価できないため、ポリシーの割り当てでグループまたはロールに属していないユーザーであっても、ポリシーのスコープ内でアプリケーションへのアクセスが拒否されます。 ポリシーのスコープ内にないすべてのユーザーの回復性を低下させないようにするには、グループまたはロールではなく、個々のユーザーにポリシーを適用します。
-
-### 回復力の既定値テスト
-
-バックアップ認証サービスを使用してドライ ランを実行したり、回復性の既定値が有効または無効になっているポリシーの結果をシミュレートしたりすることはできません。 Microsoft Entra は、バックアップ認証サービスを使用して毎月のテストを実行します。 これらのテストの範囲は異なります。 毎月すべてのテナントをテストするわけではありません。 テナント内のバックアップ認証サービスを介してトークンが発行されたかどうかを確認するには、サインイン ログを使用できます。 **Entra ID**&gt;**Monitoring & health**&gt;**Sign-in Logs** で、フィルター "Token issuer type == Microsoft Entra Backup Auth" を追加して、Microsoft Entra Backup Authentication Service によって処理されたログを表示します。
-
-### 回復力の既定値の設定
-
-Microsoft Entra 管理センター、Microsoft Graph API、または PowerShell を使用して、条件付きアクセスの回復性の既定値を設定します。
-
-#### Microsoft Entra 管理センター
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)としてサインインします。
-2. **Entra ID**&gt;**Conditional Access**&gt;**Policies** に移動します。
-3. 新しいポリシーを作成するか、既存のポリシーを選択します。
-4. セッション制御の設定を開きます。
-5. [ **回復性の既定値を無効にする** ] を選択して、このポリシーの設定を無効にします。 ポリシーのスコープ内のサインインは、Microsoft Entra の停止中にブロックされます。
-6. ポリシーへの変更を保存します。
-
-#### Microsoft Graph API
-
-MS Graph API と [Microsoft Graph Explorer](https://learn.microsoft.com/ja-jp/graph/graph-explorer/graph-explorer-overview) を使用して、条件付きアクセス ポリシーの回復性の既定値を管理します。
-
-要求 URL の例:
-
-```http
-PATCH https://graph.microsoft.com/beta/identity/conditionalAccess/policies/policyId
-```
-
-要求本文の例:
-
-```json
-
-{
-"sessionControls": {
-"disableResilienceDefaults": true
-}
-}
-```
-
-#### PowerShell
-
-Microsoft.Graph.Authentication モジュールをインストールした後、Microsoft PowerShell を使用してこのパッチ操作をデプロイします。 管理者特権の PowerShell プロンプトを開いて実行して、このモジュールをインストールします。
-
-```powershell
-Install-Module Microsoft.Graph.Authentication
-```
-
-Microsoft Graph に接続し、必要なスコープを要求します。
-
-```powershell
-Connect-MgGraph -Scopes Policy.Read.All,Policy.ReadWrite.ConditionalAccess,Application.Read.All -TenantId <TenantID>
-```
-
-メッセージが表示されたらサインインします。
-
-PATCH 要求の JSON 本文を作成します。
-
-```powershell
-$patchBody = '{"sessionControls": {"disableResilienceDefaults": true}}'
-```
-
-パッチ操作を実行します。
-
-```powershell
-Invoke-MgGraphRequest -Method PATCH -Uri https://graph.microsoft.com/beta/identity/conditionalAccess/policies/<PolicyID> -Body $patchBody
-```
-
-### 推奨事項
-
-Microsoft は、障害復旧の既定設定を有効にすることをお勧めします。 直接的なセキュリティ上の問題はありませんが、停止中にバックアップ認証サービスが条件付きアクセス ポリシーをリアルタイムではなく、セッション開始時に収集されたデータを使用して評価するかどうかを検討する必要があります。
-
-セッションが開始した後で、ユーザーのロールまたはグループのメンバーシップが変更された可能性があります。 [継続的アクセス評価 (CAE) では](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-continuous-access-evaluation)、アクセス トークンは 24 時間有効なままですが、即時失効イベントの対象となります。 Backup Authentication Service は同じ失効イベント CAE に参加しています。 CAE の一部としてユーザーのトークンが取り消された場合、ユーザーは停止中にサインインできません。 回復性の既定値が有効になっている場合、停止中に有効期限が切れるセッションが拡張されます。 ポリシーがセッション コントロールを使用してサインイン頻度を適用するように構成されている場合でも、セッションは拡張されます。 たとえば、復元の既定値群が有効になっているポリシーでは、ユーザーは SharePoint サイトにアクセスするために 1 時間ごとに再認証が必要になる場合があります。 停止中は、Microsoft Entra ID を使用してユーザーを再認証できない場合でも、ユーザーのセッションが拡張されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/conditional-access/service-dependencies"} -->
-## 条件付きアクセスのサービスの依存関係 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/service-dependencies
-- Service: entra-id / conditional-access
-- Article date: 2026-05-12
-- Summary: Microsoft Entra 条件付きアクセスのサービス依存関係と、それらがポリシーの適用にどのように影響するかについて説明します。
-
-### 概要
-
-条件付きアクセス ポリシーでは、Web サイトとサービスを使用するための要件を指定します。 たとえば、要件には、多要素認証 (MFA) または [マネージド デバイス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)の要求が含まれる場合があります。
-
-サイトまたはサービスを直接使用すると、通常、関連するポリシーがユーザーに与える影響を簡単に確認できます。 たとえば、SharePoint Online の多要素認証 (MFA) を必要とするポリシーを設定した場合、SharePoint Web ポータルへのサインインごとに MFA が必要になります。 ただし、一部のクラウド アプリは他のクラウド アプリに依存しているため、ポリシーの影響を把握するのが難しい場合があります。 たとえば、Microsoft Teamsでは SharePoint Online のリソースを使用できます。 そのため、このシナリオでMicrosoft Teamsを使用すると、SharePoint MFA ポリシーも適用されます。
-
-ヒント
-
-[Office 365](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365) アプリを使用して、すべての Office アプリを対象とし、Office スタック内のサービスの依存関係に関する問題を回避します。
-
-### ポリシーの適用
-
-サービス依存関係を構成している場合は、事前バインディングまたは遅延バインディングを使用してポリシーを適用できます。
-
-- **早期バインド ポリシーの適用** とは、呼び出し元アプリを使用する前に、ユーザーが依存サービス ポリシーを満たす必要があるということです。 たとえば、ユーザーは、Microsoft Teamsにサインインする前に SharePoint ポリシーを満たす必要があります。
-- **遅延バインディング ポリシー適用** は、ユーザーが呼び出し元アプリにサインインした後に行われます。 呼び出し元アプリがダウンストリーム サービスのトークンを要求するまで、適用は延期されます。 たとえば、Microsoft Teams は Planner にアクセスし、Office.com は SharePoint にアクセスします。
-
-次の図は、Microsoft Teamsサービスの依存関係を示しています。 実線矢印は事前バインディング適用を示し、Planner を指す破線矢印は遅延バインディング適用を示します。
-
-[Image: Microsoft Teams サービスの依存関係を示す図。]
-
-可能な限り、関連するアプリとサービス間で一般的なポリシーを設定します。 一貫したセキュリティ体制により、最適なユーザー エクスペリエンスが得られます。 たとえば、Exchange Online、SharePoint Online、Microsoft Teams全体で共通のポリシーを設定すると、ダウンストリーム サービスに適用されるさまざまなポリシーから得られるプロンプトが減ります。
-
-Microsoft 365 アプリの共通ポリシーを設定するには、個々のアプリケーションを対象とするのではなく [、Office 365 アプリ](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#office-365) を使用します。
-
-次の表に、クライアント アプリが満たす必要があるその他のサービスの依存関係を示します。 この一覧はすべてを網羅したものではありません。
-
-| クライアント アプリ | ダウン ストリーム サービス | 適用 |
-| --- | --- | --- |
-| Azure Data Lake | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
-| Azure portal | Exchange | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-|  | Microsoft 365 Reporting Service | 事前バインディング |
-|  | Windows 365 | 事前バインディング |
-| Microsoft Classroom | Exchange | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-| Microsoft Intune ポータル拡張機能 | Microsoft Intune | 事前バインディング |
-|  | Windows 365 | 事前バインディング |
-| Microsoft Teams | Exchange | 事前バインディング |
-|  | MS プランナー | 遅延バインディング |
-|  | Microsoft Stream | 遅延バインディング |
-|  | SharePoint | 事前バインディング |
-|  | Microsoft Whiteboard | 遅延バインディング |
-| Microsoft 365 ポータル | Exchange | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-|  | Microsoft Teams サービス | 事前バインディング |
-|  | Microsoft 365 Reporting Service | 事前バインディング |
-|  | Windows 365 | 事前バインディング |
-| Outlook Groups | Exchange | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-| Power Apps | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
-|  | Windows Azure Active Directory | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-|  | Exchange | 事前バインディング |
-| Power Automate | Power Apps | 事前バインディング |
-| プロジェクト | Dynamics CRM | 事前バインディング |
-| Visual Studio | Windows Azure Service Management API (ポータルと API) | 事前バインディング |
-| Microsoft Forms | Exchange | 事前バインディング |
-|  | SharePoint | 事前バインディング |
-| Microsoft To Do タスク管理 | Exchange | 事前バインディング |
-| SharePoint | SharePoint Online Web クライアントの拡張機能 | 事前バインディング |
-|  | 分離された SharePoint Online Web クライアントの拡張機能 | 事前バインディング |
-|  | SharePoint クライアント拡張機能 Web アプリケーション プリンシパル (存在する場合) | 事前バインディング |
-
-### サービスの依存関係のトラブルシューティング
-
-Microsoft Entra サインイン ログは、環境内で条件付きアクセス ポリシーが適用される理由と方法をトラブルシューティングするときに役立つ情報ソースです。 サインイン ログには、アプリケーション、リソース、対象ユーザーなどの役に立つ情報が含まれます。 条件付きアクセスに関連する予期しないサインイン結果のトラブルシューティングの詳細については、「[条件付きアクセスでのサインインに関する問題のトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/troubleshoot-conditional-access#service-dependencies)」の記事を参照してください。
 <!-- /MSL-PAGE -->

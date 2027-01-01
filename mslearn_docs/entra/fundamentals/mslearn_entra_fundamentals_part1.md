@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 基礎・アーキテクチャ・標準・その他 (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 66
+Pages in this file: 67
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 66
 ## Microsoft Entra のドキュメント
 
 - Source: https://learn.microsoft.com/ja-jp/entra
-- Service: entra
-- Article date: 2025-11-10
 - Summary: マルチクラウド向けの ID およびネットワーク アクセス ソリューション「Microsoft Entra」ファミリーについて説明します。 多面的なデジタル ランドスケープ全体にわたる安全なアクセス ニーズの解決、任意のユーザーのアプリまたはリソースへのアクセスの保護、すべての ID とすべてのアクセス要求の検証とセキュリティ保護、アクセス許可の検出とアクセスの管理、インテリジェントなリアルタイム アクセス制御によるユーザー エクスペリエンスの簡素化に役立つコンテンツを見つけます。
 
 マルチクラウド向けの ID およびネットワーク アクセス ソリューション「Microsoft Entra」ファミリーについて説明します。
@@ -113,8 +111,6 @@ Security Copilot を使用してセキュリティ体制を強化し、ワーク
 ## Microsoft Entra アーキテクチャのドキュメント - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture
-- Service: entra / architecture
-- Article date: 2023-07-26
 - Summary: Microsoft Entra ID を使用してサービスとリソースへのアクセスを安全に管理する方法について説明します。
 
 Microsoft Entra ID を使用してサービスとリソースへのアクセスを安全に管理する方法について説明します。
@@ -161,8 +157,6 @@ Microsoft Entra ID を使用してサービスとリソースへのアクセス�
 ## Microsoft Entra ID を使って外部アクセスに対するセキュリティ態勢を決定する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/1-secure-access-posture
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: 外部アクセスのガバナンスとコラボレーション ニーズの評価についてシナリオ別に説明します
 
 外部アクセスのガバナンスを検討するときは、組織のセキュリティとコラボレーションのニーズをシナリオ別に評価します。 まずは、エンド ユーザーの日常的なコラボレーションに対する IT チームの制御レベルから始めることができます。 規制が非常に厳しい業界の組織では、IT チームによる管理がより多く必要になる場合があります。 たとえば、防衛関連の請負業者には、外部ユーザー、そのアクセス権、アクセス権の削除 (すべてのアクセス、シナリオベース、またはワークロード) を明確に特定して文書化する要件がある場合があります。 コンサルティング機関は、特定の機能を使用して、エンド ユーザーが共同作業を行う外部ユーザーを特定できるようすることができます。
@@ -236,8 +230,6 @@ IT チームは、エンタイトルメント管理を通じてアクセスに�
 ## ローカル ゲスト アカウントを Microsoft Entra B2B ゲスト アカウントに変換する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/10-secure-local-guest
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: アプリとローカル ゲスト アカウントを識別して、ローカル ゲストを Microsoft Entra B2B ゲスト アカウントに変換する方法、移行などについて説明します。
 
 Microsoft Entra ID (Microsoft Entra B2B) では、外部ユーザーが自分の ID でコラボレーションを行います。 組織はローカル ユーザー名とパスワードを外部ユーザーに発行できますが、この方法はお勧めしません。 Microsoft Entra B2B では、ローカル アカウントの作成に比べて、セキュリティが向上し、コストが削減され、複雑さが軽減されています。 さらに、外部ユーザーが管理するローカル資格情報を組織が発行する場合は、代わりに Microsoft Entra B2B を使用できます。 次のドキュメントのガイダンスを使用して、切り替えを行ってください。
@@ -301,8 +293,6 @@ Important
 ## Microsoft Entra B2B を使用して基幹業務アプリケーションに外部ユーザーをオンボードする - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/11-onboard-external-user
-- Service: entra / architecture
-- Article date: 2024-08-25
 - Summary: Microsoft Entra B2B を使用して基幹業務アプリケーションに外部ユーザーをオンボードする方法を学習する
 
 アプリケーション開発者は、Microsoft Entra B2B を使用して、基幹業務 (LOB) アプリケーションで外部ユーザーをオンボードして共同作業を行うことができます。 多くの Office 365 アプリケーションの **[共有]** ボタンと同様に、アプリケーション開発者は、Microsoft Entra ID と統合されている LOB アプリケーションにワンクリックの招待エクスペリエンスを作成できます。
@@ -459,8 +449,6 @@ LOB アプリケーションで外部ユーザーが更新されるようにす�
 ## 組織内での外部コラボレーションの現在の状態を検出する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/2-secure-access-current-state
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: 監査ログ、レポート、許可リスト、ブロックリストなどを使用して、組織のコラボレーションの現在の状態を確認します。
 
 外部コラボレーションの現在の状態について学習する前に、セキュリティ体制を決定します。 制御の一元化と委任、さらにガバナンス、規制、コンプライアンスの目標を検討します。
@@ -542,8 +530,6 @@ LOB アプリケーションで外部ユーザーが更新されるようにす�
 ## リソースへの外部アクセスのセキュリティ プランを作成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/3-secure-access-plan
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: 組織のリソースへの外部アクセスのセキュリティを計画します。
 
 外部アクセスのセキュリティ プランを作成する前に、セキュリティ プランのためのコンテキストと情報を追加する次の 2 つの記事を確認してください。
@@ -738,8 +724,6 @@ Microsoft 365 E5 に含まれる Microsoft Entra ID P2 には、追加のセキ�
 ## Microsoft Entra ID と Microsoft 365 のグループを使用して外部アクセスをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/4-secure-access-groups
-- Service: entra / architecture
-- Article date: 2023-02-09
 - Summary: ご使用のリソースに外部ユーザーがアクセスする際のセキュリティを強化するために、Microsoft Entra ID と Microsoft 365 グループを活用できます。
 
 グループは、アクセス制御戦略の一部です。 Microsoft Entra セキュリティ グループと Microsoft 365 グループは、リソースへのアクセスをセキュリティで保護するための基盤として利用できます。 次のアクセス制御メカニズムにはグループを使用します。
@@ -911,8 +895,6 @@ Microsoft 365 グループは、Microsoft 365 全体のアクセスを対象と�
 ## Microsoft Entra B2B コラボレーションによる管理コラボレーションへの移行 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/5-secure-access-b2b
-- Service: entra / architecture
-- Article date: 2023-02-22
 - Summary: コントロール、ツール、設定を使用して、Microsoft Entra B2B コラボレーションとのガバナンスコラボレーションに移行します。
 
 コラボレーションについて理解すると、リソースへの外部アクセスをセキュリティで保護できます。 この記事の情報を使用して、外部コラボレーションを Microsoft Entra B2B コラボレーションに移行します。
@@ -1147,8 +1129,6 @@ SharePoint と OneDrive を介して共有すると、エンタイトルメン�
 ## Microsoft Entra のエンタイトルメント管理で外部アクセスを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/6-secure-access-entitlement-managment
-- Service: entra / architecture
-- Article date: 2025-04-29
 - Summary: 外部アクセスの全体的なセキュリティ プランの一部として、Microsoft Entra のエンタイトルメント管理を使用する方法。
 
 エンタイトルメント管理機能を使用して、ID とアクセスのライフサイクルを管理します。 アクセス要求ワークフロー、アクセス割り当て、レビュー、および失効処理を自動化できます。 委任された非管理者は、エンタイトルメント管理を使用して、他の組織の外部ユーザーがアクセスを要求できるアクセス パッケージを作成します。 1 つの複数ステージ承認ワークフローは、要求を評価し、定期的なレビューを使用して時間制限付きアクセスのためにユーザーをプロビジョニングするように構成できます。 エンタイトルメント管理を使用すると、外部アカウントに対してポリシーベースのプロビジョニングとプロビジョニング解除を実施できます。
@@ -1301,8 +1281,6 @@ Microsoft Entra のマイ アクセス ポータルを通じて、アクセス �
 ## 条件付きアクセスを使用して、リソースへの外部アクセスを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/7-secure-access-conditional-access
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: 条件付きアクセス ポリシーを使用して、リソースへの外部アクセスをセキュリティで保護する方法について説明します。
 
 条件付きアクセスでは、シグナルを解釈して、ポリシーを適用し、ユーザーにリソースへのアクセスを許可されているかどうかを判断します。 この記事では、条件付きアクセス ポリシーを外部ユーザーに適用する方法について説明します。 この記事では、条件付きアクセスで使用可能な機能である、エンタイトルメント管理にアクセスできない可能性があることを想定しています。
@@ -1405,8 +1383,6 @@ Microsoft Entra のマイ アクセス ポータルを通じて、アクセス �
 ## 秘密度ラベルを使って Microsoft Entra ID 内のリソースへの外部アクセスを制御する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/8-secure-access-sensitivity-labels
-- Service: entra / architecture
-- Article date: 2023-02-23
 - Summary: 秘密度ラベルを、外部アクセスの全体的なセキュリティ プランの一部として使用します
 
 秘密度ラベルを使用すると、Office 365 アプリケーション内、および Microsoft Teams、Microsoft 365 グループ、SharePoint サイトなどのコンテナー内のコンテンツに対するアクセスを制御するのに役立ちます。 ユーザーのコラボレーションを妨げることなくコンテンツが保護されます。 秘密度ラベルを使用して、データを保護しながら、デバイス、アプリ、サービス間で組織全体のコンテンツを送信します。 秘密度ラベルは、組織がコンプライアンスとセキュリティ ポリシーを満たすのに役立ちます。
@@ -1519,8 +1495,6 @@ SharePoint サイトなどのコンテナーに適用される秘密度ラベル
 ## Microsoft Entra ID を使用して、Microsoft Teams、SharePoint、OneDrive への外部アクセスをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/9-secure-access-teams-sharepoint
-- Service: entra / architecture
-- Article date: 2023-02-28
 - Summary: 外部アクセス セキュリティ プランの一部として Microsoft 365 サービスへのアクセスをセキュリティで保護する
 
 この記事では、Microsoft Teams、OneDrive for Business、および SharePoint を使用して、組織の外部コラボレーションを特定して構成します。 一般的な課題は、エンド ユーザーと外部ユーザーのセキュリティとコラボレーションの容易さのバランスを取することです。 承認されたコラボレーション方法が制限的で厄介であると認識された場合、エンド ユーザーは承認された方法を回避します。 エンド ユーザーは、セキュリティで保護されていないコンテンツを電子メールで送信したり、個人用 Dropbox や OneDrive などの外部プロセスやアプリケーションを設定したりする場合があります。
@@ -1687,8 +1661,6 @@ Microsoft Entra B2B 統合を有効にすると、組織外のユーザーとフ
 ## アーキテクチャの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/architecture
-- Service: entra / architecture
-- Article date: 2026-05-07
 - Summary: サービス設計、スケーラビリティ、可用性、データ整合性など、Microsoft Entra IDのアーキテクチャについて説明します。
 
 Microsoft Entraを使用すると、サービスとリソースへのユーザー アクセスを安全に管理できます。 Microsoft Entraに含まれるのは、ID 管理とネットワーク アクセス機能のファミリです。 Microsoft Entra機能の詳細については、「Microsoft Entraとは
@@ -1800,8 +1772,6 @@ Microsoft Entra IDでは、すべての操作の多要素認証やすべての�
 ## Microsoft Entra アーキテクチャのアイコン - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/architecture-icons
-- Service: entra / architecture
-- Article date: 2023-08-15
 - Summary: アーキテクチャ図、トレーニング資料、またはドキュメントで使用できる Microsoft Entra ID のアイコンの公式コレクションについて説明します。
 
 お客様による新しいソリューションの設計と構築を支援することは、Microsoft Entra の使命の中核をなすものです。 アーキテクチャ図は、設計上の決定や特定のワークロードのコンポーネント間の関係を伝えるのに役立ちます。 この記事では、アーキテクチャ図、トレーニング資料、またはドキュメントで使用できる Microsoft Entra ID のアイコンの公式コレクションに関する情報を提供します。
@@ -1847,8 +1817,6 @@ Microsoft は、これらのアイコンをアーキテクチャ ダイアグラ
 ## Microsoft Entra ID を使用したヘッダーベースの認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-header-based
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用したヘッダーベースの認証の実現に関するアーキテクチャ ガイダンス。
 
 一般に、レガシ アプリケーションではヘッダーベースの認証が使用されます。 このシナリオでは、ユーザー (またはメッセージの発信者) が中間 id ソリューションに対して認証を行います。 中間ソリューションでは、ユーザーが認証され、必要なハイパーテキスト転送プロトコル (HTTP) ヘッダーが宛先 Web サービスに伝達されます。 Microsoft Entra ID では、このパターンがアプリケーション プロキシ サービスを使用してサポートされ、他のネットワーク コントローラー ソリューションに統合されます。
@@ -1883,8 +1851,6 @@ Microsoft は、これらのアイコンをアーキテクチャ ダイアグラ
 ## Microsoft Entra ID を使用した Kerberos の制約付き委任 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-kcd
-- Service: entra / architecture
-- Article date: 2023-03-01
 - Summary: Microsoft Entra ID を使用した Kerberos の制約付き委任の取得に関するアーキテクチャ ガイダンス。
 
 サービス プリンシパル名に基づいて、Kerberos の制約付き委任 (KCD) はリソース間の制約付き委任を提供します。 ドメイン管理者は委任を作成する必要があります。そして、1 つのドメインに制限されます。 リソースベースの KCD を使用して、Active Directory フォレスト内の複数のドメインにユーザーが存在する Web アプリケーションに対して Kerberos 認証を提供できます。
@@ -1923,8 +1889,6 @@ Microsoft Entra ID を使用した Windows 認証 (KCD) の実装の詳細につ
 ## Microsoft Entra ID を使用した LDAP 認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-ldap
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用した LDAP 認証の実現に関するアーキテクチャ ガイダンス。
 
 ライトウェイト ディレクトリ アクセス プロトコル (LDAP) は、さまざまなディレクトリ サービスを操作するためのアプリケーション プロトコルです。 Active Directory などのディレクトリ サービス、 [ユーザーとアカウントの情報](https://www.dnsstuff.com/active-directory-service-accounts)、パスワードなどのセキュリティ情報を格納します。 サービスでは、情報をネットワーク上の他のデバイスと共有できるようになります。 電子メール、顧客関係マネージャー (CRM)、人事 (HR) ソフトウェアなどのエンタープライズ アプリケーションでは、LDAP を使用して情報の認証、アクセス、検索を行うことができます。
@@ -1970,8 +1934,6 @@ Microsoft Entra ID は、Microsoft Entra Domain Services (AD DS) を介してこ
 ## Microsoft Entra ID を使用した OAuth 2.0 承認 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-oauth2
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用した OAuth 2.0 承認の実現に関するアーキテクチャ ガイダンス。
 
 Open Authorization (OAuth) 2.0 は、承認のための業界プロトコルです。 これにより、ユーザーは保護されたリソースへの制限付きアクセスを許可できます。 ハイパーテキスト転送プロトコル (HTTP) で特に機能するように設計された OAuth は、クライアントのロールをリソース所有者から分離します。 クライアントは、リソース所有者によって制御され、リソース サーバーによってホストされているリソースへのアクセスを要求します。 リソース サーバーは、リソース所有者の承認を得てアクセス トークンを発行します。 クライアントは、アクセス トークンを使用して、リソース サーバーによってホストされている保護されたリソースにアクセスします。
@@ -2004,8 +1966,6 @@ OAuth 2.0 は OpenID Connect (OIDC) に直接関連しています。 OIDC は O
 ## Microsoft Entra ID を使用した OpenID Connect 認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-oidc
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用した OpenID Connect 認証の実現に関するアーキテクチャ ガイダンス。
 
 OpenID Connect (OIDC) は、OAuth2 プロトコル (承認に使用) に基づく認証プロトコルです。 OIDC は、OAuth2 からの標準化されたメッセージ フローを使用して ID サービスを提供します。
@@ -2044,8 +2004,6 @@ OIDCの設計目標は、「シンプルで複雑なものを可能にするこ�
 ## Microsoft Entra ID を使用したパスワードベースの認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-password-based-sso
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用したパスワードベースの認証の実現に関するアーキテクチャ ガイダンス。
 
 パスワードベースのシングル Sign-On (SSO) では、アプリケーションの既存の認証プロセスが使用されます。 パスワードベースの SSO を有効にすると、Microsoft Entra ID でユーザー資格情報が収集され、暗号化され、ディレクトリに安全に格納されます。 ユーザーがサインインを試みると、Microsoft Entra ID からユーザー名とパスワードがアプリケーションに渡されます。
@@ -2078,8 +2036,6 @@ OIDCの設計目標は、「シンプルで複雑なものを可能にするこ�
 ## Microsoft Entra ID を使用したパスワードレス認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-passwordless
-- Service: entra / architecture
-- Article date: 2023-03-01
 - Summary: Microsoft Entra ID を使用すると、証明書ベースの認証、パスワードレス セキュリティ キーのサインイン、Windows Hello for Business、Microsoft Authenticator によるパスワードレス サインインなどのパスワードレス認証プロトコルとの統合が可能になります。
 
 Microsoft Entra ID を使用すると、次のパスワードレス認証プロトコルとの統合が可能になります。
@@ -2096,8 +2052,6 @@ Microsoft Entra ID を使用すると、次のパスワードレス認証プロ�
 ## Microsoft Entra 同期プロトコルの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-prov-overview
-- Service: entra / architecture
-- Article date: 2023-02-08
 - Summary: Microsoft Entra ID とレガシ同期プロトコルの統合に関するアーキテクチャ ガイダンス
 
 Microsoft Entra ID を使用すると、多くの同期プロトコルとの統合が可能になります。 同期統合を使用すると、ユーザーとグループのデータを Microsoft Entra ID に同期した後、ユーザーの Microsoft Entra 管理機能を同期できます。 一部の同期パターンでは、自動プロビジョニングも有効になります。
@@ -2125,8 +2079,6 @@ Microsoft Entra ID を使用すると、多くの同期プロトコルとの統�
 ## Microsoft Entra ID を使用した RADIUS 認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-radius
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用した RADIUS 認証の実現に関するアーキテクチャ ガイダンス。
 
 リモート認証ダイヤルイン ユーザー サービス (RADIUS) は、ダイヤルイン ユーザーの一元的な認証と認可を有効にすることで、ネットワークを保護するネットワーク プロトコルです。 多くのアプリケーションは、ユーザーを認証するために RADIUS プロトコルに依存しています。
@@ -2174,8 +2126,6 @@ Microsoft Entra 多要素認証を VPN ワークロードに適用するため�
 ## Microsoft Entra ID を使ったリモート デスクトップ ゲートウェイ サービス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-remote-desktop-gateway
-- Service: entra / architecture
-- Article date: 2023-03-01
 - Summary: Microsoft Entra ID を使用したリモート デスクトップ ゲートウェイ サービスの実現に関するアーキテクチャ ガイダンス。
 
 リモート デスクトップ service (RDS) の標準デプロイには、Windows Server で実行されるさまざまな[リモート デスクトップ ロール サービス](https://learn.microsoft.com/ja-jp/windows-server/remote/remote-desktop-services/desktop-hosting-logical-architecture)が含まれます。 Microsoft Entra アプリケーション プロキシを使った RDS デプロイには、コネクタ サービスを実行しているサーバーからの永続的なアウトバウンド接続があります。 その他のデプロイでは、ロード バランサーを介した受信接続が開いたままになっています。
@@ -2210,8 +2160,6 @@ Microsoft Entra ID を使ったリモート デスクトップ ゲートウェ�
 ## Microsoft Entra ID を使用した SAML 認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-saml
-- Service: entra / architecture
-- Article date: 2024-02-26
 - Summary: Microsoft Entra ID を使用した SAML 認証の実現に関するアーキテクチャ ガイダンス
 
 Security Assertion Markup Language (SAML) は、ID プロバイダー (IdP) とサービス プロバイダーの間で認証と承認データを交換するためのオープン標準です。 SAML は、セキュリティ アサーション用の XML ベースのマークアップ言語です。これは、サービス プロバイダーがアクセス制御の決定を行うために使用するステートメントです。
@@ -2251,8 +2199,6 @@ SAML 仕様には、次の 3 つのロールが定義されています。
 ## Microsoft Entra ID を使用した SSH 認証 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-ssh
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID との SSH 統合の実現に関するアーキテクチャ ガイダンスを取得します。
 
 Secure Shell (SSH) は、セキュリティで保護されていないネットワーク経由でネットワーク サービスを安全に運用するための暗号化を提供するネットワーク プロトコルです。 Unix や Linux などのシステムでよく使用されます。 SSH は、セキュリティで保護されていないネットワークで暗号化を提供しない Telnet プロトコルを置き換えます。
@@ -2287,8 +2233,6 @@ Microsoft Entra ID は、Azure で実行される Linux ベースのシステム
 ## Microsoft Entra 認証と同期プロトコルの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/auth-sync-overview
-- Service: entra / architecture
-- Article date: 2023-02-08
 - Summary: Microsoft Entra ID とレガシ認証プロトコルの統合と同期パターンに関するアーキテクチャ ガイダンス
 
 Microsoft Entra ID では、多くの認証プロトコルと統合することができます。 認証統合を行うと、従来の認証方法を使うアプリケーションをほとんどまたはまったく変更せずに、Microsoft Entra ID とそのセキュリティと管理の機能を使用できます。
@@ -2323,8 +2267,6 @@ Microsoft Entra ID では、多くの認証プロトコルと統合すること�
 ## Microsoft Entra ID を使用してアプリケーションやユーザーを認証する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/authenticate-applications-and-users
-- Service: entra
-- Article date: 2024-03-14
 - Summary: アプリケーションで Microsoft Entra ID を使用してユーザーやアプリケーションを認証する方法。
 
 アプリにとって主要な Microsoft Entra ID の機能は認証です。これはユーザーがユーザー名や電子メール アドレスなどの個人識別子を使用して ID を宣言するプロセスです。 ID の証明が提供されます。 証明には、パスワード、多要素認証アーティファクト、生体認証、またはパスワードレスの同意が考えられます。
@@ -2399,8 +2341,6 @@ Microsoft Entra ID テナントは、テナントの通常のメンバーも、�
 ## Microsoft Entra ID を使用してアプリケーション、リソース、ワークロードを承認する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/authorize-applications-resources-workloads
-- Service: entra
-- Article date: 2024-03-14
 - Summary: Microsoft Entra ID を使用して、個人、API、アプリケーション、リソース、サービス、ワークロードを承認します。
 
 この記事では、アプリケーション プログラミング インターフェイス (API) がユーザーの役割を果たす場合に、個々の人間がアプリケーションを操作して、指示するときの承認について説明します。 また、アプリケーションまたはサービスが単独で動作する場合についても説明します。 これは、独立系ソフトウェア開発者 (ISV) が Microsoft Entra ID 用にアプリケーションを構築および最適化する方法に関する一連の記事の 4 番目です。 このシリーズでは、次のトピックの詳細を確認できます。
@@ -2557,8 +2497,6 @@ Microsoft Entra 製品ファミリには、Microsoft Entra ID に加えて、[Mi
 ## アプリケーションへの ID プロビジョニングの自動化の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/automate-provisioning-to-applications-introduction
-- Service: entra / architecture
-- Article date: 2022-09-23
 - Summary: ハイブリッド環境で ID を自動的にプロビジョニングしてアプリケーション アクセスを提供するソリューションを設計する方法について説明します。
 
 この記事は、アーキテクト、Microsoft パートナー、IT プロフェッショナルが、組織または共同作業している組織の ID [プロビジョニング](https://www.gartner.com/en/information-technology/glossary/user-provisioning)のニーズに対処する情報を持つ場合に役立ちます。 このコンテンツでは、組織内のすべてのシステムでアプリケーションにアクセスするためのユーザー プロビジョニングの自動化に重点を置いています。
@@ -2623,8 +2561,6 @@ Microsoft Entra プロビジョニング サービスは、ID ライフサイク
 ## アプリケーションへの ID プロビジョニングを自動化するソリューション - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/automate-provisioning-to-applications-solutions
-- Service: entra / architecture
-- Article date: 2022-09-29
 - Summary: さまざまなシナリオに基づいて ID を自動的にプロビジョニングするソリューションを設計する方法について説明します。
 
 この記事では、次のことが可能なソリューションについて説明します。
@@ -2763,8 +2699,6 @@ LCW でカバーされていないシナリオでは、お客様は [ロジッ�
 ## Azure Active Directory B2C のデプロイ計画 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/b2c-deployment-plans
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: Azure Active Directory計画、実装、および監視のための B2C デプロイ ガイド
 
 Von Bedeutung
@@ -2980,8 +2914,6 @@ Azure AD B2C プロジェクトは、1 つ以上のクライアント アプリ�
 ## Microsoft Entra ID用バックアップ認証システム - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system
-- Service: entra / architecture
-- Article date: 2025-07-22
 - Summary: ユーザーとサービスの認証の可用性を維持するように設計された、Microsoft Entra IDのバックアップ認証システムの回復性機能について説明します。
 
 世界中の組織は、24 時間 1 日 7 日、ユーザーとサービスに対するMicrosoft Entra認証の高可用性に依存しています。 Microsoft は、サービス レベルの認証において 99.99% の可用性をお約束しています。また、認証サービスの回復性を強化することで、継続的に改善するように努めています。 停止中における回復性をさらに改善するために、2021 年にバックアップ システムを実装しました。
@@ -2993,8 +2925,10 @@ Microsoft Entraバックアップ認証システムは、障害が発生した�
 Microsoft アプリケーションに加えて、以下もサポートしています:
 
 - iOS および Android 上のネイティブ メール クライアント。
-- アプリ ギャラリーで使用できるサービスとしてのソフトウェア (SaaS) アプリケーション (ADP、Atlassian、AWS、GoToMeeting、Kronos、Marketo、SAP、Trello、Workday など)。
+- ADP、Atlassian、AWS、GoToMeeting、Kronos、Marketo、SAP、Trello、Salesforce など、アプリ ギャラリーで利用できるサービスとしてのソフトウェア (SaaS) アプリケーション。
 - 認証パターンに基づいて選択された基幹業務アプリケーション。
+
+アプリケーションのサポートは、認証フロー、アプリケーション構成、およびユーザーの前提条件によって異なります。 アプリケーション名だけでは、すべての構成が保護されているわけではありません。
 
 Azure リソースのマネージド ID に依存するサービス間認証、またはAzure サービス上に構築されたサービス間認証は、バックアップ認証システムからの回復性の向上を受けます。
 
@@ -3006,14 +2940,13 @@ Microsoft では、サポートされるシナリオの数を継続的に拡大�
 
 - Open Authorization (OAuth) 2.0 プロトコルを使用してリソース アプリケーションにアクセスするネイティブ アプリケーション (Apple Mail、Aqua Mail、Gmail、Samsung Email、Spark など、一般的な Microsoft 以外のメールや IM クライアントなど)。
 - ID トークンのみを使用して OpenID Connect で認証するように構成された基幹業務 Web アプリケーション。
-- Security Assertion Markup Language (SAML) プロトコルを使用して認証する Web アプリケーション (ADP、Atlassian Cloud、AWS、GoToMeeting、Kronos、Marketo、Palo Alto Networks、SAP Cloud Identity サービス、Trello、Workday、Zscaler など) が IDP 起点のシングル サインオン (SSO) 用に構成されている場合。
+- Id プロバイダー (IdP) によって開始されるフローとサービス プロバイダー (SP) によって開始されるフロー (Salesforce、ServiceNow、Atlassian など) の両方に対して、Security Assertion Markup Language (SAML) 2.0 シングル サインオン (SSO) を使用する Web アプリケーション。 保護には、アサーションのみの署名、暗号化されていないアサーション、既定の署名アルゴリズム、および必須の署名付き AuthnRequest 検証は不要です。 詳細については、 [SAML 2.0 アプリケーションの要件](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system-apps#saml-20-single-sign-on-sso)に関するページを参照してください。
 
 #### 保護されていない Microsoft 以外のアプリケーションの種類
 
 現在、次の認証パターンはサポートされていません:
 
-- OpenID Connect を使用して認証し、アクセス トークンを要求する Web アプリケーション
-- 認証に SAML プロトコルを使用する Web アプリケーションが SP 起点の SSO として構成されている場合
+- OpenID Connect を使用して認証し、アクセス トークンを要求する Web アプリケーション。
 
 ### バックアップ認証システムでユーザーがサポートされるための条件
 
@@ -3033,9 +2966,10 @@ Microsoft では、サポートされるシナリオの数を継続的に拡大�
 
 特定のポリシーは、バックアップ認証システムによってリアルタイムで評価できないため、これらのポリシーの以前の評価に依存する必要があります。 停止状態では、サービスは既定で以前の評価を使用して回復性を最大化します。 たとえば、特定のロール (アプリケーション管理者など) を持つユーザーに対して条件付けされたアクセスは、前回の認証時にユーザーが持っていたロールに基づいて停止中も続行されます。 以前の評価を停止時のみ使用することを制限する必要がある場合、テナント管理者は、回復性の既定値を無効にすることで、停止状態でもすべての条件付きアクセス ポリシーの厳密な評価を選択できます。 特定のポリシーの[回復性の既定値](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/resilience-defaults)を無効にすると、それらのユーザーによるバックアップ認証の使用が無効になるため、この決定は慎重に行う必要があります。 バックアップ システムが回復性を提供するには、停止が発生する前に、回復性の既定値をもう一度有効にする必要があります。
 
+回復性の既定値を有効にすると、 [サインイン頻度制御](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-session#sign-in-frequency) が構成されている場合でも、最大 3 日間のバックアップ 期間の停止中に既存のセッションを続行できます。 ポリシーの回復性の既定値が無効になっている場合、または他の条件付きアクセス制御またはバックアップ認証の前提条件によってバックアップ認証が使用されない場合、セッションは拡張されません。
+
 他の特定の種類のポリシーでは、バックアップ認証システムの使用がサポートされていません。 次のポリシーを使用すると、回復性が低下します:
 
-- 条件付きアクセス ポリシーの一部として、[サインイン頻度の制御](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-session#sign-in-frequency)を使用する。
 - [認証方法ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant#require-authentication-strength)を使用する。
 - 従来の条件付きアクセス ポリシーの使用 (非推奨 — クラシック ポリシーは 2024 年 7 月 10 日以降機能を停止しました)。
 
@@ -3049,7 +2983,7 @@ Microsoft では、サポートされるシナリオの数を継続的に拡大�
 
 ### バックアップ認証システムでのワークロード ID の回復性
 
-バックアップ認証システムは、ユーザー認証に加えて、プライマリ認証サービスと冗長に階層化されたリージョンで分離された認証サービスを提供することで、[管理された ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) およびその他の主要なAzure インフラストラクチャに対する回復性を提供します。 このシステムにより、Azure リージョン内のインフラストラクチャ認証は、別のリージョンまたは大規模なMicrosoft Entra サービス内で発生する可能性のある問題に対する回復性を持つことになります。 このシステムは、Azureのリージョン間アーキテクチャを補完します。 MI を使用して独自のアプリケーションを構築し、Azureの回復性と可用性に関するベスト プラクティスに従ってアプリケーションの回復性を高めます。 MI に加えて、このリージョン回復性に優れたバックアップ システムは、クラウドの機能を維持する主要なAzureインフラストラクチャとサービスを保護します。
+バックアップ認証システムは、ユーザー認証に加えて、プライマリ認証サービスと冗長に階層化されたリージョンで分離された認証サービスを提供することで、[管理された ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) およびその他の主要なAzure インフラストラクチャに対する回復性を提供します。 このシステムにより、Azure リージョン内のインフラストラクチャ認証は、別のリージョンまたは大規模なMicrosoft Entra サービス内で発生する可能性のある問題に対する回復性を持つことになります。 このシステムは、Azureのリージョン間アーキテクチャを補完します。 MI を使用して独自のアプリケーションを構築し、Azureの[回復性と可用性に関するベスト プラクティスに従って](https://learn.microsoft.com/ja-jp/azure/well-architected/reliability/principles)アプリケーションの回復性を高めます。 MI に加えて、このリージョン回復性に優れたバックアップ システムは、クラウドの機能を維持する主要なAzureインフラストラクチャとサービスを保護します。
 
 #### インフラストラクチャ認証のサポートの概要
 
@@ -3075,64 +3009,64 @@ Microsoft では、サポートされるシナリオの数を継続的に拡大�
 
 | アプリケーション名 | 保護された | 保護されない理由 |
 | --- | --- | --- |
-| ABBYY FlexiCapture 12 | いいえ | SP によって開始された SAML |
-| Adobe Experience Manager | いいえ | SP によって開始された SAML |
+| ABBYY FlexiCapture 12 | はい \* | 保護された |
+| Adobe Experience Manager | はい \* | 保護された |
 | Adobe Identity Management (OIDC) | いいえ | アクセス トークンを使用した OIDC |
 | ADP | はい | 保護された |
-| アップルビジネスマネージャー | いいえ | SP によって開始された SAML |
+| アップルビジネスマネージャー | はい \* | 保護された |
 | Apple インターネット アカウント | はい | 保護された |
 | Apple スクール マネージャー | いいえ | アクセス トークンを使用した OIDC |
 | アクアメール | はい | 保護された |
 | Atlassian Cloud | はい \* | 保護された |
-| Blackboard Learn（オンライン学習システム） | いいえ | SP によって開始された SAML |
-| ボックス | いいえ | SP によって開始された SAML |
-| Brightspace by Desire2Learn | いいえ | SP によって開始された SAML |
-| キャンバス | いいえ | SP によって開始された SAML |
-| Ceridian Dayforce HCM | いいえ | SP によって開始された SAML |
-| Cisco AnyConnect | いいえ | SP によって開始された SAML |
-| Cisco Webex | いいえ | SP によって開始された SAML |
-| Citrix ADC SAML Connector for Azure AD | いいえ | SP によって開始された SAML |
-| 賢い | いいえ | SP によって開始された SAML |
+| Blackboard Learn（オンライン学習システム） | はい \* | 保護された |
+| ボックス | はい \* | 保護された |
+| Brightspace by Desire2Learn | はい \* | 保護された |
+| キャンバス | はい \* | 保護された |
+| Ceridian Dayforce HCM | はい \* | 保護された |
+| Cisco AnyConnect | はい \* | 保護された |
+| Cisco Webex | はい \* | 保護された |
+| Citrix ADC SAML Connector for Azure AD | はい \* | 保護された |
+| 賢い | はい \* | 保護された |
 | クラウドドライブマッパー | はい | 保護された |
-| コーナーストーン シングルサインオン | いいえ | SP によって開始された SAML |
-| Docusign | いいえ | SP によって開始された SAML |
-| Druva | いいえ | SP によって開始された SAML |
-| F5 BIG-IP APM Azure AD 統合 | いいえ | SP によって開始された SAML |
-| FortiGate SSL VPN | いいえ | SP によって開始された SAML |
-| Freshworks | いいえ | SP によって開始された SAML |
+| コーナーストーン シングルサインオン | はい \* | 保護された |
+| Docusign | はい \* | 保護された |
+| Druva | はい \* | 保護された |
+| F5 BIG-IP APM Azure AD 統合 | はい \* | 保護された |
+| FortiGate SSL VPN | はい \* | 保護されていますが、一般的なセットアップでは、多くの場合、保護されていない応答署名または署名アルゴリズムのオーバーライドが使用されます |
+| Freshworks | はい \* | 保護された |
 | Gmail | はい | 保護された |
-| Google Cloud / G Suite Connector by Microsoft | いいえ | SP によって開始された SAML |
-| HubSpot セールス | いいえ | SP によって開始された SAML |
+| Google Cloud / G Suite Connector by Microsoft | はい \* | 保護された |
+| HubSpot セールス | はい \* | 保護された |
 | クロノス | はい \* | 保護された |
-| Madrasati アプリ | いいえ | SP によって開始された SAML |
-| OpenAthens | いいえ | SP によって開始された SAML |
-| Oracle Fusion ERP | いいえ | SP によって開始された SAML |
-| Palo Alto Networks - GlobalProtect | いいえ | SP によって開始された SAML |
+| Madrasati アプリ | はい \* | 保護された |
+| OpenAthens | はい \* | 保護された |
+| Oracle Fusion ERP | はい \* | 保護された |
+| Palo Alto Networks - GlobalProtect | はい \* | 保護された |
 | Polycom - Skype for Business 認定電話 | はい | 保護された |
-| Salesforce | いいえ | SP によって開始された SAML |
+| Salesforce | はい \* | 保護された |
 | Samsung 電子メール | はい | 保護された |
-| SAP Cloud Platform Identity Authentication | いいえ | SP によって開始された SAML |
-| SAP Concur | はい \* | SP によって開始された SAML |
+| SAP Cloud Platform Identity Authentication | はい \* | 保護された |
+| SAP Concur | はい \* | 保護された |
 | SAP Concur トラベルおよび経費管理 | はい \* | 保護された |
-| SAP Fiori | いいえ | SP によって開始された SAML |
-| SAP NetWeaver | いいえ | SP によって開始された SAML |
-| SAPの成功要因 | いいえ | SP によって開始された SAML |
-| ServiceNow (サービスナウ) | いいえ | SP によって開始された SAML |
-| Slack | いいえ | SP によって開始された SAML |
-| Smartsheet（スマートシート） | いいえ | SP によって開始された SAML |
+| SAP Fiori | はい \* | 保護された |
+| SAP NetWeaver | はい \* | 保護された |
+| SAPの成功要因 | はい \* | 保護された |
+| ServiceNow (サービスナウ) | はい \* | 保護された |
+| Slack | はい \* | 保護されていますが、一般的な構成では、多くの場合、保護されていない応答署名または署名アルゴリズムのオーバーライドが使用されます |
+| Smartsheet（スマートシート） | はい \* | 保護された |
 | Spark | はい | 保護された |
 | UKG Pro | はい \* | 保護された |
 | VMware Boxer | はい | 保護された |
-| ウォークミー (walkMe) | いいえ | SP によって開始された SAML |
-| Workday | いいえ | SP によって開始された SAML |
-| ズーム | いいえ | SP によって開始された SAML |
+| ウォークミー (walkMe) | はい \* | 保護された |
+| Workday | はい \* | 保護されていますが、一般的なセットアップでは、多くの場合、保護されていない応答署名または署名アルゴリズムのオーバーライドが使用されます |
+| ズーム | はい \* | 保護された |
 | Zscaler | はい \* | 保護された |
-| Zscaler Private Access (ZPA) | いいえ | SP によって開始された SAML |
-| Zscaler ZSCloud | いいえ | SP によって開始された SAML |
+| Zscaler Private Access (ZPA) | はい \* | 保護された |
+| Zscaler ZSCloud | はい \* | 保護された |
 
 メモ
 
-\* SAML プロトコルで認証するように構成されたアプリは、IDP 起点の認証を使用するときに保護されます。 サービス プロバイダー (SP) 起点の SAML 構成はサポートされていません
+\* SAML 2.0 アプリケーションは、 [バックアップ認証システムのアプリケーション要件](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system-apps)の構成ガイダンスに従うときに、SP によって開始されるサインインと IdP によって開始されるサインインの両方で保護できます。
 
 #### Azureのリソースとその状態
 
@@ -3227,8 +3161,6 @@ Microsoft では、サポートされるシナリオの数を継続的に拡大�
 ## バックアップ認証システム: アプリケーション ガイドライン - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system-apps
-- Service: entra / architecture
-- Article date: 2025-07-22
 - Summary: 回復性とセキュリティを強化するために、Microsoft Entra バックアップ認証システムをサポートするようにアプリケーションを構成する方法について説明します。
 
 Microsoft Entra バックアップ認証システムを使用すると、サポートされているプロトコルとフローを使用するアプリケーションに回復性が提供されます。 バックアップ認証システムの詳細については、[Microsoft Entra ID のバックアップ認証システム](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system)に関するページを参照してください。
@@ -3254,7 +3186,7 @@ Open Authorization (OAuth) 2.0 プロトコルまたは OIDC プロトコルを�
 
 - アプリケーションで MSAL を使用するか、OpenID Connect および OAuth2 の仕様に厳密に準拠します。 Microsoft では、ご自分のプラットフォームとユース ケースに適した MSAL ライブラリを使用することをお勧めします。 これらのライブラリを使用すると、API と呼び出しパターンの使用がバックアップ認証システムでサポートされるようになります。
 - アプリケーションでは、アクセス トークンの取得時に[動的な同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/scopes-oidc)ではなく、固定のスコープ セットが使用されます。
-- アプリケーションでは、[リソース所有者のパスワード資格情報の付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc)を使用していません。 どのクライアントの種類のバックアップ認証システムでも、**この付与タイプはサポートされません**。 Microsoft では、セキュリティと回復性を向上させるために、代替の付与フローに切り替えることを強くお勧めします。
+- アプリケーションでは、[リソース所有者のパスワード資格情報の付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc)を使用していません。 **この許可の種類は、** どのクライアントの種類のバックアップ認証システムでもサポートされません。 Microsoft では、セキュリティと回復性を向上させるために、代替の付与フローに切り替えることを強くお勧めします。
 - アプリケーションは [UserInfo エンドポイント](https://learn.microsoft.com/ja-jp/entra/identity-platform/userinfo)に依存していません。 その代わり、ID トークンの使用に切り替えることで、最大 2 つのネットワーク要求が排除され、バックアップ認証システム内で ID トークンの回復性に対する既存のサポートが使用されるため、待機時間が短縮されます。
 
 ###### ネイティブ アプリケーション
@@ -3280,7 +3212,25 @@ Open Authorization (OAuth) 2.0 プロトコルまたは OIDC プロトコルを�
 
 ##### SAML 2.0 シングル サインオン (SSO)
 
-バックアップ認証システムは、Security Assertion Markup Language (SAML) 2.0 シングル サインオン (SSO) プロトコルを部分的にサポートしています。 SAML 2.0 ID プロバイダー (IdP) Initiated フローを使用するフローは、バックアップ認証システムによって保護されます。 [サービス プロバイダー (SP) Initiated フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol)を使用するアプリケーションは、現時点ではバックアップ認証システムによって保護されていません。
+バックアップ認証システムでは、 [サービス プロバイダー (SP](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol) ) によって開始されるフローと ID プロバイダー (IdP) によって開始されるフローの両方に対して、Security Assertion Markup Language (SAML) 2.0 シングル サインオン (SSO) がサポートされています。
+
+保護は、アプリケーションの SAML 構成と [、バックアップ認証](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system#what-makes-a-user-supportable-by-the-backup-authentication-system)の一般的なユーザー前提条件によって異なります。 たとえば、ユーザーは過去 3 日以内に、同じデバイスまたはブラウザーで同じアプリケーションに正常に認証を完了している必要があります。
+
+###### サポートされている SAML 構成
+
+サポートされているアプリケーションでは、アサーションのみの署名、暗号化されていないアサーション、および既定の署名アルゴリズムが使用されます。 標準の Microsoft Entra 署名証明書と、エンタープライズ アプリケーションで直接設定されたカスタム トークン署名証明書の両方がサポートされています。
+
+###### サポートされていない SAML 構成
+
+バックアップ認証システムは、次のいずれかを必要とするアプリケーションをサポートしていません。
+
+- SAML 応答への署名（単独で、またはアサーションと共に）
+- SAML アサーションの暗号化。
+- SP によって開始されるサインインに対する署名付き SAML 認証要求 (AuthnRequest) の必須検証。
+- カスタム署名キーは、エンタープライズ アプリケーション上で直接ではなく、クレーム マッピング ポリシーまたはトークン発行ポリシーを介してのみ構成されます。
+- 署名アルゴリズムのオーバーライドは、アプリケーション上またはトークン発行ポリシーを通じて構成されます。
+
+WS-Federation と SAML 1.1 Web SSO はサポートされていません。
 
 #### バックアップ認証システムでサポートされているワークロード ID 認証プロトコル
 
@@ -3301,8 +3251,6 @@ Open Authorization (OAuth) 2.0 プロトコルまたは OIDC プロトコルを�
 ## トークンのカスタマイズ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/customize-tokens
-- Service: entra
-- Article date: 2024-03-14
 - Summary: Microsoft ID プラットフォームから ID トークン、アクセス トークン、セキュリティ トークンを使用してアプリケーションにセキュリティを組み込む方法。
 
 この記事では、Microsoft ID プラットフォームの ID トークン、アクセス トークン、セキュリティ トークンを使用してアプリケーションにセキュリティを組み込むのに役立ちます。 Microsoft Entra トークンで受け取ることができる情報と、それらをカスタマイズする方法について説明します。 これは、独立系ソフトウェア開発者 (ISV) が Microsoft Entra ID 用にアプリケーションを構築および最適化する方法に関する一連の記事の 5 つ目です。 このシリーズでは、次のトピックの詳細を確認できます:
@@ -3337,8 +3285,6 @@ ISV の主要なトークンカスタマイズ方法は、アプリ登録のト�
 ## 認証とアクセス制御のアーキテクチャに関する Microsoft Entra 外部 ID 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-external-authentication-access-control
-- Service: entra-external-id
-- Article date: 2025-05-22
 - Summary: 認証プロトコル エンドポイント、拡張機能の設計、イベント ハンドラーの詳細などについては、Microsoft Entra 外部 ID を参照してください。
 
 認証は ID の検証に役立ち、アクセス制御はユーザーとグループにリソースへのアクセスを許可するプロセスです。
@@ -3399,8 +3345,6 @@ Microsoft は、[Azure Functions](https://learn.microsoft.com/ja-jp/dotnet/api/o
 ## 顧客認証エクスペリエンスのための Microsoft Entra 外部 ID 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-external-customer-authentication
-- Service: entra-external-id
-- Article date: 2025-05-22
 - Summary: Microsoft Entra 外部 ID でセルフサービス フロー、ネイティブ ユーザー エクスペリエンスなどを実装する方法について説明します。
 
 カスタマー インターフェイスとシームレスなアプリケーション統合は、顧客 ID 管理ソリューションの非常に目に見える側面です。 アプリケーションは、ID エクスペリエンスをブラウザー リダイレクトと統合するか、ID API を呼び出すことによってユーザー エクスペリエンスを統合できます。
@@ -3462,8 +3406,6 @@ Microsoft Graph API を有効にして、Microsoft Entra 外部 ID ユーザー 
 ## Microsoft Entra 外部 ID 展開ガイドの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-external-intro
-- Service: entra-external-id
-- Article date: 2025-03-10
 - Summary: Microsoft Entra 外部 ID テナントを計画、設計、実装、運用する方法について説明します。
 
 このドキュメントは、セキュリティ チームと ID チームの ID アーキテクトとエンジニアリング リーダーを対象としています。 読者は、顧客 ID とアクセス管理 (CIAM) の機能と関連するビジネス ユース ケースを理解していることを前提としています。 このガイドは、 [Microsoft Entra 外部 ID](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-overview) テナントの計画、設計、実装、運用に役立ちます。
@@ -3545,8 +3487,6 @@ Microsoft Entra 外部 ID には、認証体験を操作するユーザーに対
 ## セキュリティ操作に関する Microsoft Entra 外部 ID 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-external-operations
-- Service: entra-external-id
-- Article date: 2026-11-13
 - Summary: Microsoft Entra 外部 ID のセキュリティ運用におけるエッジ保護、ドメイン、サブスクリプション、コンシューマー アプリのセキュリティ、不正行為の戦術について説明します。
 
 このドキュメントでは、顧客 ID とアクセス管理 (CIAM) ソリューションをアプリに追加するための拡張可能なソリューションである [Microsoft Entra 外部 ID](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-overview) を展開するためのセキュリティ操作に関する考慮事項について説明します。 このドキュメントでは、エッジベースの攻撃、特にサインアップとサインイン エンドポイントを対象とするボットについて説明します。 これらのベクトルは、一般的に外部 ID システムで悪用され、多層的でプロアクティブな防御戦略を要求します。
@@ -3781,8 +3721,6 @@ Microsoft Entra 外部 ID テナントにリンクされているサブスクリ
 ## テナント設計のMicrosoft Entra 外部 ID展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-external-tenant-design
-- Service: entra-external-id
-- Article date: 2025-05-22
 - Summary: テナントを設計し、データ所在地を管理し、Microsoft Entra 外部 IDのコンプライアンス要件を理解する方法について説明します。
 
 このセクションでは、ユーザー プロファイル データをユーザー ディレクトリに格納する場合の考慮事項について説明します。 Microsoft Entra IDに格納する属性の設計上の考慮事項について説明します。 データ所在地とコンプライアンス要件を管理する方法について説明します。
@@ -3969,8 +3907,6 @@ Microsoft Graph API には、さまざまな制限の種類と関連するクォ
 ## Microsoft Entra展開計画 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-plans
-- Service: entra / architecture
-- Article date: 2024-02-07
 - Summary: 認証、デバイス、ハイブリッド シナリオ、ガバナンスなど、Microsoft Entra展開に関するガイダンス。
 
 Azure Active Directoryは [Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/fundamentals/what-is-entra) になりました。これにより、クラウド ID とアクセス管理で組織を保護できます。 このソリューションは、従業員、顧客、パートナーをアプリ、デバイス、データに結び付けます。
@@ -4111,8 +4047,6 @@ Azure Active Directoryは [Microsoft Entra ID](https://learn.microsoft.com/ja-jp
 ## Microsoft Entra スイート の展開シナリオ - セキュリティで保護されたインターネット アクセス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-scenario-internet-access
-- Service: entra / architecture
-- Article date: 2024-06-13
 - Summary: ビジネス要件に従ってインターネット アクセスを制御するように、厳密な既定のインターネット アクセス ポリシー用に Microsoft Entra スイート 製品を構成します。
 
 Microsoft Entra スイート の展開シナリオでは、次の Microsoft Entra スイート 製品を組み合わせてテストする方法に関する詳細なガイダンスが提供されます。
@@ -4541,8 +4475,6 @@ Microsoft Entra Internet Access for Microsoft 365 と Microsoft Entra Private Ac
 ## Microsoft Entra Suite の展開シナリオの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-scenario-intro
-- Service: entra / architecture
-- Article date: 2024-06-13
 - Summary: Microsoft Entra Suite の展開シナリオに関する記事シリーズでは、Microsoft Entra Suite に関するガイダンスを提供します。
 
 Microsoft Entra Suite の展開シナリオでは、次の Microsoft Entra Suite 製品を組み合わせてテストする方法に関する詳細なガイダンスが提供されます。
@@ -4602,8 +4534,6 @@ Microsoft Entra Suite の展開シナリオでは、次の Microsoft Entra Suite
 ## Microsoft Entra Suite の展開シナリオ - リモート アクセスの最新化 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-scenario-remote-access
-- Service: entra / architecture
-- Article date: 2024-06-13
 - Summary: Microsoft Entra スイート製品を構成して、既存の VPN ソリューションをスケーラブルなクラウドベースのソリューションにアップグレードしたり、セキュア アクセス サービス エッジ (SASE) に移行します。
 
 Microsoft Entra Suite の展開シナリオでは、次の Microsoft Entra Suite 製品を組み合わせてテストする方法に関する詳細なガイダンスが提供されます。
@@ -5132,8 +5062,6 @@ Teams メンバーシップを確認するには、以下の手順に従いま�
 ## Microsoft Entra Suite の展開シナリオ - 従業員とゲストのライフサイクル - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/deployment-scenario-workforce-guest
-- Service: entra / architecture
-- Article date: 2024-06-13
 - Summary: 新しいリモート従業員を雇用し、それらの従業員にアプリとリソースへの安全でシームレスなアクセスを提供するために、Microsoft Entra スイート製品を構成します。
 
 Microsoft Entra Suite の展開シナリオでは、次の Microsoft Entra Suite 製品を組み合わせてテストする方法に関する詳細なガイダンスが提供されます。
@@ -5313,8 +5241,6 @@ Contoso は Microsoft Entra ID 保護と条件付きアクセスを使用して�
 ## Microsoft Entra Suite ワークショップ配信ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/entra-delivery-guide
-- Service: entra / architecture
-- Article date: 2025-08-01
 - Summary: この記事は、Microsoft Entra Suite Workshop を顧客に提供することを計画している配信エキスパートが使用するものです。 これは、Microsoft Entra Suite Workshop を顧客に正常に提供するために必要なタスクの包括的な概要を配信の専門家に提供することを目的としています。 これは、ワークショップの配信の標準と典型的な流れに従って時系列的に構造化されています。 Microsoft Entra Suite Workshop を使用してスイートのすべてのコンポーネントを展開する方法について説明します。 組織と IT 管理者は、Microsoft Entra ID ガバナンス、Microsoft Entra Private Access、Microsoft Entra Internet Access、および Microsoft Entra Verified ID を設計して展開するための詳細な計画を提供します。
 
 ### 概要
@@ -5369,9 +5295,9 @@ Microsoft Entra Suite Workshop の内容は、ゼロ トラスト ワークシ�
 
 | フェーズ | 主な目的 | 主なアクティビティ | 成功の条件 |
 | --- | --- | --- | --- |
-| ** 顧客との最初のスコープ呼び出し 期間: 30 分** | • お客様が技術レビュー活動を理解し、範囲、目的、形式、成果物を確保するように手配する  • 物流と出席者を確認する  顧客が受け取りたいステージを選択する | • 顧客コンテキストを収集し、Microsoft Entra Suite の意図と準備状況を検証する  • スコープ会議の実施  • 評価の物流について合意し、ワークショップの各フェーズを実施するための時間を設定する  • 評価チェックを実行するための前提条件を顧客が理解していることを確認する  • 必要な顧客の技術的および運用上の利害関係者を検証する  • 顧客が関連するサービスの現在の Microsoft ライセンスの取り決めを理解していることを確認する | •必要なすべての利害関係者は、ワークショップのエンゲージメントを理解します  • レビューのためのロジスティクスが最終決定される  •配信エキスパートは、顧客とファイルを共有する方法を特定しました |
-| ** ロードマップ作成 期間: 6 時間** | • お客様には、Microsoft Entra Suite を実装するための調整された導入ロードマップがあります | • デリバリーエキスパートが作業セッションをリードして、Microsoft によって特定されたベースライン導入ロードマップを確認し、顧客の要件と制約に基づいて記入します | • お客様は、具体的な展開手順と決定を行うカスタマイズされたデプロイ パスを持っています |
-| ** クローズアウト 期間: 1 時間** | • ワークショップに関するお客様のフィードバックを収集する  • 提供するその他のステージを特定する | • お客様が[フィードバックアンケート](https://aka.ms/EntraSuiteWorkshop/feedback)に記入する | •ワークショップのフィードバック調査が完了しました |
+| **顧客との最初のスコープ呼び出し 期間: 30 分** | • お客様が技術レビュー活動を理解し、範囲、目的、形式、成果物を確保するように手配する  • 物流と出席者を確認する  顧客が受け取りたいステージを選択する | • 顧客コンテキストを収集し、Microsoft Entra Suite の意図と準備状況を検証する  • スコープ会議の実施  • 評価の物流について合意し、ワークショップの各フェーズを実施するための時間を設定する  • 評価チェックを実行するための前提条件を顧客が理解していることを確認する  • 必要な顧客の技術的および運用上の利害関係者を検証する  • 顧客が関連するサービスの現在の Microsoft ライセンスの取り決めを理解していることを確認する | •必要なすべての利害関係者は、ワークショップのエンゲージメントを理解します  • レビューのためのロジスティクスが最終決定される  •配信エキスパートは、顧客とファイルを共有する方法を特定しました |
+| **ロードマップ作成 期間: 6 時間** | • お客様には、Microsoft Entra Suite を実装するための調整された導入ロードマップがあります | • デリバリーエキスパートが作業セッションをリードして、Microsoft によって特定されたベースライン導入ロードマップを確認し、顧客の要件と制約に基づいて記入します | • お客様は、具体的な展開手順と決定を行うカスタマイズされたデプロイ パスを持っています |
+| **クローズアウト 期間: 1 時間** | • ワークショップに関するお客様のフィードバックを収集する  • 提供するその他のステージを特定する | • お客様が[フィードバックアンケート](https://aka.ms/EntraSuiteWorkshop/feedback)に記入する | •ワークショップのフィードバック調査が完了しました |
 
 ロードマップ マッピング フェーズ中、各推奨事項には、必要な実装作業とユーザーへの影響に関する情報が含まれます。
 
@@ -5412,8 +5338,6 @@ Microsoft Entra Suite Workshop の内容は、ゼロ トラスト ワークシ�
 ## Microsoft Entra ID エコシステムでアプリケーションを確立する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/establish-applications
-- Service: entra
-- Article date: 2024-03-14
 - Summary: Microsoft Entra ID を使って、アプリケーションがトークンを要求したり、API がリソースにアクセスしたりするための ID を確立します。
 
 Microsoft Entra ID でアプリケーションを構築するときは、最初にアプリケーションの ID を確立します。 アプリでトークンを要求するには、Microsoft Entra ID の ID が必要です。 アプリケーション プログラミング インターフェイス (API) で、アプリがリソースにアクセスするためのトークンを発行するには、Microsoft Entra ID の ID が必要です。
@@ -5495,8 +5419,6 @@ API 駆動型のインバウンド プロビジョニングを使うと、クラ
 ## Microsoft Entra を使用した Microsoft Entra 外部 ID デプロイ アーキテクチャ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/external-identity-deployment-architectures
-- Service: entra / architecture
-- Article date: 2024-10-24
 - Summary: Microsoft Entra を使用して Microsoft Entra 外部 ID アーキテクチャを安全に展開して運用する方法について学びます。
 
 企業は Microsoft Entra を使用して、従業員、パートナー、コンシューマーに対して複数のユース ケースを組み合わせて有効にすることができます。 この記事では、Microsoft Entra ID と、Microsoft Entra を使用した次の外部 ID 展開アーキテクチャを安全に展開して使用するためのパターンに基づいたベスト プラクティスを推奨します。 各アーキテクチャと参照資料へのリンクに関する情報を含みます。
@@ -5761,8 +5683,6 @@ Azure Web Apps などのアプリケーション インフラストラクチャ�
 ## Microsoft Entra サービス アカウントの管理 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/govern-service-accounts
-- Service: entra / architecture
-- Article date: 2023-02-09
 - Summary: Microsoft Entra ID でサービス アカウントのライフサイクルを管理するための原則と手順。
 
 Microsoft Entra ID のサービス アカウントには、マネージド ID、サービス プリンシパル、サービス アカウントとして用いられるユーザー アカウントの 3 種類があります。 自動的に使用する目的でサービス アカウントを作成した場合は、Azure と Microsoft Entra ID のリソースへのアクセス許可がそれらに付与されます。 リソースには、Microsoft 365 サービス、サービスとしてのソフトウェア (SaaS) アプリケーション、カスタム アプリケーション、データベース、人事システムなどがあります。 Microsoft Entra サービス アカウントの管理とは、セキュリティと継続性を確保するために、その作成、アクセス許可、およびライフサイクルを管理するということです。
@@ -5920,8 +5840,6 @@ Microsoft Entra サインイン ログをエクスポートし、セキュリテ
 ## 従業員のアクセス権を割り当てるための Microsoft Entra ID ガバナンス展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/governance-deployment-employee-access
-- Service: entra-id-governance
-- Article date: 2025-04-17
 - Summary: Microsoft Entra ID ガバナンスのリソースに従業員のアクセス権を割り当てる方法について説明します。
 
 展開シナリオは、Microsoft Security の製品とサービスを組み合わせてテストする方法に関するガイダンスです。 機能がどのように連携して生産性を向上させ、セキュリティを強化し、コンプライアンスと規制の要件をより簡単に満たすかについて説明します。
@@ -5999,7 +5917,7 @@ Microsoft Entra サインイン ログをエクスポートし、セキュリテ
 - アプリケーションからユーザー情報を取得する
 - ユーザー情報を外部システムに書き戻す
 - 外部 Web API を呼び出して外部システムでアクションをトリガーする
-- [Microsoft Planner](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/project-online-service-description/microsoft-planner-service-description) でタスク セットを作成する
+- [Microsoft Planner](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/microsoft-planner-service-description) でタスク セットを作成する
 - 一時的なアクセス パスを生成する (TAP)
 
 ### アクセス パッケージのカスタム拡張機能をデプロイする
@@ -6120,8 +6038,6 @@ Microsoft Entra ID ガバナンスのカスタム拡張機能とアクセス パ
 ## 従業員のライフサイクルの自動化に関する Microsoft Entra ID ガバナンス展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/governance-deployment-employee-lifecycle
-- Service: entra-id-governance
-- Article date: 2025-04-17
 - Summary: Microsoft Entra ID ガバナンスで従業員のライフサイクル自動化をデプロイする方法について説明します。
 
 展開シナリオは、Microsoft Security の製品とサービスを組み合わせてテストする方法に関するガイダンスです。 機能がどのように連携して生産性を向上させ、セキュリティを強化し、コンプライアンスと規制の要件をより簡単に満たすかを確認できます。
@@ -6375,8 +6291,6 @@ Microsoft Entra ID プロビジョニング サービスは、ソース シス�
 ## ゲストとパートナーのアクセスを管理するための Microsoft Entra ID ガバナンス 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/governance-deployment-guest-access
-- Service: entra-id-governance
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID ガバナンス のリソースへのゲストおよびパートナー アクセスに対してガバナンスを行う方法について説明します。
 
 展開シナリオは、Microsoft Security の製品とサービスを組み合わせてテストする方法に関するガイダンスです。 機能がどのように連携して生産性を向上させ、セキュリティを強化し、さらにコンプライアンスや規制要件への対応に役立つかを確認できます。
@@ -6544,8 +6458,6 @@ Microsoft Entra ID プロビジョニング サービスは、ソース シス�
 ## Microsoft Entra ID ガバナンス展開ガイドの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/governance-deployment-intro
-- Service: entra-id-governance
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID ガバナンスを展開する方法について説明します。
 
 [Microsoft Entra ID ガバナンス](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview)は、生産性を向上させ、セキュリティを強化し、コンプライアンスと規制の要件を満たすための ID ガバナンス ソリューションです。 これにより、適切な担当者が適切なリソースに対して適切なアクセス権を確実に持てるようにし、ID とアクセスのプロセスの自動化、業務グループへの委任、可視性の向上を実現できます。 Microsoft Entra ID ガバナンス および関連する Microsoft Security 機能により、組織は ID とアクセスに関するリスクを軽減し、自社の資産へのアクセスを保護、監視、監査することができます。 Microsoft Entra ID ガバナンスの [ユース ケース](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/identity-governance-use-cases) とドキュメントの詳細について説明 [します](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview)。
@@ -6857,8 +6769,6 @@ TAP ユーザーは、デバイスへの参加のために Windows 10 と 11 の
 ## 特権 ID とアクセスを管理するためのMicrosoft Entra ID ガバナンスデプロイ ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/governance-deployment-privileged-identities
-- Service: entra-id-governance
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID ガバナンス における特権 ID とそのアクセス権の管理方法について説明します。
 
 デプロイ シナリオは、Microsoft Security の製品とサービスを組み合わせてテストするためのガイダンスです。 機能がどのように連携して生産性を向上させ、セキュリティを強化し、コンプライアンスと規制の要件をより簡単に満たすかを確認できます。
@@ -7043,25 +6953,23 @@ Azure ロール:
 
 ### PIM のデプロイ
 
-1. [PIM で管理したい Azure リソースを検出する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-discover-resources)
-2. [グループを PIM に取り込む](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-discover-groups)
-3. [Microsoft Entra ID ロールのロール設定について学ぶ](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
-4. [Azure リソース ロールのロール設定について説明します](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
-5. [PIM のグループ設定を有効にする](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-role-settings)
-6. [PIM でMicrosoft Entra IDロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
-7. [PIM でAzureリソースを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
-8. [PIM でグループを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
-9. [PIM でMicrosoft Entra IDロールをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
-10. [PIM でAzureリソースをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
-11. [PIM でグループをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-activate-roles)
-12. [PIM でMicrosoft Entra IDロールを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-approval-workflow)
-13. [PIM でAzureリソースを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
-14. [PIM でグループを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-approval-workflow)
-15. [PIM でMicrosoft Entra IDロールを拡張する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
-16. [PIM でAzureリソースを拡張する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
-17. [PIM でグループを延長する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-renew-extend)
-18. [アクセス レビューを作成する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
-19. [アクセスレビューを実施する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)
+1. [Microsoft Entra ID ロールのロール設定について学ぶ](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
+2. [Azure リソース ロールのロール設定について説明します](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
+3. [PIM のグループ設定を有効にする](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-role-settings)
+4. [PIM でMicrosoft Entra IDロールを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
+5. [PIM でAzureリソースを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
+6. [PIM でグループを割り当てる](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
+7. [PIM でMicrosoft Entra IDロールをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
+8. [PIM でAzureリソースをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
+9. [PIM でグループをアクティブ化する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-activate-roles)
+10. [PIM でMicrosoft Entra IDロールを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-approval-workflow)
+11. [PIM でAzureリソースを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
+12. [PIM でグループを承認する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-approval-workflow)
+13. [PIM でMicrosoft Entra IDロールを拡張する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
+14. [PIM でAzureリソースを拡張する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
+15. [PIM でグループを延長する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/groups-renew-extend)
+16. [アクセス レビューを作成する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
+17. [アクセスレビューを実施する](https://learn.microsoft.com/ja-jp/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)
 <!-- /MSL-PAGE -->
 
 ---
@@ -7070,8 +6978,6 @@ Azure ロール:
 ## Microsoft Entra Internet Access の Microsoft Global Secure Access 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-deployment-guide-internet-access
-- Service: global-secure-access
-- Article date: 2025-01-06
 - Summary: Microsoft Entra Internet Access 用に Microsoft Global Secure Access を展開する方法について説明します
 
 [Microsoft Global Secure Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) は、ネットワーク、ID、エンドポイントのアクセス制御を集約し、任意の場所、デバイス、または ID からアプリまたはリソースに安全にアクセスできます。 これにより、企業の従業員のアクセス ポリシー管理が有効になり、調整されます。 プライベート アプリ、サービスとしてのソフトウェア (SaaS) アプリ、および Microsoft エンドポイントへのユーザー アクセスをリアルタイムで継続的に監視および調整できます。 このソリューションは、アクセス許可とリスク レベルの変更が発生したときに適切に対応するのに役立ちます。
@@ -7150,8 +7056,6 @@ Microsoft トラフィックは、独自の専用トンネル ゲートウェイ
 ## Microsoft グローバル セキュア アクセス展開ガイドの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-deployment-guide-intro
-- Service: global-secure-access
-- Article date: 2025-01-06
 - Summary: Microsoft Entra Private Access、Microsoft Entra Internet Access、および Microsoft Traffic 用に Microsoft Global Secure Access を展開する方法について説明します
 
 [Microsoft Global Secure Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) は、[Secure Access Service Edge](https://www.microsoft.com/security/business/security-101/what-is-sase) (SASE) 戦略を成功させるために重要な要素です。 [Microsoft Entra Internet Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-internet-access)、[Microsoft Entra Private Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-access)、[Microsoft Traffic](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-microsoft-traffic-profile) を備えています。 Microsoft の広大なプライベート ワイド エリア ネットワークと条件付きアクセス ポリシーへの投資を使用して、ネットワーク レベルで企業データをセキュリティで保護します。
@@ -7420,8 +7324,6 @@ ZTNA プロジェクトで役割を果たすユーザーの利害関係者、役
 ## Microsoft Traffic の Microsoft Global Secure Access 展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-deployment-guide-microsoft-traffic
-- Service: global-secure-access
-- Article date: 2025-01-06
 - Summary: Microsoft Traffic 用の Microsoft グローバル セキュリティ で保護されたアクセスを展開して確認する
 
 [Microsoft Global Secure Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) は、ネットワーク、ID、エンドポイントのアクセス制御を集約し、任意の場所、デバイス、または ID からアプリまたはリソースに安全にアクセスできます。 これにより、企業の従業員のアクセス ポリシー管理が有効になり、調整されます。 プライベート アプリ、サービスとしてのソフトウェア (SaaS) アプリ、および Microsoft エンドポイントへのユーザー アクセスをリアルタイムで継続的に監視および調整できます。 継続的な監視と調整は、アクセス許可とリスク レベルの変更が発生したときに適切に対応するのに役立ちます。
@@ -7488,8 +7390,6 @@ Microsoft Entra Secure Access Essentials を有効にする前に、それがど
 ## Microsoft Entra プライベート アクセス用 Microsoft グローバル セキュア アクセス展開ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-deployment-guide-private-access
-- Service: global-secure-access
-- Article date: 2025-01-06
 - Summary: Microsoft Entra Private Access 用に Microsoft Global Secure Access を展開する方法について説明します
 
 [Microsoft Global Secure Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/overview-what-is-global-secure-access) は、ネットワーク、ID、エンドポイントのアクセス制御を集約し、任意の場所、デバイス、または ID からアプリまたはリソースに安全にアクセスできます。 これにより、企業の従業員のアクセス ポリシー管理が有効になり、調整されます。 プライベート アプリ、サービスとしてのソフトウェア (SaaS) アプリ、および Microsoft エンドポイントへのユーザー アクセスをリアルタイムで継続的に監視および調整できます。 継続的な監視と調整は、アクセス許可とリスク レベルの変更が発生したときに適切に対応するのに役立ちます。
@@ -7560,8 +7460,6 @@ Microsoft Entra Private Access の展開の価値を最大化するには、ク�
 ## Microsoft Global Secure Access の概念実証ガイダンスの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-poc-guidance-intro
-- Service: global-secure-access
-- Article date: 2025-01-22
 - Summary: Microsoft Entra Internet Access、Microsoft Entra Private Access、および Microsoft トラフィック プロファイルを使用して、概念実証として Microsoft Global Secure Access を展開してテストする方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra Internet Access、Microsoft Entra Private Access、および Microsoft トラフィック プロファイルを使用して、Microsoft Global Secure Access を学習、展開、テストするのに役立ちます。
@@ -7709,8 +7607,6 @@ PoC に問題がある場合は、次の記事がトラブルシューティン�
 ## Microsoft グローバル セキュア アクセス概念実証ガイダンス - Microsoft Entra インターネット アクセスを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-poc-internet-access
-- Service: global-secure-access
-- Article date: 2026-02-20
 - Summary: Microsoft Entra Internet Access を使用して、概念実証として Microsoft Global Secure Access を展開してテストする方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra Internet Access、Microsoft Entra Private Access、および Microsoft トラフィック プロファイルを使用して、Microsoft Global Secure Access を学習、展開、テストするのに役立ちます。
@@ -7811,8 +7707,6 @@ PoC に問題がある場合は、次の記事がトラブルシューティン�
 ## Microsoft Global Secure Access の概念実証ガイダンス - Microsoft Entra プライベート アクセスを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/gsa-poc-private-access
-- Service: global-secure-access
-- Article date: 2025-01-22
 - Summary: Microsoft Entra Private Access を使用して、概念実証として Microsoft Global Secure Access を展開してテストする方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra Internet Access、Microsoft Entra Private Access、および Microsoft トラフィック プロファイルを使用して、Microsoft Global Secure Access を学習、展開、テストするのに役立ちます。
@@ -7894,8 +7788,6 @@ PoC に問題がある場合は、次の記事がトラブルシューティン�
 ## 独立系ソフトウェア開発者向けの Microsoft Entra ID ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/guide-for-independent-software-developers
-- Service: entra
-- Article date: 2024-03-14
 - Summary: 独立系ソフトウェア開発者 (ISV) が Microsoft Entra ID 用のアプリケーションをビルドおよび最適化する方法
 
 [Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/fundamentals/what-is-entra) は、従業員がリソースにアクセスできるようにするクラウドベースの ID およびアクセス管理サービスです。 Microsoft Entra ID は、業界アナリストから常にリーダーとして認識されており、 [Gartner のアクセス管理部門のマジック クアドラント](https://go.microsoft.com/fwlink/p/?linkid=2215126)では、7 回リーダーに選出されています。 [KuppingerCole は、Microsoft Entra ID](https://www.kuppingercole.com/reprints/62c08b4d46f70b1c19245b8f09011f5e) をアクセス管理分野のあらゆる面でポジティブであると評価しています。 フロスト & サリバンは、Microsoft をグローバル ID およびアクセス管理業界の 2022 年会社の年に指定しました。 Microsoft Entra ID を使用している 300,000 を超える組織の一部に関する[ストーリーをお読みください](https://customers.microsoft.com/search?sq=%22Entra%20ID%22&amp;ff=language%26%3EEnglish&amp;p=6&amp;so=story_publish_date%20desc)。
@@ -8005,8 +7897,6 @@ ISV は、可能な限り、[MSAL に基づいてビルドする](https://learn.
 ## 効果的な修復のためのリスク分析をマスターするための Microsoft Entra ID 保護 シナリオ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-analyze
-- Service: entra-id-protection
-- Article date: 2025-10-31
 - Summary: リスク分析を改善して、リスクの高いユーザーを特定し、リスク イベントの種類を識別し、アクセスと ID の決定に関するリスク レベルを確認する方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID 保護 を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。
@@ -8194,8 +8084,6 @@ AADUserRiskEvents
 ## 保護されたリソースのリスクを検出するための Microsoft Entra ID Protection - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-detect
-- Service: entra-id-protection
-- Article date: 2025-10-31
 - Summary: ID 管理者が Microsoft Entra ID Protection のリアルタイム リスク検出機能を使用して、保護されたリソースへのアクセス権をユーザーに付与する方法について説明します。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID Protection を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。
@@ -8261,8 +8149,6 @@ Microsoft Entra ID Protection を使用してリアルタイムのリスク検�
 ## Microsoft Entra ID Protection の概念実証ガイダンスの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-introduction
-- Service: entra-id-protection
-- Article date: 2025-10-31
 - Summary: ID ベースのリスクを検出、調査、修復できるように、Microsoft Entra ID Protection を学習、展開、テストします。
 
 この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID Protection を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。 特定のシナリオの詳細なガイダンスについては、次の記事を参照してください。
@@ -8371,4 +8257,78 @@ Microsoft 365 E5 は、次のシグナルをカバーします。
     - 新しい国/地域
 - Microsoft Defender for Office 365 (疑わしい受信トレイルール)
 - Microsoft Defender for Endpoint (プライマリ更新トークンへのアクセス試行の可能性)
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/architecture/id-protection-guide-investigate"} -->
+## リスク テレメトリを調査するための Microsoft Entra ID Protection - Microsoft Entra
+
+- Source: https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-investigate
+- Summary: Security Operations Center (SOC) 管理者が Microsoft Entra ID Protection を使用して ID リスク関連のテレメトリをセキュリティ調査に取り込む方法について説明します。
+
+この一連の記事の概念実証 (PoC) ガイダンスは、Microsoft Entra ID Protection を学習、展開、テストして、ID ベースのリスクを検出、調査、修復するのに役立ちます。
+
+ガイダンスの概要は、 [Microsoft Entra ID Protection の概念実証ガイダンスの概要](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-introduction)から始まります。
+
+詳細なガイダンスは、次のシナリオで引き続き行われます。
+
+- [リアルタイム リスク検出を使用して保護されたリソースへのアクセスを許可する](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-detect)
+- [効果的な修復のためのリスク分析を習得する](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-analyze)
+- [ユーザーがエンタープライズで管理されるリソースの ID リスクを自己修復できるようにする](https://learn.microsoft.com/ja-jp/entra/architecture/id-protection-guide-remediate)
+
+この記事は、Security Operations Center (SOC) 管理者が ID リスク関連のテレメトリをセキュリティ調査に取り込むのに役立ちます。
+
+Microsoft Entra ID Protection を使用して ID リスク関連テレメトリ用に次の機能を構成します。
+
+- ID ベースのインシデントを調査する
+- Microsoft Security Copilot を使用して調査する
+- 修復と対応
+- 監査とコンプライアンスの確認
+- マルチテナント環境でアクセスを構成する
+
+### ID ベースのインシデントを調査する
+
+Microsoft Entra 管理センターまたは Microsoft Graph API を使用して、ID の脅威を検出して調査します。
+
+1. [あり得ない移動](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risky-sign-ins)、[匿名 IP、マルウェアにリンクされた IP](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#atypical-travel-detections) などの[危険なサインイン](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#malicious-ip-address-detections)。
+2. [資格情報の漏洩](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risky-users)や[疑わしい動作](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#leaked-credentials-detections)を持つアカウントなど、危険な[ユーザー](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#password-spray-detections)。
+3. [トークンの再生](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports#risk-detections)や未知のサインイン プロパティなどの[リスク検出](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)。
+
+### Microsoft Entra で Microsoft Security Copilot を使用して調査する
+
+Microsoft Entra の Microsoft Security は、人工知能 (AI) と人間の専門知識を組み合わせて、管理者とセキュリティ チームが脅威や攻撃に迅速に対応できるように支援します。 埋め込みエクスペリエンスを通じて、ID リスクの調査と解決、ID の評価、完全な複雑なタスクへの迅速なアクセスを行うことができます。
+
+[Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-investigate-incident) で自然言語プロンプトを使用する:
+
+- ユーザーが危険である理由を要約します。
+- サインイン ログ、監査証跡、およびグループ メンバーシップを取得します。
+- 修復に関する推奨事項とドキュメントへのリンクを取得します。
+
+Microsoft Entra の [Microsoft Security Copilot シナリオ](https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-security-scenarios) の詳細について説明します。
+
+### 修復と対応
+
+脅威を確認した後:
+
+1. アクセスをブロックまたはチャレンジするためにトリガーされた [リスクベースの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies) を追跡します。
+2. [リスクを修復し、ユーザーのブロックを解除するには、](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock#administrator-manual-remediation)侵害を手動で無視または確認します。
+3. [セキュリティで保護されたパスワード リセットまたは MFA の再登録を開始](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience)します。
+4. 応答プレイブックを使用して、次の手順をガイドします。
+
+### 監査とコンプライアンスの確認
+
+Microsoft Entra のすべての SOC アクションをログに記録して監査し、次の手順を実行します。
+
+1. Microsoft Entra 管理センターでログを確認します。
+2. 関連付けとストレージの場合は、 [Azure Monitor Log Analytics](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics)、 [Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview?tabs=defender-portal)、または専用のセキュリティ情報およびイベント管理 (SIEM) システムにログをエクスポートします。
+3. ポリシーの変更、ユーザーのブロック解除などの特定のアクションに対するアラートを生成します。
+
+### マルチテナント環境でアクセスを構成する
+
+[マルチテナント環境](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/defender-xdr-microsoft-entra-mto)の場合:
+
+1. [テナント間アクセス ポリシーを構成します](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview)。
+2. スコープを制限するには、 [ロールベースのアクセス制御](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-overview) (セキュリティ閲覧者、セキュリティ オペレーターなど) を使用します。
+3. [PowerShell または Microsoft Graph API を](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-graph-api)使用してデプロイを自動化します。
 <!-- /MSL-PAGE -->

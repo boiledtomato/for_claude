@@ -9,8 +9,6 @@ Pages in this file: 41
 ## Apple デバイス上の Microsoft Enterprise SSO 拡張機能プラグインのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-mac-sso-extension-plugin
-- Service: entra-id / devices
-- Article date: 2026-02-23
 - Summary: この記事は、Apple デバイスで Microsoft Enterprise SSO プラグインを展開する際のトラブルシューティングに役立ちます
 
 この記事では、 [Enterprise SSO プラグイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin)のデプロイと使用に関する問題を解決するために管理者が使用するトラブルシューティング ガイダンスについて説明します。 Apple SSO 拡張機能は、iOS/iPadOS と macOS に展開できます。
@@ -489,7 +487,7 @@ SSO 拡張機能ログは列に分割されます。 次のスクリーンショ
 | 列 | 列名 | 説明 |
 | --- | --- | --- |
 | **1** | **ローカル日付/時刻** | **表示されるローカル**日付と時刻 |
-| **2** | ** I-情報W-警告E-エラー** | 情報、警告、エラーを表示します |
+| **2** | **I-情報W-警告E-エラー** | 情報、警告、エラーを表示します |
 | **3** | **スレッド ID (TID)** | SSO 拡張機能ブローカー アプリの実行のスレッド ID を表示します |
 | **4** | **MSAL バージョン番号** | Microsoft Enterprise SSO 拡張機能ブローカー プラグインは、MSAL アプリとしてビルドされています。 この列は、ブローカー アプリが実行されている MSAL のバージョンを示します |
 | **5** | **macOS バージョン** | macOS オペレーティング システムのバージョンを表示します |
@@ -836,7 +834,7 @@ Request complete
 | **作成されたブラウザー SSO 要求** | すべての非 MSAL/ブラウザー SSO 要求は、次の行で始まります: - **バンドル識別子**: バンドル ID: `com.apple.Safari` - **発信元の開始**: Microsoft Entra IDのログインURLのいずれかにアクセスする前にブラウザーがアクセスするWeb URL (https://office.com) |
 | **認証機関に対するブラウザーのSSOリクエストを開始** | PRT の数と、デバイスが登録されているかどうかを解決します: https://login.microsoftonline.com/common、**PRT の数 1、登録済みのデバイス 1** |
 | **関連付け ID** | [ブラウザー SSO] ヘッダー (null)、クエリ **&lt;CorrelationID&gt;** で PRT と関連付け ID の要求を処理しています。 この ID は、Microsoft Entra サーバー側サインイン ログとの相互参照で重要です |
-| **デバイスの登録** | 必要に応じて、デバイスが Microsoft Entra に登録済みの場合、SSO 拡張機能はブラウザー SSO 要求でデバイス ヘッダーを渡すことができます: - Found registration registered in (次に登録されている登録が見つかりました) - **login.microsoftonline.com、isSameAsRequestEnvironment: Yes**Passing device header in browser SSO for device id (ブラウザー SSO で **デバイス ID **`43cfaf69-0f94-4d2e-a815-c103226c4c04` のデバイス ヘッダーを渡しています) |
+| **デバイスの登録** | 必要に応じて、デバイスが Microsoft Entra に登録済みの場合、SSO 拡張機能はブラウザー SSO 要求でデバイス ヘッダーを渡すことができます: - Found registration registered in (次に登録されている登録が見つかりました) - **login.microsoftonline.com、isSameAsRequestEnvironment: Yes**Passing device header in browser SSO for device id (ブラウザー SSO で **デバイス ID** `43cfaf69-0f94-4d2e-a815-c103226c4c04` のデバイス ヘッダーを渡しています) |
 
 次に、ブラウザー SSO 拡張機能ログから取得した関連付け ID を使用して、Microsoft Entra サインイン ログを相互参照します。
 
@@ -867,8 +865,6 @@ Jamf Connect を使用する場合は、Jamf Connect と Microsoft Entra ID の�
 ## macOS プラットフォームのシングル サインオンの既知の問題とトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension
-- Service: entra-id / devices
-- Article date: 2026-11-30
 - Summary: macOS プラットフォーム シングル サインオン (PSSO) に関する既知の問題を特定して解決します。
 
 この記事では、macOS プラットフォーム シングル サインオン (PSSO) に関する現在の既知の問題とよく寄せられる質問の概要をまとめています。 問題の解決策と、カバーされていない問題を報告する方法に関する情報を提供します。 この記事にはトラブルシューティングのガイダンスも含まれています。
@@ -1205,8 +1201,6 @@ Note
 ## Windows デバイスでのプライマリ更新トークンの問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-primary-refresh-token
-- Service: entra-id / devices
-- Article date: 2026-02-23
 - Summary: Microsoft Entra に参加している Windows デバイスで Microsoft Entra 資格情報を使用して認証中に発生するプライマリ更新トークンの問題をトラブルシューティングします。
 
 この記事では、Microsoft Entra 資格情報を使用して Microsoft Entra 参加済み Windows デバイスで認証するときの[プライマリ更新トークン (PRT)](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-primary-refresh-token) に関連する問題をトラブルシューティングする方法について説明します。
@@ -1606,8 +1600,6 @@ AADSTS50126: 無効なユーザー名またはパスワードにより、資格�
 ## Linux 用 Microsoft シングル サインオンの新機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/whats-new-linux
-- Service: entra-id / devices
-- Article date: 2026-04-02
 - Summary: Linux 用 Microsoft シングル サインオンの新機能リリースについて説明します
 
 Microsoft は、セキュリティ、使いやすさ、標準のコンプライアンスを向上させるために、Microsoft ID プラットフォームの機能を定期的に追加および変更します。
@@ -2059,8 +2051,6 @@ Microsoft Identity Broker for Linux の GA リリース。以前の Java ベー�
 ## Azure リソースの Microsoft Entra マネージド ID に関するドキュメント - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources
-- Service: entra-id / managed-identities
-- Article date: 2025-01-15
 - Summary: Microsoft Entra ID で Azure リソースのマネージド ID を使用する方法について説明します。
 
 Microsoft Entra ID でマネージド ID を使用する方法について説明します。
@@ -2110,8 +2100,6 @@ Microsoft Entra ID でマネージド ID を使用する方法について説明
 ## Azure CLI を使用してマネージド ID をアプリケーション ロールに割り当てる - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/assign-app-role-managed-identity-azure-cli
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure CLI を使用してマネージド ID アクセスを別のアプリケーションのロールに割り当てる手順。
 
 Azure リソースのマネージド ID により、Microsoft Entra ID の ID が Azure サービスに提供されます。 それらが動作するためにコード内の資格情報は必要ありません。 この ID は、Microsoft Entra 認証をサポートするサービスへの認証を行うために、Azure サービスによって使用されます。 アプリケーション ロールによってロールベースのアクセス制御の形式が提供され、サービスで承認規則を実装できます。
@@ -2215,8 +2203,6 @@ Azure リソースのマネージド ID により、Microsoft Entra ID の ID �
 ## PowerShell を使用してマネージド ID をアプリケーション ロールに割り当てる - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/assign-app-role-managed-identity-powershell
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: PowerShell を使用してマネージド ID アクセスを別のアプリケーションのロールに割り当てる手順。
 
 Azure リソースのマネージド ID により、Microsoft Entra ID の ID が Azure サービスに提供されます。 それらが動作するためにコード内の資格情報は必要ありません。 この ID は、Microsoft Entra 認証をサポートするサービスへの認証を行うために、Azure サービスによって使用されます。 アプリケーション ロールによってロールベースのアクセス制御の形式が提供され、サービスで承認規則を実装できます。
@@ -2354,8 +2340,6 @@ New-MgServicePrincipalAppRoleAssignment `
 ## マネージド ID に対して VS Code で Azure リソース拡張機能を使用する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/azure-resources-extension-managed-identities
-- Service: entra-id / managed-identities
-- Article date: 2024-06-12
 - Summary: VS Code の Azure リソース拡張機能を使用して、開発環境から直接 Azure マネージド ID を管理および構成する方法について説明します。
 
 Visual Studio Code 用の Azure リソース拡張機能は、開発環境から直接 Azure リソースを管理するための強力なインターフェイスを提供します。 この拡張機能は、開発者がマネージド ID 構成を検査および検証するための重要な機能を提供します。 この記事では、マネージド ID が適切に構成され、セキュリティで保護されるように、VS Code 内から実行できる 3 つのタスクについて説明します。
@@ -2436,8 +2420,6 @@ Azure サブスクリプションでマネージド ID を作成する必要が�
 ## ユーザー割り当てマネージド ID の割り当て制限を構成する (プレビュー) - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/configure-managed-identities-assignment-restriction
-- Service: entra-id / managed-identities
-- Article date: 2026-07-10
 - Summary: Azure ポータルでユーザー割り当てマネージド ID の割り当て制限を構成して、特定のリソース プロバイダーにスコープを設定する方法について説明します。
 
 この記事では、Azure ポータルを使用して、ユーザー割り当てマネージド ID の割り当て制限 (リソース制限とも呼ばれます) を構成する方法について説明します。 これはプレビュー段階の機能です。
@@ -2555,8 +2537,6 @@ az identity update \
 ## ユーザー割り当てマネージド ID の分離スコープを構成する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/configure-managed-identities-isolation-scope
-- Service: entra-id / managed-identities
-- Article date: 2025-07-17
 - Summary: セキュリティと回復性を向上させるために、ユーザー割り当てマネージド ID の分離スコープを構成する方法について説明します。
 
 この記事では、Azure portal でユーザー割り当てマネージド ID の分離スコープを構成する方法について説明します。 リージョン分離スコープを有効にするか、分離スコープを none に設定できます。 リージョン分離は、マネージド ID を使用できる場所を制限し、同じリージョン内のソース リソースにのみ割り当てられるようにすることで、セキュリティと回復性を向上させます。
@@ -2593,8 +2573,6 @@ az identity update \
 ## Azure CLI を使用してマネージド ID にリソースへのアクセスを許可する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/grant-managed-identity-resource-access-azure-cli
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure CLI を使用して、マネージド ID アクセスを Azure リソースまたは別のリソースに割り当てる手順について説明します。
 
 この記事では、Azure CLI を使用して、マネージド ID に Azure リソースへのアクセス権を付与する方法について説明します。 この記事では、Azure ストレージ アカウントにアクセスする Azure 仮想マシン (Azure VM) マネージド ID の例を使用します。 マネージド ID で Azure リソースを構成した後、他のセキュリティ プリンシパルと同じように、別のリソースにマネージド ID アクセスを付与できます。
@@ -2640,8 +2618,6 @@ az identity update \
 ## Azure portal を使用してマネージド ID にリソースへのアクセス権を付与する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/grant-managed-identity-resource-access-azure-portal
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure portal を使用して、マネージド ID アクセスを Azure リソースまたは別のリソースに割り当てる手順について説明します。
 
 この記事では、Azure portal を使用して、マネージド ID に Azure リソースへのアクセス権を付与する方法について説明します。 この記事では、Azure ストレージ アカウントにアクセスする Azure 仮想マシン (Azure VM) マネージド ID の例を使用します。 マネージド ID で Azure リソースを構成した後、他のセキュリティ プリンシパルと同じように、別のリソースにマネージド ID アクセスを付与できます。
@@ -2670,8 +2646,6 @@ az identity update \
 ## PowerShell を使用してマネージド ID にリソースへのアクセスを許可する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/grant-managed-identity-resource-access-powershell
-- Service: entra-id / managed-identities
-- Article date: 2024-06-03
 - Summary: PowerShell を使用して Azure リソースまたは別のリソースにマネージド ID アクセスを割り当てる手順について説明します。
 
 この記事では、PowerShell を使用して、マネージド ID に Azure リソースへのアクセス権を付与する方法について説明します。 この記事では、Azure ストレージ アカウントにアクセスする Azure 仮想マシン (Azure VM) マネージド ID の例を使用します。 マネージド ID で Azure リソースを構成した後、他のセキュリティ プリンシパルと同じように、別のリソースにマネージド ID アクセスを付与できます。
@@ -2710,8 +2684,6 @@ Azure Az PowerShell モジュールを使用して Azure と対話すること�
 ## Azure リソースのマネージド ID と Azure 仮想マシンの連携 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-managed-identities-work-vm
-- Service: entra-id / managed-identities
-- Article date: 2025-03-14
 - Summary: Azure リソースのマネージド ID と Azure 仮想マシンの連携について説明します。
 
 Azure リソースのマネージド ID は、Microsoft Entra ID で自動的に管理される ID を Azure サービスに提供します。 この ID を使用すると、コード内に資格情報を記述することなく、Microsoft Entra の認証をサポートする任意のサービスに対して認証を行うことができます。
@@ -2789,8 +2761,6 @@ Azure リソースのマネージド ID は、Microsoft Entra ID で自動的に
 ## Azure Policy を使用してマネージド ID を割り当てる (プレビュー) - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-assign-managed-identity-via-azure-policy
-- Service: entra-id / managed-identities
-- Article date: 2026-05-05
 - Summary: マネージド ID を Azure リソースに割り当てるために使用できる Azure Policy のドキュメント。
 
 ### Overview
@@ -2887,8 +2857,6 @@ VM に割り当てられた ID を変更する別のデプロイで競合状態�
 ## Azure 仮想マシン (VM) 上でマネージド ID を構成する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-configure-managed-identities
-- Service: entra-id / managed-identities
-- Article date: 2025-01-16
 - Summary: Azure VM 上で、システムおよびユーザー割り当てマネージド ID を構成するための詳細な手順。
 
 Azure リソースのマネージド ID は、Microsoft Entra ID で自動的に管理される ID を Azure サービスに提供します。 この ID を使用すると、コード内に資格情報を記述することなく、Microsoft Entra の認証をサポートする任意のサービスに対して認証を行うことができます。
@@ -4343,8 +4311,6 @@ Azure は、一連の [Azure SDK](https://azure.microsoft.com/downloads) によ�
 ## 仮想マシン スケール セットでAzure リソースのマネージド ID を構成する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-configure-managed-identities-scale-sets
-- Service: entra-id / managed-identities
-- Article date: 2025-01-16
 - Summary: Azure ポータルを使用して、仮想マシン スケール セット上のAzure リソースのマネージド ID を構成する手順について説明します。
 
 Azure リソースのマネージド ID は、Azure サービスにMicrosoft Entra IDで自動的にマネージド ID を提供します。 この ID を使用すると、コードに資格情報を持たずに、Microsoft Entra認証をサポートする任意のサービスに対して認証を行うことができます。
@@ -5748,8 +5714,6 @@ PATCH https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroup
 ## マネージド ID を別のリージョンに移動する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-managed-identity-regional-move
-- Service: entra-id / managed-identities
-- Article date: 2023-05-25
 - Summary: 別のリージョンでマネージド ID を再作成する手順
 
 既存のユーザー割り当てマネージド ID をリージョン間で移動することが必要になる場合があります。 たとえば、ユーザー割り当てマネージド ID を使用するソリューションを別のリージョンに移動する必要がある場合などです。 また、ディザスター リカバリー計画の一部として、既存の ID を別のリージョンに移動する必要がある場合もあります。
@@ -5785,8 +5749,6 @@ Azure リージョン間でのユーザー割り当てマネージド ID の移�
 ## Azure SDK で Azure VM でマネージド ID を使用する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-use-vm-sdk
-- Service: entra-id / managed-identities
-- Article date: 2023-05-23
 - Summary: Azure リソースのマネージド ID を持つ Azure VM で Azure SDK を使用するためのコード サンプル。
 
 この記事では、Azure リソースのマネージド ID に対するそれぞれの Azure SDK のサポートの使用方法を示す SDK サンプルの一覧を示します。
@@ -5817,8 +5779,6 @@ Azure リージョン間でのユーザー割り当てマネージド ID の移�
 ## サインイン V にAzure VM でマネージド ID を使用する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-use-vm-sign-in
-- Service: entra-id / managed-identities
-- Article date: 2022-01-11
 - Summary: スクリプト クライアントのサインインとリソース アクセスにAzureリソース サービス プリンシパルにAzure VM マネージド ID を使用する手順と例。
 
 この記事では、Azure リソース サービス プリンシパルのマネージド ID を使用してサインインするための PowerShell および CLI スクリプトの例と、エラー処理などの重要なトピックに関するガイダンスを提供します。
@@ -5897,8 +5857,6 @@ Azure リソースのマネージド ID でテストされた Microsoft Entra ID
 ## 仮想マシン上でマネージド ID を使用してアクセス トークンを取得する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-use-vm-token
-- Service: entra-id / managed-identities
-- Article date: 2025-11-11
 - Summary: 仮想マシン上で Azure リソースのマネージド ID を使用して OAuth アクセス トークンを取得する手順と例について説明します。
 
 Azure リソースのマネージド ID には、Azure サービス向けの、Microsoft Entra ID で自動的に管理される ID が用意されています。 この ID を使用すると、コード内に資格情報を記述することなく、Microsoft Entra の認証をサポートする任意のサービスに対して認証を行うことができます。
@@ -6293,8 +6251,6 @@ Azure リソースのマネージド ID をサポートするリソースの一�
 ## ユーザー割り当てマネージド ID の関連リソースを表示する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-view-associated-resources-for-an-identity
-- Service: entra-id / managed-identities
-- Article date: 2025-03-15
 - Summary: ユーザー割り当てマネージド ID に関連付けられている Azure リソースを表示するための詳細な手順
 
 この記事では、ユーザー割り当てマネージド ID に関連付けられている Azure リソースを表示する方法について説明します。 この機能はパブリック プレビューで利用できます。
@@ -6474,8 +6430,6 @@ Invoke-AzRestMethod -Path "/subscriptions/XXX-XXX-XXX-XXX/resourceGroups/test-rg
 ## マネージド ID の更新アクティビティとサインイン アクティビティを表示する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-view-managed-identity-activity
-- Service: entra-id / managed-identities
-- Article date: 2024-06-05
 - Summary: マネージド ID に対して行われたアクティビティと、マネージド ID によって実行される認証を表示する詳細な手順
 
 この記事では、マネージド ID に対して実行された更新と、マネージド ID によって行われたサインイン試行を表示する方法について説明します。
@@ -6565,8 +6519,6 @@ Invoke-AzRestMethod -Path "/subscriptions/XXX-XXX-XXX-XXX/resourceGroups/test-rg
 ## マネージド ID のサービス プリンシパルを表示する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-view-managed-identity-service-principal
-- Service: entra-id / managed-identities
-- Article date: 2025-03-14
 - Summary: マネージド ID のサービス プリンシパルを表示するための詳細な手順。
 
 Azure リソースのマネージド ID は、Microsoft Entra ID で自動的に管理される ID を Azure サービスに提供します。 この ID を使用して、コードに資格情報が含まれていなくても、Microsoft Entra 認証をサポートする任意のサービスに認証することができます。
@@ -6641,8 +6593,6 @@ Get-AzADServicePrincipal -DisplayName <Azure resource name>
 ## マネージド ID に関する既知の問題 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/known-issues
-- Service: entra-id / managed-identities
-- Article date: 2022-01-11
 - Summary: Azure リソースのマネージド ID に関する既知の問題。
 
 この記事では、マネージドID に関するいくつかの問題とその対処方法について説明します。 マネージド ID に関してよく寄せられる質問については、[よく寄せられる質問](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-faq)に関する記事をご覧ください。
@@ -6707,8 +6657,6 @@ az vm update -n <VM Name> -g <Resource Group> --remove tags.fixVM
 ## Azure CLI を使用してユーザー割り当てマネージド ID を管理する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/manage-user-assigned-managed-identities-azure-cli
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure CLI を使用して、ユーザー割り当てマネージド ID を管理します。
 
 Azure リソースのマネージド ID を使用すると、コードで資格情報を管理する必要がなくなります。 これらを使用して、アプリケーションの Microsoft Entra トークンを取得できます。 アプリケーションは、Microsoft Entra 認証をサポートするリソースにアクセスするときにトークンを使用できます。 ID は Azure で管理されるためユーザーが行う必要はありません。
@@ -6790,8 +6738,6 @@ JSON 応答内のユーザー割り当てマネージド ID には、キー `"Mi
 ## Azure portal を使用してユーザー割り当てマネージド ID を管理する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/manage-user-assigned-managed-identities-azure-portal
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure portal を使用して、ユーザー割り当てマネージド ID を管理します。
 
 Azure リソースのマネージド ID を使用すると、コードで資格情報を管理する必要がなくなります。 これらを使用して、アプリケーションの Microsoft Entra トークンを取得できます。 アプリケーションは、Microsoft Entra 認証をサポートするリソースにアクセスするときにトークンを使用できます。 ID は Azure で管理されるためユーザーが行う必要はありません。
@@ -6868,8 +6814,6 @@ Azure リソースのマネージド ID を使用すると、コードで資格�
 ## Azure Resource Manager を使用してユーザー割り当てマネージド ID を管理する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/manage-user-assigned-managed-identities-azure-resource-manager
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: Azure Resource Manager を使用して、ユーザー割り当てマネージド ID を管理します。
 
 Azure リソースのマネージド ID を使用すると、コードで資格情報を管理する必要がなくなります。 これらを使用して、アプリケーションの Microsoft Entra トークンを取得できます。 アプリケーションは、Microsoft Entra 認証をサポートするリソースにアクセスするときにトークンを使用できます。 ID は Azure で管理されるためユーザーが行う必要はありません。
@@ -6938,8 +6882,6 @@ Important
 ## PowerShell を使用してユーザー割り当てマネージド ID を管理する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/manage-user-assigned-managed-identities-powershell
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: PowerShell を使用して、ユーザー割り当てマネージド ID を管理します。
 
 Azure リソースのマネージド ID を使用すると、コードで資格情報を管理する必要がなくなります。 これらを使用して、アプリケーションの Microsoft Entra トークンを取得できます。 アプリケーションは、Microsoft Entra 認証をサポートするリソースにアクセスするときにトークンを使用できます。 ID は Azure で管理されるためユーザーが行う必要はありません。
@@ -7029,8 +6971,6 @@ Azure リソースのマネージド ID を使用すると、コードで資格�
 ## REST を使用してユーザー割り当てマネージド ID を管理する - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/manage-user-assigned-managed-identities-rest
-- Service: entra-id / managed-identities
-- Article date: 2025-09-09
 - Summary: REST を使用してユーザー割り当てマネージド ID を管理します。
 
 Azure リソースのマネージド ID を使用すると、コードで資格情報を管理する必要がなくなります。 これらを使用して、アプリケーションの Microsoft Entra トークンを取得できます。 アプリケーションは、Microsoft Entra 認証をサポートするリソースにアクセスするときにトークンを使用できます。 ID は Azure で管理されるためユーザーが行う必要はありません。
@@ -7135,8 +7075,6 @@ DELETE https://management.azure.com/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee
 ## マネージド ID の割り当て制限 (プレビュー) - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-assignment-restriction
-- Service: entra-id / managed-identities
-- Article date: 2026-07-10
 - Summary: 割り当て制限で、セキュリティと回復性を向上させるために、ユーザー割り当てマネージド ID のスコープを 1 つ以上のリソース プロバイダーに適用する方法について説明します。
 
 割り当て制限 (リソース制限とも呼ばれます) は、ユーザー割り当てマネージド ID のセキュリティ機能であり、ID を割り当てることができるリソース プロバイダーを制限します。 割り当ての制限は現在プレビュー段階です。 関連付けられていないサービス間で再利用できないように、マネージド ID を 1 つ以上のリソース プロバイダーに分離できます。
@@ -7233,8 +7171,6 @@ Azure ポータルの [**リソースの種類の選択**] ウィンドウには
 ## Azure リソースのマネージド ID に関してよく寄せられる質問 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-faq
-- Service: entra-id / managed-identities
-- Article date: 2025-02-27
 - Summary: マネージド ID に関してよく寄せられる質問
 
 ### 管理
@@ -7375,7 +7311,7 @@ ID のセキュリティ境界は、ID の添付先リソースです。 たと�
 
 各マネージド ID には、Microsoft Entra IDにサービス プリンシパルがあります。 このサービス プリンシパルは、ユーザー、グループ、アプリケーション、デバイス、サービス プリンシパルなどの他のディレクトリ オブジェクトと共に、テナントのディレクトリ オブジェクト クォータにカウントされます。
 
-他の重要なオブジェクトのディレクトリ容量を保持するために、新しいサービス プリンシパルによってディレクトリの使用量がテナントの合計ディレクトリ オブジェクト クォータの **98%を ** 超える場合、マネージド ID の作成はブロックされます。
+他の重要なオブジェクトのディレクトリ容量を保持するために、新しいサービス プリンシパルによってディレクトリの使用量がテナントの合計ディレクトリ オブジェクト クォータの **98%を**  超える場合、マネージド ID の作成はブロックされます。
 
 98% しきい値は、ディレクトリ オブジェクトの合計使用量に適用されます。 マネージド ID のみをカウントする個別のクォータではありません。
 
@@ -7425,8 +7361,6 @@ Important
 ## マネージド ID 用語集 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-glossary
-- Service: entra-id / managed-identities
-- Article date: 2025-08-19
 - Summary: Azure リソースのマネージド ID に関連する用語の包括的な用語集。
 
 この用語集では、Azure リソースのマネージド ID とその広範なエコシステムに関連する主要な用語と概念を定義します。
@@ -7534,14 +7468,12 @@ Important
 ## ユーザー割り当てマネージド ID の分離スコープ - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-isolation-scope
-- Service: entra-id / managed-identities
-- Article date: 2025-07-16
 - Summary: ユーザー割り当てマネージド ID の分離スコープと、それがセキュリティと回復性を向上させる方法について説明します。
 
 マネージド ID の分離スコープの値は、 `None` または `Regional`に設定できます。
 
-- *なし* (既定値): ID はすべてのリージョンで使用できます
-- *リージョン*: ID は、マネージド ID と同じリージョン内のソース リソースでのみ使用できます
+- *なし* (既定値): ID はすべてのリージョンにまたがって使用できます
+- *リージョン*: ID は、マネージド ID と同じリージョン内のソース リソースとグローバル ソース リソースで使用できます。
 
 分離スコープを `Regional` に設定すると、マネージド ID の使用が厳密にスコープ設定され、セキュリティと運用上の境界に合わせて調整されます。 ユーザー割り当てマネージド ID のリージョン分離は、マネージド ID を使用できる場所を制限することで、セキュリティと回復性を向上するのに役立ちます。
 
@@ -7556,8 +7488,12 @@ Important
 
 リージョン分離は、マネージド ID とソース リソースの間の関係に適用されます。 リージョン分離スコープを有効にする場合:
 
-- マネージド ID は、同じリージョン内のソース リソースにのみ割り当てることができます。
+- マネージド ID は、同じリージョン内のソース リソースとグローバル ソース リソースに割り当てられます。
 - ソース リソースは、(適切なロールのアクセス許可を持つ) 他のリージョンのターゲット リソースに引き続きアクセスできます。 たとえば、米国西部のソース リソースに割り当てられたマネージド ID を使用して、スペイン中部またはアラブ首長国連邦北部のターゲット リソースにアクセスできます。
+
+Note
+
+グローバル ソース リソースには、分離スコープが `Regional` に設定されている場合でも、ユーザー割り当てマネージド ID を割り当てることができます。 この動作は設計によるものです。
 
 ### リージョン分離の利点
 
@@ -7609,8 +7545,6 @@ Important
 ## マネージド ID を持つ Azure サービスとリソース - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identities-status
-- Service: entra-id / managed-identities
-- Article date: 2025-05-09
 - Summary: セキュリティで保護された資格情報のない認証のためにマネージド ID をサポートする Azure サービスとリソースの種類について説明します。
 
 Azure リソースのマネージド アイデンティティは、Microsoft Entra ID で自動的に管理される ID を提供し、Azure サービスへの安全で資格情報を不要とする認証を可能にします。 この記事では、マネージド ID をサポートする Azure サービスとリソースの種類の一覧を示します。
@@ -7859,8 +7793,6 @@ Azure リソースのマネージド アイデンティティは、Microsoft Ent
 ## マネージド システム ID に関するベスト プラクティスの推奨事項 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations
-- Service: entra-id / managed-identities
-- Article date: 2025-03-14
 - Summary: ユーザー割り当てとシステム割り当てのマネージド ID の使い分けに関する推奨事項
 
 Azure のマネージド ID は、Azure リソースで実行されているアプリケーションの資格情報を安全かつ便利に管理する方法を提供します。 この記事では、ユーザー割り当てマネージド ID とシステム割り当てマネージド ID の選択に関するベスト プラクティスの推奨事項について説明します。これにより、ID 管理を最適化し、管理オーバーヘッドを削減できます。
@@ -7973,8 +7905,6 @@ ID のグループとロールがアクセス トークン内の要求である�
 ## Azure リソースのマネージド ID - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview
-- Service: entra-id / managed-identities
-- Article date: 2025-08-19
 - Summary: Azure リソースのマネージド ID の概要。
 
 サービス間の通信をセキュリティで保護するために使用されるシークレット、資格情報、証明書、キーの管理は、開発者にとって共通の課題です。 シークレットと証明書の手動処理は、セキュリティの問題と停止の既知の原因です。 マネージド ID により、開発者はこれらの資格情報を管理する必要がなくなります。 アプリケーションは、マネージド ID を使用して、資格情報を管理することなく Microsoft Entra トークンを取得できます。
@@ -8071,8 +8001,6 @@ Azure リソースのマネージド ID は、Microsoft Entra 認証をサポー
 ## 開発者向けの概要とガイドライン - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview-for-developers
-- Service: entra-id / managed-identities
-- Article date: 2024-09-26
 - Summary: 開発者が Azure リソース用マネージド ID を使用する方法の概要。
 
 マネージド ID がサポートされている Azure リソースには、Microsoft Entra 認証をサポートしている Azure リソースに接続するためにマネージド ID を指定するオプションが**常に**用意されています。 マネージド ID のサポートにより、開発者はコードで資格情報を管理しなくて済みます。 マネージド ID は、それをサポートしている Azure リソースを操作する場合に推奨される認証オプションです。 [マネージド ID の概要をご覧ください](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)。
@@ -8705,8 +8633,6 @@ func main() {
 ## マネージド ID 認証用のクライアント ライブラリ - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/reference-managed-identity-libraries
-- Service: entra-id / managed-identities
-- Article date: 2024-11-11
 - Summary: Azure リソースのマネージド ID を使用してアプリを認証するために使用できるクライアント ライブラリについて説明します。
 
 このドキュメントでは、Azure リソースのマネージド ID を使用してアプリケーションを認証するために使用できるクライアント ライブラリの概要について説明します。 これらのライブラリには、Azure ID ライブラリと Microsoft Authentication Libraries (MSAL) が含まれます。
@@ -8741,8 +8667,6 @@ Azure サービスがこれらのライブラリの上にクライアント ラ�
 ## Azure でのシークレットレス認証 - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/secretless-authentication
-- Service: entra-id / managed-identities
-- Article date: 2025-05-09
 - Summary: 資格情報のリスクを軽減し、セキュリティを強化し、ゼロ トラスト原則を使用してユーザー エクスペリエンスを合理化するための Azure でのシークレットレス認証について説明します。
 
 パスワードとセキュリティ キーは何十年もの間、デジタル セキュリティの基盤でしたが、最新の脅威に対応することはできなくなりました。 ゼロ トラスト モデルに合わせたシークレットレス認証は、アクセス制御とユーザー検証を資格情報なしのアプローチに移行します。 シークレットレス認証では、パスワード、証明書、シークレット、セキュリティ キーなどの従来の共有資格情報に依存することなく、クラウドでセキュリティで保護されたアプリケーションを設計する必要があります。 シークレットレス認証には、次の利点があります。
@@ -8823,8 +8747,6 @@ Microsoft Entra またはアクセスにパスワード、シークレット、�
 ## チュートリアル - Linux VM/VMSS を使用して Azure リソースにアクセスする - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/tutorial-linux-managed-identities-vm-access
-- Service: entra-id / managed-identities
-- Article date: 2024-06-10
 - Summary: Linux VM/VMSS を使用して Azure リソースにアクセスする方法を示すチュートリアル。
 
 ### 前提条件
@@ -9539,19 +9461,19 @@ Response:
 "expires_on":"1504130527",
 "not_before":"1504126627",
 "resource":"https://vault.azure.net",
-"token_type":"Bearer"} 
+"token_type":"Bearer"} 
 ```
 
 このアクセス トークンを使用して Azure Key Vault に認証することができます。 次の CURL 要求は、CURL と Key Vault REST API を使用して Key Vault からシークレットを読み取る方法を示しています。 Key Vault の URL が必要です。これは、Key Vault の **[概要]** ページの **[Essentials]** セクションにあります。 前の呼び出しで取得したアクセス トークンも必要になります。
 
 ```bash
-curl 'https://<YOUR-KEY-VAULT-URL>/secrets/<secret-name>?api-version=2016-10-01' -H "Authorization: Bearer <ACCESS TOKEN>" 
+curl 'https://<YOUR-KEY-VAULT-URL>/secrets/<secret-name>?api-version=2016-10-01' -H "Authorization: Bearer <ACCESS TOKEN>" 
 ```
 
 応答は次のようになります。
 
 ```bash
-{"value":"p@ssw0rd!","id":"https://mytestkeyvault.vault.azure.net/secrets/MyTestSecret/7c2204c6093c4d859bc5b9eff8f29050","attributes":{"enabled":true,"created":1505088747,"updated":1505088747,"recoveryLevel":"Purgeable"}} 
+{"value":"p@ssw0rd!","id":"https://mytestkeyvault.vault.azure.net/secrets/MyTestSecret/7c2204c6093c4d859bc5b9eff8f29050","attributes":{"enabled":true,"created":1505088747,"updated":1505088747,"recoveryLevel":"Purgeable"}} 
 ```
 
 Key Vault からシークレットを取得した後は、名前とパスワードを必要とするサービスへの認証にそのシークレットを使用できます。
@@ -9628,7 +9550,7 @@ curl 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-
 URL は大文字と小文字が区別されるため、前にリソース グループ名の指定で使ったものと同じ大文字と小文字の使い分けになっていること、および `resourceGroup` の "G" が大文字になっていることを確認します。
 
 ```bash
-curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
+curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
 ```
 
 特定のリソース グループの情報を含む応答が返されます。
@@ -9642,7 +9564,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 {
   "provisioningState":"Succeeded"
   }
-} 
+} 
 ```
 
 ::: zone-end

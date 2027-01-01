@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 監視・正常性 (ログ / レポート) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 79
+Pages in this file: 80
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 79
 ## Microsoft Entra の監視と正常性に関するドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID でログ、レポート、監視ツールを使用する方法について学習します。
 
 Microsoft Entra ID でログ、レポート、監視統合、ブック、レコメンデーションにアクセスして使用する方法について学習します。
@@ -69,8 +67,6 @@ Microsoft Entra ID でログ、レポート、監視統合、ブック、レコ�
 ## 監視と正常性アクティビティ ログのスキーマの詳細 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-activity-log-schemas
-- Service: entra-id / monitoring-health
-- Article date: 2025-05-27
 - Summary: Microsoft Entra の監査、ログイン、ログのスキーマで見つかった詳細を解釈する方法について説明します。
 
 この記事では、Microsoft Entra アクティビティ ログに含まれる情報、ならびにそのスキーマが他のサービスで使用される方法について説明します。 この記事では、Microsoft Entra 管理センターと Microsoft Graph のスキーマについて説明します。 いくつかの主要なフィールドについて説明します。
@@ -149,8 +145,6 @@ Microsoft Entra のお客様は、Log Analytics ワークスペースに送信�
 ## Microsoft Entra ID 監査ログについて説明します - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs
-- Service: entra-id / monitoring-health
-- Article date: 2026-06-05
 - Summary: Microsoft Entra 監査ログでキャプチャされるアクティビティとイベントの種類と、トラブルシューティングにログを使用する方法について説明します。
 
 Microsoft Entra アクティビティ ログには監査ログが含まれます。これは、Microsoft Entra ID でログに記録されたすべてのイベントに関する包括的なレポートです。 アプリケーション、グループ、ユーザー、ライセンスへの変更はすべて、Microsoft Entra 監査ログにキャプチャされます。
@@ -242,8 +236,6 @@ Microsoft 365 のアクティビティ ログは、[Microsoft 365 管理セン�
 ## Microsoft Entra ID からのストリーミングに使用できるログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-diagnostic-settings-logs-options
-- Service: entra-id / monitoring-health
-- Article date: 2025-04-16
 - Summary: 格納、分析、または監視用エンドポイントへのストリーミングに使用できる Microsoft Entra ログについて説明します。
 
 Microsoft Entra ID 診断設定を使用し、長期保持とデータ分析情報のために、アクティビティ ログを複数のエンドポイントにルーティングできます。 ルーティングするログを選択し、エンドポイントを選択します。
@@ -348,8 +340,6 @@ Active Directory フェデレーション サービス (AD FS) アプリケー�
 ## Microsoft Entra ID でフラグ付きサインインについて説明します - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-flagged-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: Microsoft Entra ID でのサインインの問題のトラブルシューティングに、フラグ付きサインイン機能を使用する方法について説明します。
 
 IT 管理者は、サインインの問題をできるだけ早く解決してユーザーのブロックを解除したいと考えています。 サインイン ログで使用可能なデータの量が原因で、適切な情報を見つけるのが難しい場合があります。
@@ -370,7 +360,7 @@ Microsoft Entra のサインイン イベントは、ユーザーのサインイ
 
 ### しくみ
 
-ユーザーは、サインイン エラーが表示された場合は、フラグを有効にすることを選択できます。 その後 20 分間、同じブラウザーとクライアント デバイスまたはコンピューターでのそのユーザーからのサインイン イベントは、サインイン ログに *[確認用にフラグが設定されています：はい] *と表示されます。 20 分後、フラグは自動的にオフになります。
+ユーザーは、サインイン エラーが表示された場合は、フラグを有効にすることを選択できます。 その後 20 分間、同じブラウザーとクライアント デバイスまたはコンピューターでのそのユーザーからのサインイン イベントは、サインイン ログに *[確認用にフラグが設定されています：はい]* と表示されます。 20 分後、フラグは自動的にオフになります。
 
 - Microsoft Entra ID にサインインしているすべてのユーザーは、メンバーユーザーであれ、ゲストユーザーであれ、サインインにレビュー用のフラグを付ける可能性があります。
 - フラグ付きサインイン イベントを確認するには、サインイン ログを読み取るアクセス許可が必要です。 詳細については、[アクティビティ ログにアクセスする方法](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-access-activity-logs#prerequisites) を参照してください。
@@ -428,8 +418,6 @@ UPN (例: user@contoso.com) による特定のユーザーのフラグ付きサ�
 ## ID セキュリティ スコアとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-identity-secure-score
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: ID セキュリティ スコアを使用して、Microsoft Entra テナントのセキュリティ体制を改善する方法について説明します。
 
 ID セキュリティ スコアは、セキュリティに関する Microsoft の推奨事項にどの程度適合しているかを示すインジケーターとして機能する割合として表示されます。 ID セキュリティ スコアの各改善アクションは、構成に合わせて調整されます。 スコアにアクセスし、Microsoft Entra の推奨事項でスコアに関連する個々の推奨事項を表示できます。 また、時間の経過と同時にスコアがどのように変化するかを確認することもできます。
@@ -543,8 +531,6 @@ ID セキュリティ スコアは、Microsoft セキュリティ スコアの I
 ## 対話型のユーザー サインインログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-interactive-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: Microsoft Entra の監視と正常性の対話型ユーザー サインイン ログでキャプチャされる情報の種類について説明します。
 
 Microsoft Entra の監視と正常性には、テナントの正常性を監視するのに役立ついくつかの種類のサインイン ログが用意されています。 対話型ユーザー サインインは、Microsoft Entra 管理センターの既定のビューです。
@@ -620,8 +606,6 @@ Microsoft Entra ID により、認証と認可のためのトークンが発行�
 ## Microsoft Entra アクティビティ ログ統合オプション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-log-monitoring-integration-options-considerations
-- Service: entra-id / monitoring-health
-- Article date: 2025-05-27
 - Summary: Microsoft Entra アクティビティ ログとストレージおよび分析ツールを統合するためのオプションと考慮事項の概要。
 
 Microsoft Entra ID の**診断設定**を使って、長期のデータ保持と分析情報のために、アクティビティ ログを複数のエンドポイントにルーティングできます。 ストレージのログをアーカイブし、セキュリティ情報イベント管理 (SIEM) ツールにルーティングし、ログを Azure Monitor ログと統合できます。
@@ -650,7 +634,7 @@ Microsoft Entra ID の**診断設定**を使って、長期のデータ保持と
 
 基本的なトラブルシューティング タスクを実行していても、ログを 30 日以上保持する必要がない場合は、Microsoft Entra 管理センターまたは Microsoft Graph API を使用してアクティビティ ログにアクセスすることをお勧めします。 シナリオのログをフィルター処理し、必要に応じてエクスポートまたはダウンロードできます。
 
-トラブルシューティング タスク * および * を実行していて、ログを 30 日以上保持する必要がある場合は、長期的なストレージ オプションを確認してください。
+トラブルシューティング タスク  *および*  を実行していて、ログを 30 日以上保持する必要がある場合は、長期的なストレージ オプションを確認してください。
 
 #### 長期ストレージ
 
@@ -739,8 +723,6 @@ Microsoft Entra 管理センターからログをダウンロードしていな�
 ## マネージド ID のサインイン ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-managed-identity-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: Microsoft Entra の監視と正常性のマネージド ID サインイン ログでキャプチャされる情報の種類について説明します。
 
 Azure リソースのマネージド ID によるサインインは、資格情報管理の簡略化のために Azure でシークレットが管理されているリソースによって実行されたサインインです。 マネージド資格情報を持つ仮想マシンは、Microsoft Entra ID を使用してアクセス トークンを取得します。
@@ -768,8 +750,6 @@ Azure リソースのマネージド ID によるサインインは、資格情�
 ## Microsoft Entra Health の監視について - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-microsoft-entra-health
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: Microsoft Entra Health を使用して、複数の ID シナリオと認証可用性率を使用してテナントの正常性を監視する
 
 Microsoft Entra Health は、継続的な低遅延の正常性監視と、[サービス レベル アグリーメント (SLA)](https://azure.microsoft.com/support/legal/sla/active-directory/v1_1/) に関する過去データのレポート機能を通じて、Microsoft Entra テナントの可観測性を提供します。 低待機時間の正常性監視ソリューションには、シグナルと呼ばれる一連の正常性メトリック データ ストリームが含まれており、IT 運用チームが Microsoft Entra の一般的なシナリオで高いレベルのアップタイムとサービスを維持できるように設計されたアラートが組み込まれています。 SLA の達成は、Microsoft Entra ID のコア認証の可用性を毎月評価するソリューションです。
@@ -836,8 +816,6 @@ Microsoft Entra Health では、次の主要なシナリオを監視できます
 ## 非対話型サインイン ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-noninteractive-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-09
 - Summary: Microsoft Entra の監視と正常性の非対話型サインイン ログでキャプチャされるアクティビティの種類について説明します。
 
 Microsoft Entra の監視と正常性には、テナントの正常性を監視するのに役立ついくつかの種類のサインイン ログが用意されています。 非対話型サインインは、Microsoft Entra 管理センターのユーザー サインイン ログのサブセットです。
@@ -896,8 +874,6 @@ Microsoft Entra で日時以外が同じ複数のサインイン情報がログ�
 ## Microsoft Entra ID でのユーザー プロビジョニング ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs
-- Service: entra-id / monitoring-health
-- Article date: 2025-03-17
 - Summary: Microsoft 以外のサービスがユーザーをプロビジョニングする際に Microsoft Entra ID のユーザー プロビジョニング ログに追加される詳細について説明します。
 
 Microsoft Entra ID は、複数の Microsoft 以外のサービスと統合して、テナントにユーザーをプロビジョニングします。 プロビジョニングされたユーザーに関する問題を解決する必要がある場合、Microsoft Entra プロビジョニング ログで記録された情報を利用して解決策を見つけることができます。
@@ -971,8 +947,6 @@ Log Analytics とブックのクエリ機能とアラート機能を使用する
 ## サービス プリンシパルのサインイン ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-service-principal-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2025-03-17
 - Summary: Microsoft Entra の監視と正常性のサービス プリンシパル サインイン ログでキャプチャされたアクティビティについて説明します。
 
 対話型および非対話型のユーザー サインインとは異なり、サービス プリンシパルのサインインにはユーザーが関与しません。 そうではなく、アプリやサービス プリンシパルなど、非ユーザー アカウントによるサインインです (ただし、マネージド ID のサインインは除きます。これは、マネージド ID サインイン ログにのみ記録されます)。 これらのサインインにおいては、アプリまたはサービスによって、それ自身の資格情報 (認証またはリソースへのアクセスのための証明書やアプリ シークレットなど) が提供されます。
@@ -1008,8 +982,6 @@ Log Analytics とブックのクエリ機能とアラート機能を使用する
 ## サインイン ログのアクティビティの詳細について - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-in-log-activity-details
-- Service: entra-id / monitoring-health
-- Article date: 2026-03-04
 - Summary: Microsoft Entra サインイン ログのアクティビティの詳細で各タブに表示される情報について説明します。
 
 Microsoft Entra では、コンプライアンス上の目的のために Azure テナントへのすべてのサインインがログに記録されます。 IT 管理者は、ログの値を正しく解釈できるように、サインイン ログの値の意味を把握しておく必要があります。
@@ -1195,8 +1167,6 @@ Microsoft Entra ID のサインイン アクティビティは、以下の 3 つ
 ## Microsoft Entra ID のサインイン ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2025-11-07
 - Summary: Microsoft Entra の監視と正常性で使用できるさまざまな種類のサインイン ログについて説明します。
 
 Microsoft Entra では、内部アプリとリソースを含む Microsoft Entra テナントへのすべてのサインインが記録されます。 IT 管理者は、ログの値を正しく解釈できるように、サインイン ログの詳細についての意味を把握しておく必要があります。
@@ -1295,8 +1265,6 @@ Office 365 管理 API を使用して、Microsoft [365](https://learn.microsoft.
 ## Microsoft Entra External ID のサインアップ ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-ups
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-30
 - Summary: Microsoft Entra External ID の監視と正常性で使用できるサインアップ ログについて説明します。
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -1334,8 +1302,6 @@ Microsoft Entra External ID によって提供されるサインアップ ログ
 ## 使用状況と分析情報のレポート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-usage-insights-report
-- Service: entra-id / monitoring-health
-- Article date: 2026-10-29
 - Summary: Microsoft Entra ID の使用状況と分析情報レポートを使用して探索できる情報について説明します。
 
 Microsoft Entra **の使用状況と分析情報** のレポートを使用すると、サインイン データのアプリケーション中心のビューを取得できます。 使用状況と分析情報には、認証方法、サービス プリンシパルのサインイン、アプリケーション資格情報アクティビティに関するレポートが含まれます。 次の質問への回答を導き出すことができます。
@@ -1551,8 +1517,6 @@ GET https://graph.microsoft.com/beta/reports/servicePrincipalSignInActivities/{i
 ## 条件付きアクセス と Microsoft Entra アクティビティ ログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/how-to-view-applied-conditional-access-policies
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-19
 - Summary: Microsoft Entra アクティビティ ログで条件付きアクセスの詳細を表示して、ポリシーの影響を評価できるようにする方法について説明します。
 
 条件付きアクセス ポリシーを使用すると、ユーザーがどのように Azure および Microsoft Entra のリソースにアクセスできるかを制御できます。 テナント管理者は、条件付きアクセス ポリシーがテナントへのサインインに与える影響を判断し、必要に応じてアクションを実行できるようにする必要があります。 また、条件付きアクセス ポリシーに最近加えられた変更について監査ログを表示する必要がある場合があります。
@@ -1719,8 +1683,6 @@ Microsoft Entra 監査ログには、条件付きアクセス ポリシーの変
 ## Microsoft Entra ID 内でアクティビティ ログにアクセスする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-access-activity-logs
-- Service: entra-id / monitoring-health
-- Article date: 2026-06-24
 - Summary: Microsoft Entra ID のアクティビティ ログにアクセスして統合するための適切な方法を選択する方法。
 
 Microsoft Entra ログに収集されたデータを使用すると、Microsoft Entra テナントの多くの側面を評価することができます。 幅広いシナリオに対応できるよう、Microsoft Entra ID では、アクティビティ ログ データにアクセスするためのオプションがいくつか提供されています。 IT 管理者は、シナリオに適したアクセス機構を選択できるように、これらのオプションのユース ケースを理解する必要があります。
@@ -1950,8 +1912,6 @@ Microsoft Entra 管理センターまたは Microsoft Graph APIを使用して�
 ## Log Analytics を使用してアクティビティ ログを分析する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics
-- Service: entra-id / monitoring-health
-- Article date: 2026-02-27
 - Summary: Log Analytics クエリを使用して、監査、サインイン、プロビジョニングのログMicrosoft Entra ID分析する方法について説明します。
 
 [Azure Monitor ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs)で Microsoft Entra アクティビティ ログを統合したら、Log Analytics と Azure Monitor ログの機能を使用して、環境に関する分析情報を得ることができます。
@@ -2119,8 +2079,6 @@ SigninLogs
 ## Microsoft Graph を使ってアクティビティ ログを分析する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-analyze-activity-logs-with-microsoft-graph
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-30
 - Summary: Microsoft Graph レポート API を使用して、Microsoft Entra のサインイン ログと監査ログにアクセスして分析する方法について説明します。
 
 Microsoft Entra [Reporting API](https://learn.microsoft.com/ja-jp/graph/api/resources/azure-ad-auditlog-overview)は、一連の REST API を使用してデータにプログラムによるアクセスを提供します。 これらの API は、多くのプログラミング言語やツールから呼び出すことができます。
@@ -2261,8 +2219,6 @@ Microsoft Graph PowerShell コマンドレット:
 ## Microsoft Entra プロビジョニング ログを分析する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-analyze-provisioning-logs
-- Service: entra-id / monitoring-health
-- Article date: 2026-08-03
 - Summary: 管理センター、Microsoft Graph、および Microsoft MCP Server for Enterprise を使用して、Microsoft Entraプロビジョニング ログを表示、ダウンロード、分析する方法について説明します。
 
 Microsoft Entra プロビジョニング ログには、テナントで発生するプロビジョニング イベントに関する詳細が示されます。 プロビジョニング ログにキャプチャされた情報を使用して、プロビジョニングされているユーザーに関する問題のトラブルシューティングに役立てることができます。
@@ -2470,8 +2426,6 @@ Tip
 ## アクティビティ ログをストレージ アカウントにアーカイブする方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-archive-logs-to-storage-account
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-08
 - Summary: 診断設定を通じて Microsoft Entra アクティビティ ログをストレージ アカウントにアーカイブする方法について説明します。
 
 Microsoft Entra アクティビティ ログを [既定の保持期間](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-reports-data-retention)よりも長く保存する必要がある場合は、ログをストレージ アカウントにアーカイブできます。 BLOB ストレージ アカウントではなく、一般的なストレージ アカウントを使用することをお勧めします。 ストレージの価格情報については、 [Azure Storage 料金計算ツール](https://azure.microsoft.com/pricing/calculator/?service=storage)を参照してください。
@@ -2511,8 +2465,6 @@ Microsoft Entra アクティビティ ログを [既定の保持期間](https://
 ## Microsoft Entra 診断設定を構成する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-configure-diagnostic-settings
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-16
 - Summary: アクティビティ ログを SIEM ツールと統合するように Microsoft Entra 診断設定を構成する方法について説明します。
 
 Microsoft Entra ID の **診断設定** を使用すると、ログを Azure Monitor と統合したり、ログをイベント ハブにストリーミングしたり、ログをストレージ アカウントにアーカイブしたりできます。 複数の診断設定を作成して、アクティビティ ログを異なる宛先に送信することができます。
@@ -2603,8 +2555,6 @@ Log Analytics ワークスペースにログを送信したり、ログをイベ
 ## 正常性通知を構成する方法 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-configure-health-alert-notifications
-- Service: entra-id / monitoring-health
-- Article date: 2025-07-31
 - Summary: テナントの正常性を監視および改善するために、Microsoft Entra の正常性監視メールと Webhook 通知を構成する方法について説明します。
 
 Microsoft Entra Health は、いくつかの主要な ID シナリオに対してテナント レベルのメトリックと正常性シグナルを提供します。 これらのシグナルは異常検出サービスに送られ、重大な変更が検出されたときにアラートがトリガーされます。 アラートがトリガーされたときの電子メール通知と Webhook 通知を構成できます。
@@ -2772,8 +2722,6 @@ Content-Type: application/json
 ## Microsoft Entra の推奨事項の電子メールを構成する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-configure-recommendation-email-notifications
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-20
 - Summary: テナントに対して自動的に生成された Microsoft Entra 推奨メール通知設定を構成する方法について説明します。
 
 Microsoft Entra の推奨事項は、テナントの正常性とセキュリティを監視および維持するための強力なリソースです。 テナントに対して新しい推奨事項が利用可能になると、特定のテナント管理者ロールに電子メール通知が送信されます。 これらのメールは、管理者が最新の推奨事項を確認し、迅速なアクションを実行できるようにするのに役立ちますが、テナントに対してこれらのメールをオフにすることができます。
@@ -2816,8 +2764,6 @@ Microsoft Entra のすべての推奨事項に関するすべての電子メー�
 ## Microsoft Entra ID でアクティビティ ログをカスタマイズおよびフィルター処理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-customize-filter-logs
-- Service: entra-id / monitoring-health
-- Article date: 2025-11-07
 - Summary: Microsoft Entra アクティビティ ログの列とフィルターをカスタマイズして、結果を分析できるようにする方法について説明します。
 
 サインイン ログは、ユーザー アクセスの問題をトラブルシューティングし、危険なサインイン アクティビティを調査するためによく使用されるツールです。 監査ログでは、Microsoft Entra ID でログに記録されたすべてのイベントを収集し、環境の変更を調査するために使用できます。 Microsoft Entra 管理センターでサインイン ログのビューをカスタマイズするために選択できる列は 30 以上あります。 ニーズに合わせて、監査ログとプロビジョニング ログをカスタマイズおよびフィルター処理することもできます。
@@ -3026,8 +2972,6 @@ Note
 ## Microsoft Entra ID でログをダウンロードする方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-download-logs
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-08
 - Summary: Microsoft Entra ID で監査、サインイン、プロビジョニングのログ データをダウンロードして手動で保存する方法。
 
 Microsoft Entra 管理センターでは、次の 3 種類のアクティビティ ログにアクセスできます。
@@ -3129,8 +3073,6 @@ Microsoft Entra ID は、ライセンスに応じて、特定の期間のアク�
 ## Microsoft Entra ログを Azure Monitor ログと統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-06
 - Summary: 問い合わせと分析のために Azure Active Directory のログを Microsoft Entra アクティビティ ログと統合する方法について説明します。
 
 Microsoft Entra ID の **診断設定** を使用すると、Azure Monitor とログを統合して、サインイン アクティビティとテナント内の変更の監査証跡を他の Azure データと共に分析できます。
@@ -3194,8 +3136,6 @@ Microsoft Entra ID 以外の Azure リソース用に Log Analytics ワークス
 ## ヘルスモニタリングアラートを調査する方法 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-investigate-health-scenario-alerts
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-02
 - Summary: Microsoft Entra正常性監視アラートを調査して、テナントの正常性を監視および改善する方法について説明します。
 
 Microsoft Entra正常性の監視は、一連の正常性メトリックとインテリジェント アラートを使用して、Microsoft Entra テナントの正常性を監視するのに役立ちます。 正常性メトリックは異常検出サービス (機械学習を使用してテナントのパターンを理解) に取り込まれます。 異常検出サービスで、いずれかのテナント レベル パターンの重大な変更が識別されると、アラートがトリガーされます。
@@ -3466,8 +3406,6 @@ Content-Type: application/json
 ## Entra Internet Access ポリシーによってブロックされているインターネット アプリケーションを調査する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-investigate-internet-access-signals
-- Service: entra-id / monitoring-health
-- Article date: 2026-09-14
 - Summary: Microsoft Entra Health 監視ツールを使用して、インターネット アプリケーションが Microsoft Entra インターネット アクセス ポリシーによってブロックされるシナリオを監視および調査する方法について説明します。
 
 Microsoft Entra Health の監視には、潜在的な問題または障害の状態が検出されたときに監視およびアラートを生成できる一連のテナント レベルの正常性メトリックが用意されています。 Microsoft Entra インターネット アクセス ポリシーによってブロックされるインターネット アプリケーションなど、監視できる正常性シナリオは複数あります。
@@ -3579,8 +3517,6 @@ Web カテゴリ、URL、FQDN、またはワイルドカードルールは、ユ
 ## Microsoft Entra Private Access コネクタを必要とするプライベート アプリケーション アクセスを調査する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-investigate-private-access-connector-signals
-- Service: entra-id / monitoring-health
-- Article date: 2026-09-14
 - Summary: Microsoft Entra Health 監視ツールを使用して、Microsoft Entra Private Access コネクタを必要とするプライベート アプリケーション アクセス シナリオを監視およびトラブルシューティングする方法について説明します。
 
 Microsoft Entra Health の監視には、潜在的な問題または障害の状態が検出されたときに監視およびアラートを生成できる一連のテナント レベルの正常性メトリックが用意されています。 Microsoft Entra Private Access コネクタの可用性を必要とするプライベート アプリケーション アクセスなど、監視できる正常性シナリオは複数あります。
@@ -3695,8 +3631,6 @@ Microsoft Entra Health のしくみの詳細については、以下を参照し
 ## グローバル セキュリティで保護されたアクセスのリモート ネットワーク接続を調査する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-investigate-remote-networks-scenario-signals
-- Service: entra-id / monitoring-health
-- Article date: 2026-09-14
 - Summary: Microsoft Entra Health 監視を使用してリモート ネットワーク接続を監視およびトラブルシューティングする方法について説明します。
 
 Microsoft Entra Health の監視には、潜在的な問題または障害の状態が検出されたときに監視およびアラートを生成できる一連のテナント レベルの正常性メトリックが用意されています。 監視できるシステム健全性シナリオには、Global Secure Access のリモート ネットワーク接続を含む複数のものがあります。
@@ -3816,8 +3750,6 @@ CPE の停止、インターネット接続の問題、または CPE とグロ�
 ## 非アクティブなユーザー アカウントを管理する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-manage-inactive-user-accounts
-- Service: entra-id / monitoring-health
-- Article date: 2025-02-21
 - Summary: 非アクティブまたは古くなった Microsoft Entra ユーザー アカウントを、Microsoft Entra 管理センターと Microsoft Graph を使用して、検出および解決する方法について説明します。
 
 大規模な環境では、従業員が退職したときに、ユーザー アカウントが必ず削除されるとは限りません。 このような使用されなくなったユーザー アカウントはセキュリティ上のリスクとなるため、IT 管理者はそれらを検出して処理する必要があります。
@@ -3982,8 +3914,6 @@ GET `https://graph.microsoft.com/v1.0/users?$filter=startswith(displayName,'Isab
 ## Microsoft Entra ログをイベント ハブにストリーム配信する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-stream-logs-to-event-hub
-- Service: entra-id / monitoring-health
-- Article date: 2024-09-27
 - Summary: SIEM ツール統合と分析のために Microsoft Entra アクティビティ ログをイベント ハブにストリーミングする方法についてご確認ください。
 
 Microsoft Entra テナントでは、毎秒大量のデータが生成されます。 サインイン アクティビティとテナント内で行われた変更のログは、蓄積して分析が困難な程多くのデータとなります。 セキュリティ情報イベント管理 (SIEM) ツールとの統合は、環境に関する分析情報を得るのに役立ちます。
@@ -4081,8 +4011,6 @@ Azure Monitor 診断で現在の SIEM がまだサポートされていない場
 ## サインイン エラーのトラブルシューティング方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-11
 - Summary: Microsoft Entra 管理センターで Microsoft Entra レポートを使用してサインイン エラーのトラブルシューティングを行う方法について説明します
 
 Microsoft Entra のサインイン ログでは、次のように組織内のアプリケーションへのアクセスの管理に関する質問への回答を見つけることができます。
@@ -4173,8 +4101,6 @@ Microsoft Entra のサインイン ログでは、次のように組織内のア
 ## サインアップ エラーのトラブルシューティング方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-troubleshoot-sign-up-errors
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-30
 - Summary: Microsoft Entra 管理センターで Microsoft Entra レポートを使用してサインアップ エラーのトラブルシューティングを行う方法について説明します
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -4225,8 +4151,6 @@ Microsoft Entra サインアップ ログは、外部テナント内のアプリ
 ## Microsoft Entra の推奨事項を使用する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-use-recommendations
-- Service: entra-id / monitoring-health
-- Article date: 2025-08-22
 - Summary: Microsoft Entra の推奨事項を使用して、お使いのテナントの正常性を監視および改善する方法について説明します。
 
 Microsoft Entra の推奨事項機能は、実行可能なガイダンスを含むパーソナライズされた分析情報を以下のために提供します。
@@ -4381,8 +4305,6 @@ GET /directory/recommendations/{recommendationId}/impactedResources
 ## Microsoft Entra のサインイン診断を使用する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-use-sign-in-diagnostics
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-02
 - Summary: Microsoft Entra ID のサインイン診断ツールを使用してサインイン関連のシナリオをトラブルシューティングする方法。
 
 失敗したサインインの理由を特定することは、たちまち難しい作業になるおそれがあります。 サインインの試行中に何が起こったかを分析し、問題を解決するために利用できる推奨事項を調査する必要があります。 Microsoft サポートなど他の組織を関与させずに問題を解決するのが理想的です。 このような状況にある場合は、Microsoft Entra ID のサインイン診断を使用できます。これは、Microsoft Entra ID でのサインインを調査するのに役立つツールです。
@@ -4594,8 +4516,6 @@ Note
 ## Microsoft Entra ブックの使用方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-use-workbooks
-- Service: entra-id / monitoring-health
-- Article date: 2024-10-02
 - Summary: Microsoft Entra ID 用の Azure Monitor ブックを使用して、ID 関連のアクティビティ、傾向、ギャップを分析する方法について説明します。
 
 ブックは、Microsoft Entra ID と Azure Monitor にあります。 両方の種類のブックの概念、プロセス、およびベスト プラクティスは同じですが、Microsoft Entra ID のブックでは、Microsoft Entra ID に関連付けられている ID 管理シナリオのみがカバーされています。
@@ -4705,8 +4625,6 @@ Log Analytics RBAC ロールの詳細については、 [Azure の組み込み�
 ## テナントでサービス プリンシパルが作成された理由を調査する手順 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-view-service-principal-creation-with-audit-log-properties
-- Service: entra-id / monitoring-health
-- Article date: 2026-06-05
 - Summary: 新しい監査ログ プロパティを使用して、テナントに新規サービス プリンシパルが追加された理由を理解します。
 
 テナントに新しいサービス プリンシパルが出現したら、その作成された理由と、そのプロセスが誰によって開始されたのかを理解したい場合があります。 [新しい監査ログのプロパティ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/understand-service-principal-creation-with-new-audit-log-properties)`ServicePrincipalProvisioningType`、`SubscribedSkus`、および`AppOwnerOrganizationId`は、サービス プリンシパルが Microsoft によってプロビジョニングされたか、ユーザーによって作成されたか、外部アプリケーションによって追加されたかをすばやく判断するのに役立ちます。 次の手順では、Microsoft Entra 管理センターでこれらのプロパティにアクセスして、調査で使用する方法を示します。 Microsoft Graph API と Log Analytics を利用して、これらの新しいプロパティにアクセスすることもできます。
@@ -4761,8 +4679,6 @@ GET https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityD
 ## Microsoft Entra の監視と正常性とは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-monitoring-health
-- Service: entra-id / monitoring-health
-- Article date: 2025-11-07
 - Summary: Microsoft Entra の監視と正常性におけるログとレポートの特徴と機能について説明します。
 
 Microsoft Entra の監視と正常性の機能は、環境内の ID 関連のアクティビティの包括的なビューを提供します。 このデータによって次のことが可能となります。
@@ -4854,8 +4770,6 @@ Microsoft Entra の監視を使用すると、Microsoft Entra アクティビテ
 ## Microsoft Entra レコメンデーションとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: テナントの安全で正常な状態を維持できるよう、Microsoft Entra レコメンデーションの一般的な概要を示します。
 
 テナント内のすべての設定とリソースを追跡することは、大仕事になる可能性があります。 Microsoft Entra レコメンデーション機能は、テナント状態の監視をサポートするため、人による監視は必要はありません。 これらのレコメンデーションは、テナントが安全で正常な状態であることを確認するのに役立ち、また、Microsoft Entra ID で使用できる機能の価値を最大限に高めることができます。
@@ -4984,8 +4898,6 @@ Microsoft Entra のレコメンデーションでは、新しいレコメンデ�
 ## Microsoft Entra ワークブックとは何ですか? - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-workbooks
-- Service: entra-id / monitoring-health
-- Article date: 2025-02-25
 - Summary: ID の監視、アラート、およびデータの視覚化のために、Microsoft Entra ブックを作成して操作する方法について説明します。
 
 IT 管理者は、ID 管理環境の動作を理解できる視覚的な表現として、Microsoft Entra テナント データを確認することが必要になる場合があります。 この記事では、Azure Workbooks for Microsoft Entra ID を使用して Microsoft Entra テナント データを分析する方法の概要について説明します。
@@ -5040,8 +4952,6 @@ Microsoft Entra ID 用の Azure Workbooks を使用すると、次のことが�
 ## Microsoft Graph API を使ってサインインを分析する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/quickstart-access-log-with-graph-api
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-13
 - Summary: Microsoft Graph API を使用してサインイン ログにアクセスし、シングル サインイン試行を分析する方法について説明します。
 
 このクイックスタートでは、ユーザーのサインインが失敗した場合に何が起こったかを把握するために、Microsoft Entra のサインイン ログの情報を使用します。 このクイックスタートでは、Microsoft Graph API を使用してサインイン ログにアクセスする方法を示します。
@@ -5085,8 +4995,6 @@ Microsoft Entra ID 用の Azure Workbooks を使用すると、次のことが�
 ## 失敗したサインイン試行を分析するためのクイック スタート ガイド - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/quickstart-analyze-sign-in
-- Service: entra-id / monitoring-health
-- Article date: 2025-02-25
 - Summary: このクイック スタートでは、サインイン ログを使用して、Microsoft Entra ID へのサインインに失敗した理由を特定する方法について説明します。
 
 Microsoft Entra サインイン ログの情報を使用すると、ユーザーのサインインに失敗した場合の動作を把握できます。 このクイック スタートでは、サインイン ログを使用して、失敗したサインインを見つける方法について説明します。
@@ -5149,8 +5057,6 @@ Microsoft Entra サインイン ログの情報を使用すると、ユーザー
 ## 条件付きアクセスでインサイダー リスクを使用してテナントを保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-insider-risk-condition
-- Service: entra-id / monitoring-health
-- Article date: 2025-04-09
 - Summary: Microsoft Purview 適応型保護と統合された条件付きアクセスでインサイダー リスク条件を有効にすることで、テナントを保護する方法について説明します。
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベスト プラクティスにテナントを整合させるために実行できるガイダンスを提供する機能です。
@@ -5189,8 +5095,6 @@ Microsoft Entra サインイン ログの情報を使用すると、ユーザー
 ## 既知のデバイスからの MFA プロンプトを最小限に抑える推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-mfa-from-known-devices
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: Microsoft Entra ID の既知のデバイスからの多要素認証プロンプトを最小限に抑えるための推奨事項について説明します。
 
 [Microsoft Entra のレコメンデーション](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベストプラクティスにおいてテナントを配置するための実用的ガイダンスを提供する機能です。
@@ -5256,8 +5160,6 @@ Microsoft Entra ID P1 または P2 ライセンスをお持ちの場合は、**�
 ## AD FS からアプリケーションを移行するための推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-migrate-apps-from-adfs-to-azure-ad
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: AD FS から Microsoft Entra ID にアプリケーション認証を移行するための推奨事項について説明します
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベストプラクティスにおいてテナントを配置するための実用的ガイダンスの提供します。
@@ -5307,8 +5209,6 @@ Microsoft Entra ID を使用すると、アプリケーションへのアクセ�
 ## Microsoft Authenticator への移行に関する推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-migrate-to-authenticator
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: Microsoft Entra ID でユーザーを Microsoft 認証アプリに移行することの重要性について説明します。
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベスト プラクティスにテナントを整合させるために実行できるガイダンスを提供する機能です。
@@ -5360,8 +5260,6 @@ Microsoft Authenticator アプリは、Android および iOS で利用できま�
 ## Microsoft Entra MFA への移行に関する推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-migrate-to-microsoft-entra-mfa
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: MFA サーバーから Microsoft Entra 多要素認証に移行するための Microsoft Entra の推奨事項について説明します
 
 Microsoft Entra の推奨事項 、お客様のテナントを推奨されるベスト プラクティスに合わせて調整するための、パーソナライズされた分析情報と実用的なガイダンスを提供します。
@@ -5413,8 +5311,6 @@ MFA サーバーは、オンプレミスで MFA をデプロイおよび管理�
 ## Microsoft Graph API への移行に関する推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-migrate-to-microsoft-graph-api
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: Azure Active Directory Graph API から Microsoft Graph API に移行するための Microsoft Entra の推奨事項について説明します。
 
 Microsoft Entra の推奨事項 、お客様のテナントを推奨されるベスト プラクティスに合わせて調整するための、パーソナライズされた分析情報と実用的なガイダンスを提供します。
@@ -5483,8 +5379,6 @@ Azure AD Graph をまだ呼び出しているアプリケーションまたは�
 ## 使われていないアプリを削除するためのレコメンデーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-remove-unused-apps
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-07
 - Summary: 使われていないアプリを削除するという Microsoft Entra のレコメンデーションのしくみと、そのガイダンスに従うべき理由について説明します。
 
 [Microsoft Entra のレコメンデーション](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)には、パーソナライズされた分析情報と、推奨されるベストプラクティスにおいてテナントを配置するための実用的ガイダンスの提供という特徴があります。
@@ -5661,8 +5555,6 @@ DELETE /applications(appId='{appId}')
 ## アプリから未使用の資格情報を削除するという推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-remove-unused-credential-from-apps
-- Service: entra-id / monitoring-health
-- Article date: 2025-04-09
 - Summary: Microsoft Entra の推奨事項 "アプリから未使用の資格情報を削除する" のしくみとそれが重要である理由について説明します。
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations) は、テナントを推奨されるベスト プラクティスに合わせるために、パーソナライズされた分析情報と実用的なガイダンスを提供する機能です。
@@ -5836,8 +5728,6 @@ GET https://graph.microsoft.com/eta/directory/recommendations/{tenantId}_staleAp
 ## 期限切れのアプリケーション資格情報を更新するという推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-renew-expiring-application-credential
-- Service: entra-id / monitoring-health
-- Article date: 2025-04-09
 - Summary: Microsoft Entra の推奨事項 "期限切れのアプリケーション資格情報を更新する" のしくみと、それが重要な理由について説明します。
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベスト プラクティスにテナントを整合させるために実行できるガイダンスを提供する機能です。
@@ -6001,8 +5891,6 @@ GET https://graph.microsoft.com/beta/directory/recommendations/536279f6-15cc-45f
 ## 期限切れのサービス プリンシパル資格情報の更新に関する推奨事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-renew-expiring-service-principal-credential
-- Service: entra-id / monitoring-health
-- Article date: 2025-04-09
 - Summary: 期限切れのサービス プリンシパル資格情報を更新する Microsoft Entra のレコメンデーションのしくみと、それが重要な理由について説明します。
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベスト プラクティスにテナントを整合させるために実行できるガイダンスを提供する機能です。
@@ -6167,8 +6055,6 @@ https://graph.microsoft.com/beta/directory/recommendations/{tenantId}_ servicePr
 ## Microsoft Entra ID でユーザーごとの MFA をオフにする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/recommendation-turn-off-per-user-mfa
-- Service: entra-id / monitoring-health
-- Article date: 2026-04-28
 - Summary: Microsoft Entra の推奨事項に従って Microsoft Entra ID でユーザーごとの MFA をオフにする理由について説明します
 
 [Microsoft Entra の推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-recommendations)は、パーソナライズされた分析情報と、推奨されるベスト プラクティスにテナントを整合させるために実行できるガイダンスを提供する機能です。
@@ -6233,8 +6119,6 @@ https://graph.microsoft.com/beta/directory/recommendations/{tenantId}_ servicePr
 ## Microsoft Entra の監査ログ アクティビティのリファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities
-- Service: entra-id / monitoring-health
-- Article date: 2026-11-16
 - Summary: Microsoft Entra ID で監査ログに記録できる監査アクティビティの概要を示します。
 
 Microsoft Entra の監査ログでは、Microsoft Entra テナント内の追跡可能なすべてのアクティビティが収集されます。 監査ログを使うと、サービス、ユーザー、グループ、またはその他の項目に変更を加えたユーザーを判断できます。
@@ -7678,8 +7562,6 @@ PIM 監査ログにキャプチャされるアクティビティの多くは似�
 ## Microsoft Entra ID のログ待機時間 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-log-latency
-- Service: entra-id / monitoring-health
-- Article date: 2024-09-27
 - Summary: Microsoft Entra ID でのサインインと監査ログの待機時間を促進する要因のリファレンス情報
 
 待機時間は、Microsoft Entra ID レポート データが監視ログと正常性ログに表示されるまでにかかる時間です。 この記事では、待機時間に影響する可能性がある要因について説明します。
@@ -7733,8 +7615,6 @@ Azure Monitor ログを使用した分析のためにアクティビティ ロ�
 ## Microsoft Graph PowerShell の監視と正常性のコマンドレット - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-powershell-reporting
-- Service: entra-id / monitoring-health
-- Article date: 2024-02-06
 - Summary: Microsoft Entra の監視と正常性に関する Microsoft Graph PowerShell コマンドレットのリファレンス情報。
 
 Microsoft Entra の監視と正常性を使用すると、ディレクトリ内のすべての書き込み操作 (監査ログ) と認証データ (サインイン ログ) に関するアクティビティの詳細を取得できます。 この情報は Microsoft Graph API を使用して入手できますが、Id の監視と正常性のために Microsoft Graph PowerShell コマンドレットを使用して同じデータを取得できるようになりました。
@@ -7775,8 +7655,6 @@ Microsoft Entra の監視と正常性を使用すると、ディレクトリ内�
 ## データ保持のMicrosoft Entra - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-reports-data-retention
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-06
 - Summary: Microsoft Entra監査、サインイン、プロビジョニング ログのデータ保持ポリシーについて説明します。
 
 この記事では、Microsoft Entra IDのさまざまなアクティビティ レポートのデータ保持ポリシーについて説明します。
@@ -7846,8 +7724,6 @@ Microsoft 365 E5、Office 365 E5、Microsoft Purview Suite、または E5 電子
 ## ファースト パーティの App Service プリンシパル参照テーブル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-service-principal-table
-- Service: entra-id / monitoring-health
-- Article date: 2025-05-06
 - Summary: アプリケーション ID をアプリケーションにマップし、サインイン ログからサービス プリンシパルの使用状況をマップする参照テーブル。
 
 Microsoft サービス プリンシパルのサインイン ログは、テナント内の Microsoft サービスのサービス間認証イベントをキャプチャします。 セキュリティ調査には必要ありませんが、この情報は、サービスが相互にやり取りする方法を理解するのに役立ちます。
@@ -7902,8 +7778,6 @@ Microsoft サービス プリンシパルのサインイン ログは、テナ�
 ## Microsoft Entra ID のサービス レベル アグリーメントのパフォーマンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-sla-performance
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-06
 - Summary: Microsoft Entra ID での認証サービスのサービス レベル アグリーメントのパフォーマンスと達成について説明します
 
 ID 管理者は、Microsoft Entra ID が重要なアプリをサポート可能であることを確認するために、Microsoft Entra のサービス レベル アグリーメント (SLA) のパフォーマンスを追跡する必要があることがあります。 この記事では、Microsoft Entra ID の SLA に従って [Microsoft Entra](https://azure.microsoft.com/support/legal/sla/active-directory/v1_1/) サービスがどのように実行されるかを示します。
@@ -7946,8 +7820,8 @@ Microsoft Entra ID へのワークロードの移行を計画するために、S
 | 7 月 | 99.999% | 99.999% | 99.999% | 99.999% | 99.999% | 99.999% |
 | 8 月 | 99.999% | 99.999% | 99.999% | 99.999% | 99.999% | 99.999% |
 | 9 月 | 99.999% | 99.998% | 99.999% | 99.999% | 99.999% | 99.999% |
-| 10 月 | 99.999% | 99.999% | 99.999% | 99.998% | 99.999% |  |
-| 11 月 | 99.998% | 99.999% | 99.999% | 99.998% | 99.999% |  |
+| 10 月 | 99.999% | 99.999% | 99.999% | 99.998% | 99.999% | 99.999% |
+| 11 月 | 99.998% | 99.999% | 99.999% | 99.998% | 99.999% | 99.999% |
 | 12 月 | 99.978% | 99.999% | 99.999% | 99.998% | 99.999% |  |
 
 \*2025 年 4 月より、SLA パフォーマンスの計算を更新し、認証の可用性に関するユーザー エクスペリエンスをより完全に把握できるようにしました。 新しい計算には、 [バックアップ認証システムが](https://learn.microsoft.com/ja-jp/entra/architecture/backup-authentication-system) 再試行に成功した場合など、Microsoft Entra の回復力のあるインフラストラクチャからの認証成功が含まれます。 2025 年 4 月より前は、これらの成功したサインインは SLA 計算に含まれていませんでした。 この新しい計算を追加すると、SLA のパフォーマンス率が向上します。 たとえば、以前の計算ロジックを使用した 2025 年 4 月の数値は 99.998%になります。 新しいロジックでは、99.999%です。
@@ -7978,8 +7852,6 @@ Microsoft Entra ID は、グローバル SLA のパフォーマンスをパブ�
 ## Microsoft Entra の監視と正常性に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reports-faq
-- Service: entra-id / monitoring-health
-- Article date: 2025-05-06
 - Summary: Microsoft Entra の監視と正常性に関してよく寄せられる質問 (ログやレポートを含む)
 
 この記事では、Microsoft Entra の監視と正常性に関してよく寄せられる質問に回答しています。 詳細については、 [Microsoft Entra の監視と正常性の概要](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/overview-monitoring-health)に関するページを参照してください。
@@ -8228,8 +8100,6 @@ Microsoft が所有するアプリケーションに変更を加える前に、�
 ## Agent ID の自動サインインを調査する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-agent-id-autonomous-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-10-08
 - Summary: エージェント ID の自律サインインの Microsoft Entra 正常性監視シグナルとアラートを調査し、アプリケーション専用認証の失敗を軽減する方法について説明します。
 
 Microsoft Entra 正常性監視では、テナントのアクティビティの大きな変化を検出したときに、テナント レベルの正常性シグナルとアラートを提供します。 **エージェント ID の自動サインイン** シナリオは、エージェントが自身として認証され、動作するときの失敗を調査するのに役立ちます。
@@ -8403,8 +8273,6 @@ Note
 ## エージェント ID の対話型サインインを調査する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-agent-id-interactive-sign-ins
-- Service: entra-id / monitoring-health
-- Article date: 2026-10-08
 - Summary: エージェント ID 対話型サインインの Microsoft Entra の正常性監視シグナルとアラートを調査し、エージェント アクティビティを関連付け、サインイン失敗を軽減する方法について説明します。
 
 Microsoft Entra正常性の監視では、テナントのアクティビティの大きな変化を検出したときに、テナント レベルの正常性シグナルとアラートが提供されます。 **エージェント ID 対話型サインイン** シナリオは、ユーザー委任コンテキストを使用してエージェント サインインのエラーを調査するのに役立ちます。
@@ -8572,8 +8440,6 @@ Note
 ## 条件付きアクセス ブロック ポリシー正常性シナリオ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-conditional-access-block-policy
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-06
 - Summary: 条件付きアクセス ブロック ポリシーの正常性シナリオの Microsoft Entra Health シグナルとアラートについて説明します
 
 Microsoft Entra Health の監視には、潜在的な問題または障害の状態が検出されたときに監視およびアラートを実行できる一連のテナント レベルの正常性メトリックが用意されています。 条件付きアクセス ブロック ポリシーなど、監視できる正常性シナリオは複数あります。 Microsoft Entra Health のしくみについて詳しくは、以下をご覧ください。
@@ -8682,8 +8548,6 @@ Microsoft Entra Health シナリオの監視とアラートは現在プレビュ
 ## 準拠またはマネージド デバイスを必要とするサインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-sign-ins-compliant-managed-device
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-06
 - Summary: 準拠している、またはマネージド デバイスが必要なサインインに関する Microsoft Entra Health のシグナルとアラートについて説明します
 
 Microsoft Entra Health の監視には、監視可能な一連のテナントレベルの正常性メトリックが用意されており、潜在的な問題または障害の状態が検出されたときにアラートが生成されます。 デバイスに関連する 2 つのものを含め、監視できる複数の正常性シナリオがあります。
@@ -8798,8 +8662,6 @@ Microsoft Entra ID Protection には Microsoft Entra P2 ライセンスが必要
 ## Microsoft Entra MFA を必要とするサインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-sign-ins-mfa
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-06
 - Summary: Microsoft Entra 多要素認証を必要とするサインインの Microsoft Entra Health シグナルとアラートについて説明します
 
 Microsoft Entra Health の監視には、監視可能な一連のテナントレベルの正常性メトリックが用意されており、潜在的な問題または障害の状態が検出されたときにアラートが生成されます。 Microsoft Entra 多要素認証 (MFA) など、監視できる正常性シナリオは複数あります。
@@ -8913,8 +8775,6 @@ MFA を必要とするサインインの増加は、ユーザーのアカウン�
 ## SAML 認証を使用したアプリケーションへのサインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/scenario-health-sign-ins-saml-auth
-- Service: entra-id / monitoring-health
-- Article date: 2025-06-06
 - Summary: SAML 認証を使用するアプリケーションへのサインインに関する Microsoft Entra Health のシグナルとアラートについて説明します
 
 Microsoft Entra Health 監視には、テナントの正常性を向上させるために監視できる一連のテナント レベルの正常性メトリックが用意されています。 Security Assertion Markup Language (SAML) 認証シナリオでは、テナントの Microsoft Entra クラウド サービスが正常に処理された SAML 2.0 認証試行を監視します。
@@ -8951,8 +8811,6 @@ Microsoft Entra Health 監視には、テナントの正常性を向上させる
 ## 確認済みドメインの変更中のユーザー名に対する一括変更 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/troubleshoot-audit-data-verified-domain
-- Service: entra-id / monitoring-health
-- Article date: 2025-02-25
 - Summary: 確認済みドメインの変更中に、Microsoft Entra 監査ログに Core Directory からの UserManagement 更新がどのように表示されるかについて説明します。
 
 この記事では、確認済みドメインの変更によってトリガーされる多くの `UserPrincipalName` の更新が監査ログに表示される一般的なシナリオについて説明します。 この記事では、確認済みドメインの変更中に発生する監査ログの UserManagement 更新の原因と考慮事項について説明します。 この記事では、Microsoft Entra ID で大量のオブジェクトの変更をトリガーするバックエンド操作について詳しく説明します。
@@ -9071,8 +8929,6 @@ Fabrikam.com が Contoso.onmicrosoft.com テナントから削除された場合
 ## Log Analytics ワークスペースとカスタム ブックを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/tutorial-configure-log-analytics-workspace
-- Service: entra-id / monitoring-health
-- Article date: 2025-03-27
 - Summary: Log Analytics ワークスペースを構成し、ブックを作成し、Microsoft Entra ID で Kusto クエリを実行する方法について説明します。
 
 このチュートリアルでは、次の作業を行う方法について説明します。
@@ -9204,8 +9060,6 @@ ID ログ情報を新しいワークスペースに送信するには、診断�
 ## Log Analytics カスタム ワークブックを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/tutorial-create-log-analytics-workbook
-- Service: entra-id / monitoring-health
-- Article date: 2025-03-27
 - Summary: Microsoft Entra ID で分析とアラートを強化するための Log Analytics カスタム ブックを作成する方法について説明します。
 
 このチュートリアルでは、以下の内容を学習します。
@@ -9298,8 +9152,6 @@ Kusto クエリをワークブックに追加することができます。 こ�
 ## テナントでサービス プリンシパルが作成された理由を理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/understand-service-principal-creation-with-new-audit-log-properties
-- Service: entra-id / monitoring-health
-- Article date: 2026-01-26
 - Summary: Microsoft Entra サービス プリンシパルがテナントに作成された理由と、監査ログ アクティビティが追加された新しいプロパティによってイベントをトリガーしたユーザーまたはトリガーについて説明します。
 
 Microsoft Entra 監査ログでは、アプリケーション、グループ、ユーザー、およびその他のディレクトリ リソースに対する変更がキャプチャされます。 Microsoft Entra サービス プリンシパルがテナントで作成された理由と、イベントをトリガーしたユーザーまたはイベントのトリガーを理解するために、**ApplicationManagement** カテゴリの [**サービス プリンシパルの追加]** アクティビティに新しいプロパティが追加されます。 この記事では、監査ログで何が変更されているか、新しいデータを検索する方法、およびさまざまなプロパティ値を解釈する方法について説明します。
@@ -9402,8 +9254,6 @@ Yuo は、Microsoft Graph API または Log Analytics AuditLogs テーブルで�
 ## 認証プロンプトの分析ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-authentication-prompts-analysis
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID の認証プロンプト分析ブックを使用して、MFA プロンプトが多すぎるユーザーを調査する方法について説明します。
 
 IT プロフェッショナルは、環境内で認証プロンプトに関する正しい情報を得ることで、予期しないプロンプトを検出して調査を進められるようにすることを望んでいます。 この種類の情報を提供することは、 **認証プロンプト分析** ブックの目的です。
@@ -9536,8 +9386,6 @@ Log Analytics RBAC ロールの詳細については、 [Azure の組み込み�
 ## 条件付きアクセス ギャップ アナライザー ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-conditional-access-gap-analyzer
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID で条件付きアクセス ギャップ アナライザー ブックを使用してリソースを適切に保護する方法について説明します。
 
 Microsoft Entra ID では、条件付きアクセス ポリシーを構成することでリソースへのアクセスを保護できます。 IT 管理者は、リソースが適切に保護されているようにするため、条件付きアクセス ポリシーが予期したとおりに機能することを確認する必要があります。 条件付きアクセス ギャップ アナライザー ブックを使用すると、条件付きアクセスの実装におけるギャップを検出できます。
@@ -9642,8 +9490,6 @@ IT 管理者は、適切なユーザーだけがリソースにアクセスで�
 ## テナント間アクセス アクティビティ ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-cross-tenant-access-activity
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID でテナント間アクセス アクティビティ ブックを使用して、外部ユーザーがアクセスしているリソースを監視する方法について説明します。
 
 IT 管理者は、自分のユーザーが他の組織とどのように共同作業しているかに関する分析情報を必要とします。 テナント間アクセス アクティビティ ブックを使用すると、自分の組織内のリソースにアクセスしている外部ユーザーと、 どの組織のリソースに自分のユーザーがアクセスしているかを把握できます。 このブックでは、組織のすべての受信と送信のコラボレーションが 1 つのビューに結合されます。
@@ -9758,8 +9604,6 @@ Log Analytics RBAC ロールの詳細については、「[Azure 組み込みロ
 ## レガシ認証ブックを使用したサインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-legacy-authentication
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID のレガシ認証ブックを使うサインインを使用して、従来の方法を使ってアプリを特定する方法について説明します。
 
 テナントでレガシ認証をオフにしても安全かどうかを判断する方法について疑問に思ったことはありますか? レガシ認証ブックを使用したサインインは、この質問に答えるのに役立ちます。
@@ -9874,8 +9718,6 @@ Microsoft Entra テナントのセキュリティとユーザー エクスペリ
 ## 多要素認証ギャップ ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-mfa-gaps
-- Service: entra-id / monitoring-health
-- Article date: 2024-11-04
 - Summary: Microsoft Entra ID で MFA ギャップ ブックを使用して、MFA によって保護されていないアプリとユーザーを識別する方法について説明します。
 
 多要素認証ギャップ ブックは、多要素認証 (MFA) 要件によって保護されていないユーザー サインインとアプリケーションを識別するのに役立ちます。 このブックでは:
@@ -9979,4 +9821,114 @@ Log Analytics RBAC ロールの詳細については、 [Azure の組み込み�
 #### 場所別の MFA 要件によって保護されていないサインイン
 
 - **場所別の多要素認証要件によって保護されていないサインインの数:** このウィジェットでは、世界地図のマップ バブル チャートに、MFA 要件によって保護されていないサインイン数が表示されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/monitoring-health/workbook-risk-analysis"} -->
+## ID* 保護*のリスク分析*ブック* - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/workbook-risk-analysis
+- Summary: Microsoft Entra ID の ID 保護のリスク分析ブックを使用してリスク ポリシーの傾向とギャップを調べる方法について説明します。
+
+Microsoft Entra ID 保護では、侵害された ID を検出する、修復する、回避することができます。 IT 管理者\*は、ポリシー\*の構成\*を改善するために、組織\*と営業案件のリスク\*傾向を理解する必要があります。 ID\* 保護\* のリスク分析\*ブック\*を使用すると、ID\* 保護\* の実装に関してよく寄せられる質問に答えることができます。
+
+この記事では、**Identity Protection リスク分析** ワークブックの概要を提供します。
+
+### 前提条件
+
+Microsoft Entra ID 用の Azure Workbooks を使用するには、次のものが必要です。
+
+- [Premium P1 ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium)を持つ Microsoft Entra テナント
+- Log Analytics ワークスペース *とその* ワークスペースへのアクセス
+- Azure Monitor *および* Microsoft Entra ID の適切なロール
+
+#### Log Analytics ワークスペース
+
+Microsoft Entra ブックを使用する[前](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/quick-create-workspace)に *Log Analytics ワークスペース* を作成する必要があります。 Log Analytics ワークスペースへのアクセスはいくつかの要因によって決まります。 ワークスペース *と* データを送信するリソースに適したロールが必要です。
+
+詳細については、「 [Log Analytics ワークスペースへのアクセスの管理](https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/manage-access)」を参照してください。
+
+#### Azure Monitor ロール
+
+Azure Monitor には、監視データを表示し、監視設定を編集するための [2 つの組み込みロール](https://learn.microsoft.com/ja-jp/azure/azure-monitor/roles-permissions-security#monitoring-reader) が用意されています。 Azure ロールベースのアクセス制御 (RBAC) には、同様のアクセスを付与する 2 つの Log Analytics 組み込みロールも用意されています。
+
+- **表示**:
+
+    - 監視リーダー
+    - Log Analytics 閲覧者
+- **設定の表示と変更**:
+
+    - モニタリング貢献者
+    - Log Analytics 共同作成者
+
+#### Microsoft Entra ロール
+
+読み取り専用アクセスでは、ブック内の Microsoft Entra ID ログ データを表示したり、Log Analytics からデータのクエリを実行したり、Microsoft Entra 管理センターでログを読み取ったりすることができます。 更新アクセスにより、Microsoft Entra データを Log Analytics ワークスペースに送信するための診断設定を作成および編集する機能が追加されます。
+
+- **読み取り**:
+
+    - レポート閲覧者
+    - セキュリティ閲覧者
+    - グローバル閲覧者
+- **更新:**
+
+    - セキュリティ管理者
+
+Microsoft Entra 組み込みロールの詳細については、「 [Microsoft Entra 組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。
+
+Log Analytics RBAC ロールの詳細については、 [Azure の組み込みロールに関するページを](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#log-analytics-contributor)参照してください。
+
+### 説明
+
+[Image: ワークブックカテゴリ]
+
+IT 管理者は、ID の侵害から組織を確実に保護するために、ポリシー実装の ID リスクとギャップの傾向を理解する必要があります。 ID\* 保護\*のリスク分析\*ブック\*を使用すると、組織\*内のリスク\*の状態\*を分析できます。
+
+**このワークブック:**
+
+- 世界中のリスク\*が検出されている場所の視覚化を提供します。
+- ブックを使用すると、リアルタイムの傾向とオフラインリスク検出を理解することができます。
+- 危険なユーザー\*にどの程度効果があるかについての洞察を提供します。
+
+### ブックにアクセスする方法
+
+1. 適切なロールの組み合わせを使用して [、Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
+2. **[Entra ID]**&gt;**[監視とヘルス]**&gt;**[ブック]** の順に移動します。
+3. **[使用法]** セクションの **[Identity Protection リスク分析]** ブックを選択します。
+
+### ブックのセクション
+
+このブック\*には、次の 5 つのセクションがあります：
+
+- リスク検出\*のヒートマップ\*
+- オフライン\*とリアルタイム\*のリスク検出\*
+- リスク検出\*の傾向
+- 危険なユーザー
+- まとめ
+
+### フィルター
+
+このブックでは、時間範囲フィルターの設定がサポートされています。
+
+[Image: 時間範囲フィルターの設定]
+
+リスク検出\*の傾向と危険なユーザー\*のセクションには、さらにフィルター\*があります。
+
+リスク検出\*の傾向：
+
+- 検出\*のタイミングの種類 (リアルタイム\*またはオフライン\*)
+- リスク レベル\* (低、中、高、またはなし)
+
+危険なユーザー\*：
+
+- リスク\*の詳細 (ユーザー\*のリスクレベル\*が変更されたことを示す)
+- リスク レベル\* (低、中、高、またはなし)
+
+### ベスト プラクティス
+
+- **[危険なサインイン ポリシーを有効にする](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies#sign-in-risk-based-conditional-access-policy)** - 中リスク以上の多要素認証 (MFA) を求めるメッセージを表示します。 ポリシー\*を有効にすると、正当なユーザー\*が MFA\* によるリスク検出\*を自己修復できるようになるため、アクティブなリアルタイム\*リスク検出\*の割合が軽減されます。
+- **[危険なユーザー ポリシーを有効にする](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies#user-risk-policy-in-conditional-access)** - ユーザーが高リスクと見なされたときにアカウントを安全に修復できるようにします。 ポリシー\*を有効にする\*と、ユーザー\*の資格情報\*を安全な状態\*に戻すことによって、組織\*内のアクティブなリスク\*のあるユーザー\*の数を減らすことができます。
+- ID 保護の詳細については、「ID 保護 [とは」を](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection)参照してください。
+- Microsoft Entra ワークブックの詳細については、「Microsoft Entra ワークブックの使用方法」を参照してください。
 <!-- /MSL-PAGE -->

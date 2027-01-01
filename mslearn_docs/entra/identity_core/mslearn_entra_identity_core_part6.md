@@ -9,8 +9,6 @@ Pages in this file: 1
 ## ライセンスのための製品名とサービス プラン 識別子 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/licensing-service-plan-reference
-- Service: entra-id / users
-- Article date: 2026-08-18
 - Summary: Microsoft 365 管理センター、PowerShell、またはMicrosoft GraphでMicrosoft Entra ID ライセンスを管理するための識別子マップ
 
 [Azure portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/LicensesMenuBlade/Products) または [Microsoft 365 管理センター](https://admin.microsoft.com)でライセンスを管理する場合、*Office 365 E3* のような製品名が表示されます。 PowerShell v1.0 コマンドレットを使用すると、 *ENTERPRISEPACK* という特定のわかりやすい名前を使用して同じ製品が識別されます。 PowerShell v2.0 コマンドレットまたは [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/subscribedsku) を使用する場合、GUID 値 *6fd2c87f-b296-42f0-b197-1e91e994b900* を使用して同じ製品が識別されます。 次の表は、特に一般的に使用される Microsoft オンライン サービス製品と、それぞれの ID 値を示しています。 これらの表は、Microsoft Entra の一部である Microsoft Entra ID での参照用であり、この記事の最終更新時点でのみ正確です。 Microsoft は、このドキュメントを定期的に更新します。

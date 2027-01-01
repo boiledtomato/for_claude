@@ -9,8 +9,6 @@ Pages in this file: 41
 ## Microsoft Entra の Microsoft Security Copilot シナリオの概要
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-security-scenarios
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra の製品とサービス全体の Microsoft Security Copilot シナリオについて説明します。
 
 Microsoft Security Copilot は、Microsoft Entra ID 環境の管理とセキュリティ保護に役立つ強力なツールです。 この記事では、自然言語クエリを使用して調査できる Microsoft Entra のさまざまな機能について説明します。 これらの機能は、ID 保護の取り組みを強化するために、さまざまな Microsoft Entra 製品で利用できます。 Microsoft Entra で Security Copilot を使用するには、Security Copilot が有効になっているテナントがあることを確認します。
@@ -75,8 +73,6 @@ Microsoft Entra ID ガバナンスは、ID ライフサイクルとアクセス 
 ## Microsoft Entra の Security Copilot
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/security-copilot-in-entra
-- Service: entra
-- Article date: 2026-04-23
 - Summary: Microsoft Entra の Security Copilot を使用して、ID リスクを調査し、ID タスクのトラブルシューティングをすばやく行います。
 
 [Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) は、AI の機能と人間の専門知識を組み合わせて、管理者とセキュリティ チームが攻撃に対して迅速かつ効果的に対応できるようにするプラットフォームです。 Microsoft Entra は、Security Copilot プラットフォームで正確な関連性のある情報を生成できるようにする Microsoft プラグインの 1 つです。 Security Copilot は、このプラグインを使用して、ID リスクの調査と解決、AI 駆動型インテリジェンスによる ID とアクセスの評価、複雑なタスクの迅速な完了を支援します。 Security Copilot は、Microsoft Entra ユーザー、グループ、サインイン ログ、監査ログなどの分析情報を取得すると同時に、セキュリティのベスト プラクティスにおけるコンテキスト化された分析情報と推奨事項を提供します。
@@ -151,8 +147,6 @@ Security Copilot がプロンプトとサービスから取得したデータ (�
 ## Microsoft Entra でエージェントとソリューションを検出して展開する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/security-store-in-entra
-- Service: entra
-- Article date: 2026-03-17
 - Summary: Microsoft Entra の Security Store を使用して、ID とアクセス管理のための AI エージェントとセキュリティ ソリューションを検出、購入、デプロイする方法について説明します。
 
 Microsoft Entra 管理センターの [Security Store](https://learn.microsoft.com/ja-jp/security/store/what-is-security-store) には、ID 管理タスクとアクセス管理タスクを効率的に実行するのに役立つエージェントと統合ソリューションが用意されています。 これらのオファリングには、Microsoft によって公開された [Microsoft Security Copilot エージェント](https://learn.microsoft.com/ja-jp/copilot/security/agents-overview) と承認されたパートナーが含まれます。 Security Store には、Microsoft Entra 製品と統合され、高度な不正行為防止などの機能を ID ワークフローに直接提供できる非エージェント ソリューションも用意されています。
@@ -221,8 +215,6 @@ Security Store からデプロイされたエージェントは、 [Microsoft Se
 ## Microsoft Entra ID を使用して ID 標準を実装する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards
-- Service: entra / standards
-- Article date: 2023-06-28
 - Summary: Azure と Microsoft Entra ID では、コンプライアンス認定が提供されます。 政府と業界の標準を満たすために環境を構成する方法について説明します。
 
 Azure と Microsoft Entra ID では、コンプライアンス認定が提供されます。 政府と業界の標準を満たすために環境を構成する方法について説明します。
@@ -323,8 +315,6 @@ Azure と Microsoft Entra ID では、コンプライアンス認定が提供さ
 ## CMMC レベル 1 コントロールを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-cmmc-level-1-controls
-- Service: entra / standards
-- Article date: 2023-01-03
 - Summary: CMMC レベル 1 の要件を満たすように Microsoft Entra ID を構成する方法について説明します。
 
 Microsoft Entra ID では、各 Cybersecurity Maturity Model Certification (CMMC) レベルで ID 関連のプラクティス要件を満たします。 CMMC の要件に準拠するために、米国国防総省 (DoD) と協力して、および代理として、他の構成またはプロセスを実行することは、企業の責任です。 CMMC レベル 1 には、ID に関連する 1 つまたは複数のプラクティスを含む 3 つのドメインがあります。
@@ -382,8 +372,6 @@ Microsoft Entra ID では、各 Cybersecurity Maturity Model Certification (CMMC
 ## CMMC レベル 2 アクセス制御 (AC) コントロールを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-cmmc-level-2-access-control
-- Service: entra / standards
-- Article date: 2023-01-03
 - Summary: CMMC レベル 2 アクセス制御 (AC) の要件を満たすように Microsoft Entra ID を構成する方法についてご確認ください。
 
 Microsoft Entra ID は、各 Cybersecurity Maturity Model Certification (CMMC) レベルで ID 関連のプラクティス要件を満たすために役立てることができます。 [CMMC V2.0 レベル 2](https://dodcio.defense.gov/CMMC/Model/) の要件に準拠するために、米国国防総省 (DoD) と協力して、および代理として、他の構成やプロセスを実行することは、企業の責任です。
@@ -415,7 +403,7 @@ CMMC レベル 2 には、ID に関連する 1 つ以上のプラクティスを
 | AC.L2-3.1.3**実施規定:** 承認された認可に従って CUI のフローを制御する。**目標:**かどうかを判断します：[a.] 情報フロー制御ポリシーが定義されている。[b.] CUI のフローを制御するための方法と実施メカニズムが定義されている。[c.] システム内および相互接続されたシステム間で CUI に対して指定された送信元と宛先 (ネットワーク、個人、デバイスなど) が識別されます。[d.] CUI のフローを制御するための認可が定義されている。および[例] CUI のフローを制御するための承認された認可が適用されている。 | 条件付きアクセス ポリシーを構成して、信頼できる場所、信頼済みデバイス、承認されたアプリケーションからの CUI のフローを制御し、アプリ保護ポリシーを要求します。 CUI に対するきめ細かい承認を行うために、アプリによって適用される制限 (Exchange や SharePoint Online)、アプリ コントロール (Microsoft Defender for Cloud Apps)、認証コンテキストを構成します。 Microsoft Entra アプリケーション プロキシをデプロイして、オンプレミス アプリケーションへのアクセスをセキュリティで保護します。[Microsoft Entra 条件付きアクセスの場所の条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-assignment-network)[条件付きアクセス ポリシーの許可コントロール - デバイスは準拠としてマーク済みであることが必要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[条件付きアクセス ポリシーの許可コントロール - Microsoft Entra ハイブリッド参加済みデバイスが必要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[条件付きアクセス ポリシーの許可コントロール - 承認済みクライアント アプリが必要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[条件付きアクセス ポリシーの許可コントロール - アプリの保護ポリシーが必要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[条件付きアクセス ポリシーのセッション制御 - アプリケーションによって適用される制限](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-session)[Microsoft Defender for Cloud Apps のアプリの条件付きアクセス制御での保護](https://learn.microsoft.com/ja-jp/defender-cloud-apps/proxy-intro-aad)[条件付きアクセス ポリシーでのクラウド アプリ、アクション、認証コンテキスト](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps)[Microsoft Entra アプリケーション プロキシを使用したオンプレミス アプリへのリモート アクセス](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy)**認証コンテキスト**[認証コンテキストの構成と条件付きアクセス ポリシーへの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps)**情報の保護**データを知り、保護します。データ損失の防止に役立ちます。[Microsoft Purview を使用して機密データを保護する](https://learn.microsoft.com/ja-jp/purview/information-protection?view=o365-worldwide&preserve-view=true)**条件付きアクセス**[Azure Information Protection (AIP) の条件付きアクセス](https://techcommunity.microsoft.com/t5/security-compliance-and-identity/conditional-access-policies-for-azure-information-protection/ba-p/250357)**アプリケーション プロキシ**[Microsoft Entra アプリケーション プロキシを使用したオンプレミス アプリへのリモート アクセス](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy) |
 | AC.L2-3.1.4**実施規定:** 個人の職務を分離し、共謀させないようにして悪意のあるアクティビティのリスクを軽減する。**目標:**かどうかを判断します：[a.] 分離が必要な個人の職務が定義されている。[b.] 分離が必要な職責が、各個人に割り当てられている。および[c.] 分離が必要な職務を遂行するためのアクセス特権が、各個人に付与されている。 | 適切なアクセスのスコープを設定して、職務の適切な分離を確保します。 アプリケーション、グループ、Teams、SharePoint サイトへのアクセスを管理するエンタイトルメント管理アクセス パッケージを構成します。 ユーザーが過剰なアクセス権を得ないように、アクセス パッケージ内で職務の分離チェックを構成します。 Microsoft Entra エンタイトルメント管理では、アクセス パッケージを使用して、アクセスする必要があるユーザー コミュニティごとに異なる設定を指定して複数のポリシーを構成できます。 この構成には、特定のグループのユーザー、または既に別のアクセス パッケージが割り当てられているユーザーに、ポリシーによって他のアクセス パッケージが割り当てられないような制限が含まれます。Microsoft Entra ID で管理単位を構成して管理特権のスコープを設定し、特権ロールを持つ管理者が、限定されたディレクトリ オブジェクト (ユーザー、グループ、デバイス) のセットに対してのみそれらの特権を持つようにします。[エンタイトルメント管理とは](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)[アクセスパッケージとは何ですか? また、それを使ってどのようなリソースを管理できますか?](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)[Microsoft Entra エンタイトルメント管理でアクセス パッケージに対する職務の分離を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)[Microsoft Entra ID の管理単位](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/administrative-units) |
 | AC.L2-3.1.5**実施規定:** 特定のセキュリティ機能や特権アカウントなど、最小限の特権の原則を採用する。**目標:**かどうかを判断します：[a.] 特権アカウントが識別される。[b.] 特権アカウントへのアクセスが、最小限の特権の原則に従って承認される。[c.] セキュリティ機能が特定される。[d.] セキュリティ機能へのアクセスが、最小限の特権の原則に従って承認される。 | 最小限の特権の規則を実装して適用する責任は、お客様にあります。 このアクションは、適用、監視、アラートを構成するための Privileged Identity Management を使用して実行できます。 ロール メンバーシップの要件と条件を設定します。特権アカウントを特定して管理の対象としたら、[エンタイトルメント ライフサイクル管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)と[アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)を使用して、適切なアクセスを設定、維持、監査します。 [MS Graph API](https://learn.microsoft.com/ja-jp/graph/api/directoryrole-list-members?view=graph-rest-1.0&tabs=http&preserve-view=true) を使用して、ディレクトリ ロールを検出および監視します。**ロールの割り当て**[PIM で Microsoft Entra ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user)[Privileged Identity Management で Azure リソース ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)[グループの PIM に有資格の所有者およびメンバーを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-assign-member-owner)**ロールの設定を行う**[PIM で Microsoft Entra ロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)[PIM で Azure リソース ロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings)[PIM でグループ用 PIM の設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings)**アラートを設定する**[PIM の Microsoft Entra ロールのセキュリティ アラート](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts)[Privileged Identity Management で Azure リソース ロールに対するセキュリティ アラートを構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts) |
-| アクセスコントロール。L2-3.1.6**実施規定:** 非セキュリティ機能にアクセスする際に非特権アカウントまたはロールを使用する。**目標:**かどうかを判断します：[a.] 非セキュリティ機能が特定される。および [b.] ユーザーは、非セキュリティ機能にアクセスする際に非特権アカウントまたはロールを使用する必要がある。AC.L2-3.1.7**実施規定: **非特権ユーザーが特権のある機能を実行できないようにし、そのような機能の実行を監査ログに記録する。**目標:**かどうかを判断します：[a.] 特権機能が定義されている。[b.] 非特権ユーザーが定義されている。[c.] 非特権ユーザーが特権機能を実行できない。および[d.] 特権機能の実行が監査ログに記録される。 | AC.L2-3.1.6 と AC.L2-3.1.7 の要件は、相互に補完されます。 特権のある使用と特権のない使用のために、分離されたアカウントが必要です。 Just-In-Time (JIT) 特権アクセスを採用し、継続的なアクセスを削除するように Privileged Identity Management (PIM) を構成します。 特権ユーザーの生産性アプリケーションへのアクセスを制限するように、ロールベースの条件付きアクセス ポリシーを構成します。 高い特権を持つユーザーについては、特権アクセス ストーリーの一部としてデバイスをセキュリティで保護します。 すべての特権アクションは、Microsoft Entra 監査ログで取得されます。[特権アクセスのセキュリティ保護の概要](https://learn.microsoft.com/ja-jp/security/compass/overview)[PIM で Microsoft Entra ロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)[条件付きアクセス ポリシーのユーザーとグループ](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)[特権アクセス デバイスが重要な理由](https://learn.microsoft.com/ja-jp/security/privileged-access-workstations/privileged-access-devices) |
+| アクセスコントロール。L2-3.1.6**実施規定:** 非セキュリティ機能にアクセスする際に非特権アカウントまたはロールを使用する。**目標:**かどうかを判断します：[a.] 非セキュリティ機能が特定される。および [b.] ユーザーは、非セキュリティ機能にアクセスする際に非特権アカウントまたはロールを使用する必要がある。AC.L2-3.1.7**実施規定:** 非特権ユーザーが特権のある機能を実行できないようにし、そのような機能の実行を監査ログに記録する。**目標:**かどうかを判断します：[a.] 特権機能が定義されている。[b.] 非特権ユーザーが定義されている。[c.] 非特権ユーザーが特権機能を実行できない。および[d.] 特権機能の実行が監査ログに記録される。 | AC.L2-3.1.6 と AC.L2-3.1.7 の要件は、相互に補完されます。 特権のある使用と特権のない使用のために、分離されたアカウントが必要です。 Just-In-Time (JIT) 特権アクセスを採用し、継続的なアクセスを削除するように Privileged Identity Management (PIM) を構成します。 特権ユーザーの生産性アプリケーションへのアクセスを制限するように、ロールベースの条件付きアクセス ポリシーを構成します。 高い特権を持つユーザーについては、特権アクセス ストーリーの一部としてデバイスをセキュリティで保護します。 すべての特権アクションは、Microsoft Entra 監査ログで取得されます。[特権アクセスのセキュリティ保護の概要](https://learn.microsoft.com/ja-jp/security/compass/overview)[PIM で Microsoft Entra ロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)[条件付きアクセス ポリシーのユーザーとグループ](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-users-groups)[特権アクセス デバイスが重要な理由](https://learn.microsoft.com/ja-jp/security/privileged-access-workstations/privileged-access-devices) |
 | AC.L2-3.1.8**実施規定:** サインオンの失敗を制限する。**目標:**かどうかを判断します：[a.] サインオンの失敗を制限する手段が定義されている。および[b.] サインオンの失敗を制限する定義済みの手段が実装されている。 | スマート ロックアウトのカスタム設定を有効にします。 これらの要件を実装するために、ロックアウトのしきい値とロックアウト期間 (秒単位) を構成します。[Microsoft Entra スマート ロックアウトを使用してユーザー アカウントを攻撃から保護する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout)[Microsoft Entra スマート ロックアウト値の管理](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout) |
 | AC.L2-3.1.9**実施規定:** 適用される CUI 規則に則って、プライバシーおよびセキュリティの通知を提供する。**目標:**かどうかを判断します：[a.] CUI で指定された規則に必要なプライバシーとセキュリティの通知が、特定の CUI カテゴリと識別され、一貫性があり、関連付けられている。[b.] プライバシーとセキュリティの通知が表示される。 | Microsoft Entra ID を使用すると、アクセス権を付与する前に、受信確認を要求して記録するすべてのアプリに対して通知メッセージやバナー メッセージを配信することができます。 これらの利用規約ポリシーは、特定のユーザー (メンバーまたはゲスト) を対象とするように細かく設定できます。 また、条件付きアクセス ポリシーを使用して、アプリケーションごとにカスタマイズすることもできます。**条件付きアクセス**[Microsoft Entra ID の条件付きアクセスとは](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)**使用条件**[Microsoft Entra の使用条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use)[同意したユーザーと拒否したユーザーのレポートの表示](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use) |
 | アクセスコントロールL2-3.1.10**実施規定:** 非アクティブな期間の経過後のデータのアクセスおよび閲覧を防止するために、パターン非表示ディスプレイによるセッション ロックを使用する。**目標:**かどうかを判断します：[a.] システムでセッション ロックが開始されるまでの非アクティブ期間が定義されている。[b.] 定義された非アクティブ期間経過後にセッション ロックがかかり、システムへのアクセスやデータの閲覧ができなくなる。および[c.] 定義された非アクティブ期間経過後、それまで表示されていた情報がパターン非表示ディスプレイにより非表示になる。 | 準拠しているデバイスまたは Microsoft Entra ハイブリッド参加済みデバイスへのアクセスを制限するために、条件付きアクセス ポリシーを使用してデバイスのロックを実装します。 Intune などの MDM ソリューションを使用して OS レベルでデバイスのロックを強制するように、デバイスのポリシー設定を構成します。 Microsoft Intune、Configuration Manager、またはグループ ポリシー オブジェクトは、ハイブリッド デプロイで検討することもできます。 アンマネージド デバイスの場合は、ユーザーに再認証を強制するように、[サインインの頻度] 設定を構成します。[デバイスが準拠していると見なされる必要があります](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[条件付きアクセス ポリシーの許可コントロール - Microsoft Entra ハイブリッド参加済みデバイスが必要](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant)[ユーザー サインインの頻度](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-session-lifetime)非アクティブな状態がどれだけ続いたら (分単位) 画面がロックされるかをデバイスに構成します ([Android](https://learn.microsoft.com/ja-jp/mem/intune/configuration/device-restrictions-android)、[iOS](https://learn.microsoft.com/ja-jp/mem/intune/configuration/device-restrictions-ios)、[Windows 10](https://learn.microsoft.com/ja-jp/mem/intune/configuration/device-restrictions-windows-10))。 |
@@ -442,8 +430,6 @@ CMMC レベル 2 には、ID に関連する 1 つ以上のプラクティスを
 ## CMMC レベル 2 を満たすように ID アクセス制御を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-cmmc-level-2-additional-controls
-- Service: entra / standards
-- Article date: 2023-01-03
 - Summary: CMMC レベル 2 の要件を満たすように Microsoft Entra ID を構成する方法について説明します。
 
 Microsoft Entra ID は、各 Cybersecurity Maturity Model Certification (CMMC) レベルで ID 関連の実施要件を満たすのに役立ちます。 CMMC V2.0 レベル 2 の要件に準拠するために、米国国防総省 (DoD) と協力して、および代理として、他の構成やプロセスを実行することは、企業の責任です。
@@ -548,8 +534,6 @@ CMMC レベル 2 には、ID に関連する 1 つ以上のプラクティスを
 ## CMMC レベル 2 の識別と認証 (IA) 制御を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-cmmc-level-2-identification-and-authentication
-- Service: entra / standards
-- Article date: 2023-01-03
 - Summary: CMMC レベル 2 の識別と認可の要件を満たすように Microsoft Entra ID を構成する方法について学習します。
 
 Microsoft Entra ID は、各 Cybersecurity Maturity Model Certification (CMMC) レベルで ID 関連の実施要件を満たすのに役立ちます。 他の構成やプロセスを CMMC V2.0 レベル 2 の要件に準拠させるのは、米国国防総省 (DoD) と協力して代わりに作業を行う企業の責任です。
@@ -601,8 +585,6 @@ CMMC レベル 2 には、ID に関連する 1 つ以上のプラクティスを
 ## Microsoft Entra IDをCMMC準拠で構成します。 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-for-cmmc-compliance
-- Service: entra / standards
-- Article date: 2023-01-03
 - Summary: CMMC の要件を満たすように Microsoft Entra ID を構成する方法についてご確認ください。
 
 Microsoft Entra ID は、各 Cybersecurity Maturity Model Certification (CMMC) レベルで ID 関連の実施要件を満たすのに役立ちます。 CMMC の要件に準拠するために、米国国防総省 (DoD) と協力して、および代理として、他の構成またはプロセスを実行することは、企業の責任です。
@@ -650,8 +632,6 @@ CMMC レベル 2 には、ID に関連する 1 つ以上のプラクティスを
 ## FedRAMP High Impact レベルを満たすように Microsoft Entra ID を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/configure-for-fedramp-high-impact
-- Service: entra / standards
-- Article date: 2023-03-09
 - Summary: Microsoft Entra ID を使用して、組織の FedRAMP High Impact レベルを満たす方法の概要。
 
 [Federal Risk and Authorization Management Program](https://www.fedramp.gov/) (FedRAMP) は、クラウド サービス プロバイダー (CSP) の評価と承認プロセスです。 具体的には、このプロセスは、連邦機関で使用するためのクラウド ソリューション オファリング (CSO) を作成する CSP 向けです。 Azure と Azure Government は、FedRAMP 認定の最高基準である共同承認委員会から、高影響レベルでの暫定的な運用認可 (P-ATO) を獲得しました。
@@ -690,8 +670,6 @@ FedRAMP リソースの一覧を次に示します。
 ## Microsoft Entra IDで FedRAMP High Impact レベルを満たすように ID アクセス制御を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/fedramp-access-controls
-- Service: entra / standards
-- Article date: 2023-05-23
 - Summary: FedRAMP の影響度の高いレベルを満たすようにMicrosoft Entra IDアクセス制御を構成する方法に関する詳細なガイダンス。
 
 アクセス制御は、 [連邦リスクおよび承認管理プログラム](https://www.fedramp.gov/) (FedRAMP) の影響度の高いレベルを実現するための主要な部分です。
@@ -740,8 +718,6 @@ FedRAMP リソースの一覧を次に示します。
 ## Microsoft Entra IDで FedRAMP High Impact レベルを満たすように識別と認証の制御を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/fedramp-identification-and-authentication-controls
-- Service: entra / standards
-- Article date: 2023-05-23
 - Summary: FedRAMP High Impact レベルを満たすように識別と認証の制御を構成する方法についての詳細なガイダンス。
 
 識別と認証は、 [連邦リスクおよび承認管理プログラム](https://www.fedramp.gov/) (FedRAMP) の影響度の高いレベルを達成するための鍵です。
@@ -774,7 +750,7 @@ ID および認証 (IA) ファミリのコントロールとコントロール�
 | **IA-3 デバイスの識別と認証**情報システムは、[*選択 (1 つ以上): ローカル、リモート、ネットワーク] 接続を確立する前に、[割り当て: 組織が定義した特定のデバイスまたは種類]* を一意に識別して認証します。 | **接続を確立する前に、デバイスの識別と認証を実装します。**<br>Microsoft Entra IDを構成して、Microsoft Entra登録済み、Microsoft Entra参加済み、およびハイブリッド参加済みのデバイスを識別して認証します。<br><br> リソース<br>- [デバイス ID とは](https://learn.microsoft.com/ja-jp/entra/identity/devices/overview)<br>- [Microsoft Entra デバイスの展開を計画します](https://learn.microsoft.com/ja-jp/entra/identity/devices/plan-device-deployment)<br>- [条件付きアクセスを使用してクラウド アプリへのアクセスにマネージド デバイスを要求する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-grant) |
 | **IA-04 識別子の管理**組織は、ユーザーとデバイスの情報システム識別子を次の方法で管理する。(a.) [FedRAMPアサインメントの最小基準である場合、組織内のISSO（または同様の役割）]から承認を受け取り、個人、グループ、役割、またはデバイス識別子を割り当てる。**(b.)** 個人、グループ、ロール、またはデバイスを識別する識別子の選択。**(c.)** 目的の個人、グループ、ロール、またはデバイスに識別子を割り当てる。**(d.)** [*FedRAMP 割り当て: 少なくとも 2 年間*] のために識別子の再利用を防止すること。**(例:** [*FedRAMP 割り当て: 35 日後に識別子を無効にする (要件とガイダンスを参照)*]**IA-4e の追加 FedRAMP 要件およびガイダンス:** **要件：** サービス プロバイダーは、デバイス識別子の非アクティブな期間を定義します。**指導：** DoD クラウドについては、FedRAMP 以降の特定の DoD 要件については、DoD クラウド Web サイトを参照してください。**IA-4(4)**組織は、各個人を [*FedRAMP Assignment: contractors; foreign nationals*] として一意に識別することで、個々の識別子を管理します。 | **非アクティブな状態が 35 日間続いた後でアカウント識別子を無効にして、2 年間再利用できないようにします。 各個人を一意に識別することで個々の識別子を管理します (請負業者、外国人など)。**<br>AC-02 で定義されている既存の組織ポリシーに従って、Microsoft Entra IDの個々のアカウント識別子と状態を割り当てて管理します。 AC-02(3) に従って、非アクティブな状態が 35 日間続いた後で、ユーザーとデバイスのアカウントを自動的に無効にします。 組織のポリシーにより、少なくとも 2 年間は無効状態のままですべてのアカウントが維持されるようにします。 この時間が経過したら、削除することができます。 <br><br>非アクティブ状態を判断する<br>- Microsoft Entra ID<br>- 古いデバイスを Microsoft Entra ID<br>- [AC-02 ガイダンスを参照してください](https://learn.microsoft.com/ja-jp/entra/standards/fedramp-access-controls) |
 | **IA-5 Authenticator Management**組織は、次の方法で情報システム認証子を管理する。**(a..)** 認証子の初期配布の一環として、認証子を受け取る個人、グループ、ロール、またはデバイスの ID を確認する。**(b.)** 組織によって定義された認証子の初期認証コンテンツを確立する。**(c.)** 認証子が意図した使用のためのメカニズムの十分な強度を持っていることを確認する。**(d.)** 最初の認証システムの配布、紛失/侵害または破損した認証子、および認証子の取り消しのための管理手順の確立と実装。**(例:** 情報システムのインストール前に認証子の既定のコンテンツを変更する。**(f.)** 認証子の最小および最大有効期間の制限と再利用条件の確立。**(例:** 認証子の変更/更新 [*割り当て: 認証子の種類別に組織が定義した期間*]。**(h.)** 認証子のコンテンツを不正な開示や変更から保護する。**(i.)** 認証子を保護するために、個人に特定のセキュリティ保護の実施を要求するとともに、デバイスでその実施を行うこと。**(j.)** これらのアカウントのメンバーシップが変更されたときに、グループ/ロール アカウントの認証子を変更する。**IA-5 追加の FedRAMP 要件とガイダンスについて:** **要件：** 認証子は、NIST SP 800-63-3 デジタル ID ガイドライン IAL、AAL、FAL レベル 3 に準拠している必要があります。 リンク https://pages.nist.gov/800-63-3 | **情報システム認証子を構成および管理します。**<br>Microsoft Entra IDでは、さまざまな認証方法がサポートされています。 既存の組織のポリシーを使用して管理することができます。 IA-02(1-4) での認証システムの選択に関するガイダンスを参照してください。 SSPR と Microsoft Entra多要素認証の組み合わせ登録でユーザーを有効にし、自己修復を容易にするために、少なくとも 2 つの許容可能な多要素認証方法を登録する必要があります。 認証方法 API を使用して、ユーザーが構成した認証システムをいつでも取り消すことができます。 <br><br>認証システムの強度/認証システムの内容の保護<br>- [Microsoft ID プラットフォームを使用した NIST 認証システムの保証レベルの実現](https://learn.microsoft.com/ja-jp/entra/standards/nist-overview)<br>認証方法と統合された登録<br>- [Microsoft Entra IDで利用可能な認証方法と検証方法は何ですか？](https://learn.microsoft.com/ja-jp/entra/identity/authentication/overview-authentication)<br>- [SSPR と Microsoft Entra 多要素認証の登録の組み合わせ](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-registration-mfa-sspr-combined)<br>オーセンティケーターの無効化<br>- [Microsoft Entra 認証方法 API の概要](https://learn.microsoft.com/ja-jp/graph/api/resources/authenticationmethods-overview) |
-| **IA-5(1)**情報システムでは、パスワード ベースの認証の場合、次のようにする。**(a.)** このポリシーは、[*割り当て: 組織が定義した大文字と小文字の区別を含む要件、文字数、各種の最小要件を含む大文字、小文字、数字、特殊文字の組み合わせ*] のパスワードの複雑性の最小要件を強制します。**(b.)** 新しいパスワードの作成時に、少なくとも次の変更された文字数を適用します: [*FedRAMP 割り当て: 少なくとも 50% (50%)*]。**(c.)** 暗号化で保護されたパスワードのみを格納および送信します。** (d.)[*割り当て: 組織が定義*した有効期間の最小値、有効期間の最大値] のパスワードの最小および最大有効期間の制限を適用します。**(例)\*\* [*FedRAMP の割り当て: 24 (24)*] 世代のパスワードの再利用を禁止します。そして**(f.)** システムログオン時に一時パスワードを使用し、その後直ちに永続的なパスワードに変更できます。**IA-5 (1) a 及び d の FedRAMP 追加要件とガイダンス:** **指導：** パスワード ポリシーが NIST SP 800-63B Memorized Secret (セクション 5.1.1) ガイダンスに準拠している場合、コントロールは準拠と見なされる可能性があります。 | **パスワードベースの認証要件を実装します。**<br>NIST SP 800-63B セクション 5.1.1 に準拠: 一般的に使用されたり、予想されたり、または侵害されたりするパスワードの一覧を保持します。<br><br>Microsoft Entraパスワード保護では、既定のグローバル禁止パスワード リストが、Microsoft Entra テナント内のすべてのユーザーに自動的に適用されます。 ビジネス ニーズやセキュリティ ニーズに対応するため、カスタムの禁止パスワード リストにエントリを定義できます。 ユーザーがパスワードを変更またはリセットすると、これらの禁止パスワード リストがチェックされ、強力なパスワードの使用が強制されます。<br><br>パスワードレスの戦略を強くお勧めします。 この制御はパスワード認証システムにのみ適用されるため、使用可能な認証システムとしてパスワードを削除すると、この制御は適用されません。<br><br>NIST のリファレンス ドキュメント<br>- [NIST 特別刊行物 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html)<br>- [NIST 特別出版物 800-53 リビジョン 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf) - IA-5 - コントロールの強化 (1)<br>リソース<br>- [Microsoft Entra パスワード保護を使用して不正なパスワードを排除する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad) |
+| **IA-5(1)**情報システムでは、パスワード ベースの認証の場合、次のようにする。**(a.)** このポリシーは、[*割り当て: 組織が定義した大文字と小文字の区別を含む要件、文字数、各種の最小要件を含む大文字、小文字、数字、特殊文字の組み合わせ*] のパスワードの複雑性の最小要件を強制します。**(b.)** 新しいパスワードの作成時に、少なくとも次の変更された文字数を適用します: [*FedRAMP 割り当て: 少なくとも 50% (50%)*]。**(c.)** 暗号化で保護されたパスワードのみを格納および送信します。 **(d.)[*割り当て: 組織が定義*した有効期間の最小値、有効期間の最大値] のパスワードの最小および最大有効期間の制限を適用します。**(例)\*\* [*FedRAMP の割り当て: 24 (24)*] 世代のパスワードの再利用を禁止します。そして**(f.)** システムログオン時に一時パスワードを使用し、その後直ちに永続的なパスワードに変更できます。**IA-5 (1) a 及び d の FedRAMP 追加要件とガイダンス:** **指導：** パスワード ポリシーが NIST SP 800-63B Memorized Secret (セクション 5.1.1) ガイダンスに準拠している場合、コントロールは準拠と見なされる可能性があります。 | **パスワードベースの認証要件を実装します。**<br>NIST SP 800-63B セクション 5.1.1 に準拠: 一般的に使用されたり、予想されたり、または侵害されたりするパスワードの一覧を保持します。<br><br>Microsoft Entraパスワード保護では、既定のグローバル禁止パスワード リストが、Microsoft Entra テナント内のすべてのユーザーに自動的に適用されます。 ビジネス ニーズやセキュリティ ニーズに対応するため、カスタムの禁止パスワード リストにエントリを定義できます。 ユーザーがパスワードを変更またはリセットすると、これらの禁止パスワード リストがチェックされ、強力なパスワードの使用が強制されます。<br><br>パスワードレスの戦略を強くお勧めします。 この制御はパスワード認証システムにのみ適用されるため、使用可能な認証システムとしてパスワードを削除すると、この制御は適用されません。<br><br>NIST のリファレンス ドキュメント<br>- [NIST 特別刊行物 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html)<br>- [NIST 特別出版物 800-53 リビジョン 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf) - IA-5 - コントロールの強化 (1)<br>リソース<br>- [Microsoft Entra パスワード保護を使用して不正なパスワードを排除する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad) |
 | **IA-5(2)**情報システムでは、PKI ベースの認証の場合、次のようにする。**(a..)** 証明書の状態情報の確認を含む、受け入れられたトラスト アンカーへの認定パスを構築して検証することで、認定を検証します。**(b.)** 対応する秘密キーへの承認されたアクセスを強制します。**(c.)** 認証された ID を個人またはグループのアカウントにマップします。そして**(d.)** ネットワーク経由で失効情報にアクセスできない場合にパスの検出と検証をサポートするために、失効データのローカル キャッシュを実装します。 | **PKI ベースの認証要件を実装します。**<br>PKI ベースの認証を実装するために、AD FS を介してMicrosoft Entra IDをフェデレーションします。 既定では、AD FS は証明書を検証し、失効データをローカルにキャッシュし、ユーザーを Active Directory の認証済み ID にマップします。 <br><br> リソース<br>- [Microsoft Entra IDとのフェデレーションは何ですか?](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-fed)<br>- [ユーザー証明書認証の AD FS サポートを構成する](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/configure-user-certificate-authentication) |
 | **IA-5(4)**組織は、自動ツールを使用して、[*FedRAMP 割り当て: IA-5 (1) コントロール強化 (H) パート A で識別される複雑さ*] を満たすのに十分に強力なパスワード認証子があるかどうかを判断します。**IA-5(4) 追加の FedRAMP 要件とガイダンス:** **指導：** 作成時にパスワード認証機能の強度を適用する自動化されたメカニズムを使用しない場合は、作成されたパスワード認証子の強度を監査するために自動メカニズムを使用する必要があります。 | **自動ツールを使用して、パスワードの強度要件を検証します。**<br>Microsoft Entra IDは、作成時にパスワード認証機能の強度を適用する自動化されたメカニズムを実装します。 この自動化されたメカニズムを拡張して、on-premises Active Directoryにパスワード認証機能の強度を適用することもできます。 NIST 800-53 のリビジョン 5 では、IA-04(4) を廃止し、要件を IA-5(1) に組み込みました。<br><br>リソース<br>- [Microsoft Entra パスワード保護を使用して不正なパスワードを排除する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad)<br>- [Active Directory Domain Services の Microsoft Entra パスワード保護](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad-on-premises)<br>- [NIST 特別出版物 800-53 リビジョン 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf) - IA-5 - コントロールの強化 (4) |
 | **IA-5(6)**組織は、認証子を使用することでアクセスが許可される情報のセキュリティ カテゴリに応じて、認証子を保護する。 | **FedRAMP の影響度の高いレベルで定義されている認証子を保護します。**<br>Microsoft Entra IDで認証子を保護する方法の詳細については、「[Microsoft Entra データ セキュリティに関する考慮事項](https://aka.ms/aaddatawhitepaper)を参照してください。 |
@@ -795,8 +771,6 @@ ID および認証 (IA) ファミリのコントロールとコントロール�
 ## FedRAMP High Impact レベルを満たすようにその他の制御を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/fedramp-other-controls
-- Service: entra / standards
-- Article date: 2023-05-23
 - Summary: FedRAMP High Impact レベルに対応するように追加のコントロールを構成する方法についての詳細なガイダンスです。
 
 制御と制御の強化に関する次の一覧は、Microsoft Entra テナントでの構成が必要になる場合があります。
@@ -835,7 +809,7 @@ ID および認証 (IA) ファミリのコントロールとコントロール�
 
 | FedRAMP コントロール ID と説明 | Microsoft Entra のガイダンスとレコメンデーション |
 | --- | --- |
-| ** PS-4 職員の離職**組織は、個々の雇用の終了時に、次のようにする。**(a.)** ["FedRAMP 割り当て: 8 時間"] 以内に情報システムへのアクセスを無効にする。**(b.)** 個人に関連付けられているすべての認証子/資格情報を終了するか取り消す。**(c.)** ["割り当て: 組織が定義した情報セキュリティに関するトピック"] の議論を含む退職者面談を実施する。**(d.)** セキュリティに関連するすべての組織情報システム関連の使用権を回収する。**(e.)** 離職した個人が以前に管理していた組織の情報および情報システムへのアクセスを保持する。**(f.)** ["割り当て: 組織が定義した期間"] 内に ["割り当て: 組織が定義した職員または役割"] に通知する。**PS-4(2)**組織は、個人の雇用の終了時に ["FedRAMP 割り当て: システムへのアクセスを無効にするアクセス制御担当者"] に通知するための自動化されたメカニズムを利用する。 | システムへのアクセスの無効化に責任を負う担当者に自動的に通知します。 <br>8 時間以内に、アカウントを無効にし、関連付けられているすべての認証子と資格情報を取り消します。 <br><br>外部人事システムから、オンプレミスの Active Directory から、またはクラウド内で直接、Microsoft Entra ID のアカウントのプロビジョニング (離職時の無効化を含む) を構成します。 既存のセッションを取り消して、すべてのシステム アクセスを終了します。 <br><br>アカウント プロビジョニング<br>- AC-02 の詳細なガイダンスを参照してください。 <br>関連付けられているすべての認証子を取り消します<br>- [Microsoft Entra ID で緊急時にユーザー アクセスを取り消す](https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access) |
+| **PS-4 職員の離職**組織は、個々の雇用の終了時に、次のようにする。**(a.)** ["FedRAMP 割り当て: 8 時間"] 以内に情報システムへのアクセスを無効にする。**(b.)** 個人に関連付けられているすべての認証子/資格情報を終了するか取り消す。**(c.)** ["割り当て: 組織が定義した情報セキュリティに関するトピック"] の議論を含む退職者面談を実施する。**(d.)** セキュリティに関連するすべての組織情報システム関連の使用権を回収する。**(e.)** 離職した個人が以前に管理していた組織の情報および情報システムへのアクセスを保持する。**(f.)** ["割り当て: 組織が定義した期間"] 内に ["割り当て: 組織が定義した職員または役割"] に通知する。**PS-4(2)**組織は、個人の雇用の終了時に ["FedRAMP 割り当て: システムへのアクセスを無効にするアクセス制御担当者"] に通知するための自動化されたメカニズムを利用する。 | システムへのアクセスの無効化に責任を負う担当者に自動的に通知します。 <br>8 時間以内に、アカウントを無効にし、関連付けられているすべての認証子と資格情報を取り消します。 <br><br>外部人事システムから、オンプレミスの Active Directory から、またはクラウド内で直接、Microsoft Entra ID のアカウントのプロビジョニング (離職時の無効化を含む) を構成します。 既存のセッションを取り消して、すべてのシステム アクセスを終了します。 <br><br>アカウント プロビジョニング<br>- AC-02 の詳細なガイダンスを参照してください。 <br>関連付けられているすべての認証子を取り消します<br>- [Microsoft Entra ID で緊急時にユーザー アクセスを取り消す](https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access) |
 
 ### システムと情報の整合性
 
@@ -854,8 +828,6 @@ ID および認証 (IA) ファミリのコントロールとコントロール�
 ## Microsoft Entra HIPAA アクセス制御のセーフガードを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/hipaa-access-controls
-- Service: entra / standards
-- Article date: 2023-04-13
 - Summary: Microsoft Entra HIPAA アクセス制御のセーフガードを構成する方法に関するガイダンス
 
 Microsoft Entra ID では、1996 年の医療保険の携行性と責任に関する法律 (HIPAA) のセーフガードを実装するための ID 関連のプラクティス要件を満たしています。 HIPAA に準拠するには、このガイダンスを使用してセーフガードを実装します。 他の構成やプロセスの変更が必要になる場合があります。
@@ -962,8 +934,6 @@ Microsoft Entra ID では、1996 年の医療保険の携行性と責任に関�
 ## Microsoft Entra HIPAA 監査制御セーフガードを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/hipaa-audit-controls
-- Service: entra / standards
-- Article date: 2023-04-13
 - Summary: Microsoft Entra HIPAA 監査制御セーフガードを構成する方法に関するガイダンス
 
 Microsoft Entra ID は、1996 年の医療保険の移植性とアカウンタビリティに関する法律 (HIPAA) セーフガードを実装するための ID 関連のプラクティス要件を満たしています。 HIPAA に準拠するには、他の必要な構成またはプロセスと共に、このガイダンスを使用してセーフガードを実装します。
@@ -1032,8 +1002,6 @@ Microsoft Entra ID は、1996 年の医療保険の移植性とアカウンタ�
 ## HIPAA コンプライアンスの Microsoft Entra ID を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/hipaa-configure-for-compliance
-- Service: entra / standards
-- Article date: 2023-04-13
 - Summary: HIPAA コンプライアンス レベルに対応して Microsoft Entra ID を構成する方法に関するガイダンスの概要。
 
 Microsoft Entra ID などの Microsoft サービスによって、1996 年の医療保険の携行性と責任に関する法律 (HIPAA) の ID 関連の要件を満たすことができます。
@@ -1071,8 +1039,6 @@ HSR では、必須のアドレス指定可能な実装仕様と共に、サブ�
 ## HITRUST コントロールの Microsoft Entra 構成に関する推奨事項 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/hipaa-hitrust-controls
-- Service: entra / standards
-- Article date: 2024-03-19
 - Summary: HITRUST コントロールに合わせたサービスと機能の詳細および推奨事項をナビゲートするためのガイダンス
 
 この記事のガイダンスは、詳細に移動するのに役立ち、HITRUST コントロールとの連携をサポートするために Microsoft Entra ID のサービスと機能に関する推奨事項を提供します。 この情報を使用して、医療情報信頼アライアンス (HITRUST) フレームワークを理解し、組織が 1996 年の医療保険の移植性とアカウンタビリティに関する法律 (HIPAA) に準拠していることを確認する責任をサポートします。 評価には、フレームワークに関する知識があり、プロセスのガイドと要件の理解に役立つ必要がある、認定された HITRUST 評価者との連携が含まれます。
@@ -1162,8 +1128,6 @@ Microsoft Azure プラットフォームが HITRUST CSF に認定されている
 ## Microsoft Entra HIPAA の追加のセーフガードを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/hipaa-other-controls
-- Service: entra / standards
-- Article date: 2023-04-13
 - Summary: Microsoft Entra HIPAA の追加制御セーフガードを構成する方法に関するガイダンス
 
 Microsoft Entra ID は、1996 年の医療保険の移植性とアカウンタビリティに関する法律 (HIPAA) セーフガードを実装するための ID 関連のプラクティス要件を満たしています。 HIPAA に準拠するには、このガイダンスと必要な他の構成またはプロセスを使用してセーフガードを実装する必要があります。 この記事には、次の 3 つのコントロールに対する HIPAA コンプライアンスを実現するためのガイダンスが含まれています。
@@ -1279,8 +1243,6 @@ PHI データを含むデータ交換を保護するためのポリシーと手�
 ## 覚書 22-09 の認可要件を満たす - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/memo-22-09-authorization
-- Service: entra / standards
-- Article date: 2025-02-10
 - Summary: OMB 覚書 22-09 に記載されている認可要件を満たす方法について説明します。
 
 この記事シリーズでは、ゼロ トラストの原則を実装する際の一元化された ID 管理システムとして Microsoft Entra ID を採用するためのガイダンスを示しています。 指示とガイダンスは、米国管理予算局 (OMB) [M-22-09 執行部および機関の長のための覚書](https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/01/M-22-09.pdf)に基づいています。
@@ -1359,8 +1321,6 @@ Microsoft Entra の ID で実装されている特権ロールには、PIM を�
 ## 覚書 22-09 企業全体の ID 管理システム - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/memo-22-09-enterprise-wide-identity-management-system
-- Service: entra / standards
-- Article date: 2023-05-01
 - Summary: OMB 覚書 22-09 で概説されている企業全体の ID 管理システムの要件を満たすためのガイダンス。
 
 [省および機関の長宛ての M 22-09 覚書](https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf)では、機関が ID プラットフォームの統合計画を策定することを求めています。 その目標は、機関が公開日 (2022 年 3 月 28 日) から 60 日以内に機関マネージド ID システムの数をできるだけ持たないようにすることです。 ID プラットフォームを統合する利点は複数あります。
@@ -1498,8 +1458,6 @@ Microsoft Entra ID に統合されたデバイスは、ハイブリッド参加�
 ## メモ 22-09 ID 要件の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/memo-22-09-meet-identity-requirements
-- Service: entra / standards
-- Article date: 2025-02-10
 - Summary: 米国政府の OMB 覚書 22-09 で概説されている要件を満たすガイダンスを取得します。
 
 国家サイバーセキュリティの改善に関する行政命令(14028)は、連邦政府機関に対して、連邦政府のデジタルインフラストラクチャに対するサイバー攻撃の成功リスクを大幅に軽減するセキュリティ対策を進めるよう指示している。 2022年1月26日、行政命令(EO)14028を支持して、管理予算局(OMB)は、[M 22-09エグゼクティブ部門と機関のヘッドのための覚書で連邦ゼロトラスト戦略を発表](https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/01/M-22-09.pdf)。
@@ -1549,8 +1507,6 @@ Memo 22-09 は、連邦機関でのゼロ トラスト イニシアチブをサ�
 ## 覚書 22-09 の多要素認証の要件の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/memo-22-09-multi-factor-authentication
-- Service: entra / standards
-- Article date: 2025-02-10
 - Summary: 米国行政管理予算局の覚書 22-09 に記載されている多要素認証の要件を満たすためのガイダンスを提供します。
 
 ゼロ トラスト原則の実装時に、一元化された ID 管理システムとして Microsoft Entra ID を使用する方法について説明します。 米国行政管理予算局 (OMB) による[省および機関の長宛ての M 22-09 覚書](https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/01/M-22-09.pdf)を参照してください。
@@ -1698,8 +1654,6 @@ Microsoft Entra B2B コラボレーションを使用して、統合を容易に
 ## 覚書 22-09 他のゼロ トラストの領域 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/memo-22-09-other-areas-zero-trust
-- Service: entra / standards
-- Article date: 2025-02-10
 - Summary: 行政管理予算局の覚書 22-09 のその他のゼロ トラスト要件について理解します。
 
 このガイダンスの他の記事では、米国管理予算局 (OMB) [メモ 22-09、および行政部門および機関の長宛ての覚書](https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/01/M-22-09.pdf)で説明されているように、ゼロ トラスト原則のアイデンティティの柱に対処します。 この記事では、ID の柱を超えたゼロ トラストの成熟度モデル領域について、次のテーマを用いて説明します。
@@ -1793,8 +1747,6 @@ Microsoft Entra 環境を運用するためのプロセスを文書化します�
 ## Microsoft Entra ID を持つ NIST 認証システムの保証レベル - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-about-authenticator-assurance-levels
-- Service: entra / standards
-- Article date: 2022-11-23
 - Summary: Microsoft Entra ID に適用される認証システムの保証レベルの概要
 
 米国国立標準技術研究所 (NIST) は、ID ソリューションを実装する米国政府機関の技術要件の策定を行っています。 [NIST SP 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html) には、Authenticator Assurance Level (AAL) フレームワークを使用したデジタル認証の実装に関する技術的なガイドラインがあります。 AAL はデジタル ID の認証の強度を特徴付けしたものです。 失効を含む認証ライフサイクル管理についても学習できます。
@@ -1846,8 +1798,6 @@ Azure では、FedRAMP High Impact で複数のサービスをサポートして
 ## NIST 認証の基本とMicrosoft Entra ID - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-authentication-basics
-- Service: entra / standards
-- Article date: 2022-11-23
 - Summary: この記事では、用語を定義し、トラステッド プラットフォーム モジュールについて説明して、NIST 認証要素の一覧を示します
 
 この記事の情報を使用して、米国標準技術局 (NIST) のガイドラインに関連する用語について確認してください。 また、トラステッド プラットフォーム モジュール (TPM) テクノロジと認証要素の概念も定義しています。
@@ -1950,8 +1900,6 @@ MFA には、2 つの認証要素が必要で、それらは独立していて�
 ## Microsoft Entra ID を使用して NIST AAL1 を実現する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-authenticator-assurance-level-1
-- Service: entra / standards
-- Article date: 2022-12-08
 - Summary: Microsoft Entra ID を使用して NIST Authenticator Assurance Level 1 (AAL1) を達成するためのガイダンスです。
 
 米国国立標準技術研究所 (NIST) は、ID ソリューションを実装する米国政府機関の技術要件の策定を行っています。 組織は、連邦政府機関と協力している場合、これらの要件を満たしている必要があります。
@@ -1997,8 +1945,6 @@ Microsoft Entra ID では、認証暗号化操作に、Windows FIPS 140 レベ�
 ## Microsoft Entra ID を使用して NIST AAL2 を実現する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-authenticator-assurance-level-2
-- Service: entra / standards
-- Article date: 2024-09-27
 - Summary: Microsoft Entra ID を使用して NIST Authenticator Assurance Level 2 (AAL2) を達成するためのガイダンスです。
 
 米国国立標準技術研究所 (NIST) は、ID ソリューションを実装する米国政府機関の技術要件の策定を行っています。 連邦政府機関と協力している組織は、これらの要件を満たしている必要があります。
@@ -2086,8 +2032,6 @@ AAL2 の Microsoft Entra 認証方法では、nonce またはチャレンジが�
 ## Microsoft Entra ID を使用して NIST AAL3 を実現する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-authenticator-assurance-level-3
-- Service: entra / standards
-- Article date: 2022-09-13
 - Summary: この記事では、Microsoft Entra ID を使用して NIST 認証保証レベル 3 (AAL3) を達成するためのガイダンスを提供します。
 
 米国国立標準技術研究所 (NIST) Authenticator Assurance Level 3 (AAL3) については、この記事の情報を参照してください。
@@ -2219,8 +2163,6 @@ AAL3 を満たしている Microsoft Entra 認証方法では、nonce または�
 ## NIST 認証子の種類と対応する Microsoft Entra のメソッド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-authenticator-types
-- Service: entra / standards
-- Article date: 2022-11-23
 - Summary: Microsoft Entra の認証方法を NIST 認証子の種類と連携させる方法についての説明。
 
 請求者が、サブスクライバーに関連付けられている複数の認証子のいずれかの制御をアサートすると、認証プロセスが開始されます。 サブスクライバーは、個人または別のエンティティです。 次の表を使用して、米国標準技術局 (NIST) の認証子の種類と、関連する Microsoft Entra の認証方法について説明します。
@@ -2253,8 +2195,6 @@ NIST では、SMS や音声は推奨されていません。 デバイス スワ
 ## Microsoft Entra ID を使用して NIST 認証システムの保証レベルを実現する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/nist-overview
-- Service: entra / standards
-- Article date: 2022-11-23
 - Summary: NIST 認証システムの保証レベルを満たすには、Microsoft Entra ID を使用します。
 
 連邦政府機関向けのサービスを提供する場合は、多数の標準を満たす課題がある可能性があります。 クラウド サービス プロバイダー (CSP) または連邦機関は、関連するすべての標準に準拠していることを確認します。 Azure と Microsoft Entra ID を使用すると、認定資格を使用して要件を簡単に構成できます。 Azure は、90 以上のコンプライアンス オファリングに対して認定されています。 詳細については、[「クラウドを信頼する」](https://azure.microsoft.com/overview/trusted-cloud/)を参照してください。
@@ -2290,8 +2230,6 @@ NIST SP 800-63-3 デジタル ID ガイドラインは、次の 3 つの領域�
 ## Microsoft Entra PCI-DSS ガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-dss-guidance
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: Microsoft Entra IDに対する支払いカード業界 (PCI) のコンプライアンスに関するガイダンス
 
 Payment Card Industry Security Standards Council (PCI SSC) は、Payment Card Industry データ セキュリティ基準 (PCI-DSS) などのデータ セキュリティ基準とリソースを開発および促進し、支払いトランザクションのセキュリティを確保する責任があります。 PCI コンプライアンスを実現するために、Microsoft Entra IDを使用している組織は、このドキュメントのガイダンスを参照できます。 ただし、PCI コンプライアンスを確保する責任は組織にあります。 組織の IT チーム、SecOps チーム、ソリューション アーキテクトが、支払いカード情報を処理、処理、保存するセキュリティで保護されたシステム、製品、ネットワークの作成と保守を担当します。
@@ -2489,8 +2427,6 @@ PCI-DSS により、クレジット カード情報の受け入れ、処理、�
 ## Microsoft Entra PCI-DSS 多要素認証ガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-dss-mfa
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: PCI MFA 要件を満たすためにMicrosoft Entra IDでサポートされる認証方法について説明します
 
 **補足情報: 多要素認証 v 1.0**
@@ -2511,8 +2447,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 1 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-1
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: ネットワーク セキュリティ制御をインストールして維持するための PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 1: ネットワーク セキュリティ制御をインストールして保守する** **定義されたアプローチの要件**
@@ -2568,8 +2502,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 10 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-10
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: システム コンポーネントと CHD に対するすべてのaccessのログ記録と監視に関する PCI-DSS 定義されたアプローチ要件について説明します
 
 **要求 10: システム コンポーネントとカード所有者データへのすべてのAccessのログと監視** **既定のアプローチ要件**
@@ -2643,8 +2575,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 11 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-11
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: セキュリティとネットワーク セキュリティの定期的なテストに関する PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 11: システムおよびネットワークのセキュリティを定期的にテストする** **定義されたアプローチの要件**
@@ -2707,8 +2637,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 2 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-2
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: すべてのシステム コンポーネントにセキュリティで保護された構成を適用するための、PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 2: すべてのシステム コンポーネントにセキュリティで保護された構成を適用する** **定義されたアプローチの要件**
@@ -2746,8 +2674,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 5 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-5
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: 悪意のあるソフトウェアからすべてのシステムとネットワークを保護するための、PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 5: 悪意のあるソフトウェアからすべてのシステムとネットワークを保護する** **定義されたアプローチの要件**
@@ -2792,8 +2718,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 6 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-6
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: セキュリティで保護されたシステムとソフトウェアの開発と維持に関する PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 6: セキュリティで保護されたシステムとソフトウェアを開発し、維持する** **定義されたアプローチの要件**
@@ -2849,8 +2773,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 7 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-7
-- Service: entra / standards
-- Article date: 2024-08-23
 - Summary: PCI-DSS が定義するアプローチの要件について、ビジネスニーズに応じてシステムコンポーネントおよび CHD へのアクセスを制限する方法を学びます。
 
 **要件 7: ビジネス ニーズに基づいてシステムコンポーネントとカード所有者データへのアクセスを制限する** **定義された方法の要件**
@@ -2889,8 +2811,6 @@ PCI Security Standards Council [Information Supplement、 Multi-Factor Authentic
 ## Microsoft Entra IDと PCI-DSS 要件 8 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/pci-requirement-8
-- Service: entra / standards
-- Article date: 2023-04-18
 - Summary: ユーザーを識別してシステム コンポーネントへのアクセスを認証するための、PCI-DSS で定義されたアプローチの要件について説明します
 
 **要件 8: ユーザーを識別し、システム コンポーネントへのアクセスを認証する** **定義されたアプローチの要件**
@@ -2963,8 +2883,6 @@ PCI 要件を満たすMicrosoft Entra認証方法の詳細については、「[
 ## Microsoft Entra ID 標準の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/standards/standards-overview
-- Service: entra / standards
-- Article date: 2022-12-07
 - Summary: ID 管理の政府機関および業界標準を満たすように Microsoft Entra ID を構成できます。
 
 相互接続されたインフラストラクチャの今日の世界では、多くの場合、政府や業界のフレームワークと標準への準拠が必須です。 Microsoft は、Azure のコンプライアンス要件を理解し、満たすために、政府、規制機関、および標準機関と連携しています。 [90 個の Azure コンプライアンス認定があり](https://learn.microsoft.com/ja-jp/azure/compliance/)、これにはさまざまな国/地域の多くが含まれています。 Azure には、次のような主要な業界向けに 35 のコンプライアンス オファリングがあります。

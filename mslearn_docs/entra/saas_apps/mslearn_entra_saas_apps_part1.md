@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / SaaS アプリ連携チュートリアル (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 72
+Pages in this file: 73
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 72
 ## Microsoft Entra ID を使用して 10,000ft Plans をシングルサインオン用に構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/10000ftplans-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 10,000ft Plans の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、10,000ft Plans と Microsoft Entra ID を統合する方法について説明します。 10,000ft Plans と Microsoft Entra ID を統合すると、次のことができます。
@@ -124,8 +122,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に 123FormBuilder SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/123formbuilder-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 123FormBuilder SSO の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、123FormBuilder SSO と Microsoft Entra ID を統合する方法について説明します。 123FormBuilder SSO を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -259,8 +255,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に 15Five を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/15five-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: ユーザー アカウントを 15Five に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、[15Five](https://www.15five.com/pricing/) にユーザーやグループを自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する 15Five とMicrosoft Entra IDで実行する手順を示することです。 このサービスの機能、しくみ、よく寄せられる質問の重要な詳細については、「Microsoft Entra IDを使用して SaaS アプリケーションへのユーザー プロビジョニングとプロビジョニング解除を自動化する」を参照してください。
@@ -401,8 +395,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に 15Five を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/15five-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 15Five の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、15Five と Microsoft Entra ID を統合する方法について説明します。 15Five を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -528,8 +520,6 @@ Microsoft Entra ユーザーが 15Five にログインできるようにする�
 ## Microsoft Entra ID でシングル サインオン用に 23 Video を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/23video-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 23 Video の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、23 Video と Microsoft Entra ID を統合する方法について説明します。 23 Video を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -651,8 +641,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に 360 Online を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/360online-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 360 Online の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、360 Online と Microsoft Entra ID を統合する方法について説明します。 Microsoft Entra ID と 360 Online を統合すると、次のことができます。
@@ -758,8 +746,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID で 4DX for Single Sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/4dx-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と 4DX の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、4DX と Microsoft Entra ID を統合する方法について説明します。 4DX と Microsoft Entra ID を統合すると、次のことができます。
@@ -862,8 +848,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に 4me を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/4me-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: ユーザー アカウントを 4me に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、ユーザーやグループを 4me に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成するために、4me とMicrosoft Entra IDで実行する手順を示することです。
@@ -895,7 +879,7 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 
 Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に 4me を構成する前に、Microsoft Entra アプリケーション ギャラリーからマネージド SaaS アプリケーションの一覧に 4me を追加する必要があります。
 
-** Microsoft Entra アプリケーション ギャラリーから 4me を追加するには、次の手順を実行します:**
+ **Microsoft Entra アプリケーション ギャラリーから 4me を追加するには、次の手順を実行します:**
 
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも [Cloud アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
 2. **Entra ID**&gt;**Enterprise apps**&gt;**New application** に移動します。
@@ -983,8 +967,6 @@ Microsoft Entra IDでは、*assignments* という概念を使用して、選択
 ## Microsoft Entra ID でシングル サインオン用に 4me を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/4me-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と 4me 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、4me と Microsoft Entra ID を統合する方法について説明します。 4me を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -1140,8 +1122,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に 8x8 を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/8x8-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: ユーザー アカウントを Microsoft Entra ID から 8x8 に自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために 8x8 管理コンソールとMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra プロビジョニング サービスを使用して、Microsoft Entra ID はユーザーとグループを[8x8](https://www.8x8.com)に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -1267,8 +1247,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に 8x8 を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/8x8virtualoffice-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と 8x8 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、8x8 と Microsoft Entra ID を統合する方法について説明します。 8x8 を Microsoft Entra ID と統合すると、次のことができます。
@@ -1401,8 +1379,6 @@ Microsoft Entra SSO を有効にするには、次のステップに従います
 ## Microsoft Entra ID でシングル サインオン用に Cloud Guru を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/a-cloud-guru-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と A Cloud Guru の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、A Cloud Guru と Microsoft Entra ID を統合する方法について説明します。 A Cloud Guru を Microsoft Entra ID と統合すると、次のことができます。
@@ -1527,8 +1503,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に ABBYY FlexiCapture Cloud を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/abbyy-flexicapture-cloud-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と ABBYY FlexiCapture Cloud の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、ABBYY FlexiCapture Cloud と Microsoft Entra ID を統合する方法について説明します。 ABBYY FlexiCapture Cloud を Microsoft Entra ID と統合すると、次のことができるようになります。
@@ -1643,8 +1617,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に Abintegro を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/abintegro-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Abintegro の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Abintegro と Microsoft Entra ID を統合する方法について説明します。 Abintegro と Microsoft Entra ID を統合すると、次のことができます。
@@ -1751,8 +1723,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Absorb LMS を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/absorblms-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と Absorb LMS の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Absorb LMS と Microsoft Entra ID を統合する方法について説明します。 Absorb LMS を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -1939,8 +1909,6 @@ Microsoft Entra ユーザーが Absorb LMS にサインインするには、そ�
 ## Microsoft Entra ID を使用してシングル サインオン用に Abstract を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/abstract-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Abstract 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Abstract と Microsoft Entra ID を統合する方法について説明します。 Abstract を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -2072,8 +2040,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で Academy Attendance for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/academy-attendance-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Academy Attendance の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Academy Attendance と Microsoft Entra ID を統合する方法について説明します。 Academy Attendance と Microsoft Entra ID を統合すると、次のことができます。
@@ -2189,8 +2155,6 @@ B.Simon というテスト ユーザー アカウントを作成するには、[
 ## Microsoft Entra ID でシングル サインオン用に Acadia を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acadia-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Acadia の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Acadia と Microsoft Entra ID を統合する方法について説明します。 Acadia を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -2305,8 +2269,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングルサインオン用のAccenture Academyを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/accenture-academy-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Accenture Academy 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Accenture Academy と Microsoft Entra ID を統合する方法について説明します。 Accenture Academy と Microsoft Entra ID を統合すると、次のことができます。
@@ -2421,8 +2383,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID を使用してシングル サインオン用に Accredible を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/accredible-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Accredible の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Accredible と Microsoft Entra ID を統合する方法について説明します。 Accredible を Microsoft Entra ID と統合すると、次の利点があります。
@@ -2546,8 +2506,6 @@ Accredible で Microsoft Entra シングル サインオンを構成するには
 ## Microsoft Entra ID でシングル サインオン用に Achieve3000 を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/achieve3000-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Achieve3000 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Achieve3000 と Microsoft Entra ID を統合する方法について説明します。 Achieve3000 を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -2663,8 +2621,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に ACLP を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aclp-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と ACLP 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、ACLP と Microsoft Entra ID を統合する方法について説明します。 ACLP を Microsoft Entra ID と統合すると、次のことができます:
@@ -2763,8 +2719,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Acoustic Connect を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acoustic-connect-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Acoustic Connect 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Acoustic Connect と Microsoft Entra ID を統合する方法について説明します。 Acoustic Connect は、人々の心に響き、忠実なフォローを構築し、収益を上げるマーケティング キャンペーンを作成するのに役立つプラットフォームです。 Acoustic Connect を Microsoft Entra ID と統合すると、次のことができます。
@@ -2857,8 +2811,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に AcquireIO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acquireio-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AcquireIO の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AcquireIO と Microsoft Entra ID を統合する方法について説明します。 AcquireIO を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -2994,8 +2946,6 @@ Microsoft Entra ユーザーが AcquireIO にサインインできるように�
 ## Microsoft Entra ID を使用してシングル Sign-On 用にアクロニス サイバープロテクト クラウドを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acronis-cyber-protect-cloud-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID とアクロニス サイバープロテクト クラウドの間でシングル サインオンを構成する方法について説明します。
 
 この記事では、アクロニス サイバープロテクト クラウドと Microsoft Entra ID を統合する方法について説明します。 アクロニス サイバープロテクト クラウドと Microsoft Entra ID を統合すると、次のことができます。
@@ -3127,8 +3077,6 @@ Microsoft Entra 管理センターで Microsoft Entra SSO を有効にするに�
 ## Microsoft Entra ID を使用してシングルサインオンのためにActive and Thrivingを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/active-and-thriving-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Active and Thriving の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Active and Thriving と Microsoft Entra ID を統合する方法について説明します。 Active and Thriving と Microsoft Entra ID を統合すると、次のことができます。
@@ -3234,8 +3182,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Acunetix 360 を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acunetix-360-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-18
 - Summary: Microsoft Entra IDから Acunetix 360 にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Acunetix 360 とMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成された Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用して、ユーザーおよびグループを[Acunetix 360](https://www.acunetix.com/) に自動的にプロビジョニングおよび削除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -3348,8 +3294,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に Acunetix 360 を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/acunetix-360-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と Acunetix 360 の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Acunetix 360 と Microsoft Entra ID を統合する方法について説明します。 Acunetix 360 を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -3482,8 +3426,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用のアダプティブ シールドを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adaptive-shield-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adaptive Shield の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、アダプティブ シールドと Microsoft Entra ID を統合する方法について説明します。 Adaptive Shield を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -3590,8 +3532,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用に Adaptive Insights を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adaptivesuite-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-05-09
 - Summary: Microsoft Entra ID と Adaptive Insights の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Adaptive Insights と Microsoft Entra ID を統合する方法について説明します。 Adaptive Insights を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -3748,8 +3688,6 @@ Microsoft Entra ユーザーが Adaptive Insights にサインインできるよ
 ## Microsoft Entra ID でシングル サインオン用に ADEM を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adem-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と ADEM の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、ADEM と Microsoft Entra ID を統合する方法について説明します。 ADEM を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -3848,8 +3786,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に ADP Globalview (非推奨) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adglobalview-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と ADP Globalview (非推奨) の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、ADP Globalview (非推奨) と Microsoft Entra ID を統合する方法について説明します。 ADP Globalview (非推奨) を Microsoft Entra ID と統合すると、次のことができます。
@@ -3956,8 +3892,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID で Adobe Sign for Single Sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobe-echosign-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adobe Sign の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Adobe Sign と Microsoft Entra ID を統合する方法について説明します。 Adobe Sign を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -4044,7 +3978,7 @@ Adobe Sign で Microsoft Entra シングル サインオンを構成するには
 
 1. 構成する前に、 [Adobe Sign クライアント サポート チーム](https://helpx.adobe.com/support.html) に連絡して、Adobe Sign 許可リストにドメインを追加してください。 ドメインの追加方法は次のとおりです。
 
-    a. [Adobe Sign クライアント サポート チーム](https://helpx.adobe.com/support.html)から、ランダムに生成されたトークンが送信されます。 ドメインの場合、トークンは** adobe-sign-verification= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx** のようになります。
+    a. [Adobe Sign クライアント サポート チーム](https://helpx.adobe.com/support.html)から、ランダムに生成されたトークンが送信されます。 ドメインの場合、トークンは **adobe-sign-verification= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx** のようになります。
 
     b。 DNS テキスト レコードに検証トークンを発行し、 [Adobe Sign クライアント サポート チーム](https://helpx.adobe.com/support.html)に通知します。
 
@@ -4126,8 +4060,6 @@ Microsoft Entra ユーザーが Adobe Sign にサインインできるように�
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Adobe Identity Management (OIDC) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobe-identity-management-provisioning-oidc-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-18
 - Summary: Microsoft Entra IDから Adobe Identity Management (OIDC) にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、Adobe Identity Management (OIDC) と自動ユーザー プロビジョニングを構成するためにMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成すると、Microsoft Entra ID Microsoft Entra プロビジョニング サービスを使用して、ユーザーとグループを Adobe Identity Management (OIDC) に自動的にプロビジョニングおよびプロビジョニング解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -4258,8 +4190,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Adobe Identity Management (SAML) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobe-identity-management-provisioning-saml-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra IDから Adobe Identity Management (SAML) にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、Adobe Identity Management (SAML) と自動ユーザー プロビジョニングを構成するためにMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成したMicrosoft Entra IDは、Microsoft Entra プロビジョニング サービスを使用して、ユーザーとグループをAdobeのアイデンティティ管理 (SAML) に自動的にプロビジョニングおよび解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -4396,8 +4326,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に Adobe Identity Management (SAML) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobe-identity-management-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adobe Identity Management (SAML) の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Adobe Identity Management (SAML) と Microsoft Entra ID を統合する方法について説明します。 Adobe Identity Management (SAML) と Microsoft Entra ID を統合すると、次のことができます。
@@ -4521,8 +4449,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID を使用して Adobe Captivate Prime for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobecaptivateprime-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adobe Captivate Prime の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Adobe Captivate Prime と Microsoft Entra ID を統合する方法について説明します。 Adobe Captivate Prime を Microsoft Entra ID と統合すると、次のことができます:
@@ -4582,7 +4508,7 @@ Adobe Captivate Prime に対して Microsoft Entra SSO を構成してテスト�
 Microsoft Entra SSO を有効にするには、次の手順に従います。
 
 1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**Enterprise アプリ**&gt;**Adobe Captivate Prime**&gt;** シングル サインオン**に移動します。
+2. **Entra ID**&gt;**Enterprise アプリ**&gt;**Adobe Captivate Prime**&gt; **シングル サインオン**に移動します。
 3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
 4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の鉛筆アイコンを選択して設定を編集します。
 
@@ -4628,8 +4554,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Adobe Experience Manager を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adobeexperiencemanager-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adobe Experience Manager の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Adobe Experience Manager と Microsoft Entra ID を統合する方法について説明します。 Adobe Experience Manager を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -4807,8 +4731,6 @@ Adobe Experience Manager に対して Microsoft Entra SSO を構成してテス�
 ## Microsoft Entra ID でシングル サインオン用に Adoddle cSaas Platform を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adoddle-csaas-platform-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adoddle cSaas Platform の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Adoddle cSaas Platform と Microsoft Entra ID を統合する方法について説明します。 Microsoft Entra ID と Adoddle cSaas Platform を統合すると、次のことが可能になります。
@@ -4904,8 +4826,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra IDのシングルサインオン用にADP EMEAフランスHRポータルmon.adp.comを設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adp-emea-french-hr-portal-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と ADP EMEA French HR Portal mon.adp.com の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、ADP EMEA French HR Portal mon.adp.com と Microsoft Entra ID を統合する方法について説明します。 ADP EMEA French HR Portal mon.adp.com と Microsoft Entra ID を統合すると、次のことができます。
@@ -5006,8 +4926,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に ADP (OIDC) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adp-oidc-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra と ADP (OIDC) の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、ADP (OIDC) と Microsoft Entra ID を統合する方法について説明します。 ADP (OIDC) と Microsoft Entra ID を統合すると、次のことができます。
@@ -5125,8 +5043,6 @@ OAuth/OIDC フェデレーションのセットアップを完了するための
 ## Microsoft Entra ID でシングル サインオン用に ADP を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adpfederatedsso-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と ADP の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、ADP と Microsoft Entra ID を統合する方法について説明します。 ADP を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -5332,8 +5248,6 @@ ADP サービスへのフェデレーション アクセスが必要な従業員
 ## Microsoft Entra ID でシングル サインオン用に Adra by Trintech を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adra-by-trintech-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adra by Trintech の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Adra by Trintech と Microsoft Entra ID を統合する方法について説明します。 Adra by Trintech と Microsoft Entra ID を統合すると、次のことが可能になります。
@@ -5460,8 +5374,6 @@ Microsoft Entra SSO を有効にするには、次のステップに従います
 ## Microsoft Entra ID でシングル サインオン用に Adstream' を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/adstream-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Adstream の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Adstream と Microsoft Entra ID を統合する方法について説明します。 Adstream は、複数のチームが資産で共同作業を行い、コンテンツを配布する機能を提供するコンテンツ管理システムです。 Adstream を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -5546,8 +5458,6 @@ Microsoft Entra のシングル サインオンを有効にするには、次の
 ## 多層 SaaS アーキテクチャ用に高度な F5 Kerberos 委任を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/advance-kerbf5-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: この記事では、F5 と Microsoft Entra ID を統合するために必要な手順について説明します。
 
 この記事では、F5 と Microsoft Entra ID を統合する方法について説明します。 F5 を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -5816,8 +5726,6 @@ Note
 ## Microsoft Entra ID でシングル サインオン用に AfterShip を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aftership-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AfterShip の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AfterShip と Microsoft Entra ID を統合する方法について説明します。 AfterShip を Microsoft Entra ID と統合すると、次のことができます。
@@ -5927,8 +5835,6 @@ AfterShip に対して Microsoft Entra SSO を構成してテストするには�
 ## Microsoft Entra ID を使用した自動ユーザー プロビジョニング用にアジャイル プロビジョニングを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/agile-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Agile Provisioning の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、アジャイル プロビジョニングと Microsoft Entra ID を統合する方法について説明します。 Agile Provisioning と Microsoft Entra ID を統合すると、次のことができます。
@@ -6055,8 +5961,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に AgileWorks クラウド版を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/agileworks-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-03-18
 - Summary: ユーザーが自分のMicrosoft Entra アカウントでサインインできるように、Microsoft Entra IDと AgileWorks クラウド版の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、AgileWorks クラウド版とMicrosoft Entra IDを統合する方法について説明します。 Microsoft Entra IDと AgileWorks クラウド版を統合すると、次のことができます。
@@ -6218,8 +6122,6 @@ Note
 ## Agiloft Contract Management Suite を Microsoft Entra ID でシングル サインオン用に構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/agiloft-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Agiloft Contract Management Suite の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Agiloft Contract Management Suite と Microsoft Entra ID を統合する方法について説明します。 Agiloft Contract Management Suite を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -6361,8 +6263,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Aha! を設定する Microsoft Entra ID を使用したシングルサインオン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/aha-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-05-26
 - Summary: Microsoft Entra ID と Aha! の間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Aha! を統合する方法を学びます。 と Microsoft Entra ID を統合します。 Aha! を 統合する場合 Microsoft Entra ID を使用することで、次のことができます。
@@ -6496,8 +6396,6 @@ B.Simon というテスト ユーザー アカウントを作成するには、[
 ## Microsoft Entra ID でシングル サインオン用に Ahrtemis を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/ahrtemis-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Ahrtemis 間にシングル サインオンを構成する方法についてご確認ください。
 
 この記事では、Ahrtemis と Microsoft Entra ID を統合する方法について説明します。 Ahrtemis と Microsoft Entra ID を統合すると、次のことができます。
@@ -6596,8 +6494,6 @@ B.Simon というテスト ユーザー アカウントを作成するには、[
 ## Microsoft Entra ID で Air for Single Sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/air-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Air の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Air と Microsoft Entra ID を統合する方法について説明します。 Air と Microsoft Entra ID を統合すると、次のことができます。
@@ -6726,8 +6622,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Airbase を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airbase-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: Microsoft Entra IDから Airbase にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Airbase と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 Microsoft Entra IDが構成されると、Microsoft Entra プロビジョニング サービスを使用して、ユーザーを[Airbase](https://www.airbase.com/)に自動的にプロビジョニングおよびプロビジョニングを解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -6839,8 +6733,6 @@ Microsoft Entraのプロビジョニングサービスを構成して、Microsof
 ## Microsoft Entra ID で Airbase for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airbase-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Airbase の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Airbase と Microsoft Entra ID を統合する方法について説明します。 管理と会計業務を効率的に拡張する必要がある今日の財務チームに、より高度な管理、可視性、自動化が提供されるように設計されたオールインワンの支出管理プラットフォームです。 Airbase を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -6935,8 +6827,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Airstack を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airstack-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: ユーザー アカウントを Airstack に自動的にプロビジョニングおよびプロビジョニング解除するようにMicrosoft Entra IDを構成する方法について説明します。
 
 この記事の目的は、Airstack で実行する手順を示し、Microsoft Entra IDを構成して、ユーザーやグループを Airstack に自動的にプロビジョニングおよびプロビジョニング解除することです。
@@ -7052,8 +6942,6 @@ Airstack シングル サインオンに関する記事に記載されている�
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Airtable を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airtable-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: ユーザー アカウントをMicrosoft Entra IDから Airtable に自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために Airtable と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 Microsoft Entra IDを構成すると、Microsoft Entra プロビジョニング サービスを使用して、ユーザーとグループが[Airtable](https://www.airtable.com)に自動的にプロビジョニングおよび解除されます。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -7212,8 +7100,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で Airtable for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airtable-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Airtable の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Airtable と Microsoft Entra ID を統合する方法について説明します。 Airtable を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -7334,8 +7220,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に AirWatch を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/airwatch-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AirWatch の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AirWatch と Microsoft Entra ID を統合する方法について説明します。 AirWatch を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -7520,8 +7404,6 @@ Note
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Akamai Enterprise Application Accessを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/akamai-enterprise-application-access-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: Microsoft Entra IDから Akamai Enterprise Application Accessにユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、Akamai Enterprise Application Access と自動ユーザー プロビジョニングを構成するためにMicrosoft Entra IDの両方で実行する必要がある手順について説明します。 構成されると、Microsoft Entra ID は、Microsoft Entra プロビジョニング サービスを使用して、ユーザーとグループを [Akamai Enterprise Application Access](https://www.akamai.com) に自動的にプロビジョニングおよび削除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -7644,8 +7526,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で Akamai for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/akamai-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Akamai 間にシングル サインオンを構成する方法について説明します。
 
 この記事では、Akamai と Microsoft Entra ID を統合する方法について説明します。 Akamai と Microsoft Entra ID を統合すると、次のことができます。
@@ -8168,8 +8048,6 @@ keytab ファイルを作成したら、Akamai EAA コンソールにインポ�
 ## Microsoft Entra ID でシングル サインオン用に AKASHI を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/akashi-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AKASHI の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AKASHI と Microsoft Entra ID を統合する方法について説明します。 AKASHI を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8280,8 +8158,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID でシングル サインオン用に AlacrityLaw を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alacritylaw-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AlacrityLaw の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AlacrityLaw と Microsoft Entra ID を統合する方法について説明します。 AlacrityLaw を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8389,8 +8265,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオン用に Alation Data Catalog を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alation-data-catalog-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2024-06-21
 - Summary: Microsoft Entra ID と Alation Data Catalog の間のシングル サインオンを構成する方法についてご確認ください。
 
 この記事では、Alation Data Catalog と Microsoft Entra ID を統合する方法について説明します。 Alation Data Catalog を Microsoft Entra ID と統合すると、次のことができます。
@@ -8529,8 +8403,6 @@ Alation Data Catalog に対して Microsoft Entra SSO を構成してテスト�
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に Albert を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/albert-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: Microsoft Entra IDから Albert にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために、Albert と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成された Microsoft Entra ID を使用して、Microsoft Entra プロビジョニング サービスがユーザーを [Albert](https://www.albertinvent.com/) に自動的にプロビジョニングおよび削除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -8625,8 +8497,6 @@ Microsoft Entraのプロビジョニングサービスを構成して、Microsof
 ## Microsoft Entra ID でシングル サインオン用に Alchemer を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alchemer-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Alchemer 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、Alchemer を Microsoft Entra ID と統合する方法について説明します。 Alchemer は、世界で最も柔軟なフィードバックとデータ コレクションのプラットフォームを提供します。組織はこれを使って、顧客や従業員とのコミュニケーションを迅速かつ効果的に完結させることができます。 Alchemer を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8719,8 +8589,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra ID で Alcumus Info Exchange for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alcumus-info-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と Alcumus Info Exchange の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、Alcumus Info Exchange と Microsoft Entra ID を統合する方法について説明します。 Alcumus Info Exchange を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8823,8 +8691,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID でシングル サインオンの AlertEnterprise-Guardian を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alert-enterprise-guardian-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AlertEnterprise-Guardian の間でシングル サインオンを構成する方法について説明します。
 
 この記事では、AlertEnterprise-Guardian と Microsoft Entra ID を統合する方法について説明します。 アプリケーションにより、ID 管理ライフサイクルが自動化されます。 組み込みの規制コンプライアンスにより、ID へのアクセスを許可する前に確実に制御が実施されます。 AlertEnterprise-Guardian を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -8915,8 +8781,6 @@ Microsoft Entra のシングル サインオンを有効にするには、次の
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に AlertMedia を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alertmedia-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: Microsoft Entra IDから AlertMedia にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために AlertMedia と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 Microsoft Entra ID を構成すると、Microsoft Entra プロビジョニング サービスを利用して、ユーザーおよびグループが[AlertMedia](https://www.alertmedia.com/)に自動的にプロビジョニングおよび解除されます。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -9050,8 +8914,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID でシングル サインオン用に AlertMedia を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alertmedia-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AlertMedia の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AlertMedia と Microsoft Entra ID を統合する方法について説明します。 AlertMedia を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -9174,8 +9036,6 @@ Microsoft Entra SSO を有効にするには、次の手順に従います。
 ## Microsoft Entra ID を使用してシングル サインオン用に AlertOps を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alertops-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2025-03-25
 - Summary: Microsoft Entra ID と AlertOps の間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AlertOps と Microsoft Entra ID を統合する方法について説明します。 AlertOps を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -9328,8 +9188,6 @@ Microsoft マイ アプリを使用して、任意のモードでアプリケー
 ## Microsoft Entra IDを使用した自動ユーザー プロビジョニング用に AlexisHR を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alexishr-provisioning-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-02-25
 - Summary: Microsoft Entra IDから AlexisHR にユーザー アカウントを自動的にプロビジョニングおよびプロビジョニング解除する方法について説明します。
 
 この記事では、自動ユーザー プロビジョニングを構成するために AlexisHR と Microsoft Entra ID の両方で実行する必要がある手順について説明します。 構成済みのMicrosoft Entra IDは、Microsoft Entraプロビジョニングサービスを使用して、ユーザーおよびグループを[AlexisHR](https://alexishr.com/)に自動的にプロビジョニングおよび解除します。 このサービスの機能、しくみ、よく寄せられる質問の詳細については、「[Microsoft Entra ID](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を使用した SaaS アプリケーションへの自動ユーザー プロビジョニングとプロビジョニング解除」を参照してください。
@@ -9443,8 +9301,6 @@ Microsoft Entra プロビジョニング サービスを使用すると、アプ
 ## Microsoft Entra ID で AlexisHR for Single sign-on を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alexishr-tutorial
-- Service: entra-id / saas-apps
-- Article date: 2026-06-25
 - Summary: Microsoft Entra ID と AlexisHR 間のシングル サインオンを構成する方法について説明します。
 
 この記事では、AlexisHR と Microsoft Entra ID を統合する方法について説明します。 AlexisHR を Microsoft Entra ID と統合すると、次のことが可能になります。
@@ -9565,4 +9421,213 @@ Important
 
 1. **Microsoft Entra 管理センター**で **AlexisHR** アプリに移動し、[**このアプリケーションをテスト**する] を選択します。 AlexisHR に自動的にサインインします。
 2. または、マイ アプリ開[き](https://myapps.microsoft.com)、[**AlexisHR**] タイルを選択し、自動的にサインインしていることを確認します。 詳細については、「 [Microsoft Entra マイ アプリ](https://learn.microsoft.com/ja-jp/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/saas-apps/alibaba-cloud-service-role-based-sso-tutorial"} -->
+## Microsoft Entra ID でシングル サインオン用に Alibaba Cloud Service (ロールベースの SSO) を構成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/alibaba-cloud-service-role-based-sso-tutorial
+- Summary: Microsoft Entra ID と Alibaba Cloud Service (ロールベースの SSO) の間でシングル サインオンを構成する方法について説明します。
+
+この記事では、Alibaba Cloud Service (ロールベースの SSO) と Microsoft Entra ID を統合する方法について説明します。 Alibaba Cloud Service (ロールベースの SSO) と Microsoft Entra ID を統合すると、次のことができます。
+
+- Alibaba Cloud Service (ロールベースの SSO) にアクセスできるユーザーを Microsoft Entra ID で制御します。
+- ユーザーが自分の Microsoft Entra アカウントを使用して Alibaba Cloud Service (ロールベースの SSO) に自動的にサインインできるようにします。
+- 1 つの中央の場所でアカウントを管理します。
+
+Alibaba Cloud Service は、次の [国内クラウド デプロイ](https://learn.microsoft.com/ja-jp/graph/deployments)で利用できます。
+
+| グローバル サービス | 米国政府 | 21Vianet が運営する中国 |
+| --- | --- | --- |
+| ✅ |  | ✅ |
+
+### [前提条件]
+
+この記事で説明するシナリオでは、次の前提条件が既にあることを前提としています。
+
+- アクティブなサブスクリプションを持つ Microsoft Entra ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
+- 次のいずれかのロール:
+    - [アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+    - [クラウドのアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
+    - [アプリケーション所有者](https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions#owned-enterprise-applications)。
+
+- Alibaba Cloud Service (ロールベースの SSO) でのシングル サインオン (SSO) が有効なサブスクリプション。
+
+### シナリオの説明
+
+この記事では、テスト環境で Microsoft Entra SSO を構成してテストします。
+
+- Alibaba Cloud Service (ロールベースの SSO) では、**IDP** イニシエーッテッド SSO がサポートされます
+
+### ギャラリーから Alibaba Cloud Service（ロールベースのSSO）を追加する
+
+Microsoft Entra ID への Alibaba Cloud Service (ロールベースの SSO) の統合を構成するには、ギャラリーから管理対象 SaaS アプリの一覧に Alibaba Cloud Service (ロールベースの SSO) を追加する必要があります。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **Entra ID**&gt;の**Enterprise apps**&gt;に移動し、**新しいアプリケーション**を選択します。
+3. **[ギャラリーから追加する**] セクションで、検索ボックスに**「Alibaba Cloud Service (ロールベースの SSO)」**と入力します。
+4. 結果のパネルから **Alibaba Cloud Service (ロールベースの SSO)** を選択し、アプリを追加します。 お使いのテナントにアプリが追加されるのを数秒待機します。
+5. **Alibaba Cloud Service (ロールベースの SSO)** ページで、左側のナビゲーション ウィンドウで **[プロパティ**] を選択し、**オブジェクト ID を**コピーして、後で使用するためにコンピューターに保存します。
+
+    [Image: プロパティの構成]
+
+または、 [エンタープライズ アプリ構成ウィザード](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration)を使用することもできます。 このウィザードでは、テナントにアプリケーションを追加したり、ユーザー/グループをアプリに追加したり、ロールを割り当てたり、SSO 構成を確認したりできます。 [Microsoft 365 ウィザードの詳細を確認します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/misc/azure-ad-setup-guides)。
+
+### Alibaba Cloud Service の Microsoft Entra SSO の構成とテスト (ロールベースの SSO)
+
+**B.Simon** というテスト ユーザーを使用して、Alibaba Cloud Service (ロールベースの SSO) に対する Microsoft Entra SSO を構成してテストします。 SSO を機能させるには、Microsoft Entra ユーザーと Alibaba Cloud Service (ロールベースの SSO) の関連ユーザーとの間にリンク関係を確立する必要があります。
+
+Alibaba Cloud Service (ロールベースの SSO) に対する Microsoft Entra SSO を構成してテストするには、次の手順に従います。
+
+1. **Microsoft Entra SSO を構成する**- ユーザーがこの機能を使用できるようにします。
+    1. **Microsoft Entra テスト ユーザーの作成** - Britta Simon で Microsoft Entra のシングル サインオンをテストします。
+    2. **Microsoft Entra テスト ユーザーを割り当てる** - Britta Simon が Microsoft Entra シングル サインオンを使用できるようにします。
+2. **Alibaba Cloud Service で Role-Based Single Sign-On を構成**する - ユーザーがこの機能を使用できるようにします。
+    1. **Alibaba Cloud Service のロールベース SSO構成** - アプリケーション側でシングル Sign-On の設定を構成します。
+    2. **Alibaba Cloud Service (ロールベースの SSO) テストユーザーの作成** - Microsoft Entra のユーザーである Britta Simon に対応するユーザーを Alibaba Cloud Service (ロールベースの SSO) で作成し、それをリンクさせます。
+3. **SSO のテスト** - 構成が機能するかどうかを確認します。
+
+### Microsoft Entra SSO の構成
+
+Microsoft Entra SSO を有効にするには、次の手順に従います。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **[Entra ID]**&gt;**[Enterprise アプリ]**&gt;**[Alibaba Cloud Service (ロールベースの SSO)]**&gt;**[Single サインオン]** に移動します。
+3. **[シングル サインオン方式の選択]** ページで、 **[SAML]** を選択します。
+4. [ **SAML でのシングル サインオンの設定** ] ページで、[ **基本的な SAML 構成** ] の編集/ペン アイコンを選択して設定を編集します。
+
+    [Image: 基本的なSAML構成の編集]
+5. [ **基本的な SAML 構成]** セクションで、 **サービス プロバイダー メタデータ ファイル**がある場合は、次の手順を実行します。
+
+    a. [ **メタデータ ファイルのアップロード]** を選択します。
+
+    b。 **フォルダー ロゴ**を選択してメタデータ ファイルを選択し、[**アップロード**] を選択します。
+
+    注
+
+    1. Alibaba Cloud International Site の場合は、 [この](https://signin.alibabacloud.com/saml-role/sp-metadata.xml) リンクからサービス プロバイダーのメタデータをダウンロードしてください。
+    2. Alibaba Cloud Service(CN) サイトの場合は、 [この](https://signin.aliyun.com/saml-role/sp-metadata.xml) リンクからサービス プロバイダーのメタデータをダウンロードしてください。
+
+    c. メタデータ ファイルが正常にアップロードされると、 **識別子** と **応答 URL** の値が、Alibaba Cloud Service (ロールベースの SSO) セクションのテキスト ボックスに自動的に設定されます。
+
+    注
+
+    **識別子**と**応答 URL** の値が自動的に設定されない場合は、要件に従って値を手動で入力します。
+6. Alibaba Cloud Service (ロールベースの SSO) では、Microsoft Entra ID でロールを構成する必要があります。 ロール要求は事前構成されているため、構成する必要はありませんが、この [記事](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#app-roles-ui)を使用して Microsoft Entra ID で作成する必要があります。
+7. [ **SAML でのシングル サインオンの設定** ] ページの [ **SAML 署名証明書** ] セクションで、 **フェデレーション メタデータ XML** を探し、[ **ダウンロード** ] を選択して証明書をダウンロードし、コンピューターに保存します。
+
+    [Image: 証明書のダウンロード リンク]
+8. [ **Alibaba Cloud Service (ロールベースの SSO) の設定** ] セクションで、要件に基づいて適切な URL をコピーします。
+
+    [Image: 構成 URL をコピーする]
+
+#### Microsoft Entra テスト ユーザーの作成と割り当て
+
+ユーザー [アカウントの作成と割り当ての](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users) クイックスタートのガイドラインに従って、B.Simon というテスト ユーザー アカウントを作成します。
+
+### Alibaba Cloud Service で Role-Based Single Sign-On を構成する
+
+1. Account1 を使用して、Alibaba Cloud [RAM コンソール](https://account.alibabacloud.com/login/login.htm?oauth_callback=https%3A%2F%2Fram.console.aliyun.com%2F%3Fspm%3Da2c63.p38356.879954.8.7d904e167h6Yg9) にサインインします。
+2. 左側のナビゲーション ウィンドウで、[ **SSO**] を選択します。
+3. [ **ロールベースの SSO** ] タブで、[ **IdP の作成**] を選択します。
+4. 表示されたページで、[IdP 名] フィールドに「 `AAD` 」と入力し、[ **メモ** ] フィールドに説明を入力し、[ **アップロード** ] を選択して、前にダウンロードしたフェデレーション メタデータ ファイルをアップロードし、[ **OK] を選択します**。
+5. IdP が正常に作成されたら、[ **RAM ロールの作成**] を選択します。
+6. [**RAM ロール名**] フィールドに「`AADrole`」と入力し、[`AAD`] ドロップダウン リストからを選択し、[OK] を選択します。
+
+    注
+
+    必要に応じて、ロールにアクセス許可を付与できます。 IdP と対応するロールを作成した後、後で使用するために IdP の ARN とロールを保存することをお勧めします。 ARN は、IdP 情報ページとロール情報ページで取得できます。
+7. Alibaba Cloud RAM ロール (AADrole) を Microsoft Entra ユーザー (u2) に関連付けます。
+
+    RAM ロールを Microsoft Entra ユーザーに関連付けるには、次の手順に従って Microsoft Entra ID でロールを作成する必要があります。
+
+    1. [Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)にサインインします。
+    2. ロールを作成するために必要なアクセス許可を取得するには、[ **アクセス許可の変更** ] を選択します。
+
+        [Image: Graph の構成 1]
+    3. 次の図に示すように、一覧から次のアクセス許可を選択し、[ **アクセス許可の変更**] を選択します。
+
+        [Image: Graph の構成 2]
+
+        注
+
+        アクセス許可が付与されたら、Graph エクスプローラーにもう一度サインインします。
+    4. Graph Explorer ページで、最初のドロップダウン リストから **[GET]** を選択し、2 つ目のドロップダウン リストから **[ベータ]** を選択します。 次に、ドロップダウン リストの横にあるフィールドに「 `https://graph.microsoft.com/beta/servicePrincipals` 」と入力し、[クエリの **実行**] を選択します。
+
+        [Image: Graph config3]
+
+        注
+
+        複数のディレクトリを使用している場合は、クエリのフィールドに `https://graph.microsoft.com/beta/contoso.com/servicePrincipals` を入力できます。
+    5. **[Response Preview](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/応答プレビュー)** セクションで、後で使用するために "Service Principal" から appRoles プロパティを抽出します。
+
+        [Image: Graph config4]
+
+        注
+
+        クエリのフィールドに「`https://graph.microsoft.com/beta/servicePrincipals/<objectID>`」と入力することで appRoles プロパティを見つけることができます。 `objectID` は Microsoft Entra ID の **[プロパティ]** ページからコピーしたオブジェクト ID であることに注意してください。
+    6. Graph エクスプローラーに戻り、メソッドを **GET** から **PATCH** に変更し、次の内容を **[要求本文** ] セクションに貼り付けて、[ **クエリの実行**] を選択します。
+
+        ```json
+          {
+            "appRoles": [
+              {
+                "allowedMemberTypes": [
+                  "User"
+                ],
+                "description": "msiam_access",
+                "displayName": "msiam_access",
+                "id": "41be2db8-48d9-4277-8e86-f6d22d35****",
+                "isEnabled": true,
+                "origin": "Application",
+                "value": null
+              },
+              {
+                "allowedMemberTypes": [
+                  "User"
+                ],
+                "description": "Admin,AzureADProd",
+                "displayName": "Admin,AzureADProd",
+                "id": "68adae10-8b6b-47e6-9142-6476078cdbce",
+                "isEnabled": true,
+                "origin": "ServicePrincipal",
+                "value": "acs:ram::187125022722****:role/aadrole,acs:ram::187125022722****:saml-provider/AAD"
+              }
+            ]
+          }
+        ```
+
+        注
+
+        `value`は、IdP の ARN と、RAM コンソールで作成したロールです。 ここでは、必要に応じて複数のロールを追加できます。 Microsoft Entra ID は、これらのロールの値を SAML 応答の要求値として送信します。 ただし、パッチ操作では、`msiam_access` 部分の後にのみ、新しいロールを追加できます。 作成過程を速やかに進めるため、GUID Generator など、ID ジェネレーターを使用してリアルタイムで ID を生成することをお勧めします。
+    7. 必要なロールで "サービス プリンシパル" に修正プログラムが適用されたら、記事の「 **Microsoft Entra テスト ユーザーの割り当て** 」セクションの手順に従って、Microsoft Entra ユーザー (u2) にロールをアタッチします。
+
+#### Alibaba Cloud Service (ロールベースの SSO) の SSO の構成
+
+**Alibaba Cloud Service (ロールベースの SSO)** 側でシングル サインオンを構成するには、ダウンロードした**フェデレーション メタデータ XML** と、アプリケーション構成からコピーした適切な URL を [Alibaba Cloud Service (ロールベースの SSO) サポート チーム](https://www.aliyun.com/service/)に送信する必要があります。 この設定は、SAML SSO 接続が両方の側で正しく設定されるように設定します。
+
+#### Alibaba Cloud Service (ロールベースの SSO) テスト ユーザーの作成
+
+このセクションでは、Alibaba Cloud Service (ロールベースの SSO) で Britta Simon というユーザーを作成します。 [Alibaba Cloud Service (ロールベースの SSO) サポート チーム](https://www.aliyun.com/service/)と協力して、Alibaba Cloud Service (ロールベースの SSO) プラットフォームにユーザーを追加します。 シングル サインオンを使用する前に、ユーザーを作成してアクティブ化する必要があります。
+
+### SSO のテスト
+
+上記の構成が完了したら、次の手順に従って Alibaba Cloud Service (ロールベースの SSO) をテストします。
+
+1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
+2. **[Entra ID]**&gt;**[エンタープライズ アプリ]**&gt;**[Alibaba Cloud Service (ロールベースの SSO)]** に移動します。
+3. [ **シングル サインオン**] を選択し、[ **テスト**] を選択します。
+
+    [Image: config1 をテストする]
+4. [ **現在のユーザーとしてサインイン]** を選択します。
+
+    [Image: config2 をテストする]
+5. アカウントの選択ページで、u2 を選択します。
+
+    [Image: config3 のテスト]
+6. ロールベースの SSO が成功したことを示す次のページが表示されます。
+
+    [Image: config4 のテスト]
 <!-- /MSL-PAGE -->

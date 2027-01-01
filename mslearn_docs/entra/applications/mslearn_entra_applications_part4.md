@@ -5,161 +5,10 @@ Pages in this file: 73
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/identity/app-proxy/how-to-configure-sso-with-kcd"} -->
-## アプリケーション プロキシを使用してアプリにシングル サインオン (SSO) を実現する Kerberos 制約付き委任 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/how-to-configure-sso-with-kcd
-- Service: entra-id / app-proxy
-- Article date: 2026-03-25
-- Summary: Microsoft Entra アプリケーション プロキシで Kerberos 制約付き委任 (KCD) を使用して、オンプレミス アプリケーションの Kerberos ベースの SSO を構成します。
-
-### 概要
-
-統合 Windows 認証でセキュリティ保護されているアプリケーション プロキシを使って公開されているオンプレミスのアプリケーションにシングル サインオンを提供できます。 これらのアプリケーションにアクセスするには Kerberos チケットが必要です。 アプリケーション プロキシは、Kerberos の制約付き委任 (KCD) を使って、これらのアプリケーションをサポートします。
-
-シングル サインオン (SSO) の詳細については、[シングル サインオンの概要](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on)に関するページを参照してください。
-
-統合 Windows 認証 (IWA) を使用してアプリケーションへのシングル サインオンができるようにするには、ユーザーの権限を借用できるように Active Directory でプライベート ネットワーク コネクタにアクセス許可を与えます。 コネクタはこのアクセス許可を利用し、ユーザーの代理としてトークンを送受信します。
-
-### KCD を使ったシングル サインオンのしくみ
-
-この図では、ユーザーが IWA を使用するオンプレミス アプリケーションにアクセスしようとしたときのフローについて説明します。
-
-[Image: Microsoft Entra 認証フローの図。]
-
-1. ユーザーは、オンプレミスのアプリケーションにアプリケーション プロキシをとおしてアクセスするための URL を入力します。
-2. この要求がアプリケーション プロキシによって Microsoft Entra 認証サービスにリダイレクトされて、事前認証が行われます。 この時点で、Microsoft Entra ID の認証および承認のポリシーのうち、該当するものが適用されます (たとえば多要素認証)。 ユーザーの正当性が確認された場合、Microsoft Entra ID はトークンを作成し、ユーザーに送信します。
-3. ユーザーは、このトークンをアプリケーション プロキシに渡します。
-4. アプリケーション プロキシはトークンを検証し、そこからユーザー プリンシパル名 (UPN) を取得した後、コネクタは、デュアル認証されたセキュリティで保護されたチャネルを介して UPN とサービス プリンシパル名 (SPN) をプルします。
-5. コネクタは、オンプレミス AD との Kerberos 制約付き委任 (KCD) ネゴシエーションを実行し、ユーザーを偽装して Kerberos トークンをアプリケーションに取得します。
-6. Active Directory は、アプリケーションの Kerberos トークンをコネクタに送信します。
-7. コネクタは、AD から受信した Kerberos トークンを使用して、元の要求をアプリケーション サーバーに送信します。
-8. アプリケーションはコネクタに応答を送信し、その後アプリケーション プロキシ サービスに返され、最後にユーザーに返されます。
-
-### 前提条件
-
-IWA アプリケーションでのシングル サインオンに着手する前に、ご使用の環境が次の設定と構成に対応していることを確認してください。
-
-- 対象のアプリ (SharePoint Web アプリなど) が統合 Windows 認証を使用するように設定されていること。 詳細については、「[Kerberos 認証のサポートを有効にする](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd759186%28v=ws.11%29)」を参照してください。SharePoint の場合は、「[SharePoint 2013 で Kerberos 認証を計画する](https://learn.microsoft.com/ja-jp/SharePoint/security-for-sharepoint-server/kerberos-authentication-planning)」を参照してください。
-- すべてのアプリには[サービス プリンシパル名](https://learn.microsoft.com/ja-jp/windows/win32/ad/service-principal-names)があります。
-- コネクタを実行しているサーバーとアプリを実行しているサーバーは、ドメインに参加しており、同じドメインまたは信頼するドメインの一部です。 ドメインへの参加の詳細については、「 [コンピューターをドメインに参加させる](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807102%28v=ws.11%29)」を参照してください。
-- コネクタ サーバーがユーザーの `TokenGroupsGlobalAndUniversal` 属性を読み取ることができることを確認します。 セキュリティ強化によって、このアクセスが制限される場合があります。 *Windows 承認アクセス* グループにコネクタ サーバーを追加して、コネクタ サーバーを有効にします。
-
-#### Active Directory を構成する
-
-Active Directory の構成は、プライベート ネットワーク コネクタとアプリケーション サーバーが同じドメイン内にあるかどうかによって異なります。
-
-##### 同じドメインにあるコネクタとアプリケーション サーバー
-
-1. Active Directory で、 **[ツール]**&gt;**[ユーザーとコンピューター]** の順に移動します。
-2. コネクタを実行しているサーバーを選択します。
-3. 右クリックし、 **[プロパティ]**&gt;**[委任]** を選択します。
-4. **[指定されたサービスへの委任でのみこのコンピューターを信頼する]** をクリックします。
-5. **[任意の認証プロトコルを使う]** を選択します。
-6. **このアカウントが委任された資格情報を提示できるサービス**で、アプリケーション サーバーの SPN ID の値を追加します。 この設定により、プライベート ネットワーク コネクタは、一覧で定義されているアプリケーションに対して AD のユーザーを偽装できます。
-
-    [Image: [委任] タブの [Connector-SVR プロパティ] ウィンドウを示すスクリーンショット。]
-
-##### 異なるドメインにあるコネクタとアプリケーション サーバー
-
-1. ドメイン間の KCD を使用するための前提条件の一覧については、「 [ドメイン間の Kerberos の制約付き委任](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29)」を参照してください。
-2. アプリケーション プロキシ (コネクタ) からの Kerberos 認証委任を有効にするには、Web アプリケーションのサービス アカウント (`PrincipalsAllowedToDelegateTo`) の `webserviceaccount` プロパティを使用します。 アプリケーション サーバーは `webserviceaccount`で実行され、委任サーバーは `connectorcomputeraccount`。 `webserviceaccount`と同じドメイン内のドメイン コントローラー (Windows Server 2012 R2 以降) で次のコマンドを実行します。 両方のアカウントにフラット名 (UPN 以外) を使用します。
-
-    `webserviceaccount` がコンピューター アカウントの場合は、次のコマンドを使用します。
-
-    ```powershell
-    $connector= Get-ADComputer -Identity connectorcomputeraccount -server dc.connectordomain.com
-    
-    Set-ADComputer -Identity webserviceaccount -PrincipalsAllowedToDelegateToAccount $connector
-    
-    Get-ADComputer webserviceaccount -Properties PrincipalsAllowedToDelegateToAccount
-    ```
-
-    `webserviceaccount` がユーザー アカウントの場合は、次のコマンドを使用します。
-
-    ```powershell
-    $connector= Get-ADComputer -Identity connectorcomputeraccount -server dc.connectordomain.com
-    
-    Set-ADUser -Identity webserviceaccount -PrincipalsAllowedToDelegateToAccount $connector
-    
-    Get-ADUser webserviceaccount -Properties PrincipalsAllowedToDelegateToAccount
-    ```
-
-### シングル サインオンの設定
-
-1. アプリケーション プロキシを使用したアプリケーションの発行に関するページの手順に従って [、アプリケーションを発行します](https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/application-proxy-add-on-premises-application)。 **事前認証方法**として、必ず **[Microsoft Entra ID]** を選んでください。
-2. アプリケーションがエンタープライズ アプリケーションの一覧に表示されたら、それを選択し、[ **シングル サインオン**] を選択します。
-3. シングル サインオン モードを **[統合 Windows 認証]** に設定します。
-4. アプリケーション サーバーの **[内部アプリケーション SPN]** を入力します。 この例では、公開されたアプリケーションの SPN は、`http/www.contoso.com` です。 SPN は、コネクタが委任された資格情報を提示できるサービスの一覧に含まれている必要があります。
-5. ユーザーの代わりに使うコネクタに**委任されたログイン ID** を選択します。 詳細については、「さまざまなオンプレミス ID とクラウド ID の操作」を参照してください。
-
-    [Image: 統合 Windows 認証の構成設定を示すスクリーンショット。]
-
-### Windows 以外のアプリの SSO
-
-Microsoft Entra アプリケーション プロキシの Kerberos 委任フローは、Microsoft Entra ID がクラウドでユーザーを認証すると開始されます。 要求がオンプレミスに到着すると、Microsoft Entra プライベート ネットワーク コネクタは、ローカル Active Directory と対話することで、ユーザーに代わって Kerberos チケットを発行します。 このプロセスは Kerberos 制約付き委任 (KCD) と呼ばれます。
-
-次のフェーズで、要求がこの Kerberos チケットを使用してバックエンド アプリケーションに送信されます。
-
-このような要求で Kerberos チケットを送信する方法を定義するメカニズムはいくつかあります。 Windows 以外のほとんどのサーバーでは、SPNEGO トークンの形式で受信することが想定されています。 このメカニズムは Microsoft Entra アプリケーション プロキシでサポートされていますが、既定では無効になっています。 コネクタは SPNEGO または標準の Kerberos トークン用に構成できますが、両方を構成することはできません。
-
-SPNEGO 用にコネクタ マシンを構成する場合は、そのコネクタ グループ内の他のすべてのコネクタも SPNEGO で構成されていることを確認します。 標準の Kerberos トークンを必要とするアプリケーションは、SPNEGO 用に構成されていない他のコネクタを介してルーティングする必要があります。 一部の Web アプリケーションでは、構成を変更せずに両方の形式を使用できます。
-
-SPNEGO を有効にするには:
-
-1. 管理者として実行しているコマンド プロンプトを開きます。
-2. SPNEGO が必要なコネクタ サーバーで次のコマンドを実行します。
-
-    ```
-    REG ADD "HKLM\SOFTWARE\Microsoft\Microsoft Entra private network connector" /v UseSpnegoAuthentication /t REG_DWORD /d 1
-    net stop WAPCSvc & net start WAPCSvc
-    ```
-
-Windows 以外のアプリでは、通常、ドメインのメール アドレスの代わりにユーザー名または SAM アカウント名が使用されます。 このような状況がアプリケーションに適用される場合は、クラウド ID をアプリケーション ID に接続するように委任されたサインイン ID フィールドを構成する必要があります。
-
-### さまざまなオンプレミス ID とクラウド ID の操作
-
-アプリケーション プロキシは、ユーザーがクラウドとオンプレミスで同じ ID を持っていることを前提としています。 ただし、一部の組織では、会社のポリシーまたはアプリケーションの要件により、サインインに代替 ID を使用する必要があります。 各アプリケーションの **委任されたログイン ID を** 構成することで、シングル サインオンに対して KCD を有効にできます。 この設定では、シングル サインオンに使用する ID を指定します。
-
-この機能を使用すると、組織は、ユーザーが異なるユーザー名とパスワードを管理しなくても、クラウドからオンプレミスのアプリへの SSO を有効にすることができます。 一般的なシナリオは、次のとおりです。
-
-- 1 つのクラウド ドメイン (joe@us.contoso.com など) で複数の内部ドメイン (joe@eu.contoso.com、joe@contoso.comなど) を使用する。
-- クラウドで有効なドメイン名を使用しているときに、ルーティング不可能な内部ドメイン名 (たとえば、 joe@contoso.usa) を持つ。
-- 内部ドメイン名 (joe など) なしで動作します。
-- オンプレミスとクラウドのユーザーに異なるエイリアスを割り当てる (たとえば、 joe-johns@contoso.com と joej@contoso.com)。
-
-アプリケーション プロキシでは、Kerberos チケットの取得に使用する ID を選択できます。 この設定はアプリケーションごとに構成され、nonemail 形式または代替サインイン方法を必要とするシステムをサポートします。
-
-[Image: [委任されたログイン ID] ドロップダウン オプションを示すスクリーンショット。]
-
-委任されたサインイン ID が使用されている場合、組織内のすべてのドメインまたはフォレストで値が一意ではない可能性があります。 異なる 2 つのコネクタ グループを使用してこれらのアプリケーションを 2 回発行することで、この問題を回避できます。 アプリケーションごとにユーザー対象ユーザーが異なるため、そのコネクタを別のドメインに参加させることができます。
-
-サインイン ID **にオンプレミスの SAM アカウント名** を使用する場合は、コネクタをホストしているコンピューターを、ユーザー アカウントが配置されているドメインに追加する必要があります。
-
-#### ID が異なる場合の SSO の構成
-
-1. Microsoft Entra Connect の設定を、メイン ID がメール アドレス (メール) になるように構成します。 構成は、同期設定の **[ユーザー プリンシパル名** ] フィールドを変更することで、カスタマイズ プロセスの一環として行われます。 これらの設定は、ユーザーが Microsoft 365、Windows コンピューター、および Microsoft Entra ID を ID ストアとして使う他のアプリケーションにサインインする方法も決定します。[Image: ユーザーを識別するための [ユーザー プリンシパル名] ドロップダウン。]
-2. 変更するアプリケーションの [アプリケーションの構成] 設定で、使用する **[委任されたログイン ID]** を選択します。
-
-    - ユーザー プリンシパル名 (`joe@contoso.com` など)
-    - 代替ユーザー プリンシパル名 (`joed@contoso.local` など)
-    - ユーザー プリンシパル名のユーザー名部分 (`joe` など)
-    - 代替ユーザー プリンシパル名のユーザー名部分 (`joed` など)
-    - オンプレミスのソフトウェア アセット管理アカウント名 (ドメイン コントローラーの構成に依存)
-
-#### ID が異なる場合の SSO のトラブルシューティング
-
-バックエンド アプリケーションが予期しない HTTP 応答で応答する場合は、コネクタ コンピューターのアプリケーション プロキシ セッション イベント ログでイベント 24029 を確認してトラブルシューティングを開始します。 イベントの詳細の `user` フィールドには、委任に使用される ID が表示されます。 セッション ログを有効にするには、イベント ビューアーに移動し、[ **表示** ] メニューを開き、[ **分析ログとデバッグ ログの表示**] を選択します。
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"entra/identity/app-proxy/overview-what-is-app-proxy"} -->
 ## Microsoft Entra アプリケーション プロキシを使用してオンプレミス アプリを発行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/overview-what-is-app-proxy
-- Service: entra-id / app-proxy
-- Article date: 2026-03-10
 - Summary: Microsoft Entra アプリケーション プロキシのアーキテクチャ、コネクタ、認証方法、セキュリティ上の利点について説明します。
 
 ### 概要
@@ -347,8 +196,6 @@ Microsoft Entra アプリケーション プロキシは、サービスとして
 ## PowerShell の例 - Microsoft Entra アプリケーション プロキシ アプリにグループを割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-assign-group-to-app
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシ アプリケーションにグループを割り当てる PowerShell の例。
 
 ### 概要
@@ -436,8 +283,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell の例 - Microsoft Entra アプリケーション プロキシ アプリにユーザーを割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-assign-user-to-app
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシ アプリケーションにユーザーを割り当てる PowerShell の例。
 
 ### 概要
@@ -526,8 +371,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - Microsoft Entra アプリケーション プロキシ アプリのユーザーとグループを一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-display-users-group-of-app
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: 特定の Microsoft Entra アプリケーション プロキシ アプリケーションに割り当てられているすべてのユーザーとグループを一覧表示する PowerShell の例。
 
 ### 概要
@@ -672,8 +515,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - アプリケーション プロキシ アプリの基本情報を一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-basic
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: アプリケーション ID (AppId)、名前 (DisplayName)、オブジェクト ID (ObjId) と共に Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -758,8 +599,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## アプリ用の Microsoft Entra プライベート ネットワーク コネクタ グループを一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-by-connector-group
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: 割り当てられたアプリケーションを含むすべての Microsoft Entra プライベート ネットワーク コネクタ グループを一覧表示する PowerShell の例。
 
 ### 概要
@@ -860,8 +699,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - Microsoft Entra アプリケーション プロキシ アプリの拡張情報の一覧表示 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-extended
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: アプリケーション ID (AppId)、名前 (DisplayName)、外部 URL (ExternalUrl)、内部 URL (InternalUrl)、認証の種類 (ExternalAuthenticationType) と共にすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1022,8 +859,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - ポリシーを使用して、すべての Microsoft Entra アプリケーション プロキシ アプリを一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-app-proxy-apps-with-policy
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: ディレクトリ内の有効期間トークン ポリシーを持つすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1130,8 +965,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - すべての Microsoft Entra プライベート ネットワーク コネクタ グループを一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-connectors
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: ディレクトリ内のすべての Microsoft Entra プライベート ネットワーク コネクタ グループおよびコネクタを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1216,8 +1049,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - 証明書のない Microsoft Entra アプリケーション プロキシ アプリ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-custom-domain-no-cert
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: カスタム ドメインを使用しているが、有効な TLS/SSL 証明書がアップロードされていないすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1315,8 +1146,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - カスタム ドメインを使用した Microsoft Entra アプリケーション プロキシ アプリ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-custom-domains-and-certs
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: カスタム ドメインを使用しているすべての Microsoft Entra アプリケーション プロキシ アプリケーションと証明書情報を一覧表示する PowerShell の例。
 
 ### 概要
@@ -1440,8 +1269,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - 既定のドメインを使った Microsoft Entra アプリケーション プロキシ アプリ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-default-domain-apps
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: 既定のドメイン (.msappproxy.net) を使うすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1529,8 +1356,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - ワイルドカードを使用している Microsoft Entra アプリケーション プロキシ アプリの一覧を表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-all-wildcard-apps
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: ワイルドカードを使用しているすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1618,8 +1443,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - 同じ証明書のない Microsoft Entra アプリケーション プロキシ アプリ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-custom-domain-identical-cert
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: 同じ証明書を使用して公開されたすべての Microsoft Entra アプリケーション プロキシ アプリケーションを一覧表示する PowerShell の例。
 
 ### 概要
@@ -1736,8 +1559,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - Microsoft Entra アプリケーション プロキシ アプリの証明書の置換 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-get-custom-domain-replace-cert
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシ アプリケーション間で証明書を一括置換する PowerShell の例。
 
 ### 概要
@@ -1880,8 +1701,6 @@ Write-Host "To disconnect from Microsoft Graph, please use the Disconnect-MgGrap
 ## PowerShell サンプル - Microsoft Entra アプリケーション プロキシ アプリを別のグループに移動する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-proxy/scripts/powershell-move-all-apps-to-connector-group
-- Service: entra-id / app-proxy
-- Article date: 2026-03-11
 - Summary: Microsoft Entra アプリケーション プロキシの PowerShell の例は、現在コネクタ グループに割り当てられているすべてのアプリケーションを別のコネクタ グループに移動するために使用されます。
 
 ### 概要
@@ -2008,8 +1827,6 @@ Write-Host ("")
 ## アプリケーション管理のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-31
 - Summary: Microsoft Entra ID は Identity and Access Management (IAM) システムの 1 つです。 デジタル ID に関する情報を格納するための 1 つの場所を提供します。 ユーザー情報が格納される場所として Microsoft Entra ID を使用するようにソフトウェア アプリケーションを構成できます。
 
 Microsoft Entra ID は Identity and Access Management (IAM) システムの 1 つです。 デジタル ID に関する情報を格納するための 1 つの場所を提供します。 ユーザー情報が格納される場所として Microsoft Entra ID を使用するようにソフトウェア アプリケーションを構成できます。
@@ -2131,8 +1948,6 @@ Microsoft Entra ID は Identity and Access Management (IAM) システムの 1 �
 ## マイ アプリ ポータルでコレクションを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/access-panel-collections
-- Service: entra-id / enterprise-apps
-- Article date: 2024-09-30
 - Summary: マイ アプリ コレクションを使用してマイ アプリ ページをカスタマイズし、ユーザーのマイ アプリ エクスペリエンスをシンプルにします。 別個のタブを使用してアプリケーションをグループに整理します。
 
 ユーザーは、マイ アプリポータルを使用して、自分がアクセス権を持つクラウドベースのアプリケーションを表示および起動できます。 既定では、ユーザーがアクセスできるすべてのアプリケーションが 1 つのページにまとめて表示されます。 Microsoft Entra ID P1 または P2 ライセンスをお持ちの場合は、このページをご自分のユーザー向けに整理するために、コレクションを設定できます。 コレクションを使用すると、関連するアプリケーションをグループ化できます。 たとえば、職務、タスク、またはプロジェクトごとにグループ化し、別々のタブに表示できます。コレクションは基本的に、ユーザーが既にアクセスできるアプリケーションにフィルターを適用するものであり、ユーザーは自分に割り当てられたコレクション内のアプリケーションのみを見ることができます。
@@ -2207,8 +2022,6 @@ Microsoft Entra アカウントのページや Office アカウントのペー�
 ## クイックスタート: エンタープライズ アプリケーションを追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-31
 - Summary: Microsoft Entra テナントに事前統合アプリを追加する方法について説明します。詳細な手順について説明します。
 
 このクイックスタートでは、Microsoft Entra 管理センターを使用し、Microsoft Entra テナントにエンタープライズ アプリケーションを追加します。 Microsoft Entra ID には既にあらかじめ統合された何千ものエンタープライズ アプリケーションが含まれるギャラリーがあります。 組織で使用しているアプリケーションの多くは、おそらく既にギャラリーにあります。 このクイック スタートでは、 **Microsoft Entra SAML Toolkit** という名前のアプリケーションを例として使用しますが、概念は [ギャラリー内のほとんどのエンタープライズ アプリケーションに](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)適用されます。
@@ -2253,8 +2066,6 @@ OpenID Connect ベースの SSO を使用するアプリケーションをイン
 ## クイックスタート: ユーザー アカウントを作成して割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-21
 - Summary: ユーザー アカウントを作成し、Microsoft Entra テナントのエンタープライズ アプリケーションに割り当てます。 今すぐ効率的にアクセスの管理を開始する
 
 このクイックスタートでは、Microsoft Entra 管理センターを使用して、Microsoft Entra テナントにユーザー アカウントを作成します。 作成したアカウントは、テナントに追加したエンタープライズ アプリケーションに割り当てることができます。
@@ -2310,8 +2121,6 @@ Microsoft Entra テナントにユーザー アカウントを作成するには
 ## エンタープライズ アプリケーション*のプロパティを構成する* - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-configure
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-10
 - Summary: ユーザーがアプリケーションにアクセスして操作する方法に合わせて企業のプロパティを構成する方法について説明します。
 
 この記事では、Microsoft Entra テナントでエンタープライズ アプリケーションのプロパティを構成する場合について説明します。 構成可能なプロパティの詳細については、[「エンタープライズ アプリケーション*の プロパティ」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-properties)を参照してください。
@@ -2440,8 +2249,6 @@ Microsoft Graph を使用して、アプリ登録とエンタープライズ ア
 ## ギャラリーとカスタム アプリケーションの OIDC SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-setup-oidc-sso
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-22
 - Summary: ギャラリー アプリケーションと独自のカスタム (ギャラリー以外) アプリケーションの両方に対して、Microsoft Entra ID で OpenID Connect ベースのシングル サインオン (SSO) を構成する方法について説明します。
 
 この記事では、ギャラリー アプリケーションとカスタム (ギャラリー以外) アプリケーションの両方に対して、Microsoft Entra ID で OpenID Connect (OIDC) シングル サインオン (SSO) を構成する方法について説明します。 OIDC SSO を使用すると、ユーザーは Microsoft Entra 資格情報を使用してアプリケーションにサインインし、シームレスな認証エクスペリエンスを提供できます。
@@ -2452,11 +2259,11 @@ OIDC は、セキュリティで保護されたユーザー認証とシングル
 
 OIDC SSO を構成する前に、次の主要な概念を理解しておくことが役立ちます。
 
-- **アプリの登録とエンタープライズ アプリケーション**: アプリの登録によってアプリケーションの ID と構成が定義され、エンタープライズ アプリケーションはテナント内のアプリのインスタンスを表します。 詳細については、「 [Microsoft Entra ID のアプリケーション オブジェクトとサービス プリンシパル オブジェクト」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)参照してください。
+- **アプリの登録 とエンタープライズ アプリケーションの違い**: アプリの登録 はアプリケーションの ID と構成を定義しますが、エンタープライズ アプリケーションはテナント内のこれらのアプリのインスタンスを表します。 詳細については、「 [Microsoft Entra ID のアプリケーション オブジェクトとサービス プリンシパル オブジェクト」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)参照してください。
 - **アクセス許可と同意**: アプリケーションはリソースにアクセスするためのアクセス許可を要求し、ユーザーまたは管理者は同意を付与します。 同意フレームワークの詳細については、 [Microsoft ID プラットフォームでのアクセス許可と同意に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)参照してください。
 - **マルチテナント アプリケーション**: 複数の組織で使用できるアプリケーション。 マルチテナントのガイダンスについては、「 [方法: アプリをマルチテナントに変換する」](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-convert-app-to-be-multi-tenant)を参照してください。
 - **認証フロー**: シングルページ アプリケーションの PKCE を使用した承認コード フローなど、ユーザーを認証するためのさまざまな方法。 詳細については、「 [Microsoft ID プラットフォームの認証フロー」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows)参照してください。
-- **OIDC SSO: OIDC** プロトコルを使用してアプリケーション間でユーザーを認証するシングル サインオンの方法。 これにより、ユーザーは 1 回サインインし、資格情報を再入力しなくても複数のアプリケーションにアクセスできます。
+- **OIDC SSO**: OIDC プロトコルを使用してアプリケーション間でユーザーを認証するシングル サインオンの方法。 これにより、ユーザーは 1 回サインインし、資格情報を再入力しなくても複数のアプリケーションにアクセスできます。
 
 ### 前提条件
 
@@ -2483,7 +2290,7 @@ SSO に OIDC 標準を使用するエンタープライズ アプリケーショ
 4. [ **Microsoft Entra ギャラリーの参照** ] ウィンドウが開きます。 この例では、 **SmartSheet** を使用します。
 5. **SmartSheet のサインアップ**を選択します。 Microsoft Entra ID からユーザー アカウントの資格情報を使用してサインインします。 アプリケーションのサブスクリプションを既に持っている場合は、ユーザーの詳細およびテナント情報が検証されます。 アプリケーションがユーザーを確認できない場合は、アプリケーション サービスへのサインアップにリダイレクトされます。
 
-    [Image: アプリケーションの同意画面を完了します。]
+    [Image: アプリケーションの同意画面を完了してください。]
 
     サインイン資格情報を入力すると、同意画面が表示されます。 同意画面には、アプリケーションと必要なアクセス許可に関する情報が表示されます。
 6. **[組織の代理として同意する]** を選択して、 **[同意する]** を選択します。 アプリケーションがテナントに追加され、アプリケーションのホーム ページが表示されます。
@@ -2506,12 +2313,12 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
 2. **Entra ID**&gt;**アプリの登録**&gt;**New registration** に移動します。
 3. アプリケーションの **名前** ("My Custom Web App" など) を入力します。
 4. [ **サポートされているアカウントの種類**] で、適切なオプションを選択します。
-    - **この組織のディレクトリ内のアカウント** は、シングルテナント アプリケーションの場合のみ
-    - マルチテナント アプリケーションの詳細については、**任意の組織ディレクトリのアカウント**、マルチ[テナント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-convert-app-to-be-multi-tenant)に関するページを参照してください。
-    - 職場**/学校アカウントと個人アカウントの**両方をサポートする場合は、組織のディレクトリ内のアカウントと個人の Microsoft アカウント
+    - **シングルテナント アプリケーション用の、この組織ディレクトリ内のアカウントのみ**
+    - **組織ディレクトリ内のアカウント**。マルチテナント アプリケーションの詳細については、[マルチテナント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-convert-app-to-be-multi-tenant)を参照してください
+    - **任意の組織ディレクトリ内のアカウントと個人用 Microsoft アカウント** は、職場/学校アカウントと個人用アカウントの両方をサポートする場合に選択します
 5. **[リダイレクト URI**] で、プラットフォームの種類を選択し、アプリケーションのリダイレクト URI を入力します。
     - **Web**: サーバー側の Web アプリケーションの場合 (たとえば、 `https://contoso.com/auth/callback`)
-    - **シングルページ アプリケーション (SPA):**最新の認証フローを使用するクライアント側アプリケーションの場合 (たとえば、開発用の `https://contoso.com` または `http://localhost:3000` )
+    - **シングルページ アプリケーション (SPA)**: 最新の認証フローを使用するクライアント側アプリケーションの場合 (たとえば、開発用の `https://contoso.com` または `http://localhost:3000` )
     - **パブリック クライアント/ネイティブ**: モバイル アプリケーションとデスクトップ アプリケーション用
 6. **登録** を選択します。
 
@@ -2519,12 +2326,12 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
 
 1. アプリの登録で、[ **認証**] に移動します。
 2. リダイレクト URI がプラットフォームの種類に対して正しく構成されていることを確認します。
-3. **認証フローを構成する** (セキュリティにとって重要):
+3. **認証フローを設定する**（セキュリティにとって重要）：
 
     **Single-Page アプリケーション (SPA) の場合:**
 
     - **シングルページ アプリケーション** プラットフォームの下にリダイレクト URI が表示されていることを確認します。 このオプションでは、PKCE を使用してセキュリティで保護された **承認コード フロー**が自動的に構成されます。これは、SPA に推奨される方法です。
-    - レガシ アプリケーションで必要な場合を除き、暗黙的な許可オプションを**有効にしないでください**
+    - レガシー アプリケーションで必要でない限り、暗黙的許可オプションを**有効にしないでください**
 
     **Web アプリケーションの場合:**
 
@@ -2583,9 +2390,9 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
     - **アプリケーション (クライアント) ID**: アプリの一意識別子
     - **ディレクトリ (テナント) ID**: テナントの一意識別子
 2. **OIDC**メタデータとエンドポイントを表示するには、[エンドポイント] を選択します。
-    - **OIDC メタデータ ドキュメント**: `https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid_configuration`
-    - **承認エンドポイント**: サインイン フローを開始する場合
-    - **トークン エンドポイント: トークン**の承認コードを交換する場合
+    - **OIDC メタデータ ドキュメント**: `https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration`
+    - **認証エンドポイント**: サインイン フローの開始に対応します
+    - **トークン エンドポイント**: 認可コードをトークンに交換するため
     - **JWKS URI**: トークン署名の検証用
 
 これらの詳細は、アプリケーションの OIDC ライブラリ構成で使用されます。
@@ -2597,8 +2404,8 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
 - **クライアント ID**: 手順 5 のアプリケーション (クライアント) ID
 - **クライアント シークレット**: 該当する場合 (Web アプリケーションの場合)
 - **リダイレクト URI**: 手順 1 で構成したのと同じ URI
-- **機関/発行者**: `https://login.microsoftonline.com/{tenant}/v2.0/` ({tenant} をテナント ID に置き換えます)
-- **スコープ**: 通常、基本的なOIDC認証に使用される`openid profile email`
+- **Authority/Issuer**: `https://login.microsoftonline.com/{tenant}/v2.0/` ({tenant} をテナント ID に置き換えます)
+- **スコープ**: 通常、基本的な OIDC 認証では `openid profile email` となります
 
 具体的な実装ガイダンスについては、Web アプリケーションの [PKCE を使用した承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) を参照してください。
 
@@ -2610,7 +2417,7 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
     - `{tenant}`と`{client_id}`を実際の値に置き換える
     - ブラウザーでこの URL に移動して、認証フローをテストします
 2. **アプリケーション内**: OIDC ライブラリをアプリケーションに統合し、完全なサインイン エクスペリエンスをテストします。
-3. **ユーザーの割り当て**: **エンタープライズ アプリケーション**に移動し、アプリを見つけて、[ユーザーとグループ] でユーザーまたは **グループを**割り当てます。
+3. **ユーザーの割り当て**: **エンタープライズ アプリケーション**に移動し、アプリを見つけて、**ユーザーとグループ** でユーザーまたはグループを割り当てます。
 
 ### マルチテナント アプリに関する考慮事項
 
@@ -2638,8 +2445,6 @@ Microsoft Entra ギャラリーで使用できないアプリケーションの�
 ## エンタープライズ アプリケーションの SAML シングル サインオンを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-setup-sso
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-10
 - Summary: Microsoft Entra ID でエンタープライズ アプリケーションのシングル サインオンを有効にします。
 
 この記事では、Microsoft Entra 管理センターを使用して、Microsoft Entra テナントに追加したエンタープライズ アプリケーションのシングル サインオン (SSO) を有効にします。 SSO を構成すると、ユーザーは自分の Microsoft Entra 資格情報を使用してサインインできるようになります。
@@ -2740,8 +2545,6 @@ SSO をテストするには:
 ## 証明書利用者セキュリティ トークン サービスを使用してエンタープライズ アプリケーションのシングル サインオンを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-setup-sso-rpsts
-- Service: entra-id / enterprise-apps
-- Article date: 2025-02-01
 - Summary: Microsoft Entra ID で証明書利用者セキュリティ トークン サービスを持つエンタープライズ アプリケーションのシングル サインオンを有効にします。
 
 この記事では、Microsoft Entra 管理センターを使用して、証明書利用者セキュリティ トークン サービス (STS) に依存するエンタープライズ アプリケーションに対してシングル サインオン (SSO) を有効にします。 証明書利用者 STS は、セキュリティ アサーション マークアップ言語 (SAML) をサポートしており、エンタープライズ アプリケーションとして Microsoft Entra と統合できます。 SSO を構成した後、ユーザーは Microsoft Entra 資格情報を使用してアプリケーションにサインインできます。
@@ -2875,8 +2678,6 @@ Microsoft Entra が ID プロバイダーとして送信する要求が証明書
 ## 管理者の同意ワークフローに関してよく寄せられる質問 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/admin-consent-workflow-faq
-- Service: entra-id / enterprise-apps
-- Article date: 2022-05-27
 - Summary: 管理者の同意ワークフローに関してよく寄せられる質問 (FAQ) に対する回答を確認します。
 
 ### ワークフローを有効にしましたが、機能をテストするときに、アクセスを要求できる新しい "承認が必要" というプロンプトが表示されないのはなぜですか?
@@ -2910,8 +2711,6 @@ Microsoft Entra が ID プロバイダーとして送信する要求が証明書
 ## 管理者の同意ワークフローの概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/admin-consent-workflow-overview
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-29
 - Summary: 同意要求に関連する管理者の同意ワークフロー、電子メール通知、監査ログを管理する方法について説明します。
 
 場合によっては、ユーザーが自分の職場アカウントで作成または使用しているアプリケーションのアクセス許可に同意する必要がある場合があります。 ただし、管理者以外のユーザーは、管理者の同意を必要とするアクセス許可に同意することはできません。 また、ユーザーのテナントで [ユーザーの同意](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent) がオフになっている場合、ユーザーはアプリケーションに同意できません。
@@ -2984,8 +2783,6 @@ Microsoft Entra が ID プロバイダーとして送信する要求が証明書
 ## Microsoft Entra アプリ ギャラリーの SSO 要件 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/app-gallery-sso-requirements
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-26
 - Summary: Microsoft Entra アプリ ギャラリーでアプリケーションを発行するための、SAML と OpenID Connect の要件を確認してください。
 
 Microsoft Entra App Gallery でシングル サインオン (SSO) をサポートするアプリケーションを検証して発行する前に、これらの要件を確認してください。 すべての申請に適用される要件については、「 [アプリを検証して発行するための前提条件」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/v2-howto-app-gallery-listing)。
@@ -3057,8 +2854,6 @@ ISV として、次の要件も満たす必要があります。
 ## Microsoft Entra アプリ ギャラリーのユーザー プロビジョニング要件 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/app-gallery-user-provisioning-requirements
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-26
 - Summary: Microsoft Entra アプリ ギャラリーでユーザー プロビジョニング統合を発行するための SCIM 要件を確認します。
 
 Microsoft Entra アプリ ギャラリーでユーザー プロビジョニングをサポートするアプリケーションを検証して発行する前に、これらの要件を確認してください。 すべての申請に適用される要件については、「 [アプリを検証して発行するための前提条件」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/v2-howto-app-gallery-listing)。
@@ -3137,8 +2932,6 @@ SCIM エンドポイントがこれらの要件を満たしたら、Microsoft En
 ## アプリケーション管理の PowerShell サンプル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/app-management-powershell-samples
-- Service: entra-id / enterprise-apps
-- Article date: 2025-01-23
 - Summary: これらの PowerShell サンプルは、Microsoft Entra テナントで管理するアプリに使用されます。 これらのサンプル スクリプトを使用して、シークレットと証明書に関する有効期限情報を見つけることができます。
 
 次の表に、Microsoft Entra Application Management の PowerShell スクリプトの例へのリンクを示します。
@@ -3161,8 +2954,6 @@ SCIM エンドポイントがこれらの要件を満たしたら、Microsoft En
 ## アプリケーションのアクセス許可のアクティビティ ログを表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/app-perms-audit-logs
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-28
 - Summary: ディレクトリ内のアプリケーションに対して付与および取り消されているアクセス許可のアクティビティ ログを表示する方法について説明します。
 
 Microsoft Entra は、組織のアプリケーションを作成および管理できるプラットフォームです。 データへのアクセスやアクションの実行など、さまざまなアクセス許可をアプリケーションに付与できます。 これらのアクセス許可を定期的に確認して、適切で安全な状態を維持することが重要です。
@@ -3223,8 +3014,6 @@ Microsoft Entra は、組織のアプリケーションを作成および管理�
 ## ID 管理用のテナントを使用してアプリを表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-list
-- Service: entra-id / enterprise-apps
-- Article date: 2023-07-14
 - Summary: ID 管理用の Microsoft Entra テナントを使用してすべてのアプリを表示する方法について説明します。
 
 「[アプリケーション管理のクイックスタート シリーズ](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/view-applications-portal)」では、基本情報を紹介します。 ID 管理用の Microsoft Entra テナントを使用して、すべてのアプリを表示する方法について説明します。 この記事では、表示されるアプリの種類についてもう少し詳しく説明します。
@@ -3258,8 +3047,6 @@ Microsoft Entra は、組織のアプリケーションを作成および管理�
 ## アプリケーションの管理証明書に関してよく寄せられる質問 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-management-certs-faq
-- Service: entra-id / enterprise-apps
-- Article date: 2025-05-21
 - Summary: Microsoft Entra ID を ID プロバイダー (IdP) として使用するアプリの証明書の管理についてよく寄せられる質問 (FAQ) とその回答について説明します。
 
 このページでは、Microsoft Entra ID を ID プロバイダー (IdP) として使用するアプリの証明書の管理についてよく寄せられる質問について回答します。
@@ -3345,8 +3132,6 @@ SAML x.509 証明書を更新できます。「[SAML 署名証明書](https://le
 ## エンタープライズ アプリケーションのプロパティ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-properties
-- Service: entra-id / enterprise-apps
-- Article date: 2026-10-20
 - Summary: Microsoft Entra ID でのエンタープライズ アプリケーションのプロパティについて説明します。
 
 この記事では、Microsoft Entra テナントでエンタープライズ アプリケーション用に構成できるプロパティについて説明します。 プロパティを構成するには、「[エンタープライズ アプリケーションのプロパティを構成する」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-configure)を参照してください。
@@ -3451,8 +3236,6 @@ SAML x.509 証明書を更新できます。「[SAML 署名証明書](https://le
 ## マイ アプリ ポータルからのアプリケーションへのサインインに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-sign-in-other-problem-access-panel
-- Service: entra-id / enterprise-apps
-- Article date: 2023-09-05
 - Summary: Microsoft Entra マイ アプリ からのアプリケーションへのサインインに関する問題のトラブルシューティング
 
 Web ベースのポータルであるマイ アプリを使用すると、Microsoft Entra ID の職場または学校アカウントを持つユーザーは、Microsoft Entra 管理者によってアクセスを許可されたクラウドベースのアプリケーションを表示および起動することができます。 マイ アプリは、https://myapps.microsoft.com で Web ブラウザーの使用によりアクセスされます。
@@ -3640,8 +3423,6 @@ Web ベースのポータルであるマイ アプリを使用すると、Micros
 ## アプリ ページに、ユーザーがサインインした後にエラー メッセージが表示される - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-sign-in-problem-application-error
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-29
 - Summary: アプリがエラー メッセージを返したときに Microsoft Entra サインインに関する問題を解決する方法。
 
 このシナリオでは、Microsoft Entra ID によってユーザーがサインインします。 ただし、アプリケーションではエラー メッセージが表示され、ユーザーはサインイン フローを完了できません。 問題は、アプリが Microsoft Entra ID によって発行された応答を受け入れられなかったということです。
@@ -3736,8 +3517,6 @@ Microsoft Entra ID によってデジタル署名される SAML トークンの�
 ## Microsoft アプリケーションへのサインインに関する問題 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-sign-in-problem-first-party-microsoft
-- Service: entra-id / enterprise-apps
-- Article date: 2023-09-07
 - Summary: Microsoft Entra ID を使用したファースト パーティの Microsoft アプリケーション (Microsoft 365 など) にサインインする際に直面する一般的な問題をトラブルシューティングする
 
 Microsoft アプリケーション (Exchange、SharePoint、Yammer など) の割り当てと管理は、サード パーティの SaaS アプリケ―ションや、シングル サインオンで Microsoft Entra ID と統合する他のアプリケーションとは少し異なる方法で行います。
@@ -4039,8 +3818,6 @@ Microsoft が公開したアプリケーションにユーザーがアクセス�
 ## アプリケーションへの同意を実行するときに予期しないエラーが発生する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-sign-in-unexpected-user-consent-error
-- Service: entra-id / enterprise-apps
-- Article date: 2025-02-27
 - Summary: この記事では、アプリケーションへの同意プロセス中に発生する可能性があるエラーと、そのエラーに対して実行できる操作について説明します。
 
 この記事では、アプリケーションに同意する処理の最中に発生する可能性があるエラーについて説明します。 エラー メッセージが含まれていない予期しない同意プロンプトのトラブルシューティングを行う場合は、「Microsoft Entra ID の認証シナリオ」を参照してください。
@@ -4120,8 +3897,6 @@ Microsoftが、同意要求にリスクがあると判断する場合にこれ�
 ## アプリケーションにサインインするときに予期しない同意プロンプトが表示される - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/application-sign-in-unexpected-user-consent-prompt
-- Service: entra-id / enterprise-apps
-- Article date: 2022-09-07
 - Summary: 予期していなかった Microsoft Entra ID と統合したアプリケーションの同意プロンプトがユーザーに表示されたときにトラブルシューティングを行う方法
 
 Microsoft Entra ID と統合される多くのアプリケーションでは、実行するためにさまざまなリソースへのアクセス許可が必要です。 これらのリソースが Microsoft Entra ID とも統合されている場合、それらにアクセスするためのアクセス許可は、Microsoft Entra 同意フレームワークを使用して要求されます。 これらの要求により、アプリケーションが初めて使用されるときに同意プロンプトが表示されます。これは多くの場合、1 回限りの操作です。
@@ -4181,8 +3956,6 @@ Microsoft Entra ID と統合される多くのアプリケーションでは、�
 ## アプリケーションへのエージェント ID の割り当てを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-agent-identities-to-applications
-- Service: entra-id / enterprise-apps
-- Article date: 2025-11-19
 - Summary: Microsoft Entra ID でエンタープライズ アプリケーションのエージェント ID を構成する方法について説明します。 ロールの割り当て、アクセス許可の管理、アプリの操作の効率化。
 
 この記事では、アプリケーションと対話する予定のエージェントに対して、Microsoft Entra ID でエンタープライズ アプリケーションにエージェント ID を割り当てる方法について説明します。 Microsoft Entra の構成手順は、エージェントとエンタープライズ アプリケーションの機能によって異なります。
@@ -4284,8 +4057,6 @@ Microsoft Entra テナントには、次の成果物が存在する必要があ�
 ## エンタープライズ アプリケーション所有者を割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-app-owners
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-06
 - Summary: Microsoft Entra ID でエンタープライズ アプリケーションに所有者を割り当て、構成を管理し、ユーザー アクセスを効率的に合理化する方法について説明します。
 
 Microsoft Entra ID の [エンタープライズ アプリケーションの所有者](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/overview-assign-app-owners) は、シングル サインオン、プロビジョニング、ユーザー割り当てなど、アプリケーションの組織固有の構成を管理できます。 所有者は、他の所有者を追加または削除することもできます。 他のアプリケーション管理者とは異なり、所有者は自分が所有するエンタープライズ アプリケーションのみを管理できます。 この記事では、アプリケーションの所有者を割り当てる方法について説明します。
@@ -4366,8 +4137,6 @@ Content-Type: application/json
 ## アプリケーションへのユーザーとグループの割り当てを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2026-04-01
 - Summary: ID 管理にMicrosoft Entra IDを使用して、アプリのユーザーとグループの割り当てと割り当て解除を行う方法について説明します。
 
 この記事では、Microsoft Entra IDでエンタープライズ アプリケーションにユーザーとグループを割り当てる方法について説明します。 アプリケーションにユーザーを割り当てると、アプリケーションはユーザーの [マイ アプリ](https://myapps.microsoft.com/) ポータルに表示され、簡単にアクセスできます。 アプリケーションでアプリ ロールが公開されている場合は、ユーザーに特定のアプリ ロールを割り当てることもできます。
@@ -4737,12 +4506,50 @@ Microsoft Graph Explorer では、アプリ ロールの割り当てのバッチ
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/enterprise-apps/block-password-addition"} -->
+## Microsoft Entra アプリでのパスワードの使用を制限する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/block-password-addition
+- Summary: セキュリティを強化するために、Microsoft Entra アプリへのパスワードの追加をブロックする
+
+パスワードは、サービス認証の最も脆弱な方法の 1 つであり、悪意のあるアクターによる侵害に対して脆弱です。 Microsoftでは、組織がテナント内のアプリケーションを [セキュリティで保護された資格情報方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/security-best-practices-for-app-registration#credentials-including-certificates-and-secrets)に切り替えるようお勧めします。 これにより、セキュリティが向上し、管理オーバーヘッドが軽減されます。
+
+テナント管理者は、テナント内のアプリケーションへの新しいパスワードの追加をブロックできます。 これにより、アプリによって資格情報メソッドが最新化され、既存のパスワードの有効期限が切れるので、最終的に組織内でのパスワードの使用が非推奨になります。 管理者は、既存のパスワードでアプリを識別して削除することで、このプロセスを高速化することもできます。
+
+### パスワードの追加をブロックする
+
+Microsoft 365 管理センターでは、新しいパスワードの追加をブロックできます。
+
+必要なロールとアクセス手順については、「 [ベースライン セキュリティ モードの設定](https://learn.microsoft.com/ja-jp/microsoft-365/baseline-security-mode/baseline-security-mode-settings#before-you-begin)」を参照してください。
+
+1. [Microsoft 365 管理センター](https://admin.microsoft.com)にサインインし、&gt;**組織の設定**&gt;**セキュリティとプライバシー**に移動します。
+2. [ **ベースライン セキュリティ モード**] を選択し、[ **アプリへの新しいパスワード資格情報の追加をブロックする** ] 設定を見つけて、トグルを **[オン]** に切り替えます。
+
+パスワードの追加は、[Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用してブロックすることもできます。 詳細については、「 [アプリ管理ポリシーの構成」](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-app-management-policies)を参照してください。
+
+この設定を有効にすると、新規アプリと既存アプリの両方へのパスワードの追加がブロックされます。 最近のパスワード追加アクティビティを識別することで、この設定を有効にした場合の影響を測定できます。 Microsoft 365 管理センターから:
+
+1. Microsoft 365 管理センター で、**設定**&gt;**組織の設定**&gt; に移動します。
+2. [ **ベースライン セキュリティ モード** ] を選択し、[ **アプリへの新しいパスワード資格情報の追加をブロックする** ] 設定を見つけます。
+3. [ **レポートのダウンロード** ] を選択すると、過去 30 日間の組織内のパスワードの追加が表示されます。
+
+### 既存のパスワードを削除する
+
+新しいパスワードの追加をブロックしても、既存のパスワードには影響しません。 パスワードを使用する既存のアプリは、Microsoft 365 管理センターを使用して識別できます。
+
+1. Microsoft 365 管理センター で、**[設定]**&gt;**[組織の設定]**&gt; に移動します。
+2. [ **ベースライン セキュリティ モード** ] を選択し、[ **アプリへの新しいパスワード資格情報の追加をブロックする** ] 設定を見つけます。
+3. **[レポートのダウンロード**] を選択して、パスワードを含む既存のアプリを表示します。
+
+既存のパスワードを削除する前に、パスワードを使用するアプリを最新化する必要があります。 開発者は [、資格情報のガイダンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/security-best-practices-for-app-registration#credentials-including-certificates-and-secrets) に従って、所有するアプリを最新化する必要があります。 既存のアプリケーションのパスワードは、[Microsoft Entra 管理センター](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade/quickStartType%7E/null/sourceType/Microsoft_AAD_IAM)、[Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.applications/remove-mgapplicationpassword)、または [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/application-removepassword?tabs=http) を使用して削除できます。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/enterprise-apps/certificate-signing-options"} -->
 ## SAML トークンの証明書署名オプション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/certificate-signing-options
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-10
 - Summary: Microsoft Entra ID の事前統合済みアプリ用 SAML トークンに詳細な証明書署名オプションを使用する方法について説明します
 
 現在、Microsoft Entra ID では、Microsoft Entra アプリ ギャラリーの何千もの事前統合済みアプリケーションをサポートしています 500 を超えるアプリケーションでは、[NetSuite](https://wikipedia.org/wiki/Security_Assertion_Markup_Language) アプリケーションなどの[セキュリティ アサーション マークアップ言語 (SAML)](https://azuremarketplace.microsoft.com/marketplace/apps/aad.netsuite) 2.0 プロトコルを使用したシングル サインオンがサポートされています。 お客様が SAML を使って Microsoft Entra ID からアプリケーションに対して認証されると、Microsoft Entra ID はアプリケーションにトークンを送信します (HTTP POST 経由)。 その後、アプリケーションがトークンを検証し、ユーザー名とパスワードの入力を求める代わりに、検証済みのトークンを使用してお客様をサインインします。 これらの SAML トークンは、Microsoft Entra ID で、特定の標準的なアルゴリズムで生成された一意の証明書で署名されます。
@@ -4799,8 +4606,6 @@ Microsoft Entra ID では、SAML 応答に署名するための次の 2 つの�
 ## Microsoft Defender for Cloud Apps でアプリを表示し、制御する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/cloud-app-security
-- Service: entra-id / enterprise-apps
-- Article date: 2021-07-29
 - Summary: アプリのリスク レベルを識別し、侵害と漏洩をリアルタイムで阻止し、アプリ コネクタを使用して、可視性とガバナンスのためのプロバイダー API を活用する方法について説明します。
 
 クラウド アプリとサービスの利点を最大限に活用するには、IT チームは、重要なデータを保護するためのコントロールを維持しながら、アクセスをサポートするための適切なバランスを見つける必要があります。 Microsoft Defender for Cloud Apps では、あらゆる Microsoft サービスとサードパーティ製クラウド サービスに対するネット上の脅威を特定し、対処するために、豊富な検出機能、データ送受信の制御、高度な分析を備えています。
@@ -4854,8 +4659,6 @@ Microsoft Cloud App Discovery (Microsoft Entra ID P1 機能) を使用して、�
 ## Cloudflare Access で条件付きアクセス ポリシーを構成するチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/cloudflare-conditional-access-policies
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-18
 - Summary: Cloudflare Access でアプリケーション ポリシーとユーザー ポリシーを適用するように条件付きアクセスを構成します。
 
 条件付きアクセスを使用すると、管理者は Microsoft Entra ID のアプリケーション ポリシーとユーザー ポリシーにポリシーを適用できるようになります。 条件付きアクセスは、決定のために ID ドリブンなシグナルをまとめ、組織のポリシーを適用します。 Cloudflare Access は、セルフホステッド、サービスとしてのソフトウェア (SaaS)、または Web 以外のアプリケーションへの接続を実現します。
@@ -4927,8 +4730,6 @@ Cloudflare Access アプリケーションに条件付きアクセス ポリシ�
 ## Cloudflare と Microsoft Entra ID の統合を構成して安全なハイブリッド アクセスを実現する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/cloudflare-integration
-- Service: entra-id / enterprise-apps
-- Article date: 2025-05-21
 - Summary: このチュートリアルでは、Cloudflare を Microsoft Entra ID と連携させて、安全にハイブリッド アクセスを行う方法を説明します
 
 このチュートリアルでは、Microsoft Entra ID と Cloudflare ゼロ トラストを統合する方法について説明します。 ユーザー ID とグループ メンバーシップに基づいてルールを作成します。 ユーザーは、Microsoft Entra 資格情報を使用して認証し、ゼロ トラストで保護されたアプリケーションに接続します。
@@ -5045,8 +4846,6 @@ Microsoft Entra グループの場合は、[ **Microsoft Entra ID プロバイ�
 ## 管理者の同意ワークフローの構成 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-admin-consent-workflow
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-29
 - Summary: 管理者の同意を必要とするアプリケーションへのアクセスをエンド ユーザーが要求できるように構成する方法について説明します。
 
 この記事では、管理者の同意ワークフローを構成して、管理者の同意が必要なアプリケーションへのアクセスをユーザーが要求できるようにする方法について説明します。 管理者の同意ワークフローを使用して、要求を作成する機能を有効にします。 アプリケーションへの同意の詳細については、[ユーザーと管理者の同意](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview)に関する説明を参照してください。
@@ -5098,8 +4897,6 @@ Note
 ## アプリケーションの構成方法に関する制限を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-app-management-policies
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-23
 - Summary: Microsoft Entra IDでアプリ管理ポリシーを構成して、テナント内のアプリとサービス プリンシパルを構成する方法に関する制限を設定します。 詳細なガイダンスを使用して、環境をセキュリティで保護します。
 
 この記事では、アプリの所有者と管理者が組織内のアプリケーションとサービス プリンシパルを構成する方法を制御するために、Microsoft Entra IDでアプリ管理ポリシーを構成する方法について説明します。 このガイダンスは、管理者が安全でない構成に起因するセキュリティ リスクを軽減するのに役立ちます。
@@ -5110,14 +4907,25 @@ Note
 | --- | --- | --- | --- |
 | 非対称鍵の有効期間 | 非対称キー (証明書) の最大有効期間範囲を適用します。 | 有効期間の長い資格情報からセキュリティ リスクを軽減します | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで `Restrict max certificate lifetime` と呼ばれます。 |
 | audiences | signInAudience 値に基づいてアプリの作成または昇格を制限します。 | 承認されていないマルチテナント アプリケーションまたはコンシューマー向けアプリケーションを防止します。 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで `Block multitenant applications` および `Block consumer account applications` と呼ばれます。 |
+| credentialAddition | 構成済みの除外設定に従って、サービス プリンシパルの新しい資格情報をブロックします。 | バッキング アプリケーションとは別に管理される資格情報からセキュリティ リスクを軽減します | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/entra/identity-platform/service-principal-credential-restrictions#microsoft-graph-representation) および [Microsoft Entra 管理センター](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView) を使用して構成できます。 Microsoft Entra 管理センターでは、**サービス プリンシパル資格情報**の**制限のサービス プリンシパル資格情報をブロック**と呼ばれます。 |
 | カスタムパスワード追加 | アプリケーションまたはサービス プリンシパルのカスタム パスワード シークレットを制限します。 | システムによって生成されたパスワードよりも簡単に侵害される、ユーザーが指定した新しいアプリ パスワードを防止します。 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで `Block custom passwords` と呼ばれます。 |
+| foreignServicePrincipalCredentialAddition | バッキング アプリケーションが別のテナントに所属するサービス プリンシパルの新しい資格情報をブロックします。 | 別のテナントのサービス プリンシパルの資格情報を使用した攻撃者がアクセスを維持することのリスクを軽減します | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/entra/identity-platform/service-principal-credential-restrictions#microsoft-graph-representation) および [Microsoft Entra 管理センター](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView) を使用して構成できます。 Microsoft Entra 管理センターの**サービス プリンシパル資格情報の制限**で、**外部サービス プリンシパル資格情報のブロック**と呼ばれます。 |
 | nonDefaultUriAddition | `api://{appId}`または`api://{tenantId}/{appId}`の既定の形式の 1 つである場合を除き、アプリの新しい識別子 URI をブロックします。 | 不適切な対象ユーザー検証によるセキュリティ リスクの軽減 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで `Block custom identifier URIs` と呼ばれます。 |
-| uriAdditionWithoutUniqueTenantIdentifier | セキュリティ [で保護された形式](https://aka.ms/identifier-uri-policy)の 1 つである場合を除き、アプリの新しい識別子 URI をブロックします。 | 対象ユーザーの重複によるセキュリティ リスクを軽減 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで `Block identifier URIs without unique tenant identifier` と呼ばれます。 |
+| uriAdditionWithoutUniqueTenantIdentifier | セキュリティ [で保護された形式](https://aka.ms/identifier-uri-policy)の 1 つである場合を除き、アプリの新しい識別子 URI をブロックします。 | 対象ユーザーの重複によるセキュリティ リスクを軽減 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センター内で**一意のテナント識別子を含まない識別子 URI をブロック**と呼ばれます。 |
 | パスワードの追加 | アプリケーションへの新しいパスワード (シークレットとも呼ばれます) の追加を完全にブロックします。 | 資格情報の最も簡単に侵害された形式である新しいパスワードを防止します。 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで、`symmetricKeyAddition` 設定の下の `Block password addition` 制限と組み合わせて使用します。 |
 | パスワード有効期間 | パスワード シークレットの最大有効期間範囲を適用します。 | 有効期間の長い資格情報からセキュリティ リスクを軽減します | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで、`symmetricKeyLifetime` 設定の下の `Restrict max password lifetime` 制限と組み合わせて使用します。 |
 | 対称鍵追加 | アプリケーションで対称キーを制限する。 | 新しい対称キー（すなわち、効果的に最も簡単に侵害され得る形式のパスワードと同様の資格情報）の作成を防止します。 | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで、`passwordAddition` 設定の下の `Block password addition` 制限と組み合わせて使用します。 |
 | シンメトリックキー有効期間 | 対称キーの最大有効期間範囲を適用します。 | 有効期間の長い資格情報からセキュリティ リスクを軽減します | [app 管理ポリシー API](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) および [Microsoft Entra 管理センター](https://aka.ms/app-mgmt-policy-ux) を使用して構成できます。 Microsoft Entra 管理センターで、`passwordLifetime` 設定の下の `Restrict max password lifetime` 制限と組み合わせて使用します。 |
 | 信頼された認証局 | 発行者が信頼された証明機関の一覧に表示されていない場合は、新しい証明書資格情報をブロックします。 | テナント内のアプリで信頼された CA のみが使用されるようにする | [アプリ管理ポリシー API を](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true)使用して構成できます。 |
+| uriWithBlockedScheme | オプションの URI 形式の例外を使用して、リダイレクト URI で指定されたスキームをブロックします。 | 新しいリダイレクト URI が不要なスキームを使用できないようにします | [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/redirecturiblockedschemeconfiguration?view=graph-rest-beta&preserve-view=true) または Microsoft Entra 管理センター の **ブロック リダイレクト URI スキーム** を使用して構成します。 |
+| uriWithoutAllowedScheme | リダイレクト URI で指定されたスキームのみを許可します。 | 新しいリダイレクト URI は承認されたスキームに制限されます | [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/redirecturiallowedschemeconfiguration?view=graph-rest-beta&preserve-view=true)を使用して構成するか、Microsoft Entra 管理センターで**特定のリダイレクト URI スキームを要求**します。 |
+| uriWithBlockedDomain | リダイレクト URI で指定されたドメインとそのサブドメインをブロックします。 | 新しいリダイレクト URI が不要な宛先を使用できないようにします | [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/redirecturiblockeddomainconfiguration?view=graph-rest-beta&preserve-view=true)経由で構成するか、Microsoft Entra 管理センター の**Block redirect URI domains**で構成します。 |
+| uriWithoutAllowedDomain | リダイレクト URI には、指定したドメインとそのサブドメインのみを許可します。 | 承認された宛先に新しいリダイレクト URI を制限します | [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/redirecturialloweddomainconfiguration?view=graph-rest-beta&preserve-view=true) を使用して構成するか、Microsoft Entra 管理センター の **特定のリダイレクト URI ドメインを要求** で構成します。 |
+| uriWithWildcard | オプションのパス例外を使用して、リダイレクト URI のワイルドカードを制限します。 | 過度に広範なリダイレクト URI 照合によるリスクを軽減します | [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/resources/redirecturiwildcardconfiguration?view=graph-rest-beta&preserve-view=true) を通じて、または Microsoft Entra 管理センター の **Block redirect URIs with wildcards** で構成します。 |
+
+Microsoft Graph での表現、ポリシーの動作、既定で foreign-service-principal の制限のみを有効にするロールアウトについては、[サービス プリンシパルの資格情報の制限](https://learn.microsoft.com/ja-jp/entra/identity-platform/service-principal-credential-restrictions)を参照してください。
+
+スキームとドメインの入力形式、プラットフォーム固有の設定、例外については、[アプリ管理ポリシーを使用してリダイレクト URI を制限する](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-app-management-redirect-uri-restrictions)を参照してください。
 
 アプリ管理ポリシー API のしくみの詳細については、 [API のドキュメントを参照してください](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true)。
 
@@ -5128,9 +4936,148 @@ Note
 - ユーザー アカウント。 まだアカウントがない場合は、[無料でアカウントを作成する](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)ことができます。
 - [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)ロール、および[クラウド アプリ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)または[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロール。 または、 [全体管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロールのみ。
 
+Microsoft Graphポリシーの更新では、呼び出し元のアプリケーションにも`Policy.ReadWrite.ApplicationConfiguration`アクセス許可が必要です。 Microsoft Graph を介して監査ログを読むには、`AuditLog.Read.All`を使用します。 委任された監査ログ アクセスの場合、サインインしているユーザーには [レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader) などのサポートされるロールも必要です。 サポートされているアクセス許可とロールについては、 [アプリ管理監査ログの一覧表示](https://learn.microsoft.com/ja-jp/graph/api/appmanagementaudit-list?view=graph-rest-beta&preserve-view=true) を参照してください。
+
+### 監査モードまたは強制モードを選択する
+
+監査モードを使用して、制限を適用する前にその制限を評価します。 Microsoft Entra IDは、関連するアプリの作成と更新の操作を評価し、制限によってブロックされたかどうかを記録します。 この制限は、監査モードの間は操作をブロックしません。
+
+Microsoft Entra 管理センターでは、監査モードを**レポート モード (ログは記録するがブロックしない)**と呼びます。 Microsoft Graph で、制限の `state` を `audit` に設定します。
+
+| Mode | Microsoft Graph`state` | Behavior |
+| --- | --- | --- |
+| **強制モード (ブロック操作)** | `enabled` | 制限を評価し、それに違反する操作をブロックします。 |
+| **レポート モード (ログを記録するがブロックしない)** | `audit` | この制限のために操作をブロックせずに、制限を評価し、何が起こるかをログに記録します。 |
+| **[状態]** が **[オフ]** に設定されている | `disabled` | 制限を評価または適用しないでください。 |
+
+モードは制限ごとに構成されます。 別の制限を適用しながら、1 つの制限を監査できます。 別の制限または既存のプラットフォーム検証規則が適用されているため、操作が失敗する可能性があります。
+
+監査モードでは、制限が構成されている間に実行された操作が観察されます。 既存のすべてのアプリをスキャンして非準拠の設定を確認するわけではありません。 監査モードも強制モードも、既存のアプリケーションのトークン発行をブロックしません。
+
+Important
+
+強制された制限を監査モードに変更すると、その制限が操作をブロックしなくなります。 監査モードを意図的に使用してください。監査モードは、強制ではなく可視性を提供します。
+
 ### 制限を構成する
 
-Microsoft Entra 管理センターまたは Microsoft Graph APIを使用して、Microsoft Entra IDでアプリ管理ポリシーを構成できます。
+Microsoft Entra 管理センターまたは Microsoft Graph APIを使用して、Microsoft Entra IDでアプリ管理ポリシーを構成できます。 新しい制限の影響を評価する必要がある場合は、監査モードから開始します。
+
+#### 監査モードで制限を設定する
+
+この例では、アプリケーションとサービス プリンシパルの証明書の最大有効期間を 180 日間監査します。
+
+## [Microsoft Entra 管理センター](#tab/portal)
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Entra ID**&gt;**Enterprise apps**&gt;**Application policies** に移動します。
+3. [ **証明書の最大有効期間を制限する**] を選択します。
+4. **[状態]** を **[オン]** に設定し、[**モード**] で **[レポート モード (ログに記録しますが、ブロックしません)]** を選択します。
+5. **適用対象** を、適用する予定のスコープに設定します。 テナント全体の評価では、[ **すべてのアプリケーション**] を選択します。 必要なアプリケーションまたは呼び出し元の除外を保持します。
+6. 証明書の最大有効期間を 180 日として構成します。 **後に作成されたアプリにのみ適用**を確認します（設定されている場合）。これにより、評価の対象が意図したアプリケーションになります。
+7. **保存して閉じる**を選択します。
+
+他の制限に対して同じプロセスを使用し、各制限で必要な設定を指定します。
+
+## [Microsoft Graph](#tab/graph)
+1. 現在のポリシーを取得します。
+
+    ```http
+    GET https://graph.microsoft.com/beta/policies/defaultAppManagementPolicy
+    ```
+2. 既存の制限、作成日のスコープ、除外を確認します。 ポリシーは、監査評価のために`isEnabled``true`に設定されている必要があります。 以前に無効にしたポリシーを有効にすると、その他の構成済みの制限もアクティブになります。
+3. 制限で`state`を`audit`に設定します。 例:
+
+    ```http
+    PATCH https://graph.microsoft.com/beta/policies/defaultAppManagementPolicy
+    Content-Type: application/json
+    
+    {
+        "isEnabled": true,
+        "applicationRestrictions": {
+            "keyCredentials": [
+                {
+                    "restrictionType": "asymmetricKeyLifetime",
+                    "state": "audit",
+                    "maxLifetime": "P180D"
+                }
+            ]
+        },
+        "servicePrincipalRestrictions": {
+            "keyCredentials": [
+                {
+                    "restrictionType": "asymmetricKeyLifetime",
+                    "state": "audit",
+                    "maxLifetime": "P180D"
+                }
+            ]
+        }
+    }
+    ```
+
+    既存の制限設定を保持し、各コレクションに既に含まれているその他の `keyCredentials` エントリを含めます。 コレクションを例のエントリのみに置き換えると、他の制限が削除される可能性があります。
+4. ポリシーをもう一度取得して、制限の状態と設定を確認します。
+
+カスタム ポリシーの場合は、代わりに `/beta/policies/appManagementPolicies/{id}` を更新してください。
+
+---
+
+#### 監査モードで影響を評価する
+
+評価中に、制限に関連するアプリの作成、資格情報のローテーション、デプロイの自動化など、代表的なアプリ管理ワークフローを実行します。 強制を決定する前に、頻度の低い操作を観察するのに十分な時間を割く。
+
+## [Microsoft Entra 管理センター](#tab/portal)
+1. **Entra ID**&gt;**Enterprise アプリ**&gt;**アプリケーション ポリシー** の順に移動し、評価する制限を選択します。
+2. **[アクティビティ ログ]** を選択します。
+3. [ **フィルターの追加]** を選択し、[ **状態]** を選択し、[ **ブロックされていた]** を選択して、[ **適用**] を選択します。
+4. 影響を受けるアプリケーション、開始元のクライアントまたはユーザー、操作、および**適用されるポリシーの種類**を確認します。 制限固有の列は、影響を説明するのに役立ちます。 証明書の有効期間については、要求された有効期間と構成済みのポリシーの有効期間を比較します。
+5. アプリの所有者と協力して、影響を受けるワークフローを修正するか、スコープが狭い アプリケーションの例外 または 呼び出し元の例外 を構成します。 変更後のログを再確認します。
+
+監査モードで評価に合格した操作を確認するには、**Would have been allowed**を使用します。 フィルターに一致するログを CSV にエクスポートして、さらに分析することができます。
+
+## [Microsoft Graph](#tab/graph)
+[アプリ管理監査ログの取得](https://learn.microsoft.com/ja-jp/graph/api/appmanagementaudit-list?view=graph-rest-beta&preserve-view=true):
+
+```http
+GET https://graph.microsoft.com/beta/auditLogs/directoryAudits/microsoft.graph.appManagementAudit?$top=100
+```
+
+返された`@odata.nextLink`をたどって、後続のページを取得します。 `activityDateTime`を使用して、評価期間中の操作を識別します。
+
+イベントごとに、 `appliedAppManagementPolicyRestrictions`のエントリを調べます。 評価する制限を見つけて、次のフィールドを確認します。
+
+| フィールド | 使用方法 |
+| --- | --- |
+| `restrictionType` | この操作で評価される制限を特定します。 |
+| `restrictionState` | 操作時にそれが `audit` であったことを確認します。 |
+| `auditResult` | `wouldHaveBeenBlocked` は、強制モードで制限に違反する操作を識別します。 `wouldHaveBeenAllowed` は、通過するものを識別します。 |
+| `restrictionResult` | 監査モードの制限では、`wouldHaveBeenBlocked` が `allowed` であっても、`auditResult` が報告されます。 |
+| `policyType` と `policyId` | テナントの既定値 (`tenant`) やアプリ固有のポリシー (`app`) など、有効な制限のソースを特定します。 |
+| `restrictionDetails` と `attemptedChanges` | 使用可能なポリシー設定と構成の変更を確認して、結果を理解します。 |
+
+イベントの `targetResources` と `initiatedBy` を使用して、影響を受けるアプリケーションまたはサービス プリンシパルと呼び出し元を特定します。 失敗したディレクトリ操作のみをフィルター処理しないでください。操作は成功する場合でも、監査結果は適用によってブロックされていたであろうことを示すことがあります。
+
+---
+
+ブロックされた結果がないことは、すべてのアプリが準拠していることの証明にはなりません。 関連する操作が発生していること、ポリシーが有効であること、および目的のアプリがスコープ内にあったことを確認します。 適用しても安全だと結論づける前に、作成日の設定、呼び出し元の除外、アプリ固有のポリシーのオーバーライドを確認します。
+
+#### 監査から強制モードへの移行
+
+観察された影響を解決したら、評価したのと同じ設定とスコープで制限を適用します。
+
+## [Microsoft Entra 管理センター](#tab/portal)
+1. 制限の **[概要]** ページを開きます。
+2. **[状態]** を **[オン]** に設定したまま、**[モード]** で **[強制モード (ブロック操作)]** を選択します。
+3. スコープ、制限設定、除外を確認し、[ **保存して閉じる]** を選択します。
+4. **アクティビティ ログ**に戻り、**[状態]** を **[ブロック]** にフィルターして、制限によって拒否された操作を監視します。
+
+## [Microsoft Graph](#tab/graph)
+1. 現在のテナントの既定またはカスタム ポリシーを取得します。
+2. 関連する制限の `state` を `audit` から `enabled`に変更し、ポリシーを有効にし、その設定、スコープ、除外、およびその他のコレクション エントリを保持します。
+3. 更新された制限を監査モードに使用されたのと同じポリシー エンドポイントに送信し、ポリシーを取得して変更を確認します。
+4. 制限の新しいアプリ管理監査イベントを確認します。 強制された違反では`restrictionResult`が`blocked`に設定されており、`auditResult`は監査モード以外では`notApplicable`です。
+
+---
+
+強制によって予期しないエラーが発生した場合は、調査中に制限を監査モードに戻すことができます。 これにより、その制限に違反する操作が可能になるため、可能な場合は、スコープが狭い例外を検討してください。
 
 #### すべてのアプリケーションの制限を有効にする
 
@@ -5142,8 +5089,8 @@ Microsoft Entra 管理センターを使用して新しいパスワードをブ�
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
 2. **Entra ID**&gt;**Enterprise apps**&gt;**Application policies** に移動します。
 3. [ **パスワードの追加をブロックする] を選択します**。
-4. 状態を **[オン]** に設定します。 [適用対象] フィールドが **[すべてのアプリケーション**] に設定されていることを確認します。
-5. **保存**を選んで設定を保存します。
+4. **[状態]** を **[オン]** に設定し、**[強制モード (ブロック操作)]** を選択し、**[適用先]** を **[すべてのアプリケーション]** に設定します。
+5. **保存して閉じる** を選択して、設定を保存します。
 
 [Image: [パスワードの追加] 制限のスクリーンショット。]
 
@@ -5155,7 +5102,7 @@ Microsoft Graphを使用してアプリケーションとサービス プリン�
     ```http
     GET https://graph.microsoft.com/beta/policies/defaultAppManagementPolicy
     ```
-2. `passwordCredentials`プロパティおよび`applicationRestrictions`プロパティの下の`servicePrincipalsRestrictions`コレクションを見つけます。 両方のコレクションで、 `passwordAddition` 制限の状態と `symmetricKeyAddition` の制限を `enabled`に設定します。 コレクションに他の制限が既に存在する場合は、誤って無効にしないように要求に含めます。
+2. `servicePrincipalRestrictions` プロパティと `passwordCredentials` プロパティの下にある `applicationRestrictions` コレクションを検索します。 両方のコレクションで、 `passwordAddition` 制限の状態と `symmetricKeyAddition` の制限を `enabled`に設定します。 コレクションに他の制限が既に存在する場合は、誤って無効にしないように要求に含めます。 ポリシー自体が有効になっていることを確認します。
 
     ```http
     PATCH https://graph.microsoft.com/beta/policies/defaultAppManagementPolicy
@@ -5193,6 +5140,8 @@ Microsoft Graphを使用してアプリケーションとサービス プリン�
 #### アプリケーションに例外を付与する
 
 テナント全体のルールに例外が必要な場合があります。 この例では、カスタム識別子 URI をブロックする制限に対してアプリに例外を付与するため、カスタム URI を追加できます。 他の制限については、同様のプロセスに従うことができます。
+
+サービス プリンシパルの資格情報の制限の場合、例外はテナント内のサービス プリンシパルを対象とします。 管理センターでは、これらの制限に対して **除外付きのすべてのサービス プリンシパル** と **除外されたサービス プリンシパル** を使用します。 [「サービス プリンシパルに例外を付与する」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/service-principal-credential-restrictions#grant-an-exception-to-a-service-principal)参照してください。
 
 ## [Microsoft Entra 管理センター](#tab/portal)
 Microsoft Entra 管理センターを使用してカスタム識別子 URI をブロックする制限に対してアプリに例外を付与するには:
@@ -5510,8 +5459,6 @@ Microsoft Entra 管理センターで、自分がブロックされているい�
 ## サインインの自動高速化を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-authentication-for-federated-users-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-29
 - Summary: ホーム領域検出ポリシーを使用して、アプリケーションのフェデレーション IdP 自動高速化を強制する方法について説明します。
 
 この記事では、ホーム領域検出 (HRD) ポリシーを使用してフェデレーション ユーザーのために Microsoft Entra 認証の動作を構成する方法についての概要を示します。 自動高速化サインインを使用して、ユーザー名入力画面をスキップし、自動的にフェデレーション サインイン エンドポイントにユーザーを転送する方法を取り上げます。 HRD ポリシーの詳細については、 [ホーム領域検出](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/home-realm-discovery-policy) に関する記事を参照してください。
@@ -5603,7 +5550,12 @@ Microsoft Graph PowerShell コマンドレットを使用して、次のよう�
 connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration"
 
 # Define the parameters for the New-MgPolicyHomeRealmDiscoveryPolicy cmdlet
-$params = @{definition = @('{"HomeRealmDiscoveryPolicy":{"AccelerateToFederatedDomain":true,"PreferredDomain":"federated.example.edu"}}'
+$params = @{
+	definition = @(
+	'{"HomeRealmDiscoveryPolicy":{
+	"AccelerateToFederatedDomain":true,
+	"PreferredDomain":"federated.example.edu"
+	}}'
 )
 displayName = "MultiDomainAutoAccelerationPolicy"
 isOrganizationDefault = $true
@@ -5621,7 +5573,10 @@ New-MgPolicyHomeRealmDiscoveryPolicy -BodyParameter $params
 connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration"
 
 # Define the parameters for the New-MgPolicyHomeRealmDiscoveryPolicy cmdlet  
-$params = @{definition = @('{"HomeRealmDiscoveryPolicy":{ "AllowCloudPasswordValidation":true
+$params = @{
+	definition = @(
+	'{"HomeRealmDiscoveryPolicy":{
+	 "AllowCloudPasswordValidation":true
      }
    }'
 )
@@ -5663,7 +5618,8 @@ Get-MgServicePrincipal
     connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration", "Application.ReadWrite.All"
 
 # Define the parameters for the New-MgServicePrincipalHomeRealmDiscoveryPolicy cmdlet  
-$assignParams = @{"@odata.id" = "https://graph.microsoft.com/v1.0/policies/homeRealmDiscoveryPolicies/<policyId>"
+$assignParams = @{
+	"@odata.id" = "https://graph.microsoft.com/v1.0/policies/homeRealmDiscoveryPolicies/<policyId>"
 }
 
 New-MgServicePrincipalHomeRealmDiscoveryPolicyByRef -ServicePrincipalId $servicePrincipalId -BodyParameter $assignParams
@@ -5883,8 +5839,6 @@ DELETE https://graph.microsoft.com/v1.0/policies/homeRealmDiscoveryPolicies/{id}
 ## リンクされたシングル サインオンをアプリケーションに追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-linked-sign-on
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-20
 - Summary: Microsoft Entra ID でリンクされたシングル サインオンをアプリケーションに追加します。
 
 この記事では、Microsoft Entra ID でアプリケーションに対するリンクベースのシングル サインオン (SSO) を構成する方法について説明します。 Microsoft Entra ID では、リンクベースの SSO を使用して、既に別のサービスの SSO が構成されているアプリケーションに SSO を提供できます。 [リンク] オプションを使用すると、ユーザーが組織のマイ アプリ、または Microsoft 365 ポータルでアプリケーションを選択するときにターゲットとなる場所を構成できます。
@@ -5923,8 +5877,6 @@ Microsoft Entra テナントでリンクベース SSO を構成するには、�
 ## パスワードベースのシングル サインオンをアプリケーションに追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-password-single-sign-on-non-gallery-applications
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-20
 - Summary: Microsoft Entra ID でアプリケーションにパスワードベースのシングル サインオンを追加します。
 
 この記事では、Microsoft Entra ID でパスワードベースのシングル サインオン (SSO) を設定する方法について説明します。 パスワードベースの SSO では、ユーザーは、アプリケーションに初めてサインインするときに、ユーザー名とパスワードを使用してサインインします。 最初のサインイン後は、Microsoft Entra ID によりユーザー名とパスワードがアプリケーションに送信されます。
@@ -5992,8 +5944,6 @@ Microsoft Entra ID による解析試行が失敗した場合は、手動でサ�
 ## アクセス許可の分類を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-permission-classifications
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-03
 - Summary: 委任されたアクセス許可の分類を管理する方法について説明します。
 
 この記事では、Microsoft Entra ID でアクセス許可の分類を構成する方法について説明します。 アクセス許可の分類を使用すると、組織のポリシーとリスク評価に基づいて、さまざまなアクセス許可の影響を特定できます。 たとえば、同意ポリシーでアクセス許可の分類を使用して、ユーザーが同意を許可された一連のアクセス許可を識別できます。
@@ -6218,8 +6168,6 @@ DELETE https://graph.microsoft.com/v1.0/servicePrincipals(appId='00000003-0000-0
 ## リスクに基づくステップアップ同意を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-risk-based-step-up-consent
-- Service: entra-id / enterprise-apps
-- Article date: 2025-05-21
 - Summary: リスクに基づくステップアップ同意を無効または有効にして、違法な同意要求を行う悪質なアプリへのユーザーの露出を減らす方法について説明します。
 
 この記事では、Microsoft Entra ID でリスクベースのステップアップ同意を構成する方法について説明します。 リスクに基づくステップアップ同意を使用すると、[違法な同意要求](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/detect-and-remediate-illicit-consent-grants)を行う悪質なアプリへのユーザーの露出を減らすことができます。
@@ -6333,8 +6281,6 @@ Microsoft Graph PowerShell ベータ コマンドレット モジュールを使
 ## ユーザーがアプリケーションに同意する方法を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-15
 - Summary: Microsoft Entra ID でユーザーの同意設定を構成して、ユーザーが組織のデータにアクセス許可を付与するタイミングと方法を制御します。 詳細なガイダンスを使用して、環境をセキュリティで保護します。
 
 この記事では、Microsoft Entra ID でユーザーの同意設定を構成して、ユーザーがアプリケーションにアクセス許可を付与するタイミングと方法を制御する方法について説明します。 このガイダンスは、IT 管理者がユーザーの同意を制限または無効にすることで、セキュリティ リスクを軽減するのに役立ちます。
@@ -6524,8 +6470,6 @@ PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy
 ## マルチテナント アプリケーションからエンタープライズ アプリケーションを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/create-service-principal-cross-tenant
-- Service: entra-id / enterprise-apps
-- Article date: 2025-07-10
 - Summary: マルチテナント アプリケーションのクライアント ID を使用して、エンタープライズ アプリケーションを作成します。
 
 この記事では、マルチテナント アプリケーションのクライアント ID を使用してテナントにエンタープライズ アプリケーションを作成する方法について説明します。 エンタープライズ アプリケーションでは、テナント内のサービス プリンシパルを参照します。 この記事で説明するサービス プリンシパルは、単一のテナントまたはディレクトリ内のグローバル アプリケーション オブジェクトのローカル表現、つまりアプリケーション インスタンスです。
@@ -6627,8 +6571,6 @@ Microsoft Graph は、[Graph エクスプローラー](https://aka.ms/ge)など�
 ## アプリケーションのカスタム セキュリティ属性の管理 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/custom-security-attributes-apps
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-05
 - Summary: Microsoft Entra テナントに登録されているアプリケーションのカスタム セキュリティ属性を割り当て、更新、一覧表示、または削除します。
 
 Microsoft Entra ID の[カスタム セキュリティ属性](https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-overview)は、Microsoft Entra オブジェクトを定義して割り当てることができるビジネス固有の属性 (キーと値のペア) です。 たとえば、カスタム セキュリティ属性を割り当ててアプリケーションをフィルター処理したり、アクセスできるユーザーを決定したりすることができます。 この記事では、Microsoft Entra のエンタープライズ アプリケーションのカスタム セキュリティ属性の割り当て、更新、一覧表示、削除の方法について説明します。
@@ -6910,8 +6852,6 @@ Content-type: application/json
 ## Microsoft Entra ID および Datawiza で安全なハイブリッド アクセスを構成するためのチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-configure-sha
-- Service: entra-id / enterprise-apps
-- Article date: 2024-01-30
 - Summary: Datawiza と Microsoft Entra ID を使ってユーザーを認証し、オンプレミスとクラウドのアプリへのアクセス権を付与する方法を説明します。
 
 このチュートリアルでは、Microsoft Entra ID と [Datawiza](https://www.datawiza.com/) を統合して[ハイブリッド アクセス](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)を実現する方法について説明します。 [Datawiza Access Proxy (DAP)](https://www.datawiza.com) は、Microsoft Entra ID を拡張して、シングル サインオン (SSO) を可能にし、オンプレミスとクラウドでホストされる Oracle E-Business Suite、Microsoft IIS、SAP などのアプリケーションを保護するためのアクセス制御を実現します。 このソリューションを使用することで企業は、Symantec SiteMinder、NetIQ、Oracle、IBM といった従来の Web アクセス マネージャー (WAM) から Microsoft Entra ID に移行でき、アプリケーションを書き換える必要はありません。 企業は、ノーコードまたはローコードのソリューションとして Datawiza を使って、新しいアプリケーションを Microsoft Entra ID に統合できます。 このアプローチによって企業はエンジニアリングにかかる時間を短縮し、コストを削減しながらゼロ トラスト戦略を遂行できます。
@@ -7015,8 +6955,6 @@ ports:
 ## Datawiza を構成して Microsoft Entra 多要素認証 (MFA) を有効にし、Oracle Hyperion EPM にシングル サインオンするためのチュートリアル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-mfa-sso-oracle-hyperion-epm
-- Service: entra-id / enterprise-apps
-- Article date: 2023-11-01
 - Summary: Datawiza Access Proxy (DAP) を使用して Oracle Hyperion EPM の Microsoft Entra 多要素認証とシングル サインオンを有効にする
 
 このチュートリアルを使用して、Datawiza アクセス プロキシ (DAP) を使用して Oracle Hyperion Enterprise Performance Management (EPM) に対して Microsoft Entra 多要素認証とシングル サインオン (SSO) を有効にします。
@@ -7201,8 +7139,6 @@ Oracle Hyperion アプリケーションのアクセスを確認するために�
 ## Oracle EBS に対する Microsoft Entra 多要素認証とシングル サインオンのために Datawiza を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-sso-mfa-oracle-ebs
-- Service: entra-id / enterprise-apps
-- Article date: 2024-01-31
 - Summary: Datawiza を使用して Oracle E-Business Suite アプリケーションに対して Microsoft Entra 多要素認証と SSO を有効にする方法について説明します。
 
 この記事では、Datawiza を使用して Oracle E-Business Suite (Oracle EBS) アプリケーションに対して Microsoft Entra 多要素認証とシングル サインオン (SSO) を有効にする方法について説明します。
@@ -7339,8 +7275,6 @@ DCMC のワンクリック統合を使用して、Microsoft Entra の構成を�
 ## Outlook Web Access の Microsoft Entra SSO と MFA 用に Datawiza Access Proxy を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-sso-mfa-to-owa
-- Service: entra-id / enterprise-apps
-- Article date: 2024-07-02
 - Summary: Outlook Web Access の Microsoft Entra SSO と MFA 用に Datawiza Access Proxy を構成する方法について説明します
 
 このチュートリアルでは、Datawiza Access Proxy (DAP) を構成して、Outlook Web Access (OWA) の Microsoft Entra シングル サインオン (SSO) と Microsoft Entra 多要素認証 を有効にする方法について説明します。 最新の ID プロバイダー (IdP) がレガシ OWA と統合されている場合の問題の解決に役立ちます。これは、Kerberos トークン認証によるユーザー識別をサポートしています。
@@ -7594,8 +7528,6 @@ DCMC 統合機能は、Microsoft Entra 構成を完了するのに役立ちま�
 ## Datawiza Access Proxy を使用して Oracle JD Edwards アプリケーションの Microsoft Entra 多要素認証と SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-sso-oracle-jde
-- Service: entra-id / enterprise-apps
-- Article date: 2024-01-30
 - Summary: Datawiza Access Proxy を使用して Oracle JD Edwards アプリケーションの Microsoft Entra 多要素認証と SSO を有効にする
 
 このチュートリアルでは、Datawiza Access Proxy (DAP) を使用して Oracle JD Edwards (JDE) アプリケーションの Microsoft Entra シングル サインオン (SSO) と Microsoft Entra 多要素認証を有効にする方法について説明します。
@@ -7763,8 +7695,6 @@ Oracle JDE アプリケーションのアクセスが行われることを確認
 ## Datawiza Access Proxy を使用して Oracle PeopleSoft アプリケーションに Microsoft Entra multifactor authentication と SSO を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/datawiza-sso-oracle-peoplesoft
-- Service: entra-id / enterprise-apps
-- Article date: 2024-01-30
 - Summary: Datawiza Access Proxy を使用して、Oracle PeopleSoft アプリケーションに Microsoft Entra Multi-Factor Authentication と SSO を構成する
 
 このチュートリアルでは、Datawiza アクセス プロキシ (DAP) を使用して Oracle PeopleSoft アプリケーションに Microsoft Entra SSO と Microsoft Entra MFA を有効にする方法について説明します。
@@ -7951,8 +7881,6 @@ Oracle PeopleSoft アプリケーションへのアクセスが正しく行わ�
 ## アプリの登録を非アクティブ化する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/deactivate-app-registration
-- Service: entra-id / enterprise-apps
-- Article date: 2026-10-15
 - Summary: Microsoft Entra ID でアプリの登録を非アクティブ化して、アプリケーションの構成を維持しながらトークンの発行を防ぐ方法について説明します。
 
 アプリの登録を非アクティブ化すると、アプリケーションが保護されたリソースにアクセスするのを防ぐために、テナントから完全に削除することなく、元に戻すことができます。 アプリケーションを非アクティブ化すると、新しいアクセス トークンの受信は直ちに停止されますが、既存のトークンは有効期限が切れるまで有効なままです。 この方法は、セキュリティ調査、疑わしいアプリケーションの一時的な中断、またはアプリケーション構成データを維持する必要がある場合に役立ちます。
@@ -8174,8 +8102,6 @@ Microsoft Entra 管理センターでは、[ **監視] と [正常性] &gt; [監
 ## エンタープライズ アプリケーションを非アクティブ化する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/deactivate-application-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2025-11-25
 - Summary: Microsoft Entra ID でエンタープライズ アプリケーションを非アクティブ化して、アプリケーション構成を維持しながらトークンの発行を防ぐ方法について説明します。
 
 エンタープライズ アプリケーションを非アクティブ化すると、アプリケーションが保護されたリソースにアクセスするのを防ぐために、アプリケーションをテナントから完全に削除することなく、元に戻すことができます。 アプリケーションを非アクティブ化すると、新しいアクセス トークンの受信は直ちに停止されますが、既存のトークンは有効期限が切れるまで有効なままです。 この方法は、セキュリティ調査、疑わしいアプリケーションの一時的な中断、またはアプリケーション構成データを維持する必要がある場合に役立ちます。
@@ -8305,8 +8231,6 @@ Microsoft Graph API を使用してアプリケーションを再アクティブ
 ## アプリケーションに対する SAML に基づいたシングル サインオンをデバッグする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/debug-saml-sso-issues
-- Service: entra-id / enterprise-apps
-- Article date: 2025-06-20
 - Summary: Microsoft Entra ID でアプリケーションへの SAML ベースのシングル サインオンをデバッグします。
 
 この記事では、SAML ベースのシングル サインオンを使用する Microsoft Entra ID のアプリケーションについて、[シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on)の問題を見つけて修正する方法を説明します。
@@ -8394,8 +8318,6 @@ Microsoft Entra ID と対象アプリケーションの間の、SAML に基づ�
 ## エンタープライズ アプリケーションの削除 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-application-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-06
 - Summary: Microsoft Entra IDでエンタープライズ アプリケーションを削除します。
 
 この記事では、Microsoft Entra テナントに追加されたエンタープライズ アプリケーションを削除する方法について説明します。
@@ -8497,8 +8419,6 @@ Important
 ## アプリケーションの削除と回復に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-recover-faq
-- Service: entra-id / enterprise-apps
-- Article date: 2024-02-21
 - Summary: 削除されたアプリとサービス プリンシパルの回復に関してよく寄せられる質問 (FAQ) に対する回答を確認します。
 
 アプリケーションの削除と回復に関してよく寄せられる質問 (FAQ) を次に示します。
@@ -8567,8 +8487,6 @@ Important
 ## アプリケーションへのユーザーのサインインを無効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/disable-user-sign-in-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2026-10-15
 - Summary: ユーザーがMicrosoft Entra IDでアプリケーションにサインインするのを防ぎ、トークンが発行されないようにする方法について説明します。
 
 アプリケーションの構成または管理中に、アプリケーションへのトークンの発行をi一時的に停止する場合があります。 または、従業員によるアクセスが好ましくないアプリケーションをブロックする場合もあります。 ユーザーによるアプリケーションへのアクセスをブロックするには、アプリケーションへのユーザー サインインを無効にできます。その結果、対象のアプリケーションに対してすべてのトークンが発行されなくなります。
@@ -8683,8 +8601,6 @@ Content-type: application/json
 ## アプリケーションのエンドユーザー エクスペリエンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/end-user-experiences
-- Service: entra-id / enterprise-apps
-- Article date: 2026-09-04
 - Summary: Microsoft Entra ID を使用して組織内のエンド ユーザーにアプリケーションを展開するカスタマイズ可能な方法について説明します。
 
 Microsoft Entra ID には、組織内のエンド ユーザーにアプリケーションをデプロイするためのカスタマイズ可能な方法が複数用意されています。
@@ -8753,8 +8669,6 @@ Note
 ## フォームベースの SSO 用に F5 BIG-IP Access Policy Manager を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-forms-advanced
-- Service: entra-id / enterprise-apps
-- Article date: 2024-06-28
 - Summary: F5 BIG-IP Access Policy Manager と Microsoft Entra ID を構成して、フォームベースのアプリケーションへのセキュア ハイブリッド アクセス (SHA) を実現する方法について説明します。
 
 F5 BIG-IP Access Policy Manager (APM) と Microsoft Entra ID を構成して、フォームベースのアプリケーションへのセキュア ハイブリッド アクセス (SHA) を実現する方法について説明します。 Microsoft Entra シングル サインオン (SSO) 用の BIG-IP 公開サービスには、次のような利点があります。
@@ -9209,8 +9123,6 @@ BIG-IP エラー メッセージが表示されない場合、問題はバック
 ## ヘッダーベースのシングル サインオン用に F5 BIG-IP Access Policy Manager を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-header-advanced
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-18
 - Summary: F5 BIG-IP Access Policy Manager (APM) と Microsoft Entra SSO を構成してヘッダーベースの認証を行う方法について説明します
 
 F5 BIG-IP 詳細構成を使用して、ヘッダーベースのアプリケーションへのシングル サインオン (SSO) によるセキュア ハイブリッド アクセス (SHA) を実装する方法について学習します。 BIG-IP 公開アプリケーションと Microsoft Entra 構成には、次のようなメリットがあります。
@@ -9421,11 +9333,11 @@ APM SSO オブジェクトを作成します。
 9. [ **新しいエントリの追加] を選択します**。
 10. 3 つの HTTP およびヘッダー変更エントリを作成します。
 11. **[ヘッダー名]** に「**upn**」と入力します。
-12. **[ヘッダー値]** ** に、「{session.saml.last.identity}」%** 入力します。
+12. **[ヘッダー値]**  **に、「{session.saml.last.identity}」%** 入力します。
 13. **[ヘッダー名]** に「**employeeid**」と入力します。
-14. **[ヘッダー値]** ** に、「{session.saml.last.attr.name.employeeid}」%** 入力します。
+14. **[ヘッダー値]**  **に、「{session.saml.last.attr.name.employeeid}」%** 入力します。
 15. **[ヘッダー名]** に「group\_authz」と入力**します**。
-16. **[ヘッダー値]** ** に「{session.saml.last.attr.name.`http://schemas.microsoft.com/ws/2008/06/identity/claims/groups`}」と**%入力します。
+16. **[ヘッダー値]**  **に「{session.saml.last.attr.name.`http://schemas.microsoft.com/ws/2008/06/identity/claims/groups`}」と**%入力します。
 
 Note
 
@@ -9625,8 +9537,6 @@ BIG-IP のエラー メッセージが表示されない場合、問題は、BIG
 ## ヘッダーベース SSO 用に F5 BIG-IP Easy Button を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-headers-easy-button
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-18
 - Summary: F5 BIG-IP Easy Button Guided Configuration を使用して、ヘッダーベースのアプリケーションへのシングルサインオン (SSO) によるセキュリティで保護されたハイブリッド アクセス (SHA) を実装する方法について説明します。
 
 ヘッダー ベースのアプリケーションを、Microsoft Entra ID と F5 BIG-IP Easy Button Guided Configuration v16.1 で保護する方法について説明します。
@@ -10012,8 +9922,6 @@ BIG-IP エラー メッセージが表示されない場合、問題はバック
 ## F5 BIG-IP Access Policy Manager の Kerberos 認証を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/f5-big-ip-kerberos-advanced
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-18
 - Summary: F5 BIG-IP の高度な構成を使用して、Kerberos アプリケーションへのシングル サインオン (SSO) によるセキュア ハイブリッド アクセス (SHA) を実装する方法について説明します。
 
 このチュートリアルでは、F5 BIG-IP の高度な構成を使用して、Kerberos アプリケーションへのシングル サインオン (SSO) によるセキュア ハイブリッド アクセス (SHA) を実装する方法について説明します。 Microsoft Entra SSO に BIG-IP の公開済みサービスを有効にすると、以下のような多くの利点があります。

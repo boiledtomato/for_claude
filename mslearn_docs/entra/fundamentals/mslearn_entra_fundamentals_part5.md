@@ -9,8 +9,6 @@ Pages in this file: 31
 ## Microsoft Entraリリースおよびお知らせのアーカイブ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new-archive
-- Service: entra / fundamentals
-- Article date: 2026-03-05
 - Summary: このコンテンツ セットの概要セクションにある新着情報リリース ノートには、6 か月間のアクティビティが含まれています。 6 か月後、項目はメイン記事から削除され、このアーカイブ記事に配置されます。
 
 この記事には、6 か月 (最大 18 か月) より古い製品のMicrosoft Entra ファミリ全体のリリースと変更のお知らせに関する情報が含まれています。 最新の情報をお探しの場合は、[Microsoft Entra リリースとお知らせ](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new)を参照してください。
@@ -711,7 +709,7 @@ Microsoft Entra ID 保護の検出精度とノイズ低減を通じて高い検�
 
 **種類:** 新機能**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
-Microsoft Entra IDの QR コード認証が一般公開され、現場担当者は QR コードと個人用 PIN を使用して迅速かつ安全にサインインできます。 この認証方法は、Microsoft Entra ID、マイ スタッフ、またはMicrosoft Graph API を使用してプロビジョニングできます。 ユーザーは、モバイル デバイス (Android、iOS、iPadOS) でサインインするには、 `https://login.microsoftonline.com`にアクセスし、[サインイン] オプション &gt; [組織にサインイン] &gt; QR コードを使用してサインインします。これは、すべてのアプリで使用できる Web ベースのサインイン オプションです。 さらに、Microsoft Teams、MHS、Bluefletch、Jamf などの一部のアプリケーションでは、ログイン ページの専用の "* QR コードでサインイン*" ボタンがサポートされ、シームレスなエクスペリエンスが得られます。 詳細については次を参照してください:
+Microsoft Entra IDの QR コード認証が一般公開され、現場担当者は QR コードと個人用 PIN を使用して迅速かつ安全にサインインできます。 この認証方法は、Microsoft Entra ID、マイ スタッフ、またはMicrosoft Graph API を使用してプロビジョニングできます。 ユーザーは、モバイル デバイス (Android、iOS、iPadOS) でサインインするには、 `https://login.microsoftonline.com`にアクセスし、[サインイン] オプション &gt; [組織にサインイン] &gt; QR コードを使用してサインインします。これは、すべてのアプリで使用できる Web ベースのサインイン オプションです。 さらに、Microsoft Teams、MHS、Bluefletch、Jamf などの一部のアプリケーションでは、ログイン ページの専用の " *QR コードでサインイン*" ボタンがサポートされ、シームレスなエクスペリエンスが得られます。 詳細については次を参照してください:
 
 - [Microsoft Entra IDの認証方法 - QR コード認証方法](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-qr-code)
 - [Microsoft Entra IDで QR コード認証方法を有効にする方法](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-qr-code)
@@ -2506,8 +2504,6 @@ Microsoft Entra ID ガバナンス エンタイトルメント管理の自動割
 ## Microsoft Entra Ignite 2025: 主要なお知らせと更新プログラム - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new-ignite-2025
-- Service: entra / fundamentals
-- Article date: 2025-11-10
 - Summary: 最新の企業向けの認証、ガバナンス、AI を利用した ID 保護に関する更新プログラムなど、最新のMicrosoft Entraリリース ノートを入手します。
 
 Microsoft Ignite 2025 は、Microsoft Entra ポートフォリオ全体で画期的なイノベーションを提供し、MICROSOFT ENTRA AGENT IDの主要な導入により、一流の ID とアクセス管理を AI エージェントに提供します。 このリリースは、Microsoft Entra機能の現在までの最大の拡張を表し、ゼロ トラスト原則を AI ワークロードに拡張すると同時に、認証、ガバナンス、セキュリティ、アクセス管理全体で大幅な機能強化を実現します。
@@ -2766,8 +2762,6 @@ Microsoft Ignite 2025 は、Microsoft Entra ポートフォリオ全体で画期
 ## 新着情報 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new-overview
-- Service: entra / fundamentals
-- Article date: 2024-11-13
 - Summary: Microsoft Entra 管理センターの最新情報エクスペリエンスの概要。
 
 ### 概要
@@ -2893,8 +2887,6 @@ Microsoft Entra は、新しい機能の提供、既存の機能の強化、欠�
 ## セキュリティを強化するためにMicrosoft Entra エージェント ID を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-ai
-- Service: entra / fundamentals
-- Article date: 2026-05-18
 - Summary: Microsoft Entra ゼロ トラスト評価を使用してセキュリティ体制を改善し、AI エージェントとワークロードをセキュリティで保護します。
 
 AI エージェントは、メール、ファイル、基幹業務 API、ダウンストリーム エージェントなど、すべての操作で組織リソースのアクセス トークンを取得します。 対話型ユーザーとは異なり、エージェントは通常、ユーザー MFA、マネージド デバイスの状態、場所のコンテキストなど、同じサインイン シグナルを表示しません。 そのため、AI コントロール プレーンのセキュリティ保護は、ゼロ トラスト体験に不可欠です。
@@ -3040,8 +3032,6 @@ AI コントロール プレーンサーフェスには、Microsoft 365、Micros
 ## セキュリティ ガイダンス - サイバー脅威の監視と検出 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-monitor-detect
-- Service: entra / fundamentals
-- Article date: 2025-09-11
 - Summary: Microsoft Entra Zero Trust 評価を使用してセキュリティ体制を改善し、脅威を監視および検出します。
 
 堅牢な正常性監視と脅威検出機能を備えているのは、 [Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative?msockid=2bad2df65a416adb0e5838355b3e6b95#SFI-pillars) の 6 つの柱の 1 つです。 これらのガイドラインは、アーカイブと分析のための包括的なログシステムを設定するのに役立ちます。 危険なサインイン、危険なユーザー、認証方法のトリアージに関連する推奨事項が含まれています。
@@ -3256,8 +3246,6 @@ Microsoft Entra の推奨事項は、ベスト プラクティスを実装し、
 ## セキュリティ ガイダンス - エンジニアリング システムの保護 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-protect-engineering-systems
-- Service: entra / fundamentals
-- Article date: 2025-09-11
 - Summary: Microsoft Entra Zero Trust 評価を使用してセキュリティ体制を改善し、エンジニアリング システムを保護します。
 
 エンジニアリング システムを保護するための [セキュア 未来イニシアチブ](https://www.microsoft.com/trust-center/security/secure-future-initiative?msockid=2bad2df65a416adb0e5838355b3e6b95#SFI-pillars) の柱は、Microsoft 独自のソフトウェア資産とインフラストラクチャを保護するために最初に開発されました。 この内部作業から得られたプラクティスと分析情報が顧客と共有され、独自の環境を強化できるようになりました。
@@ -3431,8 +3419,6 @@ Azure サブスクリプションへの永続的なアクセス権を持つグ�
 ## セキュリティ ガイダンス - ID とシークレットを保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-protect-identities
-- Service: entra / fundamentals
-- Article date: 2025-09-11
 - Summary: ID とシークレットを保護するために、Microsoft Entra ゼロ トラスト評価を使用してセキュリティ体制を改善します。
 
 ユーザーとアプリケーションの認証と承認は、ID とシークレットのインフラストラクチャへのエントリ ポイントです。 すべての ID とシークレットを保護することは、ゼロ トラストの取り組みの基本ステップであり、[Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative?msockid=2bad2df65a416adb0e5838355b3e6b95#SFI-pillars) の柱です。
@@ -4056,8 +4042,6 @@ Microsoft Entraでセキュリティの既定値を有効にすることは、ID
 ## セキュリティ ガイダンス - ネットワークの保護 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-protect-networks
-- Service: entra / fundamentals
-- Article date: 2026-04-30
 - Summary: ネットワークを保護するために、Microsoft Entra ゼロ トラスト 評価を使用してセキュリティ体制を改善します。
 
 安全な未来イニシアチブは、ネットワークaccessをセキュリティで保護し、組織のリソースへの不正なaccessを防ぐためにネットワークベースの制御を実装することの重要性を強調しています。 この柱のベスト プラクティスは、ネットワーク境界の確立、トラフィック フローの制御、accessを許可する前にネットワーク接続の信頼性を検証する場所ベースのaccess ポリシーの実装などのアクションに焦点を当てています。
@@ -4658,8 +4642,6 @@ Microsoft Entra Private Accessアプリケーションにユーザーまたは�
 ## セキュリティ ガイダンス - テナントを保護し、運用システムを分離する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-protect-tenants
-- Service: entra / fundamentals
-- Article date: 2026-10-01
 - Summary: Microsoft Entra ゼロ トラスト 評価を使用してセキュリティ体制を改善し、テナントを保護し、運用システムを分離します。
 
 テナントを保護し、運用システムを分離することは、テナントの境界を設定し、運用システムをテスト環境と運用前環境から分離し続けることです。 横移動は、 [セキュア・フューチャー・イニシアティブ](https://www.microsoft.com/trust-center/security/secure-future-initiative?msockid=2bad2df65a416adb0e5838355b3e6b95#SFI-pillars)の重大な懸念事項でした。
@@ -4902,8 +4884,6 @@ Microsoft Entra 参加済みデバイスのローカル管理者が適切に管�
 ## セキュリティ ガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/zero-trust-response-remediation
-- Service: entra / fundamentals
-- Article date: 2025-09-12
 - Summary: Microsoft Entra ゼロ トラスト 評価を使用してセキュリティ体制を改善し、対応と修復を高速化します。
 
 セキュリティ上の脅威を迅速に検出、対応、修復する機能は、今日の進化する脅威の状況において重要です。 [Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative?msockid=2bad2df65a416adb0e5838355b3e6b95#SFI-pillars) の柱の 1 つとして、対応と修復を加速することで、組織は脅威の検出と封じ込めまでの時間を最小限に抑えることができます。
@@ -4948,8 +4928,6 @@ Microsoft Entra ID のリスク ポリシーに基づいて、ワークロード
 ## Microsoft Entra 条件付きアクセスの最適化エージェント
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization
-- Service: entra-id / conditional-access
-- Article date: 2026-06-23
 - Summary: Microsoft Security Copilotを使用したMicrosoft Entra 条件付きアクセス最適化エージェントが組織のセキュリティ保護にどのように役立つかについて説明します。
 
 Microsoft Entra 条件付きアクセス最適化エージェントは、すべてのユーザー、アプリケーション、およびエージェント ID が条件付きアクセス ポリシーによって保護されるようにするのに役立ちます。 エージェントは、 [ゼロ トラスト](https://learn.microsoft.com/ja-jp/security/zero-trust/deploy/identity) と Microsoft の学習に合わせたベスト プラクティスに基づいて、新しいポリシーを推奨し、既存のポリシーを更新できます。 また、エージェントはポリシー レビュー レポート (プレビュー) を作成します。このレポートは、ポリシーの構成ミスを示す可能性のあるスパイクや急落に関する分析情報を提供します。
@@ -5143,8 +5121,6 @@ Privileged Identity Management (PIM) によるロールのアクティブ化が�
 ## 条件付きアクセスの最適化エージェント チャット
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-chat
-- Service: entra-id / conditional-access
-- Article date: 2026-05-22
 - Summary: Microsoft Entra 条件付きアクセス 最適化エージェント向け Security Copilot のチャット機能について説明します。
 
 条件付きアクセスの最適化エージェントは、管理者が自然言語を使用してエージェントと対話できるようにする会話型インターフェイスを備えています。 このチャット機能を使用すると、エージェントによって生成された提案の理解、詳細情報の要求、ポリシーの詳細の更新を簡単に行うことができます。 チャット機能を使用すると、必要なポリシー提案の詳細のみに焦点を当てることができるため、適切な決定を行うことができます。
@@ -5290,8 +5266,6 @@ Privileged Identity Management (PIM) によるロールのアクティブ化が�
 ## 条件付きアクセスの最適化エージェントのナレッジ ベース
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-knowledge-base
-- Service: entra-id / conditional-access
-- Article date: 2026-06-10
 - Summary: 条件付きアクセスの最適化エージェントが、組織固有の標準に基づいて調整されたポリシーの推奨事項を作成するのにナレッジ ベースがどのように役立つかについて説明します。
 
 条件付きアクセス ポリシーを使用してリソースへのアクセスを保護する組織は、基準とパターンを確立して整理する必要があります。 たとえば、一貫性のある名前付け規則を使用すると、ポリシーの重複やギャップを防ぎ、整理を維持できます。 条件付きアクセスの最適化エージェントは、これらの標準をマッピングするあなたの組織のドキュメントを活用し、設計されたパターンを適用して、その文脈を考慮に入れながら操作を行うことができます。
@@ -5453,8 +5427,6 @@ Tip
 ## 条件付きアクセス最適化エージェントのログとメトリック
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-logs-metrics
-- Service: entra-id / conditional-access
-- Article date: 2026-03-16
 - Summary: 監査ログ内の Microsoft Entra 条件付きアクセス最適化エージェントに関するメトリクスとイベントについて、Security Copilot が説明します。
 
 条件付きアクセスの最適化エージェントは、サインイン パターンを自動的に分析し、ポリシーの最適化を提案することで、組織のセキュリティ体制を改善するのに役立ちます。 この Microsoft Security Copilot エージェントは、保護されていないユーザーとアプリケーションを識別し、ポリシーの改善を推奨し、冗長なポリシーを統合するのに役立ちます。
@@ -5516,8 +5488,6 @@ Microsoft Entra 監査ログには、条件付きアクセス ポリシーなど
 ## Microsoft Entra 条件付きアクセス最適化エージェントを使用してパスキーをデプロイする
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-passkeys
-- Service: entra-id / conditional-access
-- Article date: 2026-05-22
 - Summary: 条件付きアクセスの最適化エージェントを使用してパスキー プログラムを安全にデプロイし、フィッシングに対する耐性のある認証方法をロールアウトする方法について説明します。
 
 条件付きアクセスの最適化エージェントは、組織がより強力な認証方法に向けてユーザーを導くキャンペーンを計画および展開するのに役立ちます。 エージェントは、組織が構造化されたインテリジェントで自動化された方法でフィッシングに強い認証を展開するのに役立つパスキー導入キャンペーンの展開をサポートしています。
@@ -5722,8 +5692,6 @@ Microsoft Entra 監査ログには、条件付きアクセス ポリシーなど
 ## 条件付きアクセス最適化エージェントの段階的ロールアウト
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-phased-rollout
-- Service: entra-id / conditional-access
-- Article date: 2026-05-22
 - Summary: Microsoft Entra最適化エージェントのセキュリティ Copilotの段階的ロールアウト機能について説明します。
 
 Microsoft Entraの条件付きアクセス最適化エージェントには、組織が新しい条件付きアクセス ポリシーを安全かつ効率的に展開するのに役立つ段階的なロールアウト機能が含まれています。 Microsoft EntraのこのMicrosoft Security Copilot機能により、管理者はポリシーを段階的に導入し、影響を監視し、中断を最小限に抑えることができます。 この段階的なロールアウト機能により、エンド ユーザーに広範な中断が発生する可能性を最小限に抑え、手動による分析と計画の必要性を減らし、数週間の労力を節約するために、新しいポリシーを段階的に展開できます。 条件付きアクセスの最適化エージェントのすべての側面と同様に、管理者は、グループの選択、ロールアウトのペース、展開など、ポリシーの変更を完全に制御できます。 透明性を維持するために、ロールアウト計画の明確な理由も提供されます。
@@ -5831,8 +5799,6 @@ Microsoft Entraの条件付きアクセス最適化エージェントには、�
 ## 条件付きアクセスの最適化エージェントからの提案を確認する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-review-suggestions
-- Service: entra-id / conditional-access
-- Article date: 2026-06-30
 - Summary: Microsoft Entra 最適化エージェントの Security Copilot によって提供される提案を確認して適用する方法について説明します。
 
 Microsoft Entra 条件付きアクセス最適化エージェントは、条件付きアクセス ポリシーを作成または更新するための提案を提供し、それらのポリシーに関連するアクティビティのレポートを作成します。 提案は、エージェントが見つけた内容によって異なります。 管理者は、提案を確認し、何を行うかを決定する必要があります。
@@ -6016,8 +5982,6 @@ Warnung
 ## Microsoft Entra 条件付きアクセス 最適化 エージェントの設定
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-settings
-- Service: entra-id / conditional-access
-- Article date: 2026-05-22
 - Summary: Microsoft Security Copilot と連携する Microsoft Entra 条件付きアクセス最適化エージェントで利用可能な設定について説明します。
 
 条件付きアクセスの最適化エージェントは、ギャップ、重複、例外の条件付きアクセス ポリシーを分析することで、組織のセキュリティ体制を改善するのに役立ちます。 条件付きアクセスは、組織のゼロ トラスト戦略の中心的なコンポーネントになるため、組織固有のニーズを満たすようにエージェントの機能を構成できる必要があります。
@@ -6225,8 +6189,6 @@ ServiceNow 統合を使用するには、組織で [ServiceNow プラグイン](
 ## Microsoft Entra エージェント
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-agents
-- Service: entra
-- Article date: 2026-01-21
 - Summary: ID とアクセス管理の操作を強化する、Microsoft Entra エージェント、AI を利用した自動化ツールについて説明します。
 
 Microsoft Entraエージェントは、組織内の多くの ID およびアクセス管理操作を自動化して、手動ワークロードの削減に役立ちます。 これらのエージェントは、[Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/copilot/security/microsoft-security-copilot) とシームレスに連携して、反復的なタスクを自動化し、提案を提供し、管理者が価値の高い戦略的な作業に集中できるようにします。
@@ -6317,8 +6279,6 @@ Microsoft Entra ID 保護の [Identity Risk Management Agent](https://learn.micr
 ## Microsoft Security Copilot を使用したエンタープライズ ユーザー管理
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-enterprise-user-management
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra 管理センターの Microsoft Security Copilot を使用して、自然言語クエリを使用してユーザー、テナント、グループを管理します。
 
 Microsoft Security Copilot は、IT 管理者が自然言語クエリを使用してユーザー、テナント、グループ、ライセンスをすばやく管理できるようにすることで、Microsoft Entra のエンタープライズ ユーザー管理を効率化します。 この機能は、管理タスクを効率化し、ユーザーが ID をセキュリティで保護して最新の状態に保ち、ポータルの移動に費やす時間を短縮し、ID 関連の要求の応答時間を向上させるのに役立ちます。
@@ -6488,8 +6448,6 @@ Microsoft Security Copilot でタスクを完了したら、セッション中�
 ## Microsoft Security Copilot を使用した ID ガバナンスと最適化
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-governance-optimization
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra 管理センターで Microsoft Security Copilot を使用して、セキュリティ体制の向上、アクセス レビューの管理、エンタイトルメント管理、特権 ID 管理を行います。
 
 Microsoft Security Copilot は、管理者が包括的なガバナンスを実装し、自然言語クエリを使用して Microsoft Entra 環境を継続的に最適化できるようにします。 この機能は、推奨事項によるセキュリティ体制の向上、レビューとエンタイトルメント管理によるアクセス ライフサイクルの管理、Just-In-Time コントロールによる特権アクセスのセキュリティ保護に役立ちます。
@@ -6598,8 +6556,6 @@ Microsoft Security Copilot でタスクを完了したら、セッション中�
 ## Microsoft Entra ID ガバナンスにおける Microsoft Security Copilot のシナリオ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-id-governance-scenarios
-- Service: entra
-- Article date: 2025-09-23
 - Summary: ID ライフサイクルとアクセス管理シナリオで Microsoft Entra ID ガバナンスと共に Microsoft Security Copilot を使用する方法について説明します。
 
 ID 管理者は、複雑な ID ライフサイクルを大規模に管理しながら、適切なアクセス ガバナンスを確保するための圧力が高まっています。 Microsoft Security Copilot は、自然言語クエリを使用して、アクセス レビューの迅速な分析、エンタイトルメント パッケージの管理、特権アクセスの監視、ライフサイクル ワークフローの合理化を可能にすることで、Microsoft Entra ID ガバナンスへのアプローチ方法を変革します。
@@ -6700,8 +6656,6 @@ Microsoft Entra ID Governance は、Security Copilot の機能を適用して、
 ## Microsoft Entra ID Protection の Microsoft Security Copilot シナリオ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-id-protection-scenarios
-- Service: entra
-- Article date: 2025-09-23
 - Summary: ID リスク シナリオに Microsoft Entra ID Protection で Microsoft Security Copilot を使用する方法について説明します。
 
 Microsoft Security Copilot は、ID リスクの調査と修復のための AI を活用した分析情報を提供することで、Microsoft Entra ID Protection の機能を強化します。 この記事では、Microsoft Entra ID Protection で Microsoft Security Copilot を使用して ID リスク管理を合理化し、組織のセキュリティ体制を改善する方法について説明します。 この機能を使用するには、Microsoft Security Copilot が有効になっているテナントが必要です。
@@ -6747,8 +6701,6 @@ Microsoft [Entra の Microsoft Security Copilot を使用したアプリケー�
 ## Microsoft Entra ID の Microsoft Security Copilot シナリオ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-id-scenarios
-- Service: entra
-- Article date: 2025-09-23
 - Summary: ID とセキュリティのシナリオで Microsoft Entra ID で Microsoft Security Copilot を使用する方法について説明します。
 
 Microsoft Security Copilot は、Microsoft Entra ID 環境の管理とセキュリティ保護に役立つ強力なツールです。 この記事では、Microsoft Entra ID コア機能と共に Microsoft Security Copilot を使用して、ID 保護の取り組みを強化する方法について説明します。 この機能を使用するには、Microsoft Security Copilot が有効になっているテナントが必要です。
@@ -6953,8 +6905,6 @@ Microsoft Security Copilot を使用すると、管理者は Microsoft Entra テ
 ## Microsoft Entra インターネットおよびプライベート アクセスでの Microsoft セキュリティ Copilot のシナリオ
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-internet-access-private-access-scenarios
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra インターネット アクセスとプライベート アクセスで Microsoft Security Copilot を使用する方法について説明します
 
 [Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) は、Global Secure Access ネットワーク トラフィック分析スキルを通じて Microsoft Entra データから分析情報を取得し、管理者が自然言語クエリを使用してネットワーク トラフィックの使用状況と動作を調査および監視できるようにします。 ネットワーク トラフィック分析スキルを使用すると、ネットワーク管理者とセキュリティ チームは、複雑なクエリを記述することなく、ユーザー、デバイス、ブランチのネットワーク使用状況を分析し、ネットワークの問題を特定し、脅威やポリシー違反をリアルタイムで検出できます。
@@ -7017,8 +6967,6 @@ Security Copilot を使用すると、次のユース ケースでその機能�
 ## Microsoft Security Copilot の ID リスクを調査する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-investigate-incident
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Security Copilot と Microsoft Entra のスキルを使用して、ID ベースのセキュリティ インシデントをすばやく調査します。
 
 [Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) は、Entra のリスクの高いユーザーの取得や監査ログの取得など、さまざまなスキルを通じて Microsoft Entra データから分析情報を取得します。 IT 管理者とセキュリティ オペレーション センター (SOC) アナリストは、これらのスキルや他のユーザーを使用して、自然言語プロンプトを使用して ID ベースのインシデントを調査および修復するのに役立つ適切なコンテキストを得ることができます。
@@ -7043,9 +6991,9 @@ Natasha は、フラグ付きユーザーの詳細 ( karita@woodgrovebank.com) �
 
 - "karita@woodgrovebank.com についてのユーザーの詳細をすべて表示し、ユーザー オブジェクト ID を抽出します。"
 - *このユーザーのアカウントは有効になっていますか?*
-- * karita@woodgrovebank.comのパスワードが最後に変更またはリセットされたのはいつですか?*
+- *karita@woodgrovebank.comのパスワードが最後に変更またはリセットされたのはいつですか?*
 - "Microsoft Entra に登録されている karita@woodgrovebank.com のデバイスはありますか?"
-- * karita@woodgrovebank.comに登録されている認証方法 (ある場合)*
+- *karita@woodgrovebank.comに登録されている認証方法 (ある場合)*
 
 #### 危険なユーザーの詳細を取得する
 
@@ -7053,10 +7001,10 @@ Natasha は、フラグ付きユーザーの詳細 ( karita@woodgrovebank.com) �
 
 次のプロンプトを使用して、必要な情報を取得します。
 
-- * karita@woodgrovebank.comのリスク レベル、状態、およびリスクの詳細は何ですか?*
-- * karita@woodgrovebank.comのリスク履歴は何ですか?*
+- *karita@woodgrovebank.comのリスク レベル、状態、およびリスクの詳細は何ですか?*
+- *karita@woodgrovebank.comのリスク履歴は何ですか?*
 - "karita@woodgrovebank.com の最近の危険なサインインを一覧表示します。"
-- * karita@woodgrovebank.comのリスク検出の詳細を一覧表示します。*
+- *karita@woodgrovebank.comのリスク検出の詳細を一覧表示します。*
 
 #### サインイン ログの詳細を取得する
 
@@ -7082,7 +7030,7 @@ Natasha は監査ログをチェックし、ユーザーが実行した通常と
 
 次のプロンプトを使用して、必要な情報を取得します。
 
-- * karita@woodgrovebank.comメンバーである Microsoft Entra ユーザー グループを取得します。 情報をテーブル形式で配置します。"*
+- *karita@woodgrovebank.comメンバーである Microsoft Entra ユーザー グループを取得します。 情報をテーブル形式で配置します。"*
 - *財務部グループの詳細を教えてください。*
 - *財務部グループの所有者は誰ですか?*
 - *このグループにはどのようなロールがありますか?*
@@ -7106,8 +7054,6 @@ Natasha は、Security Copilot を使用して、ユーザー、サインイン 
 ## Microsoft Security Copilot を使用してアプリのリスクを調査する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-investigate-risky-apps
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Security Copilot と Microsoft Entra のスキルを使用して、潜在的な危険なアプリケーションをすばやく調査します。
 
 [Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) は、Microsoft Entra ID Protection による ID リスクの調査や Microsoft Entra 監査ログの詳細の調査など、さまざまなスキルを通じて Microsoft Entra データから分析情報を取得します。 アプリ リスク スキルを使用すると、Microsoft Entra でアプリケーションまたはワークロード ID を管理する ID 管理者やセキュリティ アナリストは、自然言語プロンプトを使用してリスクを特定して理解できます。 "*テナントのリスクの高いアプリの詳細を一覧表示*する" などのプロンプトを使用すると、アナリストはアプリケーション ID からリスクをよりよく把握し、Microsoft Entra で他のアプリケーションの詳細を検出できます。 詳細には、付与されたアクセス許可 (特に高い特権のアクセス許可)、テナント内の未使用のアプリ、テナントの外部からのアプリが含まれます。
@@ -7244,8 +7190,6 @@ Jason は、Security Copilot を使用して、Microsoft Entra テナント内�
 ## Microsoft Security Copilot を使用してライフサイクル ワークフローを管理する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-lifecycle-workflows
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra 管理センターで Microsoft Security Copilot を使用して、Joiner、Mover、Leaver の各シナリオのライフサイクル ワークフローを作成します。 ワークフローをオンデマンドで実行し、ワークフローの分析情報を使用して実行を監視し、必要に応じてトラブルシューティングを行います。
 
 Microsoft Entra ID Governance は、[Microsoft Security Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) の機能を適用して、JML シナリオ全体でユーザーのライフサイクルを管理するようにカスタム ワークフローを構成する際の ID 管理者の時間と労力を節約します。 また、自然言語を使用してワークフローをより効率的にカスタマイズし、カスタム タスクを含むワークフロー情報を構成したり、ワークフローを実行したり、ワークフローの分析情報を取得したりするのにも役立ちます。
@@ -7351,8 +7295,6 @@ Security Copilot を使用して、ワークフローのバージョンを比較
 ## Microsoft Security Copilot を使用した監視について
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-monitoring-operations
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra 管理センターの Microsoft Security Copilot を使用して、サインイン アクティビティ、監査ログ、プロビジョニング ログ、正常性アラート、サービス レベル アグリーメントを監視します。
 
 Microsoft Security Copilot は、管理者がサインイン アクティビティをすばやく分析し、監査ログを調査し、システムの正常性を監視し、自然言語クエリを使用してサービスのパフォーマンスを追跡できるようにすることで、Microsoft Entra での運用監視を効率化します。 この機能は、運用上の認識を維持し、組織に影響を与える前に問題をすばやく特定して対応するのに役立ちます。
@@ -7578,8 +7520,6 @@ SLA のパフォーマンスを監視し、注意が必要になる可能性が�
 ## Copilot を使用して危険なユーザーを調査する
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-risky-user-summarization
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra の Copilot を使用して、ユーザーのリスク レベルを要約し、インシデントに関連する分析情報を受け取ることで、ID の脅威に迅速に対応します。
 
 Microsoft Entra ID Protection は [、Microsoft Entra の Copilot](https://learn.microsoft.com/ja-jp/security-copilot/microsoft-security-copilot) の機能を適用して、ユーザーのリスク レベルを要約し、目の前のインシデントに関連する分析情報を提供し、迅速な軽減のための推奨事項を提供します。 ID リスク調査は、組織を守るために不可欠なステップです。 Microsoft Entra の Copilot は、IT 管理者とセキュリティ オペレーション センター (SOC) アナリストに、ID リスクと ID ベースのインシデントを調査および修復するための適切なコンテキストを提供することで、解決までの時間を短縮するのに役立ちます。 危険なユーザー要約は、管理者とレスポンダーの調査を支援するため、コンテキストに沿って最も重要な情報にすばやくアクセスできるようにします。
@@ -7674,8 +7614,6 @@ Microsoft Security Copilot を使用すると、ユーザーに関する過去�
 ## Microsoft Security Copilot を使用したセキュリティとアクセス制御
 
 - Source: https://learn.microsoft.com/ja-jp/entra/security-copilot/entra-security-access-control
-- Service: entra
-- Article date: 2025-09-23
 - Summary: Microsoft Entra 管理センターの Microsoft Security Copilot を使用して、ロール、認証方法、条件付きアクセス ポリシーを管理し、アプリケーションのリスクを評価します。
 
 Microsoft Security Copilot は、管理者が自然言語クエリを使用して Microsoft Entra で包括的なセキュリティ制御を実装および管理できるようにします。 この機能は、リソースへのアクセスの制御、認証方法の構成、特権ロールの管理、および組織のセキュリティ体制を強化するためのアプリケーション リスクの評価に役立ちます。
@@ -7753,7 +7691,7 @@ Microsoft Security Copilot は、管理者が自然言語クエリを使用し�
 
 その後、個々のユーザー認証の構成と登録の状態を確認して、セキュリティ ポリシーに準拠していることを確認し、認証のセットアップに関するサポートが必要なユーザーを特定できます。 必要な情報を取得するには、次のプロンプトを使用します。
 
-- * karita@woodgrovebank.comはどのような認証方法を登録していますか?*
+- *karita@woodgrovebank.comはどのような認証方法を登録していますか?*
 - *ユーザー karita@woodgrovebank.com ユーザーごとの MFA は有効になっていますか?*
 - *FIDO2 セキュリティ キーメソッドが登録されているユーザーの数*
 

@@ -9,8 +9,6 @@ Pages in this file: 41
 ## Microsoft Entra ID のカスタム セキュリティ属性とは - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-overview
-- Service: entra / fundamentals
-- Article date: 2024-10-28
 - Summary: Microsoft Entra ID のカスタム セキュリティ属性について説明します。
 
 Microsoft Entra ID のカスタム セキュリティ属性は、ビジネス固有の属性 (キーと値のペア) であり、Microsoft Entra オブジェクトに対して定義して割り当てることができます。 これらの属性を使用して、情報の保存、オブジェクトの分類、特定の Azure リソースに対するきめ細かいアクセス制御を行うことができます。 カスタム セキュリティ属性は、[Azure 属性ベースのアクセス制御 (ABAC)](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/conditions-overview) と共に使用できます。
@@ -195,8 +193,6 @@ Microsoft Graph API を使用して、カスタム セキュリティ属性を�
 ## Microsoft Entra ID のカスタム セキュリティ属性のトラブルシューティング - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-troubleshoot
-- Service: entra / fundamentals
-- Article date: 2024-11-27
 - Summary: Microsoft Entra ID でのカスタム セキュリティ属性のトラブルシューティング方法について説明します。
 
 ### 現象 - [Add attribute set](https://learn.microsoft.com/ja-jp/entra/fundamentals/属性セットの追加) が無効になっている
@@ -366,8 +362,6 @@ Unsupported or invalid query filter clause specified for property '<AttributeSet
 ## データ運用面の考慮事項 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-operational-considerations
-- Service: entra / fundamentals
-- Article date: 2023-01-31
 - Summary: ここでは、その方法について説明します。
 
 この記事では、構成に関するデータ運用面の考慮事項について説明します。 使用状況データやオペレーターのセキュリティなど、Microsoft Entra ID に関連して、ログ ファイルやその他の機能がどのように機能するかについての情報があります。 Microsoft Entra チームによるデプロイと変更の定義方法に関するガイダンスに加えて、物理的なセキュリティに関する考慮事項について学習します。
@@ -413,8 +407,6 @@ Microsoft Entra サービスを構成するサーバーへの物理的なアク�
 ## データ保護に関する考慮事項 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-protection-considerations
-- Service: entra / fundamentals
-- Article date: 2023-01-31
 - Summary: サービスが RBAC 承認レイヤー経由で Microsoft Entra オブジェクト データを格納および取得する方法について説明します。
 
 次の図は、サービスがロールベースのアクセス制御 (RBAC) 承認レイヤー経由で Microsoft Entra オブジェクト データを格納および取得する方法を示しています。 このレイヤーは内部ディレクトリ データ アクセス層を呼び出して、ユーザーのデータ要求が許可されていることを確認します。
@@ -493,8 +485,6 @@ Microsoft Entra サービスを構成するサーバーへの物理的なアク�
 ## Microsoft Entra ID とデータ所在地 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-residency
-- Service: entra / fundamentals
-- Article date: 2025-11-06
 - Summary: 所在地データを使用してアクセスを管理し、モビリティ シナリオを実現し、組織をセキュリティで保護します。
 
 Microsoft Entra ID は、クラウド内の ID およびアクセス データを保存および管理する、サービスとしての ID (IDaaS) ソリューションです。 データを使用して、クラウド サービスへのアクセスを有効化および管理し、モビリティ シナリオを実現し、組織をセキュリティで保護できます。 [テナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-glossary#tenant)と呼ばれる Microsoft Entra ID サービスのインスタンスは、顧客がプロビジョニングして所有するディレクトリ オブジェクト データの分離されたセットです。
@@ -613,8 +603,6 @@ Microsoft Cloud オファリングでのデータ所在地の詳細について�
 ## オーストラリアおよびニュージーランドのお客様向けの ID データ ストレージ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-storage-australia
-- Service: entra / fundamentals
-- Article date: 2025-03-05
 - Summary: Microsoft Entra ID がオーストラリアとニュージーランドのお客様の ID 関連データを格納する場所について説明します。
 
 ### 概要
@@ -643,8 +631,6 @@ Microsoft Entra ID と統合されるサービスとアプリケーションは�
 ## オーストラリアとニュージーランドの顧客データの保存 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-storage-australia-newzealand
-- Service: entra / fundamentals
-- Article date: 2025-03-05
 - Summary: Microsoft Entra ID によってオーストラリアとニュージーランド国内の顧客関連データがどこに保存されるかについて説明します。
 
 ### 概要
@@ -672,8 +658,6 @@ Microsoft Entra ID と統合される Microsoft の製品、サービス、お�
 ## Microsoft Entra ID でのヨーロッパのお客様向けの顧客データの保存と処理 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-storage-eu
-- Service: entra / fundamentals
-- Article date: 2026-04-27
 - Summary: Microsoft Entra ID がヨーロッパのお客様の ID 関連データを格納する場所について説明します。
 
 Microsoft Entra ID は、テナントの作成方法とプロビジョニング方法に基づいて、顧客データを地理的な場所に格納します。 次の一覧では、場所の定義方法に関する情報を示します。
@@ -744,8 +728,6 @@ Microsoft Entra ID と統合されるサービスとアプリケーションは�
 ## 日本のお客様向けカスタマー データ ストレージ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/data-storage-japan
-- Service: entra / fundamentals
-- Article date: 2024-01-03
 - Summary: Microsoft Entra ID が日本のお客様の顧客関連データを格納する場所について説明します。
 
 Microsoft Entra ID は、Microsoft Online サービスにサインアップしたときに指定した国/地域に基づいて、顧客データを地理的な場所に格納します。 Microsoft Online サービスには、Microsoft 365 と Azure が含まれます。
@@ -769,8 +751,6 @@ Microsoft Entra ID と統合される Microsoft 製品、サービス、およ�
 ## Microsoft Entra 管理センター - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/entra-admin-center
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: Microsoft Entra 製品を構成および管理するための Microsoft Entra 管理センター インターフェイスの概要。
 
 ### 概要
@@ -904,8 +884,6 @@ Microsoft Entra 確認済み ID ソリューションの構成と管理の詳細
 ## Microsoft Entra、Microsoft Entra ID、および Azure に関するよくある質問 (FAQ) - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/faq
-- Service: entra / fundamentals
-- Article date: 2025-03-05
 - Summary: Microsoft Entra、Microsoft Entra ID、Azure について、パスワード管理、およびアプリケーション アクセスなどに関する一般的な質問とその回答です。
 
 Microsoft Entra ID は、クラウドベースの ID およびアクセス管理ソリューションです。 これは、クラウドで動作し、Microsoft 365、Dynamics 365、Microsoft Azure などのさまざまな Microsoft サービスに認証および認可サービスを提供するディレクトリと ID 管理サービスです。
@@ -1097,8 +1075,6 @@ Microsoft Entra ID を使用すると、多くの一般的なクラウド SaaS �
 ## Microsoft Entra ID にアプリを統合する 5 つのステップ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/five-steps-to-full-application-integration
-- Service: entra / fundamentals
-- Article date: 2023-03-01
 - Summary: アプリ、検出、統合方法を追加して、アプリケーションを Microsoft Entra ID と統合する方法について学習します。
 
 クラウドベースの ID およびアクセス管理 (IAM) サービスである Microsoft Entra ID とアプリケーションとの統合について説明します。 組織は Microsoft Entra ID を使用して、顧客、パートナー、従業員がセキュリティが確保された認証と認可によって、アプリケーションにアクセスできるように します。
@@ -1264,8 +1240,6 @@ Microsoft Entra ID が IdP になると、AD FS を使用停止できる場合�
 ## 現場ワーカーの管理 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/frontline-worker-management
-- Service: entra / fundamentals
-- Article date: 2025-03-19
 - Summary: マイ スタッフ ポータルを通じて提供される現場ワーカー管理機能について説明します。
 
 現場ワーカーは、世界の労働人口の 80% 以上を占めています。 しかし、規模の大きさ、労働力の入れ替えの速さ、プロセスの断片化が原因で、多くの場合、要求の厳しい現場ワーカーの仕事をわずかでも簡単にするためのツールが不足しています。 現場ワーカーの管理により、現場の従業員にデジタル変革がもたらされます。 従業員には、マネージャー、現場担当者、運用、IT が含まれる場合があります。
@@ -1324,8 +1298,6 @@ QR コード認証方法は、従来の方法と比較して、現場担当者�
 ## Premium エディションにサインアップする - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium
-- Service: entra / fundamentals
-- Article date: 2025-03-05
 - Summary: Microsoft Entra ID P1 または P2 エディションのサインアップ方法について説明します。
 
 ### 概要
@@ -1404,8 +1376,6 @@ Microsoft Enterprise Mobility + Security の詳細については、[Enterprise 
 ## 既存の Azure サブスクリプションをテナントに追加する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-subscriptions-associated-directory
-- Service: entra / fundamentals
-- Article date: 2026-06-19
 - Summary: 既存の Azure サブスクリプションを Microsoft Entra テナントに追加する方法について説明します。
 
 ### 概要
@@ -1486,8 +1456,6 @@ Azure Kubernetes Service (AKS) クラスターを別のサブスクリプショ�
 ## Microsoft Entra のユーザー ロールを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-assign-roles-to-users
-- Service: entra / fundamentals
-- Article date: 2026-06-19
 - Summary: Microsoft Entra IDを使用してユーザー ロールを割り当て、更新する方法について説明します。
 
 リソースを管理する機能は、必要なアクセス許可を提供するロールを割り当てることによって付与されます。 ロールは、個々のユーザーまたはグループに割り当てることができます。 [ゼロ トラストの基本原則](https://learn.microsoft.com/ja-jp/azure/security/fundamentals/zero-trust)に合わせて、ロールを割り当てるときに Just-In-Time ポリシーと Just-Enough-Access ポリシーを使用します。
@@ -1560,8 +1528,6 @@ Privileged Identity Management を使用するには、Microsoft Entra ID P2 ま
 ## Microsoft Entra IDでユーザーを作成、招待、削除する方法 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-create-delete-users
-- Service: entra / fundamentals
-- Article date: 2026-05-08
 - Summary: IT 管理者が新しいユーザーを作成し、外部ゲストを招待し、Microsoft Entra IDで既存のユーザーを削除する手順。
 
 Microsoft Entra ID では、テナントにいくつかの種類のユーザーを作成できます。これにより、組織のユーザーをより柔軟に管理することができます。
@@ -1780,8 +1746,6 @@ Note
 ## 組織のサインイン ページに会社のブランドを追加する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding
-- Service: entra / fundamentals
-- Article date: 2026-08-18
 - Summary: Microsoft Entra サインイン エクスペリエンスに組織のカスタム ブランド化を追加する方法について説明します。
 
 ユーザーが企業イントラネットまたは Web ベースのアプリケーションに対して認証を行うと、Microsoft Entra ID によって ID およびアクセス管理 (IAM) サービスが提供されます。 これらすべてのエクスペリエンスに適用される会社のブランド化を追加して、ユーザーに一貫したサインイン エクスペリエンスを作成できます。
@@ -2011,8 +1975,6 @@ Microsoft、サービスとしてのソフトウェア (SaaS)、および https:
 ## ブランド化テーマを使用してアプリケーションのサインイン エクスペリエンスをカスタマイズする - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps
-- Service: entra / fundamentals
-- Article date: 2026-11-13
 - Summary: ブランド化テーマを作成し、Microsoft Entra IDでアプリケーションのサインイン エクスペリエンスに適用する方法について説明します。
 
 テナント内のアプリケーションに固有の認証エクスペリエンスを作成できます。 各アプリケーションには、背景画像または色、favicon、レイアウト、ヘッダー、フッターを使用してカスタマイズできる独自のテーマを設定できます。 このカスタマイズは、既定のブランド化に対して行われたすべての構成をオーバーライドします。 要素に変更を加えない場合は、既定の要素が表示されます。
@@ -2235,8 +2197,6 @@ Microsoft Entra 外部 ID のモダン認証エクスペリエンス、新しい
 ## Microsoft Entra セルフサービス サポート - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-entra-self-service-support
-- Service: entra / fundamentals
-- Article date: 2026-03-09
 - Summary: Microsoft Entra Self-Service サポートが AI とMicrosoft Graphデータを使用して製品ログを分析し、問題を解決し、IT 管理者ワークフローを強化する方法について説明します。
 
 Microsoft Entra Self-Service サポートは、IT 管理者が ID とアクセスの問題のトラブルシューティングを行い、製品に関する質問に対する回答を得ることを可能にする、AI 主導の会話型サポート エクスペリエンスです。 この機能では、 https://learn.microsoft.com の Microsoft パブリック ドキュメントをナレッジ ベースとして使用します。
@@ -2301,8 +2261,6 @@ Self-Service サポートは間違いを犯したり、不完全な情報を提�
 ## テナント ID を検索する方法 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-find-tenant
-- Service: entra / fundamentals
-- Article date: 2025-01-14
 - Summary: 既存の Azure サブスクリプションの Microsoft Entra テナント ID を検索する方法について説明します。
 
 ### 概要
@@ -2367,8 +2325,6 @@ m365 tenant id get
 ## ヘルプを見つけて、Microsoft Entraのサポートを受ける - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-get-support
-- Service: entra / fundamentals
-- Article date: 2026-03-09
 - Summary: ヘルプを取得する方法、コミュニティ サポートを検索する方法、Microsoft Entraのサポート 要求を開く方法に関する手順。
 
 Microsoft のドキュメントと学習コンテンツは、品質のサポートとトラブルシューティングの情報を提供しますが、Microsoft のコンテンツで説明されていない問題がある場合は、Microsoft Entraのヘルプとサポートを受けるためにいくつかのオプションがあります。
@@ -2514,8 +2470,6 @@ Microsoft Security Copilotは、AI と人間の専門知識を組み合わせて
 ## グループを管理する方法 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-groups
-- Service: entra / fundamentals
-- Article date: 2026-06-17
 - Summary: メンバーシップや設定など、Microsoft Entra グループを作成および更新する方法について説明します。
 
 Microsoft Entra グループは、制限されている可能性があるアプリやサービスなどのリソースに対して、アクセスとアクセス許可を全員同じにする必要があるユーザーを管理するために使われます。 個々のユーザーに特別なアクセス許可を追加するのではなく、グループを作成し、そのグループのすべてのメンバーにその特別なアクセス許可を適用します。
@@ -2691,8 +2645,6 @@ Note
 ## Microsoft Entra ID で「サインインの状態を維持しますか?」のプロンプトを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-stay-signed-in-prompt
-- Service: entra / fundamentals
-- Article date: 2026-04-03
 - Summary: Microsoft Entra ユーザーの "サインインしたままにする" プロンプトのしくみと、Microsoft Entra ID で構成する方法について説明します。
 
 ユーザーが正常にサインインすると、「サインイン状態を維持しますか？」というプロンプトが表示されます。 このプロセスは、**サインインしたままにする (KMSI)** として知られており、以前は [カスタマイズ ブランド設定](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding) プロセスの一部でした。
@@ -2766,8 +2718,6 @@ KMSI 設定は **ユーザー設定**で管理されます。
 ## Microsoft Entra 管理センターでユーザー プロファイル情報を管理する方法 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-user-profile-info
-- Service: entra / fundamentals
-- Article date: 2025-03-25
 - Summary: IT 管理者が Microsoft Entra ID でユーザーのプロファイルと設定を管理する方法について説明します。
 
 ### 概要
@@ -2961,8 +2911,6 @@ Microsoft 365 のアプリケーションでは、次のいずれかの定義に
 ## Azure Active Directory (Azure AD) の名前を変更する方法 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-rename-azure-ad
-- Service: entra / fundamentals
-- Article date: 2025-05-07
 - Summary: Microsoft Entra ID の製品名とアイコンを使用するように、お客様と組織がドキュメントやコンテンツを更新する方法に関するベスト プラクティスとヒントについて説明します。
 
 製品のマルチクラウド、マルチプラットフォーム機能をより適切に伝え、Microsoft Entra 製品ファミリの名前を統合するため、Azure Active Directory (Azure AD) の名前は Microsoft Entra ID に変更されました。
@@ -3322,8 +3270,6 @@ foreach ($file in $filteredFiles) {
 ## ID とアクセスの管理 (IAM): 主要な概念と利点 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/identity-fundamental-concepts
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: リソースを効果的にセキュリティで保護するために、認証、承認、ID プロバイダーなど、ID とアクセス管理 (IAM) の主要な概念について説明します。
 
 この記事では、リソースを効果的にセキュリティで保護するために役立つ ID とアクセス管理 (IAM) の基本的な概念について説明します。
@@ -3434,8 +3380,6 @@ ID プロバイダーは、ID 情報を作成、管理します。 認証、承�
 ## アクセスできないテナントのトラブルシューティング - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/inaccessible-tenant
-- Service: entra / fundamentals
-- Article date: 2025-01-15
 - Summary: テナントのブロックを解除する方法に関する手順。
 
 ### 概要
@@ -3477,8 +3421,6 @@ ID プロバイダーは、ID 情報を作成、管理します。 認証、承�
 ## Microsoft Entra ライセンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing
-- Service: entra / fundamentals
-- Article date: 2026-10-07
 - Summary: この記事では、Microsoft Entra機能のライセンス要件について説明します。
 
 ### 概要
@@ -3512,7 +3454,7 @@ Entra ID P1 は、中小企業向けのMicrosoft 365 Business Premiumにも含�
 - Microsoft 365 E5、E7
 - Microsoft Defender スイート (以前のMicrosoft 365 E5 Security)
 - Microsoft Defender スイート FLW
-- Microsoft Defender + Purview スイート FLW
+- Microsoft Defender + FLW Purview スイート
 - Enterprise Mobility + Security E5
 
 Entra ID P2 は、Microsoft 365 Business Premium、Microsoft Defender、Purview Suites for Microsoft 365 Business Premium のMicrosoft Defender スイートにも含まれています中小企業向け。 詳細については、[中小企業向けのMicrosoft 365の価格に関するページを](https://www.microsoft.com/security/pricing/small-medium-business/security-add-on-plans)参照してください。
@@ -3602,7 +3544,7 @@ Microsoft Entra エージェント IDは、エージェント ID とエージェ
 
 [Microsoft Agent 365](https://learn.microsoft.com/ja-jp/microsoft-agent-365/overview) を使用すると、エージェントはMicrosoft 365サービスとエンタープライズ ワークフロー全体で動作できます。これには、ユーザーごとに **Microsoft Agent 365** ライセンスが必要です。 価格の詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)を参照してください。
 
-Microsoft Entraセキュリティ機能をエージェントに拡張するには、Microsoft Agent 365 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
+Microsoftセキュリティ機能をエージェントに拡張するには、Microsoft 365 E7 が必要です。 エージェント 365 は Microsoft 365 E7 に含まれており、Microsoft E5/A5/Business Premium (または Microsoft Defender スイート + Microsoft Purview スイート) のアドオンとして使用できます。 詳細については、 [最新の Agent 365 製品条項を参照してください](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1)。
 
 ### Microsoft Entra ID ガバナンス
 
@@ -3725,7 +3667,7 @@ Microsoft Entra P1 は、Microsoft 365 E3とMicrosoft 365 Business Premiumにも
 
 | 機能 | Free | Microsoft Entra P1 | Microsoft Entra P2 | Microsoft Entra ID ガバナンス |
 | --- | --- | --- | --- | --- |
-| シングルテナント構成監視とドリフトレポート |  | ✅ 1 テナントあたり 1 日最大 30 件の監視項目と 800 個の構成リソース | ✅ テナントあたり、1 日につき最大 30 のモニターと 800 の構成リソース | ✅ 基本容量に加えて、ライセンスごとに 1 日あたり 10 個の追加の構成リソース |
+| シングルテナント構成監視とドリフトレポート |  | ✅ 1 テナントあたり 1 日最大 30 件の監視項目と 800 個の構成リソース | ✅ 1 テナントあたり 1 日最大 30 件の監視項目と 800 個の構成リソース | ✅ 基本容量に加えて、ライセンスごとに 1 日あたり 10 個の追加の構成リソース |
 | シングルテナント用設定スナップショット |  | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ テナントあたり 1 か月あたり最大 20,000 個のリソースと 12 個のアクティブなスナップショット ジョブ | ✅ 基本容量に加えて、ライセンスごとに 1 か月あたり 35 個の追加の構成リソース |
 
 #### 関連テナント
@@ -3908,8 +3850,6 @@ Microsoft Entra IDでの組み込みロールの使用は無料です。 カス�
 ## Microsoft Entra ID プレビュー プログラムに関する情報 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing-preview-info
-- Service: entra / fundamentals
-- Article date: 2024-12-16
 - Summary: この記事では、Microsoft Entra ID プレビュー プログラムに参加するときに有効な用語について説明します。
 
 Microsoft Entra ID には、カスタマー フィードバックを得る目的で Microsoft が提供するプレビュー、ベータ版、リリース前のその他の機能、サービス、ソフトウェア、リージョンが含まれることがあります ("プレビュー")。 プレビューは、プレビューに適用される条件の下で利用可能になります。プレビューは、[オンライン サービス](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all)の Microsoft 製品の全体的な使用条件に概要があります。
@@ -3935,8 +3875,6 @@ Microsoft は、(将来実装される) 可能性のある新機能を評価し�
 ## Azure Active Directory の新しい名称 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/new-name
-- Service: entra / fundamentals
-- Article date: 2025-05-07
 - Summary: Microsoft Entra 製品ファミリの統合と、Azure Active Directory (Azure AD) から Microsoft Entra ID への名称変更について説明します。
 
 Microsoft は、Azure Active Directory (Azure AD) を Microsoft Entra ID に名称変更します。その目的は、この製品が備えるマルチクラウドでマルチプラットフォームの機能性を伝えること、Windows Server Active Directory と混同されにくくすること、[Microsoft Entra](https://learn.microsoft.com/ja-jp/entra) 製品ファミリを統一することにあります。
@@ -4221,8 +4159,6 @@ Microsoft Entra への帰属を機能で示す必要はありません。 話の
 ## 組織のプライバシー情報を追加する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/properties-area
-- Service: entra / fundamentals
-- Article date: 2025-04-30
 - Summary: 組織のプライバシー情報、プライバシー連絡先、技術連絡先をディレクトリに追加します。
 
 ### 概要
@@ -4266,8 +4202,6 @@ Microsoft Entra への帰属を機能で示す必要はありません。 話の
 ## 承認されていないテナントを検疫する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/quarantine-unsanctioned-tenants
-- Service: entra / fundamentals
-- Article date: 2025-04-14
 - Summary: Microsoft Entra 機能を使用して、承認されていないテナントを分離します。 未承認のテナントを検疫し、セキュリティを強化する手順に従います。
 
 ### 概要
@@ -4364,8 +4298,6 @@ GET https://graph.microsoft.com/v1.0/servicePrincipals?$count=true&$filter=appOw
 ## 会社のブランドをカスタマイズするための CSS リファレンス ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/reference-company-branding-css-template
-- Service: entra / fundamentals
-- Article date: 2026-08-18
 - Summary: Microsoft Entra サインイン ページの会社のブランドをカスタマイズするための CSS テンプレート セレクターのリファレンス ガイド。
 
 ユーザー サインイン プロセス用に会社のブランドを構成すると、Id およびアクセス管理サービスとして Microsoft Entra ID を使用するアプリケーションでシームレスなエクスペリエンスが提供されます。 会社のブランド化 [プロセスをカスタマイズする](https://download.microsoft.com/download/7/2/7/727f287a-125d-4368-a673-a785907ac5ab/custom-styles-template-013023.css) の一環として、[CSS テンプレート](https://learn.microsoft.com/ja-jp/entra/fundamentals/reference-company-branding-css-template) を使用している場合は、この CSS リファレンス ガイドを使用します。
@@ -4557,8 +4489,6 @@ Microsoftは、影響を受けるお客様に事前に直接通知します。
 ## Microsoft Entra ID のセキュリティの既定値を構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/security-defaults
-- Service: entra / fundamentals
-- Article date: 2025-07-21
 - Summary: Microsoft Entra ID セキュリティの既定値を有効にして、構成済みの MFA 要件とレガシ認証保護を使用して組織のセキュリティ体制を強化します。
 
 セキュリティの既定値群を使用すると、今日の環境で一般的なパスワード スプレー、リプレイ、フィッシングなどの ID 関連の攻撃から組織を簡単に保護できます。
@@ -4794,8 +4724,6 @@ Microsoft は、組織が[全体管理者](https://learn.microsoft.com/ja-jp/ent
 ## Microsoft Entra Suite を無料で試す - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/try-microsoft-entra-suite
-- Service: entra / fundamentals
-- Article date: 2025-04-02
 - Summary: Microsoft Entra Suite の試用版を最大限に活用してください。 主要な生産性とセキュリティ機能のいくつかを試してみてください。
 
 ### 概要
@@ -4957,8 +4885,6 @@ Microsoft Entra Suite の試用期間中は、より優れた一緒のセキュ�
 ## 既定のユーザー アクセス許可 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/users-default-permissions
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: Microsoft Entra ID で使用できる既定のユーザー アクセス許可を比較し、アクセスを制限する方法について説明します。
 
 ### 概要
@@ -4971,7 +4897,7 @@ Microsoft Entra ID では、すべてのユーザーに既定のアクセス許�
 
 既定のアクセス許可のセットは、ユーザーがテナントのネイティブ メンバー (メンバー ユーザー) かどうか、それとも企業間 (B2B) コラボレーション ゲスト (ゲスト ユーザー) としての別のディレクトリからのユーザーかどうかによって異なります。 ゲスト ユーザーの追加の詳細については、「 [Microsoft Entra B2B コラボレーションとは」](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)を参照してください。 既定のアクセス許可の権限を次に示します。
 
-- *メンバー ユーザー* は、アプリケーションの登録、自分のプロフィール写真と携帯電話番号の管理、自分のパスワードの変更、B2B ゲストの招待を行うことができます。 また、すべてのディレクトリ情報を読むこともできます (いくつか例外があります)。
+- *メンバー ユーザー* は、アプリケーションの登録、エージェントブループリントの作成、自分のプロファイル写真と携帯電話番号の管理、自分のパスワードの変更、B2B ゲストの招待を行うことができます。 また、すべてのディレクトリ情報を読むこともできます (いくつか例外があります)。
 - *ゲスト ユーザー* には、ディレクトリのアクセス許可が制限されています。 自分のプロファイルの管理や自分のパスワードの変更、他のユーザー、グループ、アプリに関する情報の取得を行うことができる。 ただし、すべてのディレクトリ情報は読み取れません。
 
     たとえば、ゲスト ユーザーは、ユーザー、グループ、およびその他のディレクトリ オブジェクトすべてが含まれる一覧を列挙できません。 ゲストを管理者ロールに追加することができ、追加すると、読み取りと書き込みのすべてのアクセス許可が付与されます。 ゲスト招待設定で許可されている場合、ゲストは他 [のゲストを招待](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure#to-configure-guest-invite-settings) することもできます。
@@ -4982,12 +4908,12 @@ Intune では独自の RBAC システムを使用してデバイス管理機能�
 
 ### メンバーとゲストの既定のアクセス許可を比較する
 
-| **Area** | **メンバー ユーザーのアクセス許可** | **既定のゲスト ユーザーのアクセス許可** | **制限されたゲスト ユーザーのアクセス許可** |
+| **領域** | **メンバー ユーザーの権限** | **既定のゲスト ユーザーのアクセス許可** | **制限付きゲスト ユーザー権限** |
 | --- | --- | --- | --- |
 | ユーザーと連絡先 | - すべてのユーザーと連絡先の一覧を列挙する<br>- ユーザーと連絡先のすべてのパブリック プロパティを読み取る<br>- ゲストを招待する<br>- 自分のパスワードを変更する<br>- 自分の携帯電話番号を管理する<br>- 独自の写真を管理する<br>- 自分の更新トークンを無効にする | - 独自のプロパティを読み取る<br>- 他のユーザーと連絡先の表示名、メール アドレス、サインイン名、写真、ユーザー プリンシパル名、ユーザーの種類の各プロパティを読み取る<br>- ゲスト招待設定で許可されている場合は、他のゲストを招待する<br>- 自分のパスワードを変更する<br>- 別のユーザーをオブジェクト ID で検索する (許可されている場合)<br>- 他のユーザーの上司と直属の部下の情報を読み取る | - 独自のプロパティを読み取る<br>- ゲスト招待設定で許可されている場合は、他のゲストを招待する<br>- 自分のパスワードを変更する<br>- 自分の携帯電話番号を管理する |
 | Groups | - セキュリティ グループを作成する<br>- Microsoft 365 グループを作成する<br>- すべてのグループの一覧を列挙する<br>- グループのすべてのプロパティを読み取る<br>- 非表示でないグループのメンバーシップを読み取る<br>- 参加しているグループで非表示にされている Microsoft 365 グループのメンバーシップを読み取る<br>- ユーザーが所有するグループのプロパティ、所有権、メンバーシップを管理する<br>- 所有するグループにゲストを追加する<br>- グループ メンバーシップの設定を管理する<br>- 所有するグループを削除する<br>- 所有する Microsoft 365 グループを復元する | - アクティブおよび対象となるメンバーシップと所有権（グループに参加していない場合も含む）を含む、非表示でないグループのプロパティを読み取る<br>- 参加しているグループで非表示にされている Microsoft 365 グループのメンバーシップを読み取る<br>- 表示名またはオブジェクト ID でグループを検索する (許可されている場合) | - 参加しているグループのオブジェクト ID を読み取る<br>- 一部の Microsoft 365 アプリで参加しているグループのメンバーシップと所有権を読み取る (許可されている場合) |
 | Applications | - 新しいアプリケーションを登録 (作成) する<br>- すべてのアプリケーションの一覧を列挙する<br>- 登録済みアプリケーションとエンタープライズ アプリケーションのプロパティを読み取る<br>- 所有するアプリケーションのプロパティ、割り当て、資格情報を管理する<br>- ユーザーのアプリケーション パスワードを作成または削除する<br>- 所有するアプリケーションを削除する<br>- 所有するアプリケーションを復元する<br>- アプリケーションに付与されるアクセス許可を一覧表示する | - 登録済みアプリケーションとエンタープライズ アプリケーションのプロパティを読み取る<br>- アプリケーションに付与されるアクセス許可を一覧表示する | - 登録済みアプリケーションとエンタープライズ アプリケーションのプロパティを読み取る<br>- アプリケーションに付与されるアクセス許可を一覧表示する |
-| エージェント | - すべてのブループリント、ブループリント プリンシパル、およびエージェント ID の一覧を列挙する<br>- ブループリント、ブループリント プリンシパル、およびエージェント ID のプロパティの読み取り<br>- 所有しているブループリント、ブループリント プリンシパル、およびエージェント ID のプロパティ、割り当て、資格情報を管理する<br>- 所有するブループリント、ブループリントプリンシパル、およびエージェント識別子を削除する<br>- ブループリント、ブループリント プリンシパル、およびエージェント ID のスポンサーがスポンサーとしてリストされている場合は、そのスポンサーを削除して更新します<br>- ブループリント プリンシパルとエージェント ID に付与されるアクセス許可を一覧表示する<br>- ブループリントの所有者である場合、ブループリント プリンシパルおよびエージェント ID を作成する<br>- ブループリント プリンシパルの所有者である場合、エージェント ID を作成する | なし | なし |
+| エージェント | - エージェント ブループリントを作成する（**ユーザーはエージェント ブループリントを作成できる** 設定で許可されている場合）<br>- すべてのブループリント、ブループリント プリンシパル、およびエージェント ID の一覧を列挙する<br>- ブループリント、ブループリント プリンシパル、およびエージェント ID のプロパティの読み取り<br>- 所有しているブループリント、ブループリント プリンシパル、およびエージェント ID のプロパティ、割り当て、資格情報を管理する<br>- 所有するブループリント、ブループリントプリンシパル、およびエージェント識別子を削除する<br>- ブループリント、ブループリント プリンシパル、およびエージェント ID のスポンサーがスポンサーとしてリストされている場合は、そのスポンサーを削除して更新します<br>- ブループリント プリンシパルとエージェント ID に付与されるアクセス許可を一覧表示する<br>- ブループリントの所有者である場合、ブループリント プリンシパルおよびエージェント ID を作成する<br>- ブループリント プリンシパルの所有者である場合、エージェント ID を作成する | なし | なし |
 | Devices | - すべてのデバイスの一覧を列挙する<br>- デバイスのすべてのプロパティを読み取る<br>- 所有するデバイスのすべてのプロパティを管理する | アクセス許可なし | アクセス許可なし |
 | Organization | - 会社のすべての情報を読み取る<br>- すべてのドメインを読み取る<br>- 証明書ベースの認証の構成を読み取る<br>- すべてのパートナー契約を読み取る<br>- マルチテナント組織の基本的な詳細とアクティブなテナントを読み取る<br>- 呼び出し元アプリに Directory.Read.All または Directory.ReadWrite.All の委任されたアクセス許可が付与されている場合は、テナント全体のディレクトリ設定 (Microsoft Graph の directorySetting オブジェクトと groupSetting オブジェクト) を読み取ります | - 会社の表示名を読み取る<br>- すべてのドメインを読み取る<br>- 証明書ベースの認証の構成を読み取る | - 会社の表示名を読み取る<br>- すべてのドメインを読み取る |
 | ロールとスコープ | - すべての管理者ロールとメンバーシップを読み取る<br>- 管理単位のすべてのプロパティとメンバーシップを読み取る | アクセス許可なし | アクセス許可なし |
@@ -5011,13 +4937,14 @@ Caution
 
 | Permission | 設定の説明 |
 | --- | --- |
-| **アプリケーションを登録する** | このオプションを **[いいえ** ] に設定すると、ユーザーはアプリケーションの登録を作成できなくなります。 その場合、特定のユーザーをアプリケーション開発者ロールに追加することで、そのユーザーにこの権限を付与できます。 |
-| **ユーザーが職場または学校アカウントを LinkedIn に接続できるようにする** | このオプションを **[いいえ** ] に設定すると、ユーザーは職場または学校アカウントを LinkedIn アカウントに接続できなくなります。 詳細については、 [LinkedIn アカウント接続のデータ共有と同意](https://learn.microsoft.com/ja-jp/entra/identity/users/linkedin-user-consent)に関するページを参照してください。 |
+| **アプリケーションの登録** | このオプションを **[いいえ** ] に設定すると、ユーザーはアプリケーションの登録を作成できなくなります。 その場合、特定のユーザーをアプリケーション開発者ロールに追加することで、そのユーザーにこの権限を付与できます。 |
+| **エージェントブループリントを作成する** | このオプションを **いいえ** に設定すると、ユーザーはエージェント ID のブループリントを作成できなくなります。 [エージェント ID 開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-developer)ロールが割り当てられている管理者とユーザーは、ブループリントを作成できます。 この設定は**Register applications**とは独立しているため、両方を確認してください。 既存のブループリントや、ユーザーが既に所有しているブループリントからのエージェント ID の作成には影響しません。 詳細については、「[アプリケーションとエージェントを作成できるユーザーを制限する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/delegate-app-roles#to-disable-the-default-ability-to-create-new-agents-agent-identity-blueprints)」を参照してください。 |
+| **ユーザーが職場または学校アカウントをLinkedInに接続できるようにする** | このオプションを **[いいえ** ] に設定すると、ユーザーは職場または学校アカウントを LinkedIn アカウントに接続できなくなります。 詳細については、 [LinkedIn アカウント接続のデータ共有と同意](https://learn.microsoft.com/ja-jp/entra/identity/users/linkedin-user-consent)に関するページを参照してください。 |
 | **セキュリティ グループを作成する** | このオプションを **[いいえ]** に設定すると、ユーザーはセキュリティ グループを作成できなくなります。 少なくともユーザー管理者ロールが割り当てられているユーザーは、引き続きセキュリティ グループを作成できます。 方法については、 [グループ設定を構成するための Microsoft Entra コマンドレットを](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-settings-cmdlets)参照してください。 |
 | **Microsoft 365 グループを作成する** | このオプションを **[いいえ** ] に設定すると、ユーザーは Microsoft 365 グループを作成できなくなります。 このオプションを **[一部** ] に設定すると、一連のユーザーが Microsoft 365 グループを作成できます。 少なくとも [ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator) ロールが割り当てられているすべてのユーザーは、引き続き Microsoft 365 グループを作成できます。 方法については、 [グループ設定を構成するための Microsoft Entra コマンドレットを](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-settings-cmdlets)参照してください。 |
-| **Microsoft Entra 管理ポータルへのアクセスを制限する** | **このスイッチは何をしますか?**このオプションを **[いいえ** ] に設定すると、管理者以外のユーザーは Microsoft Entra 管理センターにサインインできます。 このオプションを **[はい** ] に設定すると、カジュアルな閲覧に摩擦のレイヤーが追加されます。 この設定では、管理者以外が Microsoft Entra 管理センターと Azure portal で頻繁にアクセスする一連のページ (ホーム、テナントの概要、ユーザーリストなど) を読み込むのを制限します。 グループを所有する管理者以外は、Microsoft Entra 管理センターまたは Azure portal を使用してこれらのリソースを管理することはできません。 ユーザーが直接 (ディープ) リンクを持っている場合、管理センターのほとんどのページに到達できます。 <br>**行われないことは何ですか?** PowerShell、Microsoft Graph API、または Visual Studio などの他のツールを使用して、Microsoft Entra データへのプログラムによるアクセスを **ブロックすることはありません** 。 カスタム ロールを含む管理ロールを持つユーザー **には適用されません** 。管理センターへのすべてのアクセスを **妨げるわけではありません** 。 多くの領域は、引き続き代替パスを介して到達可能です。 <br><br>**このスイッチを使用する必要がある場合**この設定は、管理者以外のユーザーが Microsoft Entra 管理センターを何気なく開くのを妨げる摩擦のレイヤーを追加する場合に使用します。 これは、不要な探索を減らすのに役立ちますが、ユーザーが他の方法でリソースにアクセスしたり管理したりすることを妨げません。 <br><br>**このスイッチを使用すべきでないのはいつですか?**セキュリティ コントロールとしてこの設定に依存しないでください。 より強力に適用するには、Windows Azure サービス管理 API [Windows Azure サービス管理](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#windows-azure-service-management-api) API を対象とする条件付きアクセス ポリシーを使用して、Azure 管理エンドポイントへの管理者以外のアクセスをブロックします。<br><br>**特定の管理者以外のユーザーにのみ Microsoft Entra 管理ポータルを使用する権限を付与するにはどうすればよいですか?** スイッチを **[はい**] に設定し、それらのユーザーに **、グローバル閲覧者** などのロールや、適切なアクセス許可を付与する別のロールを割り当てます。 <br><br>**アクセスをより効果的に制限したいですか?**条件付きアクセスを使用して、Windows Azure サービス管理 API をターゲットにします。 これにより、Microsoft Entra 管理センターを含むすべての Azure ベースの管理エクスペリエンスへのアクセスをより広範に制御できます。 |
+| **Microsoft Entra管理ポータルへのアクセスを制限する** | **このスイッチは何をしますか?**このオプションを **[いいえ** ] に設定すると、管理者以外のユーザーは Microsoft Entra 管理センターにサインインできます。 このオプションを **[はい** ] に設定すると、カジュアルな閲覧に摩擦のレイヤーが追加されます。 この設定では、管理者以外が Microsoft Entra 管理センターと Azure portal で頻繁にアクセスする一連のページ (ホーム、テナントの概要、ユーザーリストなど) を読み込むのを制限します。 グループを所有する管理者以外は、Microsoft Entra 管理センターまたは Azure portal を使用してこれらのリソースを管理することはできません。 ユーザーが直接 (ディープ) リンクを持っている場合、管理センターのほとんどのページに到達できます。 <br>**何ができないのですか？** PowerShell、Microsoft Graph API、または Visual Studio などの他のツールを使用して、Microsoft Entra データへのプログラムによるアクセスを **ブロックすることはありません** 。 カスタム ロールを含む管理ロールを持つユーザー **には適用されません** 。管理センターへのすべてのアクセスを **妨げるわけではありません** 。 多くの領域は、引き続き代替パスを介して到達可能です。 <br><br>**このスイッチはいつ使用すべきですか？**この設定は、管理者以外のユーザーが Microsoft Entra 管理センターを何気なく開くのを妨げる摩擦のレイヤーを追加する場合に使用します。 これは、不要な探索を減らすのに役立ちますが、ユーザーが他の方法でリソースにアクセスしたり管理したりすることを妨げません。 <br><br>**このスイッチを使用すべきでないのはいつですか?**セキュリティ コントロールとしてこの設定に依存しないでください。 より強力に適用するには、Windows Azure サービス管理 API [Windows Azure サービス管理](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#windows-azure-service-management-api) API を対象とする条件付きアクセス ポリシーを使用して、Azure 管理エンドポイントへの管理者以外のアクセスをブロックします。<br><br>**管理者以外の特定のユーザーにのみ、Microsoft Entra管理ポータルを使用する権限を付与するにはどうすればよいですか?** スイッチを **[はい**] に設定し、それらのユーザーに **、グローバル閲覧者** などのロールや、適切なアクセス許可を付与する別のロールを割り当てます。 <br><br>**アクセスをより効果的に制限したいですか?**条件付きアクセスを使用して、Windows Azure サービス管理 API をターゲットにします。 これにより、Microsoft Entra 管理センターを含むすべての Azure ベースの管理エクスペリエンスへのアクセスをより広範に制御できます。 |
 | **管理者以外のユーザーによるテナントの作成を制限する** | ユーザーは、Microsoft Entra ID および Microsoft Entra 管理ポータルの [テナントの管理] でテナントを作成できます。 テナントの作成は、監査ログに DirectoryManagement カテゴリおよび Create Company アクティビティとして記録されます。 既定では、Microsoft Entra テナントを作成するユーザーには、 [グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロールが自動的に割り当てられます。 新しく作成されたテナントは設定や構成を継承しません。 <br>**このスイッチは何をしますか?** このオプションを **[はい** ] に設定すると、Microsoft Entra テナントの作成は、少なくとも [テナント作成者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#tenant-creator) ロールが割り当てられているすべてのユーザーに制限されます。 このオプションを **[いいえ** ] に設定すると、管理者以外のユーザーは Microsoft Entra テナントを作成できます。 テナントの作成は引き続き監査ログに記録されます。 <br><br>**管理者以外の特定のユーザーにのみ新しいテナントを作成する権限を付与するにはどうすればよいですか?** このオプションを [はい] に設定し、 [テナント作成者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#tenant-creator) ロールを割り当てます。 |
-| **所有デバイスの BitLocker キーの回復をユーザーに制限する** | この設定は、Microsoft Entra 管理センターの [デバイスの設定] にあります。 このオプションを **[はい** ] に設定すると、ユーザーは所有デバイスの BitLocker キーをセルフサービスで回復できなくなります。 ユーザーが BitLocker キーを取得するには、組織のヘルプ デスクに問い合わせる必要があります。 このオプションを  に設定すると、ユーザーは BitLocker キーを回復できます。 |
+| **ユーザーが所有するデバイスの BitLocker キーの回復を制限する** | この設定は、Microsoft Entra 管理センターの [デバイスの設定] にあります。 このオプションを **[はい** ] に設定すると、ユーザーは所有デバイスの BitLocker キーをセルフサービスで回復できなくなります。 ユーザーが BitLocker キーを取得するには、組織のヘルプ デスクに問い合わせる必要があります。 このオプションを  に設定すると、ユーザーは BitLocker キーを回復できます。 |
 | **他のユーザーを読む** | この設定は Microsoft Graph と PowerShell でのみ使用できます。 このフラグを `$false` に設定すると、管理者以外のすべてのユーザーはディレクトリからユーザー情報を読み取ることができなくなります。 このフラグを使用すると、Microsoft Teams などの他の Microsoft サービスのユーザー情報を読み取ることができなくなることがあります。<br>この設定は特別な状況を対象としているため、フラグを `$false` に設定することはお勧めしません。 この設定を構成するには、[AllowedToReadOtherUsers](https://learn.microsoft.com/ja-jp/graph/api/authorizationpolicy-update?tabs=http#request-3) プロパティを設定して、Microsoft Graph を使用して [authorizationPolicy](https://learn.microsoft.com/ja-jp/graph/api/resources/defaultuserrolepermissions#json-representation) を更新します。 |
 
 次のスクリーンショットに、[ **管理者以外のユーザーによるテナントの作成を制限** する] オプションが表示されています。
@@ -5035,7 +4962,7 @@ Note
 | Permission | 設定の説明 |
 | --- | --- |
 | **ゲスト ユーザーのアクセス制限** | このオプションを **ゲスト ユーザーに設定すると、メンバーと同じアクセス権を持つ** すべてのメンバー ユーザーのアクセス許可がゲスト ユーザーに既定で付与されます。<br>このオプションを **ゲスト ユーザー アクセスに設定すると、独自のディレクトリ オブジェクトのプロパティとメンバーシップに制限** され、既定ではゲスト アクセスは独自のユーザー プロファイルのみに制限されます。 ユーザー プリンシパル名、オブジェクト ID、または表示名で検索する場合でも、他のユーザーへのアクセスは許可されなくなりました。 グループ メンバーシップを含むグループ情報へのアクセスも許可されなくなりました。<br><br>この設定では、Microsoft Teams など、一部の Microsoft 365 サービスの参加しているグループへのアクセスは禁止されません。 詳細については、[Microsoft Teams ゲスト アクセス](https://learn.microsoft.com/ja-jp/MicrosoftTeams/guest-access)を参照してください。<br><br>このアクセス許可の設定に関係なく、ゲスト ユーザーを管理者の役割に追加できます。 |
-| **ゲストは招待できます** | このオプションを **[はい** ] に設定すると、ゲストは他のゲストを招待できます。 詳細については、「 [外部コラボレーション設定の構成」を](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure)参照してください。 |
+| **ゲストによる招待** | このオプションを **[はい** ] に設定すると、ゲストは他のゲストを招待できます。 詳細については、「 [外部コラボレーション設定の構成」を](https://learn.microsoft.com/ja-jp/entra/external-id/external-collaboration-settings-configure)参照してください。 |
 
 ### オブジェクトの所有権
 
@@ -5050,6 +4977,12 @@ Note
 ユーザーがエンタープライズ アプリケーションを追加すると、そのユーザーは自動的に所有者として追加されます。 所有者は、SSO の構成、プロビジョニング、ユーザーの割り当てなど、アプリケーションのテナント固有の構成を管理できます。
 
 所有者は、他の所有者を追加または削除することもできます。 アプリケーション管理者ロール以上が割り当てられているユーザーとは異なり、所有者は、自分が所有するアプリケーションのみを管理できます。
+
+#### エージェント ID ブループリント所有者の権限
+
+エージェント ID ブループリントの所有者は、認証設定、要求されたアクセス許可と公開されたアクセス許可、資格情報 (クライアント シークレット、証明書、フェデレーション ID 資格情報) など、そのブループリントのすべてのプロパティを管理できます。
+
+所有者は、他の所有者を追加または削除することもできます。 [エージェント ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator)ロールが割り当てられたユーザーとは異なり、所有者は自分が所有するブループリントのみを管理できます。
 
 #### グループ所有者のアクセス許可
 
@@ -5069,7 +5002,7 @@ Note
 
 ユーザーは、所有するアプリケーションの登録で次のアクションを実行できます。
 
-| **Action** | **Description** |
+| **アクション** | **Description** |
 | --- | --- |
 | microsoft.directory/applications/audience/update | Microsoft Entra ID の `applications.audience` プロパティを更新します。 |
 | microsoft.directory/applications/authentication/update | Microsoft Entra ID の `applications.authentication` プロパティを更新します。 |
@@ -5085,7 +5018,7 @@ Note
 
 ユーザーは、所有するエンタープライズ アプリケーションで次のアクションを実行できます。 エンタープライズ アプリケーションは、サービス プリンシパル、1 つまたは複数のアプリケーション ポリシー、および場合によってはサービス プリンシパルと同じテナント内のアプリケーション オブジェクトで構成されます。
 
-| **Action** | **Description** |
+| **アクション** | **Description** |
 | --- | --- |
 | microsoft.directory/auditLogs/allProperties/read | Microsoft Entra ID で監査ログのすべてのプロパティ (特権プロパティを含む) を読み取ります。 |
 | microsoft.directory/policies/basic/update | Microsoft Entra ID でポリシーの基本プロパティを更新します。 |
@@ -5107,11 +5040,28 @@ Note
 | microsoft.directory/servicePrincipals/synchronizationSchema/manage | アプリケーション プロビジョニングの同期ジョブとスキーマを作成、管理する |
 | microsoft.directory/servicePrincipals/synchronization/standard/read | サービス プリンシパルに関連付けられているプロビジョニング設定を読み取る |
 
+##### 所有するエージェント ID ブループリント
+
+ユーザーは、所有しているエージェント ID ブループリントに対して次のアクションを実行できます。
+
+| **アクション** | **Description** |
+| --- | --- |
+| microsoft.directory/agentIdentityBlueprints/allProperties/update | 資格情報を含め、エージェント ID ブループリントのすべてのプロパティを更新します。 |
+| microsoft.directory/agentIdentityBlueprints/appRoles/update | エージェント ID ブループリントのアプリ ロールを更新します。 |
+| microsoft.directory/agentIdentityBlueprints/audience/update | エージェント ID ブループリントの対象ユーザーを更新します。 |
+| microsoft.directory/agentIdentityBlueprints/authentication/update | エージェント ID ブループリントの認証設定を更新します。 |
+| microsoft.directory/agentIdentityBlueprints/basic/update | エージェント ID ブループリントの基本プロパティを更新します。 |
+| microsoft.directory/agentIdentityBlueprints/credentials/update | クライアント シークレット、証明書、フェデレーション ID 資格情報など、エージェント ID ブループリントの資格情報を更新します。 |
+| microsoft.directory/agentIdentityBlueprints/delete | エージェント ID ブループリントを削除してください。 |
+| microsoft.directory/agentIdentityBlueprints/owners/update | エージェント ID ブループリントの所有者を更新します。 |
+| microsoft.directory/agentIdentityBlueprints/permissions/update | エージェント ID ブループリントで公開されているアクセス許可と必要なアクセス許可を更新します。 |
+| microsoft.directory/agentIdentityBlueprints/tag/update | エージェント ID ブループリントのタグを更新します。 |
+
 ##### 所有されているデバイス
 
 ユーザーは、所有するデバイスで次のアクションを実行できます。
 
-| **Action** | **Description** |
+| **アクション** | **Description** |
 | --- | --- |
 | microsoft.directory/devices/bitLockerRecoveryKeys/read | Microsoft Entra ID の `devices.bitLockerRecoveryKeys` プロパティを読み取ります。 |
 | microsoft.directory/devices/disable | Microsoft Entra ID でデバイスを無効化します。 |
@@ -5124,7 +5074,7 @@ Note
 
 動的メンバーシップ グループの所有者が動的メンバーシップ グループの規則を編集するには、グループ管理者、Intune 管理者、またはユーザー管理者のロールを持っている必要があります。 詳細については、「 [Microsoft Entra ID で動的メンバーシップ グループを作成または更新](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-create-rule)する」を参照してください。
 
-| **Action** | **Description** |
+| **アクション** | **Description** |
 | --- | --- |
 | microsoft.directory/groups/appRoleAssignments/update | Microsoft Entra ID の `groups.appRoleAssignments` プロパティを更新します。 |
 | microsoft.directory/groups/basic/update | Microsoft Entra ID のグループの基本プロパティを更新します。 |
@@ -5141,8 +5091,6 @@ Note
 ## ユーザーのパスワードのリセット - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/users-reset-password-azure-portal
-- Service: entra / fundamentals
-- Article date: 2025-08-27
 - Summary: Microsoft Entra ID を使用してユーザーのパスワードをリセットする方法について説明します。
 
 ### 概要
@@ -5180,6 +5128,9 @@ Note
 
     Microsoft Entra ID を使用している場合、Microsoft Entra ID はユーザーの一時パスワードを自動生成します。 オンプレミスで Active Directory を使用する場合は、ユーザーのパスワードを作成します。
 5. パスワードをコピーし、ユーザーに渡します。 ユーザーは、次のサインイン プロセス中にパスワードを変更する必要があります。
+6. ユーザーの既存のセッションも取り消す必要がある場合は、ユーザーの **[概要]** ページに移動し、**[セッションの取り消し]** を選択します。 パスワードリセットだけでは、機密クライアントに発行されたものも含め、すべての更新トークンが取り消されるわけではありません。
+
+    セッションの取り消しは、パスワード以外の認証によって発行されたトークンを含め、ユーザーのすべての更新トークンに影響します。 侵害されたアカウントを保護するための詳細およびその他の手順については、「 [ユーザー アクセスの取り消し](https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access)」を参照してください。
 
 注
 
@@ -5196,8 +5147,6 @@ Important
 ## 最近削除されたユーザーを復元または完全に削除する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/users-restore
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: 復元可能なユーザーを表示する方法、削除したユーザーを復元する方法、または Microsoft Entra ID を持つユーザーを完全に削除する方法。
 
 ### 概要
@@ -5267,8 +5216,6 @@ Important
 ## Microsoft Entraとは - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/what-is-entra
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: 作業を開始するためのリンクを含む、Microsoft Entra製品ファミリの概要。
 
 Microsoft Entraは、組織が[ゼロ トラスト](https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview)セキュリティ戦略を実装するのに役立つ ID およびネットワーク アクセス製品のファミリです。 Microsoft Entraを使用して、ID の検証、アクセス条件の検証、アクセス許可の確認、接続チャネルの暗号化、環境全体の侵害の監視を行います。 Microsoft Entra[Security Copilot](https://learn.microsoft.com/ja-jp/entra/security-copilot/security-copilot-in-entra) と統合して、ID のリスクを調査し、AI を使用してアクセスの問題をトラブルシューティングするのに役立ちます。
@@ -5395,8 +5342,6 @@ Microsoft Entraの機能には、複数の方法でライセンスが付与さ�
 ## Microsoft Entraリリースとアナウンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new
-- Service: entra / fundamentals
-- Article date: 2026-06-26
 - Summary: 最新のリリース ノート、既知の問題、バグ修正、非推奨の機能、今後の変更など、Microsoft Entraの新機能について説明します。
 
 この記事では、過去 6 か月間 (毎月更新) の製品ファミリMicrosoft Entra全体の最新リリースと変更のお知らせについて説明します。 6 か月以上前の情報をお探しの場合は、「 Microsoft Entraを参照してください。
@@ -5404,23 +5349,405 @@ Microsoft Entraの機能には、複数の方法でライセンスが付与さ�
 >
 > この URL `https://learn.microsoft.com/api/search/rss?search=%22Release+notes+-+Azure+Active+Directory%22&locale=en-us` を [Image: RSS フィード リーダー アイコン] フィード リーダーにコピーして貼り付けることで、更新のためにこのページを再訪するタイミングについて通知を受け取ります。
 
+### 2026 年 11 月
+
+#### パブリック プレビュー - ハード削除保護
+
+**種類:** 新機能**サービス カテゴリ:** Entra のバックアップと回復**製品の機能:** Entra のバックアップと回復
+
+ハード削除保護により、エージェント ID などの重要なMicrosoft Entra オブジェクトが完全に削除されないようにします。 そのため、チームは偶発的または望ましくない削除を調査し、オブジェクトを復元する時間を与えます。 詳細については、「[Microsoft Entra でのハード削除保護の構成 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/backup/configure-hard-deletion-protection)を参照してください。
+
+#### パブリック プレビュー - ロールが有効なグループ同期
+
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** コラボレーション
+
+テナント間同期のロールが有効なグループ同期を使用すると、管理者は、Microsoft Entra 管理センター内の 1 つのMicrosoft Entraテナントから別のテナントにロール割り当て可能なセキュリティ グループを同期できます。 管理者は、各テナントで特権グループを再作成することなく、ロール割り当て可能なグループ メンバーシップをテナント間で調整できます。一方、ロールの割り当てはテナントごとに制御されたままです。 Microsoft Entra ID ガバナンスのお客様が利用できます。
+
+#### パブリック プレビュー - Microsoft Entra Backup and Recovery Premium
+
+**種類:** 新機能**サービス カテゴリ:** Entra のバックアップと回復**製品の機能:** Entra のバックアップと回復
+
+Premium プランは、Standard プランの 7 日間と比較して、重要な ID オブジェクトの毎日のバックアップを最大 30 日間保持します。 ウィンドウが長いほど、復旧ポイントの選択肢が増えます。 Premium は、Microsoft 365 管理センターのMicrosoft 365 バックアップを通じて有効になります。 詳細については、「[Microsoft Entra バックアップと復旧の計画](https://learn.microsoft.com/ja-jp/entra/backup/backup-recovery-plans)」を参照してください。
+
+#### 一般提供 - ライフサイクル ワークフローのゲスト ライフサイクル ポリシー
+
+**種類:** 新機能**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+
+10 月のプレビューに従います。 テナント全体のポリシーは、構成証明、非アクティブ、アクセス、スポンサーの状態を確認し、要件を満たさなくなったゲスト アカウントを自動的に無効または削除し、スポンサーに通知します。 詳細については、「 [ライフサイクル ワークフローのゲスト ライフサイクル ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/guest-lifecycle-policies)」を参照してください。
+
+#### 一般提供 - マイ アカウントでのゲスト スポンサー プラン
+
+**種類:** 新機能**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+
+スポンサーはマイ アカウントでスポンサーのゲストを表示および管理できます。 スポンサーを継続的なゲスト ガバナンスに取り込むことで、ゲスト ライフサイクル ポリシーを補完します。 詳細については、「 [マイ アカウントでスポンサーゲストを管理](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-sponsored-guests-my-access)する」を参照してください。
+
+#### パブリック プレビュー - アクセス パッケージのユーザー中心のアクセス レビュー
+
+**種類:** 新機能**サービスカテゴリ:** アクセスレビュー**製品の機能:** ID ガバナンス
+
+ユーザー中心のアクセス レビューにアクセス パッケージが含まれるようになりました。 レビュー担当者は、ユーザーのアクセス パッケージの割り当てを 1 回のレビューでグループとアプリケーションのアクセス権と共に確認でき、拒否された決定によって、対応する割り当てが削除されます。 詳細については、「 [カタログ アクセス レビューにアクセス パッケージを含める (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/catalog-access-reviews-access-packages)を参照してください。
+
+#### 一般提供 - Active Directoryユーザーとグループに対する未承認の変更を防止する
+
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** Entra Cloud Sync
+
+AD グループの適用により、指定されたActive Directory グループに対するメンバーシップの変更は、Microsoft Entraプロビジョニングによってのみ行うことができます。これにより、承認されていない変更が防止され、ユーザーとグループが Entra に合わせて維持されます。 詳細については、 [AD グループの適用に関するドキュメントを参照してください](https://aka.ms/ADEnforcementDocumentation)。
+
+#### 一般提供 - アクセス パッケージのエンタイトルメントの誤差を検出する
+
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
+
+アクセス パッケージの誤差レポートは、実際のアクセスがポリシーの意図から分岐する場所を特定するのに役立ちます。 過剰に付与されたアクセス許可または不足している割り当てにフラグを設定し、クリックでアラインメントを復元します。 レポートは毎日更新され、Microsoft Entra ID ガバナンスまたはMicrosoft Entra スイートが必要です。 詳細については、「 [エンタイトルメント管理でレポートとログを表示する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-reports)」を参照してください。
+
+#### パブリック プレビュー - Azure RBAC の PIM 専用モード
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+すべてのAzureロールの割り当てが PIM 経由でのみ管理されるようにします。 詳細については、「[Azure用に PIM 専用モードを構成する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-enable-pim-only-mode)」を参照してください。
+
+#### パブリック プレビュー - 対象となるロールをアクティブ化し、マイ アクセスからAzureリソースに接続する
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+ユーザーは、仮想マシン、Azure Cosmos DB、Azure Kubernetes Serviceなど、Azure RBAC リソース全体のアクティブで適格なロールの割り当てを、マイ アクセス内の 1 か所で確認できます。 そこから、Azure Cloud Shell経由でこれらのリソースに直接接続できます。 詳細については、「[Privileged Identity Managementとは」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)を参照してください。
+
+#### パブリック プレビュー - 新しい PIM 管理者エクスペリエンス
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+新しいロールの割り当て管理ブレード、Azure Bastionのセッション管理と記録、および統合監査ログ。 詳細については、「[Privileged Identity Managementとは」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)を参照してください。
+
+#### パブリック プレビュー - PIM での最小特権ロールのアクティブ化とロールの推奨事項
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+対象ロールのポリシーで許可されている場合、ユーザーは使用可能な低い特権Azureリソース ロールをアクティブ化でき、必要に応じて、その理由に基づいてMicrosoft Security Copilotロールの推奨事項を要求できます。 管理者は、選択したアクティブなロールの割り当てを適格な割り当てに変換して、永続的なアクセスを減らすこともできます。 詳細については、「[Microsoft Entra Privileged Identity Managementとは」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)を参照してください。
+
+#### パブリック プレビュー - PIM でのエージェントとエージェント ID に対する Just-In-Time Azure リソース アクセス
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+管理者は、資格のあるAzure リソース ロールをエージェントとエージェント ID に割り当てることができるため、永続的なアクセス権を保持するのではなく、必要な場合にのみアクセスをアクティブ化できます。 詳細については、「[Microsoft Entra Privileged Identity Managementとは」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure)を参照してください。
+
+#### パブリック プレビュー - アプリ ロールの PIM
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+PIM をアプリ登録で定義されたアプリ ロールに取り込む。 詳細については、「[アプリ ロールのPrivileged Identity Management (PIM)(プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles)を参照してください。
+
+#### 一般提供 - PIM カスタム拡張機能
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+8 月のプレビューに従います。 組織は、PIM ロールのアクティブ化中に独自の REST API を呼び出して、アクセスが許可される前にチケット、HR ルール、またはコンプライアンス要件を確認できます。 承認前拡張機能は、承認者が要求を確認する前に実行され、承認、自動承認、または拒否できます。 承認後の拡張機能は、承認後、ロールが割り当てられる前に実行されます。 MICROSOFT ENTRAロール、グループ、およびAzure リソースに対して PIM と連携し、Microsoft Entra ID ガバナンスまたはMicrosoft Entra スイート ライセンスが必要です。 詳細については、「 [PIM ロールのアクティブ化用にカスタム拡張機能を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions)」を参照してください。
+
+#### パブリック プレビュー - 条件付きアクセス ポリシー プラン
+
+**種類:** 新機能**サービス カテゴリ:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
+
+条件付きアクセス ポリシー プランを使用すると、共有割り当て、リソース、条件をプラン レベルで 1 回設定し、個々のアクセス要件をルールとして追加できます。 これは、ギャップや競合するポリシーなしですべての ID をカバーするのに役立ちます。 AI エージェント用のテンプレートを含め、ヘッド スタートを提供します。 詳細については、「[Microsoft Entra 条件付きアクセスポリシー プランとは」を参照してください。(プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-policy-plans)。
+
+#### パブリック プレビュー - テナント ガバナンス関係の機能強化
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者は、リレーションシップの有効期限と更新を構成し、多層ガバナンスリレーションシップを確立し、委任されたアクセスを使用して、管理されたテナントを検出して切り替えることができます。 詳細については、「 [テナント ガバナンスのガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships)」を参照してください。
+
+#### パブリック プレビュー - テナント間の誤差レポート
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者は、管理するすべてのテナントの構成ドリフトの統合ビューを確認できます。 詳細については、「 [モニターの結果を表示し、モニターを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-see-monitor-results)」を参照してください。
+
+#### パブリック プレビュー - テナント ガバナンスでの構成のデプロイ
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者は、構成基準で定義された設定をホーム テナントまたは管理するテナントに適用して、承認された設定を一貫してロールアウトできます。 詳細については、「 [構成のデプロイ (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/configuration-deployments)を参照してください。
+
+#### パブリック プレビュー - Microsoft Entra テナント ガバナンスを使用したマルチテナント エージェント管理
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+Microsoft 365 管理センターから、管理者はエージェント インベントリの表示、エージェントの追加、エージェントのインストールまたはブロック、Microsoft Entraテナント ガバナンスを通じて管理するテナント全体のエージェントのリスクとアクティビティを確認できます。 詳細については、[Microsoft 365 管理センター (プレビュー) で複数のテナント間でエージェントを管理](https://learn.microsoft.com/ja-jp/microsoft-agent-365/admin/agent-multi-tenant)する方法に関するページを参照してください。
+
+#### パブリック プレビュー - アカウントの回復とオンボードに対する条件付きアクセスのサポート
+
+**種類:** 新機能**サービス カテゴリ:** Verified ID**製品の機能:** ID とアクセスの管理
+
+組織では、条件付きアクセスを使用して、アカウントの回復やライフサイクル ワークフローを通じた ID 検証オンボーディングなど、主要な ID ライフサイクル シナリオを保護できるようになりました。 新しい条件付きアクセス制御では、組織がすべてのリソースを対象とするポリシーから回復フローを除外できるようにすることで、アカウントの回復の柔軟性も向上します。 詳細については、「 [条件付きアクセスを使用して ID 検証を要求](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification)する」を参照してください。
+
+#### パブリック プレビュー - 条件付きアクセスで ID 検証を要求する
+
+**種類:** 新機能**サービス カテゴリ:** Verified ID**製品の機能:** ID とアクセスの管理
+
+組織では、条件付きアクセス ポリシーの一部として ID 検証を要求できるようになりました。 新しい許可制御では、保護されたリソースへのアクセスが許可される前に、承認された検証済み ID 資格情報 (政府発行の ID、従業員の資格情報、組織が発行した資格情報など) と Face Check を使用して ID を確認する必要があります。 詳細については、「 [条件付きアクセスを使用して ID 検証を要求](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification)する」を参照してください。
+
+#### パブリック プレビュー - ライフサイクル ワークフローでの Government ID ベースのオンボード
+
+**種類:** 新機能**サービス カテゴリ:** Verified ID**製品の機能:** ID とアクセスの管理
+
+組織は、オンボーディングとパスキーの登録を完了する前に、サポートされている ID 検証パートナーを使用して新しいユーザーの政府発行 ID を検証するように、ライフサイクル ワークフローの参加ワークフローを構成できるようになりました。 これにより、組織は、アカウント ライフサイクルの開始時から目的のユーザーに資格情報が発行されるという信頼度を高めるのに役立ちます。 詳細については、「 [ID 検証を使用してユーザーをオンボードする (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)を参照してください。
+
+#### パブリック プレビュー - リスク修復のための ID 検証
+
+**種類:** 新機能**サービス カテゴリ:** Verified ID**製品の機能:** ID とアクセスの管理
+
+組織は ID 検証を使用して、ユーザーが ID リスクを安全に修復できるようにしました。 リスクベースの条件付きアクセス ポリシーで構成されている場合、指定されたユーザー リスクまたはサインイン リスク条件を満たすユーザーは、ID 検証を完了する必要があります。 検証が成功すると、該当するリスクが修復され、正当なユーザーがアクセスを回復できるようにしながら、組織が潜在的なアカウント侵害に対応できるようになります。 詳細については、「[Microsoft Entra ID 保護を使用したユーザーの自己修復](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience)」を参照してください。
+
+#### パブリック プレビュー - 資格情報の証明と ID 検証の状態
+
+**種類:** 新機能**サービス カテゴリ:** Verified ID**製品の機能:** ID とアクセスの管理
+
+組織は、ユーザーと資格情報の ID 保証をより詳しい可視性を得ることができるようになりました。 ID 検証の状態は、管理者がユーザーの ID が検証されたかどうかを理解するのに役立ちますが、資格情報の実証では、ID 検証が登録プロセスの一部であったかどうかなど、サポートされている認証資格情報の登録方法に関する追加のコンテキストが提供されます。 これらのシグナルは、組織がアカウントの保証を評価し、疑わしいアクティビティを調査し、信頼されたアクセスに関するより多くの情報に基づいた意思決定を行うのに役立ちます。 詳細については、「[高保証の概要Microsoft Entra](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance)参照してください。
+
+#### パブリック プレビュー - アカウントの回復中にパスキーを登録する
+
+**種類:** 新機能**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+
+ID が検証された後、ユーザーは、サポートされているデバイスで一時的なアクセス パスを必要とせずに、同じアカウント回復セッションにパスキーを登録できるため、フィッシングに強い資格情報を使用して回復を残すことができます。 詳細については、「[Microsoft Entra IDでアカウントの回復設定を構成する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable)」を参照してください。
+
+#### パブリック プレビュー - ログオン前のデバイス接続
+
+**種類:** 新機能**サービス カテゴリ:** ネットワーク アクセス**製品の機能:** ネットワーク アクセス
+
+Windowsデバイスは、ユーザーがサインインする前に、ドメイン コントローラーなどの承認済みのプライベート リソースにアクセスできます。 これは、サインイン、グループ ポリシーの処理、およびデバイスがドメイン コントローラーに到達する必要がある場合の期限切れのパスワードの変更をサポートします。 詳細については、「[Microsoft Entra Private Accessのデバイス アクセス プロファイルを作成する (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-create-device-access-profile)を参照してください。
+
+#### パブリック プレビュー - Microsoft Edge for Business を使用した BYOD 用のセキュリティで保護されたエンタープライズ ブラウザー
+
+**種類:** 新機能**サービス カテゴリ:** プライベート アクセス**製品の機能:** ネットワーク アクセス
+
+ユーザーは、個人のデバイスでもビジネス向けMicrosoft Edge仕事用プロファイルにサインインし、グローバル セキュリティで保護されたアクセス クライアントをインストールせずに、Microsoft Entra Private Accessを介してプライベート Web アプリにアクセスします。 プレビューでは、Windowsと macOS でのMicrosoft Edgeがサポートされています。 詳細については、「 [セキュリティで保護されたエンタープライズ ブラウザーの概要 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-secure-enterprise-browser)を参照してください。
+
+#### パブリック プレビュー - Private Access アプリのサインインを毎回要求する
+
+**種類:** 新機能**サービス カテゴリ:** プライベート アクセス**製品の機能:** ネットワーク アクセス
+
+Microsoft Entra Private Accessでは、以前のサインインに依存するのではなく、機密性の高いプライベート アプリへの新しい接続ごとに、新しい条件付きアクセスの評価とユーザー検証が必要になる場合があります。 詳細については、「毎回[サインインをMicrosoft Entra Private Accessする (プレビュー)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-private-access-sign-in-every-time)」を参照してください。
+
+#### パブリック プレビュー - ネイティブ認証 API バージョン 2 と SDK
+
+**種類:** 新機能**サービス カテゴリ:** 外部 ID**製品の機能:** B2B/B2C
+
+Microsoft Entra 外部 ID Native Authentication API のバージョン 2 では、モバイル アプリとシングルページ アプリに直接サインアップおよびサインインを簡単に作成でき、新しい外部 ID 機能が使用可能になるとすぐに提供されるように構築されています。 モバイル アプリとシングルページ アプリ用の SDK もプレビュー段階です。 ネイティブ認証 API バージョン 1 は引き続き一般公開されています。 詳細については、「 [ネイティブ認証の概要](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication)」を参照してください。
+
+#### パブリック プレビュー - 独自の UX 認証を使用する
+
+**種類:** 新機能**サービス カテゴリ:** 外部 ID**製品の機能:** B2B/B2C
+
+完全にカスタマイズされた認証ページを自分でホストし、外部 ID は認証とアクセス制御を適用し、シングル サインオンを管理します。 詳細については、「 [Bring Your Own UX 認証の概要」を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-bring-your-own-ux)参照してください。
+
+#### パブリック プレビュー - 外部ユーザー向けの時間ベースのワンタイム パスコード
+
+**種類:** 新機能**サービス カテゴリ:** 外部 ID**製品の機能:** B2B/B2C
+
+外部テナントは、Microsoft Authenticatorまたはサポートされているサード パーティの認証アプリからのコードを使用して、MFA の標準ベースの 2 番目の要素として、時間ベースのワンタイム パスコードを提供できます。 詳細については、「[Microsoft Entra 外部 IDでの多要素認証](https://learn.microsoft.com/ja-jp/entra/external-id/customers/concept-multifactor-authentication-customers)」を参照してください。
+
+#### パブリック プレビュー - 外部 ID AI エージェント ツールキット
+
+**種類:** 新機能**サービス カテゴリ:** 外部 ID**製品の機能:** B2B/B2C
+
+既存のアプリを外部 ID にオンボードしたり、ネイティブ認証 API のバージョン 1 からバージョン 2 にアプリを移行したりするのに役立つ AI コーディング エージェントのスキルのコレクション。 詳細については、「[Microsoft Entra 外部 ID エージェント ツールキットの概要](https://learn.microsoft.com/ja-jp/entra/external-id/customers/ai-agent-toolkit-overview)」を参照してください。
+
+#### パブリック プレビュー - セルフサービス資格情報管理 API
+
+**種類:** 新機能**サービス カテゴリ:** 外部 ID**製品の機能:** B2B/B2C
+
+サインインしているユーザーが、低い特権の委任されたアクセス許可を使用して、パスキーを登録し、アプリ内からパスワードを更新できるようにします。 メールと電話の管理 API は近日公開予定です。 詳細については、「[Microsoft Entra 外部 ID資格情報管理 API リファレンス」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-credential-management-api)。
+
+#### パブリック プレビュー - 動的メンバーシップ グループ内の MemberOf Next レポートと推移的レポート
+
+**種類:** 新機能**サービス カテゴリ:** グループ管理**製品の機能:** ID ガバナンス
+
+Microsoft Entra ID ガバナンスの 2 つの新しい動的メンバーシップ機能により、グループの手動メンテナンスが削減されます。 MemberOf Next は、動的グループまたは管理単位に、選択した他のグループのメンバーを入力し、推移的なレポートには直属の部下だけでなく、マネージャーのレポート階層全体が含まれます。 詳細については、「 [動的メンバーシップ グループで MemberOf Next レポートと推移レポートを使用する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-rule-advanced)」を参照してください。
+
+#### 一般提供 - ライフサイクル ワークフローの相対的な時間ベースのトリガー
+
+**種類:** 新機能**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+
+ライフサイクル ワークフローでは、相対的な時間ベースのトリガーがサポートされるようになりました。そのため、ワークフローは主要なユーザー ライフサイクル マイルストーンの前または後に実行できます。 管理者は、Microsoft Entra 管理センターとMicrosoft Graphの両方でオフセット範囲を使用して、ユーザーの日付属性に関する時間枠を構成します。 詳細については、「 [ライフサイクル ワークフローの実行条件とスケジュール」を](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-conditions)参照してください。
+
+#### 一般提供 - プライベート ネットワーク コネクタの機能強化
+
+**型:** 機能の変更**サービス カテゴリ:** プライベート アクセス**製品の機能:** ネットワーク アクセス
+
+よりスマートなコネクタ負荷分散と正常性レポートと診断。 詳細については、「[プライベート ネットワーク コネクタのMicrosoft Entra」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-connectors)を参照してください。
+
+#### 一般提供 - MICROSOFT IT 管理者向け MCP サーバー
+
+**種類:** 新機能**サービスカテゴリ:** その他**製品の機能:** プラットフォーム
+
+MICROSOFT MCP Server for IT Admins を使用すると、AI エージェントは自然言語を使用して、Microsoft Entra テナント内のデータの読み取りと管理、Microsoft Intuneデータの読み取りを行うことができるため、管理者は質問に回答し、反復的なタスクを自動化できます。 詳細については、「[IT 管理者向け MCP Server Microsoftの概要](https://learn.microsoft.com/ja-jp/graph/mcp-server/overview)」を参照してください。
+
+#### パブリック プレビュー - アクセス許可の修復のための動的なアクセス許可
+
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
+
+Microsoft Entra ID ガバナンスの動的アクセス許可は、接続されたビジネス アプリケーションで必要以上のアクセス許可を保持するエージェント ID を検出します。 推奨される修復を使用して各検出を確認できるため、エージェントのアクセスは最小限の特権で維持されます。 詳細については、「 [動的アクセス許可とは」を参照してください。(プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview)。
+
+#### 一般提供 - エージェント ID の自動ライフサイクル管理
+
+**種類:** 新機能**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+
+エージェント ID ライフサイクル ポリシーは、各エージェントに人間のスポンサーがいて、まだ必要であり、最近アクティブになっているかどうかを確認します。 そうでない場合は、Microsoft Entraはスポンサーに通知し、後でエージェントを無効または削除できます。 既定のポリシーでは、60 日間非アクティブだったエージェント ID が無効になります。 詳細については、「[ライフサイクル ポリシーのEntra エージェント ID](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies)」を参照してください。
+
+#### パブリック プレビュー - デジタル チームメイト向けのアクセス パッケージ
+
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
+
+アクセス パッケージは、Microsoftおよびサード パーティのクラウド エージェントに対して既に機能します。 承認ポリシーと時間制限ポリシーを使用して、デジタル チームメイトに割り当てることもできます。
+
+### 2026 年 10 月
+
+#### パブリック プレビュー - ライフサイクル ワークフローのゲスト ライフサイクル ポリシー
+
+**種類:** 新機能**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+
+ゲストの構成証明、非アクティブ、アクセス、スポンサーの状態を確認し、それらを自動的に無効または削除し、スポンサーに通知するテナント全体のポリシー。 詳細については、「 [ライフサイクル ワークフローのゲスト ライフサイクル ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/guest-lifecycle-policies) 」および「 [マイ アカウントでのスポンサー付きゲストの管理」を参照してください](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-sponsored-guests-my-access)。
+
+#### パブリック プレビュー - アプリケーション グループの検出と管理
+
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品機能:** サード パーティ統合
+
+アカウント検出がグループに拡張されるようになりました。 接続されたアプリ内で直接作成されたグループを検索し、それらをガバナンスの下に置きます。 管理を効率化するために、ローカル、未割り当て、または割り当て済みとして分類します。 詳細については、「 [アカウントの検出](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)」を参照してください。
+
+#### パブリック プレビュー - MCP ファイアウォール
+
+**種類:** 新機能**サービス カテゴリ:** ネットワーク アクセス**製品の機能:** ネットワーク アクセス
+
+グローバル セキュア アクセスの MCP ファイアウォールを使用すると、エージェントがモデル コンテキスト プロトコル (MCP) サーバーと通信する方法をきめ細かく制御できます。 MCP サーバー、ツール、リソース、メソッド、プロトコル バージョン、接続セキュリティ要件に対してポリシーを適用できます。 詳細については、「 [グローバル セキュア アクセス MCP ファイアウォールを構成して MCP トラフィックをセキュリティで保護する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-mcp-firewall)」を参照してください。
+
+#### パブリック プレビュー - エージェントとエージェントのリスク検出
+
+**種類:** 新機能**サービス カテゴリ:** ネットワーク アクセス**製品の機能:** ネットワーク アクセス
+
+シャドウエージェントとサードパーティのエージェントとそのリスクを表示する中央エージェントと MCP ダッシュボード。 詳細については、「 [グローバル セキュア アクセスでの AI エージェントの検出 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-ai-agent-discovery)を参照してください。
+
+#### パブリック プレビュー - グローバル セキュリティで保護されたアクセス クライアントのクラウド ファイアウォール
+
+**種類:** 新機能**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
+
+ユーザー、デバイス、リスク、場所に基づく決定を許可またはブロックすることで、クラウド ファイアウォールの 5 タプル フィルタリングをグローバル セキュア アクセス クライアントからのトラフィックに拡張します。 詳細については、「 [グローバル セキュア アクセス クライアント用にクラウド ファイアウォールを構成する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall-clients)」を参照してください。
+
+#### 一般提供 - インターネット アクセス用のカスタム ヘッダー
+
+**種類:** 新機能**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
+
+選択した宛先にカスタム HTTP ヘッダーを追加して、管理者が SaaS アプリと AI アプリのテナント制限を適用できるようにします。 詳細については、「 [グローバル セキュリティで保護されたアクセスでカスタム HTTP ヘッダーを構成する方法](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-custom-headers)」を参照してください。
+
+#### 一般提供 - エンタイトルメント管理を使用して SAP IAG ビジネス ロールを管理する
+
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品機能:** エンタイトルメント管理
+
+エンタイトルメント管理では、直接統合を通じて SAP Identity Access Governance ビジネス ロールへのアクセスを管理できます。 詳細については、[SAP IAG 統合のMicrosoft Entra](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration)を参照してください。
+
+#### 一般提供 - 内部ゲスト ユーザーのパスキー
+
+**種類:** 新機能**サービス カテゴリ:** B2B**製品の機能:** ユーザー認証
+
+UserType が Guest で、資格情報が Microsoft Entra テナントで管理されている内部ゲスト ユーザーは、パスキー (FIDO2) を登録して使用してサインインできるようになりました。 内部ゲスト ユーザーは、認証方法ポリシーで Passkey (FIDO2) を有効にする必要があります。 詳細については、「 [B2B ゲスト ユーザーのプロパティ](https://learn.microsoft.com/ja-jp/entra/external-id/user-properties)」を参照してください。
+
+### 2026 年 9 月
+
+#### 一般提供 - Microsoft Entra クラウド同期を使用したデバイス同期
+
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** デバイス ライフサイクル管理
+
+お客様は、オンプレミスの Connect Sync ではなく、クラウド同期を使用してデバイスを同期できます。これは、クラウド同期への接続の移行の重要な手順です。
+
+#### パブリック プレビュー - クラウド ユーザーをMicrosoft Entra IDからActive Directoryにプロビジョニングする
+
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** Entra Cloud Sync
+
+オンプレミス アカウントを必要とするクラウド ユーザーは、Active Directoryにプロビジョニングでき、AD オブジェクトはEntra IDの変更と同期したままです。
+
+#### 一般提供 - Microsoft Purviewによるネットワーク データ損失防止
+
+**種類:** 新機能**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
+
+ネットワーク データ損失防止 (DLP) を使用すると、Microsoft Purviewのデータ損失防止と ID 中心のグローバル セキュリティ アクセス ポリシーを組み合わせることにより、ネットワーク データセキュリティを実現できます。 ファイルとテキストの機密情報を検査し、Purview DLP ポリシーに基づいて共有をブロックすることでデータ損失を防ぎます。 詳細については、「 [ネットワーク コンテンツ フィルタリング用のコンテンツ ポリシーを作成する」を](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-network-content-filtering)参照してください。
+
+#### パブリック プレビュー - ホーム ネットワークのサポート
+
+**種類:** 新機能**サービス カテゴリ:** ネットワーク アクセス**製品の機能:** ネットワーク アクセス
+
+ローカル ホーム ネットワーク トラフィックは、管理者の構成とユーザー設定に基づいて、グローバル セキュア アクセス トンネルをバイパスできます。 詳細については、「[Microsoft Entra Private Accessのホーム ネットワーク サポートの構成 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-home-network-support)を参照してください。
+
+#### パブリック プレビュー - Microsoft Entra アプリ ギャラリーへのセルフサービス オンボード
+
+**種類:** 新機能**サービス カテゴリ:** Enterprise Apps**製品機能:** サード パーティ統合
+
+アプリの発行元は、セルフサービス エクスペリエンスを使用して、Microsoft Entra アプリ ギャラリーに新しいアプリケーションをオンボードできるようになりました。 パブリッシャーは、シングル サインオンとプロビジョニングを検証し、以前に問題を解決し、申請を最初から最後まで管理できます。 詳細については、「[アプリ ギャラリーにアプリを発行するMicrosoft Entra](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/publish-app-gallery)する」を参照してください。
+
+### 2026 年 8 月
+
+#### パブリック プレビュー - PIM カスタム拡張機能
+
+**種類:** 新機能**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
+
+組織は、PIM ロールのアクティブ化中に独自のビジネス ロジックを呼び出すことができます。たとえば、チケットシステムを確認したり、アクセスが許可される前にカスタム ポリシーを適用したりできます。 以前はプライベート プレビューで API 専用機能として使用しました。 詳細については、「 [PIM ロールのアクティブ化用にカスタム拡張機能を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions)」を参照してください。
+
+#### 一般提供 - テナント ガバナンスの関係
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者は、承認されたガバナンス関係を確立し、最小限の特権を持つテナント間の委任された管理を通じて他のテナントを管理できます。 詳細については、「 [テナント ガバナンスのガバナンス関係](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/governance-relationships)」を参照してください。
+
+#### 一般提供 - 関連テナント
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者は、検出シグナルを使用して、環境にリンクされているテナントを見つけることができます。承認されているかどうか。 詳細については、「 [テナント ガバナンスの関連テナント](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/related-tenants)」を参照してください。
+
+#### 一般提供 - セキュリティで保護されたアドオン テナントの作成
+
+**種類:** 新機能**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+
+管理者が [ガバナンスされたワークフォース] オプションを使用して新しいワークフォース テナントを作成すると、ホーム テナントに既定のガバナンス ポリシー テンプレートがある場合、ホーム テナントと新しいテナントの間にガバナンス関係が自動的に確立されます。 詳細については、「 [管理された従業員テナントを作成する」を](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/how-to-create-tenant)参照してください。
+
+#### パブリック プレビュー - SAP GRC Access Controlエンタイトルメント管理との統合
+
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品機能:** エンタイトルメント管理
+
+SAP Access Control システムをエンタイトルメント管理に接続し、SAP ビジネス ロールのセルフサービス要求を設定します。 詳細については、[SAP Access Control 統合 (プレビュー) のMicrosoft Entra](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-ac-integration)を参照してください。
+
+### 2026 年 7 月
+
+#### 一般提供 - ハイブリッド攻撃チェーン全体の統合されたリスクシグナル
+
+**種類:** 新機能**サービス カテゴリ:** Identity Protection**製品の機能:** ID のセキュリティと保護
+
+脅威検出はハイブリッド侵害に対応するようになりました。ユーザー リスクは、Microsoft Entra ID 保護とMicrosoft Defender全体のシグナルの複合化から計算されます。 詳細については、「[Microsoft Entra ID 保護での統合ユーザー リスクシグナル](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-unified-risk)」を参照してください。
+
+#### 一般提供 - Windows Hello登録中に条件付きアクセスのバイパスを防止する
+
+**型:** 機能の変更**サービス カテゴリ:** 条件付きアクセス**製品の機能:** ユーザー認証
+
+条件付きアクセス要件を満たさずにWindows Hello for Business登録を続行できるパスを閉じます。
+
+#### 一般提供 - 移行ポリシー アナライザーのパスに関する推奨事項
+
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
+
+移行ポリシー アナライザーでは、AD B2C ポリシーと検出する機能Azureごとに、推奨される移行パスと次の手順が提供されるようになりました。
+
 ### 2026 年 6 月
 
 #### 一般提供 - 外部ユーザーを Access パッケージに直接割り当てることができます
 
-**種類:** 新機能**サービス カテゴリ:** エンタイトルメント管理**製品の機能:** ID ガバナンス
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
 
 この機能を使用すると、エンタイトルメント管理管理者は、ディレクトリに含まれていない外部ユーザーを、ユーザーの電子メールを使用してアクセス パッケージに直接割り当てることができます。 ユーザーはゲスト ユーザーとしてテナントに招待され、(Entra IDガバナンスが構成されている限り) 管理されます。
 
 #### 一般提供 - Microsoft Entra Kerberos キーローテーションにより、受信信頼紹介フローの信頼性が向上しました
 
-**種類：** 機能の変更**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 機能の変更**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Microsoft Entra Kerberos キーローテーションの一般提供により、特に受信信頼紹介フローを使用する環境の信頼性が向上しました。 以前は、紹介チケットがセカンダリ キーで暗号化されている場合、Kerberos キーのローテーション中に認証エラーが発生する可能性がありました。 この更新プログラムは、プライマリキーとセカンダリ Kerberos キーの両方で復号化を試みる検証ロジックを強化し、キーのロールオーバー操作中の回復性を向上させ、ローテーション イベント中の認証の中断を減らします。 詳細については、[Kerberos の Kerberos サーバー キーのローテーションMicrosoft Entra](https://learn.microsoft.com/ja-jp/entra/identity/authentication/configure-microsoft-entra-kerberos-trust)参照してください。
 
 #### 一般提供 - Entra 登録を使用した Windows クライアントの BYOD サポート
 
-**種類:** 新機能**サービス カテゴリ:** Byod**製品の機能:** ネットワークアクセス
+**種類:** 新機能**サービス カテゴリ:** BYOD**製品の機能:** ネットワーク アクセス
 
 Entra 登録済みデバイスを使用した Windows クライアントに対する Bring Your Own Device (BYOD) のサポートが一般公開されました。 **ユーザーとパートナー**が自分のデバイスから企業リソースにアクセスできるようになりました。 管理者は、内部**ゲスト** ユーザーを含む、内部アカウントを持つユーザーに**プライベート アプリケーション** トラフィック プロファイルを割り当てることができます。 これにより、Windows デバイスをドメインに参加させる前の要件が削除されます。 詳細については、「 [Bring Your Own Device」を参照してください](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-bring-your-own-device)。
 
@@ -5432,7 +5759,7 @@ Microsoft Authenticator Authenticator アプリの職場または学校アカウ
 
 #### パブリック プレビュー - エージェントのユーザー アカウントの拡張条件付きアクセス保護
 
-**種類:** 新機能**Service category:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
+**種類:** 新機能**サービス カテゴリ:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
 
 条件付きアクセスでは、ユーザー アカウントを持つ AI エージェントをセキュリティで保護するためのより広範な制御が提供されるようになりました。 管理者は次のことをできます。
 
@@ -5467,7 +5794,7 @@ Microsoft Entraバックアップと回復は、偶発的な変更や悪意の�
 
 #### 今後の変更 - iOS でのデバイス バインド認証アプリのパスキーの復元エクスペリエンスの向上
 
-**種類:** 変更の計画**サービス カテゴリ:** Microsoft Authenticator アプリ**製品の機能:** ID のセキュリティと保護
+**型:** 変更の計画**サービス カテゴリ:** Microsoft Authenticator アプリ**製品の機能:** ID のセキュリティと保護
 
 何もする必要はありません。
 
@@ -5482,7 +5809,7 @@ Microsoft Entraバックアップと回復は、偶発的な変更や悪意の�
 
 この更新プログラムは、iOS デバイスにのみ適用されます。 Android のサポートが続きます。
 
-Authenticator アプリでのバックアップと復元の変更の[詳細について説明](https://support.microsoft.com/account-billing/back-up-account-credentials-in-microsoft-authenticator-bb939936-7a8d-4e88-bc43-49bc1a700a40)します。
+ Authenticator アプリでのバックアップと復元の変更の[詳細について説明](https://support.microsoft.com/account-billing/back-up-account-credentials-in-microsoft-authenticator-bb939936-7a8d-4e88-bc43-49bc1a700a40)します。
 
 #### パブリック プレビュー - Microsoft Defender での SOC ID 応答用の新しい組み込み Entra ロール
 
@@ -5516,11 +5843,11 @@ AD へのグループ プロビジョニングを利用しているお客様の�
 
 #### 一般提供 - NetBiosName 解決テストの情報が提供されるようになりました
 
-**種類：** 機能の変更**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
+**型:** 機能の変更**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
 
 AD DS 正常性監視エージェントの "NetBIOS Name Sysvol Connectivity resolution" テストは、アラート テストから情報テストに *再分類* されました。 今後、このテストが失敗した場合、アラートが生成されたり、修復アクションが必要になることはなくなります。 代わりに、テストはバックグラウンドで実行され、情報についてのみ結果がログに記録されます。
 
-**変更された内容**
+**変更箇所**
 
 **NetBIOS 名 Sysvol 接続テストが*情報専用*になりました**。 以前は、このテストが失敗したとき (たとえば、ドメイン コントローラーがその **SYSVOL 共有**にアクセスするために **NetBIOS 名**を解決できなかった場合)、Connect Health で**アラートがトリガーされ**、アクションを求めるメッセージが表示されていました。 これで、**このテストでエラーが発生した場合、**Microsoft Entra Connect Health でアラートは発生しません。
 
@@ -5530,7 +5857,7 @@ AD DS 正常性監視エージェントの "NetBIOS Name Sysvol Connectivity res
 
 #### 今後の変更 - Microsoft Entra Connect Sync 構成の変更に対する管理者承認の強化
 
-**種類：** 機能の変更**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
+**型:** 機能の変更**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
 
 構成の変更に対する対話型の管理者承認を導入することで、Microsoft Entra Connect Sync のセキュリティ体制を強化しています。 この更新プログラムでは、承認された管理者がサインインし、同期設定の変更を明示的に承認し、構成の更新が意図的であり、適切なユーザーによって行われていることを確認する必要があります。
 
@@ -5554,7 +5881,7 @@ AD DS 正常性監視エージェントの "NetBIOS Name Sysvol Connectivity res
 
 #### パブリック プレビュー - SAP SuccessFactors プロビジョニング統合のワークロード ID ベースの認証
 
-**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** Entra IDへのインバウンド
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:**受信からEntra ID
 
 Microsoft Entraでは、SAP SuccessFactors プロビジョニング用のワークロード ID ベースの認証が導入されています。 この新機能により、Microsoft Entra プロビジョニング サービスは、静的な資格情報 (ユーザー名とパスワード) ではなく、Entra ワークロード ID と有効期間の短いトークンを使用して SAP SuccessFactors に対して認証できます。
 
@@ -5598,7 +5925,7 @@ Microsoft Entra IDでは、パブリック プレビューでの Entra クラウ
 
 #### 一般提供 - アカウント検出
 
-**型：** 一般提供**サービス カテゴリ:** プロビジョニング**製品機能:** サード パーティ統合
+**型:** 一般提供**サービス カテゴリ:** プロビジョニング**製品機能:** サード パーティ統合
 
 接続されたアプリケーションのアカウント検出が、Microsoft Entra ID ガバナンスで一般提供されるようになりました。 この機能により、管理者は、孤立したアカウントを含め、接続されているアプリケーション内に存在するすべてのアカウントを可視化できます。
 
@@ -5608,7 +5935,7 @@ Microsoft Entra IDでは、パブリック プレビューでの Entra クラウ
 
 #### 一般提供 - テナント グループ間の同期
 
-**型：** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:** ID ライフサイクル管理
+**型:** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:** ID ライフサイクル管理
 
 クロス テナント グループ同期を使用すると、組織はMicrosoft Entraテナント間でセキュリティ グループを同期できます。 この機能により、ソース テナントのグループ メンバーシップを一元的に管理しながら、それらのグループを 1 つ以上のターゲット テナントで使用できるようになり、テナント間のコラボレーションが簡素化され、重複するグループの管理に関連する管理オーバーヘッドが軽減されます。
 
@@ -5616,7 +5943,7 @@ Microsoft Entra IDでは、パブリック プレビューでの Entra クラウ
 
 #### 一般提供 - 最新化されたマイ アカウント ページ
 
-**種類：** 機能の変更**サービス カテゴリ:** 最新化されたマイ アカウント ページ**製品の機能:** エンド ユーザー エクスペリエンス
+**型:** 機能の変更**サービス カテゴリ:** 最新化されたマイ アカウント ページ**製品の機能:** エンド ユーザー エクスペリエンス
 
 マイ アカウント ポータル (myaccount.microsoft.com) で再設計された 3 ページの一般提供が予定されており、エンド ユーザーがより簡単かつ明確にアカウントを管理できるように最新化されたエクスペリエンスが提供されます。
 
@@ -5630,7 +5957,7 @@ Microsoft Entra IDでは、パブリック プレビューでの Entra クラウ
 
 #### 一般提供 - Microsoft Entra ID登録キャンペーンでのパスキーのサポート
 
-**型：** 一般提供**サービス カテゴリ:** MFA**製品の機能:** ID のセキュリティと保護
+**型:** 一般提供**サービス カテゴリ:** MFA**製品の機能:** ID のセキュリティと保護
 
 Microsoft登録キャンペーンでは、認証方法として Passkeys (FIDO2) がサポートされるようになりました。 管理者は、サインイン時にパスキーを登録するようにユーザーを微調整する登録キャンペーンを構成し、組織が大規模にパスキーの導入を推進できるようにします。 この最初のロールアウト エクスペリエンスは、制限のないパスキー プロファイルに含まれるユーザー向けに最適化されています。
 
@@ -5642,7 +5969,7 @@ Microsoft登録キャンペーンでは、認証方法として Passkeys (FIDO2)
 
 #### 一般提供 - システム優先認証がMicrosoft Entra IDの第 1 要素に拡張されました
 
-**型：** 一般提供**サービス カテゴリ:** MFA**製品の機能:** ID のセキュリティと保護
+**型:** 一般提供**サービス カテゴリ:** MFA**製品の機能:** ID のセキュリティと保護
 
 システム優先認証を拡張して、(2 番目の要素に加えて) Microsoftマネージド構成の**最初の要素**に適用します。 この変更により、システムはユーザーに登録された資格情報を評価し、サインイン フローの各ステップで最高ランクの認証方法を選択します。
 
@@ -5652,7 +5979,7 @@ Microsoft登録キャンペーンでは、認証方法として Passkeys (FIDO2)
 
 #### 一般提供 - Microsoft Entra 外部 IDのハイ スケール互換性 (HSC) モード
 
-**型：** 一般提供**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**型:** 一般提供**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 高スケール互換性 (HSC) モードを使用すると、**組織は既存のユーザー ディレクトリを保持しながら、Microsoft Entra 外部 IDに移行できます**。 これは、AZURE AD B2C から移行する、確立された大規模な顧客 ID プラットフォーム向けに設計されています。
 
@@ -5660,7 +5987,7 @@ HSC モードを使用すると、既存のユーザーの継続性を維持し�
 
 #### Microsoft Entra IDのパスキー (FIDO2) 用に拡張されたポリシー ストレージ
 
-**種類：** 機能の変更**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 機能の変更**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 認証方法ポリシーのパスキー (FIDO2) ポリシー サイズの制限を、専用の 20 KB の割り当てに増やしました。
 
@@ -5672,13 +5999,13 @@ HSC モードを使用すると、既存のユーザーの継続性を維持し�
 
 #### パブリック プレビュー - Azure ロールの割り当てをエンタイトルメント管理を使用して管理できるようになりました
 
-**種類:** 新機能**サービス カテゴリ:** エンタイトルメント管理**製品の機能:** ID ガバナンス
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
 
 アクセス パッケージを使用して、管理グループ、サブスクリプション、およびリソース グループ の各レベルで、Azure ロールに対する有資格割り当てとアクティブな割り当てを直接管理できるようになりました。 これにより、ロールの割り当ては、アプリ、グループなどと同じ要求、承認、ライフサイクル ガバナンス モデルに取り込まれます。これにより、最小限の特権と Just-In-Time アクセスに合わせて調整しながら、Azure リソースへのアクセスを大規模に管理しやすくなります。
 
 #### 一般提供 - ライフサイクル ワークフローを使用してエージェント ID スポンサー プランのライフサイクルを管理する
 
-**型：** 一般提供**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
+**型:** 一般提供**サービス カテゴリ:** ライフサイクル ワークフロー**製品の機能:** ID ガバナンス
 
 エージェント ID を管理する最も重要な部分の 1 つは、エージェント ID のリソースへのアクセスが最新であることを確認するために、委任された人間のユーザーが常に割り当てられていることを確認することです。 スポンサーが組織を離れる場合、エージェント ID のスポンサーシップは自動的にマネージャーに転送されます。 スポンサーシップが移転された場合、エージェント ID のアクセスとライフサイクルを管理すべき責任を負う人間のユーザーが常に存在します。 Microsoft Entra ID ガバナンス機能は、組織内でこのプロセスを効率化するのに役立ちます。 ライフサイクル ワークフローには、スポンサープランの変更が迫っていることを共同スポンサーやスポンサーのマネージャーに通知する複数のタスクが含まれます。 エージェント ID スポンサーのワークフローの設定に関するガイドについては、「 [ライフサイクル ワークフローのエージェント ID スポンサー タスク」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks)参照してください。
 
@@ -5686,7 +6013,7 @@ HSC モードを使用すると、既存のユーザーの継続性を維持し�
 
 #### 一般提供 - Microsoft Entra エージェント ID プラットフォーム
 
-**型：** 一般提供**サービス カテゴリ:** 他**製品の機能:** ID のセキュリティと保護
+**型:** 一般提供**サービスカテゴリ:** その他**製品の機能:** ID のセキュリティと保護
 
 Microsoft Entra エージェント ID プラットフォームが一般公開されました。 エージェント ID プラットフォームは、エンタープライズ環境で動作する AI エージェント専用に構築された ID と承認フレームワークを提供します。 これにより、開発者は、OAuth 2.0、MCP、A2A などの標準プロトコルを使用して、エンタープライズ レベルの認証、承認、ガバナンスを使用してエージェント ID を作成および管理できます。
 
@@ -5694,7 +6021,7 @@ Microsoft Entra エージェント ID プラットフォームが一般公開さ
 
 #### パブリック プレビュー - アカウント検出
 
-**型：** パブリック プレビュー**サービス カテゴリ:** プロビジョニング**製品機能:** サード パーティ統合
+**型:** パブリック プレビュー**サービス カテゴリ:** プロビジョニング**製品機能:** サード パーティ統合
 
 Microsoft Entra ID ガバナンスでは、パブリック プレビューで接続されているアプリケーションのアカウント検出がサポートされるようになりました。 この機能により、管理者は、孤立したアカウントを含め、接続されているアプリケーション内に存在するすべてのアカウントを可視化できます。
 
@@ -5704,19 +6031,19 @@ Microsoft Entra ID ガバナンスでは、パブリック プレビューで接
 
 #### パブリック プレビュー - 外部 ID (EEID) を使用したMicrosoft Entra IDフェデレーション
 
-**型：** パブリック プレビュー**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品機能:** サード パーティ統合
+**型:** パブリック プレビュー**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品機能:** サード パーティ統合
 
 外部 ID (EEID) を使用したMicrosoft Entra IDフェデレーションを使用すると、組織はユーザーが既存の従業員Entra ID ID を使用して顧客向けアプリケーションにサインインできるようになります。 標準ベースのフェデレーションを利用することで、ユーザーはホーム テナントで認証を行い、外部 ID テナントでホストされているアプリケーションはEntra IDからの信頼された ID アサーションに依存します。 このアプローチにより、重複するアカウントの必要性が軽減され、サインイン エクスペリエンスが合理化され、組織は従業員と顧客のシナリオ全体で一貫したセキュリティ制御を拡張できます。 詳細については、「[OpenID Connect ID プロバイダーとして Microsoft Entra ID テナントを追加する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-entra-id-federation-customers)」を参照してください。
 
 #### パブリック プレビュー - Microsoft Entra テナントのブランド化テーマを使用したアプリベースのブランド化
 
-**型：** パブリック プレビュー**サービス カテゴリ:** ユーザー エクスペリエンスと管理**製品の機能:** ユーザー認証
+**型:** パブリック プレビュー**サービス カテゴリ:** ユーザー エクスペリエンスと管理**製品の機能:** ユーザー認証
 
 Microsoft Entraテナントでは、お客様はすべてのアプリに適用される、テナント全体でカスタマイズされた単一のブランド化エクスペリエンスを作成できます。 お客様が特定のアプリケーションに対して異なるブランド化エクスペリエンスを作成できるように、ブランド化の "テーマ" の概念を導入しています。
 
 #### 今後の変更 - Microsoft Entra Connect Sync から Microsoft Entra Cloud Sync に移行する
 
-**種類:** 変更の計画**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
+**型:** 変更の計画**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
 
 組織が ID セキュリティを強化し、ゼロ トラスト戦略を進める中で、多くの組織はハイブリッド ID を管理するためのよりシンプルで信頼性の高い方法を探しています。 これらのニーズをサポートするために、[Microsoft Entra Connect Sync](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2) からクラウドネイティブ [Microsoft Entra クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync)への移行を開始しています。これにより、オンプレミスの複雑さを軽減しながら、セキュリティ、信頼性、日常の管理性が向上します。
 
@@ -5754,9 +6081,9 @@ Entra Cloud Sync への移行が正常に完了したら、
 - [クラウド同期の詳細 – しくみ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-how-it-works)
 - [ステップ バイ ステップの移行ガイダンス](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-azure-ad-connect-to-cloud-sync)
 - 移行シナリオ:
-- [同期されたActive Directory フォレストのクラウド同期をMicrosoft Entraに移行します](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-pilot-aadc-aadccp)
+- [同期されたActive Directory フォレストの Microsoft Entra Cloud Sync に移行する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-pilot-aadc-aadccp)
 - [Microsoft Entra Connect Sync Group Writeback v2 を Microsoft Entra Cloud Sync に移行する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-group-writeback)
-- [Microsoft Entra Cloud Sync と Microsoft Entra Connect Sync の機能の比較](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync)
+- [Microsoft Entra クラウド同期と Microsoft Entra Connect 同期機能の比較](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync)
 
 Microsoft Entraでは、既存の Connect Sync デプロイの運用を継続しながら、ユーザーとグループの管理をクラウドに移行できるソース オブ オーソリティ (SOA) 機能がサポートされています。 これらの機能は、環境を簡素化し、オンプレミスインフラストラクチャへの長期的な依存関係を減らし、将来の移行の準備を改善するのに役立ちます。 これが ID 戦略と一致する場合は、次のリソースが役立つ可能性があります。
 
@@ -5770,7 +6097,7 @@ Microsoft Entraでは、既存の Connect Sync デプロイの運用を継続し
 
 #### 変更の計画 - 先進認証を使用するように SCIM プロビジョニング アプリケーションを更新する
 
-**種類:** 変更の計画**サービス カテゴリ:** プロビジョニング**製品の機能:** SaaS アプリケーションへの送信
+**型:** 変更の計画**サービス カテゴリ:** プロビジョニング**製品の機能:** SaaS アプリケーションへのアウトバウンド
 
 ##### 変更される内容
 
@@ -5799,13 +6126,13 @@ Microsoft Entraでは、既存の Connect Sync デプロイの運用を継続し
 
 #### パブリック プレビュー - サインイン API での$countフィルター処理
 
-**型：** パブリック プレビュー**サービス カテゴリ:** MS Graph**製品の機能:** 監視とレポート
+**型:** パブリック プレビュー**サービス カテゴリ:** MS Graph**製品の機能:** 監視とレポート
 
 サインイン API 要求で$countを使用できるようになりました。これにより、お客様は API 要求でカウント計算を直接実行できます。 詳細については、「[クエリ パラメーターを使用してMicrosoft Graph応答をカスタマイズする](https://learn.microsoft.com/ja-jp/graph/query-parameters)」を参照してください。
 
 #### 変更の計画 - SAP SuccessFactors プロビジョニング統合の基本認証からワークロード ID ベースの認証に切り替える
 
-**種類:** 変更の計画**サービス カテゴリ:** プロビジョニング**製品の機能:** Entra IDへのインバウンド
+**型:** 変更の計画**サービス カテゴリ:** プロビジョニング**製品の機能:**受信からEntra ID
 
 Microsoft Entraでは、SAP SuccessFactors プロビジョニング用のワークロード ID ベースの認証が導入されています。 この新機能により、Microsoft Entra プロビジョニング サービスは、静的な資格情報 (ユーザー名とパスワード) ではなく、Entra ワークロード ID と有効期間の短いトークンを使用して SAP SuccessFactors に対して認証できます。
 
@@ -5844,19 +6171,19 @@ Microsoft Entraでは、SAP SuccessFactors プロビジョニング用のワー�
 
 #### 一般提供 - アカウント無効化ロジックをカスタマイズするために Workday 終了データをプリフェッチする
 
-**型：** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:** Entra IDへのインバウンド
+**型:** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:**受信からEntra ID
 
 この Workday コネクタ更新プログラムは、APAC および ANZ リージョンのワーカーに対して観察された終了処理の遅延を解決します。 管理者は、終了先読み設定を有効にしてデータをプリフェッチし、Microsoft Entra IDおよびオンプレミスの Active Directoryのアカウントのプロビジョニング解除ロジックを調整できるようになりました。 詳細については、以下を参照してください。 https://aka.ms/WorkdayTerminationLookaheadDoc
 
 #### 一般提供 - iOS および CBA での証明書ベース認証 (CBA) のサポートを第 2 要素としてMicrosoft Entra
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Microsoft Entra Certificate-Based認証 (CBA) が iOS で一般提供されるようになりました。 ネイティブ iOS サインインでは、不要なパスワードと MFA プロンプトが回避され、サポートされている 2 番目の要素として CBA が有効になり、システム優先 MFA メソッドとして優先順位を付けることができるようになりました。 ユーザーは、テナント ポリシーに基づいて、必要に応じて別の許可される MFA 方法を選択できます。 [Apple デバイスでの証明書ベースの認証のMicrosoft Entraに関する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-mobile-ios)詳細
 
 #### 一般提供 - Microsoft Identity Manager (MIM) 2016 Service Pack 3 (SP3)
 
-**型：** 一般提供**サービス カテゴリ:** Microsoft Identity Manager**製品の機能:** ID ガバナンス
+**型:** 一般提供**サービス カテゴリ:** Microsoft Identity Manager**製品の機能:** ID ガバナンス
 
 Microsoft Identity Manager (MIM) 2016 Service Pack 3 (SP3) が利用可能になりました。 SP3 では、安定性とサポート性に重点を置き、現在のプラットフォーム コンポーネント (SQL Server、SharePoint、Exchange) との互換性を最新化し、同期サービスの追加の展開オプションを追加しますAzure SQL Databaseマネージド ID 認証を使用して、ハイブリッド ID 環境の運用リスクを軽減できます。
 
@@ -5881,13 +6208,13 @@ Microsoft Identity Manager (MIM) 2016 Service Pack 3 (SP3) が利用可能にな
 
 #### 一般提供 - AP 要求元として、アクセス パッケージの所有者が許可している承認者がマイ アクセスで確認できます。
 
-**型：** 一般提供**サービス カテゴリ:** エンタイトルメント管理**製品の機能:** エンタイトルメント管理
+**型:** 一般提供**サービスカテゴリ：** エンタイトルメント管理**製品機能:** エンタイトルメント管理
 
 5 月に、要求者は、保留中のアクセス パッケージ要求の承認者の名前と電子メール アドレスをマイ アクセス ポータルで直接確認できます。これは一般提供になります。 この機能により、透明性が向上し、要求者と承認者間のコミュニケーションが効率化されます。 テナント レベルでは、すべてのメンバー (ゲスト以外) に対して承認者の可視性が既定で有効になり、Microsoft Entra管理センターのエンタイトルメント管理設定を使用して制御できます。 access パッケージ レベルでは、管理者とaccess パッケージ所有者は、承認者の可視性を構成し、access パッケージ ポリシーの詳細要求設定でテナント レベルの設定をオーバーライドすることを選択できます。 詳細については、「 [保留中の要求の承認者情報を表示する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-access#view-approver-information-for-pending-requests)」を参照してください。
 
 #### 一般提供 - システム優先 MFA メソッドの 3 番目のオプションとしての Entra CBA
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 一般提供 - iOS プラットフォームでの既知の問題により、iOS の 2 番目の要素として Entra 証明書ベースの認証 (CBA) メソッドが許可されず、 [FAQ](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-system-preferred-multifactor-authentication#faq) に記載されているシステム優先 MFA リストの最後の場所に CBA が移動されました。
 
@@ -5895,55 +6222,55 @@ Microsoft Identity Manager (MIM) 2016 Service Pack 3 (SP3) が利用可能にな
 
 #### 一般提供 - GSA iOS クライアントのサポート
 
-**型：** 一般提供**サービス カテゴリ:** iOS クライアント**製品の機能:** ネットワークアクセス
+**型:** 一般提供**サービス カテゴリ:** iOS クライアント**製品の機能:** ネットワーク アクセス
 
 iOS Global Secure Access (GSA) クライアントの一般提供についてお知らせします。 iOS および iPadOS のグローバル セキュリティで保護されたアクセス クライアントには、新しいエージェントのインストールは必要ありません。 既存の Microsoft Defender for Endpoint (MDE) を利用して、Microsoft 365、インターネット アクセス、プライベート アクセスのために Microsoft SSE 経由でトラフィックをルーティングします。
 
 #### 一般提供 - Entra CBA 証明機関 (CA) のスコープ
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Microsoft Entraでの Entra CBA 証明機関 (CA) スコープを使用すると、テナント管理者は、特定の証明機関 (CA) の使用を定義されたユーザー グループに制限できます。 この機能は、承認されたユーザーのみが特定の CA によって発行された証明書を使用して認証できるようにすることで、証明書ベースの認証 (CBA) のセキュリティと管理性を強化します。 証明機関 [(CA) のスコープ](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive#certificate-authority-ca-scoping)の詳細
 
 #### 一般提供 - ファイルの種類に基づくネットワーク コンテンツ フィルタリング
 
-**型：** 一般提供**サービス カテゴリ:** インターネット Access**製品の機能:** ネットワークアクセス
+**型:** 一般提供**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
 
 グローバル セキュリティで保護されたアクセスでは、ファイルの種類に基づくネットワーク ベースのコンテンツ フィルター処理がサポートされます。 これにより、ネットワーク経由で GenAI および SaaS アプリへのファイル転送を監視および制御して、コンテンツの不正な流出を防ぐことができます。 詳細については、「 [ネットワーク ファイルのコンテンツをフィルター処理するコンテンツ ポリシーを作成する](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-network-content-filtering)」を参照してください。
 
 #### 一般提供 - リモート ネットワーク用 GSA クラウド ファイアウォール
 
-**型：** 一般提供**サービス カテゴリ:** インターネット Access**製品の機能:** ネットワークアクセス
+**型:** 一般提供**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
 
 お客様は、GSA クラウド ファイアウォールを使用して、ブランチ オフィスから GSA リモート ネットワーク機能を介して取得したすべてのインターネット トラフィックに対して、管理者が構成可能な 5 タプル (ソース IP、宛先 IP、プロトコル、送信元ポート、宛先ポート) ベースのフィルター処理を適用できます。 詳細については、「 [グローバル セキュア アクセス クラウド ファイアウォールの構成](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-cloud-firewall)」を参照してください。
 
 #### 一般提供 – アプリケーション用 SDK を使用したブラウザー委任 (Web ビュー) フローによる Entra 外部 ID ネイティブ認証でのソーシャル ID プロバイダーの有効化
 
-**型：** 一般提供**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** 開発者エクスペリエンス
+**型:** 一般提供**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** 開発者エクスペリエンス
 
 ネイティブ認証を使用して Entra External ID のアプリケーションの安全なサインインとサインアップ エクスペリエンスを構築します。また、開発者向け SDK を使用したブラウザー委任 (Web ビュー) 認証を通じて、Google、Facebook、Apple などのソーシャル ID プロバイダーのサポートを利用できます。 詳細については、「[Microsoft Entra 外部 IDでのネイティブ認証](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication)」を参照してください。
 
 #### 一般提供 - PIM のアクティブ化ごとに MFA などの条件付きアクセス ポリシーを適用する
 
-**型：** 一般提供**サービスカテゴリ:** 特権ID管理**製品機能:** 特権アイデンティティ管理
+**型:** 一般提供**サービス カテゴリ:** Privileged Identity Management**製品の機能:** Privileged Identity Management
 
 ロールのアクティブ化のための条件付きアクセスを使用して再認証を構成するための一般提供Microsoft Entra Privileged Identity Management機能。 詳細については、「[アクティブ化時に認証コンテキストMicrosoft Entra 条件付きアクセス要求](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings#on-activation-require-microsoft-entra-conditional-access-authentication-context)する」を参照してください。
 
 #### 一般提供 - ライセンスの使用
 
-**型：** 一般提供**サービス カテゴリ:** レポーティング**製品の機能:** 監視とレポート
+**型:** 一般提供**サービス カテゴリ:** レポート**製品の機能:** 監視とレポート
 
 Microsoft Entra 管理センターの [**ライセンスの使用状況]** ページは、テナント全体の機能の使用状況を可視化することで、お客様が Entra ライセンスを最適化するのに役立ちます。 所有している P1、P2、Suite ライセンスEntra ID数と、各ライセンスの種類にマップされた条件付きアクセスやリスクベースの条件付きアクセスなどの主要な機能の使用状況が表示されます。 また、過去 6 か月間の使用状況の傾向を確認することもできます。 このビューでは、ライセンスフットプリント、Entra から派生する価値、およびテナント内の潜在的な過剰使用リスクをより明確に理解できます。 詳細については、「[Microsoft Entra ライセンスの使用状況に関する分析情報](https://learn.microsoft.com/ja-jp/entra/fundamentals/concept-license-usage-insights)」を参照してください。
 
 #### 一般提供 - Microsoft Entra CBA の発行者ヒント
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 発行者ヒントは現在一般提供されており、ユーザーが信頼され、組織に対して有効な証明書のみを選択するように求められることで、Entra 証明書ベース認証 (CBA) のサインイン エクスペリエンスを向上させることができます。 これにより、混乱を減らし、サインイン エラーを最小限に抑え、特に複数の証明書がインストールされているデバイスでの証明書の選択を合理化します。 発行者のヒントは、証明書の発行方法や管理方法を変更することなく、セキュリティと使いやすさの両方を強化するように設計されています。 詳細については、「 [発行者のヒント](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive#issuer-hints)」を参照してください。
 
 #### 一般提供 - 構成可能なトークンの有効期間ポリシー
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** プラットフォーム
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** プラットフォーム
 
 構成可能なトークン有効期間ポリシーが、Microsoft Entra IDで一般提供されるようになりました。 この機能を使用すると、管理者は、トークンの有効期間ポリシーを作成してアプリケーションとサービス プリンシパルに割り当てることで、Microsoft ID プラットフォームによって発行されるアクセス トークン、ID トークン、SAML トークンの有効期間をカスタマイズできます。
 
@@ -5953,7 +6280,7 @@ Microsoft Entra 管理センターの [**ライセンスの使用状況]** ペ�
 
 #### 変更の計画 – エージェント レジストリを Microsoft Agent 365 に統合する
 
-**種類:** 変更の計画**サービス カテゴリ:** 他**製品の機能:** ディレクトリ
+**型:** 変更の計画**サービスカテゴリ:** その他**製品の機能:** ディレクトリ
 
 Microsoft では、テナント内のすべてのエージェントの監視、管理、セキュリティ保護を容易にするために、エージェント管理エクスペリエンスを統合しています。 エージェント 365 は、統一されたカタログ、一貫性のある可視性、および簡素化された管理を提供する、単一の信頼できるソースになります。
 
@@ -5973,7 +6300,7 @@ Microsoft では、テナント内のすべてのエージェントの監視、�
 
 #### パブリック プレビュー - Microsoft Entraバックアップと回復が利用可能になりました
 
-**型：** パブリック プレビュー**サービス カテゴリ:** Entra のバックアップと回復**製品の機能:** Entra のバックアップと回復
+**型:** パブリック プレビュー**サービス カテゴリ:** Entra のバックアップと回復**製品の機能:** Entra のバックアップと回復
 
 Microsoft Entraバックアップと回復は、偶発的な変更や悪意のある更新後にテナントを復元するのに役立つ組み込みのソリューションです。 既定では、重要なディレクトリ オブジェクト (ユーザー、グループ、アプリケーション、サービス プリンシパル、マネージド ID、条件付きアクセス ポリシー、名前付き場所、エージェント ID、認証および承認ポリシーなど) が自動的にバックアップされるため、管理者はそれらを以前に既知の良好な状態にすばやく復元できます。
 
@@ -5983,25 +6310,25 @@ Microsoft Entraバックアップと回復は、偶発的な変更や悪意の�
 
 #### パブリック プレビュー - Entra Kerberos を使用した Entra ハイブリッド参加
 
-**型：** パブリック プレビュー**サービスカテゴリ:** デバイス登録および管理**製品の機能:** デバイス ライフサイクル管理
+**型:** パブリック プレビュー**サービス カテゴリ:** デバイスの登録と管理**製品の機能:** デバイス ライフサイクル管理
 
 この新機能により、Windows < デバイスはプロビジョニング時>C0>Hybrid Entra にすぐに参加できるようになります、Entra Connect 同期を待機したり、AD FS を要求したりすることはありません。 Entra Kerberos を活用することで、お客様はハイブリッド ID アーキテクチャを最新化しながら、インフラストラクチャの複雑さとレガシ フェデレーション コンポーネントへの依存を軽減できます。 詳細については、「Microsoft Entra Microsoft Entra Kerberos (プレビュー)を参照してください。
 
 #### 一般提供 - Microsoft Entra IDでの同期されたパスキー
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Microsoft Entra IDでは、一般提供の認証方法として同期されたパスキーがサポートされるようになりました。 同期されたパスキーは FIDO2 ベースの資格情報であり、組み込みまたはサードパーティのパスキー プロバイダーに格納でき、ユーザーのデバイスで使用できます。 管理者は、認証方法ポリシーのパスキー プロファイルを使用して、同期されたパスキーとデバイス バインド パスキーの使用を管理できます。 既存のパスキー構成は、同じEntra ID認証ポリシーとレポート サーフェイスを使用して管理できます。 詳細については、「 Microsoft Entra IDを参照してください。
 
 #### 一般提供 - Microsoft Entra ID用 SCIM 2.0 API
 
-**型：** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:** ID ライフサイクル管理
+**型:** 一般提供**サービス カテゴリ:** プロビジョニング**製品の機能:** ID ライフサイクル管理
 
 SCIM 2.0 API は、クロスドメイン ID 管理システム (SCIM) 2.0 仕様を使用して、Microsoft Entraでユーザーとグループを管理するための標準ベースのオプションを顧客、開発者、パートナーに提供します。 詳細については、「[ENable Microsoft Entra SCIM 2.0 API](https://aka.ms/EnableEntraSCIMAPI)を参照してください。
 
 #### パブリック プレビュー - テナント間セキュリティ グループの同期
 
-**型：** パブリック プレビュー**サービス カテゴリ:** プロビジョニング**製品の機能:** コラボレーション
+**型:** パブリック プレビュー**サービス カテゴリ:** プロビジョニング**製品の機能:** コラボレーション
 
 クロステナント グループ同期が導入されました。これは、組織がMicrosoft Entraテナント間でセキュリティ グループを同期できるようにする新機能です。 この機能により、ソース テナントのグループ メンバーシップを一元的に管理しながら、それらのグループを 1 つ以上のターゲット テナントで使用できるようになり、テナント間のコラボレーションが簡素化され、重複するグループの管理に関連する管理オーバーヘッドが軽減されます。
 
@@ -6009,7 +6336,7 @@ SCIM 2.0 API は、クロスドメイン ID 管理システム (SCIM) 2.0 仕様
 
 #### パブリック プレビュー - WindowsでのパスキーのMicrosoft Entra
 
-**型：** パブリック プレビュー**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** パブリック プレビュー**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Windowsのパスキー Microsoft Entraパブリック プレビューで使用できるようになりました。 この機能を使用すると、ユーザーはデバイスバインドのパスキーをローカル Windows Hello コンテナーに直接登録し、それらを使用して、Windows Hello生体認証または PIN を使用してMicrosoft Entra IDにサインインできます。
 
@@ -6017,7 +6344,7 @@ Windowsの Entra パスキーは標準の FIDO2 資格情報として動作し�
 
 #### 一般提供 - Microsoft Entra IDのパスキー プロファイル
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 Microsoft Entra IDのパスキー プロファイルが一般公開されました。 パスキー プロファイルは、管理者が異なる要件を持つ複数のプロファイルを定義し、特定のユーザー グループを対象とできるようにすることで、パスキー (FIDO2) 認証を管理するための構造化された方法を提供します。
 
@@ -6025,19 +6352,19 @@ Microsoft Entra IDのパスキー プロファイルが一般公開されまし�
 
 #### パブリック プレビュー - テナント のガバナンス関係
 
-**型：** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+**型:** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
 
 この機能を使用すると、管理者はテナント ガバナンス関係を要求して受け入れ、管理テナントに対するアクセス権と管理制御を管理者に付与できます。 詳細については、「[Microsoft Entra テナント ガバナンスのドキュメント (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/overview)を参照してください。
 
 #### パブリック プレビュー - 関連テナント
 
-**型：** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+**型:** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
 
 この機能を使用すると、管理者は、B2B アクティビティまたは共有課金情報によって自分に接続されている関連テナントを検出できます。 管理者は、この情報を使用して、テナント のガバナンス関係を要求および確立したり、潜在的なリスクを検疫したりすることができます。 詳細については、「[Microsoft Entra テナント ガバナンスのドキュメント (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/overview)を参照してください。
 
 #### パブリック プレビュー - テナント構成管理管理ポータルのエクスペリエンス
 
-**型：** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+**型:** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
 
 Entra 管理センターを使用して、Entra テナント ガバナンスのテナント構成管理機能を管理できるようになりました。 このエクスペリエンスを使用すると、次のことができます。
 
@@ -6049,7 +6376,7 @@ Entra 管理センターを使用して、Entra テナント ガバナンスの�
 
 #### 一般提供 - Phish-Resistant MFA 資格情報を使用した認証に対する Linux の Microsoft 単一 Sign-On のサポート
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** SSO
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** SSO
 
 このリリースで提供される主な機能強化は次のとおりです。
 
@@ -6063,15 +6390,15 @@ Entra 管理センターを使用して、Entra テナント ガバナンスの�
 
 #### パブリック プレビュー - セキュリティで保護されたアドオン テナントの作成
 
-**型：** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+**型:** パブリック プレビュー**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
 
 アクセス許可を持つユーザーは、ホーム テナントによって所有および管理されるアドオン テナントを作成できるようになりました。 ガバナンスは、テナントのガバナンス関係を通じて確立され、管理者に GDAP を介したアクセスと制御を許可します。 詳細については、「[Microsoft Entra テナント ガバナンスのドキュメント (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/overview)を参照してください。
 
 #### パブリック プレビュー - 条件付きアクセス最適化エージェントを使用したパスキー導入キャンペーン
 
-**型：** パブリック プレビュー**Service category:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
+**型:** パブリック プレビュー**サービス カテゴリ:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
 
-**条件付きアクセスの最適化エージェントでは、パブリック プレビューでのパスキー導入キャンペーンがサポートされるようになりました。これにより、組織は構造化された自動化された方法でフィッシングに強い認証を展開できます。**
+**条件付きアクセスの最適化エージェントでは、パブリック プレビューでのパスキー導入キャンペーンがサポートされるようになりました。これにより、組織は構造化された自動化された方法でフィッシングに対する耐性のある認証を展開できます。**
 
 この機能を使用すると、エージェントはユーザーとデバイスの準備状況を評価し、推奨される展開計画を生成し、必要な手順をユーザーに案内し、ユーザーの準備ができたら条件付きアクセス ポリシーを自動的に適用できます。 キャンペーンは、前提条件が満たされると継続的に進行し、大規模なパスキーロールアウトの手動作業を減らします。
 
@@ -6079,13 +6406,13 @@ Entra 管理センターを使用して、Entra テナント ガバナンスの�
 
 #### パブリック プレビュー - 条件付きアクセス エージェントを使用した段階的ロールアウト
 
-**型：** パブリック プレビュー**Service category:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
+**型:** パブリック プレビュー**サービス カテゴリ:** 条件付きアクセス**製品の機能:** ID のセキュリティと保護
 
 **条件付きアクセスの最適化エージェント**を使用して、レポートのみの条件付きアクセス ポリシー*を*段階的に安全にロールアウトできるようになりました。 プロセスを開始すると、エージェントはサインイン データを分析して、リスクの低い段階的な展開計画を推奨します。小規模なユーザー グループから始まり、徐々に拡張されるため、ポリシーを確実にオンにして、ユーザーへの影響を最小限に抑えることができます。 詳細については、「 [条件付きアクセス最適化エージェントの段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/security-copilot/conditional-access-agent-optimization-phased-rollout)」を参照してください。
 
 #### 一般提供 - マイ グループでの新しい M365 グループ作成エクスペリエンス
 
-**型：** 一般提供**サービス カテゴリ:** グループ管理**製品の機能:** エンド ユーザー エクスペリエンス
+**型:** 一般提供**サービス カテゴリ:** グループ管理**製品の機能:** エンド ユーザー エクスペリエンス
 
 **[My Groups](https://myaccount.microsoft.com/groups)** でのMicrosoft 365グループ作成エクスペリエンスが改善され、グループ所有者は最初からより詳細に制御および明確になります。 更新されたエクスペリエンスでは、作成時にキー グループ、電子メール、およびセキュリティ設定を構成できるため、後で管理者のヘルプを追加しなくても、グループが期待した方法で動作します。
 
@@ -6100,33 +6427,33 @@ Entra 管理センターを使用して、Entra テナント ガバナンスの�
 
 #### 一般提供 - Microsoft Entra Connect Health で TLS 1.2 が適用されるようになりました
 
-**型：** 一般提供**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
+**型:** 一般提供**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
 
 Entra Connect Health 用の TLS 1.2 への完全な移行が完了し、セキュリティ強化の一環として従来の TLS 1.1 参照が削除されました。 正常性エージェントが最新であり、送信接続に TLS 1.2 を使用するようにサーバーが構成されていることを確認します。
 
 **これが重要な理由** TLS 1.1 は、セキュリティの脆弱性により非推奨とされます。 この変更は、エージェント間の通信を保護し、最新のコンプライアンスの期待に合わせて調整するのに役立ちます。
 
-**実行する必要がある操作** Entra Connect Health エージェントが最新であり、送信接続に TLS 1.2 を使用するようにサーバーが構成されていることを確認します。
+**必要な操作** Entra Connect Health エージェントが最新であり、送信接続に TLS 1.2 を使用するようにサーバーが構成されていることを確認します。
 
 - 環境内で [TLS 1.2](https://learn.microsoft.com/ja-jp/troubleshoot/entra/entra-id/ad-dmn-services/enable-support-tls-environment) サポートを有効にする
 
 #### 一般提供 - Microsoft Entra 外部 IDでの Just-In-Time パスワード移行
 
-**型：** 一般提供**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**型:** 一般提供**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
-Just-in-Time パスワード移行は、Microsoft Entra 外部 ID.
+**Just-In-Time パスワード移行は、Microsoft Entra 外部 IDで一般提供されるようになりました。**
 
 お客様は、最初のサインイン時にユーザー パスワードを安全に移行できるため、ユーザーはパスワードの強制的なリセットなしで既存の資格情報を引き続き使用できます。 これにより、移行のリスクと運用上のオーバーヘッドを軽減しながら、Azure AD B2C やその他の ID プロバイダーからの移行をスムーズに行えます。
 
 #### 一般提供 - Entra 外部 ID ネイティブ認証での電子メールおよび SMS OTP MFA の有効化
 
-**型：** 一般提供**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** 開発者エクスペリエンス
+**型:** 一般提供**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** 開発者エクスペリエンス
 
 ネイティブ認証を使用して Entra External ID でアプリケーションの安全なサインインとサインアップ エクスペリエンスを構築します。電子メールと SMS OTP MFA は開発者向けの [SDK と API を](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication)通じて利用できます。
 
 #### 一般提供 - テナント構成管理 API
 
-**型：** 一般提供**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
+**型:** 一般提供**サービス カテゴリ:** テナント ガバナンス**製品の機能:** テナント ガバナンス
 
 テナント構成管理 API を使用すると、組織はテナントの現在の構成設定のスナップショットを JSON 形式で取得し、ドリフトを継続的に監視することで構成設定を適用できます。
 
@@ -6134,7 +6461,7 @@ Just-in-Time パスワード移行は、Microsoft Entra 外部 ID.
 
 #### 一般提供 – 認証方法ポリシー更新監査ログの読みやすさの向上
 
-**型：** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
+**型:** 一般提供**サービス カテゴリ:** 認証 (ログイン)**製品の機能:** ユーザー認証
 
 2026 年 4 月から、読みやすくわかりやすくするために、認証方法ポリシーの更新と認証方法のポリシー リセット監査ログ アクティビティが更新されました。 以前は、少数の設定のみが変更された場合でも、監査ログには、古い値と新しい値の両方に完全な認証方法ポリシー ペイロードが含まれていました。 この更新プログラムでは、監査ログ エントリは、変更された特定のプロパティと、対応する古い値と新しい値のみを表示するようになりました。
 
@@ -6163,21 +6490,21 @@ Just-in-Time パスワード移行は、Microsoft Entra 外部 ID.
 
 #### 一般提供 - Microsoft Entra 外部 IDのデバイス承認付与フロー
 
-**種類:** 新機能**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 Microsoft Entra ID (ワークフォース テナント) と同様に、Microsoft Entra 外部 ID (外部テナント) でデバイス承認付与フローがサポートされるようになりました。これにより、ユーザーはスマート テレビ、IoT デバイス、プリンターなどの入力に制約のあるデバイスにサインインできます。 詳細については、「 [OAuth 2.0 デバイス承認の付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-device-code)」を参照してください。
 
 #### 一般提供 - ユーザー名/エイリアスを使用したサインイン
 
-**種類:** 新機能**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 Microsoft Entra 外部 ID (EEID) では、ローカルの電子メールとパスワードで認証するユーザーは、代替サインイン識別子としてユーザー名 (エイリアス) を使用してサインインできるようになりました。 このエイリアスは、顧客またはメンバー ID、保険番号、フリークエント チラシ番号、または選択したユーザー名を表すことができます。 エイリアスは、ユーザーから収集したり、セルフサービス サインアップ中に割り当てたり、Microsoft Graph APIまたはMicrosoft Entra 管理センターを使用してユーザーの作成時またはユーザーの更新時に割り当てたりすることができます。 詳細については、「 [エイリアスを使用したサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-sign-in-alias)」を参照してください。
 
 #### 今後の変更 - Microsoft Entraロールを持つユーザーのハードマッチをブロックするMicrosoft Entra接続セキュリティ更新プログラム
 
-**種類:** 変更の計画**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
+**型:** 変更の計画**サービス カテゴリ:** Entra Connect**製品の機能:** Entra Connect
 
-** Microsoft Entra Connect Sync と Cloud Sync でハードマッチングが行われますか?**
+**Microsoft Entra Connect Sync と Cloud Sync のハードマッチングとは**
 
 Microsoft Entra Connect または Cloud Sync がActive Directoryから新しいオブジェクトを追加すると、Microsoft Entra ID サービスは、受信オブジェクトの sourceAnchor 値を既存のクラウド マネージド オブジェクトの OnPremisesImmutableId 属性に対して検索することで、受信オブジェクトと Entra オブジェクトの照合を試みます。Microsoft Entra ID。 一致するものがある場合、Microsoft Entra Connect または Cloud Sync はそのオブジェクトのソースまたは機関 (SoA) を引き継ぎ、"ハードマッチ" と呼ばれる受信Active Directory オブジェクトのプロパティで更新します。
 
@@ -6210,7 +6537,7 @@ Microsoft Entra IDの外部認証方法が、新しい名前 (外部多要素認
 
 #### 一般提供 - Microsoft Entra 外部 IDでサポートされているカスタム禁止パスワード リスト
 
-**種類:** 新機能**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 EEID 管理者は、既にサポートされている [グローバル禁止パスワード リスト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad#global-banned-password-list) に加えて、パスワードの作成時とリセット時にブロックする特定の文字列を追加できるようになりました。 詳細については、「 [パスワード保護 - カスタム禁止パスワードリスト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad#custom-banned-password-list)」を参照してください。
 
@@ -6222,13 +6549,13 @@ EEID 管理者は、既にサポートされている [グローバル禁止パ�
 
 #### パブリック プレビュー - Microsoft Entra登録を使用したWindows クライアントの BYOD サポート
 
-**種類:** 新機能**サービス カテゴリ:** BYOD のサポート**製品の機能:** ネットワークアクセス
+**種類:** 新機能**サービス カテゴリ:** BYOD のサポート**製品の機能:** ネットワーク アクセス
 
 Microsoft Entra登録済みデバイスを使用したWindowsに対する Bring Your Own Device (BYOD) のサポートがパブリック プレビューで利用できるようになりました。 ユーザーとパートナーは、自分のデバイスから企業リソースをaccessできます。 管理者は、プライベート アプリケーション トラフィック プロファイルを内部ゲスト ユーザーを含む内部アカウントに割り当てることができます。 詳細については、「[Bring Your Own Device (Preview)](https://learn.microsoft.com/ja-jp/entra/global-secure-access/concept-bring-your-own-device)を参照してください。
 
 #### 一般提供 - カスタム ブロック ページ
 
-**種類:** 新機能**サービス カテゴリ:** インターネット Access**製品の機能:** ネットワークアクセス
+**種類:** 新機能**サービス カテゴリ:** インターネット アクセス**製品の機能:** ネットワーク アクセス
 
 GSA でユーザーが危険な、NSFW、または承認されていないサイトまたはアプリにアクセスできないようにポリシーを構成すると、Microsoft Entra Internet Accessブランド化された明確な HTML エラー メッセージが表示されます。 多くの管理者から、会社のスタイル ガイドに合わせたテキスト、会社の使用条件に関するドキュメントへの吹き出し、IT ワークフローへのハイパーリンクなどを使用して、そのエクスペリエンスのカスタマイズを開始したいとお聞きしました。
 
@@ -6245,11 +6572,11 @@ GSA でユーザーが危険な、NSFW、または承認されていないサイ
 
 Microsoft Entra Connect Sync では、[Windows Server 2025](https://www.microsoft.com/evalcenter/download-windows-server-2025) が正式にサポートされるようになりました。 つまり、Microsoft Entra Connect Sync を 2025 年Windows Server実行しているサーバーに確実にインストールして実行できるため、ハイブリッド ID 環境で最新のWindows Server拡張機能を最大限に活用できます。
 
- この更新プログラムにより、組織は ID 同期サーバーを 2025 年Windows Serverにためらうことなくアップグレードできます。 Windows Server 2025 では、セキュリティ、パフォーマンス、柔軟性を向上させる高度な機能が提供され、エンジニアリング チームはこのプラットフォームで Microsoft Entra Connect Sync を徹底的に検証しました。 多くのお客様は、セキュリティの強化、パフォーマンスの向上、および管理機能の向上を活用するために、Windows Server 2025 を採用することを熱望しています。 正式なサポートが導入されたので、信頼性の高い完全にサポートされているハイブリッド ID ソリューションを維持しながら、これらの機能強化の恩恵を受けることができます。
+**これが何を意味するか:**この更新プログラムを使用すると、組織は迷うことなく ID 同期サーバーを Windows Server 2025 にアップグレードできます。 Windows Server 2025 では、セキュリティ、パフォーマンス、柔軟性を向上させる高度な機能が提供され、エンジニアリング チームはこのプラットフォームで Microsoft Entra Connect Sync を徹底的に検証しました。 多くのお客様は、セキュリティの強化、パフォーマンスの向上、および管理機能の向上を活用するために、Windows Server 2025 を採用することを熱望しています。 正式なサポートが導入されたので、信頼性の高い完全にサポートされているハイブリッド ID ソリューションを維持しながら、これらの機能強化の恩恵を受けることができます。
 
 Microsoft Entra Connect Sync .msi インストール ファイルは、[Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) のMicrosoft Entra 管理センターでのみ使用できます。 利用可能なバージョンの詳細については、 [バージョン履歴ページ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history) を参照してください。
 
-** Cloud Sync:** Microsoft Entra Cloud Sync への移行は、クラウドから動作し、お客様がオンラインで同期設定を設定および管理できる同期クライアントです。 Microsoft ではクラウド同期の使用をお勧めしています。クラウド同期を通じて同期エクスペリエンスを向上する新機能が導入されているためです。クラウド同期がご自分に適した選択肢であれば、それを選択すると、将来移行しなくて済むようになります。 [サポートされている同期シナリオの比較](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios)を使用して、Cloud Sync が適切な同期クライアントであるかどうかを確認します。
+**クラウド同期への移行を検討する:** Microsoft Entra Cloud Sync は、クラウドから動作し、お客様がオンラインで同期設定を設定および管理できるようにする同期クライアントです。 Microsoft ではクラウド同期の使用をお勧めしています。クラウド同期を通じて同期エクスペリエンスを向上する新機能が導入されているためです。クラウド同期がご自分に適した選択肢であれば、それを選択すると、将来移行しなくて済むようになります。 [サポートされている同期シナリオの比較](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios)を使用して、Cloud Sync が適切な同期クライアントであるかどうかを確認します。
 
 #### パブリック プレビュー - マイ アカウントの新しいエンド ユーザー のホーム ページ
 
@@ -6259,13 +6586,13 @@ Microsoft Entra Connect Sync .msi インストール ファイルは、[Microsof
 
 #### 一般提供 - 21Vianet が運営するMicrosoft Azureで利用可能な Microsoft Entra プロビジョニング サービス
 
-**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** SaaS アプリケーションへの送信
+**種類:** 新機能**サービス カテゴリ:** プロビジョニング**製品の機能:** SaaS アプリケーションへのアウトバウンド
 
 Microsoft Entra プロビジョニング サービスは、21Vianet/China クラウドで、API 駆動型プロビジョニング、クラウド同期、中国テナント間のクロステナント同期、非ギャラリー/カスタム アプリケーションの SCIM プロビジョニング、オンプレミス アプリ プロビジョニング (ECMA) のシナリオで使用できます。 Workday、SuccessFactors、AWS などの特定のギャラリー コネクタは、環境にオンボードされません。 詳細については、「 [ギャラリー アプリケーションでは、米国政府または 21Vianet (中国) クラウドでのプロビジョニングはサポートされていません](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/known-issues#gallery-application-doesnt-support-provisioning-in-us-government-or-21vianet-china-clouds)」を参照してください。
 
 #### 一般提供 - My Access で以前に承認されたaccess パッケージの割り当てを取り消す
 
-**種類:** 新機能**サービス カテゴリ:** エンタイトルメント管理**製品の機能:** ID ガバナンス
+**種類:** 新機能**サービスカテゴリ：** エンタイトルメント管理**製品の機能:** ID ガバナンス
 
 3 月末までにMicrosoft Entra ID ガバナンス承認者は、承認が既に付与された後、アクセス パッケージへのアクセスを取り消すことができます。 これにより、承認者は、変更、間違い、または更新されたビジネス ニーズに対応するための制御が強化されます。 この更新プログラムを使用すると、承認者は、事前の承認の決定を元に戻し、要求者のaccessをaccess パッケージに直ちに削除できます。 複数の承認者が同じ承認者グループに属している場合でも、最初に要求を承認した承認者のみが取り消すことができます。 詳細については、「 [要求の取り消し」を](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-approve#revoke-a-request)参照してください。
 
@@ -6273,7 +6600,7 @@ Microsoft Entra プロビジョニング サービスは、21Vianet/China クラ
 
 #### 一般提供 - 同期されたオンプレミス AD ユーザーの機関のソースをクラウド ユーザーに変換する機能が利用可能になりました
 
-**種類:** 新機能**サービス カテゴリ:** [ユーザー管理]**製品機能:** Microsoft Entra Cloud Sync
+**種類:** 新機能**サービス カテゴリ:** ユーザー管理**製品機能:** Microsoft Entra クラウド同期
 
 Microsoft Entra IDに対するオブジェクト レベルのソース オブ オーソリティ (SOA) 切り替えの一般提供についてお知らせします。 この機能を使用すると、管理者は個々のユーザーを Active Directory (AD) と同期してから、Microsoft Entra ID内のクラウド管理アカウントに移行できます。 これらのユーザーは AD 同期に関連付けられなくなり、ネイティブ クラウド ユーザーと同様に動作するため、柔軟性と制御性が向上します。 この機能により、組織は AD への依存を徐々に減らし、クラウドへの移行を簡素化しながら、ユーザーや日常業務の中断を最小限に抑えることができます。 Microsoft Entra Connect Sync と Cloud Sync の両方がこの SOA スイッチを完全にサポートしているため、スムーズな移行プロセスが保証されます。
 
@@ -6289,7 +6616,7 @@ Microsoft Entra ID ガバナンスゲスト課金メーターの適用がエン�
 
 #### 一般提供 - Microsoft Entra 外部 IDのクライアント資格情報
 
-**種類:** 新機能**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 Entra External ID でのクライアント資格情報の一般提供についてお知らせします。 OAuth 2.0 クライアント資格情報付与フローでは、Web サービス (機密クライアント) が、別の Web サービスを呼び出すときにユーザーを偽装するのではなく、独自の資格情報を使用して認証を行うことができます。 アクセス許可は、管理者によってアプリケーション自体に直接付与されます。
 
@@ -6297,7 +6624,7 @@ Entra External ID でのクライアント資格情報の一般提供につい�
 
 #### 一般提供 - Entra 外部 ID のブランド化テーマを使用したアプリベースのブランド化
 
-**種類:** 新機能**サービスカテゴリ：** B2C - コンシューマーアイデンティティ管理**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** B2C - コンシューマー ID 管理**製品の機能:** B2B/B2C
 
 Entra External ID (EEID) では、お客様はすべてのアプリに適用される、テナント全体でカスタマイズされた単一のブランド化エクスペリエンスを作成できます。 お客様が特定のアプリケーションに対して異なるブランド化エクスペリエンスを作成できるように、ブランド化の "テーマ" の概念を導入しています。 新しいライブ プレビュー機能は、保存する前に変更をすばやく視覚化するのにも役立ちます。 詳細については、「 [ブランド化テーマを使用してアプリケーションのサインイン エクスペリエンスをカスタマイズ](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps)する」を参照してください。
 
@@ -6312,19 +6639,19 @@ Entra External ID (EEID) では、お客様はすべてのアプリに適用さ�
 
 #### 一般提供 - Entra 外部 ID のセッション制御の条件付きAccess ポリシー
 
-**種類:** 新機能**Service category:** 条件付きアクセス**製品の機能:** B2B/B2C
+**種類:** 新機能**サービス カテゴリ:** 条件付きアクセス**製品の機能:** B2B/B2C
 
 EEID 管理者は、条件付きAccessで永続的なブラウザー セッションとサインイン頻度を構成できます。 詳細については、「[Conditional Access: セッション制御を効果的に管理する](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-session)を参照してください。
 
 #### 一般提供 - ドメイン コントローラーの Entra プライベート Access
 
-**種類:** 新機能**サービス カテゴリ:** プライベート アクセス**製品の機能:** ネットワークアクセス
+**種類:** 新機能**サービス カテゴリ:** プライベート アクセス**製品の機能:** ネットワーク アクセス
 
 ID の脅威からドメイン コントローラーを保護しながら、オンプレミスのアプリケーション (ローカルからローカルへのaccessなど) からアクセスした場合に、MFA をオンプレミス アプリケーションに取り込みます。 Kerberos 認証にドメイン コントローラーを使用するプライベート アプリに対してセキュリティで保護されたaccessを有効にします。 詳細については、「Active Directory ドメイン コントローラーの[構成Microsoft Entra Private Access](https://learn.microsoft.com/ja-jp/entra/global-secure-access/how-to-configure-domain-controllers)を参照してください。
 
 #### 一般提供 - リソースの除外を使用 *して、すべてのリソース* ポリシーの適用を強化しました
 
-**種類：** 機能の変更**Service category:** 条件付きアクセス**製品機能:** アクセス制御
+**型:** 機能の変更**サービス カテゴリ:** 条件付きアクセス**製品の機能:** Access Control
 
 Microsoft Entra 条件付きアクセスでは、リソースの除外を含むすべてのリソースを対象とするポリシーを、狭い認証フローのセットで適用する方法を強化しています。 この変更後、クライアント アプリケーションが [OIDC](https://learn.microsoft.com/ja-jp/entra/identity-platform/scopes-oidc#openid-connect-scopes) または [固有のディレクトリ スコープ](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#legacy-conditional-access-behavior-when-an-all-resources-policy-has-a-resource-exclusion)のみを要求するユーザー サインインでは、1 つ以上のリソース除外を持つすべてのリソースを対象とする条件付きアクセス ポリシー、または AD Graph Azure明示的にターゲットとするポリシーが適用されます。 これにより、クライアント アプリケーションによって要求されたスコープ セットに関係なく、ポリシーが一貫して適用されます。 詳細については、「[すべてのリソース ポリシーにリソース除外がある場合の新しい条件付きAccess動作](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#new-conditional-access-behavior-when-an-all-resources-policy-has-a-resource-exclusion)を参照してください。
 <!-- /MSL-PAGE -->

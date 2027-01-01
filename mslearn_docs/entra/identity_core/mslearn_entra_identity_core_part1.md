@@ -9,8 +9,6 @@ Pages in this file: 55
 ## Microsoft Entra ID のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity
-- Service: entra-id
-- Article date: 2025-10-23
 - Summary: Microsoft Entra ID は、コア ディレクトリ サービス、アプリケーション アクセス管理、ID 保護を 1 つのソリューションに組み合わせた、Microsoft のマルチテナント、クラウドベースのディレクトリ、ID 管理サービスです。
 
 Microsoft Entra ID を使用してユーザー ID を管理し、アプリ、データ、リソースへのアクセスを制御します。
@@ -89,8 +87,6 @@ ID を保護するためのセキュリティに関する推奨事項。
 ## Microsoft Entra デバイス ID のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices
-- Service: entra-id / devices
-- Article date: 2024-06-27
 - Summary: Microsoft Entra ID でデバイス ID を構成および管理する方法について説明します。
 
 Microsoft Entra ID でデバイス ID を構成および管理する方法について説明します。
@@ -133,8 +129,6 @@ Microsoft Entra ID でデバイス ID を構成および管理する方法につ
 ## Microsoft Entra 参加済みデバイスのローカル管理者を管理する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/assign-local-admin
-- Service: entra-id / devices
-- Article date: 2026-11-23
 - Summary: Windows デバイスのローカル管理者グループに Azure のロールを割り当てる方法について説明します。
 
 Windows デバイスを管理するには、ローカル管理者グループのメンバーになる必要があります。 Microsoft Entra 参加プロセスの一環として、Microsoft Entra ID によってデバイスでのこのグループのメンバーシップが更新されます。 メンバーシップの更新方法は、ビジネス要件に応じてカスタマイズすることもできます。 メンバーシップの更新は、たとえば、デバイスへの管理者権限を要するタスクをヘルプデスク スタッフが実行できるようにするうえで役立ちます。
@@ -235,8 +229,6 @@ Microsoft Entra 参加プロセスの使用に加えて、通常のユーザー�
 ## サード パーティのモバイル デバイス管理プロバイダー向けのブラウザー アクセス ガイダンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/browser-access-guidance-third-party-devices
-- Service: entra-id / devices
-- Article date: 2025-10-15
 - Summary: MDM プロバイダーとして、お客様が CA で保護されたリソースにシームレスにアクセスできるように、デバイス登録中にブラウザー アクセスを有効にするように Android デバイス ポリシーを更新したいと考えています。
 
 デバイスの登録中にブラウザー アクセスを自動的に有効にできるように [、Android デバイス ポリシー](https://developers.google.com/android/management/reference/rest/v1/enterprises.policies) リソースを更新します。
@@ -290,8 +282,6 @@ CERT\_INSTALL - 証明書のインストールと管理へのアクセスを許�
 ## Microsoft Entra 登録済みデバイスとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-device-registration
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra 登録済みデバイスによって、Bring Your Own Device (BYOD) シナリオまたはモバイル デバイス シナリオのサポートをユーザーに提供できる仕組みを説明します。
 
 Microsoft Entra 登録済みデバイス (ワークプレース参加済みデバイス) の目的は、Bring Your Own Device (BYOD) シナリオまたはモバイル デバイス シナリオのサポートをユーザーに提供することです。 これらのシナリオでは、ユーザーは個人所有のデバイスを使用して、組織のリソースにアクセスできます。
@@ -332,8 +322,6 @@ Microsoft Entra 登録済みデバイスでは、 [統合書き込みフィル�
 ## Microsoft Entra 参加済みデバイスとは何ですか? - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-directory-join
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra 参加済みデバイスは、環境内のリソースにアクセスするデバイスを管理するために役立ちます。
 
 規模や業界を問わずあらゆる組織で、Microsoft Entra 参加済みデバイスをデプロイできます。 Microsoft Entra 参加は、ハイブリッド環境でも動作し、クラウドおよびオンプレミス アプリとリソースと両方にアクセスできます。
@@ -410,8 +398,6 @@ Microsoft Entra 参加 は、次の方法のいずれかを使用してデプロ
 ## Microsoft Entra ハイブリッド参加済みデバイスとは何ですか? - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join
-- Service: entra-id / devices
-- Article date: 2026-10-06
 - Summary: Microsoft Entra Hybrid に参加しているデバイスが、Active Directory と Microsoft Entra ID をどのように連携させるか、また Cloud Sync がそれらのコンピューター オブジェクトをどのように同期させるかについてご説明します。
 
 既存の Active Directory 実装を持つ組織は、Microsoft Entra ハイブリッド参加済みデバイスを実装することで、Microsoft Entra ID によって提供される機能の一部を活用できます。 これらのデバイスは、オンプレミスの Active Directory に参加し、Microsoft Entra ID に登録されます。
@@ -457,8 +443,6 @@ Microsoft Entra Cloud Sync を有効にすると、Active Directory コンピュ
 ## Microsoft Entra ID のプライマリ更新トークン (PRT) について - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-primary-refresh-token
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ID でのプライマリ更新トークン (PRT) の役割と管理について説明します。
 
 プライマリ更新トークン (PRT) は、サポートされているバージョンの Windows、iOS/macOS、Android、Linux での Microsoft Entra 認証の重要な成果物です。 PRT は、これらのデバイスで使用されるアプリケーション全体でシングル サインオン (SSO) を有効にするために、Microsoft ファースト パーティ トークン ブローカーに特別に発行されるセキュリティで保護された成果物です。 この記事では、PRT を発行、使用、保護する方法について説明します。これにより、セキュリティが強化され、アプリケーション間でシングル サインオン (SSO) が有効になります。
@@ -839,8 +823,6 @@ Microsoft Entra ハイブリッド参加済みの Windows 環境では、PRT が
 ## Microsoft Entra IDでのデバイスの論理的な削除 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-soft-delete-devices
-- Service: entra-id / devices
-- Article date: 2026-04-05
 - Summary: Microsoft Entra IDでのデバイスの論理的な削除 (プレビュー) について説明します。削除されたデバイスは完全に削除されるのではなく、回復可能な状態になります。
 
 デバイスの論理的な削除は、削除されたデバイス オブジェクトを完全に削除するのではなく、中断状態に移行するMicrosoft Entra IDの回復機能です。 デバイスが論理的に削除されると、Azure Device Registration Service (ADRS) はデバイスの登録を解除し、デバイス オブジェクトをディレクトリ内の別の論理的に削除されたコンテナーに移動します。 デバイスはアクティブなデバイス リストから削除されますが、最大 30 日間回復可能なままになります。
@@ -961,8 +943,6 @@ Microsoft Entra Connect がオンプレミスの Active Directory と Microsoft 
 ## Microsoft Entra ID のトークンについて - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-tokens-microsoft-entra-id
-- Service: entra-id / devices
-- Article date: 2025-05-01
 - Summary: トークンの盗難やリプレイ攻撃から保護するには、Microsoft Entra で使用されるトークンの種類、認証におけるその役割、および戦略について説明します。
 
 攻撃者はますます高度な攻撃を使用するため、トークンの盗難やトークンリプレイから環境を強化することで、データ流出から保護することが重要です。 困難ですが、攻撃対象領域を減らし、攻撃者がトークンを正常に盗んで再生するためのコストを増やすために、簡単な手順を実行できます。 トークンを保護するための堅牢な戦略には、多層防御の詳細なアプローチが必要です。これには、次のものが含まれている必要があります。
@@ -1030,8 +1010,6 @@ Microsoft Entra Connect がオンプレミスの Active Directory と Microsoft 
 ## 認証のための KDFv1 アルゴリズムのサポートを削除するためのセキュリティ更新プログラム - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/deprecation-key-derivation-function-version-1
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: キー派生関数バージョン 1 アルゴリズムの削除と、デバイス管理者向けのプロアクティブ ガイダンス。
 
 Microsoft は、2021 年 7 月より前にリリースされた Windows のビルドで、Microsoft Entra 参加済みまたは Microsoft Entra ハイブリッド参加済みデバイスの認証に使用されるキー派生関数バージョン 1 (KDFv1) アルゴリズムのサポートを削除しています。
@@ -1083,8 +1061,6 @@ Microsoft Entra 管理者は、このセキュリティ更新プログラムの�
 ## macOS PSSO の即時使用環境で、Microsoft Entra ID を使用して Mac デバイスを登録する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-macos-platform-single-sign-on
-- Service: entra-id / devices
-- Article date: 2024-12-19
 - Summary: macOS プラットフォーム シングル サインオンを使用して新しい Mac デバイスで Microsoft Entra を設定する方法
 
 Mac ユーザーは、新しいデバイスの初回セットアップ (OOBE) の際に、Microsoft Entra ID にデバイスを参加させることができます。 macOS プラットフォーム シングル サインオン (PSSO) は、[Microsoft Enterprise シングル サインオン拡張機能](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin)を使用して有効になっている macOS の機能です。 PSSO を使用すると、ユーザーはハードウェア バインド キー、スマート カード、または Microsoft Entra ID パスワードを使用して Mac デバイスにサインインできます。 このチュートリアルでは、OOBE の間に自動デバイス登録を使用する PSSO を使うように Mac デバイスを設定する方法を示します。
@@ -1201,8 +1177,6 @@ sc_auth list
 ## Kerberos SSO を有効にして、プラットフォーム SSO でオンプレミスの Active Directory や Microsoft Entra ID の Kerberos リソースに接続します。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-macos-platform-single-sign-on-kerberos-configuration
-- Service: entra-id / devices
-- Article date: 2024-05-13
 - Summary: 管理者が、オンプレミスのActive DirectoryおよびMicrosoft Entra IDのKerberos統合リソースに対してKerberos認証をサポートするようにmacOSプラットフォームのSingle Sign-onを設定する方法。
 
 macOS プラットフォーム シングル サインオン (PSSO) は、[Microsoft Enterprise シングル サインオン拡張機能](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin)を使用して有効になっている macOS の機能です。 プラットフォーム SSO を使用すると、ユーザーは macOS デバイスに Entra を参加させ、PSSO プライマリ更新トークン (PRT) を使用してハードウェア バインド キー、スマート カード、またはMicrosoft Entra ID パスワードを使用してサインインできます。
@@ -1500,8 +1474,6 @@ macOS デバイスで Platform SSO を使って Kerberos を有効にしてい�
 ## Microsoft Entra ID を使用して Mac デバイスを参加させ、共有デバイス シナリオ用に構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-macos-platform-single-sign-on-multi-user-device
-- Service: entra-id / devices
-- Article date: 2026-02-23
 - Summary: macOS プラットフォーム シングル サインオンを使用した共有デバイス シナリオで複数のユーザーをサポートする Microsoft Entra に参加する Mac をユーザーが設定する方法
 
 このチュートリアルでは、モバイル デバイス管理 (MDM) を使用して、複数のユーザーをサポートするように Microsoft Entra に参加する Mac を構成する方法について説明します。 プラットフォーム SSO (PSSO) への Mac デバイスの登録には、セキュリティで保護されたエンクレーブ、スマート カード、パスワードの 3 つの方法があります。 最適なパスワードレス エクスペリエンスを実現するために、セキュリティで保護されたエンクレーブまたはスマート カードを使用することをお勧めしますが、共有またはマルチユーザーの Mac では、代わりにパスワード方式を使用するとメリットが得られる場合があります。 パスワードを使用する共有 Mac の一般的なシナリオは、学校または大学のコンピューター ラボです。 これらのシナリオでは、学生は複数のデバイスを使用し、複数の学生が同じデバイスを使用し、これらの学生はパスワードのみを把握していて、MFA またはパスワードレスの資格情報はありません。
@@ -1651,8 +1623,6 @@ Mac デバイスをプラットフォーム SSO に登録するには、デバ�
 ## Company Portalを使用して Mac デバイスをMicrosoft Entra IDに参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-microsoft-entra-company-portal
-- Service: entra-id / devices
-- Article date: 2024-12-19
 - Summary: Company Portalを使用して、macOS Platform シングル サインオン拡張機能を使用して新しい macOS を設定する方法。
 
 このチュートリアルでは、Company Portalを使用して macOS Platform Single Sign-on (PSSO) に Mac デバイスを登録する方法と、Microsoft Entra Join を使用した Intune MDM 登録を行う方法について説明します。 PSSO を使用して Mac デバイスを登録するには、Secure Enclave、スマート カード、またはパスワードの 3 つの方法があります。 最適なパスワードレス エクスペリエンスを実現するには、セキュリティで保護されたエンクレーブまたはスマート カードを使用することをお勧めしますが、この方法は、Microsoft Intuneを使用して会社の管理者によって事前設定されることに注意してください。
@@ -1797,8 +1767,6 @@ sc_auth list
 ## OOBE 中に Windows 11 デバイスを Microsoft Entra ID に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-out-of-box
-- Service: entra-id / devices
-- Article date: 2026-01-08
 - Summary: OOBE 中に Windows 11 デバイスで Microsoft Entra 参加を設定し、組織のディレクトリとのシームレスな統合を確保する方法について説明します。
 
 このチュートリアルでは、すぐに使用できるエクスペリエンス (OOBE) 中に新しい Windows 11 デバイスを Microsoft Entra ID に参加させる方法について説明します。 OOBE 中にデバイスに参加すると、デバイスは組織のディレクトリの一部になり、ポリシーに従って管理できます。
@@ -1845,8 +1813,6 @@ Windows デバイスで Microsoft Entra の登録を完了する方法につい�
 ## Microsoft Entra への参加の展開を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-join-plan
-- Service: entra-id / devices
-- Article date: 2026-06-17
 - Summary: 環境内に Microsoft Entra 参加済みデバイスを実装するために必要な手順について説明します。
 
 ユーザーの生産性とセキュリティを維持しながら、オンプレミスの Active Directory に参加しなくても、デバイスを Microsoft Entra ID に直接参加させることができます。 Microsoft Entra への参加は、大規模展開と対象を限定した展開の両方で、エンタープライズ利用に対応しています。 オンプレミスのリソースへの シングル サインオン (SSO) アクセスは、Microsoft Entra 参加済みデバイスでも使用できます。 詳しくは、「[Microsoft Entra 参加済みデバイス上でオンプレミス リソースへの SSO が機能するしくみ](https://learn.microsoft.com/ja-jp/entra/identity/devices/device-sso-to-on-premises-resources)」をご覧ください。
@@ -2136,8 +2102,6 @@ Microsoft Entra 参加済みデバイスに対して MDM プロバイダーが�
 ## Microsoft Entra デバイス登録のしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-registration-how-it-works
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: マネージドおよびフェデレーション ドメインのための Microsoft Entra デバイス登録フロー。
 
 デバイス登録は、クラウドベース認証の前提条件です。 一般的に、デバイスは Microsoft Entra ID または Microsoft Entra ハイブリッドに連携してデバイスの登録を完了します。 この記事では、マネージドおよびフェデレーションの各環境での Microsoft Entra への参加と Microsoft Entra ハイブリッドへの参加のしくみについて詳しく説明します。 これらのデバイスでの Microsoft Entra 認証の動作の詳細については、[プライマリ更新トークン](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-primary-refresh-token#detailed-flows)に関する記事を参照してください。
@@ -2209,8 +2173,6 @@ Microsoft Entra 参加済みデバイスに対して MDM プロバイダーが�
 ## Microsoft Entra 参加済みデバイス上でオンプレミス リソースへの SSO が機能するしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/device-sso-to-on-premises-resources
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ハイブリッド参加済みデバイスを構成して SSO エクスペリエンスを拡張します。
 
 Microsoft Entra 参加済みデバイスによって、テナントのクラウド アプリへのシングル サインオン (SSO) エクスペリエンスがユーザーに提供されます。 現在の環境にオンプレミスの Active Directory Domain Services (AD DS) がある場合は、ユーザーは、オンプレミスの Active Directory Domain Services に依存するリソースとアプリケーションに SSO することもできます。
@@ -2282,8 +2244,6 @@ Windows デバイスからオンプレミス AD を管理する場合は、[リ�
 ## Microsoft Entra Enterprise State Roaming に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/enterprise-state-roaming-enable
-- Service: entra-id / devices
-- Article date: 2026-09-14
 - Summary: Enterprise State Roaming 管理を Microsoft Entra ID から Windows 設定のバックアップおよび復元ポリシーに移行する方法について説明します。
 
 Enterprise State Roaming (ESR) を使用すると、ユーザーは、Microsoft Entra ID アカウントに関連付けられているデバイス間でサポートされているWindows設定を同期できます。 ESR 管理は、2026 年 7 月にMicrosoft Entra 管理センターからWindows設定のバックアップと復元に移行しました。 IT 管理者は、Microsoft Intune、別のモバイル デバイス管理 (MDM) プロバイダー、またはグループ ポリシーを使用してバックアップ ポリシーを構成するようになりました。
@@ -2329,8 +2289,6 @@ Windows設定のバックアップと復元では、ユーザー固有の設定�
 ## Enterprise State Roaming に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/enterprise-state-roaming-faqs
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: ESR に関してよく寄せられる質問
 
 この記事では、IT 管理者が設定やアプリ データの同期に関して抱く可能性のあるいくつかの疑問に答えます。
@@ -2372,7 +2330,7 @@ November 2015 以降のリリースの Windows 10 では、Enterprise State Roam
 異なる Microsoft Entra テナントの複数の Microsoft Entra アカウントが同じデバイス上にある場合は、Microsoft Entra テナントごとに Azure Rights Management サービスと通信するようにデバイスのレジストリを更新する必要があります。
 
 1. 各 Microsoft Entra テナントの GUID を見つけます。 [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインし、**Entra ID**&gt;**Overview**&gt;**Properties**&gt;**Tenant ID** に移動します。
-2. GUID を取得したら、レジストリ キーHKEY\_LOCAL\_MACHINE\SOFTWARE\Microsoft\Windows\SettingSync\WinMSIPC&lt;** テナント ID GUID&gt;**を追加する必要があります。 **テナント ID GUID** キーから、**AllowedRMSServerUrls** という名前の新しい複数文字列値 (REG-MULTI-SZ) を作成します。 そのデータに対して、デバイスがアクセスする他の Azure テナントのライセンス配布ポイントの URL を指定します。
+2. GUID を取得したら、レジストリ キーHKEY\_LOCAL\_MACHINE\SOFTWARE\Microsoft\Windows\SettingSync\WinMSIPC&lt; **テナント ID GUID&gt;**を追加する必要があります。 **テナント ID GUID** キーから、**AllowedRMSServerUrls** という名前の新しい複数文字列値 (REG-MULTI-SZ) を作成します。 そのデータに対して、デバイスがアクセスする他の Azure テナントのライセンス配布ポイントの URL を指定します。
 3. ライセンス配布ポイントの URL は、AADRM モジュールから **Get-AadrmConfiguration** コマンドレットを実行することで確認できます。 **LicensingIntranetDistributionPointUrl** と **LicensingExtranetDistributionPointUrl** の値が異なる場合は、両方の値を指定します。 同じ値である場合は、その値を一度指定してください。
 
 ### 同期された設定とデータをオンプレミスに保存することはできますか？
@@ -2417,8 +2375,6 @@ Enterprise State Roaming は Windows 10 以降のクライアント SKU でサ�
 ## ESR のグループ ポリシーと MDM 設定 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/enterprise-state-roaming-group-policy-settings
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Enterprise State Roaming の管理設定
 
 これらのポリシーはユーザーのデバイス全体に適用されるため、これらのグループ ポリシーとモバイル デバイス管理 (MDM) 設定は会社所有のデバイスでのみ使用します。 MDM ポリシーを適用して、個人のユーザー所有デバイスの設定同期を無効にすると、そのデバイスの使用に悪影響が及びます。 これらのポリシーは、デバイス上の他のユーザー アカウントに影響します。
@@ -2465,8 +2421,6 @@ MDM ポリシー設定は、Windows 10 以降に適用されます。 Microsoft 
 ## Microsoft Entra ID の Enterprise State Roaming のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/enterprise-state-roaming-troubleshooting
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: 設定とアプリ データの同期に関する質問とその答えを IT 管理者向けに紹介しています。
 
 この記事では、Enterprise State Roaming の問題のトラブルシューティングと診断の方法について説明するとともに、既知の問題の一覧を示します。
@@ -2534,8 +2488,6 @@ Microsoft Entra 多要素認証が構成されている場合、特定の条件�
 ## Microsoft Entra のデバイス管理に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/faq
-- Service: entra-id / devices
-- Article date: 2024-11-25
 - Summary: Microsoft Entra のデバイス管理に関する FAQ。
 
 ### 一般的な FAQ
@@ -2764,8 +2716,6 @@ Windows 10 バージョン 2004 以降の場合、このプロセスは、[Workp
 ## Microsoft Entra ハイブリッド接続を設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/how-to-hybrid-join
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ハイブリッド参加を構成する方法を説明します。
 
 Microsoft Entra ID にデバイスを持ち込むことで、クラウドとオンプレミスのリソースにわたるシングル サインオン (SSO) を通して、ユーザーの生産性を最大化できます。 同時に、[条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa)を使用して、リソースへのアクセスを保護できます。
@@ -2898,8 +2848,6 @@ Microsoft Entra Connect を使用して AD FS を構成できない組織があ�
 ## Microsoft Entra Kerberos を使用した Microsoft Entra ハイブリッド結合 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/how-to-hybrid-join-using-microsoft-entra-kerberos
-- Service: entra-id / devices
-- Article date: 2026-02-24
 - Summary: Microsoft Entra Kerberos を使用して Microsoft Entra ハイブリッド結合を設定するための前提条件と手順について説明します。
 
 Microsoft Entra Kerberos を使用すると、Active Directory フェデレーション サービス (AD FS) または Microsoft Entra Connect 同期を必要とせずに、デバイスに対して Microsoft Entra ハイブリッド参加を実行できます。AD FS のセットアップなしで、Microsoft Entra ハイブリッド参加の動作をすぐに取得できます。
@@ -3145,8 +3093,6 @@ Kerberos ログを収集するには、次の手順に従います。
 ## Microsoft Entra ハイブリッド結合の状態を確認する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/how-to-hybrid-join-verify
-- Service: entra-id / devices
-- Article date: 2024-11-25
 - Summary: Microsoft Entra ハイブリッド参加済みデバイスの構成を確認する
 
 この記事では、Microsoft Entra ハイブリッド参加済みデバイスの状態を見つけて確認する 3 つの方法について説明します。
@@ -3231,8 +3177,6 @@ Kerberos ログを収集するには、次の手順に従います。
 ## Microsoft Entra IDを使用してAzure Arc対応サーバーにサインインする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-arc-sign-in-windows
-- Service: entra-id / devices
-- Article date: 2026-03-01
 - Summary: Microsoft Entra 認証を使用して、Windows を実行しているAzure arc対応サーバーにサインインする方法について説明します。
 
 組織は、Microsoft Entra 認証と統合することで、オンプレミスのAzure Arc対応サーバーのセキュリティを向上させることができます。 Microsoft Entra ID を、Windows Server 2025 以降および Windows 11 24H2 以降へのリモート デスクトップ プロトコル (RDP) のコア認証プラットフォームとして使用できるようになりました。 その後、サーバーへのaccessを許可または拒否Azureロールベースのaccess control ポリシーを一元的に制御および適用できます。
@@ -3597,8 +3541,6 @@ RDP を使用した生体認証のサポートは、Windows 10 バージョン 1
 ## デバイス ID とデスクトップ仮想化 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-device-identity-virtual-desktop-infrastructure
-- Service: entra-id / devices
-- Article date: 2026-06-04
 - Summary: 仮想デスクトップ インフラストラクチャ (VDI) 環境でMicrosoft Entraデバイス ID を管理して、古いデバイスとテナント クォータの消費を防ぐ方法について説明します。
 
 管理者は、通常、組織でオペレーティング システムWindowsホストする仮想デスクトップ インフラストラクチャ (VDI) プラットフォームを展開します。 VDI は次のことに役立ちます。
@@ -3722,8 +3664,6 @@ VDI ファーム (永続的または非永続的) をデプロイする場合、
 ## Microsoft Entra ID で Windows Local Administrator Password Solution (LAPS) を使う - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-manage-local-admin-passwords
-- Service: entra-id / devices
-- Article date: 2024-01-16
 - Summary: Microsoft Entra LAPS を使用して、デバイスのローカル管理者パスワードを管理します。
 
 すべての Windows デバイスには、Pass-the-Hash (PtH) 攻撃と横方向トラバーサル攻撃を軽減するためにセキュリティで保護する必要がある、組み込みのローカル管理者アカウントが付属しています。 多くのお客様は、ドメインに参加している Windows マシンのローカル管理者パスワード管理のために、スタンドアロンのオンプレミス [Local Administrator Password Solution (LAPS)](https://www.microsoft.com/download/details.aspx?id=46899) 製品を使用しています。 Windows LAPS の Microsoft Entra サポートでは、Microsoft Entra 参加済みデバイスと Microsoft Entra ハイブリッド参加済みデバイスの両方に一貫したエクスペリエンスが提供されます。
@@ -3874,8 +3814,6 @@ Windows LAPS ではデバイス上で一度に 1 つのローカル管理者ア�
 ## Microsoft Entra ID と OpenSSH を使用して Azure の Linux 仮想マシンにサインインする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-linux
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ID と OpenSSH による証明書ベースの認証を使用して、Linux が実行されている Azure VM にサインインする方法について説明します。
 
 Azure Linux 仮想マシン (VM) または Azure Arc 対応 Linux サーバーのセキュリティを強化するために、Microsoft Entra 認証と統合できます。 コア認証プラットフォームと証明機関として Microsoft Entra ID を使用し、Microsoft Entra ID および OpenSSH 証明書ベースの認証によって Linux VM に SSH 接続できるようになりました。 この機能により、組織は、Azure ロールベースのアクセス制御 (RBAC) ポリシーと条件付きアクセス ポリシーを使用して、VM へのアクセスを管理できます。
@@ -4440,8 +4378,6 @@ az vm extension set --publisher Microsoft.Azure.ActiveDirectory --name AADSSHLog
 ## Microsoft Entra ID を使用してAzureで Windows 仮想マシンにサインインする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-windows
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra 認証を使用して Windows を実行しているAzure VM にサインインする方法について説明します。
 
 組織は、Microsoft Entra 認証と統合することで、Azureでの Windows Server virtual machinesのセキュリティを向上させることができます。 Microsoft Entra IDを主要な認証プラットフォームとして使用し、サポートされているバージョンのWindows ServerにRDPを使用してリモートデスクトップ接続できるようになりました。 その後、Azureのロールベースのアクセス コントロール (RBAC) ポリシーと条件付きアクセス ポリシーを一元的に制御および適用し、virtual machinesへのアクセスを許可または拒否することができます。
@@ -4868,8 +4804,6 @@ Microsoft Azure Windows 仮想マシンサインイン アプリケーション�
 ## Microsoft Entra ハイブリッド参加の対象となるデプロイ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/hybrid-join-control
-- Service: entra-id / devices
-- Article date: 2024-06-27
 - Summary: Microsoft Entra ハイブリッド参加を対象とするデプロイを、組織全体で一度に有効にする前に実行する方法を確認します。
 
 対象指定デプロイを使用することで、ハイブリッド Microsoft Entra 参加済みデバイスの[計画と前提条件](https://learn.microsoft.com/ja-jp/entra/identity/devices/hybrid-join-plan)を検証してから、組織全体でそれを有効にすることができます。 この記事では、Microsoft Entra ハイブリッド参加の対象指定デプロイを実行する方法について説明します。
@@ -4956,8 +4890,6 @@ AD FS サーバー上でクライアント側の SCP を構成できなかった
 ## Microsoft Entra ハイブリッド参加の手動構成 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/hybrid-join-manual
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ハイブリッド参加デバイスを手動で構成する方法をご確認ください。
 
 Microsoft Entra Connect の使用がオプションの場合は、「[Microsoft Entra ハイブリッド参加を構成する](https://learn.microsoft.com/ja-jp/entra/identity/devices/how-to-hybrid-join)」のガイダンスを参照してください。 Microsoft Entra Connect で自動化を使用すると、Microsoft Entra ハイブリッド参加の構成が大幅に簡略化されます。
@@ -5377,8 +5309,6 @@ Set-AdfsRelyingPartyTrust -TargetIdentifier urn:federation:MicrosoftOnline -Issu
 ## Microsoft Entra ハイブリッド結合の展開を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/hybrid-join-plan
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: 環境内で Microsoft Entra ハイブリッド参加済みデバイスを実装するために必要な手順について説明します。
 
 オンプレミスの Active Directory Domain Services (AD DS) 環境があり、AD DS ドメインに参加しているコンピューターを Microsoft Entra ID に参加させる場合は、Microsoft Entra ハイブリッド参加を実行してこのタスクを実行できます。
@@ -5530,8 +5460,6 @@ Warnung
 ## 職場または学校アカウントを macOS デバイスに追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-get-started
-- Service: entra-id / devices
-- Article date: 2026-01-22
 - Summary: 組織のリソース、強化されたセキュリティ、デバイス管理にシームレスにアクセスするために、職場または学校アカウントを macOS デバイスに追加する方法について説明します。
 
 macOS への職場または学校アカウントの追加は、組織のリソースとサービスへのアクセスを強化する簡単なプロセスです。 この記事では、Microsoft Edge や Google Chrome などのブラウザーを使用して macOS デバイスに職場または学校アカウントを追加する方法についてよく寄せられる質問 (FAQ) の概要と回答について説明します。
@@ -5629,8 +5557,6 @@ Microsoft Entra のすべてのお客様は、アプリとオペレーティン�
 ## macOS の Microsoft シングル サインオンの基本設定を管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-manage-preferences
-- Service: entra-id / devices
-- Article date: 2026-06-30
 - Summary: この記事は、macOS アプリの Microsoft Single Sign-On 内の基本設定と、各設定が何を行うかをユーザーが理解するのに役立ちます
 
 Microsoft Single Sign-on for macOS におけるシングル サインオンとアプリ内データ収集の設定を選択してください。 ユーザー設定にアクセスするには:
@@ -5665,8 +5591,6 @@ Mac で SSO をオプトアウトするには、[ **このデバイスのシン�
 ## Microsoft Entra IDでの macOS Platform SSO のアーキテクチャと認証フロー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-platform-sso-architecture
-- Service: entra-id / devices
-- Article date: 2026-10-14
 - Summary: macOS Platform SSO 登録、デバイス キー、プラットフォーム SSO PRT、アプリ SSO、プラットフォーム資格情報がMicrosoft Entra IDでどのように機能するかを理解します。
 
 macOS プラットフォーム シングル サインオン (PSSO) は、ユーザーの組織 ID を macOS に統合します。 PSSO が Microsoft Entra ID で構成されている場合、マネージド Mac はデバイスバインド ID を確立し、ローカル ユーザーを登録し、サポートされているアプリケーションと Web サイトにシングル サインオン (SSO) を提供できます。
@@ -5900,8 +5824,6 @@ TGT は、Microsoft Entra ID がそれらを同じ認証応答で返す場合で
 ## macOS Platform Single Sign-on (PSSO) の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-psso
-- Service: entra-id / devices
-- Article date: 2025-06-12
 - Summary: Microsoft Entra ID 登録済みデバイスの macOS プラットフォーム シングル サインオン (PSSO) の概要。
 
 macOS プラットフォーム シングル サインオン (PSSO) は、ユーザーが Microsoft Entra ID 資格情報を使用して Mac デバイスにサインインできるようにする、Microsoft の Enterprise SSO プラグイン、macOS のプラットフォーム資格情報を利用する新機能です。 この機能では、ユーザーのサインイン プロセスを簡略化し、覚えておく必要があるパスワードの数を減らすことで、管理者に利点を提供します。 また、ユーザーはスマート カードまたはハードウェア バインド キーを使用して Microsoft Entra ID で認証することもできます。 この機能では、2 つの個別のパスワードを覚えておく必要がなくなることで、エンド ユーザー エクスペリエンスが向上し、管理者はローカル アカウントのパスワードを管理する必要がなくなります。
@@ -6049,8 +5971,6 @@ macOS プラットフォーム SSO の実装時に問題が発生した場合は
 ## NIST SP 800-63 および EO 14028 の要件を満たすように macOS Platform SSO (PSSO) を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-psso-deployment-eocustomers
-- Service: entra-id / devices
-- Article date: 2025-05-01
 - Summary: nIST SP 800-63 および EO 14028 の要件を満たすために macOS Platform Single Sign On (PSSO) を展開する方法。
 
 このドキュメントでは、米国政府機関による macOS Platform Single Sign-On (PSSO) の展開に関する包括的なガイダンスを提供し、米国国立標準技術研究所 (NIST) 特別出版物 (SP) 800-63 リビジョン 4 およびエグゼクティブ オーダー (EO) 14028 の要件を満たします。 このドキュメントで説明されている手順とベスト プラクティスに従うことで、組織は macOS ユーザーにシームレスで安全な SSO エクスペリエンスを確保できます。
@@ -6204,8 +6124,6 @@ macOS Platform SSO のデプロイ時に問題が発生する場合は、 [macOS
 ## macOS Platform Single Sign-On (PSSO) を MDM ソリューションに統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/macos-psso-integration-guide
-- Service: entra-id / devices
-- Article date: 2025-07-23
 - Summary: macOS Platform Single Sign-On (PSSO) を MDM ソリューションに統合する方法について説明します。
 
 macOS デバイス用のプラットフォーム シングル Sign-On (PSSO) は、ユーザーが Microsoft Entra 資格情報を使用して macOS デバイスにサインインできるようにする機能です。 この機能は、ユーザーにシームレスなサインイン エクスペリエンスを提供し、組織が macOS デバイス上のリソースへのアクセスを管理するのに役立ちます。
@@ -6262,8 +6180,6 @@ macOS デバイス用のプラットフォーム シングル Sign-On (PSSO) は
 ## Microsoft Entra 管理センターを使用してMicrosoft Entra IDでデバイスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/manage-device-identities
-- Service: entra-id / devices
-- Article date: 2026-06-17
 - Summary: この記事では、Microsoft Entra 管理センターを使用してデバイスの ID を管理し、関連するイベント情報を監視する方法について説明します。
 
 Microsoft Entra IDは、デバイス ID を管理し、関連するイベント情報を監視するための中心的な場所を提供します。
@@ -6497,8 +6413,6 @@ Microsoft Entra 管理センターを使用してデバイス ID を管理する
 ## Microsoft Entra ID で古くなったデバイスを管理する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/manage-stale-devices
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ID の登録済みデバイスのデータベースから古くなったデバイスを削除する方法について学習します。
 
 ライフサイクルを完了するためには、不要になった時点で登録済みデバイスを登録解除するのが理想的です。 デバイスの紛失、盗難、破損、OS の再インストールなどの理由で、環境には古くなったデバイスが存在しているのが一般的です。 実際に管理が必要なデバイスの管理に IT 管理者がリソースを集中できるよう、古いデバイスを削除する方法が必要です。
@@ -6656,7 +6570,8 @@ Get-MgDevice -All | Where {$_.ApproximateLastSignInDateTime -le $dt} | select-ob
 
 ```powershell
 $dt = (Get-Date).AddDays(-90)
-$params = @{accountEnabled = $false
+$params = @{
+	accountEnabled = $false
 }
 
 $Devices = Get-MgDevice -All | Where {$_.ApproximateLastSignInDateTime -le $dt}
@@ -6722,8 +6637,6 @@ Microsoft Entra ID への認証にデバイスが使用されているすべて�
 ## Microsoft Entra ID のデバイス ID とは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/overview
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: デバイス ID とそのユース ケース
 
 [デバイス ID](https://learn.microsoft.com/ja-jp/graph/api/resources/device) は、Microsoft Entra ID のオブジェクトです。 このデバイス オブジェクトは、ユーザー、グループ、またはアプリケーションに似ています。 デバイス ID は、管理者がアクセスまたは構成の決定を行うときに使用できる情報を提供します。
@@ -6768,8 +6681,6 @@ Microsoft Entra ID へのデバイスの取り込みは、セルフサービス�
 ## Microsoft Entra デバイスの展開を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/plan-device-deployment
-- Service: entra-id / devices
-- Article date: 2024-11-25
 - Summary: 組織のニーズに合った Microsoft Entra デバイスの統合戦略を選択します。
 
 この記事は、デバイスを Microsoft Entra ID と統合する方法を評価し、実装計画を選択するのに役立ちます。また、サポートされているデバイス管理ツールへの主要なリンクを掲載しています。
@@ -7009,8 +6920,6 @@ Note
 ## Microsoft Entra IDでのトークンの保護 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/protecting-tokens-microsoft-entra-id
-- Service: entra-id / devices
-- Article date: 2025-04-24
 - Summary: トークンの盗難やリプレイ攻撃から保護するには、Microsoft Entraで使用されるトークンの種類と認証におけるその役割を調べる必要があります。
 
 この記事は、[Microsoft Entra ID におけるトークンの理解](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-tokens-microsoft-entra-id) の続きです。 この記事では、Microsoft Entra IDのトークンについて理解していることを前提とし、環境内でトークンの盗難/リプレイ攻撃が成功するリスクを軽減するために実行できる具体的な手順について説明します。
@@ -7228,8 +7137,6 @@ CAE 対応ではないアプリケーションの場合、組織はアプリケ�
 ## TLS 1.2 の適用 - Microsoft Entra Registration Service - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/reference-device-registration-tls-1-2
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra Device Registration Service の TLS 1.0 と 1.1 のサポートを削除する
 
 Microsoft Entra Device Registration Service は、デバイス ID を使用してデバイスをクラウドに接続するために使用されます。 現在、Microsoft Entra Device Registration Service では、Azure との通信にトランスポート層セキュリティ (TLS) 1.2 の使用がサポートされています。 セキュリティとクラス最高の暗号化を確保するために、Microsoft では TLS 1.0 と 1.1 を無効にすることをお勧めします。 このドキュメントでは、登録を完了し、Microsoft Entra Device Registration Service と通信するために使用されるマシンが TLS 1.2 を使用していることを確認する方法について説明します。
@@ -7286,8 +7193,6 @@ Microsoft Entra Device Registration Service との通信に使用される AD FS
 ## SSO プロンプトの管理者制御  - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/sso-admin-control
-- Service: entra-id / devices
-- Article date: 2026-07-14
 - Summary: IT 管理者は、サポートされているレジストリ設定を使用して、マネージド Windows デバイスに対する SSO アクセス許可を自動的に受け入れることができるようになりました。
 
 IT 管理者は、サポートされているレジストリ設定を使用して、マネージド Windows デバイスに対する **SSO アクセス許可を自動的に受け入れ**ることができるようになりました。 このコンテキストでは、SSO またはシングル サインオンとは、ユーザーのWindows サインインからのMicrosoft資格情報を使用して、プロンプトなしで他のMicrosoftアプリやサービスにアクセスすることを指します。 この新機能は、**2026 年 7 月の Windows 11** バージョン 24H2 および 25H2 用の月次セキュリティ更新プログラム ([2026 年 2026 年KB5101650](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/07/july-14-2026-kb5101650-os-builds-26200-8875-and-26100-8875) セキュリティ更新プログラム) から入手できます。
@@ -7337,8 +7242,6 @@ SSO プロンプトに管理者コントロールを使用するには:
 ## Linux 用 Microsoft シングル サインオン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/sso-linux
-- Service: entra-id / devices
-- Article date: 2026-02-03
 - Summary: Microsoft Entra ID の統合とシームレスな認証を可能にする Linux 用 Microsoft シングル サインオンの概要。
 
 Linux 用 Microsoft シングル サインオン (SSO) は、Linux デバイスと Microsoft Entra ID を統合するソフトウェア コンポーネントである Microsoft Identity Broker を利用します。 このソリューションを使用すると、ユーザーは Microsoft Entra ID 資格情報を使用して 1 回認証し、認証プロンプトを繰り返さずに複数のアプリケーションとリソースにアクセスできます。 この機能により、ユーザーのサインイン プロセスが簡略化され、管理者のパスワード管理のオーバーヘッドが軽減されます。
@@ -7702,8 +7605,6 @@ MSAL をバイパスし、ブローカー実装インターフェイスまたは
 ## dsregcmd コマンドを使用したデバイスのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-device-dsregcmd
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: この記事では、dsregcmd コマンドからの出力を使用して、Microsoft Entra ID 内のデバイスの状態を理解する方法について説明します。
 
 この記事では、 `dsregcmd` コマンドからの出力を使用して、Microsoft Entra ID 内のデバイスの状態を理解する方法について説明します。 `dsregcmd /status` ユーティリティをドメイン ユーザー アカウントとして実行します。
@@ -8114,8 +8015,6 @@ Windows 11 バージョン 23H2 より前では、 **OnPremTGT** の設定の名
 ## Linux でのデバイス登録コマンド ツールのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-device-registration-tool-linux
-- Service: entra-id / devices
-- Article date: 2026-01-07
 - Summary: この記事では、Linux 上の Device Registration コマンド ツールからの出力を使用して、Microsoft Entra ID のデバイスの状態を理解する方法について説明します。
 
 デバイスの登録状態、PRT (プライマリ更新トークン) 情報、および Microsoft Identity Broker からのブローカー構成を照会する Windows `dsregcmd` に似た Linux コマンド ライン ツール。
@@ -8404,8 +8303,6 @@ systemctl start microsoft-identity-device-broker
 ## 登録済み、ハイブリッド、および Microsoft Entra 参加済みの Windows マシンのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-device-windows-joined
-- Service: entra-id / devices
-- Article date: 2025-07-27
 - Summary: この記事では、Windows 10 および Windows 11 デバイスに参加している Microsoft Entra ハイブリッドのトラブルシューティングについて説明します。
 
 Microsoft Entra ID で正しく動作しない Windows 11 または Windows 10 デバイスがある場合は、こちらのトラブルシューティングを開始してください。
@@ -8426,8 +8323,6 @@ Microsoft Entra ID で正しく動作しない Windows 11 または Windows 10 �
 ## Microsoft Entra ハイブリッド参加済みデバイスのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-hybrid-join-windows-current
-- Service: entra-id / devices
-- Article date: 2026-09-01
 - Summary: この記事では、Windows 10 以降または Windows Server 2016 以降を実行している Microsoft Entra ハイブリッド参加済みデバイスのトラブルシューティング ガイダンスを提供します。
 
 この記事では、Windows 10 以降または Windows Server 2016 以降を実行しているデバイスの潜在的な問題を解決するのに役立つトラブルシューティング ガイダンスを提供します。
@@ -8894,7 +8789,7 @@ Note
 
 ### 既知の問題
 
-モバイル ホットスポットまたは外部 WiFi ネットワークに接続し、**[設定]**&gt;**[アカウント]**&gt;**[職場または学校にアクセスする] **の順に移動すると、Microsoft Entra ハイブリッド参加済みデバイスに 2 つの異なるアカウント (Microsoft Entra ID 用に 1 つとオンプレミス AD 用に 1 つ) が表示される場合があります。 この UI の問題は、機能には影響を与えません。
+モバイル ホットスポットまたは外部 WiFi ネットワークに接続し、**[設定]**&gt;**[アカウント]**&gt;**[職場または学校にアクセスする]** の順に移動すると、Microsoft Entra ハイブリッド参加済みデバイスに 2 つの異なるアカウント (Microsoft Entra ID 用に 1 つとオンプレミス AD 用に 1 つ) が表示される場合があります。 この UI の問題は、機能には影響を与えません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -8903,8 +8798,6 @@ Note
 ## レガシ Microsoft Entra ハイブリッド参加済みデバイスのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy
-- Service: entra-id / devices
-- Article date: 2025-06-27
 - Summary: Microsoft Entra ハイブリッド参加済みダウンレベル デバイスのトラブルシューティング。
 
 この記事は、次のデバイスにのみ適用されます。
@@ -9000,8 +8893,6 @@ Windows 10 以降または Windows Server 2016 については、[Microsoft Entr
 ## Microsoft EntraでのSTATUS_ACCOUNT_DISABLEDのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/devices/troubleshoot-intermittent-status-account-disabled
-- Service: entra-id / devices
-- Article date: 2026-09-01
 - Summary: Microsoft Entra ハイブリッド参加済み Windows デバイスで断続的に発生する STATUS_ACCOUNT_DISABLED エラーを診断し、ユーザーのサインインを復元する方法について説明します。
 
 この記事では、Microsoft Entra ハイブリッド参加している Windows デバイスで、ユーザーがサインインまたはデバイスのロック解除を試みる際に STATUS\_ACCOUNT\_DISABLED エラーが断続的に発生する場合の、問題の解決に役立つトラブルシューティング ガイダンスを提供します。
@@ -9017,7 +8908,7 @@ Microsoft Entraハイブリッド参加環境では、デバイスのサイン�
 さらに、イベント ログには次のイベントが表示されます。
 
 ```text
-Log:  Microsoft-Windows-AAD/Operational
+Log:  Microsoft-Windows-AAD/Operational
 Event ID 1081
 Level: Error
 
@@ -9028,7 +8919,7 @@ must be added to the directory.
 ```
 
 ```text
-Log:  Microsoft-Windows-Hello-for-Business/Operational
+Log:  Microsoft-Windows-Hello-for-Business/Operational
 Event ID 7001
 
 A user failed to sign into the device with the following information:
@@ -9037,7 +8928,7 @@ Credential Type: Software Key  Deployment Type: Cloud Trust
 Software Lockout Counter: 0
 Authentication Error Status: 0xC000006D  Authentication Error Substatus: 0xC0000072
 
- 0xC000006D / 0xC0000072  = STATUS_LOGON_FAILURE / STATUS_ACCOUNT_DISABLED.
+ 0xC000006D / 0xC0000072  = STATUS_LOGON_FAILURE / STATUS_ACCOUNT_DISABLED.
 ```
 
 この問題は、Entra ネイティブデプロイでは発生しません。

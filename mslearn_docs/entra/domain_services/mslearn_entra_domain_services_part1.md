@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / Microsoft Entra Domain Services (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 63
+Pages in this file: 64
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 63
 ## Microsoft Entra Domain Services のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services
-- Service: entra-id / domain-services
-- Article date: 2023-09-23
 - Summary: Microsoft Entra Domain Services を使用して、Kerberos または NTLM 認証をアプリケーションに提供する方法、または Azure VM をマネージド ドメインに参加させる方法について説明します。
 
 Microsoft Entra Domain Services を使用して、Kerberos または NTLM 認証をアプリケーションに提供する方法、または Azure VM をマネージド ドメインに参加させる方法について説明します。
@@ -89,8 +87,6 @@ Microsoft Entra Domain Services を使用して、Kerberos または NTLM 認証
 ## Microsoft Entra Domain Services の管理の概念 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/administration-concepts
-- Service: entra-id / domain-services
-- Article date: 2026-06-22
 - Summary: Microsoft Entra Domain Services のマネージド ドメインとユーザー アカウントとパスワードの動作を管理する方法について説明します
 
 Microsoft Entra Domain Services のマネージド ドメインを作成して実行するときに、従来のオンプレミス AD DS 環境と比べていくつかの動作の違いがあります。 Domain Services でも自己管理型のドメインと同じ管理ツールを使用しますが、ドメイン コントローラー (DC) に直接アクセスすることはできません。 また、ユーザー アカウントの作成元よって、パスワード ポリシーとパスワード ハッシュの動作に違いがあります。
@@ -199,8 +195,6 @@ Domain Services には、さまざまな種類の問題の復旧期間に関す�
 ## Microsoft Entra Domain Services でセキュリティで保護された LDAP アラートを解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/alert-ldaps
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services の Secure LDAP を使用して一般的なアラートのトラブルシューティングと解決を行う方法について説明します。
 
 ライトウェイト ディレクトリ アクセス プロトコル (LDAP) を使用して Microsoft Entra Domain Services と通信するアプリケーションおよびサービスは、[Secure LDAP を使用するように構成](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-ldaps)できます。 セキュリティで保護された LDAP が正しく機能するためには、適切な証明書と必要なネットワーク ポートを開く必要があります。
@@ -249,8 +243,6 @@ Secure LDAP を有効にする場合は、受信 LDAPS アクセスを特定の 
 ## Microsoft Entra Domain Services のネットワーク セキュリティ グループのアラートを解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/alert-nsg
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services のネットワーク セキュリティ グループ構成アラートをトラブルシューティングして解決する方法について説明します
 
 アプリケーションやサービスが Microsoft Entra Domain Services のマネージド ドメインと正しく通信できるようにするには、特定のネットワーク ポートを開いて、トラフィックを通過できるようにする必要があります。 Azure では、ネットワーク セキュリティ グループを使用してトラフィックのフローを制御します。 Domain Services マネージド ドメインの正常性状態は、必要なネットワーク セキュリティ グループ規則が適用されていない場合にアラートを表示します。
@@ -327,8 +319,6 @@ Domain Services には、仮想ネットワークからの無制限の送信ア�
 ## Microsoft Entra Domain Services のサービス プリンシパル アラートを解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/alert-service-principal
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services のサービス プリンシパル構成アラートのトラブルシューティングを行う方法について説明します
 
 [サービス プリンシパル](https://learn.microsoft.com/ja-jp/azure/active-directory/develop/app-objects-and-service-principals)は、Azure プラットフォームがMicrosoft Entra Domain Servicesマネージド ドメインの管理、更新、保守に使用するアプリケーションです。 サービス プリンシパルが削除されると、マネージド ドメインの機能が影響を受けます。
@@ -420,8 +410,6 @@ Domain Services は、Microsoft Entra ID からユーザー アカウントと�
 ## Microsoft Entra Domain Services の SKU を変更する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/change-sku
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: ビジネス要件が変更された場合の Microsoft Entra Domain Services マネージド ドメインの SKU レベルの方法について説明します
 
 Microsoft Entra Domain Services では、使用可能なパフォーマンスと機能は SKU の種類に基づいています。 これらの機能の違いには、バックアップの頻度や、一方向の外向きフォレスト信頼の最大数が含まれます。
@@ -472,8 +460,6 @@ SKU の種類を変更するには、1 ~ 2 分かかる場合があります。
 ## Microsoft Entra Domain Services の正常性を確認する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/check-health
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインの正常性を調べる方法と、ステータス メッセージを理解する方法について説明します。
 
 Microsoft Entra Domain Services では、マネージド ドメインを正常かつ最新の状態に保つために、いくつかのバックグラウンド タスクが実行されます。 これらのタスクには、バックアップの取得、セキュリティ更新プログラムの適用、および Microsoft Entra ID からのデータの同期が含まれます。 Domain Services マネージド ドメインに問題がある場合、これらのタスクは正常に完了しないことがあります。 問題を確認して解決するには、Microsoft Entra 管理センターを使って、マネージド ドメインの正常性状態を調べることができます。
@@ -544,8 +530,6 @@ Microsoft Entra Domain Services では、マネージド ドメインを正常�
 ## Microsoft ディレクトリ ベースのサービスを比較する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/compare-identity-solutions
-- Service: entra-id / domain-services
-- Article date: 2025-06-30
 - Summary: この概要では、Active Directory Domain Services、Microsoft Entra ID、および Microsoft Entra Domain Services のさまざまな ID オファリングを比較します。
 
 アプリケーション、サービス、またはデバイスに中央 ID へのアクセスを提供するには、Azure で Active Directory ベースのサービスを使用する 3 つの一般的な方法があります。 ID ソリューションでのこの選択により、組織のニーズに最適なディレクトリを柔軟に使用できます。 たとえば、モバイル デバイスを実行するクラウドのみのユーザーを主に管理している場合、独自の Active Directory Domain Services (AD DS) ID ソリューションを構築して実行しても意味がない場合があります。 代わりに、Microsoft Entra ID のみを使用できます。
@@ -649,8 +633,6 @@ Domain Services に参加しているデバイスでは、アプリケーショ�
 ## Microsoft Entra Domain Services のカスタム属性を作成および管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/concepts-custom-attributes
-- Service: entra-id / domain-services
-- Article date: 2025-03-07
 - Summary: Domain Services マネージド ドメインでカスタム属性を作成および管理する方法について説明します。
 
 多くの場合、さまざまな理由で、企業はレガシ アプリのコードを変更できません。 たとえば、アプリではカスタム従業員 ID などのカスタム属性を使用し、LDAP 操作にその属性を使用できます。
@@ -810,8 +792,6 @@ Domain Services バックフィルでは、同期されたユーザーやグル�
 ## Microsoft Entra Domain Services の信頼のしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/concepts-forest-trust
-- Service: entra-id / domain-services
-- Article date: 2025-06-30
 - Summary: Active Directory でのドメインとフォレストの信頼関係のしくみと、それらがフォレスト間認証のために Microsoft Entra Domain Services にどのように適用されるかについて説明します。
 
 Active Directory Domain Services (AD DS) は、ドメインとフォレストの信頼関係を通じて、複数のドメインまたはフォレスト間のセキュリティを提供します。 認証が信頼を超えて行われる前に、Windows はまず、ユーザー、コンピューター、またはサービスによって要求されているドメインが、要求先アカウントのドメインと信頼関係を持っているかどうかを確認する必要があります。
@@ -1072,8 +1052,6 @@ LSA セキュリティ サブシステムは、オブジェクトへのアクセ
 ## Microsoft Entra Domain Services のレプリカ セットの概念 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/concepts-replica-sets
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services のレプリカ セットと、これが ID サービスを必要とするアプリケーションにどのようにして冗長性を提供するかについて説明します。
 
 Microsoft Entra Domain Services のマネージド ドメインを作成するときは、一意の名前空間を定義します。 この名前空間はドメイン名 (*contosocloud.com* など) であり、2 つのドメイン コントローラー (DC) はその後、選択した Azure リージョンにデプロイされます。 この DC のデプロイは、レプリカ セットと呼ばれます。
@@ -1149,8 +1127,6 @@ Microsoft Entra Domain Services のレプリカ セットでは、レプリカ �
 ## Azure PowerShell を使用して Microsoft Entra Domain Services フォレスト トラストを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/create-forest-trust-powershell
-- Service: entra-id / domain-services
-- Article date: 2025-06-30
 - Summary: この記事では、Azure PowerShell を使用して、オンプレミスの Active Directory Domain Services 環境に対する Microsoft Entra Domain Services フォレストの信頼を作成して構成する方法について説明します。
 
 組織は、ハイブリッド環境で ID を管理する場合や、合併または買収を計画する場合に、ユーザーのコラボレーションを向上させるための信頼を作成することがよくあります。 Microsoft Entra Domain Services では、マネージド ドメインから別のドメインへの一方向の送信信頼が常にサポートされています。 現在プレビュー段階では、一方向の受信信頼または双方向の信頼を作成することもできます。
@@ -1529,8 +1505,6 @@ Windows Server 仮想マシンがマネージド ドメイン リソース ド�
 ## Microsoft Entra Domain Services のグループ管理サービス アカウント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/create-gmsa
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインで使用するグループ管理サービス アカウント (gMSA) を作成する方法について説明します
 
 多くの場合、アプリケーションとサービスには、他のリソースで自身を認証するための ID が必要です。 たとえば、Web サービスはデータベース サービスで認証する必要がある場合があります。 アプリケーションまたはサービスに Web サーバー ファームなどの複数のインスタンスがある場合、それらのリソースの ID を手動で作成して構成すると、時間がかかります。
@@ -1616,8 +1590,6 @@ New-ADServiceAccount -Name WebFarmSvc `
 ## Microsoft Entra Domain Services で組織単位 (OU) を作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/create-ou
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインでカスタム組織単位 (OU) を作成および管理する方法について説明します。
 
 Active Directory Domain Services (AD DS) マネージド ドメインの組織単位 (OU) を使用すると、ユーザー アカウント、サービス アカウント、コンピューター アカウントなどのオブジェクトを論理的にグループ化できます。 その後、特定の OU に管理者を割り当て、グループ ポリシーを適用して対象の構成設定を適用できます。
@@ -1690,8 +1662,6 @@ Domain Services を使用するワークロードを作成して実行する際�
 ## クラウド ソリューション プロバイダー向けの Microsoft Entra Domain Services - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/csp
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Azure クラウド ソリューション プロバイダー向けの Microsoft Entra Domain Services マネージド ドメインを有効にして管理する方法について説明します
 
 Azure クラウド ソリューション プロバイダー (CSP) は Microsoft パートナー向けのプログラムであり、さまざまな Microsoft クラウド サービスのライセンス チャネルを提供します。 Azure CSP により、パートナーは販売の管理、課金関係の所有、技術および課金のサポートの提供が可能になり、顧客の単一窓口になることができます。 さらに、Azure CSP では、セルフサービス ポータルや付随する API など、ツールの完全なセットも提供しています。 これらのツールにより、CSP パートナーは Azure リソースを簡単にプロビジョニングおよび管理し、顧客とそのサブスクリプションに対して課金を行うことができます。
@@ -1774,8 +1744,6 @@ Azure CSP サブスクリプションでマネージド ドメインを管理す
 ## Microsoft Entra Domain Services を削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/delete
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインを無効化 (削除) する方法について説明します。
 
 Microsoft Entra Domain Services マネージド ドメインが不要になったら、削除できます。 Domain Services マネージド ドメインをオフにしたり、一時的に無効にしたりすることはできません。 マネージド ドメインを削除しても、Microsoft Entra テナントが削除されるなどの影響はありません。
@@ -1809,8 +1777,6 @@ Microsoft Entra Domain Services マネージド ドメインが不要になっ�
 ## Microsoft Entra Domain Services 用に Microsoft Entra アプリケーション プロキシをデプロイする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/deploy-azure-app-proxy
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインに Microsoft Entra アプリケーション プロキシをデプロイして構成することにより、リモート ワーカーに対して内部アプリケーションへのセキュリティで保護されたアクセスを提供する方法について説明します
 
 Microsoft Entra Domain Services を使用して、オンプレミスで実行されているレガシ アプリケーションを Azure にリフトアンドシフトすることができます。 その後、Microsoft Entra アプリケーション プロキシにより、インターネット経由でアクセスできるように、Domain Services マネージド ドメインの一部として内部アプリケーションを安全に公開して、リモート ワーカーをサポートできます。
@@ -1913,8 +1879,6 @@ Set-ADComputer appserver.aaddscontoso.com -PrincipalsAllowedToDelegateToAccount 
 ## Microsoft Entra Domain Services での Kerberos 制約付き委任の使用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/deploy-kcd
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services マネージド ドメインでリソース ベースの Kerberos 制約付き委任 (KCD) を有効にする方法について説明します。
 
 アプリケーションを実行する際に、それらのアプリケーションが別のユーザーのコンテキストでリソースにアクセスする必要がある場合があります。 Active Directory Domain Services (AD DS) では、このユース ケースを可能にする *Kerberos 委任* と呼ばれるメカニズムがサポートされています。 その後、Kerberos *の制約付き* 委任 (KCD) はこのメカニズムに基づいて、ユーザーのコンテキストでアクセスできる特定のリソースを定義します。
@@ -2003,8 +1967,6 @@ Web アプリは、ドメイン ユーザーのコンテキストで *contoso-ap
 ## Domain Services で SharePoint ユーザー プロファイル サービスを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/deploy-sp-profile-sync
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: SharePoint Server のプロファイル同期をサポートするように Microsoft Entra Domain Services マネージド ドメインを構成する方法について説明します
 
 SharePoint Server には、ユーザー プロファイルを同期するサービスが含まれています。 この機能を使用すると、ユーザー プロファイルを一元的な場所に格納し、複数の SharePoint サイトとファーム間でアクセスできます。 SharePoint Server ユーザー プロファイル サービスを構成するには、Microsoft Entra Domain Services マネージド ドメインで適切なアクセス許可を付与する必要があります。 詳細については、「 [SharePoint Server でのユーザー プロファイルの同期](https://learn.microsoft.com/ja-jp/SharePoint/administration/user-profile-service-administration)」を参照してください。
@@ -2063,8 +2025,6 @@ Domain Services 管理 VM から、次の手順を実行します。
 ## Microsoft Entra Domain Services に関してよくあるご質問 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/faqs
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Microsoft Entra Domain Services の構成、管理、可用性に関してよくあるいくつかの質問について読み、理解してください
 
 このページでは、Microsoft Entra Domain Services に関してよくあるご質問にお答えします。
@@ -2262,8 +2222,6 @@ Azure ADドメイン サービスを 構成するか、または管理する際�
 ## Azure Government での Microsoft Entra Domain Services 機能の可用性 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/feature-availability
-- Service: entra-id / domain-services
-- Article date: 2025-01-21
 - Summary: Azure Government で使用できる Domain Services 機能について説明します。
 
 次の表に、Azure Government での Microsoft Entra Domain Services 機能の可用性を示します。
@@ -2293,8 +2251,6 @@ Azure ADドメイン サービスを 構成するか、または管理する際�
 ## Microsoft Entra Domain Services のフリート メトリックを確認する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/fleet-metrics
-- Service: entra-id / domain-services
-- Article date: 2024-12-02
 - Summary: Microsoft Entra Domain Services マネージド ドメインのフリート メトリックを確認する方法について説明します。
 
 管理者は、Azure Monitor メトリックを使用して Microsoft Entra Domain Services のスコープを構成し、サービスのパフォーマンスに関する分析情報を得ることができます。 Domain Services のメトリックには、次の 2 つの場所からアクセスできます。
@@ -2382,8 +2338,6 @@ Azure Monitor または Domain Services のメトリックで、**[新しいア�
 ## Microsoft Entra Domain Servicesのバックアップからグループ ポリシー オブジェクトを復元する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/group-policy
-- Service: entra-id / domain-services
-- Article date: 2025-10-07
 - Summary: Microsoft Entra Domain Servicesマネージド ドメイン内のグループ ポリシー オブジェクトを復元する方法について説明します。
 
 グループ ポリシー オブジェクト (GPO) は、Windows Active Directory ドメイン環境内でのコンピューター システムとユーザー アカウントの動作を定義するポリシー設定のコレクションです。 GPO は、Windows ネットワーク全体で一元化された構成管理、セキュリティの適用、管理制御の主要なメカニズムとして機能します。
@@ -2737,8 +2691,6 @@ Start-Process .\Restored.html
 ## Microsoft Entra Domain Services からデータを取得するための手順 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/how-to-data-retrieval
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra Domain Services からデータを取得する方法について説明します。
 
 このドキュメントでは、Microsoft Entra Domain Services からデータを取得する方法について説明します。
@@ -2813,8 +2765,6 @@ Microsoft Entra 管理センターを使用して、新しいユーザーを作�
 ## CoreOS VM を Microsoft Entra Domain Services に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-coreos-linux-vm
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: CoreOS 仮想マシンを構成して Microsoft Entra Domain Services マネージド ドメインに参加させる方法について説明します。
 
 ユーザーが 1 つの資格情報セットを使用して Azure の仮想マシン (VM) にサインインできるようにするには、VM を Microsoft Entra Domain Services マネージド ドメインに参加させることができます。 VM を Domain Services マネージド ドメインに参加させると、ドメインのユーザー アカウントと資格情報を使用して、サーバーのサインインと管理を行うことができます。 マネージド ドメインからのグループ メンバーシップも適用され、VM 上のファイルまたはサービスへのアクセスを制御できます。
@@ -2970,8 +2920,6 @@ VM がマネージド ドメインに正常に参加していることを確認�
 ## RHEL VM を Microsoft Entra Domain Services に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-rhel-linux-vm
-- Service: entra-id / domain-services
-- Article date: 2025-02-13
 - Summary: Red Hat Enterprise Linux 仮想マシンを構成して Microsoft Entra Domain Services マネージド ドメインに参加させる方法について説明します。
 
 ユーザーが 1 つの資格情報セットを使用して Azure の仮想マシン (VM) にサインインできるようにするには、VM を Microsoft Entra Domain Services マネージド ドメインに参加させることができます。 VM を Domain Services マネージド ドメインに参加させると、ドメインのユーザー アカウントと資格情報を使用して、サーバーのサインインと管理を行うことができます。 マネージド ドメインからのグループ メンバーシップも適用され、VM 上のファイルまたはサービスへのアクセスを制御できます。
@@ -3284,8 +3232,6 @@ VM がマネージド ドメインに正常に参加したことを確認する�
 ## SLE VM を Microsoft Entra Domain Services に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-suse-linux-vm
-- Service: entra-id / domain-services
-- Article date: 2025-03-18
 - Summary: SUSE Linux Enterprise 仮想マシンを構成して Microsoft Entra Domain Services のマネージド ドメインに参加させる方法について学習します。
 
 ユーザーが 1 セットの資格情報を使用して Azure の仮想マシン (VM) にサインインできるようにするには、Microsoft Entra Domain Services のマネージド ドメインに VM を参加させます。 VM を Domain Services のマネージド ドメインに参加させると、ドメインのユーザー アカウントと資格情報を使用して、サーバーにサインインして管理することができます。 マネージド ドメインのグループ メンバーシップも適用され、VM 上のファイルまたはサービスへのアクセスを制御できるようになります。
@@ -3604,8 +3550,6 @@ VM がマネージド ドメインに正常に参加したことを確認する�
 ## Ubuntu VM を Microsoft Entra Domain Services に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-ubuntu-linux-vm
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Ubuntu Linux 仮想マシンを構成して Microsoft Entra Domain Services マネージド ドメインに参加させる方法について説明します。
 
 ユーザーが 1 つの資格情報セットを使用して Azure の仮想マシン (VM) にサインインできるようにするには、VM を Microsoft Entra Domain Services マネージド ドメインに参加させることができます。 VM を Domain Services マネージド ドメインに参加させると、ドメインのユーザー アカウントと資格情報を使用して、サーバーのサインインと管理を行うことができます。 マネージド ドメインからのグループ メンバーシップも適用され、VM 上のファイルまたはサービスへのアクセスを制御できます。
@@ -3869,8 +3813,6 @@ VM がマネージド ドメインに正常に参加したことを確認する�
 ## Microsoft Entra Domain Services のマネージド ドメインに Windows Server VM を参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-windows-vm
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: このチュートリアルでは、Microsoft Entra Domain Services マネージド ドメインに Windows Server 仮想マシンを参加させる方法を学習します。
 
 Microsoft Entra Domain Services では、Windows Server Active Directory と完全に互換性のあるマネージド ドメイン サービス (ドメイン参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証など) が提供されます。 Domain Services マネージド ドメインを使用すると、ドメイン参加の機能と管理を Azure の仮想マシン (VM) に提供することができます。 このチュートリアルでは、Windows Server VM を作成した後、それをマネージド ドメインに参加させる方法を示します。
@@ -4072,8 +4014,6 @@ Windows Server VM が再起動すると、マネージド ドメインで適用�
 ## テンプレートを使用して Windows VM を Microsoft Entra Domain Services に参加させる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-windows-vm-template
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Azure Resource Manager テンプレートを使用して、新規または既存の Windows Server VM を Microsoft Entra Domain Services マネージド ドメインに参加させる方法について説明します。
 
 Azure 仮想マシン (VM) のデプロイと構成を自動化するには、Resource Manager テンプレートを使用できます。 これらのテンプレートを使用すると、毎回一貫したデプロイを作成できます。 拡張機能をテンプレートに含め、デプロイの一部として VM を自動的に構成することもできます。 1 つの便利な拡張機能は、VM をドメインに参加させます。これは、Microsoft Entra Domain Services のマネージド ドメインで使用できます。
@@ -4196,8 +4136,6 @@ Warnung
 ## Microsoft Entra Domain Services の DNS を管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/manage-dns
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: DNS サーバー ツールをインストールして DNS を管理し、Microsoft Entra Domain Services マネージド ドメインの条件付きフォワーダーを作成する方法について説明します。
 
 Microsoft Entra Domain Services に含まれるドメイン ネーム システム (DNS) サーバーによって、マネージド ドメインの名前が解決されます。 この DNS サーバーには、サービスの実行を可能にする重要なコンポーネントに対する組み込みの DNS レコードと更新プログラムが含まれます。
@@ -4300,8 +4238,6 @@ Domain Services DNS ゾーンには、マネージド ドメイン自体のゾ�
 ## Microsoft Entra Domain Services でグループ ポリシーを作成および管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/manage-group-policy
-- Service: entra-id / domain-services
-- Article date: 2025-02-25
 - Summary: 組み込みのグループ ポリシー オブジェクト (GPO) を編集し、Microsoft Entra Domain Services マネージド ドメインに独自のカスタム ポリシーを作成する方法について説明します。
 
 Microsoft Entra Domain Services のユーザー オブジェクトとコンピューター オブジェクトの設定は、多くの場合、グループ ポリシー オブジェクト (GPO) を使用して管理されます。 Domain Services には、*AADDC Users* および *AADDC Computers* コンテナー用の組み込みの GPO が含まれています。 これらの組み込みの GPO をカスタマイズして、環境に合わせてグループ ポリシーを構成できます。 *AAD DC Administrators* グループのメンバーは、Domain Services ドメインのグループ ポリシー管理特権を持ち、カスタム GPO と組織単位 (OU) を作成することもできます。 グループ ポリシーの概要としくみの詳細については、「グループ ポリシーの概要 参照してください。
@@ -4404,8 +4340,6 @@ Azure 内のマシンやハイブリッド接続 など、サーバー管理戦�
 ## Microsoft Entra Domain Services での一致しないディレクトリ エラーの修正 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/mismatched-tenant-error
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: ディレクトリの不一致エラーの意味と、Microsoft Entra Domain Services で解決する方法について説明します
 
 Microsoft Entra Domain Services マネージド ドメインでテナント エラーが一致しない場合は、解決されるまでマネージド ドメインを管理できません。 このエラーは、基になる Azure 仮想ネットワークが別の Microsoft Entra ディレクトリに移動された場合に発生します。
@@ -4459,8 +4393,6 @@ Azure RBAC が一貫して機能し、Domain Services が使用するすべて�
 ## Microsoft Entra Domain Services のネットワーク計画と接続 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/network-considerations
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra Domain Services を実行するときの仮想ネットワーク設計の考慮事項と接続に使用されるリソースについて説明します。
 
 Microsoft Entra Domain Services から、他のアプリケーションおよびワークロードに認証および管理サービスが提供されます。 ネットワーク接続は重要なコンポーネントです。 仮想ネットワークリソースが正しく構成されていないと、アプリケーションとワークロードは、Domain Services によって提供される機能と通信して使用することができません。 仮想ネットワークの要件を計画し、Domain Services が必要に応じてアプリケーションとワークロードにサービスを提供できることを確認します。
@@ -4676,8 +4608,6 @@ Get-AzNetworkSecurityGroup -Name "nsg-name" -ResourceGroupName "resource-group-n
 ## Microsoft Entra Domain Services のメール通知 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/notifications
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra Domain Services のマネージド ドメインでの問題について警告するメール通知を構成する方法について説明します
 
 Microsoft Entra Domain Services マネージド ドメインの正常性は Azure プラットフォームによって監視されています。 マネージド ドメインのアラートがある場合、Microsoft Entra 管理センターの正常性状態ページに表示されます。 適切なタイミングで問題に応答するために、Domain Services マネージド ドメインで問題が検出されたらすぐに正常性アラートでレポートするようにメール通知を構成できます。
@@ -4750,8 +4680,6 @@ Microsoft Entra 管理センターの通知設定ページにアクセスでき�
 ## Microsoft Entra Domain Services の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/overview
-- Service: entra-id / domain-services
-- Article date: 2026-02-16
 - Summary: この概要では、Microsoft Entra Domain Services が提供する内容と、それを組織内で使用して、クラウド内のアプリケーションとサービスに ID サービスを提供する方法について説明します。
 
 Microsoft Entra Domain Services は、ドメイン参加、グループ ポリシー、ライトウェイト ディレクトリ アクセス プロトコル (LDAP)、Kerberos/NTLM 認証などのマネージド ドメイン サービスを提供します。 クラウドでドメイン コントローラー (DC) のデプロイ、管理、修正プログラムの適用を行わなくても、これらのドメイン サービスを使用することができます。
@@ -4770,7 +4698,7 @@ Domain Services は、AD DS プロトコルに依存するアプリケーショ�
 
 - **リフト アンド シフトレガシ アプリケーション:** LDAP、Kerberos、NTLM、グループ ポリシー、またはドメイン参加に依存するアプリケーションがオンプレミスで実行されている。 これらのワークロードをクラウドに移行するが、OIDC や OAuth などの先進認証をサポートするように書き換えないようにする必要がある。
 - **オンプレミスのフットプリントを削減する:** 組織は、ワークロードをクラウドに移行し、オンプレミスのハードウェアを廃止したいと考えています。 オンプレミスの AD DS への認証トラフィックのみにサイト間 VPN 接続を維持する代わりに、Azureでマネージド ドメインを使用できます。
-- ** AD 最小化戦略を実装する:** Microsoft Entra IDがプライマリ ID プロバイダーであるクラウドファースト戦略を採用しています。 Domain Services では、残りのレガシ AD DS 依存ワークロードがサポートされており、古い AD DS アーティファクトをAzureに拡張する必要がなくなります。
+- **AD 最小化戦略を実装する:** Microsoft Entra IDがプライマリ ID プロバイダーであるクラウドファースト戦略を採用しています。 Domain Services では、残りのレガシ AD DS 依存ワークロードがサポートされており、古い AD DS アーティファクトをAzureに拡張する必要がなくなります。
 - **レガシ ワークロードの分散:** 新しいアプリケーションでMicrosoft Entra IDを直接使用しながら、AD DS に依存するワークロードをAzureに維持する必要があります。
 - **クラウドのみのレガシ サポート:** オンプレミスの AD DS がないクラウドネイティブの組織ですが、LDAP または従来のドメイン参加を必要とする特定のサードパーティ アプリケーションがあります。 Domain Services は、完全な AD DS インフラストラクチャの構築を強制することなく、このギャップを埋めます。
 
@@ -4812,10 +4740,10 @@ Domain Services は、クラウド専用のMicrosoft Entra テナントと、オ
 Domain Services の次の機能により、展開と管理の操作が簡略化されます。
 
 - **単純な展開エクスペリエンス:** ドメイン サービスは、Microsoft Entra管理センターの 1 つのウィザードを使用して、Microsoft Entra テナントに対して有効になります。
-- ** Microsoft Entra ID:**ユーザー アカウント、グループ メンバーシップ、および資格情報を使用した統合は、Microsoft Entra IDから自動的に使用できます。 Microsoft Entra テナントまたはオンプレミスの AD DS 環境からの属性に対する新しいユーザー、グループ、または変更は、Domain Services に自動的に同期されます。
+- **Microsoft Entra ID:**ユーザー アカウント、グループ メンバーシップ、および資格情報を使用した統合は、Microsoft Entra IDから自動的に使用できます。 Microsoft Entra テナントまたはオンプレミスの AD DS 環境からの属性に対する新しいユーザー、グループ、または変更は、Domain Services に自動的に同期されます。
     - Microsoft Entra IDにリンクされている外部ディレクトリのアカウントは、Domain Services では使用できません。 これらの外部ディレクトリでは資格情報を使用できないため、マネージド ドメインに同期することはできません。
 - **会社の資格情報/パスワードを使用する:** Domain Services のユーザーのパスワードは、Microsoft Entra テナントのパスワードと同じです。 ユーザーは、会社の資格情報を使用して、コンピューターのドメイン参加、対話形式またはリモート デスクトップ経由でのサインイン、マネージド ドメインに対する認証を行うことができます。
-- ** NTLM および Kerberos 認証のサポート:** NTLM および Kerberos 認証のサポートにより、Windows統合認証に依存するアプリケーションを展開できます。
+- **NTLM および Kerberos 認証のサポート:** NTLM および Kerberos 認証のサポートにより、Windows統合認証に依存するアプリケーションを展開できます。
 - **組み込みの高可用性:**Domain Services には、マネージド ドメインの高可用性を提供する複数のドメイン コントローラーが含まれています。 この高可用性により、サービスのアップタイムと障害に対する回復性が保証されます。
     - [Azure Availability Zones](https://learn.microsoft.com/ja-jp/azure/reliability/availability-zones-overview) をサポートするリージョンでは、これらのドメイン コントローラーもゾーン間で分散され、回復性が向上します。
 - **ディザスター リカバリー:**[レプリカ セット](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/concepts-replica-sets)を使用して、地理的なディザスター リカバリーを提供します。
@@ -4831,8 +4759,6 @@ ID オプションの詳細について学ぶには、[Domain Services と Micro
 ## Microsoft Entra Domain Services でパスワード ポリシーを作成して使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/password-policy
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: 詳細なパスワード ポリシーを使用して、Domain Services マネージド ドメインのアカウント パスワードをセキュリティで保護および制御する方法と理由について説明します。
 
 Microsoft Entra Domain Services でユーザー セキュリティを管理するには、アカウントのロックアウト設定またはパスワードの最小長と複雑さを制御するきめ細かいパスワード ポリシーを定義できます。 既定のきめ細かいパスワード ポリシーが作成され、Domain Services マネージド ドメイン内のすべてのユーザーに適用されます。 きめ細かい制御を提供し、特定のビジネスまたはコンプライアンスのニーズを満たすために、追加のポリシーを作成して特定のユーザーまたはグループに適用できます。
@@ -4942,8 +4868,6 @@ Azure でアプリケーションをビルドして実行するときは、カ�
 ## Microsoft Entra Domain Services 用の組み込みポリシー定義 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/policy-reference
-- Service: entra-id / domain-services
-- Article date: 2023-09-19
 - Summary: Microsoft Entra Domain Services 用の Azure Policy 組み込みポリシー定義の一覧を表示します。 これらの組み込みポリシー定義は、Azure リソースを管理するための一般的な方法を示します。
 
 このページは、Microsoft Entra Domain Services 用の [Azure Policy](https://learn.microsoft.com/ja-jp/azure/governance/policy/overview) 組み込みポリシー定義の索引です。 他のサービス用の Azure Policy 組み込みについては、[Azure Policy 組み込み定義](https://learn.microsoft.com/ja-jp/azure/governance/policy/samples/built-in-policies)に関するページをご覧ください。
@@ -4965,8 +4889,6 @@ Azure でアプリケーションをビルドして実行するときは、カ�
 ## PowerShell を使用して Microsoft Entra Domain Services を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/powershell-create-instance
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Graph PowerShell と Azure PowerShell を使って Microsoft Entra Domain Services を構成し、有効にする方法について説明します。
 
 Microsoft Entra Domain Services では、Windows Server Active Directory と完全に互換性のあるマネージド ドメイン サービス (ドメイン参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証など) が提供されます。 ドメイン コントローラーのデプロイ、管理、パッチの適用を自分で行わなくても、これらのドメイン サービスを使用することができます。 Domain Services は、既存の Microsoft Entra テナントと統合されます。 この統合により、ユーザーは、各自の会社の資格情報を使用してサインインすることができます。また管理者は、既存のグループとユーザー アカウントを使用してリソースへのアクセスをセキュリティで保護することができます。
@@ -5330,8 +5252,6 @@ New-AzADDomainService @domainServiceParams
 ## PowerShell を使用した Microsoft Entra Domain Services の範囲指定された同期 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/powershell-scoped-synchronization
-- Service: entra-id / domain-services
-- Article date: 2025-05-22
 - Summary: Microsoft Graph PowerShell を使って、Microsoft Entra ID から Microsoft Entra Domain Services マネージド ドメインへの範囲指定された同期を構成する方法について説明します
 
 Microsoft Entra Domain Services は、認証サービスを提供するために Microsoft Entra ID からユーザーとグループを同期します。 ハイブリッド環境では、最初にオンプレミスの Active Directory Domain Services (AD DS) 環境のユーザーとグループが Microsoft Entra Connect を使用して Microsoft Entra ID に同期された後、Domain Services に同期されます。
@@ -5543,8 +5463,6 @@ Set-AzResource -Id $DomainServicesResource.ResourceId -Properties $disableScoped
 ## MICROSOFT ENTRA DOMAIN SERVICESでの RC4 廃止の事前依存関係テスト - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/rc4-deprecation-advance-dependency-test
-- Service: entra-id / domain-services
-- Article date: 2026-07-01
 - Summary: RC4 の非推奨化の事前依存関係テストとは何か、いつ実行されるか、およびMicrosoft Entra Domain Servicesで準備して復旧する方法について説明します。
 
 Microsoftは、[CVE-2026-20833](https://www.cve.org/CVERecord?id=CVE-2026-20833) に関連するセキュリティ強化の一環として、Microsoft Entra Domain Servicesの Kerberos の RC4 暗号化を非推奨にしています。 RC4 が完全に無効になる前に顧客の準備状況を評価するために、Domain Services チームは、マネージド ドメイン コントローラーでの RC4 暗号化の制御された時間制限付き無効化という *事前依存関係テスト*を実行します。 テストではアクティブな RC4 依存関係が表示されるため、強制が永続的になる前に修復できます。
@@ -5616,8 +5534,6 @@ Microsoftは、[CVE-2026-20833](https://www.cve.org/CVERecord?id=CVE-2026-20833)
 ## Microsoft Entra Domain Services のトランスポート層セキュリティ (TLS) 1.2 の適用に移行する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/reference-domain-services-tls-enforcement
-- Service: entra-id / domain-services
-- Article date: 2025-09-03
 - Summary: Microsoft Entra Domain Services マネージド ドメインに TLS 1.2 を適用する方法について説明します。
 
 Microsoft は、2023 年 11 月 10 日に伝達された TLS バージョン 1.0 と 1.1 を無効にすることで、セキュリティを強化しています。 TLS 1.0 および TLS 1.1 バージョンの Microsoft の実装には脆弱性は知られていませんが、TLS 1.2 以降のバージョンでは、完全な前方秘密や強力な暗号スイートなど、セキュリティ機能が強化されています。 この変更は、顧客データの保護に役立ち、業界標準への準拠を保証します。
@@ -5690,8 +5606,6 @@ Azure portal または PowerShell を使用して **、TLS 1.2 のみのモー�
 ## Microsoft Entra Domain Services の一般的な展開シナリオ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/scenarios
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra Domain Services が価値を提供し、ビジネス ニーズを満たすための一般的なシナリオとユース ケースについて説明します。
 
 Microsoft Entra Domain Services は、ドメイン参加、グループ ポリシー、ライトウェイト ディレクトリ アクセス プロトコル (LDAP)、Kerberos/NTLM 認証などのマネージド ドメイン サービスを提供します。 Microsoft Entra Domain Services は既存の Microsoft Entra テナントと統合されているため、ユーザーは既存の資格情報を使用してサインインできます。 クラウドにドメイン コントローラーをデプロイ、管理、修正する必要なく、これらのドメイン サービスを使用します。これにより、オンプレミス リソースの Azure へのリフト アンド シフトがスムーズになります。
@@ -5836,8 +5750,6 @@ Apache Ranger が有効になっているマネージド ドメインに参加�
 ## Microsoft Entra Domain Services の範囲指定された同期 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/scoped-synchronization
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra 管理センターを使って、Microsoft Entra ID から Microsoft Entra Domain Services マネージド ドメインへの範囲指定された同期を構成する方法について説明します
 
 Microsoft Entra Domain Services は、認証サービスを提供するため、Microsoft Entra ID からユーザーとグループを同期します。 ハイブリッド環境では、最初にオンプレミスの Active Directory Domain Services (AD DS) 環境のユーザーとグループが Microsoft Entra Connect を使用して Microsoft Entra ID に同期された後、Domain Services マネージド ドメインに同期されます。
@@ -5919,8 +5831,6 @@ Microsoft Entra 管理センターで範囲を指定した同期を有効にす�
 ## Microsoft Entra Domain Services でリモート VM アクセスをセキュリティで保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/secure-remote-vm-access
-- Service: entra-id / domain-services
-- Article date: 2025-02-05
 - Summary: Microsoft Entra Domain Services マネージド ドメインでリモート デスクトップ サービスがデプロイされているネットワーク ポリシー サーバー (NPS) と Microsoft Entra 多要素認証を使用して、VM へのリモートアクセスをセキュリティで保護する方法について学習します。
 
 Microsoft Entra Domain Services マネージド ドメインで実行される仮想マシン (VM) へのリモート アクセスをセキュリティで保護するには、リモート デスクトップ サービス (RDS) とネットワーク ポリシー サーバー (NPS) を使用できます。 Domain Services は、RDS 環境経由でアクセスを要求するときにユーザーを認証します。 セキュリティを強化するために、Microsoft Entra 多要素認証を統合して、サインイン イベント時に別の認証プロンプトを表示できます。 Microsoft Entra 多要素認証は、NPS の拡張機能を使用してこの機能を提供します。
@@ -6012,8 +5922,6 @@ Microsoft Entra 多要素認証 NPS 拡張機能を統合するには、[ネッ�
 ## セキュリティで保護されたMicrosoft Entra Domain Services - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/secure-your-domain
-- Service: entra-id / domain-services
-- Article date: 2025-03-14
 - Summary: Microsoft Entra Domain Servicesマネージド ドメインの脆弱な暗号、古いプロトコル、NTLM パスワード ハッシュ同期を無効にする方法について説明します。
 
 既定では、Microsoft Entra Domain Servicesでは NTLM v1 や TLS v1 などの暗号を使用できます。 これらの暗号は一部のレガシ アプリケーションに必要な場合がありますが、弱いと見なされ、不要な場合は無効にする必要があります。 Microsoft Entra Connect を使用してオンプレミスのハイブリッド接続を使用している場合は、NTLM パスワード ハッシュの同期を無効にすることもできます。
@@ -6162,8 +6070,6 @@ NTLM パスワード ハッシュが Kerberos パスワード ハッシュと異
 ## SAM アカウント名 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/security-account-name
-- Service: entra / fundamentals
-- Article date: 2026-08-18
 - Summary: Entra Domain Services の SAM アカウント名のサポート
 
 セキュリティ アカウント マネージャー アカウント名 (sAMAccountName) と Microsoft Entra Domain Services の同期のサポートが強化され、パブリック プレビューが開始されました。
@@ -6330,8 +6236,6 @@ onPremisesSamAccountName 値を持たないクラウドのみのユーザーは�
 ## Microsoft Entra Domain Servicesのセキュリティ監査と DNS 監査を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/security-audit-events
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: セキュリティ監査を有効にして、Microsoft Entra Domain Servicesの分析とアラートのイベントのログ記録を一元化する方法について説明します
 
 Azure は、Microsoft Entra Domain Services のセキュリティおよび DNS 監査イベントを対象リソースにストリーミングできます。 これらのリソースには、Azure Storage、Azure Log Analytics ワークスペース、またはAzure Event Hubsが含まれます。 セキュリティ監査イベントを有効にすると、Domain Services は、選択されたカテゴリのすべての監査対象イベントを対象のリソースに送信します。
@@ -6595,8 +6499,6 @@ Domain Services セキュリティと DNS の監査は、特定のアクショ�
 ## Microsoft Entra Domain Services の中断されたドメイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/suspension
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra Domain Services マネージド ドメインのさまざまな正常性状態と、中断されたドメインの復元方法について説明します。
 
 Microsoft Entra Domain Services が長期間にわたりマネージド ドメインにサービスを提供できない場合、マネージド ドメインは中断済み状態にされます。 マネージド ドメインが中断状態のままである場合、自動的に削除されます。 Domain Services マネージド ドメインを正常な状態に保ち、中断を回避するには、できるだけ早くアラートを解決します。
@@ -6703,8 +6605,6 @@ Microsoft Entra 管理センターの Domain Services の正常性ページに�
 ## Microsoft Entra Domain Services での同期のしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/synchronization
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra ID またはオンプレミス環境から Microsoft Entra Domain Services マネージド ドメインへの同期プロセスのしくみについて説明します。
 
 Microsoft Entra Domain Services マネージド ドメイン内のオブジェクトと資格情報は、ドメイン内でローカルに作成することも、Microsoft Entra テナントから同期することもできます。 Domain Services を初めて展開すると、一方向の自動同期が構成され、Microsoft Entra ID からオブジェクトのレプリケートが開始されます。 この一方向同期はバックグラウンドで引き続き実行され、Microsoft Entra ID からの変更が Domain Services マネージド ドメインに反映されることで、常に最新の状態を維持します。 Domain Services から Microsoft Entra ID への同期は行われません。
@@ -6852,8 +6752,6 @@ Microsoft Entra Connect を使用してオンプレミスの AD DS 環境から�
 ## テンプレートを使用して Azure DS Domain Services を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/template-create-instance
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Azure Resource Manager テンプレートを使用して Microsoft Entra Domain Services を構成して有効にする方法について説明します。
 
 Microsoft Entra Domain Services では、Windows Server Active Directory と完全に互換性のあるマネージド ドメイン サービス (ドメイン参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証など) が提供されます。 ドメイン コントローラーのデプロイ、管理、パッチの適用を自分で行わなくても、これらのドメイン サービスを使用することができます。 Domain Services は、既存の Microsoft Entra テナントと統合されます。 この統合により、ユーザーは、各自の会社の資格情報を使用してサインインすることができます。また管理者は、既存のグループとユーザー アカウントを使用してリソースへのアクセスをセキュリティで保護することができます。
@@ -7178,8 +7076,6 @@ New-AzResourceGroupDeployment -ResourceGroupName "myResourceGroup" -TemplateFile
 ## Microsoft Entra Domain Services のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/troubleshoot
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra Domain Services を作成または管理するときに発生する一般的なエラーのトラブルシューティング方法について説明します
 
 アプリケーションの ID と認証の中心部分として、Microsoft Entra Domain Services では問題が発生することがあります。 問題が発生した場合には、一般的なエラーメッセージと、それに関連したトラブルシューティング手順を利用して、問題を解決し再び正常に動作させることができます。 また、追加のトラブルシューティング支援を求めて、いつでも [Azure サポート リクエストを開く](https://learn.microsoft.com/ja-jp/azure/active-directory/fundamentals/how-to-get-support)ことができます。
@@ -7332,8 +7228,6 @@ Microsoft Entra ID は、ユーザー オブジェクトが誤って削除され
 ## Microsoft Entra Domain Services のアカウント ロックアウト問題を解決する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/troubleshoot-account-lockout
-- Service: entra-id / domain-services
-- Article date: 2024-12-03
 - Summary: Microsoft Entra Domain Services でユーザー アカウントのロックアウトを引き起こす一般的な問題を解決する方法について説明します。
 
 悪意のあるサインイン試行が繰り返し行われるのを防ぐために、AMicrosoft Entra Domain Services のマネージド ドメインでは、定義されたしきい値を超えたときにアカウントがロックされます。 このアカウント ロックアウトは、サインイン攻撃がなくても偶発的に起こることがあります。 たとえば、ユーザーが間違ったパスワードを繰り返し入力したり、サービスで古いパスワードの使用が試行されたりしたとき、アカウントはロックアウトされます。
@@ -7426,8 +7320,6 @@ AADDomainServicesAccountManagement
 ## Microsoft Entra Domain Servicesの一般的なアラートと解決策 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/troubleshoot-alerts
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra Domain Servicesの正常性状態の一部として生成される一般的なアラートを解決する方法について説明します
 
 アプリケーションの ID と認証の中心的な部分として、Microsoft Entra Domain Servicesに問題が発生することがあります。 問題が発生した場合、動作の再開に役立ついくつかの一般的なアラートと、関連するトラブルシューティングの手順があります。 いつでも、[Azure サポートリクエスト](https://learn.microsoft.com/ja-jp/azure/active-directory/fundamentals/how-to-get-support)を開くことで、トラブルシューティングの助けを得ることもできます。
@@ -8019,8 +7911,6 @@ Domain Services にはアクティブなサブスクリプションが必要で�
 ## Microsoft Entra Domain Services でのドメイン参加のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/troubleshoot-domain-join
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: VM にドメイン参加するか、アプリケーションを Microsoft Entra Domain Services に接続しようとしてマネージド ドメインに対して接続または認証ができないときの、一般的な問題のトラブルシューティングについて説明します。
 
 仮想マシン (VM) に参加しようとするか、アプリケーションを Microsoft Entra Domain Services マネージド ドメインに接続しようとすると、これを行うことができないというエラーが表示されることがあります。 ドメイン参加の問題のトラブルシューティングを行うには、次のようにどこでイシューが発生しているかを確認してください。
@@ -8069,8 +7959,6 @@ VM がマネージド ドメインを見つけられない場合は、通常、�
 ## Microsoft Entra Domain Services でのサインインに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/troubleshoot-sign-in
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra Domain Services でのユーザー サインインに関する一般的な問題とエラーのトラブルシューティング方法について説明します。
 
 Microsoft Entra Domain Services マネージド ドメインにサインインできないユーザー アカウントの最も一般的な理由には、次のシナリオがあります。
@@ -8132,8 +8020,6 @@ Microsoft Entra Connect を使用してオンプレミスの AD DS 環境から�
 ## Microsoft Entra Domain Services での Secure LDAP のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tshoot-ldaps
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: Microsoft Entra Domain Services のマネージド ドメインに対する Secure LDAP (LDAPS) をトラブルシューティングする方法について説明します
 
 ライトウェイト ディレクトリ アクセス プロトコル (LDAP) を使用して Microsoft Entra Domain Services と通信するアプリケーションおよびサービスは、[Secure LDAP を使用するように構成](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-ldaps)できます。 Secure LDAP が正しく機能するためには、適切な証明書と必要なネットワーク ポートが開いている必要があります。
@@ -8162,8 +8048,6 @@ Secure LDAP を使用した Microsoft Entra Domain Services マネージド ド�
 ## チュートリアル - Microsoft Entra Domain Services 用に LDAPS を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-ldaps
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: このチュートリアルでは、Microsoft Entra Domain Services のマネージド ドメイン用に、セキュリティで保護されたライトウェイト ディレクトリ アクセス プロトコル (LDAPS) を構成する方法について説明します。
 
 Microsoft Entra Domain Services のマネージド ドメインとの通信には、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) が使用されます。 既定では、LDAP トラフィックが暗号化されておらず、そのことが多くの環境にとってセキュリティ上の懸念事項となっています。
@@ -8465,8 +8349,6 @@ LDAP.exe が接続できないというエラーが表示される場合は、�
 ## チュートリアル - Microsoft Entra Domain Services の仮想ネットワークを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-networking
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: このチュートリアルでは、Microsoft Entra 管理センターを使用して、Microsoft Entra Domain Services マネージド ドメインの Azure 仮想ネットワーク サブネットまたはネットワーク ピアリングを作成して構成する方法について説明します。
 
 ユーザーとアプリケーションへの接続を提供するために、Microsoft Entra Domain Services マネージド ドメインが Azure 仮想ネットワーク サブネットにデプロイされます。 この仮想ネットワーク サブネットは、Azure プラットフォームによって提供されるマネージド ドメイン リソースにのみ使用する必要があります。
@@ -8600,8 +8482,6 @@ Azure 仮想ネットワーク ピアリングでは、仮想プライベート 
 ## Microsoft Entra Domain Services のパスワード ハッシュ同期を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-password-hash-sync
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: このチュートリアルでは、Microsoft Entra Connect を使用して Microsoft Entra Domain Services マネージド ドメインへのパスワード ハッシュ同期を有効にする方法について説明します。
 
 ハイブリッド環境では、Microsoft Entra Connect を使用してオンプレミスの Active Directory Domain Services (AD DS) 環境と同期するように Microsoft Entra テナントを構成できます。 既定では、Microsoft Entra Connect は、Microsoft Entra Domain Services に必要な従来の NT LAN Manager (NTLM) と Kerberos パスワード ハッシュを同期しません。
@@ -8691,8 +8571,6 @@ Microsoft Entra Connect がインストールされ、Microsoft Entra ID と同�
 ## チュートリアル - Microsoft Entra Domain Services でフォレスト トラストを設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-create-forest-trust
-- Service: entra-id / domain-services
-- Article date: 2025-06-30
 - Summary: Microsoft Entra Domain Services の Microsoft Entra 管理センターでオンプレミスの AD DS ドメインへの一方向の送信フォレストを作成する方法について説明します
 
 Microsoft Entra Domain Services とオンプレミスの AD DS 環境の間にフォレスト信頼を構築できます。 フォレストの信頼関係により、ユーザー、アプリケーション、およびコンピューターは、Domain Services マネージド ドメインからオンプレミス ドメインに対して、またはその逆の認証を行うことができます。 フォレスト トラストは、次のようなシナリオでユーザーがリソースにアクセスするのに役立ちます。
@@ -8945,8 +8823,6 @@ Domain Services フォレストに参加している Windows Server VM から、
 ## チュートリアル - Microsoft Entra Domain Services マネージド ドメインを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-create-instance
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: このチュートリアルでは、Microsoft Entra 管理センターを使用して Microsoft Entra Domain Services マネージド ドメインを作成および構成する方法について説明します。
 
 Microsoft Entra Domain Services では、Windows Server Active Directory と完全に互換性のあるマネージド ドメイン サービス (ドメイン参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証など) が提供されます。 ドメイン コントローラーのデプロイ、管理、パッチの適用を自分で行わなくても、これらのドメイン サービスを使用することができます。 Domain Services は、既存の Microsoft Entra テナントと統合されます。 この統合により、ユーザーは、各自の会社の資格情報を使用してサインインすることができます。また管理者は、既存のグループとユーザー アカウントを使用してリソースへのアクセスをセキュリティで保護することができます。
@@ -9129,8 +9005,6 @@ Microsoft Entra ディレクトリにクラウドのみのユーザーと同期�
 ## チュートリアル - カスタマイズされた Microsoft Entra Domain Services マネージド ドメインを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-create-instance-advanced
-- Service: entra-id / domain-services
-- Article date: 2025-02-19
 - Summary: このチュートリアルでは、カスタマイズした Microsoft Entra Domain Services マネージド ドメインを作成して構成し、Microsoft Entra 管理センターを使用して高度な構成オプションを指定する方法について説明します。
 
 Microsoft Entra Domain Services では、Windows Server Active Directory と完全に互換性のあるマネージド ドメイン サービス (ドメイン参加、グループ ポリシー、LDAP、Kerberos または NTLM 認証など) が提供されます。 ドメイン コントローラーのデプロイ、管理、パッチの適用を自分で行わなくても、これらのドメイン サービスを使用することができます。 Domain Services は、既存の Microsoft Entra テナントと統合されます。 この統合により、ユーザーは、各自の会社の資格情報を使用してサインインすることができます。また管理者は、既存のグループとユーザー アカウントを使用してリソースへのアクセスをセキュリティで保護することができます。
@@ -9354,4 +9228,131 @@ Microsoft Entra テナントにクラウド専用ユーザーとオンプレミ�
 5. [ **送信] を選択します**。
 
 新しいパスワードが Domain Services で使用できるようにパスワードを変更し、マネージド ドメインに参加しているコンピューターに正常にサインインするには、数分かかります。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/domain-services/tutorial-create-management-vm"} -->
+## チュートリアル - Microsoft Entra Domain Services 用の管理 VM を作成する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-create-management-vm
+- Summary: このチュートリアルでは、Microsoft Entra Domain Services マネージド ドメインの管理に使用する Windows 仮想マシンを作成して構成する方法について説明します。
+
+Microsoft Entra Domain Services は、Windows Server Active Directory と完全に互換性のあるドメイン参加、グループ ポリシー、LDAP、Kerberos/NTLM 認証などのマネージド ドメイン サービスを提供します。 このマネージド ドメインは、オンプレミスの Active Directory Domain Services ドメインと同じリモート サーバー管理ツール (RSAT) を使用して管理します。 Domain Services はマネージド サービスであるため、リモート デスクトップ プロトコル (RDP) を使用してドメイン コントローラーに接続するなど、実行できない管理タスクがいくつかあります。
+
+このチュートリアルでは、Azure で Windows Server VM を構成し、Domain Services マネージド ドメインを管理するために必要なツールをインストールする方法について説明します。
+
+このチュートリアルでは、以下の内容を学習します。
+
+- マネージド ドメインで使用可能な管理タスクについて
+- Windows Server VM に Active Directory 管理ツールをインストールする
+- Active Directory 管理センターを使用して一般的なタスクを実行する
+
+Azure サブスクリプションをお持ちでない場合は、開始 [する前にアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) してください。
+
+### [前提条件]
+
+このチュートリアルを完了するには、以下のリソースと特権が必要です。
+
+- 有効な Azure サブスクリプション。
+    - Azure サブスクリプションをお持ちでない場合は、[アカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)してください。
+- ご利用のサブスクリプションに関連付けられた Microsoft Entra テナント (オンプレミス ディレクトリまたはクラウド専用ディレクトリと同期されていること)。
+    - 必要に応じて、[Microsoft Entra テナントを作成](https://learn.microsoft.com/ja-jp/azure/active-directory/fundamentals/sign-up-organization)するか、[ご利用のアカウントに Azure サブスクリプションを関連付け](https://learn.microsoft.com/ja-jp/azure/active-directory/fundamentals/how-subscriptions-associated-directory)ます。
+- Microsoft Entra テナント内の Microsoft Entra Domain Services マネージド ドメインが有効化および構成されています。
+    - 必要に応じて、 [Microsoft Entra Domain Services マネージド ドメインを作成して構成](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-create-instance)する最初のチュートリアルを参照してください。
+- マネージド ドメインに参加している Windows Server VM。
+    - 必要に応じて、 [Windows Server VM を作成してマネージド ドメインに参加させる前のチュートリアルを](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-windows-vm)参照してください。
+- *Microsoft Entra テナントの Microsoft Entra DC 管理者*グループのメンバーであるユーザー アカウント。
+- Domain Services 仮想ネットワークにデプロイされた Azure Bastion ホスト。
+    - 必要に応じて [Azure Bastion ホストを作成](https://learn.microsoft.com/ja-jp/azure/bastion/tutorial-create-host-portal)してください。
+
+### Microsoft Entra 管理センターにサインインする
+
+このチュートリアルでは、Microsoft Entra 管理センターを使用して管理 VM を作成して構成します。 まず、Microsoft Entra 管理センター にサインインします。
+
+### Domain Services で使用可能な管理タスク
+
+Domain Services は、ユーザー、アプリケーション、およびサービスが使用するマネージド ドメインを提供します。 このようなアプローチにより、実行できる管理タスクや、マネージド ドメイン内で与えられる特権が一部変更されています。 これらのタスクとアクセス許可は、通常のオンプレミス Active Directory Domain Services 環境と異なる場合があります。 また、リモート デスクトップを使用してマネージド ドメイン上のドメイン コントローラーに接続することもできません。
+
+#### マネージド ドメインで実行できる管理タスク
+
+*AAD DC Administrators* グループのメンバーには、次のようなタスクを実行できるマネージド ドメインの特権が付与されます。
+
+- マネージド ドメインの *AADDC コンピューター* と *AADDC Users* コンテナーの組み込みグループ ポリシー オブジェクト (GPO) を構成します。
+- マネージド ドメイン上で DNS を管理する。
+- マネージド ドメインでカスタム組織単位 (OU) を作成して管理します。
+- マネージド ドメインに参加しているコンピューターへの管理アクセスを取得する。
+
+#### マネージド ドメインに対して持っていない管理特権
+
+マネージド ドメインはロックダウンされているため、ドメインで特定の管理タスクを実行する権限がありません。 次の例には、実行できないタスクがあります。
+
+- マネージド ドメインのスキーマを拡張する。
+- リモート デスクトップを使用してマネージド ドメインのドメイン コントローラーに接続する。
+- マネージド ドメインにドメイン コントローラーを追加する。
+- 管理対象ドメインに対する*ドメイン管理者*または*エンタープライズ管理者*特権を持っていません。
+
+### Windows Server VM にサインインする
+
+前のチュートリアルでは、Windows Server VM が作成され、マネージド ドメインに参加しました。 その VM を使用して管理ツールをインストールします。 必要に応じて、 [チュートリアルの手順に従って Windows Server VM を作成し、マネージド ドメインに参加させます](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/join-windows-vm)。
+
+注
+
+このチュートリアルでは、マネージド ドメインに参加している Azure の Windows Server VM を使用します。 マネージド ドメインに参加している Windows クライアント (Windows 10 など) を使用することもできます。
+
+Windows クライアントに管理ツールをインストールする方法の詳細については、「[リモート サーバー管理ツール (RSAT) のインストール」を](https://social.technet.microsoft.com/wiki/contents/articles/2202.remote-server-administration-tools-rsat-for-windows-client-and-windows-server-dsforum2wiki.aspx)参照してください。
+
+開始するには、次のように Windows Server VM に接続します。
+
+1. Microsoft Entra 管理センターで、左側にある **[リソース グループ** ] を選択します。 *myResourceGroup* など、VM が作成されたリソース グループを選択し、*myVM* などの VM を選択します。
+2. VM の **[概要]** ペインで **[接続]** を選択し、 **[Bastion]** を選択します。
+
+    [Image: Microsoft Entra 管理センターで Bastion を使用して Windows 仮想マシンに接続する]
+3. VM の資格情報を入力し、[ **接続**] を選択します。
+
+    [Image: Microsoft Entra 管理センターの Bastion ホスト経由で接続する]
+
+必要に応じて、ポップアップの表示を Web ブラウザーに許可して、Bastion 接続を表示します。 VM への接続には数秒かかります。
+
+### Active Directory 管理ツールをインストールする
+
+Active Directory 管理センター (ADAC) や AD PowerShell など、オンプレミスの AD DS 環境と同じ管理ツールをマネージド ドメインで使用します。 これらのツールは、Windows Server およびクライアント コンピューターのリモート サーバー管理ツール (RSAT) 機能の一部としてインストールできます。 その後、 *AAD DC Administrators* グループのメンバーは、マネージド ドメインに参加しているコンピューターからこれらの AD 管理ツールを使用して、マネージド ドメインをリモートで管理できます。
+
+ドメインに参加している VM に Active Directory 管理ツールをインストールするには、次の手順を実行します。
+
+1. VM にサインインするときに **サーバー マネージャー** が既定で開かない場合は、[ **スタート** ] メニューを選択し、[ **サーバー マネージャー**] を選択します。
+2. *[サーバー マネージャー*] ウィンドウの **[ダッシュボード**] ウィンドウで、[**役割と機能の追加]** を選択します。
+3. 役割**と機能の追加ウィザード**の [*開始する前*に] ページで、[**次へ**] を選択します。
+4. *[インストールの種類*] で、[**役割ベースまたは機能ベースのインストール**] オプションをオンのままにして、[**次へ**] を選択します。
+5. [ **サーバーの選択]** ページで、サーバー プールから現在の VM ( *myvm.aaddscontoso.com* など) を選択し、[ **次へ**] を選択します。
+6. [ **サーバーの役割]** ページで、[ **次へ**] をクリックします。
+7. [ **機能** ] ページで、[ **リモート サーバー管理ツール** ] ノードを展開し、[ **役割管理ツール** ] ノードを展開します。
+
+    役割管理ツールの一覧から **AD DS と AD LDS ツール** 機能を選択し、[ **次へ**] を選択します。
+
+    [Image: [機能] ページから]
+8. **[確認]** ページで **[インストール]** を選択します。 管理ツールのインストールには 1 ~ 2 分かかる場合があります。
+9. 機能のインストールが完了したら、[ **閉じる** ] を選択して **役割と機能の追加** ウィザードを終了します。
+
+### Active Directory 管理ツールを使用する
+
+管理ツールがインストールされたら、それらを使用してマネージド ドメインを管理する方法を見てみましょう。 *AAD DC Administrators* グループのメンバーであるユーザー アカウントを使用して VM にサインインしていることを確認します。
+
+1. **[スタート**] メニューの **[Windows 管理ツール**] を選択します。 前の手順でインストールした AD 管理ツールが一覧表示されます。
+
+    [Image: サーバーにインストールされている管理ツールの一覧]
+2. **Active Directory 管理センターを選択します**。
+3. マネージド ドメインを探索するには、左側のウィンドウでドメイン名 ( *aaddscontoso* など) を選択します。 *AADDC コンピューター*と *AADDC ユーザー*という名前の 2 つのコンテナーが一覧の一番上にあります。
+
+    [Image: マネージド ドメインの使用可能なコンテナー部分を一覧表示する]
+4. マネージド ドメインに属しているユーザーとグループを表示するには、 **AADDC Users** コンテナーを選択します。 このコンテナーには、Microsoft Entra テナントのユーザー アカウントとグループが一覧表示されます。
+
+    次の出力例では、 *Contoso Admin* という名前のユーザー アカウントと *AAD DC 管理者* のグループがこのコンテナーに表示されます。
+
+    [Image: Active Directory 管理センターで Domain Services ドメイン ユーザーの一覧を表示する]
+5. マネージド ドメインに参加しているコンピューターを表示するには、 **AADDC Computers** コンテナーを選択します。 *myVM* などの現在の仮想マシンのエントリが一覧表示されます。 マネージド ドメインに参加しているすべてのデバイスのコンピューター アカウントは、この *AADDC Computers* コンテナーに格納されます。
+
+ユーザー アカウントのパスワードのリセットやグループ メンバーシップの管理など、Active Directory 管理センターの一般的なアクションを使用できます。 これらのアクションは、マネージド ドメインで直接作成されたユーザーとグループに対してのみ機能します。 ID 情報は、Microsoft Entra ID *から* Domain Services にのみ同期されます。 Domain Services から Microsoft Entra ID への書き戻しはありません。 Microsoft Entra ID から同期されたユーザーのパスワードまたはマネージド グループ メンバーシップを変更して、それらの変更を再同期することはできません。
+
+管理ツールの一部としてインストールされている *Windows PowerShell 用 Active Directory モジュール*を使用して、マネージド ドメインの一般的なアクションを管理することもできます。
 <!-- /MSL-PAGE -->

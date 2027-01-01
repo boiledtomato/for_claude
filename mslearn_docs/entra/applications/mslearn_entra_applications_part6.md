@@ -9,8 +9,6 @@ Pages in this file: 26
 ## 安全なハイブリッド アクセス、Microsoft Entra ID がレガシ アプリを保護する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/secure-hybrid-access
-- Service: entra-id / enterprise-apps
-- Article date: 2023-01-17
 - Summary: オンプレミス、パブリッククラウド、またはプライベート クラウドにあるレガシ アプリケーションを Microsoft Entra ID と統合するためのパートナー ソリューションを見つけます。
 
 この記事では、Microsoft Entra ID に接続して、オンプレミスやクラウドでお使いのレガシ認証アプリケーションを保護する方法を説明します。
@@ -87,8 +85,6 @@ Microsoft は、オンプレミス アプリケーション用の事前構築済
 ## Microsoft Entra 統合による安全なハイブリッド アクセス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/secure-hybrid-access-integrations
-- Service: entra-id / enterprise-apps
-- Article date: 2023-01-19
 - Summary: 顧客が SaaS アプリケーションを検出して Microsoft Entra ID に移行し、従来の認証方法を使用するアプリを Microsoft Entra ID に接続できるよう支援します。
 
 Microsoft Entra ID では、アプリケーションのセキュリティを維持するのに役立つ最新の認証プロトコルがサポートされています。 ただし、多くのビジネス アプリケーションは保護された企業ネットワークの内部で動作し、レガシの認証方法が使用されているものもあります。 企業はゼロ トラスト戦略を立て、ハイブリッドおよびクラウド環境のサポートしているので、アプリを Microsoft Entra ID に接続し、レガシ アプリケーションに認証を提供するソリューションがあります。
@@ -687,8 +683,6 @@ https://graph.microsoft.com/v1.0/servicePrincipals/aaaaaaaa-bbbb-cccc-1111-22222
 ## Microsoft Entra ID と Silverfort による安全なハイブリッド アクセス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/silverfort-integration
-- Service: entra-id / enterprise-apps
-- Article date: 2024-04-18
 - Summary: このチュートリアルでは、Silverfort を Microsoft Entra ID と連携させて、安全にハイブリッド アクセス (SHA) を行う方法を説明します。
 
 [Silverfort](https://www.silverfort.com/) では、エージェントもプロキシも使用しないテクノロジーにより、オンプレミスおよびクラウド上の資産を Microsoft Entra ID に接続します。 組織でこのソリューションを利用すれば、ID の保護、可視性、ユーザー エクスペリエンスを、Microsoft Entra ID 上の環境に適用できます。 これにより、オンプレミス環境とクラウド環境の、認証操作の普遍的なリスクに基づく監視と評価ができるようになり、脅威を防ぐことができます。
@@ -792,8 +786,6 @@ Microsoft Entra テナントで Silverfort Microsoft Entra アダプターを設
 ## テナント制限を使用して SaaS アプリへのアクセスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tenant-restrictions
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-29
 - Summary: 自社の Microsoft Entra テナントに基づいて、テナント制限を使用しアプリにアクセスできるユーザーを管理する方法。
 
 セキュリティを重視する大規模な組織は、Microsoft 365 などのクラウド サービスへの移行を望んでいますが、ユーザーが承認済みリソースにしかアクセスできないことを認識しておく必要があります。 従来より、企業ではアクセスを管理するときにドメイン名や IP アドレスを制限しています。 このアプローチは、パブリック クラウドでホストされ、`outlook.office.com` や `login.microsoftonline.com` などのドメイン名で実行される、サービスとしてのソフトウェア (SaaS) アプリ の場合はうまくいきません。 これらのアドレスをブロックすると、ユーザーを承認済みの ID やリソースに単に制限するのではなく、ユーザーは Web 上の Outlook にまったくアクセスできなくなります。
@@ -810,9 +802,9 @@ Microsoft Entra テナントで Silverfort Microsoft Entra アダプターを設
 
 全体的なソリューションは、次のコンポーネントで構成されます。
 
-1. **Microsoft Entra ID**: `Restrict-Access-To-Tenants: <permitted tenant list>` ヘッダーが存在する場合、Microsoft Entra 専用は許可されたテナントのセキュリティ トークンを発行します。
+1. **Microsoft Entra ID**: `Restrict-Access-To-Tenants: <permitted tenant list>` ヘッダーが存在する場合、Microsoft Entra のみの構成では、許可されたテナントに対してセキュリティ トークンを発行します。
 2. **オンプレミスのプロキシ サーバー インフラストラクチャ**: このインフラストラクチャは、トランスポート層セキュリティ (TLS) 検査が可能なプロキシ デバイスです。 このプロキシは、許可されているテナントのリストを含むヘッダーを Microsoft Entra ID 宛てのトラフィックに挿入するように構成する必要があります。
-3. **クライアント ソフトウェア**: テナントの制限をサポートするには、プロキシ インフラストラクチャがトラフィックをインターセプトできるように、クライアント ソフトウェアが Microsoft Entra ID から直接トークンを要求する必要があります。 先進認証 (OAuth 2.0 など) を使用する Office クライアントと同様に、ブラウザー ベースの Microsoft 365 アプリケーションは現在、テナント制限をサポートしています。
+3. **クライアント ソフトウェア**: テナント制限をサポートするには、プロキシ インフラストラクチャがトラフィックをインターセプトできるように、クライアント ソフトウェアがMicrosoft Entra IDから直接トークンを要求する必要があります。 先進認証 (OAuth 2.0 など) を使用する Office クライアントと同様に、ブラウザー ベースの Microsoft 365 アプリケーションは現在、テナント制限をサポートしています。
 4. **先進認証**: クラウド サービスでは、テナントの制限を使用し、許可されていないすべてのテナントへのアクセスをブロックするために、先進認証を使用する必要があります。 既定で先進認証プロトコルを使用するように Microsoft 365 クラウド サービスを構成する必要があります。 先進認証の Microsoft 365 サポートに関する最新情報については、「 [更新された Office 365 先進認証](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016)」を参照してください。
 
 次の図は、おおまかなトラフィック フローを示しています。 テナント制限では、TLS インスペクションは Microsoft 365 クラウド サービスへのトラフィックではなく、Microsoft Entra ID へのトラフィックでのみ必要です。 Microsoft Entra ID への認証のためのトラフィック量は一般に、Exchange Online や SharePoint Online などの SaaS アプリケーションへのトラフィック量よりはるかに少ないため、この特質は重要です。
@@ -876,7 +868,7 @@ Microsoft Entra テナントで Silverfort Microsoft Entra アダプターを設
 
 たとえば、Contoso ネットワーク上のユーザーが、Outlook Online などの共有 SaaS アプリケーションの Fabrikam インスタンスにアクセスしようとしているとします。 Fabrikam が Contoso インスタンスに対して許可されていないテナントである場合、ユーザーにはアクセス拒否メッセージが表示されます。 拒否メッセージには、IT 部門によって承認されていない組織に属するリソースにアクセスしようとしていることが表示されています。
 
-[Image: 2021 年 4 月からのテナント制限エラー メッセージのスクリーンショット。]
+[Image: 2021 年 4 月のテナント制限エラー メッセージのスクリーンショット。]
 
 #### 管理者エクスペリエンス
 
@@ -885,21 +877,21 @@ Microsoft Entra テナントで Silverfort Microsoft Entra アダプターを設
 1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[グローバル 閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-reader)としてサインインします。
 2. **Entra ID**&gt;**概要**&gt;**テナントの制限**を確認します。
 
-Restricted-Access-Context テナントとして指定されたテナントの管理者は、このレポートを使用して、テナント制限ポリシーのためにブロックされたサインイン (使用された ID やターゲット ディレクトリ ID を含む) を確認できます。 制限を設定するテナントがサインインのユーザー テナントまたはリソース テナントのいずれかである場合は、サインインが含まれます。
+Restrict-Access-Context テナントとして指定されたテナントの管理者は、このレポートを使用して、使用される ID やターゲット ディレクトリ ID を含むテナント制限ポリシーにより、サインインがブロックされているのを確認できます。 テナント制限 v1 サインイン イベントは、そのテナントがユーザーのホーム テナントでもリソース テナントでもない場合でも、Restrict-Access-Context ヘッダーで識別されたテナントに報告できます。
 
-Restricted-Access-Context テナント以外のテナントに属するユーザーがサインインする場合、ターゲット ディレクトリ ID などの限られた情報がレポートに含まれる可能性があります。 この場合、名前やユーザー プリンシパル名などのユーザー識別情報はマスクされ、他のテナントのユーザー データは保護されます (例: 必要に応じて、ユーザー名とオブジェクト ID の代わりに `"{PII Removed}@domain.com" or 00000000-0000-0000-0000-000000000000`)。
+レポートには、Restrict-Access-Context テナント以外のテナントにいるユーザーがサインインするときに、ターゲット ディレクトリ ID などの限られた情報が含まれる場合があります。 この場合、名前やユーザー プリンシパル名などのユーザー識別情報はマスクされ、他のテナントのユーザー データは保護されます (例: 必要に応じて、ユーザー名とオブジェクト ID の代わりに `"{PII Removed}@domain.com" or 00000000-0000-0000-0000-000000000000`)。
 
 Microsoft Entra 管理センターの他のレポートと同様に、フィルターを使用してレポートの範囲を指定できます。 特定の時間間隔、ユーザー、アプリケーション、クライアント、または状態についてフィルター処理できます。 [ **列** ] ボタンを選択すると、次のフィールドの任意の組み合わせでデータを表示できます。
 
-- **ユーザー** - このフィールドでは、個人データを削除できます。このフィールドの値は `00000000-0000-0000-0000-000000000000` に設定されます。
+- **ユーザー** - このフィールドの値が `00000000-0000-0000-0000-000000000000` に設定されている場合、個人データが削除される場合があります。
 - **アプリケーション**
-- **地位**
-- **日付**
-- **日付 (UTC)** - UTC は世界協定時刻です
+- **状態**
+- **Date**
+- **日付 (UTC)** - UTC は協定世界時です
 - **IPアドレス**
 - **クライアント**
-- **ユーザー名** - このフィールドでは、個人データを削除できます。このフィールドの値は `{PII Removed}@domain.com`
-- **場所**
+- **ユーザー名** - このフィールドの値が `{PII Removed}@domain.com` に設定されている場合、個人データが削除される場合があります
+- **Location**
 - **ターゲット テナント ID**
 
 ### Microsoft 365 サポート
@@ -980,7 +972,7 @@ OneDrive などの、コンシューマー アカウントと組織アカウン�
 一部の組織では、個人用アカウントの認証をブロックするために `login.live.com` をブロックして、この問題を解決しようとします。 この修正には、いくつかの欠点があります。
 
 1. `login.live.com` をブロックすると、B2B ゲストシナリオでの個人アカウントの使用がブロックされ、訪問者やコラボレーションに侵入する場合があります。
-2. [Autopilot をデプロイするためには、`login.live.com`を使用する必要があります。](https://learn.microsoft.com/ja-jp/autopilot/networking-requirements)`login.live.com` がブロックされると、Intune およびオートパイロットのシナリオは失敗するおそれがあります。
+2. [Autopilot では、デプロイするには `login.live.com` を使用する必要があります。](https://learn.microsoft.com/ja-jp/autopilot/networking-requirements)`login.live.com` がブロックされると、Intune およびオートパイロットのシナリオは失敗するおそれがあります。
 3. デバイス ID の login.live.com サービスに依存する組織のテレメトリと Windows 更新プログラムは [機能しなくなります](https://learn.microsoft.com/ja-jp/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting#feature-updates-are-not-being-offered-while-other-updates-are)。
 
 #### コンシューマー アプリの構成
@@ -1011,10 +1003,10 @@ Microsoft クライアント アプリは、Google からの推奨事項に従�
 
 - [条件付きアクセス: マネージド/準拠デバイスの使用のみを許可する](https://learn.microsoft.com/ja-jp/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
 - [条件付きアクセス: ゲスト/外部ユーザーのアクセスを管理する](https://learn.microsoft.com/ja-jp/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
-- [B2B コラボレーション: パラメーター "Restrict-Access-To-Tenants" に記載されているのと同じテナントに対して、クロステナントアクセスによる送信ルールを制限する](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)
-- [B2B コラボレーション: "Restrict-Access-To-Tenants" パラメーターに記載されているのと同じドメインに B2B ユーザーへの招待を制限する](https://learn.microsoft.com/ja-jp/entra/external-id/allow-deny-list)
+- [B2B Collaboration: パラメーター "Restrict-Access-To-Tenants" に記載されているのと同じテナントに対して、テナント間アクセスによる送信規則を制限する](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)
+- [B2B Collaboration: "Restrict-Access-To-Tenants" パラメーターに記載されているのと同じドメインに B2B ユーザーへの招待を制限する](https://learn.microsoft.com/ja-jp/entra/external-id/allow-deny-list)
 - [アプリケーション管理: ユーザーがアプリケーションに同意する方法を制限する](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-user-consent)
-- [Intune: Intune を介してアプリ ポリシーを適用して、管理対象アプリの使用を、デバイスを登録したアカウントの UPN のみに制限](https://learn.microsoft.com/ja-jp/mem/intune/apps/app-configuration-policies-use-android) します。[アプリの小見出し **で構成された組織アカウントのみを許可する]** セクションを確認します。
+- [Intune: Intune を介してアプリ ポリシーを適用して、管理対象アプリの使用を、デバイスを登録したアカウントの UPN のみに制限します](https://learn.microsoft.com/ja-jp/mem/intune/apps/app-configuration-policies-use-android) - **アプリで構成済みの組織アカウントのみを許可する** という小見出しの下のセクションを確認します。
 
 ただし、一部の特定のシナリオでは、テナント制限を使用する必要があります。
 <!-- /MSL-PAGE -->
@@ -1025,8 +1017,6 @@ Microsoft クライアント アプリは、Google からの推奨事項に従�
 ## サインインがブロックされる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/troubleshoot-app-publishing
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-29
 - Summary: Microsoft アプリケーション ネットワーク ポータルへのサインインがブロックされる問題のトラブルシューティングを行います。
 
 この記事では、Microsoft アプリケーション ネットワーク ポータルへのサインインがブロックされる問題を解決するための情報を提供します。
@@ -1054,8 +1044,6 @@ Microsoft アプリケーション ネットワーク ポータルにサイン�
 ## パスワードベースのシングル サインオンのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/troubleshoot-password-based-sso
-- Service: entra-id / enterprise-apps
-- Article date: 2025-09-15
 - Summary: パスワード ベースのシングル サインオン用に構成された Microsoft Entra アプリに関する問題のトラブルシューティングを行います。
 
 マイ アプリでパスワードベースのシングルサインオン (SSO) を使用するには、ブラウザー拡張機能をインストールする必要があります。 パスワード ベースの SSO 用に構成されたアプリを選択すると、拡張機能が自動的にダウンロードされます。 エンドユーザーの観点からマイ アプリを使用する方法については、 [マイ アプリ ポータルのヘルプ](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510)を参照してください。
@@ -1255,8 +1243,6 @@ SSO を設定してユーザーを割り当てるときにエラー メッセー
 ## Azure Active Directory のアプリケーションに対する SAML に基づいたシングル サインオンをデバッグする方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/troubleshoot-saml-based-sso
-- Service: entra-id / enterprise-apps
-- Article date: 2023-09-07
 - Summary: SAML ベースのシングル サインオン用に構成された Microsoft Entra アプリの問題をトラブルシューティングします。
 
 アプリケーションの構成中に問題が発生した場合は、アプリケーションのチュートリアルに記載されたすべての手順に従っていることを確認してください。 アプリケーションの構成内に、アプリケーションの構成方法についてのインライン ドキュメントがあります。 また、 [SaaS アプリと Microsoft Entra ID を統合する方法に関するチュートリアルの一覧](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list) にアクセスして、詳細な手順を説明します。
@@ -1318,8 +1304,6 @@ Microsoft Entra には、メタデータを取得する URL は用意されて�
 ## Microsoft Entra アプリ ギャラリー (プレビュー) のユーザー プロビジョニング検証のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/troubleshoot-user-provisioning-validation
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-26
 - Summary: ギャラリーの申請を送信する前に、Azure Logic Apps検証テンプレートで失敗したテストを診断し、SCIM エンドポイントの一般的な問題を修正します。
 
 Azure Logic Apps検証テンプレートのテストが失敗すると、どのフェーズとアクションが中断されたかが結果に示され、基になる HTTP 応答によってその理由が示されます。 この記事では、障害の根本原因を追跡し、最も頻繁に発生するクロスドメイン ID 管理 (SCIM) エンドポイントの問題を修正する方法について説明します。
@@ -1434,8 +1418,6 @@ SCIM 2.0 グループ エンドポイントを実装します。これには、1
 ## チュートリアル: アプリケーション管理ポリシーを使用してシークレットと証明書の標準を適用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tutorial-enforce-secret-standards
-- Service: entra-id / enterprise-apps
-- Article date: 2024-03-12
 - Summary: Microsoft Entra ID でアプリケーション管理ポリシーを使用してシークレットと証明書の標準を適用する方法について説明します。
 
 このチュートリアルでは、Microsoft Entra ID のアプリケーション管理ポリシーを使用してシークレットと証明書の標準を適用する方法について説明します。
@@ -1688,8 +1670,6 @@ Content-Type: application/json
 ## チュートリアル*: アプリケーション*の管理とモニター* - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tutorial-govern-monitor
-- Service: entra-id / enterprise-apps
-- Article date: 2024-12-04
 - Summary: アクセス レビューや Azure Monitor とのログの統合など、Microsoft Entra ID でアプリケーションを管理および監視する方法について説明します。
 
 Fabrikam の IT 管理者は、 [Microsoft Entra アプリケーション ギャラリーからアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/overview-application-gallery)を追加して構成しました。 また、「チュートリアル: アプリケーションのアクセスとセキュリティを管理する」の情報を使用して、アクセスを管理できること [と、アプリケーションがセキュリティで保護](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tutorial-manage-access-security)されていることを確認しました。 次に、アプリケーション\*の管理とモニター\*に使用できるリソース\*を理解する必要があります。
@@ -1799,8 +1779,6 @@ Log Analytics ワークスペースが構成されている場合は、次を行
 ## チュートリアル: アプリケーションのアクセスとセキュリティを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tutorial-manage-access-security
-- Service: entra-id / enterprise-apps
-- Article date: 2022-07-18
 - Summary: このチュートリアルでは、Microsoft Entra ID でアプリケーションへのアクセスを管理し、そのセキュリティを確保する方法について説明します。
 
 Fabrikam の IT 管理者は、Microsoft Entra アプリケーション ギャラリーからアプリケーションを追加して構成しました。 この時点で彼らは、アプリケーションへのアクセスを管理、かつアプリケーションのセキュリティを確保するために使用できる機能について理解しておく必要があります。 管理者は、このチュートリアルの情報を用いて、次の方法を学習します：
@@ -1949,8 +1927,6 @@ Note
 ## チュートリアル: フェデレーション証明書の管理 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on
-- Service: entra-id / enterprise-apps
-- Article date: 2025-04-30
 - Summary: このチュートリアルでは、フェデレーション証明書の有効期限をカスタマイズする方法と、有効期限が近づいている証明書を更新する方法について説明します。
 
 このチュートリアルでは、有効期限をカスタマイズし、シームレスな SAML シングル サインオン (SSO) の証明書を更新することで、Microsoft Entra IDでフェデレーション証明書を管理する方法について説明します。
@@ -1979,7 +1955,7 @@ Note
 
 アクティブな証明書をセキュリティ証明書 (**.cer**) ファイルとしてダウンロードするには、Microsoft Entra 管理センターの次のセクションに移動します。
 
-**Entra ID**&gt;**エンタープライズ アプリケーション**&gt;**すべてのアプリケーション**&gt;** [Your application]**&gt;**シングル サインオン**を選択し、**SAML 証明書**の見出しでダウンロードリンクを選択します。
+**Entra ID**&gt;**エンタープライズ アプリケーション**&gt;**すべてのアプリケーション**&gt; **[Your application]**&gt;**シングル サインオン**を選択し、**SAML 証明書**の見出しでダウンロードリンクを選択します。
 
 未加工 (バイナリ) の証明書または Base64 (Base64 エンコード テキスト) 証明書を選択できます。 ギャラリー アプリケーションの場合、このセクションには、アプリケーションの要件に応じて、証明書をフェデレーション メタデータ XML ( **.xml** ファイル) としてダウンロードするためのリンクが表示される場合もあります。
 
@@ -2091,8 +2067,6 @@ Microsoftでは、ダウンタイムを回避し、少なくとも 24 時間ご�
 ## Microsoftの SSO モデルを理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/understand-microsoft-sso-model
-- Service: entra-id / enterprise-apps
-- Article date: 2026-06-04
 - Summary: Microsoft Entra IDが SAML プロトコルと OpenID Connect プロトコルの両方の一元化された ID プラットフォームとしてシングル サインオン (SSO) を実装する方法について説明します。
 
 Microsoft Entra IDは、中央の ID プラットフォームです。 さまざまな認証プロトコルを使用するアプリ間でシングル サインオン (SSO) が提供されます。 この記事では、Microsoft Entra IDがプラットフォーム レベルで SSO を実装する方法と、それがアプリの統合に何を意味するかを説明します。
@@ -2181,8 +2155,6 @@ OpenID Connect は [、OAuth 2.0 承認フローに](https://learn.microsoft.com
 ## Microsoft Entra アプリ ギャラリーからアプリを更新または削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/update-or-remove-app-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-24
 - Summary: アプリケーションの一覧を更新する要求を送信する方法、または Microsoft Entra アプリ ギャラリーからアプリケーションを削除する方法について説明します。
 
 アプリケーション更新要求は[、Microsoft アプリケーション ネットワーク ポータル](https://microsoft.sharepoint.com/teams/apponboarding/Apps)で送信できます
@@ -2207,8 +2179,6 @@ OpenID Connect は [、OAuth 2.0 承認フローに](https://learn.microsoft.com
 ## ユーザーと管理者の同意の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-18
 - Summary: Microsoft Entra ID におけるユーザーと管理者の同意の基本的な概念について説明します。
 
 同意とは、アプリケーションが保護されたリソースにアクセスすることを、ユーザーが許可するプロセスです。 必要なアクセス レベルを示すために、アプリケーションは必要な API アクセス許可を要求します。 たとえば、アプリケーションは、サインインしているユーザーのプロファイルを表示し、ユーザーのメールボックスの内容を読み取るアクセス許可を要求できます。
@@ -2287,8 +2257,6 @@ OpenID Connect は [、OAuth 2.0 承認フローに](https://learn.microsoft.com
 ## アプリを検証して発行するための前提条件 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/v2-howto-app-gallery-listing
-- Service: entra-id / enterprise-apps
-- Article date: 2026-09-02
 - Summary: Microsoft Entra App Gallery でアプリケーションを検証して公開するための共通の前提条件を確認します。
 
 Microsoft Entra アプリ ギャラリーは、何千ものアプリケーションのカタログです。 Microsoftギャラリーでアプリケーションを発行すると、顧客はそれを検出してテナントに追加できます。 詳細については、「[Microsoft Entra アプリ ギャラリーの概要](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/overview-application-gallery)」を参照してください。
@@ -2348,8 +2316,6 @@ SSO とユーザー プロビジョニングの要件に関する記事では、
 ## Microsoft Entra アプリ ギャラリーのオンボード用に OIDC アプリを検証する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/validate-oidc-multitenant-app-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-10-19
 - Summary: Microsoft Entra App Validator ブラウザー拡張機能を使用して、シングルテナントまたはマルチテナントの OpenID Connect アプリを検証し、アプリ ギャラリーの発行用のテスト ID を生成します。
 
 OpenID Connect (OIDC) アプリケーションを Microsoft Entra アプリ ギャラリーに発行する前に、サインイン実装がギャラリーの要件を満たしていることを検証する必要があります。 検証は、検証レポートを生成し、送信に必要なテスト ID を生成するセルフサービス ステップです。
@@ -2526,8 +2492,6 @@ Important
 ## Microsoft Entra アプリ ギャラリーのオンボード用に SAML シングル サインオン アプリを検証する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/validate-saml-single-sign-on-app-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-19
 - Summary: Microsoft Entra App Validator ブラウザー拡張機能を使用して SAML 2.0 シングル サインオン統合を検証してから、Microsoft Entra App Gallery のオンボード用のアプリケーションを送信します。
 
 Microsoft Entra App Validator ブラウザー拡張機能を使用して、アプリケーションの Security Assertion Markup Language (SAML) 2.0 シングル サインオン (SSO) 統合を検証してから、Microsoft Entra App Gallery のオンボード用にアプリケーションを送信します。 検証コントロールは、アプリケーションへのサインインを観察し、プロトコルの証拠をキャプチャし、シナリオの完了を追跡し、送信の結果をパッケージします。
@@ -2862,8 +2826,6 @@ SAML の場合、送信には次のものが必要です。
 ## Microsoft Entra アプリ ギャラリーのユーザー プロビジョニングを検証する (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/validate-user-provisioning-app-gallery
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-26
 - Summary: SCIM プロビジョニングと Azure Logic Apps テンプレートの統合を検証し、Microsoft Entra App Gallery のオンボードの結果を送信します。
 
 Microsoft Entra App Gallery でユーザー プロビジョニングをサポートするアプリケーションを発行するには、System for Cross-Domain Identity Management (SCIM) エンドポイントが Microsoft Entra プロビジョニング サービスと連携していることを示す必要があります。 自分のスケジュールに従って、エンドポイントに対して一連の自動テストを実行し、ギャラリーの提出で結果を送信します。
@@ -3055,8 +3017,6 @@ Microsoftが提出の確認を完了するまで、リソースを保持しま�
 ## Azure ポータルで検証ロジック アプリを設定する (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/validate-user-provisioning-logic-app
-- Service: entra-id / enterprise-apps
-- Article date: 2026-08-26
 - Summary: ISV オンボード アプリを作成し、Azure Logic Apps検証テンプレートをデプロイして、Microsoft Entra アプリ ギャラリーの SCIM プロビジョニング統合をテストします。
 
 Azure Logic Apps検証テンプレートは、Microsoft Entra プロビジョニング サービスに対するクロスドメイン ID 管理 (SCIM) プロビジョニング統合のシステムをテストします。 この記事では、リソースを作成し、テンプレートを自分でデプロイする方法について説明します。そのため、すべての手順を完全に制御できます。
@@ -3204,8 +3164,6 @@ Microsoftが提出の確認を完了するまで、リソースを保持しま�
 ## クイックスタート: エンタープライズ アプリケーションを表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/view-applications-portal
-- Service: entra-id / enterprise-apps
-- Article date: 2025-03-31
 - Summary: Microsoft Entra 管理センターにアクセスして、エンタープライズ アプリを簡単に表示およびフィルター処理できます。 テナント管理を合理化し、ただちに責任を持ちます。
 
 このクイック スタートでは、Microsoft Entra 管理センターを使用して、Microsoft Entra テナントで構成されたエンタープライズ アプリケーションを検索して表示する方法について説明します。
@@ -3271,8 +3229,6 @@ Microsoft Entra テナントに登録されているアプリケーションを�
 ## ユーザーをアプリに割り当てる方法を理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/ways-users-get-assigned-to-applications
-- Service: entra-id / enterprise-apps
-- Article date: 2021-01-07
 - Summary: ID 管理のために Microsoft Entra ID を使用するアプリにユーザーを割り当てる方法について説明します。
 
 この記事では、ユーザーがテナントでアプリケーションに割り当てられる方法について説明します。
@@ -3305,8 +3261,6 @@ Microsoft Entra テナントに登録されているアプリケーションを�
 ## アプリへのアクセスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-access-management
-- Service: entra-id / enterprise-apps
-- Article date: 2024-08-25
 - Summary: Microsoft Entra ID により、組織が各ユーザーがアクセスするアプリをどのように指定できるかついて説明します。
 
 アプリを組織の ID システムに統合すると、アクセス管理、使用状況評価、レポートに課題が生じます。 通常、IT 管理者またはヘルプ デスクのスタッフがアプリへのアクセスを監視する必要があります。 アクセスの割り当ては、一般または部門の IT チームに任せることができますが、理想的には、IT がプロセスを完了する前に、ビジネス上の意思決定者が関与して承認を与える必要があります。
@@ -3410,8 +3364,6 @@ Microsoft Entra ID を使用すると、組織はシングル サインオンを
 ## アプリケーション管理とは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-application-management
-- Service: entra-id / enterprise-apps
-- Article date: 2024-11-29
 - Summary: Microsoft Entra ID でのアプリケーションのライフサイクル管理の概要。
 
 Microsoft Entra ID でのアプリケーション管理は、クラウドでアプリケーションの作成、構成、管理、監視を行うプロセスです。 [アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)が Microsoft Entra テナントに登録されている場合、既に割り当てられているユーザーは安全にアクセスできます。 Microsoft Entra ID には多くの種類のアプリケーションを登録できます。 詳細については、「 [Microsoft ID プラットフォームのアプリケーションの種類」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-app-types)参照してください。
@@ -3538,8 +3490,6 @@ Microsoft Entra のレポートおよび監視ソリューションは、法令�
 ## Microsoft Entra ID でのシングル サインオンとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on
-- Service: entra-id / enterprise-apps
-- Article date: 2026-06-04
 - Summary: SAML プロトコルや OpenID Connect プロトコルなど、Microsoft Entra IDでのエンタープライズ アプリケーションのシングル サインオンについて説明します。
 
 シングル サインオン (SSO) を使用すると、ユーザーは 1 回サインインし、多くのアプリケーションにアクセスできます。 この記事では、SSO とは何か、ISV と組織に役立つ理由、Microsoft Entra IDの SSO オプション、サインイン プロセスのしくみについて説明します。
@@ -3633,8 +3583,6 @@ SSO ロールアウトの成功は、アプリのホスティング、ユーザ�
 ## Microsoft Entra アプリケーション管理の最新情報 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/whats-new-docs
-- Service: entra-id / enterprise-apps
-- Article date: 2026-07-02
 - Summary: この記事では、Microsoft Entra アプリケーション管理の新規ドキュメントと更新されたドキュメントを示しています。
 
 Microsoft Entra アプリケーション管理のドキュメントの最新情報にようこそ。 この記事では、過去 3 か月間の新しいドキュメントと重要な更新があった記事の一覧を示します。 アプリケーション管理サービスの最新情報を確認するには、「[Microsoft Entra ID の最新情報](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new)」を参照してください。

@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 基礎・アーキテクチャ・標準・その他 (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 54
+Pages in this file: 56
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 54
 ## Microsoft Entra ID でのリソース管理の基礎 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-resource-management
-- Service: entra / architecture
-- Article date: 2024-10-15
 - Summary: Microsoft Entra ID でのリソース管理の概要。
 
 Azure リソースに固有の構造と用語を理解することが重要です。 次の図は、Azure によって提供されるスコープの 4 つのレベルの例を示しています。
@@ -309,8 +307,6 @@ Microsoft Entra ID に参加している仮想マシンへのリモート接続�
 ## Microsoft Entra サービス アカウントのセキュリティ保護に関する概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-service-accounts
-- Service: entra / architecture
-- Article date: 2022-08-26
 - Summary: Microsoft Entra ID で使用できるサービス アカウントの種類について説明します。
 
 Microsoft Entra ID のネイティブなサービス アカウントには、マネージド ID、サービス プリンシパル、ユーザーベースのサービス アカウントの 3 種類があります。 サービス アカウントは、アプリケーション、API、その他のサービスなどの人間以外のエンティティを表すことを目的とした特別な種類のアカウントです。 これらのエンティティは、サービス アカウントによって提供されるセキュリティ コンテキスト内で動作します。
@@ -351,8 +347,6 @@ Azure でホストされるサービスでは、可能であればマネージ�
 ## Microsoft Entra ID のシングル テナントでの安全なリソースの分離 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/secure-single-tenant
-- Service: entra / architecture
-- Article date: 2024-10-08
 - Summary: Microsoft Entra ID のシングル テナントでのリソース分離の概要。
 
 多くの分離シナリオがシングル テナントで実現できます。 可能であれば、最高の生産性とコラボレーション エクスペリエンスを得るために、管理をシングル テナント内の個別の環境に委任することをお勧めします。
@@ -459,8 +453,6 @@ Office 365、Microsoft Dynamics、Microsoft Exchange などの Microsoft SaaS �
 ## Microsoft Entra の Microsoft Security Copilot 概念実証ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-copilot-entra-proof-of-concept
-- Service: entra
-- Article date: 2026-03-19
 - Summary: AI を利用した分析情報と自動化を活用し、環境内の Entra で Security Copilot の価値を実証する方法について説明します。
 
 Microsoft Entra の Microsoft Security Copilot (Entra のセキュリティ コピロット) 概念実証 (PoC) ガイドを使用して、人工知能 (AI) を利用した分析情報と自動化を活用します。 定義済みのシナリオを使用して、環境内の Entra の Security Copilot の価値を示します。 このガイドでは、テストと価値の実現を加速するための構造化されたアプローチを示します。
@@ -738,8 +730,6 @@ Microsoft Entra エージェントは、ID 環境を分析し、ベスト プラ
 ## アプリケーションのための Microsoft Entra セキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-applications
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: セキュリティ上の脅威を特定するために、アプリケーションを監視してアラートを生成する方法について説明します。
 
 アプリケーションは、セキュリティ侵害の攻撃対象となるため、監視する必要があります。 ユーザー アカウントほど頻繁に狙われるわけではありませんが、侵害される可能性があります。 アプリケーションは人間の介入なしで実行されることが多いため、攻撃を検出することがより難しい場合があります。
@@ -789,7 +779,7 @@ Azure portal から、Microsoft Entra 監査ログを表示し、コンマ区切
 - **[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)** – セキュリティ情報イベント管理 (SIEM) 機能によって、エンタープライズ レベルでインテリジェントにセキュリティを分析できます。
 - **[Sigma ルール](https://github.com/SigmaHQ/sigma/tree/master/rules/cloud/azure)** - Sigma は、ルールやテンプレートを記述するための進化し続けるオープン標準です。自動化された管理ツールでこれらのルールを使用して、ログ ファイルを解析できます。 推奨される検索条件に Sigma テンプレートがある場合は、Sigma リポジトリへのリンクを追加しました。 Sigma テンプレートは、Microsoft によって記述、テスト、管理されません。 リポジトリとテンプレートは、世界中の IT セキュリティ コミュニティによって作成および収集されています。
 - **[Azure Monitor](https://learn.microsoft.com/ja-jp/azure/azure-monitor/overview)** – さまざまな条件に基づいて監視とアラートを自動化します。 ブックを作成または使用して、異なるソースのデータを結合できます。
-- **[Azure Event Hubs](https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about) と SIEM の統合 **- Azure Event Hubs 統合を介して、Splunk、ArcSight、QRadar、Sumo Logic などの[他の SIEM と Microsoft Entra ログを統合できます](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)。
+- **[Azure Event Hubs](https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about) と SIEM の統合** - Azure Event Hubs 統合を介して、Splunk、ArcSight、QRadar、Sumo Logic などの[他の SIEM と Microsoft Entra ログを統合できます](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)。
 - **[Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps)** – アプリの検出と管理、アプリとリソース全体のガバナンス、クラウド アプリのコンプライアンスの確認を行います。
 - **[Microsoft Entra ID Protection を使用してワークロード ID を保護する](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-workload-identity-risk)** - サインイン動作とオフラインでの侵害の兆候からワークロード ID のリスクを検出します。
 
@@ -933,8 +923,6 @@ ROPC が推奨される唯一のシナリオは、アプリケーションの自
 ## コンシューマー アカウントのための Microsoft Entra セキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-consumer-accounts
-- Service: entra / architecture
-- Article date: 2025-05-20
 - Summary: ベースラインを確立するためのガイダンスと、ユーザー アカウントの潜在的なセキュリティ問題を監視し、警告する方法。
 
 Von Bedeutung
@@ -1078,8 +1066,6 @@ Azure portal から、Microsoft Entra 監査ログを表示し、コンマ区切
 ## デバイスに対する Microsoft Entra セキュリティ オペレーション - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-devices
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: ベースラインを定めてデバイスの監視とレポートを行い、デバイスの潜在的なセキュリティ リスクを特定する方法について説明します。
 
 デバイスが ID ベースの攻撃の対象にされることはあまりありません。しかし、セキュリティ制御への適合を偽装したり、ユーザーを偽装したりするために、デバイスが利用される "*可能性はあります*"。 デバイスは、Microsoft Entra ID と次の 4 つのいずれかの関係を持つことができます。
@@ -1115,7 +1101,7 @@ Azure portal から、Microsoft Entra 監査ログを表示し、コンマ区切
 - **[Microsoft Sentinel](https://learn.microsoft.com/ja-jp/azure/sentinel/overview)** – セキュリティ情報イベント管理 (SIEM) 機能を備え、エンタープライズ レベルでインテリジェントにセキュリティを分析します。
 - **[Sigma ルール](https://github.com/SigmaHQ/sigma/tree/master/rules/cloud/azure)** - Sigma は、ルールやテンプレートを記述するための進化し続けるオープン標準です。自動化された管理ツールでこれらのルールを使用して、ログ ファイルを解析できます。 推奨される検索条件に Sigma テンプレートが存在する場合は、Sigma リポジトリへのリンクを追加しました。 Sigma テンプレートは、Microsoft によって記述、テスト、管理されません。 リポジトリとテンプレートは、世界中の IT セキュリティ コミュニティによって作成および収集されています。
 - **[Azure Monitor](https://learn.microsoft.com/ja-jp/azure/azure-monitor/overview)** - さまざまな条件に基づいて監視とアラートを自動化します。 ブックを作成または使用して、異なるソースのデータを結合できます。
-- **[Azure Event Hubs](https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about) と SIEM の統合 **- Azure Event Hubs 統合を介して、Splunk、ArcSight、QRadar、Sumo Logic などの[他の SIEM と Microsoft Entra ログを統合できます](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)。
+- **[Azure Event Hubs](https://learn.microsoft.com/ja-jp/azure/event-hubs/event-hubs-about) と SIEM の統合** - Azure Event Hubs 統合を介して、Splunk、ArcSight、QRadar、Sumo Logic などの[他の SIEM と Microsoft Entra ログを統合できます](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)。
 - **[Microsoft Defender for Cloud Apps](https://learn.microsoft.com/ja-jp/defender-cloud-apps/what-is-defender-for-cloud-apps)** – アプリを検出し、アプリを管理し、すべてのアプリとリソースを制御し、クラウド アプリのコンプライアンス状況を確認できます。
 - **[Microsoft Entra ID Protection を使用してワークロード ID を保護する](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-workload-identity-risk)** - サインイン動作とオフラインでの侵害の兆候からワークロード ID のリスクを検出するために使用します。
 
@@ -1250,8 +1236,6 @@ Linux VM へのサインインに対するポリシーを設定し、未承認�
 ## インフラストラクチャのための Microsoft Entra セキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-infrastructure
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: セキュリティの脅威を特定するために、インフラストラクチャ コンポーネントの監視とアラートを行う方法について説明します。
 
 インフラストラクチャには、適切に構成されていないと脆弱性が発生するおそれがある多くのコンポーネントがあります。 インフラストラクチャの監視とアラートの戦略の一環として、次の領域においてイベントの監視とアラートを行ないます。
@@ -1502,8 +1486,6 @@ Microsoft Entra ID では、条件付きアクセス ポリシーを構成する
 ## Microsoft Entra セキュリティ運用ガイド - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-introduction
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: Microsoft Entra ID でのアカウント、アプリケーション、デバイス、インフラストラクチャに関するセキュリティの問題を監視、特定、警告する方法について説明します。
 
 Microsoft では、コントロール プレーンとして ID を利用した[多層防御](https://aka.ms/Zero-Trust)原則により、実績のある[ゼロ トラスト セキュリティ](https://www.cisa.gov/sites/default/files/recommended_practices/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf)へのアプローチを成功させてきました。 組織はスケール、コスト削減、セキュリティを追求し、ハイブリッド ワークロード環境を受け入れ続けています。 Microsoft Entra ID は、ID 管理の戦略において非常に重要な役割を果たします。 最近では、ID とセキュリティの侵害に関するニュースにより、企業の IT 部門は、ID セキュリティ態勢を、防御的セキュリティ成功の指標として捉えるようになりました。
@@ -1656,8 +1638,6 @@ Azure クラウドベース環境の一部として、次の項目をベース�
 ## Microsoft Entra ID での特権アカウントのためのセキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-privileged-accounts
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: ベースラインと、Microsoft Entra ID の特権アカウントに関する潜在的なセキュリティの問題を監視およびアラートする方法について説明します。
 
 ビジネス資産のセキュリティは、IT システムを管理する特権アカウントの整合性に依存します。 サイバー攻撃者は、資格情報窃盗攻撃や他の手法を使用して特権アカウントを標的にし、機密データにアクセスします。
@@ -1864,8 +1844,6 @@ Azure ロールに対するアラートの構成の詳細については、「[P
 ## Privileged Identity Management のための Microsoft Entra セキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-privileged-identity-management
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: ベースラインを確立し、Microsoft Entra Privileged Identity Management (PIM) を使用して、PIM で管理されているアカウントの問題を監視して警告します。
 
 ビジネス資産のセキュリティは、IT システムを管理する特権アカウントの整合性に依存します。 サイバー攻撃者は、資格情報の盗難攻撃を使用して、管理者アカウントやその他の特権アクセス アカウントをターゲットにし、機密データへのアクセスを試みます。
@@ -1995,8 +1973,6 @@ Azure リソース ロールの割り当てを監視すると、リソースロ�
 ## ユーザー アカウントのための Microsoft Entra セキュリティ運用 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/security-operations-user-accounts
-- Service: entra / architecture
-- Article date: 2022-09-06
 - Summary: ベースラインを確立するためのガイダンスと、ユーザー アカウントの潜在的なセキュリティ問題を監視し、アラートを生成する方法。
 
 ユーザー ID は、組織とデータを保護する上で最も重要な側面の 1 つです。 この記事では、アカウントの作成、削除と、アカウントの使用状況を監視するためのガイダンスを提供します。 最初に、通常とは異なるアカウントの作成と削除を監視する方法について説明します。 次に、アカウントの異常な使用を監視する方法について説明します。
@@ -2247,8 +2223,6 @@ ID 保護を構成してセキュリティ ベースライン ポリシーをサ
 ## Active Directory を使用してオンプレミスのコンピューター アカウントをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-computer
-- Service: entra / architecture
-- Article date: 2023-02-03
 - Summary: Active Directory を使用してオンプレミスのコンピューター アカウントまたは LocalSystem アカウントをセキュリティで保護するためのガイド
 
 コンピューター アカウント (LocalSystem アカウント) は、ローカル コンピューター上のほぼすべてのリソースにアクセスできる高い特権を持つアカウントです。 このアカウントは、サインオンしたユーザー アカウントに関連付けられません。 サービスは、コンピューターの資格情報を `<domain_name>\\<computer_name>$`形式でリモート サーバーに提示することで、LocalSystem アクセス ネットワーク リソースとして実行されます。 コンピューター アカウントの定義済みの名前が `NT AUTHORITY\SYSTEM`。 サービスを開始し、そのサービスのセキュリティ コンテキストを提供できます。
@@ -2311,8 +2285,6 @@ Get-ADGroupMember -Identity Administrators -Recursive | Where objectClass -eq "c
 ## オンプレミスのサービス アカウントを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-govern-on-premises
-- Service: entra / architecture
-- Article date: 2023-02-10
 - Summary: オンプレミスのサービス アカウントのアカウント ライフサイクル プロセスを作成して実行する方法について説明します
 
 Active Directory には、次の 4 種類のオンプレミス サービス アカウントが用意されています。
@@ -2481,8 +2453,6 @@ Active Directory には、次の 4 種類のオンプレミス サービス ア�
 ## グループ管理サービス アカウントをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-group-managed
-- Service: entra / architecture
-- Article date: 2023-02-09
 - Summary: グループ管理サービス アカウント (gMSA) のセキュリティ保護に関するガイド
 
 グループ管理サービス アカウント (gMSA) は、サービスのセキュリティ保護のためのドメイン アカウントです。 gMSA は、1 台のサーバー上、またはサーバー ファーム (ネットワーク負荷分散やインターネット インフォメーション サービス (IIS) サーバーの背後にあるシステムなど) で実行できます。 gMSA プリンシパルを使用するようにサービスを構成すると、アカウントのパスワード管理は Windows オペレーティング システム (OS) によって処理されます。
@@ -2588,8 +2558,6 @@ gMSA に移動するには、次の手順に従います。
 ## Microsoft Entra ID でのマネージド ID のセキュリティ保護 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-managed-identities
-- Service: entra / architecture
-- Article date: 2023-02-07
 - Summary: Microsoft Entra ID でマネージド ID のセキュリティを確認、評価、強化する方法について学習します
 
 この記事では、サービス間の通信をセキュリティで保護するためのシークレットと資格情報の管理について説明します。 マネージド ID では、Microsoft Entra ID で自動的に管理される ID が提供されます。 アプリケーションでは、マネージド ID を使用して、Microsoft Entra 認証をサポートするリソースに接続し、資格情報の管理なしで Microsoft Entra トークンを取得します。
@@ -2693,8 +2661,6 @@ Microsoft Graph に対する次の GET 要求を使用して、テナント内�
 ## Active Directory サービス アカウントの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-on-premises
-- Service: entra / architecture
-- Article date: 2022-08-26
 - Summary: Active Directory でのサービス アカウントの種類の概要と、それらをセキュリティで保護する方法について説明します。
 
 サービスには、ローカル リソースとネットワーク リソースのアクセス権を決定する、プライマリ セキュリティ ID があります。 Microsoft Win32 サービスのセキュリティ コンテキストは、サービスを開始するために使用されるサービス アカウントによって決定されます。 次の目的でサービス アカウントを使用します。
@@ -2795,8 +2761,6 @@ Out-GridView
 ## Microsoft Entra ID でのサービス プリンシパルのセキュリティ保護 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-principal
-- Service: entra / architecture
-- Article date: 2023-02-08
 - Summary: サービス プリンシパルを検索し、評価して、セキュリティで保護します。
 
 Microsoft Entra サービス プリンシパルは、テナントまたはディレクトリ内のアプリケーション オブジェクトをローカルに表現したものです。 これは、アプリケーション インスタンスの ID です。 サービス プリンシパルは、アプリケーションへのアクセス権と、アプリケーションがアクセスするリソースを定義します。 サービス プリンシパルは、アプリケーションが使用される各テナント内に作成されて、グローバルに一意なアプリケーション オブジェクトを参照します。 テナントによって、サービス プリンシパルのサインインとリソースへのアクセスがセキュリティで保護されます。
@@ -2906,8 +2870,6 @@ Microsoft Graph を使用するときは、API のドキュメントを確認し
 ## スタンドアロン管理サービス アカウントをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-standalone-managed
-- Service: entra / architecture
-- Article date: 2023-02-08
 - Summary: スタンドアロン管理サービス アカウント (sMSA) を使用するタイミング、評価方法、セキュリティで保護する方法について説明します
 
 スタンドアロン管理サービス アカウント (sMSA) は、サーバーで実行されているサービスをセキュリティで保護するための、マネージド ドメイン アカウントです。 複数のサーバーにわたって再利用することはできません。 sMSA には、パスワードの自動管理、簡略化されたサービス プリンシパル名 (SPN) の管理、および管理者に管理を委任する機能があります。
@@ -2995,8 +2957,6 @@ sMSA を管理するには、次の AD PowerShell コマンドレットを使用
 ## Active Directory でユーザーベースのサービス アカウントをセキュリティで保護する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-user-on-premises
-- Service: entra / architecture
-- Article date: 2023-02-09
 - Summary: ユーザー ベースのサービス アカウントのセキュリティの問題を特定、評価、軽減する方法について説明します
 
 オンプレミス ユーザー アカウントは、Windows で実行されているサービスをセキュリティで保護するための従来のアプローチです。 現在、グループ管理サービス アカウント (gMSA) やスタンドアロンの管理サービス アカウント (sMSA) がサービスでサポートされていない場合は、これらのアカウントを使用します。 使用するアカウントの種類については、[オンプレミス サービス アカウントの保護](https://learn.microsoft.com/ja-jp/entra/architecture/service-accounts-on-premises)に関するページを参照してください。
@@ -3090,8 +3050,6 @@ Microsoft では、オンプレミス ユーザー アカウントをサービ�
 ## Microsoft Entra ID を使用したディレクトリ同期 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/sync-directory
-- Service: entra / architecture
-- Article date: 2023-03-01
 - Summary: Microsoft Entra ID を使用したディレクトリ同期の実現に関するアーキテクチャ ガイダンス。
 
 多くの組織には、オンプレミスとクラウドの両方のコンポーネントを含むハイブリッド インフラストラクチャがあります。 ローカル ディレクトリとクラウド ディレクトリ間でユーザーの ID を同期すると、ユーザーは 1 つの資格情報セットを使用してリソースにアクセスできます。
@@ -3133,8 +3091,6 @@ Microsoft Entra ID とのディレクトリ同期の詳細については、次�
 ## Microsoft Entra ID を使用した LDAP 同期 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/sync-ldap
-- Service: entra / architecture
-- Article date: 2023-03-01
 - Summary: Microsoft Entra ID を使用した LDAP 同期の実現に関するアーキテクチャ ガイダンス。
 
 ライトウェイト ディレクトリ アクセス プロトコル (LDAP) は、TCP/IP スタックで実行されるディレクトリ サービス プロトコルです。 インターネット ディレクトリへの接続、検索、変更に使用できるメカニズムを提供します。 クライアント/サーバー モデルに基づいて、LDAP ディレクトリ サービスは既存のディレクトリへのアクセスを有効にします。
@@ -3178,8 +3134,6 @@ Microsoft Entra ID を使用した LDAP 同期の詳細については、次の�
 ## Microsoft Entra ID を使用した SCIM 同期 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/sync-scim
-- Service: entra / architecture
-- Article date: 2023-01-10
 - Summary: Microsoft Entra ID を使用した SCIM 同期の取得に関するアーキテクチャ ガイダンス。
 
 クロスドメイン ID 管理システム (SCIM) とは、ID ドメインと IT システムの間で行うユーザー ID 情報の交換を自動化するためのオープンな標準プロトコルです。 SCIM を使用すれば、人材管理 (HCM) システムに追加された従業員のアカウントを、確実に Microsoft Entra ID または Windows Server Active Directory によって自動的に作成することができます。 ユーザーの属性およびプロファイルは 2 つのシステム間で同期されているので、ユーザーの状態または役割の変更に基づいてユーザーの更新および削除が行われます。
@@ -3213,8 +3167,6 @@ SCIM とは、2 つのエンドポイント (/Users エンドポイントおよ�
 ## ビジネス パートナー アクセス向け Microsoft Entra テナント ガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-business-partner
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズを特定し、アーキテクチャ オプションを比較できるように、ビジネス パートナー アクセスのテナント アーキテクチャMicrosoft Entraについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3309,8 +3261,6 @@ Contoso は、主にメイン テナントに内部従業員を保持しなが�
 ## Microsoft Entra の連携する運用テナントに関するガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-collaborating
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズを特定し、アーキテクチャ オプションを比較できるように、運用テナントを共同作業するためのテナント アーキテクチャMicrosoft Entraについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3423,8 +3373,6 @@ MTO ユーザーは、SAML ベースの認証または Kerberos 制約付き委�
 ## 重要なビジネス システムのMicrosoft Entra テナントに関するガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-critical-production
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズを特定し、アーキテクチャ オプションを比較できるように、重要なビジネス システムのテナント アーキテクチャMicrosoft Entraについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3507,8 +3455,6 @@ Contoso は、価値の高いミッション クリティカルなアプリケ�
 ## Microsoft Entra テナント資産ガイダンスの概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-guide
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: できるだけ少ないテナントで要件を満たすことができるように、一般的なテナント アーキテクチャ パターンからMicrosoft Entraテナント資産を作成する方法について説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3615,8 +3561,6 @@ Microsoft Entra B2B コラボレーションを使用すると、ユーザーは
 ## ハイブリッド ID と分離マルチテナント ガイドのMicrosoft Entra - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-hybrid-identity
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズMicrosoft Entra識別し、アーキテクチャ オプションを比較できるように、ハイブリッド ID と分離のためのテナント アーキテクチャについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3658,8 +3602,6 @@ Microsoft Entra IDテナントは、オンプレミスの Active Directoryから
 ## 非運用環境でのマルチテナント ガイダンスのMicrosoft Entra - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-nonproduction
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズを特定し、アーキテクチャ オプションを比較できるように、非運用環境のテナント アーキテクチャMicrosoft Entraについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3755,8 +3697,6 @@ B2B アカウントは便宜上非運用テナントにアクセスできます�
 ## Microsoft Entra プライマリ運用テナントのガイダンス - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/architecture/tenant-estate-primary
-- Service: entra / architecture
-- Article date: 2026-06-22
 - Summary: ニーズを特定し、アーキテクチャ オプションを比較できるように、プライマリ運用テナントのテナント アーキテクチャMicrosoft Entraについて説明します。
 
 Microsoft Entra**テナント資産** (組織が運用するテナントのセット) を設計することは、セキュリティ、コンプライアンス、管理の複雑さ、ユーザー エクスペリエンスのバランスを取るということです。 単一の運用テナントはシンプルでユーザー エクスペリエンスに最適ですが、特定のビジネス要件と技術要件により、複数の運用テナントが必要になる場合があります。
@@ -3851,8 +3791,6 @@ Microsoft Entraでは、お客様が 1 つのテナント内の規制要件を�
 ## Microsoft Entra のバックアップと回復に関するドキュメント - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup
-- Service: entra-id
-- Article date: 2026-03-02
 - Summary: Microsoft Entra のバックアップと回復を使用すると、ユーザー、グループ、アプリ、ポリシーなどの重要なディレクトリ オブジェクトを以前の既知の正常な状態に回復できます。
 
 Microsoft Entra Backup and Recovery を使用して、ディレクトリ オブジェクトを以前の状態に戻すことで、偶発的な変更やセキュリティ侵害からテナントを保護する方法について説明します。
@@ -3892,8 +3830,6 @@ Microsoft Entra Backup and Recovery を使用して、ディレクトリ オブ�
 ## Microsoft Entra Backup and Recovery のバックアップ、相違レポート、および復旧モデル - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/backup-difference-report-recovery-model
-- Service: entra-id
-- Article date: 2026-10-19
 - Summary: Microsoft Entra Backup and Recovery がバックアップを作成し、差分レポートを生成し、テナント オブジェクトを以前の状態に回復する方法を理解する
 
 Microsoft Entra のバックアップと回復では、サポートされているテナント オブジェクトが自動的にバックアップされるため、変更を比較して以前の状態に回復できます。 サポートされるオブジェクトは次のとおりです。
@@ -3996,12 +3932,121 @@ Microsoft Entraバックアップと回復は、Microsoft Entraディレクト�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/backup/backup-recovery-plans"} -->
+## Microsoft Entraバックアップと復旧のプラン - Microsoft Entra
+
+- Source: https://learn.microsoft.com/ja-jp/entra/backup/backup-recovery-plans
+- Summary: Microsoft Entraバックアップと復旧の Standard プランと Premium プラン (リテンション期間、課金、パフォーマンスなど) を比較します。
+
+Microsoft Entra バックアップと復旧には、サポートされているディレクトリ オブジェクトの毎日のバックアップ用の Standard プランと Premium プランがあります。 どちらのプランも、同じバックアップ、差分レポート、および回復機能をサポートしています。 これらのプランは、保持期間、初期の差分レポートと回復のパフォーマンス、ライセンス、課金が異なります。
+
+ID 管理者は、この比較を使用して、組織の保有期間と課金のニーズを満たすプランを選択できます。
+
+Note
+
+Premium プランはプレビュー段階であり、Microsoft 365 管理センターで有効にする必要があります。 開始するには、「[Microsoft 365 バックアップのセットアップ](https://learn.microsoft.com/ja-jp/microsoft-365/backup/backup-setup?view=o365-worldwide)」を参照してください。
+
+### Standard プランと Premium プランを比較する
+
+次の表は、プランの違いをまとめたものです。
+
+| **能力** | **Standard プラン** | **Premium プラン (プレビュー)** |
+| --- | --- | --- |
+| **保持** | 毎日最大 7 日間のバックアップ。 | 毎日最大 30 日間のバックアップ。 |
+| **バックアップの頻度** | 1 日あたり 1 回。 | 1 日あたり 1 回。 |
+| **[サポートされているオブジェクト](https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations)** | Microsoft Entra Backup と Recovery でサポートされているすべてのオブジェクトの種類。 | Standard プランと同じサポートされているオブジェクトの種類。 |
+| **差分レポートと復元** | 未読み込みのバックアップに対する最初の操作では、バックアップ データが読み込まれます。 同じバックアップに対する後の操作では、読み込まれたデータが再利用されます。 | 初期処理ではデータの読み込みがスキップされ、完全差分レポートの生成または復旧が高速化されます。 |
+| **復旧スコープ** | サポートされているすべてのオブジェクト、選択したオブジェクトの種類、または特定のオブジェクト ID を回復します。 | Standard プランと同じ復旧スコープ。 |
+| **ライセンスの前提条件** | Microsoft Entra ID P1 および P2 ライセンスに含まれます。 | Microsoft Entra ID P1 および P2 ライセンスは必要ありません。 テナントには、少なくとも 1 つのSharePoint ライセンスまたはSharePointを含むライセンスが必要です。 |
+| **課金モデル** | Microsoft Entra ID P1 および P2 ライセンスに含まれます。 | 使用量ベースの課金 (保護対象オブジェクト 1 件あたり月額 0.025 米ドル)。 価格の詳細については、「[Microsoft Entra Backup and Recovery Premium の価格](https://learn.microsoft.com/ja-jp/entra/backup/backup-recovery-premium-pricing)」を参照してください。 |
+| **既定の状態** | Microsoft Entra ID P1 または P2 ライセンスを持つテナントで自動的に使用できます。 | 既定ではオフです。 |
+
+### Premium の継続期間の累積方法
+
+Premium バックアップ履歴は、1 日ごとのバックアップ サイクルのたびに、30 日分が利用可能になるまで増加します。
+
+Standard プランのバックアップが既にあるテナントの場合:
+
+| **Premium が有効になった後の時間** | **利用可能なバックアップ履歴** | **プレミアム請求** |
+| --- | --- | --- |
+| **1 日目** | 6 つの Standard バックアップと 1 つの Premium バックアップ。 | 1 日分の Premium バックアップ データ。 |
+| **2 日目** | 5 つの Standard バックアップと 2 つの Premium バックアップ。 | 2 日間の Premium バックアップ データ。 |
+| **30 日目** | ローリング ウィンドウ内の 30 個の Premium バックアップ。 | 30日分の Premium バックアップ データ。 |
+
+Microsoft Entra ID P1 または P2 ライセンスのないテナントの場合、バックアップ履歴は最初の Premium バックアップから始まり、毎日のバックアップ サイクルのたびにバックアップ 1 件ずつ増えていきます。
+
+### プランの種類を識別する方法
+
+テナントの現在のプランを特定するには、Microsoft Entra 管理センター の**バックアップと復旧**&gt;**設定**に移動します。 [ **プランの状態]** の [ **現在のプラン]** に **Standard** または **Premium** が表示されます。
+
+[Image: [プランの状態] の下の現在のプランとして Premium を示す [バックアップと回復の設定] ページのスクリーンショット。]
+
+特定のバックアップに関連付けられているプランを特定するには、[ **バックアップ** ] に移動し、[ **プラン** ] 列を確認します。 各バックアップには **Standard** または **Premium** が表示されます。 保持されている Standard バックアップと Premium バックアップは一緒に表示されることがあり、日付で並べ替えられます。
+
+[Image: [プラン] 列に Standard と Premium が表示されている [バックアップ] ページのスクリーンショット。]
+
+### Premium が停止した場合の動作
+
+Premium は、管理者がオフにしたり、課金の問題が原因で停止したりする可能性があります。 いずれの場合も:
+
+- サービスは、新しい Premium バックアップの作成を停止します。
+- 既存の Premium バックアップは、有効期限が切れるまで、差分レポートと復旧ジョブで使用できます。
+- **Plan** 列では、保持されている Premium バックアップが引き続き識別されます。
+
+Microsoft Entra ID P1 または P2 ライセンスを持つテナントの場合、Premium が停止した後、新しい Standard バックアップの蓄積が開始されます。 バックアップリストには、保持されている Premium バックアップと新しい Standard バックアップを同時に含めることができます。
+
+Microsoft Entra ID P1 または P2 ライセンスのないテナントの場合、新しい Standard バックアップは作成されません。
+
+課金の問題が原因で Premium が停止した場合は、Microsoft 365 管理センターを使用して課金の状態を確認します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/backup/backup-recovery-premium-pricing"} -->
+## Microsoft Entra Backup and Recovery Premium の価格 (プレビュー) - Microsoft Entra
+
+- Source: https://learn.microsoft.com/ja-jp/entra/backup/backup-recovery-premium-pricing
+- Summary: Microsoft Entra Backup and Recovery Premium の価格のしくみについて説明し、保護されたオブジェクトの数に基づいて毎月のコストを見積もります。
+
+Microsoft Entra Backup と Recovery Premium では、従量課金ベースの価格が使用されます。 価格は、保護されたMicrosoft Entraオブジェクトあたり 1 か月あたり $0.025 USD です。
+
+この記事の価格の数式と例を使用して、毎月のコストを見積もってください。 見積もりは計画に役立ちますが、実際の料金は課金される使用量によって異なります。
+
+Note
+
+Premium プランはプレビュー段階であり、Microsoft 365 管理センターで有効にする必要があります。 開始するには、「[Microsoft 365 バックアップのセットアップ](https://learn.microsoft.com/ja-jp/microsoft-365/backup/backup-setup?view=o365-worldwide)」を参照してください。
+
+### 価格モデル
+
+保護されたMicrosoft Entra オブジェクトの数とオブジェクトあたりの月額料金を乗算して、毎月のコストを見積もります。
+
+`Estimated monthly cost = number of protected objects × $0.025 USD`
+
+この見積もりでは、保護されたオブジェクトの数が入力として使用されます。
+
+### 価格の例
+
+次の例では、保護対象オブジェクトの数が一定のままである場合に、1 か月間のコストを見積もります。
+
+| 保護されているオブジェクト | 計算 | 月間推定コスト |
+| --- | --- | --- |
+| **10,000** | 10,000 × $0.025 USD | $250 USD |
+| **50,000** | 50,000 × $0.025 USD | $1,250 USD |
+| **100,000** | 100,000 × $0.025 USD | $2,500 USD |
+| **500,000** | 500,000 × $0.025 USD | $12,500 USD |
+| **1,000,000** | 1,000,000 × $0.025 USD | $25,000 USD |
+
+### Microsoft 365 バックアップによる課金
+
+Premium の課金は、Microsoft 365 バックアップを通じて処理されます。 コマースの課金の場合、保護対象の使用量は GB ベースの課金単位として表されます。 これらのユニットは、消費されたバックアップ ストレージの量を示していません。 詳細については、[Microsoft 365 バックアップ価格モデル](https://learn.microsoft.com/ja-jp/microsoft-365/backup/backup-pricing?view=o365-worldwide)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/backup/configure-hard-deletion-protection"} -->
 ## Microsoft Entraでハード削除保護を構成する (プレビュー) - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/configure-hard-deletion-protection
-- Service: entra-id
-- Article date: 2026-10-12
 - Summary: サポート対象の Microsoft Entra オブジェクトが、論理削除されてから最初の 7 日間に、完全に削除されるのを防ぐ方法について説明します。
 
 ハード削除保護は、重要なMicrosoft Entra オブジェクトを直ちに完全に削除しないように保護するのに役立ちます。 オブジェクトの保護を有効にしても、オブジェクトの論理削除や復元は引き続き可能です。 ただし、論理的に削除されてから最初の 7 日間は完全に削除できません。
@@ -4023,7 +4068,7 @@ Important
 
 ハード削除保護では、次がサポートされています：
 
-- ユーザー (オンプレミス同期ユーザーはサポートされていません)。
+- ユーザー。
 - クラウドのみのグループ。
 - アプリケーション。
 - サービス プリンシパル。
@@ -4057,7 +4102,7 @@ Microsoft Entra 管理センターでは、各操作で 1 つのオブジェク�
 4. サポートされているオブジェクトの種類を 1 つ選択します。
 5. その種類の最大 20 個のオブジェクトを検索して選択します。
 
-    [Image: [ユーザー] が選択されている [オブジェクトの選択] ペイン、オブジェクト ID 用の追加コントロール、永続的な保護の警告のスクリーンショット。]
+    [Image: [ユーザー] が選択されている [オブジェクトの選択] ウィンドウ、オブジェクト ID の [追加] コントロール、永続的な保護の警告のスクリーンショット。]
 6. 永続的な保護の警告を確認し、**[保存]** を選択します。
 7. **ハード削除保護** ページで、保護対象オブジェクトの数を確認します。 特定の種類の保護されたオブジェクトを表示するには、対応するリンクを選択します。
 <!-- /MSL-PAGE -->
@@ -4068,8 +4113,6 @@ Microsoft Entra 管理センターでは、各操作で 1 つのオブジェク�
 ## Microsoft Entra Backup and Recovery で差分レポートを作成および確認する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/create-review-difference-reports
-- Service: entra-id
-- Article date: 2026-10-19
 - Summary: Microsoft Entra Backup and Recovery でテナントとバックアップを比較する差分レポートを作成および確認する方法について説明します
 
 差分レポートでは、テナントの現在の状態と選択したバックアップが比較され、変更内容が強調表示されます。
@@ -4181,8 +4224,6 @@ Microsoft Entra 管理センターでは、各操作で 1 つのオブジェク�
 ## Microsoft Entra のバックアップと回復の概要 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/overview
-- Service: entra-id
-- Article date: 2026-10-19
 - Summary: Microsoft Entra バックアップと復旧の Standard プランと Premium プランについて、保持期間、パフォーマンス、課金、オブジェクト復旧などの観点から比較します。
 
 Microsoft Entraバックアップと復元は、誤った変更やセキュリティ侵害の後に、重要なMicrosoft Entraディレクトリ オブジェクトを以前の正常な状態に復元できる組み込みソリューションです。 この概要では、毎日のバックアップのしくみ、Standard プランと Premium プランの違い、各プランの前提条件について説明します。
@@ -4259,8 +4300,6 @@ Microsoft Entra のバックアップと回復は、組織の回復力を高め�
 ## Microsoft Entra のバックアップと回復を使用してアプリケーション シークレットを回復する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/recover-applications
-- Service: entra-id
-- Article date: 2026-03-09
 - Summary: Microsoft Entra Backup and Recovery を使用して、偶発的または悪意のある変更の後にアプリケーション シークレットと資格情報を回復する方法について説明します
 
 この記事では、Microsoft Entra Backup and Recovery を使用して、偶発的または悪意のある変更の後にアプリケーション シークレットを復元する方法について説明します。
@@ -4407,8 +4446,6 @@ Azure Key Vault を使用する場合は、新しいアプリケーションと�
 ## Microsoft Entra のバックアップと回復を使用してオブジェクトを回復する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/recover-objects
-- Service: entra-id
-- Article date: 2026-10-19
 - Summary: Microsoft Entra Backup and Recovery を使用して、異なるレポートまたはバックアップからオブジェクトを以前の状態に回復する方法について説明します
 
 Microsoft Entra Backup and Recovery を使用して、オブジェクトを以前の既知の正常な状態に回復する方法について説明します。 回復には、サポートされているオブジェクトと属性の復元、論理的な削除、更新が含まれます。
@@ -4424,6 +4461,8 @@ Microsoft Entra Backup and Recovery を使用して、オブジェクトを以�
 ### 前提条件
 
 テナントは、選択したプランの [バックアップと復旧の前提条件](https://learn.microsoft.com/ja-jp/entra/backup/overview#prerequisites) を満たしている必要があります。 オブジェクトを回復するには、 **Microsoft Entra Backup 管理者** ロールが必要です。
+
+テナント全体の復旧計画については、「[復旧アクションの優先順位付け](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-tenant#prioritize-recovery-actions)」と[テナントの復旧に関してよく寄せられる質問](https://learn.microsoft.com/ja-jp/entra/architecture/recoverability-tenant#frequently-asked-questions-about-tenant-recovery)を参照してください。
 
 ### 差分レポートから復旧する
 
@@ -4484,8 +4523,6 @@ Warnung
 ## Microsoft Entra Backup and Recovery を使用してユーザー認証方法を回復する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/recover-user-secrets
-- Service: entra-id
-- Article date: 2026-03-09
 - Summary: Microsoft Entra Backup and Recovery を使用して、偶発的または悪意のある変更の後にユーザー認証方法を回復する方法について説明します
 
 誤って、または悪意を持って編集または削除された場合に、Microsoft Entra ID のユーザー認証方法 ("ユーザー シークレット") を回復する方法について説明します。
@@ -4650,8 +4687,6 @@ Microsoft Entra ID のほとんどの認証方法は、復元後も引き続き�
 ## Microsoft Entra のバックアップと回復の回復履歴を確認する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/review-recovery-history
-- Service: entra-id
-- Article date: 2026-03-02
 - Summary: Microsoft Entra Backup and Recovery の [回復履歴] ページを使用して、テナントで実行された復旧操作を確認する方法について説明します
 
 Microsoft Entra Backup and Recovery の [回復履歴] ページを使用して、テナントの過去の復旧操作を確認する方法について説明します。
@@ -4731,8 +4766,6 @@ Microsoft Entra Backup and Recovery の [回復履歴] ページを使用して�
 ## Microsoft Entra のバックアップと回復でサポートされているオブジェクトと回復可能なプロパティ - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/scope-supported-objects-limitations
-- Service: entra-id
-- Article date: 2026-10-19
 - Summary: サポートされている Microsoft Entra Backup および Recovery オブジェクトの種類とプロパティについて説明し、現在の制限事項を理解します
 
 Microsoft Entra Backup and Recovery では、テナント オブジェクトの種類の定義済みセットと、それらのオブジェクトで選択されたプロパティの復旧がサポートされています。
@@ -5001,8 +5034,6 @@ Microsoft Entra のバックアップと回復は、組織の回復力を高め�
 ## Microsoft Entra のバックアップと回復におけるソフト削除 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/soft-deletion
-- Service: entra-id
-- Article date: 2026-03-02
 - Summary: 論理的な削除とは何か、それが Microsoft Entra のバックアップと回復にどのように関連しているか、および回復でできることとできないことについて説明します
 
 論理的な削除は、Microsoft Entra の基本的なデータ保護機能であり、組織が偶発的または悪意のある削除から回復するのに役立ちます。 論理的な削除では、オブジェクトを直ちに完全に削除する代わりに、限られた保有期間にわたってオブジェクトが回復可能な状態になります。 この間、オブジェクトはプロパティとリレーションシップをそのまま使用して復元できます。
@@ -5079,8 +5110,6 @@ Microsoft Entra のバックアップと回復 **では、ハード削除され�
 ## Microsoft Entra のバックアップと回復のトラブルシューティング - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/troubleshooting
-- Service: entra-id
-- Article date: 2026-03-02
 - Summary: Microsoft Entra のバックアップと回復に関する一般的な問題 (バックアップ アクセス、差分レポート、回復ジョブなど) を診断して解決する
 
 この記事は、Microsoft Entra のバックアップと回復 (バックアップ アクセス、差分レポート ジョブ、回復ジョブなど) を使用するときの一般的な問題を診断して解決するのに役立ちます。
@@ -5289,8 +5318,6 @@ Microsoft Entra のバックアップと回復は、従業員テナントでの�
 ## Microsoft Entra のバックアップと回復で使用可能なバックアップを表示する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/backup/view-available-backups
-- Service: entra-id
-- Article date: 2026-11-16
 - Summary: Microsoft Entra Backup and Recovery でテナントの使用可能なバックアップを表示する方法 (バックアップの頻度、リテンション期間、次の手順など) について説明します
 
 この記事では、Microsoft Entra Backup and Recovery でテナントの使用可能なバックアップを表示する方法について説明します。
@@ -5326,8 +5353,6 @@ Microsoft Entra バックアップは、サポートされているテナント 
 ## Microsoft Entra の基礎に関するドキュメント - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals
-- Service: entra / fundamentals
-- Article date: 2025-08-25
 - Summary: ユーザー、グループ、ライセンス、会社のブランド化、サブスクリプション、テナントその他、Microsoft Entra の基礎。
 
 基本的な環境の作成、ユーザーの追加、ライセンスの適用、グループの管理など、Microsoft Entra の概念とプロセスについてご確認ください。
@@ -5404,8 +5429,6 @@ Microsoft Entra バックアップは、サポートされているテナント 
 ## カスタム ドメインを追加する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: カスタム ドメイン名をテナントに追加する方法について説明します。
 
 ### 概要
@@ -5497,8 +5520,6 @@ Important
 ## Microsoft Entra ID での一括操作 (プレビュー) - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/bulk-operations
-- Service: entra / fundamentals
-- Article date: 2026-06-18
 - Summary: ユーザー、グループ、デバイスを管理するための新しい Microsoft Entra 一括操作エクスペリエンスについて説明します。
 
 ### 概要
@@ -5694,8 +5715,6 @@ Important
 ## 一括操作サービスの制限事項 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/bulk-operations-service-limitations
-- Service: entra / fundamentals
-- Article date: 2025-12-05
 - Summary: Microsoft Entra 管理ポータルでのユーザー、グループ、デバイスに関連する一括操作は、大規模なテナントではタイムアウトして失敗する可能性があることを学びます。
 
 ### 概要
@@ -6009,8 +6028,6 @@ Import-Module Microsoft.Graph
 ## Active Directory と Microsoft Entra ID との比較 - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/compare
-- Service: entra / fundamentals
-- Article date: 2022-08-17
 - Summary: このドキュメントでは、Active Directory Domain Services (AD DS) と Microsoft Entra ID を比較します。 両方の ID ソリューションでの主な概念を示し、相違点や類似点について説明します。
 
 Microsoft Entra ID は、クラウドに対する次世代の ID およびアクセス管理のソリューションです。 Microsoft では、ユーザーごとに 1 つの ID を使用して複数のオンプレミス インフラストラクチャ コンポーネントとシステムを管理する機能を組織に提供するために、Windows 2000 に Active Directory Domain Services を導入しました。
@@ -6046,8 +6063,6 @@ Microsoft Entra ID ではこのアプローチを、クラウドとオンプレ�
 ## グループ、グループ メンバーシップ、およびアクセスについて説明します - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/concept-learn-about-groups
-- Service: entra / fundamentals
-- Article date: 2026-05-27
 - Summary: Microsoft Entra グループの動作、アクセスできる内容、メンバーシップとアクセスの割り当て方法などについて説明します。
 
 Microsoft Entra ID には、リソース、アプリケーション、タスクへのアクセスを管理する方法がいくつか用意されています。 Microsoft Entra グループを使用すると、個々のユーザーではなく、ユーザーのグループにアクセスとアクセス許可を付与できます。 アクセスを必要とするユーザーのみに Microsoft Entra リソースへのアクセスを制限することは、[ゼロ トラスト](https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview)の中核的なセキュリティ原則の 1 つです。
@@ -6158,8 +6173,6 @@ Microsoft Entra グループがアクセスを管理できるリソースは次�
 ## Microsoft Entraライセンスの使用状況インサイト - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/concept-license-usage-insights
-- Service: entra / fundamentals
-- Article date: 2026-04-15
 - Summary: Microsoft Entra 管理センターのライセンス使用状況分析情報ページを使用して、ライセンスの使用状況と権利を監視する方法について説明します。
 
 ### 概要
@@ -6242,8 +6255,6 @@ Microsoft Entra 管理センターの [ライセンスの使用状況] ページ
 ## セキュリティを強化するためにMicrosoft Entraを構成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/configure-security
-- Service: entra / fundamentals
-- Article date: 2026-04-30
 - Summary: Microsoft Entraを使用してセキュリティ体制を改善する方法について説明します。
 
 Microsoft Entraでは、セキュリティに関する推奨事項を、Secure Future Initiative (SFI) に基づいて複数のテーマにグループ化します。 この構造により、組織は論理的にプロジェクトを関連する消費型チャンクに分割できます。
@@ -6466,8 +6477,6 @@ ID コントロールを使用して AI エージェントとエージェント�
 ## クイックスタート - アクセスして新しいテナントを作成する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/create-new-tenant
-- Service: entra / fundamentals
-- Article date: 2026-07-29
 - Summary: Microsoft Entra ID の検索方法と、組織の新しいテナントの作成方法に関する手順。
 
 ### 概要
@@ -6579,8 +6588,6 @@ Microsoft は、組織が[全体管理者](https://learn.microsoft.com/ja-jp/ent
 ## Microsoft Entra ID でカスタム セキュリティ属性の定義を追加または非アクティブ化する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-add
-- Service: entra / fundamentals
-- Article date: 2025-05-30
 - Summary: Microsoft Entra ID で新しいカスタム セキュリティ属性の定義を追加したり、カスタム セキュリティ属性の定義を非アクティブ化したりする方法を説明します。
 
 Microsoft Entra ID の[カスタム セキュリティ属性](https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-overview)は、ビジネス固有の属性 (キーと値のペア) であり、Microsoft Entra のオブジェクトに対して定義し割り当てることができます。 この記事では、カスタム セキュリティ属性の定義を追加、編集、または非アクティブ化する方法について説明します。
@@ -7506,8 +7513,6 @@ PATCH https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefiniti
 ## Microsoft Entra ID でカスタム セキュリティ属性へのアクセスを管理する - Microsoft Entra
 
 - Source: https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-manage
-- Service: entra / fundamentals
-- Article date: 2025-03-30
 - Summary: Microsoft Entra ID でカスタム セキュリティ属性へのアクセスを管理する方法について説明します。
 
 組織内のユーザーが [カスタム セキュリティ属性](https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-overview)を効果的に操作するには、適切なアクセス権を付与する必要があります。 カスタム セキュリティ属性に含める情報によって、カスタム セキュリティ属性を制限する場合もあれば、組織内で広く利用できるようにする場合もあります。 この記事では、カスタム セキュリティ属性へのアクセスを管理する方法について説明します。

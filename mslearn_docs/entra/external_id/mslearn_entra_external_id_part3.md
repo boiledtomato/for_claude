@@ -1,7 +1,899 @@
 # Microsoft Learn — Microsoft Entra / External ID・Verified ID (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 60
+Pages in this file: 66
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/invitation-email-elements"} -->
+## B2B 招待について - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/invitation-email-elements
+- Summary: アプリの認証とアクセスが必要なビジネス パートナーや外部ゲスト ユーザーに送信できる B2B Collaboration 招待メールについて説明します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+招待メールは、Microsoft Entra B2B コラボレーション ユーザーとしてパートナーを歓迎するための鍵となります。 [必須ではありませんが](https://learn.microsoft.com/ja-jp/entra/external-id/redemption-experience#redemption-process-through-a-direct-link)、これらのメールは、受信者が招待を受け入れるかどうかを決定するのに役立つ重要な情報を提供します。 後でリソースにすばやくアクセスするためのリンクが含まれています。
+
+[Image: B2B 招待メールのスクリーンショット。]
+
+### 電子メールの説明
+
+メールのいくつかの要素を確認して、その機能の使用方法を理解しましょう。 これらの要素は、一部の電子メール クライアントでは若干異なる場合があります。
+
+#### サブジェクト
+
+電子メールの件名行は、次のパターンに従います。`username``primary domain`との共同作業を依頼しました。 たとえば、Megan Bowen が Contoso というドメインから招待した場合、件名は "Megan Bowen が Contoso との共同作業に招待しました" です。
+
+#### 差出人アドレス
+
+From アドレスは、次のパターンに従います。 `primary domain``<invites@<primary domain>.onmicrosoft.com>`に代わって Microsoft の招待。 たとえば、Megan Bowen が Contoso から招待した場合、From アドレスは "Contoso invites@Contoso.onmicrosoft.com に代わって Microsoft の招待" になります。
+
+2025 年 12 月より前は、招待は Microsoft Invitations invites@microsoftから送信されます。
+
+注意
+
+[中国の 21Vianet](https://learn.microsoft.com/ja-jp/azure/china/) が運営する Azure サービスでは、送信者のアドレスは `<primary domain>.partner.onmschina.cn` になります。[政府機関向け Microsoft Entra ID](https://learn.microsoft.com/ja-jp/azure/azure-government/) の場合、送信者アドレスは `<primary domain>.onmicrosoft.us` です。
+
+#### 返信
+
+電子メールの返信先は招待元の電子メール アドレス (使用可能な場合) に設定されるので、電子メールに返信すると、招待元に送信されます。
+
+#### フィッシングの警告
+
+メールは、予想される招待のみを受け入れるようにユーザーに通知する、簡単なフィッシング詐欺の警告から始まります。 招待を期待するように、パートナーに事前に通知することをお勧めします。
+
+[Image: メール内のフィッシングの警告のスクリーンショット。]
+
+#### 招待元の情報と招待メッセージ
+
+このメールには、招待を送信する組織に関連付けられている名前とプライマリ ドメインが含まれています。 この情報は、招待された人が、招待を受け入れるかどうかを情報に基づいて決定するのに役立ちます。 招待者は、[ディレクトリ、グループ、またはアプリ](https://learn.microsoft.com/ja-jp/entra/external-id/add-users-administrator)への招待の一部として、または[招待 API を使用する](https://learn.microsoft.com/ja-jp/entra/external-id/customize-invitation-api)ときに、メッセージを含めることができます。 メッセージは、メールのメイン セクションで強調表示されています。 招待元の名前とプロファイルの画像 (使用可能な場合) が含まれます。 メッセージ自体はテキスト領域であるため、セキュリティ上の理由から、HTML タグは処理されません。
+
+[Image: メール内の招待メッセージのスクリーンショット。]
+
+#### 招待ボタンまたはリンクとリダイレクト URL に同意する
+
+メールの次のセクションでは、招待を受け入れた後に招待者がリダイレクトされる場所と、続行するためのボタンまたはリンクが表示されます。 将来、招待された人はいつでもこのリンクを使用してリソースに直接戻ることができます。
+
+[Image: 電子メールの [承諾] ボタンとリダイレクト URL のスクリーンショット。]
+
+#### フッター セクション
+
+フッターには、招待に関する追加の詳細が表示されます。 組織が[プライバシー ステートメントを構成している](https://learn.microsoft.com/ja-jp/entra/fundamentals/properties-area)場合は、ステートメントへのリンクがここに表示されます。 それ以外の場合は、組織のプライバシー ステートメントが利用できないことを示すメモが表示されます。
+
+[Image: メールのフッター セクションを示すスクリーンショット。]
+
+### 言語が決定される方法
+
+次の設定により、招待メールでゲスト ユーザーに表示される言語が決まります。 設定は優先順位の順に一覧表示されます。 設定を構成しない場合は、一覧の次の設定によって言語が決まります。
+
+- **Create invitation API** の [invitedUserMessageInfo](https://learn.microsoft.com/ja-jp/graph/api/resources/invitedusermessageinfo) オブジェクトの [messageLanguage](https://learn.microsoft.com/ja-jp/graph/api/invitation-post) プロパティ
+- ゲストの**ユーザー オブジェクト**で指定されている [preferredLanguage](https://learn.microsoft.com/ja-jp/graph/api/resources/user) プロパティ
+- ゲスト ユーザーのホーム テナントのプロパティに設定された **通知言語** (Microsoft Entra テナントのみ)
+- リソース テナントのプロパティで設定されている**通知言語**
+
+これらの設定を構成しない場合、言語は既定で英語 (米国) になります。
+
+### カスタム ドメインの電子メール要件
+
+招待メールが (既定の MOERA ドメインではなく) 組織のカスタム ドメインから送信される場合、配信を成功させるには、次の要件を満たす必要があります。
+
+#### メールが有効なテナント
+
+テナントは、Exchange Online (EXO) ライセンスを使用してメールが有効になっている必要があります。 これを行わないと、カスタム ドメインから招待メールを送信できません。
+
+#### MOERA (Microsoft オンライン 電子メール ルーティング アドレス) ドメインを回避する
+
+MOERA ドメイン (`.onmicrosoft.com`) は、次の理由から招待メールを送信しないことを **強くお勧めします** 。
+
+- MOERAドメインには[スロットリング制限](https://techcommunity.microsoft.com/blog/exchange/limiting-onmicrosoft-domain-usage-for-sending-emails/4292065)が適用されます。
+- MOERA ドメインから送信されたメールは、スパムとしてフィルター処理される可能性が高くなります。
+
+これらの問題を回避するには、 [検証済みのカスタム ドメインをテナントの既定のドメインとして設定します](https://learn.microsoft.com/ja-jp/microsoft-365/admin/setup/add-domain)。
+
+#### DNS 構成 (SPF、DKIM、DMARC)
+
+組織が送信メールをルーティングする方法に基づいて、電子メール認証レコードを DNS で構成する必要があります。 Microsoft Entra IDだけでカスタム ドメインを所有して確認するだけでは不十分です。DNS レコードも配置する必要があります。
+
+- **送信メールは Exchange Online を直接経由します** — Microsoft 365 の設定に基づいて SPF、DKIM、DMARC を構成します。
+
+    - [DNS レコードを追加してドメインに接続する](https://learn.microsoft.com/ja-jp/microsoft-365/admin/get-started/add-domain)
+    - [SPF、DKIM、DMARC を設定する](https://learn.microsoft.com/ja-jp/defender-office-365/email-authentication-about)
+- **サード パーティのゲートウェイ** (Proofpoint や Mimecast など) 経由の送信メール ルート — Microsoft 365ではなく、サード パーティのプロバイダーの要件に基づいて SPF、DKIM、DMARC を構成します。 SPF レコードはプロバイダーの送信 IP を承認する必要があり、DKIM 署名はプロバイダーのインフラストラクチャによって処理されます。
+
+Important
+
+組織が Exchange Online から送信メールを直接送信しない場合は、Microsoft 365 の SPF/DKIM レコードを DNS に **追加しないで** ください。 代わりに、送信メールを処理するサード パーティのサービスに DNS 認証レコードを配置します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/invite-internal-users"} -->
+## 内部ユーザーを B2B コラボレーションに招待する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/invite-internal-users
+- Summary: パートナー、ディストリビューター、サプライヤー、ベンダー、その他のゲストの内部ユーザー アカウントがある場合は、独自の外部資格情報を使用してサインインするように招待することで、B2B コラボレーションMicrosoft Entraに移行できます。 PowerShell または Microsoft Graph 招待 API を使用します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+Microsoft Entra B2B コラボレーションを利用できるようになる前に、組織はディストリビューター、サプライヤー、ベンダー、その他のゲスト ユーザーと、内部資格情報を設定することで共同作業を行うことができました。 このような内部ゲスト ユーザーがいる場合、代わりに B2B コラボレーションを使用するように招待することができます。 これらの B2B ゲスト ユーザーは、自分の ID と資格情報を使用してサインインできるため、パスワードのメンテナンスやアカウントのライフサイクル管理が不要になります。
+
+既存の内部アカウントに招待を送信すると、そのユーザーのオブジェクト ID、ユーザー プリンシパル名 (UPN)、グループ メンバーシップ、アプリの割り当てを保持できます。 ユーザーを手動で削除して再招待したり、リソースを再割り当てしたりする必要はありません。 ユーザーを招待するには、招待 API を使用して、内部ユーザー オブジェクトとゲスト ユーザーのメール アドレスの両方を招待と共に渡します。 ユーザーが招待に同意すると、B2B サービスによって既存の内部ユーザー オブジェクトが B2B ユーザーに変更されます。 今後、ユーザーは B2B 資格情報を使用してクラウド リソース サービスにサインインする必要があります。
+
+### 考慮事項
+
+- **オンプレミス リソースへのアクセス**: ユーザーが B2B コラボレーションに招待された後も、内部資格情報を使用してオンプレミスのリソースにアクセスできます。 内部アカウントのパスワードをリセットまたは変更することで、これを防ぐことができます。 例外は、電子メール ワンタイム パスコード認証です。ユーザーの認証方法がワンタイム パスコードに変更された場合、そのユーザーは内部資格情報を使用できなくなります。
+- **課金**: この機能ではユーザーの UserType は変更されないため、ユーザーの課金モデルが [外部 ID の月間アクティブ ユーザー (MAU) の価格](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing)に自動的に切り替わることはありません。 ユーザーの MAU の価格をアクティブにするには、ユーザーの UserType を `guest` に変更します。 また、MAU 課金をアクティブ化するには、Microsoft Entra テナントを Azure サブスクリプションにリンクする必要があることにも注意してください。
+- **Teams**: ユーザーが外部資格情報を使用して Teams にアクセスすると、最初は Teams のテナント選択ツールにテナントが表示されません。 ユーザーは、テナント コンテキストを含む URL (例: `https://teams.microsoft.com/?tenantId=<TenantId>`) を使用して Teams にアクセスできます。 その後は、Teams テナント ピッカーでテナントを使用できるようになります。
+- **オンプレミスの同期されたユーザー**: オンプレミスとクラウドの間で同期されるユーザー アカウントの場合、B2B コラボレーションの使用を招待された後も、オンプレミスディレクトリは権限のソースのままです。 アカウントの無効化や削除を含む、オンプレミスのアカウントに対して行ったすべての変更は、クラウド アカウントに同期されます。 そのため、ユーザーがオンプレミス アカウントを削除することで、クラウド アカウントを保持したままオンプレミス アカウントにサインインできないようにすることはできません。 その代わりに、オンプレミスのアカウントのパスワードをランダムな GUID またはその他の不明な値に設定することができます。
+
+注
+
+Microsoft Entra Connect Sync には、onPremisesUserPrincipalName 属性をユーザー オブジェクトに書き込む既定の規則があります。 この属性が存在すると、ユーザーが外部資格情報を使用してサインインできなくなる可能性があるため、この属性を使用するユーザー オブジェクトの内部から外部への変換をブロックします。 Microsoft Entra Connect を使用していて、内部ユーザーを B2B コラボレーションに招待できるようにする場合は、onPremisesUserPrincipalName 属性がユーザー オブジェクトに書き込まれないように、既定のルール>
+
+### B2B コラボレーションに内部ユーザーを招待する方法
+
+Microsoft Entra admin center、PowerShell、または招待 API を使用して、B2B 招待を内部ユーザーに送信できます。 注意事項:
+
+- ユーザーを招待する前に、内部ユーザー オブジェクトの `User.Mail` プロパティ (Microsoft Entra admin centerのユーザーの **Email** プロパティ) が、B2B コラボレーションに使用する外部メール アドレスに設定されていることを確認します。 内部ユーザーに既存のメールボックスがある場合、このプロパティを外部メール アドレスに変更することはできません。 [Exchange admin center](https://learn.microsoft.com/ja-jp/exchange/exchange-admin-center)で属性を更新する必要があります。
+- ユーザーを招待すると、招待が電子メールでユーザーに送信されます。 PowerShell または招待 API を使用している場合は、`SendInvitationMessage` を`False` に設定することで、この電子メールを抑制できます。 その後、別の方法でユーザーに通知できます。 [招待 API の詳細を確認](https://learn.microsoft.com/ja-jp/entra/external-id/customize-invitation-api)します。
+- ユーザーが招待を引き換える場合、使用しているアカウントは`User.Mail`プロパティのドメインと一致する必要があります。 そうしないと、Teams などの一部のサービスがユーザーを認証できなくなります。
+
+### Microsoft Entra admin centerを使用して B2B 招待を送信する
+
+1. 少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)として[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **Entra ID**&gt;**Users** に移動します。
+3. 一覧でユーザーを見つけるか、検索ボックスを使用します。 次に、ユーザーを選択します。
+4. [ **概要** ] タブの [ **個人用フィード**] で、[ **外部ユーザーに変換**] を選択します。
+
+    B2B コラボレーション カードに [外部ユーザーに変換] アクションが表示されたMicrosoft Entra admin centerの [ユーザー プロファイルの概要] タブのスクリーンショット <>
+
+    注
+
+    カードに 「この B2B ユーザーの招待を再送信するか、引き換えの状態をリセットする」と表示されている場合、ユーザーは既に B2B コラボレーションに外部資格情報を使用するように招待されています。
+5. 外部メール アドレスを追加し、[ **送信**] を選択します。
+
+    [Image: 招待を送信する前に外部メール アドレスが入力されている [外部ユーザーに変換] ウィンドウのスクリーンショット。]
+
+    注
+
+    このオプションが使用できない場合は、ユーザーの **電子メール** プロパティが、B2B コラボレーションに使用する必要がある外部メール アドレスに設定されていることを確認します。
+6. 確認メッセージが表示され、招待が電子メールでユーザーに送信されます。 その後、ユーザーは外部の資格情報を使用して招待を利用することができます。
+
+### PowerShell を使用して B2B の招待を送信する
+
+[最新のMicrosoft Graph PowerShell モジュール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)が必要です。 次のコマンドを使って、最新のモジュールに更新し、B2B コラボレーションに内部ユーザーを招待します。
+
+```powershell
+Update-Module Microsoft.Graph
+Connect-MgGraph -Scopes "User.Invite.All","User.ReadWrite.All"
+$msGraphUser = Get-MgUser -UserId '00aa00aa-bb11-cc22-dd33-44ee44ee44ee' 
+New-MgInvitation -InvitedUserEmailAddress John@contoso.com -SendInvitationMessage:$true -InviteRedirectUrl "https://myapps.microsoft.com" -InvitedUser $msGraphUser
+```
+
+### 招待 API を使用して B2B の招待を送信する
+
+次のサンプルは、招待 API を呼び出して、内部ユーザーを B2B ユーザーとして招待する方法を示しています。
+
+```json
+POST https://graph.microsoft.com/v1.0/invitations
+Authorization: Bearer eyJ0eX...
+Content-Type: application/json
+{
+    "invitedUserEmailAddress": "<<external email>>",
+    "sendInvitationMessage": true,
+    "invitedUserMessageInfo": {
+        "messageLanguage": "en-US",
+        "ccRecipients": [
+            {
+                "emailAddress": {
+                    "name": null,
+                    "address": "<<optional additional notification email>>"
+                }
+            }
+        ],
+        "customizedMessageBody": "<<custom message>>"
+    },
+    "inviteRedirectUrl": "https://myapps.microsoft.com?tenantId=<tenant-id>",
+    "invitedUser": {
+        "id": "<<ID for the user you want to convert>>"
+    }
+}
+```
+
+API への応答は、新しいゲストユーザーをディレクトリに招待したときと同じ応答になります。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/leave-the-organization"} -->
+## 組織を脱退する - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/leave-the-organization
+- Summary: B2B Collaboration ユーザーとして、アプリへのゲスト ユーザー アクセスが不要になった場合に組織を脱退する方法について説明します。 管理者の場合は、外部ユーザーの脱退を許可する方法をご覧ください。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+Microsoft Entra B2B Collaboration または B2B 直接接続ユーザーは、アプリへのアクセスが不要になったらいつでも組織から退出できます。 組織を離れると、関連付けも終了します。
+
+### 開始する前に
+
+通常、管理者に連絡することなく独自の判断で組織を脱退することができます。 ただし、場合によっては、このオプションを使用できないため、外部組織のアカウントを削除できるテナント管理者に問い合わせる必要があります。
+
+この記事には、組織を離れるユーザーと、外部ユーザーの休暇設定を管理する管理者向けのガイダンスが含まれています。
+
+組織を管理および脱退する方法に関する情報を探しているユーザーの場合は、 [マイ アカウント ポータルの「職場または学校アカウントの組織を管理](https://support.microsoft.com/account-billing/manage-organizations-for-a-work-or-school-account-in-the-my-account-portal-a9b65a70-fec5-4a1a-8e00-09f99ebdea17)する」を参照してください。
+
+### 自分が所属している組織を識別する
+
+1. 所属している組織を表示するには、まず **[マイ アカウント]** ページを開きます。 組織によって作成された職場または学校アカウント、もしくは Xbox、Hotmail、Outlook.com などの個人用アカウントのいずれかがあります。
+
+    - 職場または学校アカウントを使用している場合は、 https://myaccount.microsoft.com にアクセスしてサインインします。
+    - 個人用アカウントまたはメールのワンタイム パスコードを使用する場合は、テナント名またはテナント ID を含むマイ アカウントの URL を使用する必要があります。 次に例を示します。
+
+        `https://myaccount.microsoft.com?tenantId=contoso.onmicrosoft.com`
+
+        または
+
+        `https://myaccount.microsoft.com?tenantId=aaaabbbb-0000-cccc-1111-dddd2222eeee`
+
+        この URL はプライベート ブラウザー セッションで開くことが必要な場合があります。
+2. 左側のナビゲーション ウィンドウから **[組織]** を選択するか、 **[組織]** ブロックから **[組織の管理]** リンクを選択します。
+3. **[組織]** ページが表示され、所属する組織を表示および管理できます。
+
+    [Image: 所属する組織の一覧を示すスクリーンショット。]
+
+    - **ホーム組織**: ホーム組織が一覧の最初に表示されます。 この組織は、ご自身の職場または学校のアカウントを所有しています。 個人のアカウントは組織の管理者によって管理されているため、ホーム組織からの脱退は許可されていません。 **[脱退]** へのリンクがないことがわかります。 ホーム組織の割り当てがない場合は、ご自身に関連付けられている組織の一覧を持つ**組織**という見出しだけが表示されます。
+    - **共同作業を行う他の組織 (Other organizations you collaborate with)**: 職場または学校のアカウントを使用すると、以前にサインインしたことのある他の組織も表示されます。 これらの組織からの脱退は、いつでも決定できます。
+
+### 組織を脱退する方法
+
+ユーザーが外部組織から自分を削除することが、所属する組織によって許可されている場合は、次の手順に従って組織を脱退できます。
+
+1. **[組織]** ページを開きます。 (上記の「自分が所属している組織を識別する」の手順に従います)。
+2. **[共同作業を行う他の組織]** (またはホーム組織がない場合は **[組織]**) の下で、脱退する組織を見つけ、**[脱退]** を選択します。
+
+    [Image: ユーザー インターフェイスに組織を脱退するオプションが示されたスクリーンショット。]
+3. 確認を求められたら、**[脱退]** を選択します。
+4. 組織に対して **[脱退]** を選択しても次のメッセージが表示される場合は、組織の管理者またはプライバシー連絡先に連絡し、組織から自分を削除するように依頼する必要があります。
+
+    [Image: 組織から脱退するためにアクセス許可が必要な場合のメッセージを示すスクリーンショット。]
+
+### 組織から脱退できない理由
+
+**[ホーム組織]** セクションには、組織を**脱退**するリンクがありません。 ホーム組織からアカウントを削除できるのは管理者だけです。
+
+**[共同作業を行う他の組織]** の下に一覧表示されている外部組織では、次の場合など、自分で脱退できない場合があります。
+
+- あなたが脱退したい組織は、自分で脱退することができません。
+- アカウントが無効になっている
+
+こうした場合、**[脱退]** を選択できますが、組織の管理者またはプライバシー連絡先に問い合わせて、ユーザーの削除を依頼する必要があるというメッセージが表示されます。
+
+### 管理者向けの詳細情報
+
+管理者は、**[外部ユーザーの脱退設定]** を使用して、外部ユーザーが組織から自分を削除できるかどうかを制御できます。 外部ユーザーが自分を組織から削除できないようにした場合、外部ユーザーは管理者またはプライバシー連絡先に連絡して削除してもらう必要があります。
+
+重要
+
+**外部ユーザーの脱退設定**は、Microsoft Entra テナントに[プライバシー情報を追加した](https://learn.microsoft.com/ja-jp/entra/fundamentals/properties-area)場合にのみ構成できます。 それ以外の場合、この設定は使用できなくなります。 外部ユーザーがポリシーを確認し、必要に応じてプライバシー連絡先にメールを送信できるように、プライバシー情報を追加することをお勧めします。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)としてサインインします。
+2. **Entra ID**&gt;**外部 ID**&gt;**外部コラボレーション設定**に移動します。
+3. **[外部ユーザーの脱退]** で、外部ユーザーが組織を脱退することを許可するかどうかを選択します。
+
+    - **はい**: ユーザーは、管理者またはプライバシー連絡先からの承認なしに、組織を脱退することが可能です。
+    - **いいえ**: ユーザーは自分で組織を離れることはできません。 管理者またはプライバシー連絡先に連絡して組織からの削除を依頼するようにガイドするメッセージが表示されます。
+
+    [Image: ポータルの外部ユーザーの脱退設定を示すスクリーンショット。]
+
+#### アカウントの削除
+
+B2B コラボレーション ユーザーが組織を脱退すると、そのユーザーのアカウントはディレクトリ内で "論理的に削除" されます。 既定では、ユーザー オブジェクトは Microsoft Entra ID の **[削除済みのユーザー]** 領域に移動しますが、30 日の間は完全には削除されません。 この論理的削除により、ユーザーが、アカウントが完全に削除される前にアカウントの復元を要求した場合に、管理者はそのアカウント (グループおよびアクセス許可を含む) を復元させることができます。
+
+必要であれば、テナント管理者は以下の手順を使用して論理削除期間中にいつでもアカウントを完全に削除できます。 このアクションは取り消すことはできません。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[外部 ID プロバイダー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#external-identity-provider-administrator)としてサインインします。
+2. **Entra ID**&gt;**Users** に移動する
+3. **[削除されたユーザー]** を選択します。
+4. [削除されたユーザー] の横のチェック ボックスを選択して、**[完全に削除]** を選択します。
+
+完全削除は管理者が開始することができます。または、論理的な削除期間の終わりに行われます。 完全削除は、データの削除に追加で最大 30 日かかる場合があります。
+
+B2B 直接接続ユーザーの場合、ユーザーが確認メッセージで **[脱退]** を選ぶとすぐにデータの削除が開始され、完了するまでに最大 30 日かかることがあります。
+
+### お困りですか?
+
+コンテンツで取り上げられない追加のサポートが必要な場合、いくつかの選択肢があります。 Microsoft コミュニティで[ヘルプやサポートの受け方がわかります](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-get-support)。あるいは、Microsoft に直接、サポート リクエストを送信してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/microsoft-account"} -->
+## Microsoft アカウントの使用 - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/microsoft-account
+- Summary: 外部のビジネス パートナーとゲスト ユーザーが Microsoft アカウント (MSA) を使用して、B2B Collaboration を行うためにアプリにサインインできるようにします。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+B2B ゲスト ユーザーは、追加の構成を行わなくても、B2B コラボレーションに自分の個人用 Microsoft アカウントを使用できます。 ゲスト ユーザーは、自分の個人用 Microsoft アカウントを使用して、B2B コラボレーションの招待に応じたり、サインアップ ユーザー フローを実行したりすることができます。
+
+コンシューマー向けの Microsoft 製品およびクラウド サービス (Outlook、OneDrive、Xbox LIVE、Microsoft 365 など) にアクセスするために、ユーザー自身が Microsoft アカウントを設定します。 このアカウントは、Microsoft が運営する Microsoft コンシューマー ID アカウント システムを使用して、作成および保存されます。
+
+### Microsoft アカウントを使用したゲストのサインイン
+
+Microsoft アカウントは、既定で、**[External Identities]**&gt;**[すべての ID プロバイダー]** の一覧で使用できます。 追加の構成を行わなくても、ゲスト ユーザーは招待フローまたはセルフサービス サインアップ ユーザー フローのどちらかを使用して、自分の Microsoft アカウントでサインインできます。
+
+#### 招待フローの Microsoft アカウント
+
+B2B コラボレーションに[ゲスト ユーザーを招待](https://learn.microsoft.com/ja-jp/entra/external-id/add-users-administrator)する場合、その Microsoft アカウントを、サインインに使用する電子メール アドレスとして指定できます。
+
+[Image: Microsoft アカウントを使用した招待のスクリーンショット。]
+
+#### セルフサービス サインアップ ユーザー フローの Microsoft アカウント
+
+Microsoft アカウントは、セルフサービス サインアップ ユーザー フロー用の ID プロバイダー オプションです。 ユーザーは、自分の Microsoft アカウントを使用してアプリケーションにサインアップできます。 最初に、テナントに対して[セルフサービス サインアップを有効にする](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-user-flow)必要があります。 次に、アプリケーションでのユーザー フローを設定し、サインイン オプションの 1 つとして Microsoft アカウントを選択します。
+
+[Image: セルフサービス サインアップ ユーザー フローの Microsoft アカウントのスクリーンショット。]
+
+### アプリケーションのパブリッシャー ドメインを検証する
+
+2020 年 11 月現在、新しいアプリケーション登録は、[アプリケーションの発行元ドメインが検証済み](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-publisher-domain)で、"***かつ***" 会社の ID が Microsoft Partner Network で検証され、アプリケーションに関連付けられている場合を除き、ユーザーの同意プロンプトで未検証として表示されます。 Microsoft Entra 外部 ID ユーザー フローの場合、発行元のドメインは、Microsoft アカウントまたはその他の Microsoft Entra テナントを ID プロバイダーとして使用する場合にのみ表示されます。 これらの新しい要件を満たすには、次の手順に従います。
+
+1. [自分の Microsoft Partner Network (MPN) アカウントを使用して会社 ID を確認します](https://learn.microsoft.com/ja-jp/partner-center/verification-responses)。 このプロセスにより、会社と会社の主要連絡先に関する情報が検証されます。
+2. 発行元の確認プロセスを完了し、次のいずれかのオプションを使用して、MPN アカウントをアプリ登録に関連付けます。
+    - Microsoft アカウント ID プロバイダーのアプリの登録が Microsoft Entra テナント内にある場合は、[アプリ登録ポータルでアプリを検証します](https://learn.microsoft.com/ja-jp/entra/identity-platform/mark-app-as-publisher-verified)。
+    - Microsoft アカウント ID プロバイダーのアプリの登録が Azure AD B2C テナント内にある場合、[Microsoft Graph API を使用して発行元がアプリを検証済みとしてマーク](https://learn.microsoft.com/ja-jp/entra/identity-platform/troubleshoot-publisher-verification#making-microsoft-graph-api-calls)します (たとえば、Graph Explorer を使用)。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/modern-authentication-experience"} -->
+## Microsoft Entra 外部 ID Sign-In エクスペリエンス - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/modern-authentication-experience
+- Summary: モダン コントロール、明るいモードとダーク モード、新しいブランド化とコンテンツのプロパティを使用して、ユーザーにわかりやすいわかりやすいガイド付きサインイン エクスペリエンスを提供します。
+
+**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+ユーザーがブランドを認識し、自信を持って認証エクスペリエンスをナビゲートできるようにします。 Microsoftの Fluent デザイン言語に基づいて構築されたMicrosoft Entra 外部 IDの最新のエクスペリエンスにより、サポートされているジャーニーに明確なガイダンス、使い慣れたコントロール、明るいモードと暗いモードが提供されます。
+
+ブランド要素やコンテンツ機能を搭載した、この洗練された基盤を活用してください。 ブランディング設定を活用して、ロゴを追加したり、サインインのガイダンスをカスタマイズしたり、サポート情報を簡単に見つけられるようにしたりできます。
+
+Important
+
+先進認証エクスペリエンス (Fluent) は、2026 年 12 月 7 日にプレビューで利用できるようになる予定です。 この情報は、リリース前に大幅に変更される可能性があるプレリリース製品に関連しています。 Microsoft は、ここに記載されている情報に関して、明示または黙示を問わず、一切の保証を行いません。
+
+カスタマイズ オプションの概要については、[「認証エクスペリエンスのカスタマイズ」](https://learn.microsoft.com/ja-jp/entra/external-id/customization-overview)を参照してください。
+
+### ユーザー向けの改善点
+
+モダンなエクスペリエンスは、見た目の刷新以上のものです。 思いやりのあるやり取りは、ユーザーが何が要求され、次に何をすべきかを理解するのに役立ちます。 その例は次のとおりです。
+
+- **フローティング ラベル**によって、ユーザーが情報を入力している間もフィールド プロンプトが表示されたままになります。
+- **パスワード コントロールの表示と非表示を** 切り替えると、ユーザーは入力内容を確認し、完了したらもう一度非表示にすることができます。
+- **自動で次に進むコード入力ボックス**では、コードの長さが表示され、個々の数字を確認しやすくなります。
+- **サインイン方法を簡単に切り替えることで**、ユーザーはフロー全体を通じて、利用可能な別のサインイン手段を一貫した方法で選択できます。
+- **より明確な同意の説明は、** ユーザーが同意している内容を理解するのに役立ちます。
+- **平易な言葉のエラーガイダンス** は、問題が発生したときに対処法を見つけるのに役立ちます。
+- **使い慣れたコントロールと一貫性のある視覚的な手掛かり** により、各画面を再学習することなく、次のアクションを認識しやすくなります。
+- **レスポンシブ レイアウト**は、ユーザーがデスクトップとモバイル デバイスを切り替えても、エクスペリエンスの使いやすさを保てます。
+- **事前のガイダンスとサポート オプション** により、重要な情報は常に表示され、さらに詳しい情報は展開するだけで確認できます。
+
+コントロールとレイアウトは、ビルドする必要があるコンポーネントではなく、Microsoft が提供するエクスペリエンスの一部です。 [ブランド化テーマ](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps)を使用して、独自のガイダンスとサポート テキストを追加できます。 ブランド設定では、新しい認証方法の有効化、サインアップ手順の追加、同意要件の変更は行われません。
+
+[Image: 検証コードの数字用の個々のボックスを含むライト モードでの Contoso コード入力エクスペリエンスのスクリーンショット。]
+
+[Image: 確認コードの数字の個々のボックスを含む、ダーク モードでの Contoso のコード入力エクスペリエンスのスクリーンショット。]
+
+### ライト モードとダーク モード
+
+**テーマ モード**を使用して、認証エクスペリエンスを明るいモードまたは濃色モードに設定するか、ユーザーのデバイスの設定に合わせて調整します。
+
+ブランド化テーマは、ヘッダー画像、背景画像、正方形のロゴ、バナー ロゴそれぞれについて、明るいバージョンと暗いバージョンを個別にサポートします。 各バージョンは、対応するモードで使用されます。
+
+[Image: ブランド化された背景、ロゴ、ガイダンスを含むライト モードの Contoso サインイン エクスペリエンスのスクリーンショット。]
+
+[Image: 暗い背景とサインイン ボックスを持つダーク モードでの Contoso のサインイン エクスペリエンスのスクリーンショット。]
+
+| テーマ モード | Behavior |
+| --- | --- |
+| **ライトのみ** | ページはライト モードのままです。 |
+| **ダークのみ** | ページはダーク モードのままです。 |
+| **重宝 (適応型)** (デフォルト) | ページは、ユーザーのデバイス テーマ設定に従います。 |
+
+[Image: 配置テンプレートとテーマ モードを示すレイアウトと外観の設定のスクリーンショット。]
+
+### 新しいブランディングとコンテンツのプロパティ
+
+このプレビューでは、 [ブランド化テーマ](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps) に次のプロパティが追加されます。 ライト モードの画像、ページ タイトル、説明、ユーザー名ヒントなど、既存のブランド化プロパティは引き続き使用できます。
+
+[Image: Contoso サインイン ページのヘッダー、favicon、ロゴ、背景、サインイン テキスト、アカウントの作成リンク、ガイダンス、ヘルプを示す注釈付きスクリーンショット。]
+
+#### ダーク モードのアセット
+
+| プロパティ | Description | イメージの要件 |
+| --- | --- | --- |
+| **ヘッダー画像 (ダーク モード)** | ダーク モードでヘッダーが表示される際に、ページ ヘッダーに表示される画像。 | PNG または JPG、245 x 36 px。 最大ファイル サイズ: 10 KB。 |
+| **背景画像 (ダークモード)** | ダーク モードでサインイン ボックスの背後に表示される画像。 | PNG または JPG、1920 x 1080 px。 最大ファイル サイズ: 300 KB。 |
+| **バナー ロゴ (ダーク モード)** | ダーク モードでサインイン ボックスの上部に表示されるロゴ。 | PNG または JPG、245 x 36 px。 最大ファイル サイズ: 50 KB。 |
+
+ダーク モード イメージは、既存のライト モード イメージとは別に構成され、対応するライト モードと同じ形式、サイズ、およびファイル サイズの要件を持ちます。
+
+#### サインインのガイダンスとサポート
+
+| プロパティ | 説明と使用例 | 書式と推奨される長さ |
+| --- | --- | --- |
+| **メッセージ ボックスの表示 (短)** | 使用するアカウントなど、サインイン ボックスの下に常に表示されるガイダンス。 | Markdown;150 文字以下をお勧めします。 |
+| **メッセージ ボックスの表示 (長)** | アカウント回復の手順など、サインイン ボックスの下にある展開可能なセクションの追加ガイダンス。 | Markdown;1,024 文字以下をお勧めします。 |
+| **サポートテキスト** | ヘルプまたは特定のエラーからアクセスできるトラブルシューティングの詳細 (ヘルプ デスクへのリンクや電話番号など)。 | Markdown;300 文字以下をお勧めします。 |
+
+[Image: サインイン コントロールの下にある短いガイダンスと拡張された長いガイダンスの注釈付きスクリーンショット。]
+
+[Image: 長いガイダンスが折りたたまれている間、サポート テキストと展開されたトラブルシューティングの詳細を含むヘルプ パネルの注釈付きスクリーンショット。]
+
+#### アカウントの作成リンク
+
+**[アカウントの作成**] 設定は、サインイン時に表示されるアカウント作成リンクの表示、表示テキスト、および宛先を制御します。
+
+| Setting | Description |
+| --- | --- |
+| **アカウントの作成リンクを表示する** | リンクを表示するかどうかを指定します。 |
+| **アカウント作成の表示テキスト** | リンクに表示されるテキスト。 |
+| **アカウントの作成リンク** | ユーザーがリンクを選択すると、その URL が開きます。 |
+
+リンクが有効になっている場合は、表示テキストと宛先 URL を設定します。 これらの設定では、アプリケーションのサインアップ ユーザー フロー構成は変更されません。
+
+### プレビューの提供状況と構成
+
+先進認証エクスペリエンスと新しいプロパティは、プレビューが有効になっている外部テナント向けに、**2026 年 12 月 7 日**にプレビューで利用できるようになる予定です。 カスタマイズは、特定のアプリケーションに割り当てられたブランディング テーマで設定します。 新しいプロパティは、テナント全体の会社のブランド化では使用できません。また、ネイティブ認証を使用して構築されたカスタム インターフェイスには適用されません。
+
+Important
+
+プレビューを有効にすると、カスタマイズが特定のアプリケーションにスコープ設定されている場合でも、テナント内のすべての認証フローに先進認証エクスペリエンスが適用されます。 現時点ではフェデレーション フローはサポートされておらず、管理者向けのエンド ユーザー エクスペリエンスについては一部のみサポートされています。 サポートされていないフローが機能しないか、現在のエクスペリエンスを引き続き使用する可能性があります。 プレビューを有効にする前に [、可用性とスコープ](https://learn.microsoft.com/ja-jp/entra/external-id/customization-overview#availability-and-scope) を確認します。
+
+プレビューでは、Microsoft Entra 管理センターで再設計されたブランドテーマエクスペリエンスも導入されています。 テーマの作成と割り当てについては、「 [ブランド化テーマのカスタマイズ](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding-themes-apps)」を参照してください。
+
+言語固有のテキストとアセットは、ロケールごとに構成されます。 管理センターのブランド化テーマの言語設定では、新しいプロパティはサポートされていません。 プレビュー期間中は、[Microsoft Graph テーマローカライズ API](https://learn.microsoft.com/ja-jp/graph/api/resources/organizationalbrandingthemelocalization?view=graph-rest-beta&preserve-view=true) を使用して、ロケールごとにこれらのプロパティを構成します。 一般的な言語の動作については、「 [認証エクスペリエンスの言語をカスタマイズする」を](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-languages-customers)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/one-time-passcode"} -->
+## 電子メール ワンタイム パスコード認証 - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/one-time-passcode
+- Summary: Microsoft Entra 外部 ID で B2B ゲスト ユーザーに対して電子メール ワンタイム パスコード認証を有効にして使用する方法について学習します。 この機能により、サインインのためのシームレスなフォールバック認証方法が提供されます。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+電子メール ワンタイム パスコード機能は、Microsoft Entra ID、Microsoft アカウント (MSA)、またはソーシャル ID プロバイダーなどの他の方法で B2B コラボレーション ユーザーを認証できない場合に、そのユーザーを認証する方法です。 B2B ゲスト ユーザーは、招待を引き換えたり、共有リソースにサインインしたりしようとするときに、一時パスコードを要求できます。このパスコードは、ユーザーのメール アドレスに送信されます。 その後、このパスコードを入力してサインインを続けます。
+
+[Image: 電子メール ワンタイム パスコードの概要を示す図。]
+
+Important
+
+- すべての新しいテナントと、明示的に無効にしていない既存のテナントに対して、電子メール ワンタイム パスコード機能が既定で有効になりました。 この機能により、ゲスト ユーザーに対するシームレスなフォールバック認証方法が提供されます。 この機能を使用しない場合は無効にできます。その場合、ユーザーは代わりに Microsoft アカウントを作成するように求められます。
+
+Note
+
+現在、条件付きアクセスを介して認証強度ポリシーを電子メールワンタイム パスコード アカウントに適用することはできません。 代わりに、条件付きアクセス許可コントロール [MFA を必須にする] を使います。 詳細については、「[外部 ID の認証と条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/external-id/authentication-conditional-access#authentication-strength-policies-for-external-users)」ページの「[外部ユーザーの認証強度ポリシー](https://learn.microsoft.com/ja-jp/entra/external-id/authentication-conditional-access)」セクションを参照してください。
+
+### サインイン エンドポイント
+
+メールのワンタイム パスコードのゲスト ユーザーは、[共通エンドポイント](https://learn.microsoft.com/ja-jp/entra/external-id/redemption-experience#redemption-process-and-sign-in-through-a-common-endpoint) (つまり、テナント コンテキストを含まない一般的なアプリ URL) を使って、マルチテナント アプリまたは Microsoft のファースト パーティ アプリにサインインできるようになりました。 サインイン プロセス中に、ゲスト ユーザーは **[サインイン オプション]** を選択してから、 **[組織にサインイン]** を選択します。 次に、ユーザーは組織の名前を入力し、ワンタイム パスコードを使用してサインインを続行します。
+
+電子メール ワンタイム パスコードのゲスト ユーザーは、テナント情報を含むアプリケーション エンドポイントを使用することもできます。次に例を示します。
+
+- `https://myapps.microsoft.com/?tenantid=<your tenant ID>`
+- `https://myapps.microsoft.com/<your verified domain>.onmicrosoft.com`
+- `https://portal.azure.com/<your tenant ID>`
+
+また、`https://myapps.microsoft.com/signin/X/<application ID>?tenantId=<your tenant ID>` のようにテナント情報を含めることによって、アプリケーションまたはリソースへの直接リンクを電子メール ワンタイム パスコードのゲスト ユーザーに提供することもできます。
+
+Note
+
+メールのワンタイム パスコードのゲスト ユーザーは、**サインイン オプション**を選択せずに、共通エンドポイントから直接 Microsoft Teams にサインインできます。 Microsoft Teams へのサインイン プロセス中に、ゲスト ユーザーはリンクを選択してワンタイム パスコードを送信できます。
+
+### ワンタイム パスコードのゲスト ユーザーに対するユーザー エクスペリエンス
+
+電子メール ワンタイム パスコード機能が有効になっている場合、一定の条件を満たす新しく招待されたユーザーはワンタイム パスコード認証を使用します。 電子メール ワンタイム パスコードが有効になる前に招待に応じたゲスト ユーザーは、引き続き同じ認証方法を使用します。
+
+ワンタイム パスコード認証では、ゲスト ユーザーは、直接リンクをクリックするか、招待メールを使用して、招待を引き換えることができます。 どちらの場合も、ブラウザーのメッセージで、ゲスト ユーザーのメール アドレスにコードが送信されることが示されます。 ゲスト ユーザーは、 **[コードの送信]** を選択します。
+
+[Image: [コードの送信] ボタンを示すスクリーンショット。]
+
+パスコードがユーザーのメール アドレスに送信されます。 ユーザーは、メールからパスコードを取得し、ブラウザー ウィンドウに入力します。
+
+[Image: [コードの入力] ページを示すスクリーンショット。]
+
+ゲスト ユーザーは認証されて、共有リソースを表示したり、サインインを続行したりできるようになります。
+
+Note
+
+ワンタイム パスコードの有効期間は 30 分です。 30 分が経過すると、その特定のワンタイム パスコードは無効になり、ユーザーは新しいパスコードを要求する必要があります。 ユーザー セッションは 24 時間後に期限が切れます。 それを過ぎると、ゲスト ユーザーはリソースにアクセスするときに新しいパスコードを受け取ります。 セッションの有効期限は、特にゲスト ユーザーが退職した場合やアクセスが不要になった場合に、セキュリティを強化します。
+
+### ゲスト ユーザーがワンタイム パスコードを入手するとき
+
+次の場合、ゲスト ユーザーは、招待に応じたとき、または共有されているリソースへのリンクを使用したときに、ワンタイム パスコードを受け取ります。
+
+- Microsoft アカウントを持っていない。
+- Microsoft アカウントを持っていない。
+- 招待元のテナントで、ソーシャル プロバイダー ([Google](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation) など) や他の ID プロバイダーとのフェデレーションを設定していなかった。
+- 他の認証方法もパスワードで認証されるアカウントも持っていない。
+- 電子メール ワンタイム パスコードが有効になっている。
+
+招待するとき、招待されるユーザーにワンタイム パスコード認証が使用されることは示されません。 ただし、ゲスト ユーザーがサインインするとき、他の認証方法を使用できない場合は、ワンタイム パスコード認証がフォールバック メソッドになります。
+
+Note
+
+ワンタイム パスコードを引き換えて、後で MSA、Microsoft Entra アカウント、または別のフェデレーション アカウントを取得した場合でも、認証にはワンタイム パスコードを使用します。 システムは、別のアカウントの種類を取得した後も、ワンタイム パスコードを使用してユーザーを認証し続けます。 ユーザーの認証方法を更新する場合は、ユーザーの[認証状況をリセットする](https://learn.microsoft.com/ja-jp/entra/external-id/reset-redemption-status)ことができます。
+
+#### Example
+
+ゲスト ユーザー nicole@firstupconsultants.com は、Google フェデレーションが設定されていない Fabrikam に招待されます。 Nicole は Microsoft アカウントを持っていません。 認証用のワンタイム パスコードを受け取ります。
+
+### メールのワンタイム パスコードを有効または無効にする
+
+すべての新しいテナントと、明示的に無効にしていない既存のテナントに対して、電子メール ワンタイム パスコード機能が既定で有効になりました。 この機能により、ゲスト ユーザーに対するシームレスなフォールバック認証方法が提供されます。 この機能を使用しない場合は無効にできます。その場合、ユーザーは Microsoft アカウントを作成するように求められます。
+
+Note
+
+- 電子メール ワンタイム パスコードの設定は、Microsoft Graph API で [emailAuthenticationMethodConfiguration](https://learn.microsoft.com/ja-jp/graph/api/resources/emailauthenticationmethodconfiguration) リソースの種類を使用して構成することもできます。
+- テナントで電子メールワンタイム パスコード機能が有効になっていて、無効にすると、ワンタイム パスコードを使用したゲスト ユーザーはサインインできなくなります。 別の認証方法を使用して再度サインインできるように、[認証状態をリセットする](https://learn.microsoft.com/ja-jp/entra/external-id/reset-redemption-status)ことができます。
+
+#### メールのワンタイム パスコードを有効または無効にするには
+
+1. 少なくとも[認証ポリシー管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)にサインインします。
+2. **Entra ID**&gt;**エクスターナルアイデンティティ**&gt;**すべてのIDプロバイダーを閲覧します**。
+3. **[組み込み]** タブの [ワンタイム パスコードをメールで送信する] の横にある **[構成済み]** を選択します。
+4. **[ゲストの電子メール ワンタイム パスコード]** で、次のいずれかを選択します。
+
+    - **はい**: 機能が明示的にオフになっていない限り、トグルは既定では **[はい]** に設定されます。 この機能を有効にするには、**[はい]** が選択されていることを確認します。
+    - **いいえ**: メールのワンタイム パスコード機能を無効にする場合は、**[いいえ]** を選択します。
+
+    [Image: [電子メール ワンタイム パスコード] トグルを示すスクリーンショット。]
+5. **保存** を選択します。
+
+### よく寄せられる質問
+
+**電子メールでワンタイムパスコードを有効にした場合、既存のゲストユーザーはどうなりますか?**
+
+既存のゲストユーザーは、すでに引き換え時期を過ぎているため、メールのワンタイム パスコードを有効にしても影響を受けません。 電子メール ワンタイム パスコードの有効化は、新しいゲスト ユーザーがテナントを利用する際の将来の引き換え行為にのみ影響します。
+
+**電子メール ワンタイム パスコードが無効になっているときのユーザー エクスペリエンスはどのようなものですか?**
+
+電子メール ワンタイム パスコード機能を無効にした場合、ユーザーは Microsoft アカウントの作成を求められます。
+
+電子メール ワンタイム パスコードが無効であると、ユーザーがダイレクト アプリケーション リンクを利用していて、事前にディレクトリに追加されていないときに、ユーザーにサインインエラーが表示される可能性があります。
+
+さまざまな利用開始プロセスの詳細については、[「B2B コラボレーションの招待の利用」](https://learn.microsoft.com/ja-jp/entra/external-id/redemption-experience)に関するページを参照してください。
+
+**「アカウントがありませんか？」 作成してください！ セルフサービスのサインアップオプションがなくなるのですか?**
+
+No. [外部 ID のコンテキストでのセルフサービス サインアップ](https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-overview)は、メール検証済みユーザーのセルフサービス サインアップと混同しやすいですが、これらは 2 つの異なる機能です。 非推奨となったアンマネージド (「バイラル」) 機能は、[メール検証済みユーザーのセルフサービス サインアップ](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-self-service-signup)であり、このため、ゲストはアンマネージド Microsoft Entra アカウントを作成します。 ただし、外部 ID のセルフサービス サインアップは引き続き利用可能であり、ゲストは[さまざまな ID プロバイダー](https://learn.microsoft.com/ja-jp/entra/external-id/identity-providers)を使用して組織にサインアップすることになります。
+
+**Microsoft では、既存の Microsoft アカウント (MSA) をどのようにすることを勧めていますか?**
+
+ID プロバイダーの設定で Microsoft アカウントを無効にできるようになったら (現時点では利用できません)、Microsoft アカウントを無効にして電子メール ワンタイム パスコードを有効にすることを強くお勧めします。 次に、Microsoft アカウントを使用している既存のゲストの[利用状態をリセット](https://learn.microsoft.com/ja-jp/entra/external-id/reset-redemption-status)します。これにより、ゲストはメールのワンタイム パスコード認証の使用に再度切り替え、今後はメールのワンタイム パスコードを使用してサインインできるようになります。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/redemption-experience"} -->
+## Microsoft Entra B2B コラボレーション招待の引き換え - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/redemption-experience
+- Summary: ゲスト サインイン、同意プロセス、プライバシー条件など、Microsoft Entra B2B の招待の利用のしくみについて説明します。 組織のリソースへの安全なアクセスを確保します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+この記事では、ゲスト ユーザーがリソースにアクセスし、必要な同意手順を完了する方法など、ゲスト ユーザー向けの Microsoft Entra B2B 招待の利用プロセスについて説明します。 招待メールを送信する場合も、直接リンクを指定する場合でも、ゲストは安全なサインインと同意プロセスを通じて案内され、組織のプライバシー条件と [使用条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use)に確実に準拠します。
+
+ゲスト ユーザーをディレクトリに追加すると、ゲスト ユーザー アカウントの同意状態 (PowerShell で表示可能) が最初に **PendingAcceptance** に設定されます。 ゲストが招待を受け入れ、プライバシー ポリシーと利用規約に同意するまで、この設定は維持されます。 その後、同意の状態が**承認済み**に変わり、同意ページはゲストに表示されなくなります。
+
+注
+
+Onmicrosoft の既定のドメインから送信される B2B 招待メールには、Exchange Online の送信制限が適用されます。 詳細については、「 [電子メールを送信するための Onmicrosoft ドメインの使用の制限](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#sending-limits) 」を参照してください。 より高い制限が必要な場合は、カスタム ドメインへの更新を検討してください。 詳細については、「 [カスタム ドメイン名をテナントに追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)。
+
+### 共通のエンドポイントを使用した引き換えプロセスとサインイン
+
+ゲスト ユーザーは、`https://myapps.microsoft.com` のような共通のエンドポイント (URL) を介して、マルチテナント アプリまたは Microsoft のファーストパーティ アプリにサインインできるようになりました。 これまで、ゲスト ユーザーは認証のために共通 URL によって、リソース テナントではなくホーム テナントにリダイレクトされていたため、テナント固有のリンク (例: `https://myapps.microsoft.com/?tenantid=<tenant id>`) が必要でした。 現在、ゲスト ユーザーはアプリケーションの共通 URL にアクセスして、 **[サインイン オプション]** を選択し、 **[Sign in to an organization](https://learn.microsoft.com/ja-jp/entra/external-id/組織にサインイン)** を選択できます。 次に、ユーザーは組織のドメイン名を入力します。
+
+[Image: Microsoft Entra B2B 招待の引き換えフロー図のスクリーンショット。]
+
+その後、ユーザーはテナント固有のエンドポイントにリダイレクトされます。ここで、ユーザーは自分のメール アドレスでサインインするか、構成した ID プロバイダーを選択できます。
+
+### 直接リンクによる引き換えプロセス
+
+招待メールまたはアプリケーションの共通 URL の代わりに、ゲストにアプリまたはポータルへの直接リンクを付与します。 まず、 [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-quickstart-add-guest-users-portal) または [PowerShell](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-quickstart-invite-powershell) を使用して、ゲスト ユーザーをディレクトリに追加します。 次に、 [カスタマイズ可能な方法](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/end-user-experiences)のいずれかを使用して、直接サインオン リンクを含むアプリケーションをユーザーに展開します。 ゲストが招待メールの代わりに直接リンクを使用する場合、リンクは引き続き初回の同意エクスペリエンスを案内します。
+
+注
+
+直接リンクはテナント固有です。 つまり、共有アプリが配置されている、テナントでゲストを認証できるように、テナント ID または確認済みドメインが含まれています。 テナント コンテキストを含む直接リンクの例をいくつか以下に示します。
+
+- アプリ アクセス パネル: `https://myapps.microsoft.com/?tenantid=<tenant id>`
+- 確認済みドメインのアプリ アクセス パネル: `https://myapps.microsoft.com/<;verified domain>`
+- Microsoft Entra 管理センター: `https://entra.microsoft.com/<tenant id>`
+- 個々のアプリ: [直接サインオン リンク](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/end-user-experiences#direct-sign-on-links)の使用方法を参照してください
+
+直接リンクと招待メールの使用に関して注意すべき点を以下に示します。
+
+- **電子メール エイリアス:** 招待されたメール アドレスのエイリアスを使用するゲストには、招待メールが必要です。 (エイリアスとは、メール アカウントに関連付けられた別のメール アドレスのことです。)このユーザーは、招待メール内の引き換え URL を選択する必要があります。
+- **競合する連絡先オブジェクト:** 引き換えプロセスでは、ゲスト ユーザー オブジェクトがディレクトリ内の連絡先オブジェクトと競合する場合のサインインの問題を防ぐことができます。 既存の連絡先と一致するメールを持つゲストを追加または招待すると、ゲスト ユーザー オブジェクトの proxyAddresses プロパティは空になります。 以前は、外部 ID は proxyAddresses プロパティのみを検索していたため、一致するものが見つからない場合、直接リンクの引き換えは失敗しました。 現在、外部 ID は proxyAddresses と invited email プロパティの両方を検索するようになっています。
+
+### 招待メールによる引き換えプロセス
+
+[Microsoft Entra 管理センターを使用](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-quickstart-add-guest-users-portal)してディレクトリにゲスト ユーザーを追加すると、招待メールがゲストに送信されます。 [PowerShell を使用して](https://learn.microsoft.com/ja-jp/entra/external-id/b2b-quickstart-invite-powershell)ゲスト ユーザーをディレクトリに追加するときに、招待メールを送信することもできます。 メールのリンクを引き換えたときのゲストのエクスペリエンスの説明を次に示します。
+
+1. ゲストは、の代理として Microsoft Invitations からの`<primary domain> <invites@<primary domain>.onmicrosoft.com>`を受け取ります。
+2. ゲストは、電子メールで **[招待の承諾]** を選択します。
+3. ゲストは、独自の資格情報を使用してディレクトリにサインインします。 ゲストがディレクトリにフェデレーションできるアカウントを持っていなくても、 [電子メール ワンタイム パスコード (OTP)](https://learn.microsoft.com/ja-jp/entra/external-id/one-time-passcode) 機能が有効になっていない場合、ゲストは個人用 [Microsoft アカウント (MSA](https://support.microsoft.com/help/4026324/microsoft-account-how-to-create)) の作成を求められます。 詳細については、「招待の引き換えフロー」を参照してください。
+4. ゲストは、「ゲストの同意エクスペリエンス」セクションで説明されている 同意エクスペリエンス に従って案内されます。
+
+### 招待の引き換えプロセス
+
+ユーザーが**招待メール**で [\[招待を受け入れる](https://learn.microsoft.com/ja-jp/entra/external-id/invitation-email-elements)] リンクを選択すると、Microsoft Entra ID は既定の引き換え順序に基づいて招待を自動的に引き換えます。
+
+[Image: 引き換えフローを図解したスクリーンショット。]
+
+1. Microsoft Entra ID は、ユーザーベースの検出を実行して、ユーザーがマネージド Microsoft Entra テナントに既に存在するかどうかを判断します。 (アンマネージド Microsoft Entra アカウントは、引き換えフローには使用できません)。ユーザーのユーザー プリンシパル名 ([UPN](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/plan-connect-userprincipalname#what-is-userprincipalname)) が既存の Microsoft Entra アカウントと個人用 MSA の両方と一致する場合、ユーザーは、使用するアカウントを選択するように求められます。
+2. 管理者が [SAML/WS-Fed IdP フェデレーション](https://learn.microsoft.com/ja-jp/entra/external-id/direct-federation)を有効にした場合、Microsoft Entra ID は、ユーザーのドメイン サフィックスが構成済みの SAML/WS-Fed ID プロバイダーのドメインと一致するかどうかを確認し、構成済みの ID プロバイダーにユーザーをリダイレクトします。
+
+    注
+
+    2 つの Microsoft Entra テナント間の直接 SAML/WS-Fed フェデレーションは、サポートまたは推奨される構成ではありません。 2 つの Entra テナント間で SAML 信頼が技術的に構成されている場合でも、Microsoft Entra は SAML ではなくネイティブの Entra-to-Entra [B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/direct-federation-overview) モデルを引き続き使用します。
+3. 管理者が [Google フェデレーション](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation)を有効にした場合、Microsoft Entra ID は、ユーザーのドメイン サフィックスが gmail.com または googlemail.com されているかどうかを確認し、ユーザーを Google にリダイレクトします。
+4. 引き換えプロセスでは、ユーザーに個人用の [MSA](https://learn.microsoft.com/ja-jp/entra/external-id/microsoft-account) が既に与えられているかどうかが確認されます。 ユーザーが既に既存の MSA を持っている場合は、既存の MSA でサインインします。
+5. ユーザーの**ホーム ディレクトリ**が確認されると、ユーザーはサインインするため、それに対応する ID プロバイダーの元に送られます。
+6. ホーム ディレクトリが見つからず、ゲストの電子メール ワンタイム パスコード機能が "有効になっている" 場合、招待メール経由でユーザーに*パスコードが送信されます*。 ユーザーはこのパスコードを取得し、Microsoft Entra サインイン ページで入力します。
+7. ホーム ディレクトリが見つからず、ゲストの電子メール ワンタイム パスコードが "無効になっている" 場合、ユーザーは招待メールでコンシューマー MSA を作成するように求められます。 Microsoft Entra ID では、Microsoft Entra ID で検証されていないドメイン内の仕事用メールを含む MSA の作成がサポートされています。
+8. 正しい ID プロバイダーに対して認証を行った後、同意エクスペリエンスを完了するため、ユーザーは Azure AD にリダイレクトされます。
+
+### 構成可能な引き換え
+
+[構成可能な引き換え](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview)では、招待状を引き換えるときにゲストに提示される ID プロバイダーの順序をカスタマイズできます。 ゲストが **[招待を承諾]** リンクを選ぶと、Microsoft Entra ID は、既定の順序に基づいて招待を自動的に引き換えます。 [テナント間アクセス設定](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)で ID プロバイダーの引き換え順序を変更して、この順序をオーバーライドします。
+
+### ゲストの同意エクスペリエンス
+
+ゲストがパートナー組織のリソースに初めてサインインすると、次の同意エクスペリエンスが表示されます。 ゲストはサインイン後にのみこれらの同意ページを表示し、ユーザーが既に同意した場合は表示されません。
+
+1. ゲストは、招待元の組織の**プライバシーに**関する声明を説明する [\[アクセス許可の確認](https://learn.microsoft.com/ja-jp/entra/fundamentals/properties-area)] ページを確認します。 続行するには、ユーザーは招待元の組織のプライバシー ポリシーに従って情報の使用を **承諾** する必要があります。
+
+    この同意プロンプトに同意すると、アカウントの特定の要素が共有されていることを確認できます。 これらの要素には、名前、写真、電子メール アドレス、および他の組織がアカウントの管理を改善し、組織間のエクスペリエンスを向上させるために使用するディレクトリ識別子が含まれます。
+
+    [Image: [アクセス許可の確認] ページのスクリーンショット。]
+
+    注
+
+    テナント管理者が組織のプライバシーに関する声明にリンクする方法については、「[方法: Microsoft Entra ID で組織のプライバシー情報を追加する](https://learn.microsoft.com/ja-jp/entra/fundamentals/properties-area)」を参照してください。
+2. 使用条件が構成されている場合、ゲストは利用規約を開いて確認し、[ **同意**する] を選択します。
+
+    [Image: 新しい利用規約を示すスクリーンショット。]
+
+    [\[外部 ID\]](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use)&gt; で**使用条件**を構成できます。
+3. 特に指定されていない限り、ゲストはアプリ アクセス パネルにリダイレクトされます。そこには、ゲストがアクセスできるアプリケーションがリスト表示されています。
+
+    [Image: アプリ アクセス パネルを示すスクリーンショット。]
+
+ディレクトリでは、ゲストの **[招待が受け入れられました]** の値が **[はい]** に変わります。 MSA が作成された場合、ゲストの **[ソース]** には **Microsoft アカウント**が示されます。 ゲスト ユーザー アカウントのプロパティの詳細については、[Microsoft Entra B2B コラボレーション ユーザーのプロパティ](https://learn.microsoft.com/ja-jp/entra/external-id/user-properties)を参照してください。 アプリケーションへのアクセス中に管理者の同意を要求するエラーが表示される場合は、[アプリに管理者の同意を付与する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-admin-consent)に関するページを参照してください。
+
+#### 自動引き換えプロセスの設定
+
+B2B コラボレーションのために別のテナントに招待を追加するときに、ユーザーが同意プロンプトを受け入れる必要がないように、招待を自動的に引き換える必要がある場合があります。 この設定を構成すると、B2B コラボレーション ユーザーは、アクションを必要としない通知メールを受信します。 ユーザーは通知メールを直接受信するため、メールを受信する前に最初にテナントにアクセスする必要はありません。
+
+自動的に招待を利用する方法の詳細については、[テナント間アクセスの概要](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-overview#automatic-redemption-setting)に関する記事と「[B2B コラボレーションのためにテナント間アクセス設定を構成する](https://learn.microsoft.com/ja-jp/entra/external-id/cross-tenant-access-settings-b2b-collaboration)」を参照してください。
+
+### 追加情報
+
+- **2021 年 7 月 12 日以降**、Microsoft Entra B2B のお客様がカスタムアプリケーションまたは基幹業務アプリケーションのセルフサービス サインアップで使用する新しい Google 統合を設定した場合、認証がシステム Web ビューに移動されるまで、Google ID による認証は機能しません。 詳細については、 [Google Web ビューのサインインの廃止に](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)関するページを参照してください。
+- **2021 年の 9 月 30 日より**、Google は[埋め込みの Web ビューのサインイン サポートを廃止](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html)します。 アプリで埋め込み Web ビューを使用してユーザーを認証していて、Google フェデレーションを [Azure AD B2C](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/identity-provider-google)、Microsoft Entra B2B [(外部ユーザーの招待用)](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation)、または[セルフサービス サインアップ](https://learn.microsoft.com/ja-jp/entra/external-id/identity-providers)で使用している場合、Google Gmail ユーザーが認証されなくなります。 詳細については、 [Google Web ビューのサインインの廃止に](https://learn.microsoft.com/ja-jp/entra/external-id/google-federation#deprecation-of-web-view-sign-in-support)関するページを参照してください。
+- すべての新しいテナントと、明示的に無効にしていない既存のテナントに対して、 [電子メール ワンタイム パスコード機能](https://learn.microsoft.com/ja-jp/entra/external-id/one-time-passcode) が既定で有効になりました。 この機能をオフにすると、フォールバック認証方法は、Microsoft アカウントの作成を招待者に求める方法です。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/reference-cross-tenant-custom-roles"} -->
+## テナント間アクセス設定を管理するためのカスタム ロール - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/reference-cross-tenant-custom-roles
+- Summary: 組織がカスタム ロールを定義してテナント間のアクセス設定を管理し、組み込みの管理ロールに依存せずに正確な制御を可能にする方法について説明します。
+
+組織では、テナント間アクセス設定を管理するための[カスタム ロールを定義](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-create)できます。 これらのロールを使用すると、組み込みの管理ロールに依存することなく、正確に制御できるようになります。 この記事では、テナント間のアクセス設定を管理するための推奨カスタム ロールを作成する方法について説明します。
+
+### テナント間アクセス管理者
+
+このロールでは、既定の設定や組織ベースの設定など、テナント間アクセス設定のすべての設定を管理できます。 このロールは、テナント間アクセス設定のすべての設定を管理する必要があるユーザーに割り当てる必要があります。
+
+このロールには、次のアクションをお勧めします。
+
+| アクション |
+| --- |
+| microsoft.directory/tenantRelationships/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/allowedCloudEndpoints/update |
+| microsoft.directory/crossTenantAccessPolicy/basic/update |
+| microsoft.directory/crossTenantAccessPolicy/default/b2bCollaboration/update |
+| microsoft.directory/crossTenantAccessPolicy/default/b2bDirectConnect/update |
+| microsoft.directory/crossTenantAccessPolicy/default/crossCloudMeetings/update |
+| microsoft.directory/crossTenantAccessPolicy/default/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/default/tenantRestrictions/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bCollaboration/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bDirectConnect/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/create |
+| microsoft.directory/crossTenantAccessPolicy/partners/crossCloudMeetings/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/delete |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/basic/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/create |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/tenantRestrictions/update |
+
+### テナント間アクセス閲覧者
+
+このロールでは、既定の設定や組織ベースの設定など、テナント間アクセス設定のすべての設定を読み取ることができます。 このロールは、テナント間アクセス設定で設定を確認する必要はあるが、管理する必要はないユーザーに割り当てる必要があります。
+
+このロールには、次のアクションをお勧めします。
+
+| アクション |
+| --- |
+| microsoft.directory/tenantRelationships/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/default/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/standard/read |
+
+### テナント間アクセス パートナー管理者
+
+このロールでは、パートナーに関連するすべての設定を管理し、既定の設定を読み取ることができます。 このロールは、組織ベースの設定を管理する必要はあるが、既定の設定を変更できないようにする必要があるユーザーに割り当てる必要があります。
+
+このロールには、次のアクションをお勧めします。
+
+| アクション |
+| --- |
+| microsoft.directory/tenantRelationships/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/basic/update |
+| microsoft.directory/crossTenantAccessPolicy/default/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bCollaboration/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/b2bDirectConnect/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/create |
+| microsoft.directory/crossTenantAccessPolicy/partners/crossCloudMeetings/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/delete |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/basic/update |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/create |
+| microsoft.directory/crossTenantAccessPolicy/partners/identitySynchronization/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/standard/read |
+| microsoft.directory/crossTenantAccessPolicy/partners/tenantRestrictions/update |
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/reset-redemption-status"} -->
+## ゲストの引き換え状態をリセットする - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/reset-redemption-status
+- Summary: Microsoft Entra External IDでゲスト ユーザーの引き換え状態をリセットする方法について説明します。 このガイドでは、管理センター、PowerShell、および Microsoft Graph APIの使用について説明します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+この記事では、B2B コラボレーションへの招待を引き換えた後に [、ゲスト ユーザーの](https://learn.microsoft.com/ja-jp/entra/external-id/user-properties) サインイン情報を更新する方法について説明します。 次のような場合に、サインイン情報の更新が必要になることがあります。
+
+- ユーザーが別のメールおよび ID プロバイダーを使用してサインインすることを望んでいる
+- ホーム テナント内のユーザーのアカウントが削除され、再作成された
+- ユーザーは別の会社に転職したが、リソースへのアクセス権は引き続き同じものが必要である
+- ユーザーの責任が別のユーザーに移った
+
+以前は、これらのシナリオを管理するために、ディレクトリからゲスト ユーザーのアカウントを手動で削除し、ユーザーを再招待する必要がありました。 これで、Microsoft Entra admin center、PowerShell、またはMicrosoft Graph招待 API を使用して、ユーザーの引き換え状態をリセットし、ユーザーのオブジェクト ID、グループ メンバーシップ、アプリの割り当てを維持しながらユーザーを再招待できるようになりました。 ユーザーが新しい招待を利用しても、ユーザー プリンシパル名 (UPN) は変更されませんが、ユーザーのサインイン名は新しいメールに変更されます。 その後、ユーザーオブジェクトの `otherMails` プロパティに追加した新しい電子メールまたは電子メールを使用してサインインできます。
+
+### 必要な Microsoft Entra のロール
+
+ユーザーの引き換え状態をリセットするには、ディレクトリ スコープで次のいずれかのロールが割り当てられている必要があります。
+
+- [ヘルプデスク管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#helpdesk-administrator) (最小特権)
+- [ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)
+
+### Microsoft Entra admin centerを使用して引き換えの状態をリセットする
+
+1. 少なくとも [Microsoft Entra admin center](https://entra.microsoft.com)[User Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator) としてサインインします。
+2. **Entra ID**&gt;**Users** に移動します。
+3. 一覧でユーザーの名前を選択して、ユーザー プロファイルを開きます。
+4. (省略可能) ユーザーが別のメールを使用してサインインすることを望んでいる場合:
+
+    1. **[プロパティの編集]** アイコンを選択します。
+    2. [ **すべて** ] タブまたは [ **連絡先情報** ] タブで、[ **メール** ] までスクロールし、新しいメールを入力します。
+    3. [ **その他のメール] の**横にある [ **他のメールの追加または編集**] を選択します。 [ **追加] を**選択し、新しいメールを入力して、[ **保存]** を選択します。
+    4. ページの下部にある **[保存]** ボタンを選択して、すべての変更を保存します。
+5. [**概要**] タブの [**マイ フィード**] で、[**B2B コラボレーション**] タイルの [**引き換え状態のリセット**] リンクを選択します。
+
+    [Image: Microsoft Entra admin centerのゲスト ユーザー プロファイルのスクリーンショット。[概要] タブの [B2B コラボレーション] タイルで [引き換え状態のリセット] リンクが強調表示されています]
+6. **[引き換え状態のリセット]** で、**[リセット]** を選択します。
+
+    [Image: ゲスト ユーザー オブジェクトを保持したまま招待を再送信するリセット アクションを示す [引き換え状態のリセット] ウィンドウのスクリーンショット。]
+
+### PowerShell または Microsoft Graph API を使用して引き換えの状態をリセットする
+
+#### サインインに使用するメール アドレスをリセットする
+
+ユーザーが別のメールを使用してサインインすることを望んでいる場合:
+
+1. 新しいメール アドレスが、user オブジェクトの `mail` プロパティまたは `otherMails` プロパティに追加されていることを確認します。
+2. `InvitedUserEmailAddress` プロパティのメール アドレスを新しいメール アドレスに置き換えます。
+3. 次のいずれかの方法を使用して、ユーザーの引き換え状態をリセットします。
+
+Note
+
+- ユーザーのメール アドレスを新しいアドレスにリセットする場合は、`mail` プロパティを設定することをお勧めします。 このようにすると、ユーザーは招待の引き換えリンクを使用するだけでなく、ディレクトリにサインインして招待を引き換えることができます。
+- アプリのみ呼び出しの場合、ターゲット ユーザー アカウントにロールが割り当てられていると、引き換えの状態はリセットすることができません。
+
+#### PowerShell を使用して引き換え状態をリセットする
+
+```powershell
+Install-Module Microsoft.Graph -Scope CurrentUser
+Connect-MgGraph -Scopes "User.Invite.All","User.ReadWrite.All"
+
+$user = Get-MgUser -Filter "startsWith(mail, 'john.doe@fabrikam.net')"
+New-MgInvitation `
+    -InvitedUserEmailAddress $user.Mail `
+    -InviteRedirectUrl "https://myapps.microsoft.com" `
+    -ResetRedemption `
+    -SendInvitationMessage `
+    -InvitedUser $user
+```
+
+#### Microsoft Graph API を使用して引き換えの状態をリセットする
+
+[Microsoft Graph招待 API](https://learn.microsoft.com/ja-jp/graph/api/resources/invitation) を使用するには、`resetRedemption` プロパティを `true` に設定し、`invitedUserEmailAddress` プロパティに新しい電子メール アドレスを指定します。
+
+```json
+POST https://graph.microsoft.com/v1.0/invitations  
+Authorization: Bearer eyJ0eX...  
+Content-Type: application/json  
+{  
+   "invitedUserEmailAddress": "<<external email>>",  
+   "sendInvitationMessage": true,  
+   "invitedUserMessageInfo": {  
+      "messageLanguage": "en-US",  
+      "ccRecipients": [  
+         {  
+            "emailAddress": {  
+               "name": null,  
+               "address": "<<optional additional notification email>>"  
+            }  
+         } 
+      ],  
+      "customizedMessageBody": "<<custom message>>"  
+},  
+"inviteRedirectUrl": "https://myapps.microsoft.com?tenantId=<tenant-id>",  
+"invitedUser": {  
+   "id": "<<ID for the user you want to reset>>"  
+}, 
+"resetRedemption": true 
+}
+```
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/external-id/self-service-portal"} -->
+## B2B コラボレーションのためのセルフサービス サインアップ ポータル - Microsoft Entra External ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-portal
+- Summary: 組織のニーズに合わせて、Microsoft Entra B2B ユーザー向けのオンボード ワークフローをカスタマイズする方法について説明します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+お客様は、[Azure portal](https://portal.azure.com) とエンド ユーザー向けの[アプリケーション アクセス パネル](https://myapps.microsoft.com)を通して公開される組み込み機能を使用して、さまざまな操作を実行できます。 ただし、ユーザーの組織のニーズに合わせて、B2B ユーザー向けのオンボード ワークフローをカスタマイズすることが必要な場合があります。
+
+### B2B ゲスト ユーザーのサインアップのための Microsoft Entra のエンタイトルメント管理
+
+招待する側の組織は、だれが社外のコラボレーターであり、だれ企業のリソースへのアクセスを必要としているのが事前にわからないことがあります。 招待側の組織には、組織で制御するポリシーに従ってパートナー企業のユーザーがサインアップできるようにする方法が必要です。 [Microsoft Entra のエンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)を使用して、[外部ユーザーのアクセスを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#how-access-works-for-external-users)ポリシーを構成できます。 その後、他の組織のユーザーはアクセスを要求でき、承認時にゲスト アカウントを使用してプロビジョニングし、グループ、アプリ、SharePoint Online サイトに割り当てることができます。
+
+### Microsoft Entra B2B 招待 API
+
+組織は、[Microsoft Graph 招待マネージャー API](https://learn.microsoft.com/ja-jp/graph/api/resources/invitation) を使用して、B2B ゲスト ユーザー向けの独自のオンボード エクスペリエンスを構築できます。 セルフサービス B2B ゲスト ユーザーのサインアップを提供する場合は、[Microsoft Entra のエンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)を使用することをお勧めします。 ただし、独自のエクスペリエンスを構築する場合は、 [招待 API](https://learn.microsoft.com/ja-jp/graph/api/invitation-post?tabs=http) を使用して、たとえば、カスタマイズした招待メールを B2B ユーザーに直接自動的に送信できます。 また、アプリは、作成応答で返された inviteRedeemUrl を使用して、(選択した通信メカニズムを介して) 招待するユーザーに対して独自の招待状を作成できます。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +901,6 @@ Pages in this file: 60
 ## セルフサービスのサインアップ フローに API コネクタを追加する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-api-connector
-- Service: entra-external-id / external
-- Article date: 2025-04-15
 - Summary: ユーザー フローで使用するように Web API を構成します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -329,8 +1219,6 @@ HTTP 状態コードは、応答の本文で、"status" 値であることに加
 ## セルフサービス サインアップ フローにカスタム承認を追加する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-add-approvals
-- Service: entra-external-id / external
-- Article date: 2025-05-20
 - Summary: 外部 ID セルフサービス サインアップにカスタム承認ワークフローの API コネクタを追加する
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -700,8 +1588,6 @@ Content-type: application/json
 ## セルフサービス サインアップ - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-overview
-- Service: entra-external-id / external
-- Article date: 2024-10-21
 - Summary: Microsoft Entra External ID のセルフサービス サインアップを有効にする方法について説明します。 外部ユーザーが自分でアプリケーションにサインアップし、サインアップ エクスペリエンスをカスタマイズし、ユーザー フローを管理できるようにします。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -753,8 +1639,6 @@ Woodgrove は、氏名、勤務先名、ビジネス登録コード、電話番�
 ## Microsoft Entra External ID セルフサービス サインアップのユーザー フローで API コネクタとして使用される API をセキュリティで保護する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-secure-api-connector
-- Service: entra-external-id / external
-- Article date: 2025-04-15
 - Summary: セルフサービス サインアップのユーザー フローで API コネクタとして使用されるカスタム RESTful API をセキュリティで保護します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -885,8 +1769,6 @@ API エンドポイントを保護するために、API では、送信された
 ## B2B ゲスト サインインを追加する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/self-service-sign-up-user-flow
-- Service: entra-external-id / external
-- Article date: 2026-03-27
 - Summary: 作成するアプリのサインアップとサインインのユーザー フローを作成します。 外部 ID を持つユーザーは、サインアップ、ユーザー属性の送信、B2B Collaboration ゲスト アカウントの作成を行うことができます。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -985,8 +1867,6 @@ Microsoft Entra ID は、セルフサービス サインアップ用の既定の
 ## テナント構成 - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations
-- Service: entra-external-id / external
-- Article date: 2025-05-20
 - Summary: 従業員と外部テナントの違いなど、Microsoft Entra External ID のテナント構成について説明します。
 
 *テナント*は、Microsoft Entra ID 専用および信頼されたインスタンスです。 これには、登録済みのアプリやユーザーのディレクトリなど、組織のリソースが含まれています。 テナントを構成する方法は、組織がテナントを使用する方法と、管理するリソースに応じて 2 とおりあります。
@@ -1038,8 +1918,6 @@ Von Bedeutung
 ## テナント制限の計画 v1 テナント制限への移行 v2 - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-migration
-- Service: entra-external-id / external
-- Article date: 2024-02-12
 - Summary: ユーザー、グループ、アプリケーションのテナント レベルの制限と制御、およびクラウドベースのポータルでのポリシー管理について説明します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -1152,8 +2030,6 @@ Von Bedeutung
 ## テナント制限の構成 - Microsoft Entra ID - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/tenant-restrictions-v2
-- Service: entra-external-id / external
-- Article date: 2026-11-23
 - Summary: テナントの制限を使用して、ユーザーがネットワークと管理するデバイスで使用できる外部アカウントの種類を制御します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -1865,8 +2741,6 @@ Microsoft Graph を使用してポリシー情報を取得します。
 ## B2B の問題のトラブルシューティング - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/troubleshoot
-- Service: entra-external-id / external
-- Article date: 2025-02-19
 - Summary: Microsoft Entra B2B コラボレーションに関する一般的な問題のトラブルシューティング方法について説明します。 ゲスト サインイン エラー、直接接続アクセスの問題、ポリシー更新エラー、暗号化された電子メール アクセスの問題を解決します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2066,7 +2940,7 @@ Id                                   DeletedDateTime
 
 ### Authenticator でパスキーを追加しようとすると、ユーザーがループに入る
 
-ユーザーが Microsoft Authenticator にパスキーを追加しようとすると、 **すべてのリソース (旧称 "すべてのクラウド アプリ") ** にアクセスするときに、パスキーを展開し、フィッシングに強い認証を必要とする条件付きアクセス ポリシーを持つ組織は、ループの問題に陥る可能性があります。 詳細と考えられる回避策については、「 [認証強度条件付きアクセス ポリシー ループの作業](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey#workarounds-for-an-authentication-strength-conditional-access-policy-loop)を参照してください。
+ユーザーが Microsoft Authenticator にパスキーを追加しようとすると、 **すべてのリソース (旧称 "すべてのクラウド アプリ")**  にアクセスするときに、パスキーを展開し、フィッシングに強い認証を必要とする条件付きアクセス ポリシーを持つ組織は、ループの問題に陥る可能性があります。 詳細と考えられる回避策については、「 [認証強度条件付きアクセス ポリシー ループの作業](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey#workarounds-for-an-authentication-strength-conditional-access-policy-loop)を参照してください。
 
 ### テナント間アクセスの設定がないため、招待がブロックされています
 
@@ -2079,8 +2953,6 @@ Id                                   DeletedDateTime
 ## B2B ユーザーを一括招待する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/tutorial-bulk-invite
-- Service: entra-external-id / external
-- Article date: 2026-03-27
 - Summary: Microsoft Entra External ID で B2B コラボレーション ユーザーを一括招待する方法について学習します。 手順に従って CSV ファイルを準備し、アップロードして、ディレクトリ内のゲスト ユーザーを確認します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2191,8 +3063,6 @@ Connect-MgGraph -Scopes "User.Read.All"
 ## 動的グループのセットアップ - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/use-dynamic-groups
-- Service: entra-external-id / external
-- Article date: 2024-10-21
 - Summary: Microsoft Entra 外部 ID で動的メンバーシップ グループを作成および管理する方法について説明します。 ユーザー属性に基づいてルールを設定し、B2B コラボレーションのためのグループ メンバーシップを自動化します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2255,8 +3125,6 @@ Connect-MgGraph -Scopes "User.Read.All"
 ## カスタム属性を追加する - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/user-flow-add-custom-attributes
-- Service: entra-external-id / external
-- Article date: 2026-04-17
 - Summary: Microsoft Entra 外部 IDのセルフサービス サインアップ フローにカスタム属性を追加する方法について説明します。 ゲスト アカウントに格納されている属性のセットを拡張し、ユーザー エクスペリエンスをカスタマイズします。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2301,8 +3169,6 @@ Microsoft Entra 管理センターでカスタム属性を作成し、[self-serv
 ## Microsoft Entra ユーザー フローでの言語のカスタマイズ - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/user-flow-customize-language
-- Service: entra-external-id / external
-- Article date: 2026-04-24
 - Summary: Microsoft Entra 外部 ID でのユーザー フローの言語エクスペリエンスのカスタマイズについてご確認ください。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2497,8 +3363,6 @@ Microsoft Entra 外部 IDには、次の言語のサポートが含まれてい�
 ## B2B ゲスト ユーザーのプロパティ - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/user-properties
-- Service: entra-external-id / external
-- Article date: 2026-03-20
 - Summary: Microsoft Entra 外部 ID の B2B ゲスト ユーザーのプロパティについて説明します。 ユーザーの種類、認証方法、ゲスト ユーザーのアクセスとアクセス許可を管理する方法について説明します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2509,9 +3373,9 @@ B2B コラボレーションは、自分の組織外のユーザーやパート�
 
 [Image: B2B コラボレーション ユーザーを示す図。]
 
-- **外部ゲスト**: 一般に外部ユーザーまたはゲストと見なされるほとんどのユーザーは、このカテゴリに分類されます。 この B2B コラボレーション ユーザーは、外部 Microsoft Entra 組織または外部 ID プロバイダー (ソーシャル ID など) にアカウントを持ち、リソース組織のゲストレベルのアクセス許可を持っています。 リソース Microsoft Entra ディレクトリに作成されるユーザー オブジェクトの UserType は "ゲスト" です。
-- **外部メンバー**: この B2B コラボレーション ユーザーは、外部 Microsoft Entra 組織または外部 ID プロバイダー (ソーシャル ID など) にアカウントを持ち、組織内のリソースに対するメンバーレベルのアクセス許可を持っています。 このシナリオがよく見られるのは、複数のテナントで構成される組織において、ユーザーが大規模な組織の一部と見なされ、組織の他のテナント内のリソースに対するメンバーレベルのアクセス許可を必要とする場合です。 リソース Microsoft Entra ディレクトリに作成されるユーザー オブジェクトの UserType は "メンバー" です。
-- **内部ゲスト:** Microsoft Entra B2B コラボレーションが存在する前は、多くの場合、組織はディストリビューター、サプライヤー、ベンダー、その他のパートナーと内部資格情報を作成して共同作業を行いました。 これらの外部ユーザーは、ユーザー オブジェクトの UserType プロパティを Guest に設定することでゲストとして指定されました。 このような内部ゲスト ユーザーがいる場合は、代わりに B2B コラボレーションを使用して自身の資格情報を使用できるように招待できます。これにより、外部 ID プロバイダーが認証とアカウントのライフサイクルを管理できるようになります。
+- **外部ゲスト:** 一般的に外部ユーザーまたはゲストと見なされるほとんどのユーザーは、このカテゴリに分類されます。 この B2B コラボレーション ユーザーは、外部 Microsoft Entra 組織または外部 ID プロバイダー (ソーシャル ID など) にアカウントを持ち、リソース組織のゲストレベルのアクセス許可を持っています。 リソース Microsoft Entra ディレクトリに作成されるユーザー オブジェクトの UserType は "ゲスト" です。
+- **外部メンバー:**この B2B コラボレーション ユーザーは、外部Microsoft Entra組織または外部 ID プロバイダー (ソーシャル ID など) のアカウントを持ち、組織内のリソースへのメンバー レベルのアクセス権を持っています。 このシナリオがよく見られるのは、複数のテナントで構成される組織において、ユーザーが大規模な組織の一部と見なされ、組織の他のテナント内のリソースに対するメンバーレベルのアクセス許可を必要とする場合です。 リソース Microsoft Entra ディレクトリに作成されるユーザー オブジェクトの UserType は "メンバー" です。
+- **内部ゲスト:** Microsoft Entra B2B コラボレーションが存在する前は、多くの組織が、ディストリビューター、サプライヤー、ベンダー、その他のパートナーと連携するために、それらの相手向けに内部アカウントを作成していました。 これらの外部ユーザーは、ユーザー オブジェクトの UserType プロパティを Guest に設定することでゲストとして指定されました。 このような内部ゲスト ユーザーがいる場合は、代わりに B2B コラボレーションを使用して自身の資格情報を使用できるように招待できます。これにより、外部 ID プロバイダーが認証とアカウントのライフサイクルを管理できるようになります。
 - **内部メンバー:** これらのユーザーは、組織の従業員と見なされます。 ユーザーは、Microsoft Entra ID を介して内部的に認証を行い、リソース Microsoft Entra ディレクトリ内に作成されるユーザー オブジェクトの UserType は "メンバー" になります。
 
 選択するユーザーの種類には、アプリまたはサービスに関して次の制限があります (ただし、これらに限定されません)。
@@ -2533,7 +3397,7 @@ B2B コラボレーションは、自分の組織外のユーザーやパート�
 
 B2B コラボレーション ユーザー アカウントは、ゲスト ユーザー自身の資格情報を使用して共同作業するようにゲスト ユーザーを招待した結果です。 招待が最初にゲスト ユーザーに送信されると、アカウントがテナントに作成されます。 認証はゲスト ユーザーの ID プロバイダーによって実行されるため、このアカウントには関連付けられた資格情報はありません。 ディレクトリ内のゲスト ユーザー アカウントの **[ID]** プロパティは、ゲストが招待と引き換えに応じるまでホストの組織ドメインに設定されます。 招待を送信するユーザーは、ゲスト ユーザー アカウントの**スポンサー**属性の既定値として追加されます。 管理センターで、招待されたユーザーのプロファイルに、[ **招待] の状態** が **[承諾待ち] と**表示されます。 Microsoft Graph API を使用して `externalUserState` のクエリを実行すると、 `Pending Acceptance`が返されます。
 
-[Image: 招待に応じる前のユーザー プロファイルのスクリーンショット。]
+[Image: 引き換え前のユーザー プロファイルのスクリーンショット。]
 
 #### 招待に応じた後
 
@@ -2541,7 +3405,7 @@ B2B コラボレーション ユーザーが招待を受け入れると、ユー
 
 - B2B コラボレーション ユーザーが別の外部 ID プロバイダーの Microsoft アカウントまたは資格情報を使用している場合、 **ID** は、 **Microsoft アカウント**、 **google.com**、 **facebook.com** などの ID プロバイダーを反映します。
 
-    [Image: 招待に応じた後のユーザー プロファイルのスクリーンショット。]
+    [Image: 引き換え後のユーザー プロファイルのスクリーンショット。]
 - B2B コラボレーション ユーザーが別の Azure AD 組織の資格情報を使用している場合、**ID** は **ExternalAzureAD** です。
 - 内部資格情報を使用する外部ユーザーの場合、 **ID** プロパティはホストの組織ドメインに設定されます。 **"ディレクトリ同期"** プロパティは、アカウントが組織のオンプレミス Active Directory に所属していて Azure AD と同期されている場合は **"はい"**、アカウントがクラウド専用の Microsoft Entra アカウントの場合は **"いいえ"** になります。 ディレクトリ同期情報は、Microsoft Graph の `onPremisesSyncEnabled` プロパティを介して取得することもできます。
 
@@ -2555,8 +3419,8 @@ B2B コラボレーション ユーザー オブジェクト (ゲスト ユー�
 
 このプロパティは、ユーザーとホスト テナントとの関係を示します。 このプロパティは次の 2 つの値を取ります。
 
-- **メンバー**: この値は、ホスト組織の従業員や組織の給与支払い名簿にあるユーザーを示します。 たとえば、このユーザーは、内部専用のサイトにアクセスできることが想定されます。 このユーザーは外部コラボレーターとは見なされません。
-- **ゲスト**: この値は、社内ユーザーと見なされないユーザー (外部コラボレーター、パートナー、顧客など) を示します。 このようなユーザーに、最高経営責任者 (CEO) の社内メモの送信や各種手当の給付が行われることは想定されません。
+- **メンバー:** この値は、ホスト組織の従業員であり、組織の給与支給対象のユーザーであることを示します。 たとえば、このユーザーは、内部専用のサイトにアクセスできることが想定されます。 このユーザーは外部コラボレーターとは見なされません。
+- **ゲスト:** この値は、外部コラボレーター、パートナー、顧客など、会社の内部と見なされないユーザーを示します。 このようなユーザーに、最高経営責任者 (CEO) の社内メモの送信や各種手当の給付が行われることは想定されません。
 
 注
 
@@ -2619,6 +3483,14 @@ B2B ゲスト ユーザーは、Microsoft Teams共有チャネルではサポー
 ### ゲスト ユーザーのメール アドレスを更新できますか。
 
 ゲスト ユーザーが招待を承諾し、後でメール アドレスを変更した場合、新しいメールはディレクトリ内のゲスト ユーザー オブジェクトと自動的に同期されません。 メールのプロパティは、[Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/user) を介して作成されます。 メールのプロパティは、Microsoft Graph API、Exchange 管理センター、または [Exchange Online PowerShell](https://learn.microsoft.com/ja-jp/powershell/module/exchange/set-mailuser) 経由で更新できます。 この変更は、Microsoft Entra ゲスト ユーザー オブジェクトに反映されます。
+
+### 内部ゲスト ユーザーのパスキー
+
+パスキー (FIDO2) の登録と認証は、内部ゲスト ユーザー向けに一般提供されています。 これらのユーザーの **UserType** は **Guest** に設定されており、その認証情報はお客様の Microsoft Entra テナントで管理されています。
+
+パスキーを使用するには、内部ゲスト ユーザーが認証方法ポリシーで **Passkey (FIDO2)** を有効にし、該当する登録要件を満たしている必要があります。 セットアップ手順と要件については、[「組織のパスキー (FIDO2) を有効にする」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-passkeys-fido2)を参照してください。
+
+外部ユーザーは、ゲストでもメンバーでも、現在、アクセスするアプリとリソースをホストしているテナントであるリソース テナントにパスキーを登録できません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -2627,8 +3499,6 @@ B2B ゲスト ユーザーは、Microsoft Teams共有チャネルではサポー
 ## B2B コラボレーションMicrosoft Entraとは - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b
-- Service: entra-external-id / external
-- Article date: 2026-04-24
 - Summary: 認証と ID アクセス管理に外部 ID を使用して、外部 ID、ビジネス パートナー、ゲストとアプリを共有するための B2B Collaboration について説明します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -2749,8 +3619,6 @@ Microsoft Entra 外部 ID は、Facebook、Microsoft アカウント、Google、
 ## Microsoft Entra 外部 ID の新機能 - Microsoft Entra External ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/external-id/whats-new-docs
-- Service: entra-external-id / external
-- Article date: 2026-02-03
 - Summary: Microsoft Entra 外部 ID の新規および更新されたドキュメント。
 
 Microsoft Entra External ID のドキュメントの新機能へようこそ。 この記事では、追加された新しいドキュメントと、過去 3 か月間に大幅に更新されたドキュメントを一覧で示します。 Microsoft Entra ID サービスの新機能については、「[Microsoft Entra ID の最新情報](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new)」を参照してください。
@@ -2815,8 +3683,6 @@ Microsoft Entra External ID のドキュメントの新機能へようこそ。 
 ## Microsoft Entra Verified ID のドキュメント - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id
-- Service: entra-verified-id
-- Article date: 2026-08-28
 - Summary: Microsoft Entra Verified IDの設定、発行者と検証ツールのソリューションの構築、パートナー サービスの統合、検証可能な資格情報の使用を行う方法について説明します。
 
 Microsoft Entra Verified IDを設定、構築、統合、または使用する IT 管理者、開発者、パートナー、エンド ユーザー向けのガイダンスについて説明します。
@@ -2914,8 +3780,6 @@ Microsoft Entra Verified IDがサポートする標準について説明しま�
 ## Microsoft Entra 確認済み ID を管理するための管理 API - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api
-- Service: entra-verified-id
-- Article date: 2025-01-30
 - Summary: 管理 API を使用して検証可能な資格情報のデプロイを管理する方法について説明します。
 
 ### 概要
@@ -3630,7 +4494,8 @@ Content-type: application/json
 ##### 要求本文
 
 ```JSON
-{"signingKeyCurve": "P-256"
+{
+	"signingKeyCurve": "P-256"
 }
 ```
 
@@ -3640,7 +4505,10 @@ Content-type: application/json
 HTTP/1.1 200 OK
 Content-type: application/json
 
-{"id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee","keyUrl": "https://vcwingtipskv.vault.azure.net/keys/vcSigningKey-00aa00aa-bb11-cc22-dd33-44ee44ee44ee/5255b9f2d9b94dc19a369ff0d36e3407","curve": "P-256"
+{
+	"id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",
+	"keyUrl": "https://vcwingtipskv.vault.azure.net/keys/vcSigningKey-00aa00aa-bb11-cc22-dd33-44ee44ee44ee/5255b9f2d9b94dc19a369ff0d36e3407",
+	"curve": "P-256"
 }
 ```
 
@@ -4282,8 +5150,6 @@ Key Vault に対する削除アクセス許可がない場合は、エラー メ
 ## Microsoft Entra の検証済み ID をカスタマイズする - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/credential-design
-- Service: entra-verified-id
-- Article date: 2024-12-13
 - Summary: この記事では、独自のカスタム検証可能な資格情報を作成する方法について説明します。
 
 ### 概要
@@ -4397,8 +5263,6 @@ Contoso は、3 種類の卒業証明書を宣言することで、検証者か�
 ## Microsoft Entra Verified IDの概要 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview
-- Service: entra-verified-id
-- Article date: 2025-06-25
 - Summary: Microsoft Entra Verified IDの概要。
 
 ### 概要
@@ -4509,8 +5373,6 @@ Alice は、雇用の検証可能な資格情報の証明を Woodgrove Inc に�
 ## did:web:path サポートを追加する方法 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/did-web-path
-- Service: entra-verified-id
-- Article date: 2025-01-21
 - Summary: did:web:path のサポートを有効にする方法について説明します
 
 ### 概要
@@ -4628,8 +5490,6 @@ https://discover.did.msidentity.com/v1.0/identifiers/did:web:my-domain.com:do-no
 ## API エラー コードリファレンス - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/error-codes
-- Service: entra-verified-id
-- Article date: 2025-01-30
 - Summary: Microsoft Entra Verified ID API のエラー コードのリファレンス
 
 ### 概要
@@ -4765,8 +5625,6 @@ Microsoft Entra の検証済み ID には、資格情報を発行して確認で
 ## 要求サービス REST API を呼び出す - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/get-started-request-api
-- Service: entra-verified-id
-- Article date: 2024-12-13
 - Summary: 要求サービス REST API を使用して資格情報を発行して確認する方法について説明します。
 
 ### 概要
@@ -5406,8 +6264,6 @@ def issuanceRequestApiCallback():
 ## Microsoft Entra Verified ID による検証済みヘルプデスク - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/helpdesk-with-verified-id
-- Service: entra-verified-id
-- Article date: 2024-12-13
 - Summary: ヘルプデスク シナリオでの検証方法を説明する設計パターン
 
 ### 概要
@@ -5492,12 +6348,111 @@ Microsoft Entra Verified ID サービスを設定するには、クイック構�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/verified-id/high-assurance"} -->
+## Microsoft Entra高保証 - Microsoft Entra Verified ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance
+- Summary: ID が検証されたユーザーのオンボーディング、リソース アクセス、リスクの是正、アカウントの回復のための Microsoft Entra 高保証シナリオを計画します。
+
+Microsoft Entra の高保証は、ID 検証を、サポート対象のオンボーディング、資格情報の登録、保護されたアクセス、リスクの是正、アカウントの回復と結び付ける、Microsoft Entra 製品全体にまたがるシナリオです。 これにより、資格情報の登録方法に関する詳細と共に検証履歴を記録および確認する機能など、ユーザーのライフサイクル全体で適切なユーザーが目的のアカウントにアクセスしていることを確認できます。
+
+この概要では、プレビュー スコープについて説明し、製品チームが管理する構成ガイドを案内します。 ID 検証では、これらの体験がサポートされます。それ自体が認証方法でも、サインイン、MFA、またはセルフサービスパスワードリセットの代わりでもない。
+
+### ユーザー資格
+
+プレビュー期間中、この記事で説明する高保証レベルの利用シナリオでは、以下の機能はサポートされません。
+
+- 招待されたゲスト ユーザーまたは外部ゲスト ユーザー (B2B コラボレーション ゲストを含む)。
+- フェデレーションによる認証を行うユーザー。
+
+これらの制限は、ID 検証を伴う新規登録、リソースへのアクセスに関するID 検証、ID 検証を通じたリスク是正、アカウントの復旧に適用されます。 ID 検証プロファイルの対象となっているユーザーを招待したり、グループに追加したりしても、そのユーザーが対象者となるわけではありません。
+
+これらの制限は、統合された高信頼性ジャーニーに適用されるものであり、Microsoft Entra Verified ID のすべての使用方法やライフサイクル ワークフローのタスクに適用されるわけではありません。 既存の [TAP ゲスト アクセス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-temporary-access-pass#guest-access)はこれとは別のものであり、これらの利用フローに対するサポートは提供されていません。
+
+### サポートされているプロセス
+
+ジャーニーを使用して、その設定とポリシー所有者を選択します。
+
+| 旅路 | Purpose | 製品によるガイダンス |
+| --- | --- | --- |
+| 本人確認済みオンボーディング | ライフサイクル ワークフロー オーケストレーションを使用して、資格情報の初期設定をする前に新規採用者の本人確認を行います。 | [ID 確認を使用してユーザーをオンボードする](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification) |
+| リソース アクセスの検証 | 保護されたリソースまたはアクションの初期認証後に ID 検証を要求する。 | [条件付きアクセス ID 検証ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#configure-a-resource-access-policy)。 |
+| リスク軽減 | サポートされているユーザー リスクまたはサインイン リスク条件が適用される場合は、検証が必要です。 | [リスクの ID 検証](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies#identity-verification-for-risk)。 |
+| アカウントの回復 | 既存の認証方法が使用できない場合はアカウントの所有権を確認し、代替資格情報を登録します。 | [アカウント回復の概要](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-account-recovery-overview)。 |
+
+オンボーディングと復旧により、資格情報が確立または復元されます。 通常のリソース アクセス ポリシーに代わるものではありません。 条件付きアクセスは、オンボードと復旧のアクションを通じて、これらのフローにセキュリティを追加できます。
+
+#### 機密性の高い Teams 会議を保護する
+
+Microsoft Teamsは、リソースへのアクセス時の本人確認フローを個々の会議に拡張します。 管理者は、ID 検証を必要とする条件付きアクセス ポリシーを認証コンテキストに関連付け、そのコンテキストを会議の開催者が使用できるようにします。 開催者は、機密性の高い会議の要件設定を選択できます。
+
+同じ ユーザー資格制限が 会議の参加者に適用されます。
+
+Teams 会議の詳細な条件付きアクセスは現在プレビュー段階です。 セットアップとサポートされている会議の設定については、「[条件付きアクセスを使用してMicrosoft Teams会議を保護する](https://learn.microsoft.com/ja-jp/microsoftteams/granular-conditional-access-meetings)」を参照してください。
+
+### 共有検証プロファイル
+
+ID 検証プロファイルは、シナリオをプロバイダー、受け付ける認証情報、アカウント検証構成、およびユーザー スコープに関連付けます。 それらを使用するワークフローまたはポリシーを設定する前に、共有プロファイルを構成します。
+
+[ID 検証プロファイルの概要](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id)は、プロファイルのセットアップと[資格情報/シナリオ マトリックス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#credential-support-by-scenario)の正式な参照先です。 個別の適格性テーブルを維持するのではなく、ユーザー ジャーニーを計画するときに、そのマトリックスにリンクします。
+
+プロファイルを作成すると、テナント全体のユーザーの ID 検証履歴が自動的に収集されます。 状態と履歴を確認する前に、プロファイル記事の [収集の前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id#prerequisites) を確認します。
+
+### マイ アカウントの検証済み ID の発行
+
+マイ アカウントを使用すると、ユーザーは組織がユーザーに提供する Microsoft Entra Verified ID 資格情報を取得できます。 テナントによって発行された `VerifiedEmployee` 資格情報は、引き続き既存のマイ アカウント発行設定を使用します。 その他のテナント発行の資格情報の種類と本人確認プロバイダーの確認済み ID では、ID 確認プロファイルが使用されます。 これらのプロファイルでは、セルフサービス発行を有効にし、ユーザーをスコープに含める必要があります。
+
+マイ アカウントでのセルフサービス発行は、保護されたサインイン体験中のインライン発行とは別です。 資格情報を取得しても、別のサービスで ID 検証要求が完了したり、別の体験で受け入れられることが保証されたりすることはありません。 構成とユーザーのガイダンスについては、「[マイ アカウントからMicrosoft Entra Verified IDを取得する](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-get-verified-id-my-account)」を参照してください。
+
+### 検証と資格情報の登録
+
+高保証パスキーを確立するには、サポートされている資格情報の登録プロセスの一環として ID 検証を完了してください。 パスキーの記録された来歴は、新しい登録を検証済み ID に結びつけ、その資格情報保証分類を記録します。
+
+[資格情報の来歴と保証レベル分類](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-assurance-classification-preview)を使用して、個々のパスキーの**低**、**中**、または**高**の保証レベル分類を把握できるようにします。 [本人確認の状態と履歴](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history)を使用して、アカウント レベルの検証証拠を確認します。 プレビュー期間中、資格情報の保証分類と来歴は、パスキーでのみ利用可能です。
+
+サポートされている ID 検証済みのオンボード、復旧、またはその他の登録体験を通じて登録された新しいパスキーは、信頼のチェーンが損なわれていない場合、**高い** 保証が得られます。 ID 検証で使用される既存のパスキーには、 **中程度** の保証があります。 ID 検証のサポートの有効期限または無効化により、影響を受ける **High** パスキーと **Medium** パスキーが **Low** に低下します。 再確認に成功すると、以前 **High** だったパスキーでは新たに登録しなくても、以前のレベルが復元されます。 これらの変更は、その検証に依存する来歴を持つパスキーにのみ影響します。 これらのプロセスの違いと、信頼に対する変更については、「[資格情報保証ライフサイクル](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-assurance-lifecycle)」を参照してください。
+
+資格情報の発行は、ユーザーに資格情報を提供します。 提示では、検証要求を満たすために既存の資格情報が使用されます。 発行が成功しただけでは、ユーザーが元の確認要求を完了したことや、アクセス権を取得したことは確立されません。
+
+保護されたリソース アクセスの場合、検証は初期認証に従い、追加の MFA または認証強度の要件に先行します。 資格情報を必要とするユーザーは、検証チャレンジでサポートされているインライン発行パスを使用します。
+
+回復に成功すると、ユーザーのアカウントの検証履歴が記録されます。 回復中にユーザーがパスキーを登録すると、その資格情報に来歴が記録されます。 管理者は、検証の状態と履歴を使用して、パスキーがどのように登録されたか、およびそれをどの程度信頼できるかを把握します。
+
+プレビュー期間中は、パスキー資格情報についてのみ、資格情報の来歴が記録されます。 レポート機能では、資格情報の来歴に関するポリシーの適用は行われず、また、検証済みアカウント上のすべての資格情報が同じ来歴を持つことも保証されません。 製品側で管理される証明に関するガイダンスについては、[ユーザー検証の状態と履歴](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history)と[パスキー資格情報の来歴](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2#credential-provenance)に関する記事、および「[ID 検証レポート](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-methods-activity#identity-verification-reporting)」を参照してください。
+
+### プレビューの制限事項
+
+各シナリオを、サポートされている構成に照らして計画します。
+
+- **クラウドの提供状況:** プレビュー期間中、高保証シナリオは Microsoft パブリック クラウドでのみ利用できます。 ナショナル クラウドとソブリン クラウドはサポートされていません。
+- **資格情報の適格性:** 共有プロファイル マトリックスを使用します。 従業員 ID の提示がサポートされていても、従業員 ID のインライン発行またはリスク軽減がサポートされていることを意味するものではありません。
+- **Authenticator と Android の仕事用プロファイル:** オンボードまたは回復する前に [、Authenticator プレビューの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-enable-authenticator-passkey#identity-verified-onboarding-and-recovery-during-preview) を確認します。 Android Management API (AM API) ユーザーは、パスキーの設定を必須とするのではなく、TAP の発行でそれらの手順を完了する必要があります。 デバイス コンプライアンス要件を使用した ID 検証のステップアップについては、 [Android Management API (AM API) と Enterprise Mobility Management API (EMM API) の互換性ガイダンス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#android-work-profile-compatibility-during-preview)を確認してください。
+- **オンボードと回復のポリシー:**使用条件、認証強度、およびその他のほとんどのMicrosoft Entra固有のコントロールは、このユーザー アクションではサポートされていません。 サポートを追加するための現在の計画やタイムラインはありません。 これらの制限により、通常のリソース アクセス ポリシーのサポートは削除されません。 [制御の制限事項](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification#review-control-limitations)を参照してください。
+- **復旧登録:** パスキー構成証明が必要な場合、TAP フリーの登録は Android でのみサポートされます。 発行がオフになっている場合でも、iOS は引き続き一時アクセス パス (TAP) を受け取ります。 [アカウント回復のセットアップを確認し](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable)、復旧プラットフォームの動作がオンボーディングにも適用されるとは想定しないでください。
+- **リスクの結果:** ID 検証が成功すると、トリガー ポリシーのリスク条件に応じて、ユーザー リスクまたはサインイン リスクが修復されます。 検証に失敗した場合でも、リスクは解消されません。 現在、リスクベースの条件付きアクセス ポリシーは、オンボーディング アクションには適用されません。 検証の完了、アクセスの決定、リスク レコードを個別に確認します。 **リスクの是正を要求**は、別個のアダプティブ コントロールです。
+- **評価:** レポート専用モードでは、ID 検証をトリガーせずに適用できるポリシーが評価されます。 ID 検証済みのオンボーディングとアカウントの回復には、条件付きアクセス ポリシーの要件とは別に ID 検証が必要です。 [CA ウォークスルー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification)を使用してテストを計画します。
+
+### 導入シーケンス
+
+個々の体験を有効にする前に、共有基盤を構築します。
+
+- **プロファイルと資格:** プロファイル ガイドを使用して、プロバイダーまたは発行者、アカウント検証規則、プロファイルの目的、およびユーザー スコープを構成します。
+- **製品の構成:** 選択したジャーニーのライフサイクル ワークフロー、復旧設定、またはリスク ポリシー構成を準備します。
+- **ポリシーの適用範囲:** 該当する条件付きアクセス ポリシーを設定します。 ブートストラップの競合、除外、緊急アクセス、制御の制限をまとめて確認します。
+- **パイロット検証:** 必要に応じて、検証、発行、登録、アクセス、修復について、成功した場合と失敗した場合の両方の結果をテストします。 スコープを拡張する前に、サポート パスとロールバック パスを記録します。
+- **操作:** 製品側で管理されるワークフロー履歴、サインイン レコード、[検証済み ID の監査アクティビティ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-audit-activities#verified-id)、およびユーザー検証の証拠を確認します。 本人確認書類と生体認証データは、トラブルシューティング チケットに含めないでください。
+
+### ライセンス
+
+要件は機能によって異なります。 1 つのシナリオの権利がすべてのプロセスに含まれると想定するのではなく、各製品ガイドにある [ID 検証ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)とライセンスの前提条件を使用してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/verified-id/how-to-create-a-free-developer-account"} -->
 ## Microsoft Entra開発者テナントを作成する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-a-free-developer-account
-- Service: entra-verified-id
-- Article date: 2026-03-09
 - Summary: Microsoft Entra Verified IDをテストするための開発者テナントを作成する方法について説明します。
 
 ### 概要
@@ -5510,8 +6465,8 @@ Microsoft Entra ID P2 ライセンスの要件は、2021 年 5 月上旬に削�
 
 開発およびテスト用のMicrosoft Entra テナントは、次のいずれかの方法で作成できます。
 
-- **Microsoft 365 Developer Program** — [Microsoft 365 Developer Program](https://aka.ms/o365devprogram) に参加して、E5 ライセンス、構成済みのユーザー、グループ、メールボックスを持つサンドボックス テナントを取得します。 対象となるサブスクリプションまたはプログラムメンバーシップが必要です。詳細については、 [誰が資格を得るか](https://learn.microsoft.com/ja-jp/office/developer-program/microsoft-365-developer-program-faq#who-qualifies-for-a-microsoft-365-e5-developer-subscription-) を確認してください。
-- **Free Microsoft Entra tenant** — [Azure 無料アカウント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)を使用して新しいテナントを作成します。 これにより、Microsoft Entra ID Free ティアが提供されます。 その後、[テストに必要に応じて、Microsoft Entra ID P1 または P2](https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium) の無料試用版を有効にすることができます。
+- **Microsoft 365開発者プログラム** - [Microsoft 365開発者プログラム](https://aka.ms/o365devprogram)に参加して、E5 ライセンス、構成済みのユーザー、グループ、メールボックスを持つサンドボックス テナントを取得します。 対象となるサブスクリプションまたはプログラムメンバーシップが必要です。詳細については、 [誰が資格を得るか](https://learn.microsoft.com/ja-jp/office/developer-program/microsoft-365-developer-program-faq#who-qualifies-for-a-microsoft-365-e5-developer-subscription-) を確認してください。
+- **無料の Microsoft Entra テナント** — [新しいテナントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account)するには、[Azure 無料アカウント](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)を使用します。 これにより、Microsoft Entra ID Free ティアが提供されます。 その後、[テストに必要に応じて、Microsoft Entra ID P1 または P2](https://learn.microsoft.com/ja-jp/entra/fundamentals/get-started-premium) の無料試用版を有効にすることができます。
 
 Important
 
@@ -5528,7 +6483,269 @@ Microsoft 365開発者プログラムには、対象となるサブスクリプ�
 5. [ **サブスクリプションの設定]** を選択します。 新しいテナントを作成するリージョンを指定し、ユーザー名とドメインを作成して、パスワードを入力します。 この手順では、新しいテナントとテナントの最初の管理者を作成します。
 6. 新しいテナントの管理者アカウントを保護するために必要なセキュリティ情報を入力します。 この手順では、アカウントの多要素認証を設定します。
 
-この時点で、25 個の E5 ユーザー ライセンスを持つテナントが作成されます。 E5 ライセンスには、Microsoft Entra ID P2 ライセンスが含まれます。 必要に応じて、ユーザー、グループ、メール、SharePointを含むサンプル データ パックを追加して、開発環境でのテストに役立てることもできます。 検証可能な資格情報発行サービスでは、これらのデータ パックは必要ありません。
+必要に応じて、ユーザー、グループ、メール、SharePointを含むサンプル データ パックを追加して、開発環境でのテストに役立てることもできます。 検証可能な資格情報発行サービスでは、これらのデータ パックは必要ありません。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/verified-id/how-to-create-id-verification-profile"} -->
+## Microsoft Entra Verified IDで ID 検証プロファイルを作成する - Microsoft Entra Verified ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile
+- Summary: Microsoft Entra Verified ID で ID 検証プロファイルを作成します。 ユーザー スコープ、検証方法、クレームの照合を構成し、運用環境にデプロイします。
+
+ID 検証プロファイルは、サインイン時にアカウントの回復、オンボード、または検証のために組織がユーザーの ID を検証する方法を定義します。 各プロファイルは、その目的、スコープ内のユーザー、および検証方法を指定します。 また、クレームの検証ルールも定義しています。
+
+このガイドは、ID 管理者がMicrosoft Entra Verified IDでプロファイルを作成および管理するのに役立ちます。 アカウントの検証を構成し、回復のためのユーザーの準備状態を確認し、評価から運用環境に移行します。 プロファイルの作成は、アカウント回復体験の有効化や条件付きアクセス ポリシーの構成とは別です。
+
+作業を開始する前に、「本人確認 ID」と「顔認証」の設定、前提条件に記載されているアクセス許可を確認してください。
+
+### Prerequisites
+
+- Microsoft Entra ID P1 または、これと同等以上のライセンス。 [ID 検証ライセンス](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification)を参照してください。
+- Microsoft のパブリック クラウドのテナント。 このプレビュー機能は、国内クラウドおよび Sovereign Cloud ではご利用いただけません。
+- [高保証ユーザー資格要件](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance#user-eligibility)を満たすユーザー。 招待ユーザーまたは外部ゲスト ユーザー、およびフェデレーションを通じて認証するユーザーは、プレビュー期間中はサポートされません。
+- テナントで[確認済み ID](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) が有効化され、[顔認証](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck)が構成されています。
+- テナントの [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) または [グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロール。 最小限の特権には認証ポリシー管理者を使用します。 グローバル管理者は、ニーズを満たす他のロールの組み合わせがない場合にのみ使用します。
+- Azure サブスクリプションの共同作成者または課金管理者ロール (ID 検証プロバイダー サブスクリプションに必要)。
+- プロファイルの目的に応じて、Verified ID における ID 検証プロバイダーの構成、または写真などの必須クレームを含むテナント発行の資格情報。 ID 検証プロバイダーは、[Microsoft Security ストア](https://securitystore.microsoft.com/)を通じて構成および購入されます。
+
+### ID 検証プロファイルの開始方法
+
+[ **Getting started** ] タブには、セットアップ チェックリストと ID 検証の概要が表示されます。 最初のプロファイルを作成する前に、テナントのセットアップを確認するために使用します。
+
+1. **認証ポリシー管理者**または**グローバル管理者**のロールで、[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **検証済み ID**&gt;**ID 検証プロファイル**に移動します。
+3. **はじめに**では、チェックリストを確認し、シナリオに必要なタスクをすべて完了します。
+
+    | セットアップ タスク | 設定する項目 |
+    | --- | --- |
+    | **確認済み ID の顔チェックを設定する** | [Face Check](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) を設定して、ライブ自撮りを検証済みの資格情報と照合します。 |
+    | **本人確認の方法を選択する** | プロファイルの目的に応じて、[Microsoft Security Store](https://securitystore.microsoft.com/) を通じて ID 検証プロバイダーを登録または選択するか、Verified ID でテナントが発行した資格情報を使用してください。 |
+    | **パスキーを有効にする** | アカウントの回復の場合は、認証方法ポリシーでパスキー (FIDO2) を有効にして、ユーザーがアクセスを回復した後にパスキーを登録できるようにします。 |
+    | **最初の ID 検証プロファイルを作成する** | ウィザードを起動して、プロファイルの目的、モード、ユーザー グループ、検証方法、およびアカウントの検証を構成します。 |
+
+    [Image: Face Check、Verification Method、passkeys、first-profile setup チェックリストを含む [開始する] タブのスクリーンショット。]
+4. **最初の ID 検証プロファイルの作成** を選択してウィザードを開始します。 プロファイルが既にある場合は、代わりに [ **プロファイル**&gt;**プロファイルの作成** ] を選択します。
+
+チェックリストには、テナントのセットアップ状態が表示されます。 スクリーンショットの完了したタスクは例であり、テナントでこれらのタスクが完了したことを確認するわけではありません。 アカウントの回復の場合、プロファイルの作成は [テナントのアカウント回復ポリシーの有効化に](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-enable)代わることはありません。
+
+Tip
+
+アカウントの復旧については、「アカウント復旧の概要」ページで**節約額の見積もり**を選択し、ヘルプデスクによる復旧と比較して、コスト削減額や時間短縮効果を確認してください。 詳細については、[アカウントの回復のコスト削減額を見積もる](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-account-recovery-cost-savings-estimator)を参照してください。
+
+### プロファイルの詳細を追加する
+
+構成するシナリオの目的を選択します。
+
+1. プロファイルの一意の **名前** を入力し、必要に応じて **説明** を入力します。
+2. **プロファイルの目的** を選択します。
+
+    | Purpose | 検証方法 |
+    | --- | --- |
+    | **All**、 **Onboarding**、または **Recovery** | **本人確認プロバイダー** のみ。 |
+    | **検証** | **ID 検証プロバイダー** または **テナントが発行した資格情報**。 プロファイルごとに 1 つの方法を選択します。 |
+
+    アカウントの回復には、**回復** を選択します。 テナントが発行した資格情報をサインイン時の検証に使用するには、[**検証**] を選択します。
+3. **次へ** を選択します。
+
+[Image: 名前、説明、および 4 つのプロファイル目的の選択肢を含むプロファイルの詳細のスクリーンショット。]
+
+### プロファイル モードを選択する
+
+プロファイル モードの手順で、選択した体験へのプロファイルの参加方法を選択します。
+
+1. モードの選択:
+
+    | モード | Behavior |
+    | --- | --- |
+    | **評価** | アカウントの検証、回復、またはオンボーディングを完了せずに、ID 検証をテストします。 運用環境のデプロイ前に構成を検証するには、このモードを使用します。 |
+    | **運用** | スコープ内のユーザーに対してエンドツーエンドの検証フローを有効にします。 プロファイルと該当するポリシーを検証した後、このモードを使用します。 |
+2. 選択したモードを確認し、[ **次へ**] を選択します。
+
+Note
+
+**評価**モードと少人数のユーザー グループで開始します。 評価が成功しても、アカウントの復旧やオンボーディングの完了にはつながりません。 体験全体を有効にする準備が整ったら、プロファイルを**運用環境**に移動してください。
+
+[Image: さまざまな検証と回復の結果を示す評価モードと運用モードのスクリーンショット。]
+
+### ユーザー グループの選択
+
+プロファイルの検証プロセスに参加させるユーザーを選択します。
+
+Important
+
+**Exclude** は、編集しているプロファイルだけでなく、すべての ID 検証プロファイルにグローバルに適用されます。 これらの除外は、**Verified ID** 認証方法ポリシーにも反映されます。 除外を変更する前に、**Include** を使用して特定のプロファイルのスコープを設定し、テナント全体への影響を確認してください。
+
+1. **[ユーザー グループの選択]** で、**[含める]** を使用して **[ターゲットの選択]**&gt; を選択します。 テナント全体を含める準備ができた場合にのみ、 **すべてのユーザー** を使用します。
+2. 対象範囲に含めるべきグループを追加してください。 展開範囲を広げる前に、小規模なグループから始めてください。
+3. **除外**を慎重に確認してください。 除外は機能全体で行います。
+4. **次へ** を選択します。
+
+[Image: 選択したグループがプロファイルに含まれているユーザー グループの選択のスクリーンショット。]
+
+### 確認方法を選択する
+
+利用可能な方法は、プロファイルの目的に応じて異なります:
+
+1. **すべて**、**オンボーディング**、または**回復**の場合は、**ID 検証プロバイダー**を選択します。 Microsoft Security ストアを使用してプロバイダーを構成して購入します。 状態が **Subscribed** と表示されたら、プロバイダーを選択します。
+2. **[確認**] で、[**ID 検証プロバイダー**] または [**テナントが発行した資格情報**] を選択します。
+3. [ **テナントが発行した資格情報**] を選択した場合は、テナントで構成されている資格情報を選択します。
+4. **次へ** を選択します。
+
+[Image: 検証目的プロファイルで使用できる 2 つの検証方法のスクリーンショット。]
+
+[Image: [検証済み従業員] が選択されているテナント発行の資格情報メソッドのスクリーンショット。]
+
+テナントが発行した資格情報は、オンボーディングや復旧では利用できません。 テナント発行の資格情報が必要な場合は、**プロファイルの詳細**に戻り、**検証**が選択されていることを確認してください。 両方の認証方法が必要な場合は、別々のプロフィールを作成してください。
+
+### アカウントの検証を構成する
+
+選択した検証方法からのクレームを、Microsoft Entra ID のユーザー プロパティと照合する方法を構成します。 カスタム認証拡張機能を使用して、ディレクトリの照合なしで、チェックを追加したり、すべての要求マッピングと検証を処理したりすることもできます。
+
+1. [ **アカウントの検証の構成]** で、使用可能な要求を確認します。 表示されるクレームは、選択した検証方法によって異なります:
+
+    | 検証方法 | マッピングに使用できるクレーム |
+    | --- | --- |
+    | **本人確認プロバイダー** | 選択したプロバイダーによって返されるクレーム。 |
+    | **テナントが発行した資格情報** | 前の手順で選択した Verified ID 資格情報からクレームを取得します。 |
+2. ディレクトリの一致については、検証する各資格情報クレームを、対応する Microsoft Entra ディレクトリ属性にマップします。 たとえば、プロバイダーベースのプロファイルでは、次のような名前のマッピングを表示できます。
+
+    | 検証済み資格情報クレーム | Microsoft Entra のディレクトリ属性 |
+    | --- | --- |
+    | 名 | `givenName` |
+    | 姓 | `surname` |
+
+    テナント発行の資格情報の場合は、その資格情報に含まれるクレームを確認し、それらとの照合に使用する Microsoft Entra 属性を選択します。 使用可能な要求は、この例で示すプロバイダーベースの名前マッピングに限定されません。 ディレクトリ マッチングが不要な場合は、代わりに custom-extension-only オプション を使用してください。
+3. [ **一致の信頼度**] で、組織のアカウント検証要件に基づいて、各マッピングの一致ルールを選択します。 **完全一致** には、同一の値が必要です。 **Contains** オプションを使用すると、名前のわずかな違いを許容できます。
+4. 運用環境のデプロイの前に、照合データと非照合データを使用してルールを検証します。
+
+このスクリーンショットは、プロバイダーベースの名前照合の例を示しています。 **厳密に一致** と **含む** は選択例であり、推奨される既定値ではありません。 選択した資格情報、ディレクトリ データ、および検証要件で動作するマッピングとルールを選択します。
+
+[Image: 一致ルールの例とオプションの追加チェックを含む、名と姓のマッピングのスクリーンショット。]
+
+ディレクトリ照合を使用する ID 検証プロファイルの場合は、体験を有効にする前に、マップされたユーザー プロパティが設定され、構成された一致規則を満たすことを確認します。 空白または不一致の値は、アカウントの検証を妨げる可能性があります。 カスタム認証拡張機能のみを使用する場合は、代わりに拡張機能の要件に照らしてユーザーの準備を検証します。
+
+#### オプションのカスタム拡張機能を構成する
+
+アカウントの回復では、現在、1 つのカスタム認証拡張機能がサポートされています。 同じ拡張機能を複数の ID 検証プロファイルにリンクできます。
+
+カスタム認証拡張機能を使用して、検証済みのクレームを組織の記録と照合して有効性を確認します。 拡張機能は、ディレクトリの一致を補完したり、完全に置き換えたりすることができます。
+
+1. **追加のチェックを有効にする**をオンにします。
+2. 既存の **カスタム認証拡張機能** を選択します。 新しい拡張機能が必要な場合は、[ **新しい拡張機能の作成** ] を使用し、[ [アカウント回復要求の検証用にカスタム認証拡張機能を作成する\]](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-custom-authentication-extension-account-recovery) に従います。
+3. 拡張機能に送信されたクレームを確認します。
+4. 拡張機能がアカウント検証にどのように参加するかを選択します。
+
+    - 要求が Microsoft Entra ディレクトリ属性と照合されることを望まない場合は、[**要求をマップして検証するためにカスタム認証拡張機能のみを使用する**] を選択します。 拡張機能は、代わりにすべてのクレームのマッピングと検証を処理します。
+    - ディレクトリ クレームの照合を拡張機能の追加チェックと共に使用するには、チェック ボックスをオフのままにします。
+
+ディレクトリ マッチングのみを使用していて、カスタム拡張機能が必要ない場合は、[**追加のチェックをオンにする**] はオフのままにします。 選択した検証方法を確認したら、[ **次へ**] を選択します。
+
+[Image: カスタム拡張機能と拡張機能のみの検証オプションで有効になっている追加のチェックのスクリーンショット。]
+
+### 条件付きアクセスの確認
+
+サインイン時に **検証** プロファイルを有効にするには、条件付きアクセス ポリシーが必要です。 そのポリシーを構成するタイミングを選択します。
+
+1. 次のオプションのいずれかを選択します。
+
+    - **今のところスキップ** - プロファイルの作成を完了し、デプロイ前に必要なポリシーを個別に構成します。
+    - **このプロファイルの作成後にポリシーをあらかじめ設定する** — プロファイルの作成後に条件付きアクセス ポリシー エディターを開きます。
+2. [ **次へ]** を選択してプロファイルを確認します。
+
+プロファイルを作成しても、条件付きアクセス ポリシーは自動的に作成されません。 ポリシーを事前入力する場合は、プロファイルの作成後に個別に確認して保存します。 **[今すぐスキップ]** を選択しても、サインイン時の検証のポリシー要件は削除されません。
+
+[Image: プロファイルの作成後に条件付きアクセスの設定をスキップするか、ポリシーを事前入力するためのオプションのスクリーンショット。]
+
+回復ポリシーに関する考慮事項については、「 [条件付きアクセスによるオンボードと回復の保護」を](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-require-identity-verification)参照してください。
+
+### レビューと最終処理
+
+プロファイルの作成を完了する前に、テナント全体への影響を確認してください：
+
+Important
+
+プロファイルを作成すると、すべてのユーザーの認証方法として Verified ID も有効になります。 **[完了]** を選択する前に、このテナント全体の変更を確認します。
+
+1. **確認して完了**で、各セクションを確認します。
+
+    | セクション​​ | 確認する内容 |
+    | --- | --- |
+    | **プロファイルの詳細** | 名前、説明、および目的。 |
+    | **プロファイル モード** | デプロイ段階に応じて、評価版または運用版を選択します。 |
+    | **ユーザー グループ** | 含まれるグループと除外されたグループ。 |
+    | **検証方法** | 選択したプロバイダーまたはテナントが発行した資格情報。 |
+    | **アカウント検証** | クレーム マッピングと一致の信頼度。 |
+    | **カスタム認証拡張機能** | 選択した拡張機能と、ディレクトリの一致を補完するか置き換えるか。 |
+2. セクションの設定を変更する必要がある場合は、セクションの横にある **編集** を選択し、レビューに戻ってください。
+3. モードと対象ユーザーがデプロイ計画と一致することを確認します。 スクリーンショットの **運用** モードとグループは例であり、推奨される既定値ではありません。
+4. **完了** を選択します。
+5. **プロファイル**にそのプロファイルが表示されていることを確認します。
+6. プロファイルを再度開き、保存した設定が選択内容と一致することを確認します。
+
+[Image: 目的、モード、ユーザー グループ、検証プロバイダーを含むサンプル プロファイル レビューのスクリーンショット。]
+
+[Image: 要求マッピング、一致の信頼度、選択したカスタム認証拡張機能を示すレビューの概要のスクリーンショット。]
+
+### ID 検証プロファイルの管理
+
+Note
+
+ID 検証プロファイルの変更は、適用に 5 分から 10 分かかる場合があります。 変更を保存した後、変更が反映されるまでしばらく待ってから、影響を受ける体験をテストしてください。
+
+[ **プロファイル** ] タブを使用して、既存のプロファイルを確認し、その構成を維持します。
+
+1. **検証済み ID**&gt;**ID 検証プロファイル**&gt;**Profiles** に移動します。
+2. 各プロファイルの目的、優先度、プロバイダー、モード、および状態を確認します。 **[プロファイルの検索]** または **[フィルターの追加]** を使用して、プロファイルを見つけます。
+3. プロファイル名を選択して構成を開くか、必要なアクションを選択します。
+
+    | アクション | Use |
+    | --- | --- |
+    | **プロファイルの作成** | 別の構成またはユーザー グループ用に別のプロファイルを作成します。 |
+    | **優先度を設定する** | ユーザーが複数のプロファイルにアクセスできる場合の評価順序を変更します。 5 より前の 1 など、最初に評価される数値は小さい方です。 優先順位番号は一意です。プロファイルは優先度を共有できません。 |
+    | **監査ログの表示** | プロファイル構成の変更を確認します。 |
+    | **列の編集** | テーブルに表示する列を選択します。 |
+    | **更新** | プロファイルの一覧を更新します。 |
+    | コピー アクション | プロファイルを別のプロファイルの開始点として複製します。 |
+    | 削除操作 | 不要になったプロファイルを削除します。 |
+
+[Image: プロファイルの優先度、モード、状態、管理コマンド、およびコピーおよび削除アクションを含む [プロファイル] タブのスクリーンショット。]
+
+### ユーザー プロファイルがアカウント回復の準備ができているかどうかを確認する
+
+ディレクトリ一致を使用する回復プロファイルの場合は、プロファイルにマップされているユーザー プロパティを確認します。 次の手順は、名と姓のクレームをマップするプロファイルに適用されます。 その他のディレクトリ マッピングについては、代わりに対応するユーザー プロパティを確認してください。 プロファイルでカスタム認証拡張機能のみを使用する場合は、この名前フィールド チェックリストではなく、拡張機能の要件に照らして準備状況を検証します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)としてサインインします。
+2. **Entra ID**&gt;**ユーザー**&gt;**すべてのユーザー** に移動し、回復プロファイルのスコープ内のユーザーを選択します。
+3. **[プロパティの編集]** を選びます。
+4. **名**と**姓**が入力されており、ユーザーの政府発行の身分証明書に記載された氏名と一致していることを確認します。 そのユーザーの回復を有効にする前に空白または不正確なプロパティを修正し、変更を保存します。
+5. 最初のロールアウトに参加するユーザーに対して、この手順を繰り返します。
+
+Important
+
+名と姓によるディレクトリの一致判定では、表示名は使用されません。 **名**と**姓**を、プロファイルのアカウント検証規則に照らして確認します。 構成されたカスタム認証拡張機能は、追加の検証を行うことや、ディレクトリ照合に代わる役割を果たすことができます。
+
+### プロファイルを評価から運用環境に移動する
+
+評価でユーザーに対して検証が機能することが確認されたら、プロファイルを更新して完全なフローを有効にします。
+
+1. **検証済み ID**&gt;**ID 検証プロファイル**&gt;**プロファイル**に移動し、プロファイルを開きます。
+2. ユーザーグループ、検証方法、クレームの照合、カスタム拡張機能の構成を確認します。
+3. モードを切り替える前に、選択したジャーニーが構成されていることを確認してください:
+
+    - アカウント回復の場合は、テナントのアカウント回復ポリシーを有効にして、復旧後のアクションを選択します。
+    - サインイン時に確認するには、必要な条件付きアクセス ポリシーを構成して保存します。
+    - オンボーディングについては、プロファイルの作成とは別にオンボーディング構成を完了してください。
+4. **プロファイル モード**を開き、**運用**を選択します。
+5. 更新された構成を確認し、プロファイルを保存します。 **プロファイル**に戻り、**モード**に**運用環境**が表示されていることを確認します。
+6. プロファイルの適用範囲を拡大する前に、少人数のユーザーグループを対象に、ユーザー体験のすべてのプロセスを検証します。
+
+Caution
+
+**運用環境**に切り替える前に、スコープ内のユーザーを確認します。 意図したユーザーのみが検証プロセスに参加できることを確認してください。
+
+復旧プロファイルの場合、運用モードだけではテナントのアカウント回復ポリシーは有効になりません。 アカウント回復設定で、テナントの有効化、一時アクセス パス (TAP) 発行、および古い資格情報のクリーンアップを構成します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5537,8 +6754,6 @@ Microsoft 365開発者プログラムには、対象となるサブスクリプ�
 ## ドメインを分散識別子 (DID) にリンクする - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind
-- Service: entra-verified-id
-- Article date: 2024-12-18
 - Summary: ドメインを分散識別子 (DID) にリンクする方法について説明します。
 
 ### 概要
@@ -5670,12 +6885,85 @@ DID 登録を成功させるには、DID ドキュメントを公開する必要
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/verified-id/how-to-get-verified-id-my-account"} -->
+## マイ アカウントからMicrosoft Entra Verified IDを取得する - Microsoft Entra Verified ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-get-verified-id-my-account
+- Summary: 既存の VerifiedEmployee 発行プロファイルまたは対象 ID 検証プロファイルを使用して、マイ アカウントからMicrosoft Entra Verified ID資格情報を取得します。
+
+[マイ アカウント] を使用して、組織がユーザーに提供する Microsoft Entra Verified ID 資格情報を取得します。 この記事では、各発行パスを制御する構成と、Microsoft Authenticatorで資格情報を取得する方法について説明します。 開始する前に、「前提条件」のアカウントとMicrosoft Authenticator要件を確認してください。
+
+マイ アカウントは、テナントによって発行された `VerifiedEmployee` 資格情報の既存の発行フローを保持します。 その他のテナント発行の資格情報の種類と ID 検証プロバイダーの Verified IDs の場合、ID 検証プロファイルの構成とユーザーのターゲット設定によって可用性が異なります。
+
+サインインして資格情報の取得を選択すると、マイ アカウントのセルフサービス発行が開始されます。 これは、保護されたサインイン体験中のマイ アクセス アクセス パッケージ要求フローまたはインライン発行ではありません。
+
+### Prerequisites
+
+- [マイ アカウント](https://myaccount.microsoft.com)にサインインできるアカウント。
+- `VerifiedEmployee` の場合は、組織の既存のマイ アカウント発行設定からアクセスします。
+- その他のテナント発行の資格情報または本人確認プロバイダーの確認済み ID の場合は、セルフサービス発行を有効にし、お使いのアカウントをターゲットとする ID 確認プロファイル。
+- 資格情報を受け取るには、Microsoft Authenticator を使用します。
+- プロバイダーまたは組織の発行サイトへのアクセス (その資格情報が外部発行体験を使用する場合)。
+
+管理者の設定には、Microsoft Entra Verified ID と、該当する発行者またはプロバイダーの構成設定を準備してください。 [テナントのセットアップ ガイド](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick)では、既存の職場の資格情報の発行について説明します。 プロファイルベースの構成には [ID 検証プロファイルの作成](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile) を使用します。
+
+目的のシナリオの [ID 検証ライセンス要件](https://learn.microsoft.com/ja-jp/entra/fundamentals/licensing#identity-verification) を確認します。 基本の検証済み ID の発行と統合されたオンボーディングまたは回復のフローには、個別のエンタイトルメント要件があります。マイ アカウントで資格情報を取得しても、それらの統合されたフローの対象資格は確立されません。
+
+### 資格情報をセルフサービス発行で利用可能にする
+
+管理者の構成では、マイ アカウントが提供する資格情報を制御します。 `VerifiedEmployee` はテナント発行の資格情報ですが、その検出と発行では既存の My Account 構成が引き続き使用されます。 その他のテナント発行の資格情報の種類と本人確認プロバイダーの確認済み ID では、ID 確認プロファイルが使用されます。
+
+プロファイル ベースのパスの場合、プロバイダー サブスクリプションまたは資格情報の構成だけでは不十分です。 プロファイルは、セルフサービス発行を有効にし、サインインしているユーザーをターゲットにする必要があります。
+
+1. 提供する資格情報とその発行ルートを特定します。 次の表を使用して、対応する構成を選択します。
+2. 該当する発行ルートを構成します。
+
+    - `VerifiedEmployee`の場合は、[クイック Microsoft Entra Verified ID セットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials)の既存のマイ アカウント発行とグループ コントロールを使用します。 このパスは、ID 確認プロファイルのターゲットには移動しません。
+    - テナントが発行した資格情報の種類が `VerifiedEmployee`ではない場合は、**テナントが発行した資格情報** の検証方法を使用して ID 検証プロファイルを構成します。 資格情報の種類を選択し、組織のポータルの発行 URL を構成します。
+    - 本人確認プロバイダーの確認済み ID の場合は、**本人確認プロバイダー**の確認方法を使用して ID 確認プロファイルを構成します。 Microsoft Security Store を使用してプロバイダーを構成し、プロファイルで選択します。
+3. プロファイル ベースのパスの両方で、プロファイルでセルフサービス発行を有効にし、対象範囲のユーザー グループを構成します。 共有プロファイルの設定については、[ID 検証プロファイルの作成](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile) を参照してください。 組織の発行先を確認してから、ユーザーに提供するようにします。
+4. 対象となるアカウントと、構成されたスコープ外のアカウントを使用してテストします。 [マイ アカウント] タイルが表示されるかどうかだけでなく、提示された認証情報と到達先を確認します。
+
+| 提供される資格情報 | マイ アカウントで使用する構成 | 発行エクスペリエンス |
+| --- | --- | --- |
+| 種類が `VerifiedEmployee` のテナント発行の認証情報。 | 既存のマイ アカウント発行設定とグループ コントロール。 | 既存の発行フローを続行し、Microsoft Authenticatorで QR コードをスキャンします。 |
+| `VerifiedEmployee` 以外の種類のテナント発行クレデンシャル。 | **[テナント発行の資格情報]** を使用し、セルフサービス発行が有効になっており、発行 URL が設定され、ユーザーが範囲内に収まっている、ID 確認プロファイル。 | 組織の設定された発行ポータルに進み、資格情報を取得します。 |
+| 本人確認プロバイダーの確認済み ID。 | **[本人確認プロバイダー]** を使用し、プロバイダーが構成済みで、セルフサービス発行が有効になっており、ユーザーが範囲に収まっている、ID 確認プロファイル。 | 新しいブラウザー タブでプロバイダーの発行体験を開き、プロバイダーが発行した検証済み ID をMicrosoft Authenticatorで受け取ります。 |
+
+### [マイ アカウント] から資格情報を取得する
+
+[マイ アカウント] には、あなたが利用できる資格情報が表示されます。 資格情報の選択は、別のシナリオでその資格情報が受け入れられることを保証するものではありません。
+
+1. 組織がこの資格情報に使用しているアカウントで [\[マイ アカウント\]](https://myaccount.microsoft.com) にサインインします。
+2. **[自分の確認済み ID を取得する]** を選択します。
+3. 複数の資格情報が提供されている場合は、取得するように組織から求められた資格情報を選択します。 対象の資格情報が 1 つある場合は、その発行フローに直接進みます。
+4. 該当する発行パスを完了します。
+
+    - テナント発行の`VerifiedEmployee`資格情報の場合は、Microsoft Authenticator で表示された QR コードをスキャンし、既存の発行フローを完了してください。
+    - テナントが発行した資格情報の種類が `VerifiedEmployee` ではない場合は、組織の発行ポータルの手順に従います。 宛先は ID 確認プロファイルから取得し、ポータルは発行を処理します。
+    - ID 検証プロバイダーの検証済み ID の場合は、新しいブラウザー タブでプロバイダーの指示に従い、Microsoft Authenticatorで資格情報の受信フローを完了します。
+5. 資格情報がMicrosoft Authenticatorで使用可能であることを確認します。 別の体験で資格情報が要求されたら、その体験で受け入れられる資格情報を提示してください。
+
+Note
+
+マイ アカウントを使用して検証済み ID を取得しても、別のサービスで ID 検証要求が完了しません。 サービスから確認済み ID の提示を求められた場合は、そのサービスの指示に従います。
+
+### 検証済み ID の取得に関するトラブルシューティング
+
+| 現象 | チェック |
+| --- | --- |
+| 想定されるプロバイダーの確認済み ID または `VerifiedEmployee` ではないテナント発行の資格情報が提供されていません。 | ID 検証プロファイルの資格情報またはプロバイダーの構成、セルフサービス発行設定、およびユーザー のターゲット設定を確認するように管理者に依頼します。 |
+| `VerifiedEmployee`クレデンシャルは提供されません。 | ID 検証プロファイルのターゲット設定ではなく、既存のマイ アカウント発行設定とグループ コントロールを確認するように管理者に依頼します。 |
+| 発行は開始されますが、プロバイダーが完了していません。 | プロバイダーの発行エクスペリエンスに関するヘルプについては、管理者にお問い合わせください。 |
+| 組織のポータルでは、想定されたテナント発行の資格情報は発行されません。 | ポータルの所有者に問い合わせてください。ポータルは、その発行フローを制御します。 |
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/verified-id/how-to-issuer-revoke"} -->
 ## 発行者として検証可能な資格情報を取り消す方法 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-issuer-revoke
-- Service: entra-verified-id
-- Article date: 2025-06-25
 - Summary: 発行済みの検証可能な資格情報を取り消す方法について説明します。
 
 ### 概要
@@ -5834,8 +7122,6 @@ Microsoft Entra Verified ID には、検証可能な資格情報データは保�
 ## Microsoft Entra の検証済み ID をオプトアウトする - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-opt-out
-- Service: entra-verified-id
-- Article date: 2025-01-21
 - Summary: Microsoft Entra の検証済み ID をオプトアウトする方法について説明します。
 
 ### 概要
@@ -5883,8 +7169,6 @@ Microsoft Entra Verified ID サービスのオプトアウトが完了すると�
 ## Web サイト ID を登録する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-register-didwebsite
-- Service: entra-verified-id
-- Article date: 2024-12-18
 - Summary: did:web の Web サイト ID を登録する方法について説明します。
 
 ### 概要
@@ -5936,8 +7220,6 @@ DID ドキュメントには発行者の公開キーが含まれており、発�
 ## 署名キーをローテーションする - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-rotate-keys
-- Service: entra-verified-id
-- Article date: 2025-01-31
 - Summary: Microsoft Entra の検証済み ID 署名キーをローテーションする方法について説明します。
 
 ### 概要
@@ -5998,8 +7280,6 @@ Key Vault の管理ポータルでは、ローテーション機能を使用し�
 ## ID トークン ヒントの検証可能な資格情報を作成する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart
-- Service: entra-verified-id
-- Article date: 2025-01-31
 - Summary: この記事では、クイックスタートを使用して ID トークン ヒントのカスタムの検証可能な資格情報を作成する方法について説明します。
 
 ### 概要
@@ -6108,8 +7388,6 @@ Key Vault の管理ポータルでは、ローテーション機能を使用し�
 ## ID トークンの検証可能な資格情報を作成する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-idtoken
-- Service: entra-verified-id
-- Article date: 2025-01-17
 - Summary: クイックスタートを使用して ID トークンのカスタム資格情報を作成する方法について説明します
 
 ### 概要
@@ -6325,8 +7603,6 @@ Von Bedeutung
 ## 複数の証明を使用して検証可能な資格情報を作成する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-multiple
-- Service: entra-verified-id
-- Article date: 2025-01-17
 - Summary: クイック スタートを使用して、複数の構成証明を含むカスタム資格情報を作成する方法について説明します。
 
 ### 概要
@@ -6465,8 +7741,6 @@ JSON ルール定義には、2 つの異なるソースから要求値を取得�
 ## 既存の検証可能な資格情報からの要求を提示して、検証可能な資格情報を発行する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-presentation
-- Service: entra-verified-id
-- Article date: 2025-01-21
 - Summary: クイック スタートを使用して、他の検証可能な資格情報構成証明からカスタム資格情報を作成する方法について説明します。
 
 ### 概要
@@ -6593,8 +7867,6 @@ JSON 構成証明の定義には、**プレゼンテーション**名が含ま�
 ## 自己主張された主張の検証可能な資格情報を作成する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-selfissued
-- Service: entra-verified-id
-- Article date: 2025-01-17
 - Summary: クイックスタートを使用して、自己発行クレームのカスタム資格情報を作成する方法について説明します。
 
 ### 概要
@@ -6707,8 +7979,6 @@ JSON 構成証明の定義には、**selfIssued** 名と要求マッピング �
 ## チュートリアル - ディレクトリ ベースの要求に対して Microsoft Entra の検証済み ID 資格情報を発行する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-verifiedemployee
-- Service: entra-verified-id
-- Article date: 2025-01-31
 - Summary: このチュートリアルでは、サンプル アプリを使用して、ディレクトリ ベースの要求で検証可能な資格情報を発行する方法について説明します。
 
 ### 概要
@@ -6812,8 +8082,6 @@ Microsoft Entra ユーザー プロファイルの完全な[プロパティの�
 ## Microsoft Entra 確認済み ID ネットワークを使用する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/how-use-vcnetwork
-- Service: entra-verified-id
-- Article date: 2025-04-30
 - Summary: この記事では、Microsoft Entra 確認済み ID ネットワークを使用して資格情報を確認する方法について説明します。
 
 ### 概要
@@ -6868,8 +8136,6 @@ Microsoft Entra 確認済み ID ネットワークを使用すると、このプ
 ## Microsoft Entra Verified ID - IDV パートナー ギャラリー - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners
-- Service: entra-verified-id
-- Article date: 2026-11-13
 - Summary: Microsoft Entra Verified ID の本人確認パートナーと、リモート オンボード、セキュア アクセス、アカウント回復のための統合の詳細を確認します。
 
 ### 概要
@@ -6925,8 +8191,6 @@ ID 検証 (IDV) パートナー ネットワークは、シームレスなエン
 ## 検証済み ID API の統合 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/integration-guidance
-- Service: entra-verified-id
-- Article date: 2025-11-04
 - Summary: ソリューションに Microsoft Entra Verified ID を実装する方法について説明します。
 
 ### 概要
@@ -7016,8 +8280,6 @@ ID 検証 (IDV) パートナーは、検証済み ID 要求サービス REST API
 ## Microsoft Entra 確認済み ID のアーキテクチャの概要 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/introduction-to-verifiable-credentials-architecture
-- Service: entra-verified-id
-- Article date: 2024-12-16
 - Summary: ソリューションを計画および設計するための基礎に関する情報について説明します
 
 ### 概要
@@ -7264,8 +8526,6 @@ Woodgrove では、他の組織との新しいビジネス関係の追加や、�
 ## Request Service REST API の発行要求を指定する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api
-- Service: entra-verified-id
-- Article date: 2025-01-30
 - Summary: 検証可能な資格情報を発行する方法について説明します。
 
 ### 概要
@@ -7501,8 +8761,6 @@ Request Service REST API により、コールバック エンドポイントに
 ## 発行者サービスの通信の例 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/issuer-openid
-- Service: entra-verified-id
-- Article date: 2025-04-30
 - Summary: ID プロバイダーと発行者サービスの間の通信の詳細
 
 ### 概要
@@ -7632,8 +8890,6 @@ ID トークンは JWT コンパクト シリアル化形式を使用する必�
 ## Microsoft Entra 確認済み ID の発行ソリューションを計画する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/plan-issuance-solution
-- Service: entra-verified-id
-- Article date: 2024-12-17
 - Summary: エンドツーエンドの発行ソリューションを計画する方法について説明します。
 
 ### 概要
@@ -7879,8 +9135,6 @@ Key Vault の実装と操作について詳しくは、「[Key Vault を使用�
 ## Microsoft Entra Verified ID 検証ソリューションを計画する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/plan-verification-solution
-- Service: entra-verified-id
-- Article date: 2024-12-16
 - Summary: 検証ソリューションを計画および設計するための基本的な情報について説明します。
 
 ### 概要
@@ -8161,8 +9415,6 @@ Microsoft Entra Verified ID は現在、[DID Web](https://w3c-ccg.github.io/did-
 ## Request Service REST API の検証要求を指定する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api
-- Service: entra-verified-id
-- Article date: 2025-01-30
 - Summary: 検証可能な資格情報でプレゼンテーション要求を開始する方法について説明します。
 
 ### 概要
@@ -8424,8 +9676,6 @@ faceCheck 型には、資格情報の提示中にライブネス チェックを
 ## Microsoft Entra Verified IDによるリモート オンボードの概要 - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/remote-onboarding-new-employees-id-verification
-- Service: entra-verified-id
-- Article date: 2026-11-03
 - Summary: 組み込みの ID 検証と、ライフサイクル ワークフローと、Microsoft Entra Verified ID REST API を使用するカスタム オンボード ポータルを比較します。
 
 Microsoft Entra Verified IDを使用したリモート オンボードでは、政府発行の ID ベースの構成証明を使用して、組織の信頼境界内にまだいないユーザーとの信頼を確立するのに役立ちます。
@@ -8490,8 +9740,6 @@ Microsoft Entra Verified IDを使用したリモート オンボードでは、�
 ## ルールと表示の定義リファレンス - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/rules-and-display-definitions-model
-- Service: entra-verified-id
-- Article date: 2025-01-31
 - Summary: ルールと表示の定義リファレンス
 
 ### 概要
@@ -8700,8 +9948,6 @@ Authenticator 内からユーザーをサインインさせる場合、OpenID Co
 ## Microsoft Entra Verified ID のサービス パートナー ギャラリー - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/services-partners
-- Service: entra-verified-id
-- Article date: 2025-12-03
 - Summary: サービス パートナーによって Verified ID を拡張し迅速に処理する方法について説明します。
 
 ### 概要
@@ -8739,8 +9985,6 @@ Authenticator 内からユーザーをサインインさせる場合、OpenID Co
 ## 署名キーをアップグレードする - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/signing-key-upgrade
-- Service: entra-verified-id
-- Article date: 2025-01-31
 - Summary: FIPS 準拠になるように Microsoft Entra Verified ID 署名キーをアップグレードする方法について説明します。
 
 ### 概要
@@ -8796,8 +10040,6 @@ DID ドキュメントから古い P-256K キーを削除する場合は、ユ�
 ## チュートリアル - VerifiedID で Microsoft Authenticator を設定して使用する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/using-authenticator
-- Service: entra-verified-id
-- Article date: 2025-01-06
 - Summary: このチュートリアルでは、VerifiedID に Microsoft Authenticator をインストールして使用する方法について説明します。
 
 ### 概要
@@ -8944,8 +10186,6 @@ Microsoft サポート ケース中に、Microsoft Authenticator アプリから
 ## チュートリアル - Microsoft Entra Verified IDで Face Check を使用する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck
-- Service: entra-verified-id
-- Article date: 2026-05-07
 - Summary: Face Check with Microsoft Entra Verified IDを設定して使用して、エンタープライズ規模でユーザーのプライバシーを保護する高保証の顔照合検証を行う方法について説明します。
 
 ### 概要
@@ -9317,8 +10557,6 @@ Verified ID サービスは、デバイス上ではなくクラウドで検証�
 ## Microsoft Entra Verified ID Network API - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/vc-network-api
-- Service: entra-verified-id
-- Article date: 2025-01-30
 - Summary: Microsoft Entra Verified ID Network API の使用方法について説明します
 
 ### 概要
@@ -9441,8 +10679,6 @@ Content-type: application/json
 ## チュートリアル - アプリケーションから Microsoft Entra 確認済み ID の資格情報を発行する - Microsoft Entra Verified ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-issuer
-- Service: entra-verified-id
-- Article date: 2025-04-30
 - Summary: このチュートリアルでは、サンプル アプリを使用して検証可能な資格情報を発行する方法について説明します。
 
 ### 概要
@@ -9698,918 +10934,4 @@ public async Task<ActionResult> issuanceRequest()
     ...
 }
 ```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verifiable-credentials-configure-tenant"} -->
-## チュートリアル: Microsoft Entra の検証済み ID の詳細設定 - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant
-- Service: entra-verified-id
-- Article date: 2026-11-23
-- Summary: このチュートリアルでは、検証済み ID サービスをサポートするようにテナントを手動で構成する方法について説明します。
-
-### 概要
-
-検証済み ID の詳細設定は、検証済み ID を設定するために従来から使用されている方法であり、管理者は、この方法で、さまざまなコンポーネントを手動で構成します。 これには、Azure Key Vault の設定、分散 ID の登録、ドメインの確認が含まれます。 詳細設定により、構成プロセスを完全に制御でき、すべての詳細が組織の特定の要件を満たすことが保証されます。 これは、カスタマイズされたセットアップが必要な企業に最適です。
-
-詳細設定には、次の手順が含まれます。
-
-1. **Azure Key Vaultの構成**: 資格情報の署名と検証に使用されるキーを安全に格納および管理します。
-2. **分散 ID の登録**: 分散型識別子 (DID) を作成して登録し、信頼できる ID を確立します。
-3. **ドメインの確認**: ドメインが DID に正しくリンクされていることを確認し、認証情報の信頼できるソースを提供します。
-
-このチュートリアルでは、次の方法について説明します。
-
-- Azure Key Vault インスタンスを作成する。
-- 詳細セットアップを使用して、検証済み ID サービスを構成します。
-- アプリケーションを Microsoft Entra ID に登録します。
-
-次の図は、確認済み ID のアーキテクチャと、構成するコンポーネントです。
-
-[Image: Microsoft Entra Verified ID アーキテクチャを示す図。]
-
-### 前提条件
-
-- 構成するディレクトリの [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) アクセス許可があることを確認します。 アプリ登録タスクを実行する必要がある場合は、[アプリケーション管理者の](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) アクセス許可も必要です。 [全体管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロールにもこれらのアクセス許可がありますが、他のロールの組み合わせがニーズを満たしていない場合にのみ使用してください。
-- Azure Key Vault をデプロイする Azure サブスクリプションまたはリソース グループに対する[共同作成者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#contributor)ロールがあることを確認します。
-- Key Vault のアクセス許可を指定していることを確認します。 詳細については、「[Azure のロールベースのアクセス制御を使用して Key Vault のキー、証明書、シークレットへのアクセス権を付与する](https://learn.microsoft.com/ja-jp/azure/key-vault/general/rbac-guide)」を参照してください。
-
-### Key Vault を作成します
-
-[Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts)は、シークレットとキーのセキュリティで保護されたストレージとアクセス管理を可能にするクラウド サービスです。 確認済み ID サービスでは、公開キーと秘密キーが Azure Key Vault に格納されます。 これらのキーは、資格情報の署名と検証に使用されます。
-
-使用できる Azure Key Vault インスタンスがない場合は、[こちらの手順](https://learn.microsoft.com/ja-jp/azure/key-vault/general/quick-create-portal)に従って、Azure portal を使用してキー コンテナーを作成します。
-
-注
-
-検証済み ID サービスには [、キー コンテナーへのアクセス権が必要です](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts)。 ボールトの作成者アカウントには、キーを作成および削除するためのアクセス許可が必要です。 また、検証済み ID のドメイン バインドを作成できるように、署名するアクセス許可も必要です。
-
-#### キーボールトへのアクセスを管理する
-
-検証済み ID を設定する前に、Key Vault への[アクセス](https://learn.microsoft.com/ja-jp/azure/key-vault/general/rbac-guide)が必要です。 検証済み ID 管理者アカウントと、作成した Request Service API プリンシパルの両方に対して、キー保管庫へのアクセス権限を付与します。
-
-キー コンテナーを作成すると、検証可能な資格情報によって、メッセージ セキュリティを確保するために使用される一連のキーが生成されます。 これらのキーは、Key Vault に格納されます。 検証可能な資格情報の署名にはキー セットを使用します。
-
-### 確認済み ID を設定する
-
-[Image: 検証可能な資格情報を設定する方法を示すスクリーンショット。]
-
-確認済み ID を設定するには、次の手順に従います。
-
-1. **認証ポリシー管理者**ロールを使用して **Microsoft Entra 管理センター**にサインインします。
-2. 左側のメニューで、**[確認済み ID]** の下の **[概要]** を選択します。
-3. 中央のメニューから、**[セットアップ]** タブを選択し、**[詳細設定]** を選択します。
-4. [ **Configure organization settings]\(組織設定の構成\) を選択します**。
-5. 次の情報を指定して、組織を設定します。
-
-    1. **組織名**: 検証済み ID 内でビジネスを参照する名前を入力します。 顧客にこの名前は表示されません。
-    2. **信頼されたドメイン**: ドメイン名を入力します。 指定した名前は、分散化 ID (DID) ドキュメントのサービス エンドポイントに追加されます。 ドメインは、ユーザーがお客様のビジネスについて知っている具体的な何かに DID をバインドするものです。 Microsoft Authenticator とその他のデジタル ウォレットでは、DID がドメインにリンクされていることを検証するために、この情報を使用します。 DID を検証できる場合、ウォレットには検証済み記号が表示されます。 ウォレットが DID を確認できない場合、資格情報の発行者が、検証できなかった組織であることをユーザーに通知します。
-
-        重要
-
-        ドメインはリダイレクトとして使用できません。 そうしないと、DID とドメインはリンクできません。 ドメインに HTTPS を使用してください。 (例: `https://did.woodgrove.com`)。
-    3. **Key vault**: 前に作成した Key vault を選択します。
-6. **[保存]** を選択します。
-
-    [Image: 検証可能な資格情報の最初の手順を設定する方法を示すスクリーンショット。]
-
-### アプリケーションを Microsoft Entra ID に登録します
-
-アプリケーションは、資格情報を発行または検証できるように Microsoft Entra 確認済み ID を呼び出す必要があるときに、アクセス トークンを取得する必要があります。 アクセス トークンを取得するには、アプリケーションを登録し、確認済み ID 要求サービスに対する API アクセス許可を付与する必要があります。 たとえば、Web アプリケーションには次の手順を使用します。
-
-1. 適切な管理者アクセス許可を使用して、**Microsoft Entra 管理センター** にサインインします。
-2. **[Microsoft Entra ID]** を選びます。
-3. **[アプリケーション]** で **[アプリの登録]**&gt;**[新規登録]** の順に選択します。
-
-    [Image: 新しいアプリケーション登録を選択する方法を示すスクリーンショット。]
-4. アプリケーションの表示名を入力します。 たとえば、*verifiable-credentials-app* と指定します。
-5. **[サポートされているアカウントの種類]** で、 **[Accounts in this organizational directory only (Default Directory only - Single tenant)](この組織ディレクトリのアカウントのみ (既定のディレクトリのみ - シングル テナント))** を選択します。
-6. **[登録]** を選択して、アプリケーションを作成します。
-
-    [Image: 検証可能な資格情報アプリを登録する方法を示すスクリーンショット。]
-
-#### アクセス トークンを取得するためにアクセス許可を付与する
-
-この手順では、**検証可能な資格情報サービス要求**のサービス プリンシパルにアクセス許可を付与します。
-
-必要なアクセス許可を追加するには、次の手順に従います。
-
-1. **verifiable-credentials-app** アプリケーション詳細ページで作業を続けます。 **[API のアクセス許可]**&gt;を選択し、**アクセス許可を追加**します。
-
-    [Image: 検証可能な資格情報アプリにアクセス許可を追加する方法を示すスクリーンショット。]
-2. **[所属する組織で使用している API]** を選択します。
-3. **検証可能な資格情報サービス要求**サービス プリンシパルを検索し、選択します。
-
-    [Image: サービス プリンシパルを選択する方法を示すスクリーンショット。]
-4. **[アプリケーションのアクセス許可]** を選択し、 **[VerifiableCredential.Create.All]** を展開します。
-
-    [Image: 必要なアクセス許可を選択する方法を示すスクリーンショット。]
-5. **[アクセス許可の追加]** を選択します.
-6. **[&lt;テナント名&gt; に管理者の同意を与えます]** を選択します。
-
-範囲を異なるアプリケーションに分離する場合、発行とプレゼンテーションのアクセス許可を別々に付与することを選択できます。
-
-[Image: 発行またはプレゼンテーションの詳細なアクセス許可を選択する方法を示すスクリーンショット。]
-
-### 分散化 ID を登録してドメインの所有権を確認する
-
-Azure Key Vault が設定され、サービスに署名キーが設定されたら、セットアップの手順 2 と 3 を完了する必要があります。
-
-[Image: 検証可能な資格情報のセットアップ手順 2 と 3 を示すスクリーンショット。]
-
-1. [認証ポリシー管理者](https://entra.microsoft.com)ロールを使用して [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)にサインインします。
-2. **[確認済 ID]** を選択します。
-3. 左側のメニューから **[概要]** を選びます。
-4. 中央のメニューから、記事「**did:web に分散化 ID を登録する方法**」の手順に従って、[\[Register decentralized ID\] (分散化 ID の登録)](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-register-didwebsite) を選択して DID ドキュメントを登録します。 ドメインの確認を続けるには、先にこの手順を完了しておく必要があります。
-5. 中央のメニューから、「**分散識別子 (DID)** への[ドメイン所有権](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind)の確認」の手順に従って、ドメインの所有権の確認を選択してドメインを確認します。
-
-検証手順が正常に完了し、3 つの手順すべてに緑色のチェックマークが付いた後、次のチュートリアルに進む準備ができました。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verifiable-credentials-configure-tenant-quick"} -->
-## チュートリアル - Microsoft Entra Verified ID 用のテナントの簡易設定 - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick
-- Service: entra-verified-id
-- Article date: 2026-04-02
-- Summary: このチュートリアルでは、Verified ID サービスをサポートするようにテナントをすばやく構成する方法について説明します。
-
-### 概要
-
-クイック検証 ID のセットアップでは、[ **作業の開始** ] ボタンを 1 回選択するだけで、管理者が完了する必要があるいくつかの構成手順が削除されます。 簡易設定では、署名キーの生成、分散化 ID の登録、ドメインの所有権の検証が行われます。 また、確認済みのワークプレース資格情報も作成されます。
-
-このチュートリアルでは、簡易設定を使用して、検証可能な資格情報サービスを使用するように Microsoft Entra テナントを構成する方法について説明します。
-
-具体的には、次の方法を学習します。
-
-- クイック セットアップを使用して、検証済み ID サービスを構成します。
-- MyAccount での検証済みワークプレース資格情報の発行を制御します。
-
-検証可能な資格情報サービスを使用するように Microsoft Entra テナントをすばやく設定するには、このビデオをご覧ください。
-
-### 前提条件
-
-- 構成するディレクトリの [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) アクセス許可が必要です。 アプリ登録タスクを実行する必要がある場合は、[アプリケーション管理者の](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator) アクセス許可も必要です。
-- Microsoft Entra テナントに [カスタム ドメインが登録されている](https://learn.microsoft.com/ja-jp/entra/identity/users/domains-manage)ことを確認します。 ドメインを登録していない場合、セットアップでは既定で高度なセットアップ エクスペリエンスに設定されます。
-
-Note
-
-クイック セットアップ方法は、EDU Microsoft Entra テナントでは現在サポートされていません。
-
-### Verified ID の簡易設定のしくみ
-
-- Microsoft は、特定のリージョン内の複数のテナント間で共有署名キーを管理します。 Azure Key Vault をデプロイする必要がなくなりました。
-- 発行と検証には、テナントごとの 1 秒あたりの要求数 (RPS) が 2 つあります。
-- 共有キーであるため、発行された資格情報の有効期間は最大 6 か月に制限されます。
-- 検証済み ID は、Microsoft Entra テナントに [登録されているカスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/identity/users/domains-manage) をドメイン検証に使用します。 ドメインを確認するために DID 構成 JSON をアップロードする必要がなくなりました。 テナントに対してカスタム ドメインを登録していないと、簡易設定方法を使用して Verified ID を設定することはできません。
-- [テナントのブランド](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-customize-branding#before-you-begin)をカスタマイズしている場合、VerifiedEmployee の既定の資格情報がそこからロゴと背景色を取得します。 他の値を使用しない場合、または希望しない場合は、セットアップが完了した後に変更を加えることができます。
-- 分散化識別子 (DID) には `did:web:verifiedid.entra.microsoft.com:tenantid:authority-id` のような名前が付けられ、DID ドキュメントは [did:web 仕様](https://w3c-ccg.github.io/did-method-web/#create-register)に従って検出可能です。
-
-Note
-
-簡易設定が要件を満たしていない場合は、[\[詳細設定\]](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant) を使用します。
-
-### 確認済み ID を設定する
-
-Microsoft Entra テナントにカスタム ドメインが登録されている場合は、この **[作業の開始** ] オプションが表示されます。 カスタム ドメインを登録していない場合は、Verified ID を設定する前に登録するか、[詳細設定](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant)を使用して続行してください。
-
-[Image: 検証可能な資格情報を設定する方法を示すスクリーンショット。]
-
-確認済み ID を設定するには、次の手順のようにします。
-
-1. 適切な管理者アクセス許可を使用して、[Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
-2. **[Verified ID]** を選びます。
-3. 左側のメニューから、**[設定]** を選択します。
-4. [作業の開始] ボタン  選択します。
-5. Microsoft Entra テナントに複数のドメインを登録している場合は、Verified ID に使用するものを選びます。
-
-    [Image: ドメインの選択方法を示すスクリーンショット。]
-
-設定プロセスが完了すると、テナントの従業員の [MyAccount] ページで編集および提供できる既定のワークプレース資格情報が表示されます。
-
-[Image: 設定の完了方法を示すスクリーンショット。]
-
-### MyAccount が利用可能になり、ワークプレース資格情報の発行が簡素化される
-
-確認済みのワークプレース資格情報の発行が、[myaccount.microsoft.com](https://myaccount.microsoft.com/) 経由で利用できるようになりました。 ユーザーは、Microsoft Entra 資格情報を使用して **MyAccount** にサインインし、[確認済み ID の取得] オプションを使用して自分で **確認済** みの職場の資格情報を発行できます。
-
-[Image: myaccount 経由での発行を示すスクリーンショット。]
-
-管理者は、MyAccount の該当するオプションを削除するか、確認済みワークプレース資格情報を発行するためのカスタム アプリケーションを作成することができます。 MyAccount を使用して自分の資格情報を発行できるユーザーの特定のグループを選択することもできます。
-
-[Image: myaccount 経由で発行を制御する様子を示すスクリーンショット。]
-
-Note
-
-マイ アカウントを通じて資格情報を発行するために構成変更を行った場合、変更が有効になるまでに数分かかることがあります。
-
-### Microsoft Entra ID でアプリケーションの登録
-
-カスタム資格情報を使用する場合、または検証済み ID を発行または検証するために独自のアプリケーションを設定する場合は、アプリケーションを登録し、それに対する適切なアクセス許可を付与する必要があります。 詳細セットアップのこのセクションに従って、 [アプリケーションを登録します](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#register-an-application-in-microsoft-entra-id)。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verifiable-credentials-configure-verifier"} -->
-## チュートリアル - Microsoft Entra 確認済み ID の検証者を構成する - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-verifier
-- Service: entra-verified-id
-- Article date: 2025-04-30
-- Summary: このチュートリアルでは、資格情報を検証するようにテナントを構成する方法について説明します。
-
-### 概要
-
-[「アプリケーションから Microsoft Entra 確認済み ID の資格情報を発行する」](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-issuer)では、同じ Microsoft Entra テナントを使って資格情報を発行および確認する方法が説明されています。 発行者と検証者が別々の組織である実際のシナリオでは、検証者は独自の Microsoft Entra テナント *を* 使用して、他の組織によって発行された資格情報の検証を実行します。 このチュートリアルでは、最初の検証可能な資格情報 (検証済み資格情報エキスパート カード) を提示して検証するために必要な手順について説明します。
-
-検証者は、検証済み資格情報エキスパート カードを持つサブジェクトに対して特権のロックを解除します。 このチュートリアルでは、ローカル コンピューターからサンプル アプリケーションを実行します。検証済み資格情報エキスパート カードの提示が求められたら、それを検証します。
-
-この記事では、次の方法について説明します。
-
-- サンプル アプリケーション コードをローカル コンピューターにダウンロードする
-- Microsoft Entra テナントで Microsoft Entra 確認済み ID を設定する
-- 資格情報と環境の詳細を収集してサンプル アプリケーションをセットアップし、検証済み資格情報エキスパート カードの詳細を使用してサンプル アプリケーションを更新する
-- サンプル アプリケーションを実行し、検証可能な資格情報の発行プロセスを開始する
-
-### 前提条件
-
-- [Microsoft Entra 確認済み ID のテナントを設定する](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant)。
-- サンプル アプリをホストするリポジトリをクローンする場合、[Git](https://git-scm.com/downloads) をインストールする。
-- [Visual Studio Code](https://code.visualstudio.com/Download)、[Visual Studio](https://visualstudio.microsoft.com/downloads/)、または同様のコード エディター。
-- [.NET 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)。
-- [ngrok](https://ngrok.com/) をダウンロードし、無料アカウントにサインアップします。 組織で `ngrok` を使用できない場合は、この [FAQ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#i-cant-use-ngrok-what-do-i-do) をお読みください。
-- 最新バージョンの Microsoft Authenticator を備えたモバイル デバイス。
-
-### テナントの詳細を収集してサンプル アプリケーションを設定する
-
-Microsoft Entra 確認済み ID サービスを設定したので、お使いの環境と設定した検証可能な資格情報に関する情報を収集します。 これらの情報は、サンプル アプリケーションを設定するときに使用します。
-
-1. **[検証済み ID]** で、**[組織の設定]** を選びます。
-2. **テナント識別子**の値をコピーして、後で使うために記録します。
-3. **分散化識別子**の値をコピーして、後で使うために記録します。
-
-次のスクリーンショットは、必要な値をコピーする方法を示しています。
-
-[Image: Microsoft Entra 確認済み ID から必要な値をコピーする方法を示すスクリーンショット。]
-
-### サンプル コードのダウンロード
-
-このサンプル アプリケーションは .NET で利用でき、コードは GitHub リポジトリに保持されています。 [GitHub リポジトリ](https://github.com/Azure-Samples/active-directory-verifiable-credentials-dotnet)からサンプル コードをダウンロードするか、リポジトリを自分のローカル コンピューターにクローンします。
-
-```bash
-git clone git@github.com:Azure-Samples/active-directory-verifiable-credentials-dotnet.git 
-```
-
-### 検証可能な資格情報アプリを構成する
-
-作成した登録済みアプリケーションに対してクライアント シークレットを作成します。 このサンプル アプリケーションでは、トークンを要求するときに、このクライアント シークレットを使ってその ID を証明します。
-
-1. **Microsoft Entra ID** で、[アプリの**登録**] に移動します。
-2. 前に作成した **verifiable-credentials-app** アプリケーションを選択します。
-3. 名前を選択して、**アプリの登録の詳細**に移動します。
-4. **アプリケーション (クライアント) ID** の値をコピーして、後で使用できるように保存します。
-
-    [Image: アプリ ID を取得する方法を示すスクリーンショット。]
-5. **アプリ登録の詳細**で、メイン メニューの **[管理]** から **[証明書とシークレット]** を選択します。
-6. **[新しいクライアント シークレット]** を選択します。
-
-    1. **[説明]** ボックスにクライアント シークレットの説明を入力します (例: vc-sample-secret)。
-    2. **[有効期限]** で、シークレットが有効な期間 (6 か月など) を選びます。 その後、 **[追加]** を選択します。
-    3. シークレットの**値**を記録します。 この値は、後の手順で必要になります。 シークレットの値は、再度表示することも、その他の**どの方法でも**取得することができないため、表示されたらすぐに記録してください。
-
-この時点で、サンプル アプリケーションを設定するために必要なすべての情報が表示されます。
-
-### サンプル アプリケーションを更新する
-
-次に、サンプル アプリの発行者コードに変更を加えて、検証可能な資格情報の URL でそれを更新します。 この手順により、独自のテナントを使用して、検証可能な資格情報を発行できます。
-
-1. *active-directory-verifiable-credentials-dotnet-main* ディレクトリで **Visual Studio Code** を開きます。 *1. asp-net-core-api-idtokenhint* ディレクトリ内のプロジェクトを選択します。
-2. プロジェクトのルート フォルダーで、*appsettings.json* ファイルを開きます。 このファイルには、Microsoft Entra 確認済み ID 環境での資格情報に関する情報が含まれています。 前の手順で収集した情報を使用して、次のプロパティを更新します。
-
-    1. **Tenant ID**: ご自分のテナント ID
-    2. **Client ID**: ご自分のクライアント ID
-    3. **Client Secret**: ご自分のクライアント シークレット
-    4. **DidAuthority**: ユーザーの分散化識別子
-    5. **CredentialType**: ユーザーの資格情報の種類
-
-    CredentialManifest は、発行にのみ必要であり、表示のみを行う場合は、厳密には必要ありません。
-3. *appsettings.json* ファイルを保存します。
-
-次の JSON は、完全な *appsettings.json* ファイルを示しています。
-
-```json
-{
-  "VerifiedID": {
-    "Endpoint": "https://verifiedid.did.msidentity.com/v1.0/verifiableCredentials/",
-    "VCServiceScope": "3db474b9-6a0c-4840-96ac-1fceb342124f/.default",
-    "Instance": "https://login.microsoftonline.com/",
-    "TenantId": "aaaabbbb-0000-cccc-1111-dddd2222eeee",
-    "ClientId": "00001111-aaaa-2222-bbbb-3333cccc4444",
-    "ClientSecret": "A1bC2dE3fH4iJ5kL6mN7oP8qR9sT0u",
-    "CertificateName": "[Or instead of client secret: Enter here the name of a certificate (from the user cert store) as registered with your application]",
-    "DidAuthority": "did:web:...your-decentralized-identifier...",
-    "CredentialType": "VerifiedCredentialExpert",
-    "CredentialManifest":  "https://verifiedid.did.msidentity.com/v1.0/aaaabbbb-0000-cccc-1111-dddd2222eeee/verifiableCredentials/contracts/VerifiedCredentialExpert"
-  }
-}
-```
-
-### サンプル アプリを実行してテストする
-
-これで、サンプル アプリケーションを実行して、最初に検証された資格情報エキスパート カードを提示して確認する準備ができました。
-
-1. Visual Studio Code から、*Verifiable\_credentials\_DotNet* プロジェクトを実行します。 または、コマンド シェルから、次のコマンドを実行します。
-
-    ```bash
-    cd active-directory-verifiable-credentials-dotnet\1-asp-net-core-api-idtokenhint
-    dotnet build "AspNetCoreVerifiableCredentials.csproj" -c Debug -o .\bin\Debug\net6
-    dotnet run
-    ```
-2. 別のターミナルで、次のコマンドを実行します。 このコマンドは [ngrok](https://ngrok.com/) を実行して 5000 に URL を設定し、インターネット上で一般公開します。
-
-    ```bash
-    ngrok http 5000 
-    ```
-
-    注意
-
-    一部のコンピューターでは、`./ngrok http 5000` の形式でコマンドを実行する必要がある場合があります。
-3. ngrok によって生成された HTTPS URL を開きます。
-
-    [Image: ngrok のパブリック URL を取得する方法を示すスクリーンショット。]
-4. Web ブラウザーから **[Verify Credential](https://learn.microsoft.com/ja-jp/entra/verified-id/資格情報の検証)** を選択します。
-
-    [Image: サンプル アプリから [Verify Credential](https://learn.microsoft.com/ja-jp/entra/verified-id/資格情報の検証) を選択する方法を示すスクリーンショット。]
-5. お使いのモバイル デバイスを使用して、Authenticator アプリで QR コードをスキャンします。 QR コードのスキャンの詳細については、「[FAQ」セクション](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#scanning-the-qr-code)を参照してください。
-6. "*このアプリまたは Web サイトが危険である可能性がある*" という警告メッセージが表示されたら、 **[詳細設定]** を選択します。 ドメインが検証されていないため、この警告が表示されます。 このチュートリアルでは、ドメインの登録を省略できます。
-
-    [Image: 危険な認証アプリの警告で [詳細設定] を選択する方法を示すスクリーンショット。]
-7. 危険な Web サイトの警告で、 **[Proceed anyways (unsafe)](このまま続行 (安全ではありません))** を選択します。
-
-    [Image: 危険な警告を続行する方法を示すスクリーンショット。]
-8. **[許可]** を選択して要求を承認します。
-
-    [Image: プレゼンテーション要求を承認する方法を示すスクリーンショット。]
-9. 要求を承認すると、要求が承認されたことを確認できます。 また、ログを確認することもできます。 ログを表示するには、検証可能な資格情報を選択します。
-
-    [Image: 検証済み資格情報エキスパート カードを示すスクリーンショット。]
-10. 次に、 **[最近のアクティビティ]** を選択します。
-
-    [Image: 資格情報の履歴に移動する [最近のアクティビティ] ボタンを示すスクリーンショット。]
-11. **[最近のアクティビティ]** には、検証可能な資格情報の最近のアクティビティが表示されます。
-
-    [Image: 検証可能な資格情報の履歴を示すスクリーンショット。]
-12. サンプル アプリに戻ります。 検証可能な資格情報のプレゼンテーションが受信されたことが表示されます。
-
-    [Image: 検証可能な資格情報のプレゼンテーションが受信されたことを示すスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verifiable-credentials-faq"} -->
-## よく寄せられる質問 - Microsoft Entra の検証済み ID - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq
-- Service: entra-verified-id
-- Article date: 2025-04-30
-- Summary: 検証可能な資格情報についてよく寄せられる質問の回答を示します。
-
-### 概要
-
-このページには、Verifiable Credentials と分散化 ID に関してよく寄せられる質問が含まれています。 質問は、次の各セクションに整理されています。
-
-- 用語と基本
-- 分散化 ID に関する概念的な質問
-
-### 基本
-
-#### DID とは何ですか。
-
-分散化識別子 (DID) は、リソースへのアクセスのセキュリティ保護、資格情報の署名と検証、およびアプリケーション間のデータ交換の促進に使用される一意識別子です。 従来のユーザー名やメール アドレスとは異なり、エンティティは自分で DID を所有し、制御します (個人、デバイス、会社など)。 DID は、外部組織や信頼されている仲介者からは独立した存在です。 [W3C の分散化識別子の仕様](https://www.w3.org/TR/did-core/)では、DID についてさらに詳しく説明されています。
-
-#### DID が必要な理由
-
-デジタル信頼では、基本的に、参加者が ID を所有して制御する必要があります。ID の基礎は、識別子です。 集中型識別子ハニーポットに対して毎日大規模なシステム侵害および攻撃が行われる時代において、ID の分散化は、ユーザーと企業にとって重要なセキュリティ上のニーズになりつつあります。 ID を所有および制御する個人間では、検証可能なデータと証明を交換できます。 分散化資格情報環境を使用すると、現在手動で労力を要する多くのビジネス プロセスを自動化できます。
-
-#### 検証可能な資格情報とは何ですか。
-
-資格情報は私たちの日常生活の一部です。 運転免許証は、自動車を運転する能力があることを証明するために使われます。 大学の学位は教育レベルを証明するために使用でき、政府発行のパスポートは国や地域をまたいだ旅行をできるようにします。 検証可能な資格情報は、これらの種類の資格情報を、暗号化によってセキュリティで保護され、プライバシーを尊重し、コンピューターで検証可能な方法で Web 上で表現するメカニズムを提供します。 [W3C の検証可能な資格情報の仕様](https://www.w3.org/TR/vc-data-model/)では、検証可能な資格情報についてさらに詳しく説明されています。
-
-### 概念に関する質問
-
-#### ユーザーが電話を紛失した場合はどうなりますか。 ID を復旧することはできますか。
-
-ユーザーに復旧メカニズムを提供する方法は複数あり、それぞれに独自のトレードオフがあります。 Microsoft は現在、オプションを評価し、ユーザーのプライバシーと自己主権を尊重しながら、利便性とセキュリティを提供する復旧方法を設計しています。
-
-#### ユーザーが発行者または検証者からの要求を信頼するにはどうすればよいですか。 DID が組織にとって本当の DID であることは、どうすればわかりますか。
-
-検証済み ID は、よく知られている既存のシステムドメイン名に DID を接続するために、 [分散型 ID Foundation の既知の DID 構成仕様](https://identity.foundation/.well-known/resources/did-configuration/) を実装します。 Microsoft Entra Verified ID を使って作成された各 DID には、DID ドキュメントにエンコードされるルート ドメイン名を含めるオプションがあります。 リンクされたドメインの詳細については、「[ドメインを分散化識別子にリンクする](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind)」というタイトルの記事を参照してください。
-
-#### 検証済み ID の検証可能な資格情報のサイズ制限は何ですか?
-
-- 発行要求の場合 - 1 MB。
-- 検証可能な資格情報の写真 - 1 MB。
-- コールバックの結果 - 10 MB (受信なし)。
-
-#### ライセンス要件は何ですか?
-
-検証可能な資格情報を発行するための特別なライセンス要件はありません。
-
-#### Microsoft Entra Verified ID サービスをリセットするにはどうすればよいですか?
-
-リセットするには、Microsoft Entra Verified ID サービスをオプトアウトしてから再度オプトインする必要があります。 既存の検証可能な資格情報の構成がリセットされ、テナントは発行時と提示時に使用する新しい DID を取得します。
-
-1. [オプトアウト](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-opt-out)の手順に従います。
-2. Microsoft Entra Verified ID の[デプロイ手順](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick)に従って、サービスを再構成します。
-    1. Verified ID を手動で設定する場合は、Azure Key Vault の場所として、同じリージョンまたは最も近いリージョンを選択します。 同じリージョンを選択すると、パフォーマンスと遅延の問題を回避できます。
-3. 検証可能な資格情報サービスの[設定](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#set-up-verified-id)を完了します。 資格情報を再作成する必要があります。
-    1. また、テナントが新しい DID を保持するため、新しい資格情報を発行する必要もあります。
-
-#### Microsoft Entra テナントのリージョンを確認するにはどうすればよいですか?
-
-1. [Azure portal](https://portal.azure.com) で、**Microsoft Entra** Verified ID デプロイに使用するサブスクリプションの Microsoft Entra ID に移動します。
-2. [ **管理**] で [プロパティ] を選択 **します**。
-
-    [Image: 設定の削除とオプトアウトのスクリーンショット。]
-3. **国または地域**の値を参照してください。 値がヨーロッパの国またはリージョンの場合、Microsoft Entra Verified ID サービスはヨーロッパに設定されます。
-
-#### Microsoft Entra Verified ID は DID メソッドとして ION をサポートしていますか?
-
-検証済み ID では、2023 年 12 月までプレビュー段階の DID:ION メソッドがサポートされました。
-
-#### `did:ion`から did:web に移動するにはどうすればよいですか?
-
-`did:web` から `did:ion` に移動する場合は、[管理 API](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api) を使用して次の手順に従います。 機関を変更するには、すべての資格情報の再発行が必要です。
-
-##### 既存の `did:ion` 資格情報定義をエクスポートする
-
-1. `did:ion` 機関については、[ポータル](https://entra.microsoft.com/#view/Microsoft_AAD_DecentralizedIdentity/CardsListBlade)を使用して、既存の資格情報のすべての表示とルールの定義をコピーします。
-2. 複数の機関がある場合、`did:ion` 機関が既定の機関でなければ、管理 API を使用する必要があります。 Verified ID テナントで管理 API を使用して接続し、[機関を一覧表示](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#list-authorities)して、`did:ion` 機関の機関 ID を取得します。 次に、[コントラクト一覧表示](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#list-contracts) API を使用してコントラクトをエクスポートし、結果をファイルに保存して再作成できるようにします。
-
-##### 新しい did:web 機関を作成する
-
-1. [オンボード](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#onboarding) APIを使用して、新しい `did:web` 機関を作成します。 または、テナントに 1 つの `did:ion` 機関しかない場合は、サービスのオプトアウトを実行した後、オプトイン操作を実行して、検証済み ID 構成で再起動することもできます。 この場合、[\[簡易\]](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) と [\[手動\]](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant) 設定のどちらかを選択できます。
-2. 管理 API を使用して did:web 機関を設定する場合は、[DID ドキュメントの生成](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#generate-did-document)を呼び出して did ドキュメントを生成し、[既知のドキュメントの生成](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#well-known-did-configuration)を呼び出して、JSON ファイルをそれぞれの既知のパスにアップロードする必要があります。
-
-##### 資格情報の定義を再作成する
-
-新しい `did:web` 機関を作成するときは、資格情報の定義を再作成する必要があります。 オプトアウトして再度オンボーディングした場合は[ポータル](https://entra.microsoft.com/#view/Microsoft_AAD_DecentralizedIdentity/CardsListBlade)経由でこれを行うことができます。または、[契約作成](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#create-contract) API を使用して再作成する必要があります。
-
-##### 既存のアプリケーションを更新する
-
-1. 新しい `did:web authority` を使用するには、既存のアプリケーション (発行者/検証ツール アプリ) を更新します。 発行アプリの場合は、資格情報マニフェスト URL も更新します。
-2. テストの発行と検証は、新しい did:web 機関から行われます。 テストが成功したら、次の手順に進み、 `did:ion` 機関を削除します。
-
-##### `did:ion`権限の削除
-
-オプトアウトせずに再オンボードした場合は、古い `did:ion` 機関を削除する必要があります。 権限の [削除](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#delete-authority) API を使用して、 `did:ion` 機関を削除します。
-
-#### Microsoft Entra Verified ID サービスを再構成する場合、自分の DID をドメインに再リンクする必要がありますか?
-
-はい。サービスを再構成した後、検証可能な資格情報の発行と検証に使用される新しい DID がテナントに追加されます。 [新しい DID をドメインに関連付ける](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind)必要があります。
-
-#### "古い DID" の取得を Microsoft に要求できますか?
-
-いいえ。現時点では、サービスをオプトアウトした後にテナントの DID を保持することはできません。
-
-#### ngrok を使用できません。どうすればよいですか?
-
-[サンプル](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-issuer#prerequisites)のデプロイと実行に関するチュートリアルでは、アプリケーション プロキシとしての `ngrok` ツールの使用について説明されています。 IT 管理者が、企業ネットワークでこのツールを使用できないようにブロックしている場合があります。 別の方法は、[Azure App Service](https://learn.microsoft.com/ja-jp/azure/app-service/overview) にサンプルをデプロイし、クラウドで実行することです。 次のリンクは、それぞれのサンプルを Azure App Service にデプロイするのに役立ちます。 サンプルをホストするには、Free 価格レベルで十分です。 チュートリアルごとに、最初に Azure App Service インスタンスを作成し、アプリは既に作成しているためアプリの作成はスキップして、デプロイからチュートリアルを続ける必要があります。
-
-- Dotnet - [App Service に発行する](https://learn.microsoft.com/ja-jp/azure/app-service/quickstart-dotnetcore?tabs=net60&pivots=development-environment-vs#2-publish-your-web-app)
-- Node - [App Service にデプロイする](https://learn.microsoft.com/ja-jp/azure/app-service/quickstart-nodejs?tabs=linux&pivots=development-environment-vscode#deploy-to-azure)
-- Java - [App Service にデプロイする](https://learn.microsoft.com/ja-jp/azure/app-service/quickstart-java?tabs=javase&pivots=platform-linux-development-environment-maven#4---deploy-the-app)。 Azure App Service 用の Maven プラグインをサンプルに追加する必要があります。
-- Python - [Visual Studio Code を使用してデプロイする](https://learn.microsoft.com/ja-jp/azure/app-service/quickstart-python?tabs=flask%2Cwindows%2Cazure-cli%2Cvscode-deploy%2Cdeploy-instructions-azportal%2Cterminal-bash%2Cdeploy-instructions-zip-azcli#3---deploy-your-application-code-to-azure)
-
-使っているサンプルの言語に関係なく、Azure AppService のホスト名 (`https://something.azurewebsites.net`) が使用され、パブリック エンドポイントとして使われます。 機能させるために追加の構成を行う必要はありません。 コードまたは構成を変更する場合は、サンプルを Azure AppServices に再デプロイする必要があります。 トラブルシューティングとデバッグは、コンソール ウィンドウへのトレースでエラーが表示されるローカル コンピューターでのサンプルの実行ほど簡単ではありませんが、[ログ ストリーム](https://learn.microsoft.com/ja-jp/azure/app-service/troubleshoot-diagnostic-logs#stream-logs)を使ってほぼ同じことができます。
-
-#### コールバックイベントのネットワーク強化
-
-要求サービス API は、証明書利用者アプリケーションで提供される [URL](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#callback-type) へのコールバックを利用します。 コールバックを受信するには、この URL が Verified ID システムからアクセスできる必要があります。 コールバックは、Microsoft Entra テナントと同じリージョンの Azure インフラストラクチャから行われます。 ネットワークを強化する必要がある場合、2 つのオプションがあります。
-
-- [Azure Firewall サービス タグ](https://learn.microsoft.com/ja-jp/azure/firewall/service-tags)[AzureCloud](https://learn.microsoft.com/ja-jp/azure/virtual-network/service-tags-overview#available-service-tags) を使用します。
-- 公開されている [CIDR 範囲](https://www.microsoft.com/download/details.aspx?id=56519)を使用してファイアウォールを構成します。 AzureCloud のリージョンを使用して、Microsoft Entra テナントがデプロイされている場所と一致させる必要があります。これによって、Request Service API からのコールバック トラフィックが通過できるようにファイアウォールを適切に構成します。 たとえば、テナントが EU にある場合は、AzureCloud からすべての CIDR 範囲を選択する必要があります。ファイアウォール構成に対する *northeurope* と *westeurope* 。
-
-#### QR コードのスキャン
-
-ドキュメント内の手順 `scan the QR code` は、特に明記されていない限り、Microsoft Authenticator モバイル アプリでスキャンすることを指します。 モバイルのカメラ アプリで QR コードをスキャンし、Microsoft Authenticator を起動することができます。 これを機能させるには、`openid-vc://` のプロトコル ハンドラーを Microsoft Authenticator に登録する必要があります。 別のモバイル アプリが登録されている場合、Authenticator は開きません。
-
-Android 携帯電話では、QR コードのスキャンに関する既知の問題は次のとおりです。
-
-- Android 9 以前のバージョンでは、カメラ アプリで QR コードをスキャンしても機能せず、Microsoft Authenticator アプリを使用してスキャンする以外の回避策はありません。
-- 仕事用プロファイルと個人用プロファイルの両方を持つ Android フォンでは、各プロファイルに Microsoft Authenticator アプリの独自のインスタンスがあります。 仕事用プロファイルの Authenticator アプリに資格情報があり、個人用プロファイルからカメラ アプリを使用して QR コードをスキャンしようとすると、個人用 Authenticator アプリが開きます。 資格情報が個人プロファイルではなく仕事用プロファイルにあるため、エラーが発生します。 "この検証済み ID を追加してやり直す必要があります" というエラー メッセージが表示されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verifiable-credentials-standards"} -->
-## Microsoft Entra Verified ID でサポートされている標準 - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-standards
-- Service: entra-verified-id
-- Article date: 2024-12-16
-- Summary: この記事では、現在および今後の標準の概要について説明します
-
-### 概要
-
-Microsoft は、分散型 ID Foundation (DIF)、W3C Credentials Community Group、およびより広範な ID コミュニティのメンバーと積極的に協力しています。 Microsoft はこれらのグループと協力して、重要な標準を特定して開発し、そのサービスにオープン標準を実装しています。
-
-この記事では、Microsoft Entra Verified ID で現在サポートされているオープン標準を確認します。
-
-### 標準化団体
-
-- [OpenID Foundation (OIDF)](https://openid.net/foundation/)
-- [分散型 ID 基盤 (DIF)](https://identity.foundation/)
-- [ワールド ワイド ウェブ コンソーシアム (W3C)](https://www.w3.org/)
-- [インターネット工学タスク フォース (IETF)](https://www.ietf.org/)
-
-### サポートされている標準
-
-Microsoft Entra Verified ID では、次のオープン標準がサポートされています。
-
-| **テクノロジ スタック コンポーネント** | **標準を開く** | **標準ボディ** |
-| --- | --- | --- |
-| データ モデル | [検証可能な資格情報データモデル v1.1](https://www.w3.org/TR/vc-data-model) | W3C VC WG |
-| 資格情報の形式 | [JSON Web トークン VC (JWT-VC)](https://www.w3.org/TR/vc-data-model/#json-web-token) - JSON としてエンコードされ、JWS ([RFC7515](https://datatracker.ietf.org/doc/html/rfc7515)) として署名されます。 | W3C VC WG /IETF |
-| エンティティ識別子 (発行者、検証ツール) | [did:web](https://github.com/w3c-ccg/did-method-web) | W3C CCG |
-| ユーザー認証 | [自己発行OpenIDプロバイダー v2](https://openid.net/specs/openid-connect-self-issued-v2-1_0.html) | OIDF |
-| プレゼンテーション | [検証可能な資格情報のための OpenID](https://openid.net/sg/openid4vc/) | OIDF |
-| 発行 | OpenID [検証可能な資格情報発行](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0-11.html) | OIDF |
-| クエリ言語 | [Presentation Exchange v2.0.0](https://identity.foundation/presentation-exchange/spec/v2.0.0/) | DIF |
-| DID (分散識別子) 所有者の信頼 | [既知の DID 構成](https://identity.foundation/.well-known/resources/did-configuration) | DIF |
-| 撤回 | [検証可能な資格情報の状態一覧](https://www.w3.org/TR/2023/WD-vc-status-list-20230427/) | W3C CCG |
-
-### サポートされているアルゴリズム
-
-Microsoft Entra Verified ID では、JSON Web Signature (JWS) 署名検証に対して次のキーの種類がサポートされています。
-
-| **キーの種類** | **JWT アルゴリズム** |
-| --- | --- |
-| secp256k1 | ES256K |
-| ED25519 | EdDSA |
-| EC | P-256 |
-
-2024 年 2 月以降、検証済み ID は NIST 準拠の P-256 曲線をサポートしています。
-
-クイック セットアップのお客様の場合、新しく発行された資格情報は既定として P-256 曲線を使用し、以前に発行された資格情報は有効期限が切れるまで引き続き機能します。 既存の機関は、将来の発行のために P-256 を使用するように自動的に移行します。
-
-高度なセットアップのお客様の場合、検証済み ID は、新しい機関に対して既定で P-256 曲線を使用して資格情報に署名します。 既存の機関の場合、既に発行されている資格情報または新しく発行された資格情報に変更はありません。
-
-### 相互運用性
-
-Microsoft は、分散型 ID Foundation (DIF)、W3C Credentials Community Group、およびより広範な ID コミュニティの組織メンバーと協力しています。 これらのコラボレーションの取り組みは、標準ベースの発行、失効、プレゼンテーション、ウォレットの移植性をサポートするために、検証可能な資格情報の相互運用性プロファイルを構築することを目的としています。
-
-現在、動作中の JWT 検証可能な資格情報のプレゼンテーション プロファイルでは、ウォレットと検証者/リソース プロバイダーの間で検証可能な資格情報の相互運用可能なプレゼンテーションがサポートされています。 詳細については、aka.ms/vcinterop と [aka.ms/vcinteroppresentation](https://aka.ms/vcinterop) の DIF 要求と資格情報の作業グループを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/verified-id-pricing"} -->
-## Microsoft Entra Verified ID での顔チェックの価格 - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/verified-id-pricing
-- Service: entra-verified-id
-- Article date: 2026-03-24
-- Summary: Microsoft Entra Verified ID での顔チェックの請求モデルについて説明します。 Microsoft Azure サブスクリプションをリンクすることで、テナントで顔チェック アドオンを有効にする方法について説明します。
-
-Microsoft Entra Verified ID での顔チェックの価格設定は、請求サイクル中に検証機関によって実行される一意の顔チェック検証に基づいています。 従業員テナントで顔チェック アドオンを有効にするには、次の 2 つのオプションがあります。
-
-- Microsoft Entra Suite 試用版または有料サブスクライバーとして有効にします。 Face Check は、Microsoft Entra Suite の完全な機能として含まれています。
-- または、Azure サブスクリプションがテナントから実行された個々の顔チェック検証ごとに料金を受け取る従量課金制で有効にします。
-
-この記事では、顔チェック請求モデル、および使用する Verified ID 機関を Azure サブスクリプションにリンクする方法について説明します。
-
-重要
-
-この記事では、確認済み ID サービスがどのように顔チェックの使用状況に対して課金サービスを出力するのかについて説明します。 最新の価格情報については、「[Microsoft Entra の価格](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)」をご覧ください。
-
-### 何をする必要がありますか?
-
-消費ベース請求の利点を活用するには、使用する Verified ID 機関が Azure サブスクリプションにリンクされている必要があります。
-
-| **検証済み ID 機関が次の場合:** | **次の手順を実行する必要があります。** |
-| --- | --- |
-| サブスクリプションにまだリンクされていない Verified ID 機関 | 消費ベース請求をアクティブにするために Verified ID 機関を Azure サブスクリプションにリンクします。 |
-| サブスクリプションにリンクされている Verified ID 機関 | 何もしない。 顔チェック検証の料金が自動的に月単位で請求されます。 |
-
-### 顔チェック検証の月単位の請求について
-
-Microsoft Entra の検証済み ID では、信頼できる発行者機関からの資格情報を確認できます。 さらに、Face Check を使用すると、ユーザーのリアルタイムの自撮りと写真の間で顔のマッチングを実行することで、高保証の検証を安全かつ簡単かつ大規模に実行できます。
-
-検証 ID は、検証が成功したか失敗したかに関係なく、プラットフォームによって実行される一意の検証ごとに個別の課金イベントを生成します。 次の表では、課金される顔チェック検証シナリオがさらに明確になります。
-
-| **顔チェックの検証シナリオ** | ** 課金イベント (はい/いいえ) を出力します** |
-| --- | --- |
-| QR コードを読み取った後に検証要求が失敗する | いいえ |
-| 検証要求でサービス エラーが返される: 検証済み ID サービスが検証要求を処理できません | いいえ |
-| 失敗した顔照合が検証要求で返される: 生体認証データと資格情報データの間の顔照合の処理に失敗しました | はい |
-| 検証要求で顔照合スコアが返される | はい |
-
-### サブスクリプションに Verified ID 認証をリンクする
-
-1. **[確認済み ID** の概要] ページに移動します。 新しい **アドオン** セクションまで下にスクロールし、Face Check アドオンを **有効にします** 。 [Image: Face Check アドオンのスクリーンショット。]
-2. [ **サブスクリプションのリンク** ] セクションで、 **サブスクリプション**、 **リソース グループ**、および **リソースの場所**を選択します。 次に、[ **検証**] を選択します。 サブスクリプションの一覧に何も表示されない場合は、「[サブスクリプションが見つからない場合はどうすればよいですか?](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck#what-if-i-cant-find-a-subscription)[Image: 顔チェックのサブスクリプション リンクのスクリーンショット。]」を参照してください。
-3. 情報が検証されたら、アドオンを**有効にします**。 [Image: Face Check の使用のスクリーンショット。]
-
-### サブスクリプションが見つからない場合はどうすればよいですか?
-
-[サブスクリプションのリンク] ウィンドウに使用できるサブスクリプションがない場合は、次のような原因が考えられます。
-
-適切なアクセス許可がありません。 サインインに使用する Azure アカウントには少なくとも共同作成者ロールがサブスクリプション内で、またはサブスクリプション内のリソース グループ内で割り当てられていることを確認してください。
-
-サブスクリプションは存在しますが、まだディレクトリに関連付けられていません。 [既存のサブスクリプションをテナントに関連付け](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-subscriptions-associated-directory)てから、テナントにリンクする手順を繰り返してください。
-
-サブスクリプションが存在しません。 [サブスクリプションのリンク] ウィンドウで、リンクを選択してサブスクリプションを作成できます。 サブスクリプションをまだお持ちでない場合は、ここでサブスクリプションを作成できます。 新しいサブスクリプションを作成した後に、新しいサブスクリプション内に[リソース グループを作成](https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/manage-resource-groups-portal)してから、テナントにリンクする手順を繰り返す必要があります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/verified-id/whats-new"} -->
-## Microsoft Entra 確認済み ID の新機能 - Microsoft Entra Verified ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new
-- Service: entra-verified-id
-- Article date: 2026-11-26
-- Summary: 更新プログラムを計画し、新しい機能を使用できるように、最近の Microsoft Entra Verified ID の機能、機能強化、サービスの変更を確認しましょう。
-
-### 概要
-
-この記事では、Microsoft Entra Verified IDの最新の機能、機能強化、およびサービスの変更についてまとめます。 これを使用して、新しい機能を理解し、発行者または検証者の実装の更新を計画します。
-
-### 2026 年 11 月
-
-- **Teams 会議の ID 検証** (プレビュー): ID 検証を必要とする条件付きアクセス ポリシーを使用して、機密性の高い Teams 会議を保護します。 [「条件付きアクセスを使用してMicrosoft Teams会議を保護する」](https://learn.microsoft.com/ja-jp/microsoftteams/granular-conditional-access-meetings)を参照してください。
-- **Azure Key Vaultアクセス許可モデルの詳細設定**: [高度なセットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#create-a-key-vault)では、Azure ロールベースのアクセス制御 (RBAC) またはボールトのアクセス ポリシーを使用した Azure Key Vault がサポートされるようになりました。
-- **ID 検証プロファイル**: アカウントの回復、オンボーディング、サインイン時の確認に使用する [ID 検証プロファイルを作成および管理](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-id-verification-profile) する方法について説明します。
-- **マイ アカウントの検証済み ID の発行**: プロファイル ベースのセルフサービス発行など、[マイ アカウントからMicrosoft Entra Verified IDを取得](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-get-verified-id-my-account)する方法について説明します。
-- **本人確認 (IDV) パートナー ギャラリー: 2 つの新規 Security Store 統合**: [Entrust](https://securitystore.microsoft.com/solutions/entrustdatacard.entrust_identity_verification_prod) と [Persona](https://securitystore.microsoft.com/solutions/persona-identities.persona_idv) を [Security Store 連携パートナー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners#security-store-integration-partners)として追加しました。
-- **高アシュアランスの概要 (プレビュー)**: 本人確認済みのオンボード、リソース アクセス、リスクの修復、アカウントの回復に関するガイダンスについては、「[Microsoft Entra の高アシュアランスの概要](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance)」を参照してください。
-
-### 2026 年 10 月
-
-- **IDV パートナー ギャラリーの更新**: [Verified ID API ベースの統合パートナー](https://www.hypr.com/integrations/microsoft-verified-id) セクションに、新しいパートナーとして [HYPR](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners#verified-id-api-based-integration-partners) を追加しました。
-
-### 2026 年 5 月
-
-- **FIPS に準拠していない署名キー (P-256K) の廃止**: FIPS 準拠していない署名キー (P-256K) は、2026 年 7 月 1 日に廃止されます。 署名キーをまだアップグレードしていない場合は、FIPS に準拠するように [アップグレードします](https://learn.microsoft.com/ja-jp/entra/verified-id/signing-key-upgrade) 。
-- **Face Check デバイスのセキュリティに**関する FAQ: Android および iOS デバイスでの Face Check のデバイス セキュリティ要件に関して [よく寄せられる質問](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck#what-device-security-requirements-are-needed-to-support-verified-id-face-check) が追加されました。
-- **Microsoft Entra IDアカウントの回復**: 検証済み ID を使用した Microsoft Entra ID アカウントの回復が一般公開されました。 詳細については、「 [確認ソリューションの計画」を参照してください](https://learn.microsoft.com/ja-jp/entra/verified-id/plan-verification-solution)。
-- **IDV パートナー ギャラリー: 2 つの新しいセキュリティ ストア パートナー**: [1Kosmos](https://aka.ms/1kosmos) と [CLEAR](https://aka.ms/clear1) を Security Store 統合パートナーとして [IDV パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners) に追加しました。
-
-### 2025 年 11 月
-
-- **統合ガイダンスドキュメント**: IDV パートナー向けの [統合ガイダンス](https://learn.microsoft.com/ja-jp/entra/verified-id/integration-guidance) が更新されました。
-- **IDV パートナー ギャラリーの更新:**
-
-    - アクセシビリティを向上させるためにパートナー ドキュメントのリンクを更新しました
-    - 統合に関する説明を明確にし、ドキュメントの誤字を修正しました。
-
-### 2025 年 10 月
-
-パートナー ギャラリーの更新: コンテンツを再構成し、非推奨の個々のパートナー ページを削除しました。
-
-### 2025 年 9 月
-
-- Entra Verified ID は、Microsoft GCC 環境でサポートされています。
-
-    注
-
-    これは GCC のみであり、GCC High ではありません。
-- IDV パートナー ギャラリーの更新
-
-### 2025 年 1 月
-
-- [の署名キー](https://learn.microsoft.com/ja-jp/entra/verified-id/signing-key-upgrade) をFIPS準拠にアップグレードする手順。
-
-### 2024 年 10 月
-
-- FAQ セクションに、要求サービス API コールバックの[ネットワーク強化](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#network-hardening-for-callback-events)に関する情報が含まれるようになりました。
-
-### 2024 年 9 月
-
-- 要求に応じて、Microsoft Entra テナントに対して [did:web:path](https://learn.microsoft.com/ja-jp/entra/verified-id/did-web-path) のサポートを有効にすることができます。
-
-### 2024 年 8 月
-
-- [FaceCheck](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) は、8 月 12 日から一般公開されています。
-
-### 2024 年 6 月
-
-- [FaceCheck](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) では、Face Check パブリック プレビューの増分更新として Face Check アドオンが導入されています。 Face Check は、8 月 12 日に終了するパブリック プレビュー期間中に無料で使用できる Microsoft Entra Verified ID 内のプレミアム機能です。
-
-### 2024 年 4 月
-
-- [クイック セットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) が一般公開されました。 これにより、管理者はボタンを 1 つだけ選択するだけで、Microsoft Entra テナントで Microsoft Entra 検証済み ID をオンボードできます。
-
-### 2024 年 3 月
-
-- 2024 年 2 月から、Verified ID は [NIST 準拠の P-256 曲線をサポート](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-standards#supported-algorithms)します。
-- [ウォレットライブラリ1.0.1](https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview) はP-256をサポートしています。
-
-### 2024 年 2 月
-
-- 検証済みヘルプデスクに関する新しい概念記事: Microsoft Entra 検証済み ID を使用して、ヘルプを求める発信者の ID をどのように確認するか。
-- idTokenHint 構成証明フローの発行時に [expirationDate](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#issuance-request-payload) をオーバーライドするには、契約でフラグ [allowOverrideValidityOnIssuance](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#contract-type) を true に設定する必要があります。
-
-### 2024 年 1 月
-
-- [FaceCheck](https://learn.microsoft.com/ja-jp/entra/verified-id/using-facecheck) はパブリック プレビューの段階です。 これにより、企業はユーザーのリアルタイムの自撮り写真と Verified ID 資格情報内の写真の顔照合を実行することで、信頼性の高い検証を実行できます。 FaceCheck は、パブリック プレビュー期間中は無料で提供され、任意の検証済み ID プロジェクトで使用できます。
-
-### 2023 年 12 月
-
-- [要求サービス API](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#issuance-request-payload) では、[idTokenHint フロー](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart)を用いた証明において、発行申請を行うアプリケーションが、発行要求時にクレデンシャルの有効期限を設定できるようになりました。
-- 信頼システムとして `did:ion` を選択するオプションは削除されます。 使用できる唯一の信頼システムは `did:web` です。
-
-### 2023 年 11 月
-
-[Request Service API](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#constraints-type) で、プレゼンテーション要求を行うときにクレーム制約がサポートされるようになりました。 クレーム制約を使用すると、検証ツールが提示を求めている Verified ID 資格情報に対する制約を指定できます。 使用可能な制約は、direct match、contains、startsWith です。
-
-### 2023 年 10 月
-
-- [クイック セットアップ](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick) がプレビューとして導入され、管理者はボタンを 1 回クリックするだけで Microsoft Entra テナントをオンボードできるようになりました。
-- [職場の資格情報の発行を簡略化するために MyAccount を使用できるようになりました](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials)
-- [詳細設定](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant)は、`Quick setup` のオプションとして引き続き利用可能です。
-
-### 2023 年 9 月
-
-確認済み ID は、一般提供リリースの前に使用可能だった古い Request Service API エンドポイントを廃止しています。 これらの API は、2022 年 8 月に GA で非推奨になりました。 アプリで引き続き使用する場合は、現在のエンドポイントに移行します。 廃止される API エンドポイントは次のとおりです。
-
-```http
-POST https://verifiedid.did.msidentity.com/v1.0/:tenant/verifiablecredentials/request
-GET https://verifiedid.did.msidentity.com/v1.0/:tenant/verifiablecredentials/request/:requestId
-POST https://verifiedid.did.msidentity.com/v1.0/:tenant/verifiablecredentials/present
-POST https://verifiedid.did.msidentity.com/v1.0/:tenant/verifiablecredentials/issuance
-```
-
-最初の API は、発行またはプレゼンテーションの要求を作成するためのものでした。 2 つ目の API は要求を取得するためのものであり、最後の 2 つの API は発行またはプレゼンテーションを完了するウォレット用でした。 API エンドポイントは次のとおりです。
-
-```http
-POST https://verifiedid.did.msidentity.com/v1.0/verifiablecredentials/createPresentationRequest
-POST https://verifiedid.did.msidentity.com/v1.0/verifiablecredentials/createIssuanceRequest
-GET https://verifiedid.did.msidentity.com/v1.0/verifiablecredentials/presentationRequests/:requestId
-POST https://verifiedid.did.msidentity.com/v1.0/verifiablecredentials/completeIssuance
-POST https://verifiedid.did.msidentity.com/v1.0/verifiablecredentials/verifyPresentation
-```
-
-`/request` API は、発行要求とプレゼンテーション要求のどちらを作成しているかに応じて 2 つに分割されます。
-
-廃止された API エンドポイントは、2023 年 10 月以降は機能しません。
-
-### 2023 年 8 月
-
-要求サービス API からの `presentation_verified` コールバックは、Verified ID 資格情報が発行された時点と有効期限が切れた時点に返されるようになりました。 ビジネス ルールではこれらの値を使用して、提示されたVerified ID 資格情報が有効な時間枠を確認できます。 たとえば、1 時間以内に有効期限が切れ、一日の終わりまで有効である必要があります。
-
-### 2023 年 6 月
-
-Android および iOS でのウォレット ライブラリのデモを開始するためのチュートリアルは、 [ウォレット ライブラリのクイック スタート](https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview)で入手できます。
-
-### 2023 年 5 月
-
-- ウォレット ライブラリは、Build 2023 の「[デジタル ウォレットを使用して不正行為を削減し、エンゲージメントを向上させる](https://www.youtube.com/watch?v=wtEzFqtsq8U)」セッションで発表されました。 ウォレット ライブラリを使用すると、顧客は検証可能な資格情報テクノロジを独自のモバイル アプリに追加できます。 ライブラリは [Android](https://github.com/microsoft/entra-verifiedid-wallet-library-android/tree/dev) と [iOS](https://github.com/microsoft/entra-verifiedid-wallet-library-ios/tree/dev) で利用できます。
-
-### 2023 年 4 月
-
-LinkedIn で勤務地の確認を設定する手順については、 [LinkedIn の雇用確認ガイダンス](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new)を参照してください。
-
-### 2023 年 3 月
-
-- Admin API では、ユーザー ベアラー トークンに加えて [、アプリケーション アクセス](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api#authentication) トークンもサポートされるようになりました。
-- Microsoft Entra Verified ID の実装を加速するのに役立つ信頼されたパートナーを一覧表示する Microsoft Entra Verified ID の[サービス パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/services-partners)を導入。
-- お客様からのフィードバックに基づく [管理ポータルでの管理者](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#register-decentralized-id-and-verify-domain-ownership) オンボード エクスペリエンスの向上。
-- VC 要求を動的に表示する方法を示す [GitHub](https://github.com/Azure-Samples/active-directory-verifiable-credentials) のサンプルの更新。
-
-### 2023 年 2 月
-
-- *パブリック プレビュー* - エンタイトルメント管理のお客様は、Microsoft Entra Verified ID を利用するアクセス パッケージを作成できるようになりました。[詳細情報](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-verified-id-settings)
-- 要求サービス API は、 [StatusList2021 または RevocationList2020](https://www.w3.org/TR/vc-status-list/) 状態リストの種類で発行された検証可能な提示された資格情報の [失効](https://w3c-ccg.github.io/vc-status-rl-2020/) チェックを実行できるようになりました。
-
-### 2023 年 1 月
-
-- ピン コード、検証可能な資格情報の概要、検証可能な資格情報の要件に関する Microsoft Authenticator ユーザー エクスペリエンスの向上。
-
-### 2022 年 11 月
-
-- Microsoft Entra Verified ID では[監査ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-audit-logs)でイベントが報告されるようになりました。 現時点では、Admin API を介して行われた管理の変更のみがログに記録されます。 検証可能な資格情報の発行または提示は、監査ログには報告されません。 ログ エントリには `Verified ID` のサービス名があり、アクティビティは `Create authority`、 `Update contract`などです。
-
-### 2022 年 9 月 9 日
-
-- 要求サービス API には[詳細なアプリのアクセス許可](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#grant-permissions-to-get-access-tokens)が与えられるようになり、**VerifiableCredential.Create.IssueRequest** と **VerifiableCredential.Create.PresentRequest** を個別に付与して、発行とプレゼンテーションの職務を個別のアプリケーションに分離できるようになりました。
-- [IDV パートナー ギャラリー](https://learn.microsoft.com/ja-jp/entra/verified-id/idv-partners)が公開され、Microsoftの ID 検証パートナーと統合する方法を案内するドキュメントを利用できるようになりました。
-- 発行時に検証可能な資格情報を提示する必要がある[プレゼンテーションの構成証明フロー](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-presentation)を実装するための攻略ガイド。
-
-### 2022 年 8 月
-
-Microsoft Entra 確認済み IDは、Microsoft Entra ポートフォリオの新しいメンバーとして一般提供 (GA) されるようになりました。 [詳細はこちら](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/microsoft-entra-verified-id-now-generally-available/ba-p/3295506)。
-
-#### 既知の問題
-
-- 検証可能な資格情報を発行せずに[オプトアウト](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-do-i-reset-the-microsoft-entra-verified-id-service)したテナントは、Admin API や Microsoft Entra 管理センターから `Specified resource does not exist` エラーを受け取ります。 この問題の修正プログラムは、2022 年 8 月 20 日までに入手できるようになるはずです。
-
-### 2022 年 7 月
-
-- 要求サービス API には、**新しいホスト名**`verifiedid.did.msidentity.com`があります。 `beta.did.msidentity` と `beta.eu.did.msidentity` は、引き続き機能しますが、アプリケーションと構成を変更する必要があります。 また、EU テナントに対して `.eu.` を指定する必要はなくなりました。
-- Request Service API に、**新しいエンドポイント**と**更新された JSON ペイロード**があります。 発行については、[発行 API の仕様](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#issuance-request-payload)に関するページを参照してください。また、プレゼンテーションについては、[プレゼンテーション API の仕様](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#presentation-request-payload)に関するページを参照してください。 古いエンドポイントと JSON ペイロードは引き続き機能しますが、新しいエンドポイントとペイロードを使用するようにアプリケーションを変更する必要があります。
-- 要求サービス API **[エラー コード](https://learn.microsoft.com/ja-jp/entra/verified-id/error-codes)**が**更新**されました
-- **[管理 API](https://learn.microsoft.com/ja-jp/entra/verified-id/admin-api)** が**公開**され、文書化されています。 Azure portal ではこの管理 API が使用されています。この REST API を使用して、テナントのオンボードや資格情報コントラクトの作成を自動化できます。
-- [Microsoft Entra Verified ID ネットワーク](https://learn.microsoft.com/ja-jp/entra/verified-id/how-use-vcnetwork)経由で確認する発行者と資格情報を検索します。
-- Azure Storage ベースの資格情報をマネージド資格情報に移行するには、タスクの [GitHub サンプル リポジトリ](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/contractmigration/scripts/contractmigration)に PowerShell スクリプトを使用できます。
-- プランと設計ドキュメントに対して次の更新が行われました。
-
-    - (更新済み) [アーキテクチャの計画概要](https://learn.microsoft.com/ja-jp/entra/verified-id/introduction-to-verifiable-credentials-architecture)。
-    - (更新済み) [発行ソリューションの計画](https://learn.microsoft.com/ja-jp/entra/verified-id/plan-issuance-solution)。
-    - (更新済み) [検証ソリューションの計画](https://learn.microsoft.com/ja-jp/entra/verified-id/plan-verification-solution)。
-
-### 2022 年 6 月の更新プログラム
-
-- [did:web](https://w3c-ccg.github.io/did-method-web/) メソッドのサポートが利用可能になりました。 2022 年 6 月 14 日以降に検証可能な資格情報サービスの使用を開始する新しいテナントは、[オンボード](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-configure-tenant#set-up-verified-id)時に Web を新しい既定の信頼システムとして使用することになります。 VC 管理者は、テナントの設定時に ION を使用することを選択できます。 did:web を ION の代わりに使用する (またはその逆の) 場合は、[テナントを再構成](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-do-i-reset-the-microsoft-entra-verified-id-service)する必要があります。
-- いくつかの新機能により、Microsoft Entra Verified ID プラットフォームで検証可能な資格情報を作成する全体的なエクスペリエンスが向上します。
-
-    - マネージド資格情報の導入。これは、[表示およびルールの JSON 定義](https://learn.microsoft.com/ja-jp/entra/verified-id/rules-and-display-definitions-model)を保存するために Azure Storage を使用しなくなった検証可能な資格情報です。 それらの表示とルールの定義は、以前のバージョンとは異なります。
-    - [新しいクイック スタート エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart)を使用して、マネージド資格情報を作成します。
-    - 管理者は、[新しいクイック スタート](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-verifiedemployee)を使用して、検証済み従業員のマネージド資格情報を作成できます。 検証済み従業員は、テナントのディレクトリからの事前に定義された要求のセットに基づいた、verifiedEmployee 型の検証可能な資格情報です。
-- ドキュメントに対して次の更新が行われました。
-
-    - (新規) [Microsoft Entra 確認済み ID の現在サポートされているオープン標準](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-standards)。
-    - (新規) [ID トークン ヒントの検証可能な資格情報を作成する方法](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart)。
-    - (新規) [ID トークンの検証可能な資格情報を作成する方法](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-idtoken)。
-    - (新規) [セルフアサート要求の検証可能な資格情報を作成する方法](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-use-quickstart-selfissued)。
-    - (新規) [ルールと表示定義モデルの仕様](https://learn.microsoft.com/ja-jp/entra/verified-id/rules-and-display-definitions-model)。
-    - (新規) [開発用のテナントの作成](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-create-a-free-developer-account)。
-
-### 2022 年 5 月
-
-Microsoft Entra Verified ID は、すべての Microsoft Entra ID のお客様に拡張されています。 Microsoft Entra ID サブスクリプション (無料および Premium) を持つすべてのユーザーが、検証可能な資格情報を使用できるようになりました。 検証可能な資格情報サービスを 2022 年 5 月 4 日より前に構成した既存のテナントは、サービスの中断を回避するために小規模な変更を行う必要があります。
-
-### 2022 年 4 月
-
-来月から、検証可能な資格情報サービスのサブスクリプション要件に対する魅力的な変更がロールアウトされます。管理者は、サービスの中断を回避するために **、2022 年 5 月 4** 日より前に小規模な構成変更を実行する必要があります。
-
-重要
-
-**2022 年 5 月 4** 日より前に変更が適用されていない場合は、Microsoft Entra Verified ID サービスを使用して、アプリケーションまたはサービスの発行と表示に関するエラーが発生します。
-
-### 2022 年 3 月
-
-- Microsoft Entra 確認済み ID のお客様は、自分の DID に[リンクされたドメイン](https://learn.microsoft.com/ja-jp/entra/verified-id/how-to-dnsbind)を Azure portal から簡単に変更できるようになりました。
-- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、iOS用のMicrosoft Authenticatorでは、すべての検証可能な資格情報が強制的に再発行されます。 [詳細](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
-
-### 2022 年 2 月
-
-破壊的変更がサービスにロール アウトされます。 これらの更新プログラムには、Microsoft Entra 確認済み ID サービスの再構成が必要です。 エンドユーザーは、検証可能な資格情報を再発行してもらう必要があります。
-
-- Microsoft Entra 確認済み ID サービスは、Azure ヨーロッパ リージョンでデータの処理と保存が可能になりました。
-- Microsoft Entra 確認済み ID のお客様は、資格情報の失効に対する拡張機能を利用できます。 これらの変更により、[W3C Status List 2021](https://w3c-ccg.github.io/vc-status-list-2021/) 標準の実装を通して、より高いレベルのプライバシーが追加されます。
-- Microsoft Authenticator の更新により、検証可能な資格情報の発行者と、検証可能な資格情報を提示するユーザーとの間の相互作用が変更されます。 この更新により、Android 用の Microsoft Authenticator では、すべての検証可能な資格情報が強制的に再発行されます。 [詳細](https://learn.microsoft.com/ja-jp/entra/verified-id/whats-new#microsoft-authenticator-did-generation-update)
-
-#### ヨーロッパで利用可能な Microsoft Entra 確認済み ID
-
-Microsoft Entra Verified ID サービスパブリック プレビューの開始以降、このサービスは Azure 北米リージョンでのみ利用できるようになりました。 これで、サービスは Azure ヨーロッパ リージョンでも利用できます。
-
-- Microsoft Entra European テナントを持つ新規のお客様に、Azure ヨーロッパ リージョンに検証可能な資格情報データが配置され、処理されるようになりました。
-- 2022 年 2 月 15 日以降に Microsoft Entra Verified ID サービスの使用を開始したヨーロッパで Microsoft Entra ID テナントが設定されているお客様は、ヨーロッパでデータが自動的に処理されます。 追加のアクションを実行する必要はありません。
-- 2022 年 2 月 15 日より前に Microsoft Entra Verified ID サービスの使用を開始したヨーロッパで Microsoft Entra ID テナントをセットアップしたお客様は、2022 年 3 月 31 日より前にテナントでサービスを再構成する必要があります。
-
-ヨーロッパで検証可能な資格情報サービスを構成するには、次の手順に従います。
-
-1. Microsoft Entra IDの[場所を確認](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-can-i-check-my-microsoft-entra-tenants-region)して、ヨーロッパにあることを確認します。
-2. テナント[で検証可能な資格情報サービスを再構成](https://learn.microsoft.com/ja-jp/entra/verified-id/verifiable-credentials-faq#how-do-i-reset-the-microsoft-entra-verified-id-service)します。
-
-##### この移動の結果として Request API を使用する方法に変更はありますか?
-
-Microsoft Entra Verified ID サービスを使用するアプリケーションでは、Microsoft Entra テナントのリージョンに対応する要求 API エンドポイントを使用する必要があります。
-
-| **テナント リージョン** | **POST リクエスト API エンドポイント** |
-| --- | --- |
-| ヨーロッパ | `https://beta.eu.did.msidentity.com/v1.0/{tenantID}/verifiablecredentials/request` |
-| ヨーロッパ以外 | `https://beta.did.msidentity.com/v1.0/{tenantID}/verifiablecredentials/request` |
-
-使用するエンドポイントを確認するには、前に説明したように Microsoft Entra テナントのリージョンを確認します。 Microsoft Entra テナントが EU 内にある場合は、ヨーロッパ エンドポイントを使用する必要があります。
-
-#### Microsoft AuthenticatorのDID生成の更新
-
-Microsoft Authenticator のプロトコル更新プログラムでは、Single Long Form DID がサポートされるようになりました。そのため、ペアワイズの使用は非推奨になりました。 この更新により、すべての発行者と証明書利用者の交換では Microsoft Authenticator の DID が使用されます。 Microsoft Authenticatorを使用している検証可能な資格情報の保有者は、以前の資格情報がすべて機能しなくなるため、検証可能な資格情報を再発行してもらう必要があります。
-
-### 2021 年 12 月
-
-- [Postman コレクションは、](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/Postman) 要求サービス REST API の使用を開始するためのクイック スタートとしてサンプルに追加されました。
-- [Microsoft Entra Verified ID と Microsoft Entra B2C](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/B2C) の統合を示す新しいサンプルが追加されました。
-- [PowerShell と ARM テンプレート](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/ARM)を使用して Microsoft Entra 確認済み ID サービスを設定するためのサンプル。
-- [ID Token](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/CredentialFiles/IDToken)、[IDTokenHit](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/CredentialFiles/IDTokenHint)、および[自己証明](https://github.com/Azure-Samples/active-directory-verifiable-credentials/tree/main/CredentialFiles/IDTokenHint)クレームのサンプル カードを表示するための検証可能な資格情報の構成ファイルのサンプル。
-
-### 2021 年 11 月
-
-- [発行](https://learn.microsoft.com/ja-jp/entra/verified-id/issuance-request-api#callback-type)と[プレゼンテーション](https://learn.microsoft.com/ja-jp/entra/verified-id/presentation-request-api#callback-type)のための要求サービス REST API の更新。 コールバックの URL エンドポイントに到達できるようにルールを適用するコールバック型。
-- Microsoft Authenticator の検証可能な資格情報エクスペリエンスの UX 更新: ウォレットからのカード選択のアニメーション。
-
-### 2021 年 10 月
-
-[要求サービス REST API](https://learn.microsoft.com/ja-jp/entra/verified-id/get-started-request-api) を使用して、任意のプログラミング言語から資格情報を発行したり、検証したりできるアプリケーションを構築できるようになりました。 この新しい REST API では、強化された抽象化レイヤーと、Microsoft Entra 確認済み ID サービスへの統合が提供されています。
-
-### 2021 年 4 月
-
-Microsoft Entra で [検証可能な資格情報を](https://learn.microsoft.com/ja-jp/entra/verified-id/decentralized-identifier-overview) 発行できるようになりました。 このサービスは、雇用、教育、またはその他の任意の要求の証明を提示する必要がある場合に役立ちます。 このような資格情報の保有者は、自分の資格情報をいつ、誰と共有するかを決定できます。 各資格情報は、ユーザーが所有および管理する分散化 ID に関連付けられた暗号化キーを使用して署名されます。
 <!-- /MSL-PAGE -->

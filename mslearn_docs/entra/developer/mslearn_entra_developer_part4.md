@@ -1,4896 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 開発者向け (Identity Platform・MSAL・Microsoft.Identity.Web) (part 4)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 73
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/how-to-web-app-node-use-certificate"} -->
-## Node.js Web アプリでの認証にクライアント証明書を使用する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-web-app-node-use-certificate
-- Service: identity-platform
-- Article date: 2025-03-16
-- Summary: Node.js Web アプリでの認証に、シークレットではなくクライアント証明書を使用する方法について説明します
-
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
-
-Microsoft Entra External ID は、 [機密クライアント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-client-applications)の 2 種類の認証をサポートしています。パスワードベースの認証 (クライアント シークレットなど) と証明書ベースの認証。 より高いレベルのセキュリティを実現するには、機密クライアント アプリケーションで (クライアント シークレットではなく) 証明書を資格情報として使用することをお勧めします。
-
-運用環境では、既知の証明機関によって署名された証明書を購入し、 [Azure Key Vault](https://azure.microsoft.com/products/key-vault/) を使用して証明書のアクセスと有効期間を管理する必要があります。 ただし、テストの目的で自己署名証明書を作成し、これを使って認証するようにアプリを構成できます。
-
-この記事では、Azure portal、OpenSSL、または PowerShell で [Azure Key Vault](https://azure.microsoft.com/products/key-vault/) を使用して自己署名証明書を生成する方法について説明します。 クライアント シークレットが既にある場合は、それを安全に削除する方法について説明します。
-
-必要に応じて、 [.NET](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-net)、 [Node.js](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-node)、 [Go](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-go)、 [Python](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-python) 、または [Java](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-java) クライアント ライブラリを使用して、プログラムによって自己署名証明書を作成することもできます。
-
-### [前提条件]
-
-- [Node.js](https://nodejs.org)。
-- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
-- 外部テナント。 まだお持ちでない場合は、 [無料試用版にサインアップ](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl)してください。
-- [OpenSSL](https://wiki.openssl.org/index.php/Binaries) または [Chocolatey](https://community.chocolatey.org/packages/openssl) を使用して Windows に [OpenSSL](https://chocolatey.org/) を簡単にインストールできます。
-- [Windows PowerShell](https://learn.microsoft.com/ja-jp/powershell/scripting/windows-powershell/install/installing-windows-powershell) または Azure サブスクリプション。
-
-### 自己署名証明書を作成する
-
-ローカル コンピューターに既存の自己署名証明書がある場合は、この手順をスキップして、 アプリの登録に証明書をアップロードするに進むことができます。
-
-## [Azure Key Vault - Azure portal を通じて](#tab/azure-key-vault)
-[Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-portal) を使用して、アプリの自己署名証明書を生成できます。 Azure Key Vault を使用すると、パートナー証明機関 (CA) の割り当てや証明書ローテーションの自動化などの利点があります。
-
-Azure Key Vault に既存の自己署名証明書があり、それをダウンロードせずに使用する場合は、この手順をスキップして、「 Azure Key Vault から自己署名証明書を直接使用する」に進みます。 それ以外の場合は、次の手順に従って証明書を生成します
-
-1. 「 [Azure portal を使用して Azure Key Vault から証明書を設定して取得](https://learn.microsoft.com/ja-jp/azure/key-vault/certificates/quick-create-portal) する」の手順に従って、証明書を作成してダウンロードします。
-2. 証明書を作成したら、 *.cer* ファイルと *.pfx* ファイル ( *ciam-client-app-cert.cer* 、 *ciam-client-app-cert.pfx* など) の両方をダウンロードします。 *.cer* ファイルには公開キーが含まれており、Microsoft Entra 管理センターにアップロードするファイルです。
-3. ターミナルで次のコマンドを実行して、 *.pfx* ファイルから秘密キーを抽出します。 パスフレーズを入力するように求められたら、設定しない場合はただ **Enter** キーを押してください。 それ以外の場合は、任意のパス フレーズを入力します。
-
-    ```console
-    openssl pkcs12 -in ciam-client-app-cert.pfx -nocerts -out ciam-client-app-cert.key
-    ```
-
-    *ciam-client-app-cert.key* ファイルは、アプリで使用するファイルです。
-
-## [Windows PowerShell](#tab/windows-powershell)
-1. 「 [自己署名パブリック証明書を作成してアプリケーションを認証する」の手順を使用します](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate)。 必ず、秘密キーがある公開証明書をエクスポートしてください。 `certificateName`には、*ciam-client-app-cert* を使用します。
-2. ターミナルで次のコマンドを実行して、 *.pfx* ファイルから秘密キーを抽出します。 パス フレーズを入力するように求められたら、任意のパス フレーズを入力します。
-
-    ```console
-    openssl pkcs12 -in ciam-client-app-cert.pfx -nocerts -out ciam-client-app-cert.key
-    ```
-
-これらの手順を完了すると、 *.cer* ファイルと *、ciam-client-app-cert.keyやciam-client-app-cert.cer* などの *.key* ファイル *が作成されます*。 *.key* ファイルは、アプリで使用するファイルです。 *.cer* ファイルは、Microsoft Entra 管理センターにアップロードするファイルです。
-
-## [OpenSSL](#tab/openssl)
-ご利用のターミナルで、次のコマンドを実行します。 パス フレーズを入力するように求められたら、任意のパス フレーズを入力します。
-
-```console
-openssl req -x509 -newkey rsa:2048 -keyout ciam-client-app-cert.key -out ciam-client-app-cert.crt -subj "/CN=ciamclientappcert.com"
-```
-
-コマンドの実行が完了すると、*.crt* と*、ciam-client-app-cert.key*や *ciam-client-app-cert.crt* などの*.key* ファイルが必要になります。 *.key* ファイルは、アプリで使用するファイルです。 *.cer* ファイルは、Microsoft Entra 管理センターにアップロードするファイルです。
-
----
-
-### アプリ登録に証明書をアップロードする
-
-クライアント アプリ証明書を使用するには、Microsoft Entra 管理センターで登録したアプリを証明書に関連付ける必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)としてサインインします。
-2. 複数のテナントにアクセスできる場合は、上部メニューの **[設定]** アイコン  を使用して、[ **ディレクトリ + サブスクリプション** ] メニューから外部テナントに切り替えます。
-3. **Entra ID**&gt;**App 登録に移動します**。
-4. アプリ登録の一覧から、証明書に関連付けるアプリ ( *ciam-client-app* など) を選択します。
-5. [ **管理**] で、[ **証明書とシークレット**] を選択します。
-6. [ **証明書**] を選択し、[ **証明書のアップロード**] を選択します。
-7. [ファイル ファイルの **選択** ] アイコンを選択し、アップロードする証明書 ( *ciam-client-app-cert.pem* 、 *ciam-client-app-cert.cer* 、 *ciam-client-app-cert.crt* など) を選択します。
-8. [ **説明]** に、 *CIAM クライアント アプリ証明書*などの説明を入力し、[ **追加]** を選択して証明書をアップロードします。 証明書がアップロードされると、 **拇印**、 **開始日**、有効期限 *の* 値が表示されます。
-9. 後でクライアント アプリを構成するときに使用する **拇印** の値を記録します。
-
-アプリケーション用のクライアント シークレットが既に用意されている場合は、アプリケーションを偽装する悪意のあるアプリケーションを回避するために、それを削除する必要があります。
-
-1. **[クライアント シークレット**] タブに移動し、[**削除**] アイコンを選択します。
-2. 表示されるポップアップ ウィンドウで、[ **はい**] を選択します。
-
-### 証明書を使用するように Node.js アプリを構成する
-
-アプリの登録を証明書に関連付けたら、証明書の使用を開始するようにアプリ コードを更新する必要があります。
-
-1. `msalConfig` の  など、MSAL 構成オブジェクトが含まれるファイルを見つけて、次のコードのように更新します。 クライアント シークレットが存在する場合は、必ずそれを削除します。
-
-    ```javascript
-    require('dotenv').config();
-    const fs = require('fs'); //// import the fs module for reading the key file
-    const crypto = require('crypto');
-    const TENANT_SUBDOMAIN = process.env.TENANT_SUBDOMAIN || 'Enter_the_Tenant_Subdomain_Here';
-    const REDIRECT_URI = process.env.REDIRECT_URI || 'http://localhost:3000/auth/redirect';
-    const POST_LOGOUT_REDIRECT_URI = process.env.POST_LOGOUT_REDIRECT_URI || 'http://localhost:3000';
-    
-    const privateKeySource = fs.readFileSync('PATH_TO_YOUR_PRIVATE_KEY_FILE')
-    
-    const privateKeyObject = crypto.createPrivateKey({
-        key: privateKeySource,
-        passphrase: 'Add_Passphrase_Here',
-        format: 'pem'
-    });
-    
-    const privateKey = privateKeyObject.export({
-        format: 'pem',
-        type: 'pkcs8'
-    });
-    
-    /**
-     * Configuration object to be passed to MSAL instance on creation.
-     * For a full list of MSAL Node configuration parameters, visit:
-     * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/docs/configuration.md
-     */
-        const msalConfig = {
-            auth: {
-                clientId: process.env.CLIENT_ID || 'Enter_the_Application_Id_Here', // 'Application (client) ID' of app registration in Azure portal - this value is a GUID
-                authority: process.env.AUTHORITY || `https://${TENANT_SUBDOMAIN}.ciamlogin.com/`, 
-                clientCertificate: {
-                    thumbprint: "YOUR_CERT_THUMBPRINT", // replace with thumbprint obtained during step 2 above
-                    privateKey: privateKey
-                }
-            },
-            //... Rest of code in the msalConfig object
-        };
-    
-    module.exports = {
-        msalConfig,
-        REDIRECT_URI,
-        POST_LOGOUT_REDIRECT_URI,
-        TENANT_SUBDOMAIN
-    };
-    ```
-
-    コードで、次のプレースホルダーを置き換えます。
-
-    - `Add_Passphrase_Here` を、秘密キーの暗号化に使用したパス フレーズに置き換えます。
-    - `YOUR_CERT_THUMBPRINT` 前に記録した **拇印** の値を使用します。
-    - `PATH_TO_YOUR_PRIVATE_KEY_FILE` を、秘密キー ファイルへのファイル パスに置き換えます。
-    - `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
-    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
-
-    ここではキーを暗号化 (推奨) したので 、MSAL 構成オブジェクトに渡す前に暗号化を解除する必要があります。
-
-    ```javascript
-    //...
-    const privateKeyObject = crypto.createPrivateKey({
-        key: privateKeySource,
-        passphrase: 'Add_Passphrase_Here',
-        format: 'pem'
-    });
-    
-    const privateKey = privateKeyObject.export({
-        format: 'pem',
-        type: 'pkcs8'
-    });
-    //...
-    ```
-2. [「Web アプリを実行してテストする」の手順を使用してアプリをテストします。](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-app-node-sign-in-sign-out#run-and-test-the-nodeexpressjs-web-app)
-
-### Azure Key Vault から自己署名証明書を直接使用する
-
-次のように、既存の証明書を Azure Key Vault から直接使用できます。
-
-1. `msalConfig` の  など、MSAL 構成オブジェクトが含まれるファイルを見つけて、`clientSecret` プロパティを削除します。
-
-    ```java
-    const msalConfig = {
-        auth: {
-            clientId: process.env.CLIENT_ID || 'Enter_the_Application_Id_Here', // 'Application (client) ID' of app registration in Azure portal - this value is a GUID
-            authority: process.env.AUTHORITY || `https://${TENANT_SUBDOMAIN}.ciamlogin.com/`, 
-        },
-        //...
-    };
-    ```
-2. [Azure CLI を](https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli)インストールし、コンソールで次のコマンドを入力してサインインします。
-
-    ```console
-    az login --tenant YOUR_TENANT_ID
-    ```
-
-    プレースホルダー `YOUR_TENANT_ID` を、、前にコピーしたディレクトリ (テナント) ID に置き換えます。
-3. コンソールで次のコマンドを入力して、必要なパッケージをインストールします。
-
-    ```console
-    npm install --save @azure/identity @azure/keyvault-certificates @azure/keyvault-secrets
-    ```
-4. クライアント アプリで、次のコードを使用して `thumbprint` と `privateKey` を生成します。
-
-    ```javascript
-    const identity = require("@azure/identity");
-    const keyvaultCert = require("@azure/keyvault-certificates");
-    const keyvaultSecret = require('@azure/keyvault-secrets');
-    
-    const KV_URL = process.env["KEY_VAULT_URL"] || "ENTER_YOUR_KEY_VAULT_URL"
-    const CERTIFICATE_NAME = process.env["CERTIFICATE_NAME"] || "ENTER_THE_NAME_OF_YOUR_CERTIFICATE_ON_KEY_VAULT";
-    
-    // Initialize Azure SDKs
-    const credential = new identity.DefaultAzureCredential();
-    const certClient = new keyvaultCert.CertificateClient(KV_URL, credential);
-    const secretClient = new keyvaultSecret.SecretClient(KV_URL, credential);
-    
-    async function getKeyAndThumbprint() {
-    
-        // Grab the certificate thumbprint
-        const certResponse = await certClient.getCertificate(CERTIFICATE_NAME).catch(err => console.log(err));
-        const thumbprint = certResponse.properties.x509Thumbprint.toString('hex')
-    
-        // When you upload a certificate to Key Vault, a secret containing your private key is automatically created
-        const secretResponse = await secretClient.getSecret(CERTIFICATE_NAME).catch(err => console.log(err));;
-    
-        // secretResponse contains both public and private key, but we only need the private key
-        const privateKey = secretResponse.value.split('-----BEGIN CERTIFICATE-----\n')[0]
-    }
-    
-    getKeyAndThumbprint();        
-    ```
-
-    コードで、次のプレースホルダーを置き換えます。
-
-    - `ENTER_YOUR_KEY_VAULT_URL` を実際の Azure Key Vault の URL に置き換えます。
-    - `ENTER_THE_NAME_OF_YOUR_CERTIFICATE_ON_KEY_VAULT` を、Azure Key Vault 内の証明書の名前に置き換えます。
-5. `thumbprint` と `privateKey` の値を使用して構成を更新します。
-
-    ```javascript
-    let clientCert = {
-        thumbprint: thumbprint, 
-        privateKey: privateKey,
-    };
-    
-    msalConfig.auth.clientCertificate = clientCert; //For this to work, you can't declares your msalConfig using const modifier 
-    ```
-6. 次に、`getMsalInstance` メソッドに示すように、機密クライアントのインスタンス化に進みます。
-
-    ```javascript
-    class AuthProvider {
-        //...
-        getMsalInstance(msalConfig) {
-            return new msal.ConfidentialClientApplication(msalConfig);
-        }
-        //...
-    }
-    ```
-7. [「Web アプリを実行してテストする」の手順を使用してアプリをテストします。](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-app-node-sign-in-sign-out#run-and-test-the-nodeexpressjs-web-app)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/how-to-web-app-role-based-access-control"} -->
-## Node.js Web アプリでロールベースのアクセス制御を使用する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-web-app-role-based-access-control
-- Service: identity-platform
-- Article date: 2025-03-16
-- Summary: Node.js アプリケーションのセキュリティ トークンで要求として受け取ることができるように、外部テナントでグループとユーザー ロールを構成する方法について説明します
-
-**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
-
-ロールベースのアクセス制御 (RBAC) は、アプリケーションにおいて認可を実施するメカニズムです。 Microsoft Entra External ID を使用すると、アプリケーションのアプリケーション ロールを定義し、それらのロールをユーザーとグループに割り当てることができます。 ユーザーまたはグループに割り当てたロールによって、アプリケーション内のリソースと操作へのアクセスのレベルが定義されます。 認証されたユーザーのセキュリティ トークンを発行する外部 ID には、ユーザーまたはグループに割り当てたロールの名前がセキュリティ トークンのロール要求に含まれます。
-
-ユーザーのグループ メンバーシップを返すように外部テナントを構成することもできます。 その後、開発者はアプリケーションに RBAC を実装するためにセキュリティ グループを使用できます。この場合、特定グループ内でのユーザーのメンバーシップが、ロール メンバーシップとして解釈されます。
-
-ユーザーとグループをロールに割り当てると、"*ロール*" 要求がセキュリティ トークンに出力されます。 ただし、セキュリティ トークンで *グループ* メンバーシップ要求を出力するには、外部テナントに追加の構成が必要です。
-
-この記事では、Node.js Web アプリのセキュリティ トークンで、ユーザー ロールまたはグループ メンバーシップ、あるいはその両方を要求として受け取る方法について説明します。
-
-### [前提条件]
-
-- まだ行っていない場合は、「[アプリケーションのロールベースのアクセス制御の使用](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-use-app-roles-customers)」の手順を実行します。 この記事では、アプリケーションのロールを作成する方法、それらのロールにユーザーとグループを割り当てる方法、グループにメンバーを追加する方法、セキュリティ トークンにグループ要求を追加する方法について説明します。 [ID トークン](https://learn.microsoft.com/ja-jp/entra/identity-platform/id-tokens)と[アクセス トークン](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens)の詳細を確認してください。
-- まだ行っていない場合は、「[独自の Node.js Web アプリケーションでのユーザーのサインイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-app-node-sign-in-prepare-app)」の手順を実行します
-
-### Node.js Web アプリでグループとロールの要求を受信する
-
-外部テナントを構成したら、クライアント アプリで *ロール* と *グループ* の要求を取得できます。 "*ロール*" と "*グループ*" の要求はどちらも ID トークンとアクセス トークンに存在しますが、クライアント アプリでは ID トークンでこれらの要求をチェックするだけで、クライアント側で認可を実装できます。 API アプリでは、アクセス トークンを受け取ったときにこれらの要求を取得することもできます。
-
-次のコード スニペットの例に示すように、"*ロール*" の要求値をチェックします。
-
-```javascript
-const msal = require('@azure/msal-node');
-const { msalConfig, TENANT_SUBDOMAIN, REDIRECT_URI, POST_LOGOUT_REDIRECT_URI } = require('../authConfig');
-
-...
-class AuthProvider {
-...
-    async handleRedirect(req, res, next) {
-        const authCodeRequest = {
-            ...req.session.authCodeRequest,
-            code: req.body.code, // authZ code
-            codeVerifier: req.session.pkceCodes.verifier, // PKCE Code Verifier
-        };
-    
-        try {
-            const msalInstance = this.getMsalInstance(this.config.msalConfig);
-            const tokenResponse = await msalInstance.acquireTokenByCode(authCodeRequest, req.body);
-            let roles = tokenResponse.idTokenClaims.roles;
-        
-            //Check roles
-            if (roles && roles.includes("Orders.Manager")) {
-                //This user can view the ID token claims page.
-                res.redirect('/id');
-            }
-            
-            //User can only view the index page.
-            res.redirect('/');
-        } catch (error) {
-            next(error);
-        }
-    }
-...
-}
-
-```
-
-複数のロールにユーザーを割り当てる場合、`roles` 文字列には、`Orders.Manager,Store.Manager,...` のように、すべてのロールがコンマで区切られて含まれています。 次の条件を処理するようにアプリケーションをビルドしてください。
-
-- トークンに `roles` 要求がない
-- ユーザーがロールに割り当てられていない
-- ユーザーを複数のロールに割り当てる場合、`roles` クレームに複数の値が含まれることがあります。
-
-次のコード スニペットの例に示すように、"*グループ*" の要求値をチェックすることもできます。
-
-```javascript
-const tokenResponse = await msalInstance.acquireTokenByCode(authCodeRequest, req.body);
-let groups = tokenResponse.idTokenClaims.groups;
-```
-
-グループの要求値は、グループの *objectId* です。 ユーザーが複数のグループのメンバーである場合、`groups` 文字列には、`7f0621bc-b758-44fa-a2c6-...,6b35e65d-f3c8-4c6e-9538-...` のように、すべてのグループがコンマで区切られて含まれています。
-
-注
-
-ユーザーに [Microsoft Entra の組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)または一般にディレクトリ ロールと呼ばれるロールを割り当てると、それらのロールはセキュリティ トークンの *グループ* 要求に表示されます。
-
-### グループの超過分の処理
-
-セキュリティ トークンのサイズが HTTP ヘッダー のサイズ制限を超えないようにするために、外部 ID によって *、グループ* 要求に含まれるオブジェクト ID の数が制限されます。 超過制限は、**SAML トークンの場合は 150、JWT トークンの場合は 200 です**。 ユーザーが多数のグループに属していて、すべてのグループに対して要求する場合は、この制限を超える可能性があります。
-
-#### ソース コードでグループの超過分を検出する
-
-グループの超過分を回避できない場合は、コードで処理する必要があります。 超過制限を超えた場合、トークンには "*グループ*" 要求は含まれません。 代わりに、トークンには、配列の "*グループ*" メンバーを含む *\_claim\_names* 要求が含まれます。 それで、超過が発生したことを確認するために、*\_claim\_names* クレームの存在をチェックする必要があります。 次のコード スニペットでは、グループの超過分を検出する方法を示しています。
-
-```javascript
-const tokenResponse = await msalInstance.acquireTokenByCode(authCodeRequest, req.body);
-
-if(tokenResponse.idTokenClaims.hasOwnProperty('_claim_names') && tokenResponse.idTokenClaims['_claim_names'].hasOwnProperty('groups')) {
-    //overage has occurred
-}
-```
-
-「[トークンでのグループ要求とアプリ ロールの構成](https://learn.microsoft.com/ja-jp/security/zero-trust/develop/configure-tokens-group-claims-app-roles#group-overages)」の記事の手順を使用して、グループの超過分が発生した場合にグループ全体の一覧に対する要求を確認します。
-
-### Node.js Web アプリでグループとロールの値を使用する方法
-
-クライアント アプリでは、サインインしているユーザーが保護されたルートにアクセスしたり、API エンドポイントを呼び出したりするために必要なロールを持っているかどうかを確認できます。 これを行うには、ID トークンで `roles` 要求を確認します。 この保護をアプリに実装するには、カスタム ミドルウェアを使用してガードを構築します。
-
-サービス アプリ (API アプリ) では、API エンドポイントを保護することもできます。 クライアント アプリによって送信された[アクセス トークンを検証](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens#validate-tokens)した後、アクセス トークンのペイロード要求の "*ロール*" または "*グループ*" 要求をチェックできます。
-
-### アプリ ロールまたはグループを使用しますか?
-
-この記事では、"*アプリ ロール*" または "*グループ*" を使用して、アプリケーションに RBAC を実装できることを学習しました。 アプリケーション レベルでアクセス/アクセス許可を管理する際に細かい制御を提供するため、アプリ ロールを使用することをお勧めします。 アプローチの選択方法について詳しくは、「[アプローチの選択](https://learn.microsoft.com/ja-jp/entra/identity-platform/custom-rbac-for-developers#choose-an-approach)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-add-app-roles-in-apps"} -->
-## アプリ ロールを追加してトークンから取得する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps
-- Service: identity-platform
-- Article date: 2026-09-25
-- Summary: Microsoft Entra ID に登録されたアプリケーションにアプリ ロールを追加する方法について説明します。 それらのロールにユーザーとグループを割り当て、それらをトークンの "roles" 要求内で受け取ります。
-
-ロールベースのアクセス制御 (RBAC) は、アプリケーションにおいて承認を実施する一般的なメカニズムです。 RBAC を使用すると、管理者は特定のユーザーまたはグループに対してではなく、ロールに対してアクセス許可を付与できます。 その後、管理者はロールをさまざまなユーザーやグループに割り当てて、コンテンツや機能にだれがアクセスできるかを制御できます。
-
-RBAC をアプリケーション ロールおよびロール要求と一緒に使用すると、開発者はあまり手間をかけずにアプリでの承認を確実に行うことができます。
-
-もう 1 つの方法は、GitHub の [active-directory-aspnetcore-webapp-openidconnect-v2](https://aka.ms/groupssample) コード サンプルに示されているように、Microsoft Entra グループとグループ要求を使用することです。 Microsoft Entra グループとアプリケーション ロールは相互に排他的ではありません。一緒に使うことで、さらにきめ細かいアクセス制御を提供できます。
-
-### アプリケーションのロールを宣言する
-
-アプリの役割は、アプリ[登録プロセス](https://entra.microsoft.com)中に [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)を使用して定義します。 アプリ ロールは、サービス、アプリ、または API を表すアプリケーションの登録で定義します。 ユーザーがアプリケーションにサインインすると、Microsoft Entra ID は、ユーザーまたはサービス プリンシパルが付与された各ロールに対して `roles` 要求を出力します。これは、 [要求ベースの承認](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-validation)を実装するために使用できます。 アプリ ロールは、 [ユーザーまたはユーザーのグループに](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/add-application-portal-assign-users)割り当てることができます。 アプリ ロールは、別のアプリケーションのサービス プリンシパルまたは [マネージド ID のサービス プリンシパルに](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/how-to-assign-app-role-managed-identity)割り当てることもできます。
-
-現時点、サービス プリンシパルをグループに追加してから、そのグループにアプリ ロールを割り当てる場合、Microsoft Entra ID では、そこで発行されるトークンに `roles` 要求は追加されません。
-
-アプリ ロールは、[Microsoft Entra 管理センター] のアプリ ロール UI を使用して宣言されます。
-
-アプリ ロールには、公開されている委任されたアクセス許可スコープと共有される、アプリケーションまたはサービス プリンシパルごとに既定の制限である 700 のアクセス許可定義が適用されます。 また、別途の 1,200 エントリのアプリケーション マニフェスト制限にも算入されます。 既存のオブジェクトのカウント ルールとガイダンスについては、「 アプリ ロールの制限」を参照してください。
-
-#### アプリ ロール UI
-
-[Microsoft Entra 管理センター] のユーザー インターフェイスを使用してアプリ ロールを作成するには次の手順に従ってください:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使用して、[ **ディレクトリとサブスクリプション** ] メニューからアプリの登録を含むテナントに切り替えます。
-3. **Entra ID**&gt;**App 登録**に移動し、アプリ ロールを定義するアプリケーションを選択します。
-4. [管理] で [ **アプリ ロール**] を選択し、[ **アプリ ロールの作成**] を選択します。
-
-    [Image: Azure portal のアプリ登録の [アプリ ロール] ウィンドウ]
-5. [ **アプリ ロールの作成** ] ウィンドウで、ロールの設定を入力します。 図の下の表では、各設定とそのパラメーターについて説明します。
-
-    [Image: Azure portal の [アプリの登録] のアプリ ロールによって作成されるコンテキスト ペイン]
-
-    | フィールド | 説明 | 例 |
-    | --- | --- | --- |
-    | **表示名** | 管理者の同意やアプリの割り当て時に表示されるアプリのロールの表示名です。 この値にはスペースを含めることができます。 | `Survey Writer` |
-    | **許可されるメンバー型** | このアプリのロールをユーザー、アプリケーション、またはその両方に割り当てることができるかどうかを指定します。で使用可能な場合、アプリのロールは、アプリ登録の 管理 セクションにある [API アクセス許可]  [アクセス許可の追加  ] [My APIs ] [API 選択 ] [アプリケーションのアクセス許可] として表示されます。 | `Users/Groups` |
-    | **価値** | アプリケーション側でトークンに想定するロール要求の値を指定します。 この値は、アプリケーションのコードで参照される文字列と正確に一致する必要があります。 値にスペースを含めることはできません。 | `Survey.Create` |
-    | **説明** | 管理者のアプリの割り当てと同意エクスペリエンスの間に表示されるアプリのロールの詳細な説明。 | `Writers can create surveys.` |
-    | **このアプリ ロールを有効にしますか?** | アプリ ロールを有効にするかどうかを指定します。 アプリのロールを削除するには、このチェックボックスをオフにして、変更を適用してから削除操作を試行してください。 この設定は、アプリ ロールの使用状況と可用性を制御します。アプリ ロールは完全に削除するのではなく、一時的または永続的に無効にできます。 | *チェック* |
-6. [ **適用]** を選択して変更を保存します。
-
-アプリ ロールが **[有効]** に設定されている場合、割り当てられているユーザー、アプリケーション、またはグループには、トークンにアプリ ロールが含まれます。 これらのトークンは、アプリで API を呼び出す場合はアクセス トークンであり、アプリがユーザーのサインインを行う場合は ID トークンになります。
-
-アプリ ロールが **[無効]** に設定されると、非アクティブになり、割り当てできなくなります。 ただし、ユーザー、グループ、アプリケーションへの現在のアプリ ロールの割り当ては残り、アプリ ロールは引き続きトークンを渡します。 ユーザー、グループ、またはアプリケーションからアプリ ロールを削除して、アプリ ロールもトークンから削除されるようにします。
-
-### アプリ ロールの制限
-
-Microsoft Entra IDでは、各[アプリケーション](https://learn.microsoft.com/ja-jp/graph/api/resources/application)と[サービス プリンシパル](https://learn.microsoft.com/ja-jp/graph/api/resources/serviceprincipal)に既定の制限である 700 個のアクセス許可定義が適用されます。 アプリ ロール (`appRoles`) と公開された委任されたアクセス許可スコープ (アプリケーションで`api.oauth2PermissionScopes` 、またはサービス プリンシパルの `oauth2PermissionScopes` ) は、基になる同じ `Entitlement` コレクションに格納されるため、この制限を共有します。
-
-次のカウントルールが適用されます。
-
-- この制限は、ロールに割り当てられているユーザー、グループ、またはアプリケーションではなく、アクセス許可の定義をカウントします。 アプリ ロールの割り当てには [、個別の制限があります](https://learn.microsoft.com/ja-jp/entra/identity/users/directory-service-limits-restrictions)。
-- 有効な定義と無効な定義の両方がカウントされます。 `isEnabled`を `false` に設定しても、容量は解放されません。
-- 組み合わされたロールとスコープ コレクション内の各個別のアクセス許可 ID は 1 回カウントされます。 ID を共有し、一致する共有プロパティを持つロールとスコープは、1 つの定義として格納されます。
-- カウントは、要求に追加されたエントリだけでなく、各オブジェクトの結果のコレクションに適用されます。 サービス プリンシパルには、アプリケーションから継承された定義と、サービス プリンシパルに直接追加された定義が含まれます。
-
-たとえば、個別の ID を持つ 650 個のアプリ ロールと 50 個の公開された委任されたアクセス許可スコープでは、700 個のエントリがすべて使用されます。 個別の [1,200 エントリアプリケーション マニフェストの制限](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-microsoft-graph-app-manifest#manifest-limits) では、この制限を超えることはできません。
-
-#### 制限を超えている既存のオブジェクト
-
-既存のオブジェクトには、700 を超える権限定義を含めることができます。 カウント チェックでは、結果が該当する制限を超えた場合でも、定義の数を変更せずに保持したり、減らしたりする更新が許可されます。 その他の検証規則は引き続き適用されます。 該当する制限を超えてカウントを増やす更新プログラムは拒否されます。
-
-既存のオブジェクトの中には、サービス割り当て制限が高いものもあります。 1 つのオブジェクトの上限が別のオブジェクトまたはテナントに適用されると想定しないでください。 アプリケーション マニフェストを使用してこの制限を構成することはできません。
-
-700 値の制限によって更新が拒否されると、エラーは `appRoles`ではなく、基になるプロパティを識別できます。
-
-```text
-The total count of values: 701 exceeds the set maxValuesCount limit: 700 for property: Entitlement
-```
-
-#### 制限内での設計
-
-すべてのリソース、顧客、または個々のアクションのロールを定義するのではなく、 `Reader`、 `Writer`、 `Administrator`などの安定した承認カテゴリにアプリ ロールを使用します。 アプリケーションの承認データにリソースのアクセス許可を細かく保持し、アプリケーションで適用します。
-
-古いロールとスコープを削除して容量を解放します。 アプリ ロールを削除する前に、そのロールを無効にし、その割り当てと、それに依存するアプリケーションの動作を確認します。 既存のアプリ ロールにグループを割り当てると、割り当ての管理が簡素化されますが、保存できるロール定義の数は増えません。
-
-### アプリケーションの所有者を割り当てる
-
-アプリケーションにアプリ ロールを割り当てる前に、自分をアプリケーション所有者として割り当てる必要があります。
-
-1. アプリの登録で、[ **管理**] で [ **所有者**] を選択し、[ **所有者の追加]** を選択します。
-2. 新しいウィンドウで、アプリケーションに割り当てる所有者を見つけて選びます。 選択した所有者が右側のパネルに表示されます。 完了したら、[ **選択** ] で確認し、アプリの所有者が所有者の一覧に表示されます。
-
-Note
-
-必ず、API アプリケーションと、アクセス許可を追加するアプリケーションの両方に所有者を設定してください。そうしなければ、API のアクセス許可を要求するときに API が一覧表示されません。
-
-### アプリケーションへのアプリ ロールの割り当て
-
-アプリケーションにアプリ ロールを追加した後は、Microsoft Entra 管理センターを使用するか、Microsoft [Graph](https://learn.microsoft.com/ja-jp/graph/api/serviceprincipal-post-approleassignments?tabs=http) を使用してプログラムでクライアント アプリにアプリ ロールを割り当てることができます。 アプリケーションへのアプリ ロールの割り当ては、 [ユーザーへのロールの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)と混同しないでください。
-
-アプリケーションにアプリ ロールを割り当てると、 *アプリケーションのアクセス許可*が作成されます。 通常、アプリケーションのアクセス許可は、認証および承認された API 呼び出しをユーザーによる操作なしで行う必要がある、デーモン アプリまたはバックエンド サービスによって使用されます。
-
-[Microsoft Entra 管理センター] を使用して、アプリケーションにアプリロールを割り当てるには、次の手順に従ってください。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**App 登録**に移動し、[**すべてのアプリケーション**] を選択します。
-3. **[すべてのアプリケーション**] を選択して、すべてのアプリケーションの一覧を表示します。 アプリケーションが一覧に表示されない場合は、[ **すべてのアプリケーション** ] リストの上部にあるフィルターを使用して一覧を制限するか、一覧を下にスクロールしてアプリケーションを見つけます。
-4. アプリ ロールを割り当てるアプリケーションを選択します。
-5. **[API のアクセス許可**] を選択&gt;**アクセス許可を追加します**。
-6. [ **マイ API** ] タブを選択し、アプリ ロールを定義したアプリを選択します。
-7. [ **アクセス許可**] で、割り当てるロールを選択します。
-8. [ **アクセス許可の追加]** ボタンを選択して、ロールの追加を完了します。
-
-新しく追加されたロールは、アプリ登録の **API アクセス許可** ウィンドウに表示されます。
-
-#### 管理者の同意の付与
-
-これらは委任された *アクセス許可ではなくアプリケーションのアクセス許可*であるため、管理者はアプリケーションに割り当てられたアプリ ロールを使用するための同意を付与する必要があります。
-
-1. アプリ登録の **[API アクセス許可**] ウィンドウで、[&lt;**テナント名に管理者の同意を付与する&gt;**を選択します。
-2. 要求されたアクセス許可の同意を付与するように求められたら、[ **はい** ] を選択します。
-
-**[状態]** 列には、&lt;&gt;同意が付与が反映されている必要があります。
-
-### アプリ ロールの使用シナリオ
-
-アプリケーション シナリオでユーザーをサインインさせるアプリ ロール ビジネス ロジックを実装する場合は、まずアプリ **の登録**でアプリ ロールを定義します。 次に、管理者は、[ **エンタープライズ アプリケーション** ] ウィンドウでユーザーとグループに割り当てます。 シナリオに応じて、これらの割り当てられたアプリ ロールは、アプリケーションに対して発行されるさまざまなトークンに含められます。 たとえば、ユーザーをサインインさせるアプリの場合は、ロール要求が ID トークンに含められます。 アプリケーションが API を呼び出すと、ロール要求がアクセス トークンに含められます。
-
-アプリ呼び出し API のシナリオでアプリ ロールのビジネス ロジックを実装している場合は、2 つのアプリ登録があります。 1 番目のアプリ登録はアプリ用であり、2 番目のアプリ登録は API 用です。 この場合は、アプリ ロールを定義して、API のアプリ登録でユーザーまたはグループに割り当てます。 ユーザーがアプリを使用して認証し、アクセス トークンを要求して API が呼び出されると、ロール要求がトークンに含められます。 次の手順は、API が呼び出されたときにこれらのロールを確認するコードを Web API に追加することです。
-
-Web API に承認を追加する方法については、「 [保護された Web API: スコープとアプリ ロールを確認する](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-protected-web-api-verification-scope-app-roles)」を参照してください。
-
-### アプリ ロールとグループ
-
-承認にはアプリ ロールまたはグループを使用できますが、両者の間の重要な違いは、実際のシナリオでどちらを使用するかの決定に影響する可能性があります。
-
-| アプリケーションの役割 | グループ |
-| --- | --- |
-| アプリケーションに固有のものであり、アプリの登録で定義されます。 これらはアプリケーションと共に移動します。 | これらは、アプリケーション固有ではなく、Microsoft Entra テナント固有です。 |
-| アプリ ロールは、アプリの登録が削除されると削除されます。 | アプリが削除されても、グループはそのまま残ります。 |
-| `roles` 要求で提供されます。 | `groups` 要求で提供されます。 |
-
-開発者はアプリ ロールを使用して、ユーザーがアプリにサインインできるか、Web API のアクセス トークンをアプリで取得できるかを制御できます。 このセキュリティ制御をグループにまで拡張するために、開発者と管理者は、セキュリティ グループをアプリ ロールに割り当てることもできます。
-
-開発者がアプリ自体に承認のパラメーターを記述して制御する必要がある場合は、アプリ ロールの使用が好まれます。 たとえば、承認にグループを使用するアプリは、グループ ID と名前の両方が異なる可能性があるため、次のテナントで中断されます。 アプリ ロールを使用するアプリは安全なままです。 実際、SaaS アプリが複数のテナントにプロビジョニングされることが許可されるため、同じ理由で、SaaS アプリではアプリ ロールにグループがよく割り当てられます。
-
-### ユーザーとグループを Microsoft Entra のロールに割り当てる
-
-アプリケーションにアプリ ロールを追加したら、ユーザーとグループを [Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)に割り当てることができます。 ユーザーとグループをロールに割り当てるには、ポータルの UI を使用するか、 [Microsoft Graph](https://learn.microsoft.com/ja-jp/graph/api/user-post-approleassignments) を使用してプログラムを使用します。 さまざまなロールに割り当てられたユーザーがアプリケーションにサインインすると、割り当てられたロールが `roles` 要求でトークンに付与されます。
-
-[Microsoft Entra 管理センター] を使用して、ユーザーとグループをロールに割り当てるには、次の手順に従ってください。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使用して、[ **ディレクトリとサブスクリプション** ] メニューからアプリの登録を含むテナントに切り替えます。
-3. **Entra ID**&gt;**エンタープライズ アプリケーション**を確認します。
-4. **[すべてのアプリケーション**] を選択して、すべてのアプリケーションの一覧を表示します。 アプリケーションが一覧に表示されない場合は、[ **すべてのアプリケーション** ] リストの上部にあるフィルターを使用して一覧を制限するか、一覧を下にスクロールしてアプリケーションを見つけます。
-5. ユーザーまたはグループをロールに割り当てるアプリケーションを選択します。
-6. [ **管理**] で、[ **ユーザーとグループ**] を選択します。
-7. [ **ユーザーの追加]** を選択して **、[割り当ての追加]** ウィンドウを開きます。
-8. [**割り当ての追加**] ウィンドウから [**ユーザーとグループ**] セレクターを選択します。 ユーザーとセキュリティ グループの一覧が表示されます。 特定のユーザーまたはグループを検索することや、一覧に表示される複数のユーザーやグループを選択することができます。 [選択] ボタンを **選択** して続行します。
-9. [**割り当ての追加**] ウィンドウで [**ロールの選択**] を選択します。 アプリケーションに対して定義されているすべてのロールが表示されます。
-10. ロールを選択し、[選択] ボタンを **選択** します。
-11. [ **割り当て** ] ボタンを選択して、アプリへのユーザーとグループの割り当てを完了します。
-
-追加したユーザーとグループが [ **ユーザーとグループ** ] の一覧に表示されることを確認します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-add-branding-in-apps"} -->
-## Microsoft のブランド化のガイドラインでのサインイン - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-branding-in-apps
-- Service: identity-platform
-- Article date: 2023-12-15
-- Summary: Microsoft ID プラットフォームのアプリケーションのブランド化ガイドラインについて説明します。
-
-Microsoft ID プラットフォームを使用してアプリケーションを開発する場合は、(Microsoft Entra ID で管理されている) 職場や学校のアカウントまたは個人のアカウントをサインアップやサインインに使いたいと考えているアプリケーションの利用者に案内する必要があります。
-
-この記事では、次のことについて説明します。
-
-- Microsoft によって管理される 2 種類のユーザー アカウントと、アプリケーションで Microsoft Entra アカウントを参照する方法の詳細
-- アプリで Microsoft ロゴを使用するための要件について説明します。
-- アプリで使用する公式の**サインイン**または**Microsoft アカウントでサインイン**のイメージのダウンロード
-- ブランド化とナビゲーションの注意事項の詳細
-
-### Microsoft の個人アカウントと職場または学校アカウント
-
-Microsoft は次の 2 種類のユーザー アカウントを管理しています。
-
-- **個人アカウント** (以前の Windows Live ID): このアカウントは、"*個々の*" ユーザーと Microsoft の関係を表し、コンシューマー向けデバイスや Microsoft のサービスにアクセスする際に使用されます。 このアカウントは個人的に使用するためのものです。
-- **職場または学校アカウント:** このアカウントは、Microsoft Entra ID を使う組織に代わって Microsoft が管理しています。 このアカウントは、Microsoft 365 や Microsoft の他のビジネス サービスにサインインする際に使用されます。
-
-通常、Microsoft の職場または学校アカウントは、組織 (企業、学校、政府機関) がエンド ユーザー (従業員、学生、公務員) に割り当てます。 このアカウントは、Azure AD プラットフォームのクラウド (Microsoft Entra ID) で直接管理されるか、Windows Server Active Directory などのオンプレミス ディレクトリから Microsoft Entra ID に同期されます。 職場または学校アカウントの " *管理人* " は Microsoft ですが、アカウントは組織が所有し、管理しています。
-
-### アプリケーションで Microsoft Entra アカウントを参照する
-
-Microsoft は、Azure または Active Directory のブランド名をエンド ユーザーに表示していません。開発者もこれらを表示しないようにする必要があります。
-
-- ユーザーがサインインしたら、できるだけ組織の名前とロゴを使用します。 "組織" のような総称を使用するのではなく、この方法をお勧めします。
-- ユーザーがサインインしていないときは、アカウントを "職場または学校アカウント" と呼び、Microsoft のロゴを使用して、Microsoft がこれらのアカウントを管理していることを伝えます。 "企業アカウント"、"ビジネス アカウント"、"会社アカウント" などの言葉はユーザーの混乱を招くので使用しないでください。
-
-### ユーザー アカウントのピクトグラム
-
-以前のバージョンのガイドラインでは、"ブルー バッジ" のピクトグラムを使用することを推奨していました。 ユーザーと開発者のフィードバックに基づき、現在は代わりに Microsoft のロゴを使用することを推奨しています。 Microsoft のロゴを使用することにより、ユーザーは、アプリケーションにサインインするときに、Microsoft 365 や他の Microsoft ビジネス サービスで使用しているアカウントを再利用できることを理解しやすくなります。
-
-### Microsoft Entra ID を使ったサインアップとサインイン
-
-アプリケーションでは、サインアップとサインインに別々のパスを示すことがあります。以下のセクションでは、この 2 つのシナリオの表示に関するガイダンスを示します。
-
-**アプリがエンド ユーザーのサインアップをサポートしている場合 (無料試用版やフリーミアム モデルなど)** : ユーザーが、職場アカウントまたは個人のアカウントを使用してアプリにアクセスできるようにするための**サインイン** ボタンを表示できます。 Microsoft Entra ID は、ユーザーがアプリケーションに初めてアクセスしたときに同意プロンプトを表示します。
-
-**アプリに管理者だけが同意できるアクセス許可が必要な場合、またはアプリに組織のライセンスが必要な場合**: 管理者による取得をユーザー サインインから分離します。 **"このアプリケーションを入手" ボタン** で管理者をサインインにリダイレクトし、組織のユーザーに代わって同意するよう求めることにより、エンドユーザーにアプリケーションで同意画面が表示されないという追加のメリットもあります。
-
-### アプリケーションの取得の表示に関するガイダンス
-
-"アプリケーションの入手" リンクでは、ユーザーを Microsoft Entra ID のアクセス権の付与 (承認) ページにリダイレクトする必要があります。こうすることで、組織の管理者は、Microsoft がホストする組織のデータへのアクセス権をアプリケーションに付与できます。 アクセス権の要求方法の詳細については、[Microsoft Entra ID へのアプリケーションの統合](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)に関する記事を参照してください。
-
-管理者は、アプリケーションに同意したら、ユーザーの Microsoft 365 アプリ起動ツール (ワッフルおよび https://www.office.com/からアクセス可能) にアプリケーションを追加することを選択できます。 この機能を公表する場合は、"このアプリケーションを組織に追加" のような言葉を使って、次のようなボタンを表示できます。
-
-[Image: Microsoft ロゴと]
-
-ただし、ボタンに頼るのではなく、説明文を作成することをお勧めします。 次に例を示します。
-
->
-> *「Microsoft 365 や Microsoft の他のビジネス サービスを既にお使いの場合は、組織のデータへのアクセス権を &lt;your\_app\_name&gt; に付与できます。 これにより、ユーザーは既存の職場アカウントを使用して &lt;your\_app\_name&gt; にアクセスできるようになります。」*
-
-公式の Microsoft ロゴをダウンロードしてアプリで使用するためには、使用するロゴを右クリックして、コンピューターに保存します。
-
-| 資産 | PNG 形式 | SVG 形式 |
-| --- | --- | --- |
-| Microsoft のロゴ | [Image: PNG 形式のダウンロード可能な Microsoft ロゴ] | [Image: SVG 形式のダウンロード可能な Microsoft ロゴ] |
-
-### サインインの表示に関するガイダンス
-
-アプリケーションでは、Microsoft Entra ID との統合に使うプロトコルに対応したサインイン エンドポイントにユーザーをリダイレクトするサインイン ボタンを表示する必要があります。 次のセクションでは、ボタンの外観について詳しく説明します。
-
-#### ピクトグラムと "Microsoft でサインイン"
-
-これは、Microsoft のロゴと "Microsoft でサインイン" という言葉とを関連付けたものであり、アプリケーションがサポートしている可能性があるさまざまな ID プロバイダーの中で Microsoft Entra ID を一意に表します。 スペースが狭く "Microsoft でサインイン" という文字列が収まりきらない場合は、単に "サインイン" としても問題ありません。 ボタンには、薄い色調または濃い色調を使用できます。
-
-次の図は、アプリで資産を使用する場合に Microsoft が推奨する赤線です。 赤線は "Microsoft アカウントでサインイン" や短縮バージョンの "サインイン" に適用します。
-
-公式の画像をダウンロードしてアプリで使用するためには、使用する画像を右クリックして、コンピューターに保存します。
-
-| 資産 | PNG 形式 | SVG 形式 |
-| --- | --- | --- |
-| Microsoft アカウントでサインイン (濃い色調) | [Image: ダウンロード可能な濃い色調の] | [Image: ダウンロード可能な濃い色調の] |
-| Microsoft アカウントでサインイン (薄い色調) | [Image: ダウンロード可能な薄い色調の] | [Image: ダウンロード可能な薄い色調の] |
-| サインイン (濃い色調) | [Image: ダウンロード可能な濃い色調の] | [Image: ダウンロード可能な濃い色調の] |
-| サインイン (薄い色調) | [Image: ダウンロード可能な薄い色調の] | [Image: ダウンロード可能な薄い色調の] |
-
-### ローカライズされた用語と UI 文字列
-
-Microsoft Terminologyを使用すると、ローカライズされたバージョンのアプリケーションの用語が Microsoft 製品の対応する用語と一致することを確認できます。 [Microsoft Terminology 検索ページ](https://msit.powerbi.com/view?r=eyJrIjoiODJmYjU4Y2YtM2M0ZC00YzYxLWE1YTktNzFjYmYxNTAxNjQ0IiwidCI6IjcyZjk4OGJmLTg2ZjEtNDFhZi05MWFiLTJkN2NkMDExZGI0NyIsImMiOjV9) を使用して 、Microsoft Terminology に対してクエリを実行できます。
-
-Microsoft UI 文字列の翻訳を使用して、ローカライズされたバージョンのアプリケーションの翻訳が Microsoft 製品の対応する UI 文字列と一致することを確認できます。 [Microsoft UI 文字列検索ページ](https://msit.powerbi.com/view?r=eyJrIjoiMmE2NjJhMDMtNTY3MC00MmI2LWFmOWUtYWM5YTVjODI5MjQwIiwidCI6IjcyZjk4OGJmLTg2ZjEtNDFhZi05MWFiLTJkN2NkMDExZGI0NyIsImMiOjV9) を使用して 、Microsoft UI 文字列に対してクエリを実行できます。
-
-### ブランド化に関する注意事項
-
-"職場または学校アカウント" は、"Microsoft でサインイン" ボタンと組み合わせて**使用してください**。補足的な説明を与えることで、その使用の可否をエンド ユーザーが認識しやすいようにします。 "企業アカウント"、"ビジネス アカウント"、"会社アカウント" などの言葉は**使用しないでください**。
-
-"Microsoft 365 ID" または "Azure ID" は**使用しないでください**。 Microsoft 365 は、Microsoft Entra ID を認証に使用しない Microsoft のコンシューマー向け製品の名前でもあります。
-
-Microsoft のロゴを変更 **しない** でください。
-
-Azure または Active Directory のブランドをエンド ユーザーに表示**しない**でください。 ただし、開発者、IT プロフェッショナル、管理者に対しては、これらの用語を使用してもかまいません。
-
-### ナビゲーションに関する注意事項
-
-ユーザーがサインアウトし、別のユーザー アカウントに切り替える方法を提供してく**ださい**。 ほとんどのユーザーは Microsoft/Facebook/Google/X の個人用アカウントを 1 つ持っていますが、多くの場合、ユーザーは 1 つ以上の組織に関与しています。 間もなく、複数のサインイン ユーザーがサポートされるようになります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-add-terms-of-service-privacy-statement"} -->
-## アプリのサービス利用規約とプライバシーに関する声明 - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-terms-of-service-privacy-statement
-- Service: identity-platform
-- Article date: 2023-12-15
-- Summary: Microsoft Entra ID を使用するために登録されているアプリに対して、サービス使用条件とプライバシーに関する声明を構成する方法について学習します。
-
-Microsoft Entra ID および Microsoft アカウントと統合されているマルチテナント アプリを構築して管理する開発者は、アプリのサービス使用条件とプライバシーに関する声明へのリンクを含める必要があります。 サービス利用規約とプライバシーに関する声明は、ユーザーの同意エクスペリエンスからユーザーに提示されます。 これは、ユーザーがアプリを信頼できることを知るのに役立ちます。 サービス利用規約とプライバシーに関する声明は、ユーザー向けマルチテナント アプリに特に重要です。アプリは複数のディレクトリによって使用され、すべての Microsoft アカウントで利用できます。
-
-お客様は自分のアプリのサービス利用規約とプライバシーに関する声明ドキュメントを作成し、これらのドキュメントへの URL を提供する責任があります。 これらのリンクを提供できないマルチテナント アプリの場合、アプリに対するユーザーの同意エクスペリエンスで、ユーザーがアプリに同意することを防ぐためのアラートが表示されます。
-
-注
-
-- シングルテナント アプリの場合、サービス使用条件とプライバシー ステートメントのリンクは該当しません。
-- この 2 つのリンクの一方または両方が存在しない場合は、アプリにアラートが表示されます。
-
-### ユーザーの同意エクスペリエンス
-
-次の例では、サービス利用規約とプライバシーに関する声明を設定し、これらのリンクを設定していないときに、マルチテナント アプリのユーザーの同意エクスペリエンスが表示されます。
-
-[Image: 提供されているプライバシーに関する声明とサービス条件の有無に関するスクリーンショット]
-
-### サービス利用規約とプライバシーに関する声明のドキュメントへのリンクを書式設定する
-
-自分のアプリのサービス利用規約とプライバシーに関する声明のドキュメントへのリンクを追加する前に、URL が以下のガイドラインに従っていることを確認します。
-
-| ガイドライン | 説明 |
-| --- | --- |
-| フォーマット | 有効な URL |
-| 有効なスキーマ | HTTP および HTTPSHTTPS を推奨 |
-| 最大長 | 2048 文字 |
-
-例: `https://myapp.com/terms-of-service`、`https://myapp.com/privacy-statement`
-
-### サービス利用規約とプライバシーに関する声明へのリンクを追加する
-
-サービス利用規約とプライバシーに関する声明の準備ができたら、次のメソッドのいずれかを使用して、自分のアプリにこれらのドキュメントへのリンクを追加できます。
-
-- Microsoft Entra 管理センターを通じて
-- アプリ オブジェクト JSON の使用
-- Microsoft Graph API の使用
-
-#### Microsoft Entra 管理センターの使用
-
-リンクを追加するには、次の手順に従います:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[アプリケーション開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)としてサインインします。
-2. **Entra ID**&gt;**Custom Branding** に移動します。
-3. [**はじめに**] を選択し、[**既定のサインイン エクスペリエンス**] で **[編集]** を選択します。
-4. **[フッター**] を選択し、[**利用規約**と**プライバシー] > [Cookie]** の URL を入力します。
-5. [ **確認と保存]** を選択します。
-
-#### アプリ オブジェクト JSON を使用する
-
-アプリ オブジェクト JSON を直接変更する場合、マニフェスト エディターを使用して、自分のアプリのサービス利用規約とプライバシーに関する声明へのリンクを含めることができます。
-
-1. [ **アプリの登録** ] セクションに移動し、アプリを選択します。
-2. **[マニフェスト**] ウィンドウを開きます。
-3. Ctrl + F キーを押し、"informationalUrls" を検索します。 情報を入力します。
-4. アプリ マニフェストをダウンロードして変更し、アップロードして、変更を保存します。
-
-```json
-    "informationalUrls": { 
-        "termsOfService": "<your_terms_of_service_url>", 
-        "privacy": "<your_privacy_statement_url>" 
-    }
-```
-
-#### Microsoft Graph API を使用する
-
-[プログラムでアプリを更新](https://learn.microsoft.com/ja-jp/graph/api/application-update)するには、Microsoft Graph API を使用してすべてのアプリを更新し、サービス利用規約とプライバシーに関する声明ドキュメントへのリンクを含めることができます。
-
-```
-PATCH https://graph.microsoft.com/v1.0/applications/{applicationObjectId}
-{ 
-    "appId": "{your application object id}", 
-    "info": { 
-        "termsOfServiceUrl": "<your_terms_of_service_url>", 
-        "supportUrl": null, 
-        "privacyStatementUrl": "<your_privacy_statement_url>", 
-        "marketingUrl": null, 
-        "logoUrl": null 
-    }
-}
-```
-
-注
-
-- 次のフィールド (`supportUrl`、`marketingUrl`、`logoUrl`) に割り当てた既存の値を上書きしないように注意してください。
-- Microsoft Graph API は、Microsoft Entra アカウントを使用してサインインした場合にのみ機能します。 個人用 Microsoft アカウントはサポートされません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-authenticate-service-principal-powershell"} -->
-## Azure アプリ ID を作成する (PowerShell) - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-authenticate-service-principal-powershell
-- Service: identity-platform
-- Article date: 2025-04-16
-- Summary: Azure PowerShell を使用して、Microsoft Entra アプリケーションとサービス プリンシパルを作成し、ロールベースのアクセス制御によって、リソースへのアクセス権を付与する方法について説明します。 証明書を使ってアプリケーションを認証する方法を示します。
-
-リソースへのアクセスを必要とするアプリやスクリプトがある場合は、アプリの ID を設定し、アプリを独自の資格情報で認証できます。 この ID は、サービス プリンシパルと呼ばれます。 このアプローチを使用すると、以下のことを実行できます。
-
-- ユーザー自身のアクセス許可とは異なるアクセス許可を、アプリケーション ID に割り当てることができます。 通常、こうしたアクセス許可は、アプリが行う必要があることに制限されます。
-- 無人スクリプトを実行するときに、証明書を使用して認証できます。
-
-重要
-
-サービス プリンシパルを作成する代わりに、アプリケーション ID 用に Azure リソースのマネージド ID を使用することを検討します。 コードが、マネージド ID をサポートするサービス上で実行され、Microsoft Entra 認証をサポートするリソースにアクセスする場合、マネージド ID は優れた選択肢となります。 Azure リソースのマネージド ID の詳細 (どのサービスが現在マネージド ID をサポートしているかなど) については、「[Azure リソースのマネージド ID とは](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)」を参照してください。
-
-この記事では、証明書を使用して認証するサービス プリンシパルの作成方法について説明します。 パスワードを使用するサービス プリンシパルを設定するには、「[Azure PowerShell で Azure サービス プリンシパルを作成する](https://learn.microsoft.com/ja-jp/powershell/azure/create-azure-service-principal-azureps)」を参照してください。
-
-このアーティクルには、PowerShell の[最新バージョン](https://learn.microsoft.com/ja-jp/powershell/azure/install-azure-powershell)が必要です。
-
-注
-
-Azure を操作するには、Azure Az PowerShell モジュールを使用することをお勧めします。 作業を開始するには、[Azure PowerShell のインストール](https://learn.microsoft.com/ja-jp/powershell/azure/install-azure-powershell)に関する記事を参照してください。 Az PowerShell モジュールに移行する方法については、「[AzureRM から Az への Azure PowerShell の移行](https://learn.microsoft.com/ja-jp/powershell/azure/migrate-from-azurerm-to-az)」を参照してください。
-
-### 必要なアクセス許可
-
-この記事を完了するには、Microsoft Entra ID と Azure サブスクリプションの両方で十分なアクセス許可を持っている必要があります。 具体的には、Microsoft Entra ID でアプリケーションを作成し、ロールにサービス プリンシパルを割り当てることができる必要があります。
-
-自分のアカウントに適切なアクセス許可があるかどうかを確認する最も簡単な方法は、Microsoft Entra 管理センターを使用することです。
-
-### アプリケーションをロールに割り当てる
-
-サブスクリプション内のリソースにアクセスするには、アプリケーションをロールに割り当てる必要があります。 どのロールがそのアプリケーションに適切なアクセス許可を提供するかを判断します。 利用できるロールの詳細については、「[Azure 組み込みロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)」を参照してください。
-
-スコープは、サブスクリプション、リソース グループ、またはリソースのレベルで設定できます。 アクセス許可は、スコープの下位レベルに継承されます。 たとえば、アプリケーションをリソース グループの*閲覧者*ロールに追加すると、そのリソース グループと、その中にあるどのリソースも読み取りができることになります。 アプリケーションがインスタンスの再起動、開始、停止などのアクションを実行できるようにするには、 *[共同作成者]* ロールを選択します。
-
-### 自己署名証明書を使用したサービス プリンシパルの作成
-
-以下の例では、単純なシナリオについて説明します。 ここでは、[New-​AzAD​Service​Principal](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azadserviceprincipal) を使用して自己署名証明書でサービス プリンシパルを作成し、[New-AzRoleAssignment](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azroleassignment) を使用して[閲覧者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#reader)ロールをサービス プリンシパルに割り当てます。 ロールの割り当ては、現在選択されている Azure サブスクリプションに制限されます。 別のサブスクリプションを選択するには、[Set-AzContext](https://learn.microsoft.com/ja-jp/powershell/module/az.accounts/set-azcontext) を使用します。
-
-注
-
-New-SelfSignedCertificate コマンドレットと PKI モジュールは、現在、PowerShell Core ではサポートされていません。
-
-```powershell
-$cert = New-SelfSignedCertificate -CertStoreLocation "cert:\CurrentUser\My" `
-  -Subject "CN=exampleappScriptCert" `
-  -KeySpec KeyExchange
-$keyValue = [System.Convert]::ToBase64String($cert.GetRawCertData())
-
-$sp = New-AzADServicePrincipal -DisplayName exampleapp `
-  -CertValue $keyValue `
-  -EndDate $cert.NotAfter `
-  -StartDate $cert.NotBefore
-Sleep 20
-New-AzRoleAssignment -RoleDefinitionName Reader -ServicePrincipalName $sp.AppId
-```
-
-この例では、新しいサービス プリンシパルが Microsoft Entra ID 全体に反映されるまでの時間を設けるために、20 秒間スリープします。 スクリプトの待機時間が不足している場合は、"プリンシパル {ID} がディレクトリ {DIR-ID} に存在しません。" というエラーが表示されます。このエラーを解決するには、しばらく待ってから、**New-AzRoleAssignment** コマンドを再度実行します。
-
-**ResourceGroupName**パラメーターを使用して、特定のリソース グループにロールの割り当てをスコープできます。 **ResourceType**と**ResourceName**パラメーターを使用して、特定のリソースをスコープすることもできます。
-
-**Windows 10 または Windows Server 2016 がない**場合は、PKI ソリューションから [New-SelfSignedCertificateEx コマンドレット](https://www.pkisolutions.com/tools/pspki/New-SelfSignedCertificateEx/) をダウンロードしてください。 ダウンロードしたファイルを展開し、必要なコマンドレットをインポートします。
-
-```powershell
-# Only run if you could not use New-SelfSignedCertificate
-Import-Module -Name c:\ExtractedModule\New-SelfSignedCertificateEx.ps1
-```
-
-このスクリプトでは、証明書を生成するために次の 2 行を置き換えます。
-
-```powershell
-New-SelfSignedCertificateEx -StoreLocation CurrentUser `
-  -Subject "CN=exampleapp" `
-  -KeySpec "Exchange" `
-  -FriendlyName "exampleapp"
-$cert = Get-ChildItem -path Cert:\CurrentUser\my | where {$PSitem.Subject -eq 'CN=exampleapp' }
-```
-
-#### 自動化された PowerShell スクリプトから証明書を渡す
-
-サービス プリンシパルとしてサインインするときは常に、お使いのAD アプリのディレクトリのテナント ID を指定します。 テナントとは、Microsoft Entra ID のインスタンスです。
-
-```powershell
-$TenantId = (Get-AzSubscription -SubscriptionName "Contoso Default").TenantId
-$ApplicationId = (Get-AzADApplication -DisplayNameStartWith exampleapp).AppId
-
-$Thumbprint = (Get-ChildItem cert:\CurrentUser\My\ | Where-Object {$_.Subject -eq "CN=exampleappScriptCert" }).Thumbprint
-Connect-AzAccount -ServicePrincipal `
-  -CertificateThumbprint $Thumbprint `
-  -ApplicationId $ApplicationId `
-  -TenantId $TenantId
-```
-
-### 認証局の証明書を使用したサービスプリンシパルの作成
-
-次の例では、証明機関から発行された証明書を使用して、サービス プリンシパルを作成します。 割り当ては、指定された Azure サブスクリプションに制限されます。 [閲覧者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#reader)ロールにサービス プリンシパルが追加されます。 ロールの割り当て中にエラーが発生した場合は、割り当てが再試行されます。
-
-```powershell
-Param (
- [Parameter(Mandatory=$true)]
- [String] $ApplicationDisplayName,
-
- [Parameter(Mandatory=$true)]
- [String] $SubscriptionId,
-
- [Parameter(Mandatory=$true)]
- [String] $CertPath,
-
- [Parameter(Mandatory=$true)]
- [String] $CertPlainPassword
- )
-
- Connect-AzAccount
- Import-Module Az.Resources
- Set-AzContext -Subscription $SubscriptionId
-
- $CertPassword = ConvertTo-SecureString $CertPlainPassword -AsPlainText -Force
-
- $PFXCert = New-Object -TypeName System.Security.Cryptography.X509Certificates.X509Certificate2 -ArgumentList @($CertPath, $CertPassword)
- $KeyValue = [System.Convert]::ToBase64String($PFXCert.GetRawCertData())
-
- $ServicePrincipal = New-AzADServicePrincipal -DisplayName $ApplicationDisplayName
- New-AzADSpCredential -ObjectId $ServicePrincipal.Id -CertValue $KeyValue -StartDate $PFXCert.NotBefore -EndDate $PFXCert.NotAfter
- Get-AzADServicePrincipal -ObjectId $ServicePrincipal.Id 
-
- $NewRole = $null
- $Retries = 0;
- While ($NewRole -eq $null -and $Retries -le 6)
- {
-    # Sleep here for a few seconds to allow the service principal application to become active (should only take a couple of seconds normally)
-    Sleep 15
-    New-AzRoleAssignment -RoleDefinitionName Reader -ServicePrincipalName $ServicePrincipal.AppId | Write-Verbose -ErrorAction SilentlyContinue
-    $NewRole = Get-AzRoleAssignment -ObjectId $ServicePrincipal.Id -ErrorAction SilentlyContinue
-    $Retries++;
- }
-
- $NewRole
-```
-
-#### 自動化された PowerShell スクリプトから証明書を渡す
-
-サービス プリンシパルとしてサインインするときは常に、お使いのAD アプリのディレクトリのテナント ID を指定します。 テナントとは、Microsoft Entra ID のインスタンスです。
-
-```powershell
-Param (
-
- [Parameter(Mandatory=$true)]
- [String] $CertPath,
-
- [Parameter(Mandatory=$true)]
- [String] $CertPlainPassword,
-
- [Parameter(Mandatory=$true)]
- [String] $ApplicationId,
-
- [Parameter(Mandatory=$true)]
- [String] $TenantId
- )
-
- $CertPassword = ConvertTo-SecureString $CertPlainPassword -AsPlainText -Force
- $PFXCert = New-Object `
-  -TypeName System.Security.Cryptography.X509Certificates.X509Certificate2 `
-  -ArgumentList @($CertPath, $CertPassword)
- $Thumbprint = $PFXCert.Thumbprint
-
- Connect-AzAccount -ServicePrincipal `
-  -CertificateThumbprint $Thumbprint `
-  -ApplicationId $ApplicationId `
-  -TenantId $TenantId
-```
-
-アプリケーション ID とテナント ID は機密情報ではないため、スクリプトに直接埋め込むことができます。 テナント ID を取得する必要がある場合は、次のコマンドを使用します。
-
-```powershell
-(Get-AzSubscription -SubscriptionName "Contoso Default").TenantId
-```
-
-アプリケーション ID を取得する必要がある場合は、次のコマンドを使用します。
-
-```powershell
-(Get-AzADApplication -DisplayNameStartWith {display-name}).AppId
-```
-
-### 資格情報の変更
-
-セキュリティ侵害の発生または資格情報の期限切れのために AD アプリの資格情報を変更するには、[Remove-AzADAppCredential](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/remove-azadappcredential) コマンドレットと [New-AzADAppCredential](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azadappcredential) コマンドレットを使用します。
-
-アプリケーションのすべての資格情報を削除するには、次のコマンドレットを使用します。
-
-```powershell
-Get-AzADApplication -DisplayName exampleapp | Remove-AzADAppCredential
-```
-
-証明書の値を追加するには、この記事の説明に従って自己署名証明書を作成します。 その後、以下を使用します。
-
-```powershell
-Get-AzADApplication -DisplayName exampleapp | New-AzADAppCredential `
-  -CertValue $keyValue `
-  -EndDate $cert.NotAfter `
-  -StartDate $cert.NotBefore
-```
-
-### デバッグ
-
-サービス プリンシパルの作成時に、以下のエラーが発生する場合があります。
-
-- **"Authentication\_Unauthorized"** または **"サブスクリプションがコンテキストで見つかりませんでした。"** - Microsoft Entra ID でアプリを登録するために必要なアクセス許可がアカウントにない場合、このエラーが表示されます。 通常は、Microsoft Entra ID の管理者ユーザーのみがアプリを登録できるときに、自分のアカウントが管理者でない場合に、このエラーが発生します。管理者に連絡して、自分を管理者ロールに割り当ててもらうか、ユーザーがアプリケーションを登録できるようにしてもらいます。
-- アカウントに **"'/subscriptions/{guid}' をスコープとした 'Microsoft.Authorization/roleAssignments/write' のアクションを実行するためのアクセス権限がありません"** - このエラーは、自分のアカウントが ID にロールを割り当てるのに十分なアクセス許可を持っていない場合に表示されます。 サブスクリプション管理者に連絡して、自分をユーザー アクセス管理者ロールに追加してもらいます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-call-a-web-api-with-curl"} -->
-## cURL で ASP.NET Core の Web API を呼び出す - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-call-a-web-api-with-curl
-- Service: identity-platform
-- Article date: 2025-03-06
-- Summary: Microsoft ID プラットフォームと cURL を使用して保護された ASP.NET Core Web API を呼び出す方法についての説明。
-
-::: zone pivot="no-api"
-
-この記事では、Client URL (cURL) を使用して保護された ASP.NET Core の Web API を呼び出す方法について説明します。 cURLは、開発者がサーバーとの間でデータを転送するために使用するコマンド ライン ツールです。 この記事では、テナントで Web アプリと Web API を登録します。 Web アプリは、Microsoft ID プラットフォームによって生成されたアクセス トークンを取得するために使用します。 次にこのトークンを使って、cURL を使用して Web API に承認された呼び出しを行います。
-
-::: zone-end
-
-::: zone pivot="api"
-
-この記事では、Client URL (cURL) を使用して保護された ASP.NET Core の Web API を呼び出す方法について説明します。 cURLは、開発者がサーバーとの間でデータを転送するために使用するコマンド ライン ツールです。 「[チュートリアル: API に保護されたエンドポイントを実装する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-03-protect-endpoint)」では保護された API を作成しましたが、その後に Web アプリケーションを Microsoft ID プラットフォームに登録してアクセス トークンを生成する必要があります。 次にこのトークンを使って、cURL を使用して API に承認された呼び出しを行います。
-
-::: zone-end
-
-### 前提条件
-
-::: zone pivot="no-api"
-
-- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
-- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
-    - アプリケーション管理者
-    - アプリケーション開発者
-    - クラウド アプリケーション管理者
-- お使いのワークステーション コンピューターに [cURL をダウンロードしてインストール](https://curl.se/download.html)します。
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet) の最小要件。
-
-::: zone-end
-
-::: zone pivot="api"
-
-- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
-- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
-    - アプリケーション管理者
-    - アプリケーション開発者
-    - クラウド アプリケーション管理者
-- チュートリアル シリーズの完了:
-    - [チュートリアル: Microsoft ID プラットフォームに Web API を登録する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-01-register-app)。
-    - [チュートリアル: 認証のための ASP.NET Core プロジェクトを作成して構成する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-02-prepare-api)。
-    - [チュートリアル: API に保護されたエンドポイントを実装する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-03-protect-endpoint)。
-- お使いのワークステーション コンピューターに [cURL をダウンロードしてインストール](https://curl.se/download.html)します。
-
-::: zone-end
-
-### Microsoft ID プラットフォームにアプリケーションを登録する
-
-Microsoft ID プラットフォームでは、ID およびアクセス管理サービスを利用する前に、アプリケーションを登録する必要があります。 アプリケーションの登録では、アプリケーションの名前と種類とサインイン対象ユーザーを指定できます。 サインイン対象ユーザーは、特定のアプリケーションにサインインできるユーザー アカウントの種類を指定します。
-
-::: zone pivot="no-api"
-
-#### Web API を登録する
-
-Web API の登録を作成するには、次の手順のようにします。
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使い、**[ディレクトリとサブスクリプション]** メニューからアプリケーションを登録するテナントに切り替えます。
-3. **Entra ID**&gt;**アプリ登録**に移動します。
-4. **[新規登録]** を選択します。
-5. アプリケーションの**名前** (*NewWebAPI1* など) を入力します。
-6. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類については、**[選択に関するヘルプ]** オプションを選択します。
-7. **[登録]** を選択します。
-
-    [Image: 名前を入力し、アカウントの種類を選択する方法を示すスクリーンショット。]
-8. アプリケーションの **[概要]** ペインは、登録が完了すると表示されます。 アプリケーションのソース コードで使用する**ディレクトリ (テナント) ID** と**アプリケーション (クライアント) ID** を記録します。
-
-    [Image: 概要ページの識別子の値を示すスクリーンショット。]
-
-注意
-
-**サポートされているアカウントの種類**は、「[アプリケーションによってサポートされるアカウントを変更する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-modify-supported-accounts)」を参照して変更することができます。
-
-##### API を公開する
-
-API が登録されると、API がクライアント アプリケーションに公開するスコープを定義することで、そのアクセス許可を構成することができます。 クライアント アプリケーションは、アクセス トークンとその要求を保護された Web API に渡すことで、操作を実行するためのアクセス許可を要求します。 Web API が要求された操作を実行するのは、受け取ったアクセス トークンが有効な場合だけに限られます。
-
-1. **[管理]** で、**[API の公開] &gt; [スコープの追加]** の順に選択します。 **[保存してから続行]** を選択することで、提案された`(api://{clientId})` を受け入れます。 `{clientId}` は、**[概要]** ページから記録した値です。 そして、次の情報を入力します。
-
-    1. **[スコープ名]** に「`Forecast.Read`」と入力します。
-    2. **[同意できるユーザー]** で **[管理者とユーザー]** オプションが選択されていることを確認します。
-    3. **[管理者の同意の表示名]** ボックスには、「`Read forecast data`」と入力します。
-    4. **[管理者の同意の説明]** ボックスには、「`Allows the application to read weather forecast data`」と入力します。
-    5. **[ユーザーの同意の表示名]** ボックスには、「`Read forecast data`」と入力します。
-    6. **[ユーザーの同意の説明]** ボックスには、「`Allows the application to read weather forecast data`」と入力します。
-    7. **[状態]** が **[有効]** に設定されていることを確認します。
-2. **[スコープの追加]** を選択します。 スコープが正しく入力されている場合は、[ **API の公開** ] ウィンドウに一覧表示されます。
-
-    [Image: API にスコープを追加するときのフィールド値を示すスクリーンショット。]
-
-::: zone-end
-
-#### Web アプリを登録する
-
-ただし、Web API があるだけでは不十分で、作成した Web API にアクセスするためのアクセス トークンを取得する Web アプリも必要です。
-
-Web アプリの登録を作成するには、次の手順のようにします。
-
-::: zone pivot="no-api"
-
-1. **[ホーム]** を選択してホーム ページに戻ります。 **Entra ID**&gt;**アプリ登録**に移動します。
-2. **[新規登録]** を選択します。
-3. アプリケーションの**名前** (`web-app-calls-web-api` など) を入力します。
-4. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類の詳細については、**[選択に関するヘルプ]** オプションを選択します。
-5. **[リダイレクト URI (省略可能)]** で、**[Web]** を選択し、URL テキスト ボックスに「`http://localhost`」と入力します。
-6. **[登録]** を選択します。
-
-::: zone-end
-
-::: zone pivot="api"
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使い、**[ディレクトリとサブスクリプション]** メニューからアプリケーションを登録するテナントに切り替えます。
-3. **Entra ID**&gt;**アプリ登録**に移動します。
-4. **[新規登録]** を選択します。
-5. アプリケーションの名前 (`web-app-calls-web-api` など) を入力します。
-6. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類の詳細については、**[選択に関するヘルプ]** オプションを選択します。
-7. **[リダイレクト URI (省略可能)]** で、**[Web]** を選択し、URL テキスト ボックスに「`http://localhost`」と入力します。
-8. **[登録]** を選択します。
-
-::: zone-end
-
-登録が完了すると、アプリの登録が **[概要]** ペインに表示されます。 **ディレクトリ (テナント) ID** と**アプリケーション (クライアント) ID** は、後の手順で使用するので記録しておきます。
-
-##### クライアント シークレットの追加
-
-クライアント シークレットは、アプリが自分自身を識別するために使用できる文字列値であり、" アプリケーション パスワード"と呼ばれることもあります。 Web アプリは、トークンを要求するときに、このクライアント シークレットを使用してその ID を証明します。
-
-次の手順に従って、クライアント シークレットを構成します。
-
-1. **[概要]** ペインの **[管理]** で、**[証明書とシークレット]**&gt;**[クライアント シークレット]**&gt;**[新しいクライアント シークレット]** の順に選択します。
-2. クライアント シークレットの説明 (例: *自分のクライアント シークレット*) を追加します。
-3. シークレットの有効期限を選択するか、カスタムの有効期間を指定します。
-
-    - クライアント シークレットの有効期間は、2 年間 (24 か月) 以内に制限されています。 24 か月を超えるカスタムの有効期間を指定することはできません。
-    - Microsoft では、有効期限の値は 12 か月未満に設定することをお勧めしています。
-4. **[追加]** を選択します。
-5. クライアント シークレットの**値**は必ず記録しておいてください。 このページからの移動後は、このシークレットの値は "**二度と表示されません**"。
-
-##### Web API へのアクセスを許可するアプリケーションのアクセス許可を追加する
-
-Web アプリの登録で Web API のスコープを指定することにより、Web アプリは Microsoft ID プラットフォームが提供するスコープを含むアクセス トークンを取得することができます。 次にコード内で、Web API はアクセス トークンに含まれるスコープに基づいて、リソースに対するアクセス許可ベースのアクセスを提供することができます。
-
-次の手順に従って、Web API に対する Web アプリのアクセス許可を構成します。
-
-1. Web アプリケーション (**web-app-that-calls-web-api**) の *[概要]* ペインにある **[管理]** で、**[API のアクセス許可]**&gt;**[アクセス許可の追加]**&gt;**[所属する組織で使用している API]** の順に選択します。
-2. **NewWebAPI1** またはアクセス許可を追加したい API を選択します。
-3. **[アクセス許可を選択]** で、**Forecast.Read** の横にあるボックスをチェックします。 場合によっては、[ **アクセス許可]** リストを展開する必要があります。 これにより、サインインしているユーザーに代わってクライアント アプリがもつべきアクセス許可が選択されます。
-4. **[アクセス許可の追加]** を選択してプロセスを完了します。
-
-これらのアクセス許可をご自身の API に追加した後、選択したアクセス許可が **[構成されたアクセス許可]** に表示されます。
-
-Microsoft Graph API に対する **User.Read** アクセス許可も表示されています。 このアクセス許可は、アプリを登録すると自動的に追加されます。
-
-::: zone pivot="no-api"
-
-### Web API をテストする
-
-1. [ms-identity-docs-code-dotnet](https://github.com/Azure-Samples/ms-identity-docs-code-dotnet) リポジトリを複製します。
-
-    ```bash
-    git clone https://github.com/Azure-Samples/ms-identity-docs-code-dotnet.git 
-    ```
-2. `ms-identity-docs-code-dotnet/web-api` フォルダーに移動し、`./appsettings.json` ファイルを開き、`{APPLICATION_CLIENT_ID}` と `{DIRECTORY_TENANT_ID}` を以下のように置き換えます。
-
-    - `{APPLICATION_CLIENT_ID}` は、アプリの **[概要]** ペインの **[アプリの登録]** にある Web API **アプリケーション (クライアント) ID** です。
-    - `{DIRECTORY_TENANT_ID}` は、アプリの **[概要]** ペインの **[アプリの登録]** にある Web API **ディレクトリ (テナント) ID** です。
-3. 次のコマンドを実行して、アプリを起動します。
-
-## [.NET 6.0 の場合](#tab/dotnet6)
-```bash
-    dotnet run
-    ```
-
-## [.NET 7.0 の場合](#tab/dotnet7)
-```bash
-    dotnet run --launch-profile https
-    ```
-
----
-4. 次のような出力が表示されます。 ポート番号を `https://localhost:{port}` URL に記録します。
-
-    ```bash
-    ... 
-    info: Microsoft.Hosting.Lifetime[14]
-          Now listening on: https://localhost:{port}
-    ...
-    ```
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Web API をテストする
-
-1. 「[チュートリアル: ASP.NET Core プロジェクトを作成し、API を構成する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-02-prepare-api)」で作成した Web API (たとえば *NewWebAPILocal*) に移動し、フォルダーを開きます。
-2. 新しいターミナル ウィンドウを開き、Web API プロジェクトが置いてあるフォルダーに移動します。
-
-## [.NET 6.0 の場合](#tab/dotnet6)
-1. 次のコマンドを実行して、アプリを起動します。
-
-    ```bash
-    dotnet run
-    ```
-
-## [.NET 7.0 の場合](#tab/dotnet7)
-1. 次のコマンドを実行して、`https` プロファイルでアプリを起動します。
-
-    ```bash
-    dotnet run --launch-profile https
-    ```
-
----
-
-1. 次のような出力が表示されます。 ポート番号を `https://localhost:{port}` URL に記録します。
-
-    ```bash
-    ... 
-    info: Microsoft.Hosting.Lifetime[14]
-          Now listening on: https://localhost:{port}
-    ...
-    ```
-
-::: zone-end
-
-#### 承認コードを要求する
-
-承認コード フローは、クライアントがユーザーを `/authorize` エンドポイントにリダイレクトさせることから始まります。 この要求では、クライアントは、ユーザーからの `Forecast.Read` のアクセス許可を要求します。
-
-```http
-https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/authorize?client_id={web-app-calls-web-api_application_client_id}&response_type=code&redirect_uri=http://localhost&response_mode=query&scope=api://{web_API_application_client_id}/Forecast.Read
-```
-
-1. URL をコピーし、次のパラメーターを置き換えてブラウザーに貼り付けます。
-
-    - `{tenant_id}` は Web アプリ **Directory (tenant) ID** です。
-    - `{web-app-calls-web-api_application_client_id}` は、Web アプリの (**web-app-calls-web-api**) *[概要]* ペインの**アプリケーション (クライアント) ID** です。
-    - `{web_API_application_client_id}` は、Web API の (**NewWebAPI1**) *[概要]* ペインの**アプリケーション (クライアント) ID** です。
-2. アプリが登録されている Microsoft Entra テナントでユーザーとしてサインインします。 必要に応じて、アクセス時に求められる事項に同意します。
-3. ブラウザーが `http://localhost/`にリダイレクトされます。 ブラウザーのナビゲーション バーを参照し、次の手順で使用する `{authorization_code}` をコピーします。 URL は、次のスニペットの形式になります。
-
-    ```http
-    http://localhost/?code={authorization_code}
-    ```
-
-#### 承認コードと cURL を使用してアクセス トークンを取得する
-
-cURL を使用して、Microsoft ID プラットフォームからアクセス トークンを要求できるようになりました。
-
-1. 次のスニペットで cURL コマンドをコピーします。 かっこ内の値を、ターミナルに合わせて次のパラメーターに置き換えます。 かっこは必ず削除してください。
-
-## [バッシュ](#tab/bash)
-```bash
-    curl -X POST https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token \
-    -d 'client_id={web-app-calls-web-api_application_client_id}' \
-    -d 'api://{web_API_application_client_id}/Forecast.Read' \
-    -d 'code={authorization_code}&session_state={web-app-calls-web-api_application_client_id}' \
-    -d 'redirect_uri=http://localhost' \
-    -d 'grant_type=authorization_code' \
-    -d 'client_secret={client_secret}'
-    ```
-
-## [Windows コマンド プロンプト](#tab/command-prompt)
-```bash
-    curl -X POST https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token ^
-     -d "client_id={web-app-calls-web-api_application_client_id}" ^
-     -d "api://{web_API_application_client_id}/Forecast.Read" ^
-     -d "code={authorization_code}&session_state={web-app-calls-web-api_application_client_id}" ^
-     -d "redirect_uri=http://localhost" ^
-     -d "grant_type=authorization_code" ^
-     -d "client_secret={client_secret}"
-    ```
-
----
-
-    - `{tenant_id}` は Web アプリ **Directory (tenant) ID** です。
-    - `client_id={web-app-calls-web-api_application_client_id}` と `session_state={web-app-calls-web-api_application_client_id}` は、Web アプリの (**web-app-calls-web-api**) *[概要]* ペインの**アプリケーション (クライアント) ID** です。
-    - `api://{web_API_application_client_id}/Forecast.Read` は、Web API の (**NewWebAPI1**) *[概要]* ペインの**アプリケーション (クライアント) ID** です。
-    - `code={authorization_code}` は、「承認コードを要求する」で受信した承認コードです。 これにより、cURL ツールはアクセス トークンを要求できます。
-    - `client_secret={client_secret}` は、「**クライアント シークレットを追加する**」で記録したクライアント シークレットの値です。
-2. cURL コマンドを実行します。正しく入力すると、次の出力のような JSON 応答が表示されます。
-
-    ```json
-    {
-       "token_type": "Bearer",
-       "scope": "api://{web_API_application_client_id}/Forecast.Read",
-       "expires_in": 3600,
-       "ext_expires_in": 3600,
-       "access_token": "{access_token}"
-    }
-    ```
-
-#### アクセス トークンを使用して Web API を呼び出す
-
-前の cURL コマンドを実行すると、Microsoft ID プラットフォームによってアクセス トークンが提供されました。 取得したトークンを HTTP 要求のベアラーとして使用して、Web API を呼び出せるようになりました。
-
-1. Web API を呼び出すには、次の cURL コマンドをコピーし、かっこ内の次の値を置き換えて、ターミナルに貼り付けます。
-
-    ```bash
-    curl -X GET https://localhost:{port}/weatherforecast -ki \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer {access_token}"
-    ```
-
-    - `{access_token}` 前のセクションの JSON 出力から記録されたアクセス トークン値。
-    - `{port}` ターミナルで API を実行するときに記録された Web API からのポート番号。 `https` ポート番号であることを確認します。
-2. 要求に有効なアクセス トークンが含まれている場合、想定される応答は `HTTP/2 200` で、出力は次のようになります。
-
-    ```bash
-    HTTP/2 200
-    content-type: application/json; charset=utf-8
-    date: Day, DD Month YYYY HH:MM:SS
-    server: Kestrel
-    [{"date":"YYYY-MM-DDTHH:MM:SS","temperatureC":36,"summary":"Hot","temperatureF":96},{"date":"YYYY-MM-DDTHH:MM:SS","temperatureC":43,"summary":"Warm","temperatureF":109},{"date":"YYYY-MM-DDTHH:MM:SS","temperatureC":18,"summary":"Warm","temperatureF":64},{"date":"YYYY-MM-DDTHH:MM:SS","temperatureC":50,"summary":"Chilly","temperatureF":121},{"date":"YYYY-MM-DDTHH:MM:SS","temperatureC":3,"summary":"Bracing","temperatureF":37}]
-    ```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-call-a-web-api-with-rest-client"} -->
-## Insomnia で ASP.NET Core の Web API を呼び出す - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-call-a-web-api-with-rest-client
-- Service: identity-platform
-- Article date: 2024-05-21
-- Summary: Microsoft ID プラットフォームと Insomnia を使って、保護された ASP.NET Core Web API を呼び出す方法について説明します。
-
-::: zone pivot="no-api"
-
-この記事では、[Insomnia](https://insomnia.rest/download) を使用して保護された ASP.NET Core の Web API を呼び出す方法について説明します。 Insomnia は、Web API に HTTP 要求を送信して、その承認やアクセス制御 (認証) ポリシーをテストすることができるアプリケーションです。 この記事では、テナントで Web アプリと Web API を登録します。 Web アプリは、Microsoft ID プラットフォームによって生成されたアクセス トークンを取得するために使用します。 次にこのトークンを使って、Insomniaで Web API に承認された呼び出しを行います。
-
-::: zone-end
-
-::: zone pivot="api"
-
-この記事では、[Insomnia](https://insomnia.rest/download) を使用して保護された ASP.NET Core の Web API を呼び出す方法について説明します。 Insomnia は、Web API に HTTP 要求を送信して、その承認やアクセス制御 (認証) ポリシーをテストすることができるアプリケーションです。 「[チュートリアル: API に保護されたエンドポイントを実装する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-03-protect-endpoint)」では保護された API を作成しましたが、その後に Web アプリケーションを Microsoft ID プラットフォームに登録してアクセス トークンを生成する必要があります。 次にこのトークンを使って、Insomnia で API に承認された呼び出しを行います。
-
-::: zone-end
-
-### 前提条件
-
-::: zone pivot="no-api"
-
-- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/free/)。
-- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
-    - アプリケーション管理者
-    - アプリケーション開発者
-    - クラウド アプリケーション管理者
-- [Insomnia をダウンロードおよびインストールしておきます](https://insomnia.rest/download)。 Insomnia で、API 要求に使用するアクセス トークンを取得します。
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet) の最小要件。
-
-::: zone-end
-
-::: zone pivot="api"
-
-- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/free/)。
-- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
-    - アプリケーション管理者
-    - アプリケーション開発者
-    - クラウド アプリケーション管理者
-- チュートリアル シリーズの完了:
-    - [チュートリアル: Microsoft ID プラットフォームに Web API を登録する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-01-register-app)。
-    - [チュートリアル: 認証のための ASP.NET Core プロジェクトを作成して構成する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-02-prepare-api)。
-    - [チュートリアル: API に保護されたエンドポイントを実装する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-03-protect-endpoint)。
-- [Insomnia をダウンロードおよびインストールしておきます](https://insomnia.rest/download)。
-
-::: zone-end
-
-### アプリケーションの登録
-
-Microsoft ID プラットフォームでは、ID およびアクセス管理サービスを利用する前に、アプリケーションを登録する必要があります。 アプリケーションの登録では、アプリケーションの名前と種類とサインイン対象ユーザーを指定できます。 サインイン対象ユーザーは、特定のアプリケーションにサインインできるユーザー アカウントの種類を指定します。
-
-::: zone pivot="no-api"
-
-#### Web API を登録する
-
-Web API の登録を作成するには、次の手順のようにします。
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使い、**[ディレクトリとサブスクリプション]** メニューからアプリケーションを登録するテナントに切り替えます。
-3. **Entra ID**&gt;**アプリ登録**に移動します。
-4. **[新規登録]** を選択します。
-5. アプリケーションの**名前** (*NewWebAPI1* など) を入力します。
-6. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類については、**[選択に関するヘルプ]** オプションを選択します。
-7. **[登録]** を選択します。
-
-    [Image: 名前を入力し、アカウントの種類を選択する方法を示すスクリーンショット。]
-8. 登録が完了すると、アプリケーションの **[概要]** ペインが表示されます。 **ディレクトリ (テナント) ID** と**アプリケーション (クライアント) ID** は、後の手順で使用するので記録しておきます。
-
-    [Image: 概要ページの識別子の値を示すスクリーンショット。]
-
-注意
-
-**サポートされているアカウントの種類**は、「[アプリケーションによってサポートされるアカウントを変更する](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-modify-supported-accounts)」を参照して変更することができます。
-
-##### API を公開する
-
-API が登録されると、API がクライアント アプリケーションに公開するスコープを定義することで、そのアクセス許可を構成することができます。 クライアント アプリケーションは、アクセス トークンとその要求を保護された Web API に渡すことで、操作を実行するためのアクセス許可を要求します。 Web API が要求された操作を実行するのは、受け取ったアクセス トークンが有効な場合だけに限られます。
-
-1. **[管理]** で、**[API の公開] &gt; [スコープの追加]** の順に選択します。 **[保存してから続行]** を選択することで、提案された`(api://{clientId})` を受け入れます。 `{clientId}` は、**[概要]** ページから記録した値です。 そして、次の情報を入力します。
-
-    1. **[スコープ名]** に「`Forecast.Read`」と入力します。
-    2. **[同意できるユーザー]** で **[管理者とユーザー]** オプションが選択されていることを確認します。
-    3. **[管理者の同意の表示名]** ボックスには、「`Read forecast data`」と入力します。
-    4. **[管理者の同意の説明]** ボックスには、「`Allows the application to read weather forecast data`」と入力します。
-    5. **[ユーザーの同意の表示名]** ボックスには、「`Read forecast data`」と入力します。
-    6. **[ユーザーの同意の説明]** ボックスには、「`Allows the application to read weather forecast data`」と入力します。
-    7. **[状態]** が **[有効]** に設定されていることを確認します。
-2. **[スコープの追加]** を選択します。 スコープが正しく入力されている場合は、**[API の公開]** ペインに表示されます。
-
-    [Image: API にスコープを追加するときのフィールド値を示すスクリーンショット。]
-
-::: zone-end
-
-#### Web アプリを登録する
-
-Web API を用意するだけでは不十分です。アクセス トークンを取得するための Web アプリも入手して、Web API にアクセスする必要があります。
-
-Web アプリの登録を作成するには、次の手順のようにします。
-
-::: zone pivot="no-api"
-
-1. **[ホーム]** を選択してホーム ページに戻ります。 **Entra ID**&gt;**アプリ登録**に移動します。
-2. **[新規登録]** を選択します。
-3. **[名前]** に、アプリケーションの名前を **identity-client-web-app** などと入力します。
-4. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類の詳細については、**[選択に関するヘルプ]** オプションを選択します。
-5. **[リダイレクト URI (省略可能)]** で、**[Web]** を選択し、URL テキスト ボックスに「`http://localhost`」と入力します。
-6. **[登録]** を選択します。
-
-::: zone-end
-
-::: zone pivot="api"
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使い、**[ディレクトリとサブスクリプション]** メニューからアプリケーションを登録するテナントに切り替えます。
-3. **Entra ID**&gt;**アプリ登録**に移動します。
-4. **[新規登録]** を選択します。
-5. **[名前]** に、アプリケーションの名前を **identity-client-web-app** などと入力します。
-6. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。 さまざまなアカウントの種類の詳細については、**[選択に関するヘルプ]** オプションを選択します。
-7. **[リダイレクト URI (省略可能)]** で、**[Web]** を選択し、URL テキスト ボックスに「`http://localhost`」と入力します。
-8. **[登録]** を選択します。
-
-::: zone-end
-
-登録が完了すると、アプリケーションの **[概要]** ペインが表示されます。 **ディレクトリ (テナント) ID** と**アプリケーション (クライアント) ID** は、後の手順で使用するので記録しておきます。
-
-##### クライアント シークレットの追加
-
-クライアント シークレットは、アプリが自分自身を識別するために使用できる文字列値であり、" アプリケーション パスワード"と呼ばれることもあります。 Web アプリは、トークンを要求するときに、このクライアント シークレットを使用してその ID を証明します。
-
-次の手順に従って、クライアント シークレットを構成します。
-
-1. **[概要]** ペインの **[管理]** で、**[証明書とシークレット]**&gt;**[クライアント シークレット]**&gt;**[新しいクライアント シークレット]** の順に選択します。
-2. クライアント シークレットの説明 (例: *自分のクライアント シークレット*) を追加します。
-3. シークレットの有効期限を選択するか、カスタムの有効期間を指定します。
-
-    - クライアント シークレットの有効期間は、2 年間 (24 か月) 以内に制限されています。 24 か月を超えるカスタムの有効期間を指定することはできません。
-    - Microsoft では、有効期限の値は 12 か月未満に設定することをお勧めしています。
-4. **[追加]** を選択します。
-5. クライアント シークレットの**値**は必ず記録しておいてください。 このページからの移動後は、このシークレットの値は "**二度と表示されません**"。
-
-クライアント シークレットを安全に格納する方法の詳細については、「[Key Vault でのシークレットの管理に関するベスト プラクティス](https://learn.microsoft.com/ja-jp/azure/key-vault/secrets/secrets-best-practices#configuration-and-storing)」を参照してください。
-
-##### Web API にアクセスするためのアクセス許可を追加する
-
-Web API のスコープを指定することにより、Web アプリは Microsoft ID プラットフォームが提供するスコープを含むアクセス トークンを取得することができます。 次にコード内で、Web API はアクセス トークンに含まれるスコープに基づいて、リソースに対するアクセス許可ベースのアクセスを提供することができます。
-
-次の手順に従って、Web API に対するクライアントのアクセス許可を構成します。
-
-1. アプリケーションの **[概要]** ペインの **[管理]** で、**[API のアクセス許可]**&gt;**[アクセス許可の追加]**&gt;**[所属する組織で使用している API]** の順に選択します。
-2. **NewWebAPI1** またはアクセス許可を追加したい API を選択します。
-3. **[アクセス許可を選択]** で、**Forecast.Read** の横にあるボックスをチェックします。 **[アクセス許可]** の一覧を展開する必要があるかもしれません。 これにより、サインインしているユーザーに代わってクライアント アプリがもつべきアクセス許可が選択されます。
-4. **[アクセス許可の追加]** を選択してプロセスを完了します。
-
-これらのアクセス許可をご自身の API に追加した後、選択したアクセス許可が **[構成されたアクセス許可]** に表示されます。
-
-Microsoft Graph API に対する **User.Read** アクセス許可も表示されています。 このアクセス許可は、アプリを登録すると自動的に追加されます。
-
-::: zone pivot="no-api"
-
-### Web API をテストする
-
-API が動作し、要求を処理する準備ができていることを確認するには、次の手順に従います。
-
-1. [ms-identity-docs-code-dotnet](https://github.com/Azure-Samples/ms-identity-docs-code-dotnet) リポジトリを複製します。
-
-    ```bash
-    git clone https://github.com/Azure-Samples/ms-identity-docs-code-dotnet.git
-    ```
-2. `ms-identity-docs-code-dotnet/web-api` に移動して `appsettings.json` を開き、`{APPLICATION_CLIENT_ID}` と `{DIRECTORY_TENANT_ID}` を次の値に置き換えます。
-
-    - `{APPLICATION_CLIENT_ID}` は、アプリの **[概要]** ウィンドウにある Web API **アプリケーション (クライアント) ID** です。
-    - `{DIRECTORY_TENANT_ID}` は、アプリの **[概要]** ウィンドウにある Web API **ディレクトリ (テナント) ID** です。
-3. 次のコマンドを実行して、アプリを起動します。
-
-    ```Console
-    dotnet run
-    ```
-4. 次のような出力が表示されます。 ポート番号を `https://localhost:{port}` URL に記録します。
-
-    ```Console
-    ...
-    info: Microsoft.Hosting.Lifetime[14]
-          Now listening on: https://localhost:{port}
-    ...
-    ```
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Web API をテストする
-
-API が動作し、要求を処理する準備ができていることを確認するには、次の手順に従います。
-
-1. 「[チュートリアル: ASP.NET Core プロジェクトを作成し、API を構成する](https://learn.microsoft.com/ja-jp/entra/identity-platform/web-api-tutorial-02-prepare-api)」で作成した Web API (たとえば *NewWebAPILocal*) に移動し、フォルダーを開きます。
-2. 新しいターミナル ウィンドウを開き、Web API プロジェクトが置いてあるフォルダーに移動します。
-
-## [.NET 6.0 の場合](#tab/dotnet6)
-1. 次のコマンドを実行して、アプリを起動します。
-
-        ```Console
-        dotnet run
-        ```
-
-## [.NET 7.0 の場合](#tab/dotnet7)
-1. 新しいターミナルを開き、次のコマンドを実行してアプリを `https` プロファイルで起動します。
-
-        ```Console
-        dotnet run -launch-profile https`
-        ```
-
----
-3. 次のような出力が表示されます。 ポート番号を `https://localhost:{port}` URL に記録します。
-
-    ```Console
-    ...
-    info: Microsoft.Hosting.Lifetime[14]
-          Now listening on: https://localhost:{port}
-    ...
-    ```
-
-::: zone-end
-
-#### Insomnia で Web API に対する承認済み要求を構成する
-
-API 要求に使用するアクセス トークンを取得するには、次の手順に従います。
-
-1. **Insomnia** アプリケーションを起動します。
-2. **[新しい HTTP 要求]** を選択するか、"Ctrl + N" を使用して新しい HTTP 要求を作成できます。
-3. [新しい要求] モーダルで、ドロップダウンから **GET** メソッドを選択します。
-4. 要求 URL に、Web API によって公開されるエンドポイントの URL、`https://localhost:{port}/weatherforecast` を入力します。
-5. **[認証]** ドロップダウン メニューから、**[OAuth 2.0]** を選択します。 これで、**OAuth 2.0** フォームが表示されます。
-6. **OAuth 2.0** フォームに、次の値を入力します。
-
-    | 設定 | 価値 |
-    | --- | --- |
-    | **付与タイプ** | **[Authorization Code] (認可コード)** を選びます |
-    | **承認 URL** | `https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/authorize``{tenantId}` を**ディレクトリ (テナント) ID** に置き換えます |
-    | **アクセス トークン URL** | `https://login.microsoftonline.com/{tenantId}/oauth2/v2.0/token``{tenantId}` を**ディレクトリ (テナント) ID** に置き換えます |
-    | **クライアント ID** | Web アプリ登録の **アプリケーション (クライアント) ID** 値 |
-    | **クライアント シークレット** | Web アプリ登録のクライアント シークレットの**値** |
-    | **リダイレクト URL** | 「`http://localhost`」と入力すると、リダイレクト URL が、Microsoft Entra ID に登録されているリダイレクト URI に設定されます。 |
-    | **[詳細オプション]**&gt;**[スコープ]** | `api://{application_client_id}/Forecast.Read` Web アプリ登録に移動し、**[管理]** で、**[API のアクセス許可]** を選択し、**Forecast.Read** を選択します  テキスト ボックス内の、**[スコープ]** 値を含む値をコピーします |
-
-##### アクセス トークンを取得し、Web API に要求を送信する
-
-1. 値を入力したら、フォームの末尾で **[トークンをフェッチする]** を選択します。 これにより Insomnia のブラウザー ウィンドウが起動し、ユーザー資格情報での認証が行われ ます。 必ず、ブラウザーで Insomnia アプリケーションからのポップアップを許可してください。
-2. 認証後、**[送信]** を選択して、要求を保護された Web API エンドポイントに送信します。
-
-要求に有効なアクセス トークンが含まれている場合、期待される応答は 200 OK で、出力は次のようになります。
-
-```json
-[
-  {
-    "date": "YYYY-MM-DDTHH:MM:SS",
-    "temperatureC": -16,
-    "summary": "Scorching",
-    "temperatureF": 4
-  },
-  {
-    "date": "YYYY-MM-DDTHH:MM:SS",
-    "temperatureC": 1,
-    "summary": "Sweltering",
-    "temperatureF": 33
-  },
-  {
-    "date": "YYYY-MM-DDTHH:MM:SS",
-    "temperatureC": 26,
-    "summary": "Freezing",
-    "temperatureF": 78
-  },
-  {
-    "date": "YYYY-MM-DDTHH:MM:SS",
-    "temperatureC": 54,
-    "summary": "Mild",
-    "temperatureF": 129
-  },
-  {
-    "date": "YYYY-MM-DDTHH:MM:SS",
-    "temperatureC": 11,
-    "summary": "Bracing",
-    "temperatureF": 51
-  }
-]
-```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-configure-app-instance-property-locks"} -->
-## アプリケーションでアプリ インスタンス プロパティ ロックを構成する方法 - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-app-instance-property-locks
-- Service: identity-platform
-- Article date: 2026-10-01
-- Summary: アプリケーションの機密性の高いプロパティのプロパティ変更ロックを構成して、アプリのセキュリティを強化する方法。
-
-アプリケーション インスタンス ロックは、アプリケーションのサービス プリンシパルの機密性の高いプロパティを変更できないようにロックできるようにする、Microsoft Entra IDの機能です。 これは、シングルテナント アプリケーションとマルチテナント アプリケーションの両方に適用されます。 この機能により、アプリケーション開発者は、これらのプロパティの構成を必要とするシナリオがアプリケーションでサポートされていない場合に、特定のプロパティをロックできます。
-
-### 機密性の高いプロパティとは
-
-次のプロパティ使用シナリオは、機密性が高いと見なされます。
-
-- 使用の種類が `Sign` である資格情報。 これは、アプリケーションが SAML フローをサポートするシナリオです。
-- 使用の種類が `Verify` である資格情報。 このシナリオでは、アプリケーションで OIDC クライアント資格情報フローがサポートされています。
-- keyCredentials コレクションの公開キーの keyId を指定する `TokenEncryptionKeyId`。 構成した場合、Microsoft Entra ID は、このプロパティが指すキーを使用して、出力するすべてのトークンを暗号化します。 暗号化されたトークンを受け取るアプリケーション コードでは、対応する秘密キーを使用してトークンを復号化する必要があります。その後で、現在サインインしているユーザー用にトークンを使用できるようになります。
-
-注
-
-2026 年 6 月以降、新しいアプリケーションではプロパティ **ロックの有効化** 設定が既定で **有効** になっています。 ロック設定を確認して、アプリケーションで使用される機密性の高いプロパティが保護されていることを確認してください。
-
-### アプリ インスタンスロックを構成する
-
-アプリ インスタンスロックを構成するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使用して、[ **ディレクトリとサブスクリプション** ] メニューからアプリの登録を含むテナントに切り替えます。
-3. **[Entra ID]**&gt;**[アプリの登録]** に移動します。
-4. 構成するアプリケーションを選択します。
-5. [**認証**] を選択し、[**アプリ インスタンスのプロパティ ロック**] セクションで [*構成*] を選択します。
-
-    [Image: アプリ登録のアプリ インスタンス ロックのスクリーンショット。]
-6. **[アプリ インスタンス のプロパティ ロック**] ウィンドウで、ロックの設定を入力します。 図の下の表では、各設定とそのパラメーターについて説明します。
-
-    [Image: アプリ登録のアプリ インスタンス プロパティのロック コンテキスト ウィンドウのスクリーンショット。]
-
-    | フィールド | 説明 |
-    | --- | --- |
-    | **プロパティ ロックを有効にする** | プロパティ ロックを有効にするかどうかを指定します。 |
-    | **すべてのプロパティ** | すべての機密性の高いプロパティをロックし、各プロパティ シナリオを選択する必要をなくします。 |
-    | **検証に使用される資格情報** | 検証に使用される資格情報プロパティを追加または更新する機能をロックします。 |
-    | **トークンの署名に使用される資格情報** | トークンへの署名に使用される資格情報プロパティを追加または更新する機能をロックします。 |
-    | **Token Encryption KeyId (トークン暗号化 KeyId)** | `tokenEncryptionKeyId` プロパティを変更する機能をロックします。 |
-7. [ **保存] を** 選択して変更を保存します。
-
-### Microsoft Graph を使用してアプリ インスタンスロックを構成する
-
-アプリ インスタンス ロック機能は、**アプリケーション** オブジェクトの [servicePrincipalLockConfiguration](https://learn.microsoft.com/ja-jp/graph/api/resources/application) プロパティを使用して管理します。 詳細については、「 [サービス プリンシパルの機密性の高いプロパティをロックする」を](https://learn.microsoft.com/ja-jp/graph/tutorial-applications-basics#lock-sensitive-properties-for-service-principals)参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-configure-publisher-domain"} -->
-## アプリの発行元ドメインを構成する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-publisher-domain
-- Service: identity-platform
-- Article date: 2023-04-27
-- Summary: アプリの発行元ドメインを構成して、情報の送信先をユーザーに知らせる方法について説明します。
-
-アプリの発行元ドメインは、情報が送信されている場所をユーザーに通知します。 パブリッシャー ドメインは、パブリッシャー検証 [の入力または前提条件](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview)としても機能します。 アプリが登録された日時とパブリッシャー検証の状態に応じて、[アプリケーションの同意プロンプト](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)にユーザーに直接表示されます。 信頼のために情報が送信されている場所をユーザーに知らせるために、同意 UX のユーザーにアプリケーションの発行元ドメインが (発行元検証の状態に応じて) 表示されます。
-
-アプリの同意プロンプトに、発行元ドメインまたは発行元の確認状態が表示されます。 表示される情報は、アプリが [マルチテナント アプリ](https://learn.microsoft.com/ja-jp/azure/architecture/guide/multitenant/overview)かどうか、アプリが登録されたとき、アプリの発行元の確認状態によって異なります。
-
-### マルチテナント アプリについて
-
-*マルチテナント アプリ* は、1 つの組織ディレクトリの外部にあるユーザー アカウントをサポートするアプリです。 たとえば、マルチテナント アプリでは、Microsoft Entra のすべての職場または学校アカウントがサポートされている場合や、Microsoft Entra の職場または学校アカウントと個人の Microsoft アカウントの両方をサポートしている場合があります。
-
-### 既定の発行元ドメインの値を理解する
-
-いくつかの要因によって、アプリの発行元ドメインに設定される既定値が決まります。
-
-- アプリがテナントに登録されているかどうか。
-- テナントにテナント検証済みドメインがあるかどうか。
-- アプリの登録日。
-
-#### テナントの登録とテナント検証済みドメイン
-
-新しいアプリを登録すると、アプリの発行元ドメインが既定値に設定される場合があります。 既定値は、アプリが登録されている場所によって異なります。 発行元ドメインの値は、アプリがテナントに登録されているかどうかと、テナントにテナント検証済みドメインがあるかどうかによって特に異なります。
-
-アプリにテナント検証ドメインがある場合、アプリの発行元ドメインは既定でテナントのプライマリ検証済みドメインになります。 アプリにテナント検証ドメインが存在せず、アプリがテナントに登録されていない場合、アプリの既定の発行元ドメインは null になります。
-
-次の表では、シナリオ例を使用して、パブリッシャー ドメインの既定値を説明します。
-
-| テナント検証済みドメイン | パブリッシャー ドメインの既定値 |
-| --- | --- |
-| 無効 | 無効 |
-| `*.onmicrosoft.com` | `*.onmicrosoft.com` |
-| - `*.onmicrosoft.com`- `domain1.com` - `domain2.com` (プライマリ) | `domain2.com` |
-
-#### アプリの登録日
-
-アプリの登録日によって、アプリの既定の発行元ドメインの値も決定されます。
-
-マルチテナント アプリが 2019 年 5 月 21 日から 2020 年 11 月 30 日の間に *登録された場合*:
-
-- アプリの発行元ドメインが設定されていない場合、または `.onmicrosoft.com`で終わるドメインに設定されている場合、アプリの同意プロンプトには、発行元ドメインの値 *未確認の* が表示されます。
-- アプリに検証済みのアプリ ドメインがある場合は、同意プロンプトに検証済みドメインが表示されます。
-- アプリが発行元の検証済みである場合、発行元ドメインには、状態を示す [青い *検証済みバッジ* が](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview) 表示されます。
-
-2020年11月30日以降にマルチテナントが*として登録された場合*:
-
-- アプリが発行元検証されていない場合は、アプリの同意プロンプトに未確認の 表示されます。 発行元ドメインに関連する情報は表示されません。
-- アプリが発行元の検証済みの場合、アプリの同意プロンプトに、[青い *検証済みの* バッジ](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview)が表示されます。
-
-##### 2019 年 5 月 21 日より前に作成されたアプリ
-
-2019 年 5 月 21 日 *より前にアプリが*登録されている場合、発行元ドメインを設定していない場合でも、アプリの同意プロンプトに未確認の 表示されます。 ユーザーがアプリの同意プロンプトでこの情報を表示できるように、発行元ドメインの値を設定することをお勧めします。
-
-### Microsoft Entra 管理センターで発行元ドメインを設定する
-
-Microsoft Entra 管理センターを使用してアプリの発行元ドメインを設定するには:
-
-1. Microsoft Entra 管理センター にサインインします。
-2. 複数のテナントにアクセスできる場合は、右上にある [**設定]** アイコン  を使用し、[**ディレクトリとサブスクリプション] メニューからアプリが登録されているテナント** 選択します。
-3. Microsoft Entra 管理センターで、 **Entra ID**&gt;**App 登録を参照します**。
-4. 構成するアプリを検索して選択します。
-5. **概要**のリソース メニューの [**管理]**で、[ブランド化] 選択します。
-6. **パブリッシャー ドメイン**で、次のいずれかのオプションを選択します。
-
-    - ドメインをまだ構成していない場合は、[ **ドメイン**の構成] を選択します。
-    - ドメインを構成している場合は、[ドメイン 更新] を選択します。
-7. アプリがテナントに登録されている場合は、次の 2 つのオプションから選択します。
-
-    - **検証済みドメインの** を選択する
-    - **新しいドメインの** を確認する
-
-    ドメインがテナントに登録されていない場合は、アプリの新しいドメインを確認するオプションのみが表示されます。
-
-#### アプリの新しいドメインを確認する
-
-アプリの新しい発行元ドメインを確認するには:
-
-1. *microsoft-identity-association.json*という名前のファイルを作成します。 次の JSON をコピーし、*microsoft-identity-association.json* ファイルに貼り付けます。
-
-    ```json
-    {
-       "associatedApplications": [
-          {
-             "applicationId": "<your-app-id>"
-          },
-          {
-             "applicationId": "<another-app-id>"
-          }
-       ]
-     }
-    ```
-2. `<your-app-id>` をアプリのアプリケーション (クライアント) ID に置き換えます。 複数のアプリの新しいドメインを確認する場合は、関連するすべてのアプリ ID を使用します。
-3. `https://<your-domain>.com/.well-known/microsoft-identity-association.json`でファイルをホストします。 `<your-domain>` を検証済みドメインの名前に置き換えます。
-4. ドメイン **を確認および保存し、**を選択します。
-
-ドメインを検証した後に検証に使用されるリソースを維持する必要はありません。 検証が完了したら、ホストされているファイルを削除できます。
-
-#### 確認済みドメインを選択する
-
-テナントに確認済みドメインがある場合は、**[確認済みドメインの選択]** ドロップダウンで、いずれかのドメインを選択します。
-
-手記
-
-コンテンツは逆シリアル化のために UTF-8 JSON として解釈されます。 返される必要があるサポートされる `Content-Type` ヘッダーは、`application/json`、`application/json; charset=utf-8`、または です。 他のヘッダーを使用すると、次のエラー メッセージが表示されることがあります。
-
-`Verification of publisher domain failed. Error getting JSON file from https:///.well-known/microsoft-identity-association. The server returned an unexpected content type header value.`
-
-### 発行元ドメインとアプリの同意プロンプト
-
-発行元ドメインの構成は、ユーザーがアプリの同意プロンプトに表示する内容に影響します。 同意プロンプトのコンポーネントの詳細については、「[アプリケーションの同意エクスペリエンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)を理解する」を参照してください。
-
-次の図は、2019 年 5 月 21 日より前に作成されたアプリのアプリ同意プロンプトに発行元ドメインがどのように表示されるかを示しています。
-
-[Image: 2019 年 5 月 21 日より前に作成されたアプリの同意プロンプトの動作を示す図。]
-
-2019 年 5 月 21 日から 2020 年 11 月 30 日までの間に作成されたアプリの場合、アプリの同意プロンプトで発行元ドメインがどのように表示されるかは、発行元ドメインとアプリの種類によって異なります。 次の図は、さまざまな構成の組み合わせに対する同意プロンプトに表示される内容を示しています。
-
-[Image: 2019 年 5 月 21 日から 2020 年 11 月 30 日までの間に作成されたアプリの同意プロンプトの動作を示す図。]
-
-2020 年 11 月 30 日以降に作成されたマルチテナント アプリの場合、アプリの同意プロンプトには発行元の確認状態のみが表示されます。 次の表では、アプリが検証されているかどうかに応じて、同意プロンプトに表示される内容について説明します。 シングルテナント アプリの同意プロンプトは変わりません。
-
-[Image: 2020 年 11 月 30 日以降に作成されたアプリの同意プロンプトの結果を示す図。]
-
-### パブリッシャー ドメインとリダイレクト URI
-
-職場または学校アカウントを使用するか、Microsoft アカウント (マルチテナント) を使用してユーザーをサインインさせるアプリには、リダイレクト URI でいくつかの制限があります。
-
-#### 単一のルート ドメインの制限
-
-マルチテナント アプリの発行元ドメインの値が null に設定されている場合、アプリはリダイレクト URI の 1 つのルート ドメインの共有に制限されます。 たとえば、ルート ドメインの `contoso.com` がルート ドメインの `fabrikam.com`と一致しないため、次の値の組み合わせは許可されません。
-
-```json
-"https://contoso.com",  
-"https://fabrikam.com",
-```
-
-#### サブドメインの制限
-
-サブドメインは許可されますが、ルート ドメインを明示的に登録する必要があります。 たとえば、次の URI は 1 つのルート ドメインを共有しますが、組み合わせは許可されません。
-
-```json
-"https://app1.contoso.com",
-"https://app2.contoso.com",
-```
-
-ただし、開発者がルート ドメインを明示的に追加した場合、組み合わせは許可されます。
-
-```json
-"https://contoso.com",
-"https://app1.contoso.com",
-"https://app2.contoso.com",
-```
-
-#### 制限の例外
-
-次の場合は、単一ルート ドメインの制限の対象になりません。
-
-- 単一ディレクトリ内のアカウントを対象とするシングルテナント アプリまたはアプリ。
-- リダイレクト URI として localhost を使用します。
-- カスタム スキーム (HTTP または HTTPS 以外) を持つリダイレクト URI。
-
-### プログラムでパブリッシャー ドメインを構成する
-
-現時点では、REST API または PowerShell を使用してパブリッシャー ドメインをプログラムで設定することはできません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-convert-app-to-be-multi-tenant"} -->
-## Microsoft Entra ID でシングルテナント アプリをマルチテナントに変換する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-convert-app-to-be-multi-tenant
-- Service: identity-platform
-- Article date: 2024-11-13
-- Summary: 既存のシングルテナント アプリをマルチテナント アプリに変換して、任意の Microsoft Entra テナントからのユーザーをサインインできるようにする方法について説明します。
-
-サービスとしてのソフトウェア (SaaS) アプリケーションを多数の組織に提供する場合は、アプリケーションをマルチテナントに変換することで、すべての Microsoft Entra テナントからのサインインを受け入れるように構成することができます。 すべての Microsoft Entra テナントのユーザーは、アプリケーションで自分のアカウントを使用することに同意すれば、そのアプリケーションにサインインできるようになります。
-
-独自のアカウント システムを持つ既存のアプリ (または他のクラウド プロバイダーからのその他のサインイン) の場合は、OAuth2、OpenID Connect、または Security Assertion Markup Language (SAML) を使用してサインイン コードを追加し、アプリケーションに [\[Microsoft アカウントでサインイン\] ボタン](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-branding-in-apps)を配置する必要があります。
-
-このハウツー ガイドでは、シングル テナント アプリを Microsoft Entra マルチテナント アプリに変換するために必要な、次の 4 つの手順を実行します。
-
-1. アプリケーション登録をマルチテナントに更新する
-2. コードを更新して、要求を `/common` エンドポイントに送信するようにします
-3. 複数の issuer 値を処理するようにコードを更新する
-4. ユーザーおよび管理者の同意について理解し、コードに適切な変更を加える
-
-いずれかのサンプルの使用を試す場合は、「[Azure AD と OpenID Connect を使用して Microsoft Graph を呼び出すマルチテナント SaaS Web アプリケーションを構築する](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/blob/master/2-WebApp-graph-user/2-3-Multi-Tenant/README.md)」を参照してください
-
-### 前提条件
-
-- Microsoft Entra テナント。 お持ちでない場合は、「[クイック スタート: Microsoft Entra ID で新しいテナントを作成する](https://learn.microsoft.com/ja-jp/entra/fundamentals/create-new-tenant)」で作成できます。
-- Microsoft ID プラットフォームに登録されたアプリケーション。 お持ちでない場合は、「[クイック スタート: Microsoft ID プラットフォームにアプリケーションを登録する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)」で作成できます。
-- [Microsoft Entra ID のテナント](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-and-multi-tenant-apps)に関する知識。
-- アプリケーション コードを編集できる統合開発環境 (IDE)。
-
-### 登録をマルチテナントに更新する
-
-既定では、Microsoft Entra ID での Web アプリケーション/API 登録は、作成時点でシングルテナントです。 登録をマルチテナントにするには、[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインし、更新するアプリ登録を選択します。 アプリ登録を開いた状態で、**[認証]** ペインを選択し、**[サポートされるアカウントの種類]** セクションに移動します。 設定を **[任意の組織のディレクトリ内のアカウント]** に変更します。
-
-Microsoft Entra 管理センターでシングル テナント アプリケーションが作成されると、**[概要]** ページに一覧表示される項目の 1 つが**アプリケーション ID URI** になります。 これは、プロトコル メッセージでアプリケーションが識別される方法の 1 つであり、いつでも追加できます。 シングル テナント アプリのアプリ ID URI は、そのテナント内でグローバルに一意であれば問題ありません。 これに対し、マルチテナント アプリの場合は、すべてのテナントでグローバルに一意である必要があります。これにより、Microsoft Entra ID がすべてのテナントでアプリを見つけられるようになります。
-
-たとえば、テナントの名前が `contoso.onmicrosoft.com` である場合、有効なアプリケーション ID URI は、`https://contoso.onmicrosoft.com/myapp` のようになります。 アプリ ID URI がこのパターンに従っていないと、アプリケーションのマルチテナントとしての設定が失敗します。
-
-### コードを更新して、要求を `/common` エンドポイントに送信するようにする
-
-マルチテナント アプリケーションでは、アプリケーションがユーザーのサインイン元のテナントをすぐには認識できないため、要求をテナントのエンドポイントに送信することはできません。 代わりに、要求は Microsoft Entra のすべてのテナントにまたがる共通のエンドポイント (`https://login.microsoftonline.com/common`) に送信され、要求を処理するセントラル ハブとして機能します。
-
-IDE でアプリを開き、コードを編集して、テナント ID の値を `/common` に変更してください。 SAML アプリの場合、これは ID プロバイダーの XML ファイルで構成できます。 このエンドポイントはテナントや発行者自体ではありません。 Microsoft ID プラットフォームは、`/common` エンドポイントで要求を受信すると、ユーザーのサインインを行い、それによってユーザーのサインイン元のテナントを特定します。 このエンドポイントは、Microsoft Entra ID でサポートされるすべての認証プロトコル (OpenID Connect、OAuth 2.0、SAML 2.0、WS-Federation) に対応しています。
-
-その後のアプリケーションに対するサインイン応答には、ユーザーを表すトークンが含まれます。 アプリケーションは、トークンの issuer 値に基づいてユーザーのサインイン元のテナントを特定できます。 `/common` エンドポイントから応答が返された場合、トークン内の issuer 値はユーザーのテナントに対応しています。
-
-注
-
-実際には、マルチテナント アプリケーションには次の 2 つの機関があります。
-
-- 任意の組織のディレクトリ (Microsoft Entra ディレクトリ) 内のアカウントと、個人用の Microsoft アカウント (Skype、Xbox など) を処理するアプリケーション向けの `https://login.microsoftonline.com/common`。
-- 任意の組織ディレクトリ内のアカウント (任意の Microsoft Entra ディレクトリ) を処理するアプリケーション向けの `https://login.microsoftonline.com/organizations`。
-
-このドキュメントの説明では、`common` を使用します。 ただし、アプリケーションで Microsoft 個人アカウントがサポートされていない場合は、`organizations` で置き換えることができます。
-
-### 複数の issuer 値を処理するようにコードを更新する
-
-Web アプリケーションと Web API は、Microsoft ID プラットフォームからトークンを受信して検証します。 ネイティブ クライアント アプリケーションでは、アクセス トークンを検証せず、トークンを不透明なものとして処理する必要があります。 これらのアプリケーションは、Microsoft ID プラットフォームにトークンを要求して受信し、それらを API に送信します。その後、API でトークンが検証されます。
-
-マルチテナント アプリケーションは、トークンの検証時に追加のチェックを実行する必要があります。 マルチテナント アプリケーションは、`/organizations` または `/common` キー URL からのキー メタデータを使用するように構成されています。 アプリケーションでは、公開されたメタデータ内の `issuer` プロパティが、トークン内の `iss` 要求にテナント ID (`iss`) 要求が含まれていることを示す通常のチェックに加えて、トークン内の `tid` 要求と一致することを検証する必要があります。 詳細については、「[トークンの検証](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens#validate-tokens)」を参照してください。
-
-### ユーザーおよび管理者の同意について理解し、コードに適切な変更を加える
-
-Microsoft Entra ID のアプリケーションにユーザーがサインインするには、そのアプリケーションがユーザーのテナントに表示される必要があります。 このようにすることで、組織では、ユーザーがテナントからアプリケーションにサインインする場合に一意のポリシーを適用するなどの操作を行うことができます。 シングルテナント アプリケーションの場合は、[Microsoft Entra 管理センター](https://entra.microsoft.com)を通じて登録を使用できます。
-
-マルチテナント アプリケーションの場合、アプリケーションの最初の登録は、開発者が使用する Microsoft Entra テナントに保存されます。 ユーザーが初めて別のテナントからこのアプリケーションにサインインすると、Microsoft Entra ID により、アプリケーションで要求されるアクセス許可に同意するかどうかを尋ねられます。 同意した場合、アプリケーションを表す "*サービス プリンシパル*" と呼ばれるものがユーザーのテナントに作成され、サインインを続行できます。 また、アプリケーションに対するユーザーの同意を記録するデリゲートが、ディレクトリに作成されます。 アプリケーションのアプリケーション オブジェクトおよびサービス プリンシパル オブジェクトの詳細と、それらの関係については、[アプリケーション オブジェクトとサービス プリンシパル オブジェクト](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)に関するページを参照してください。
-
-[Image: 単一層アプリに対するユーザーの同意を示す図。]
-
-アプリケーションから要求されるアクセス許可は、同意のエクスペリエンスに影響します。 Microsoft ID プラットフォームでは、次の 2 種類のアクセス許可がサポートされています。
-
-- **委任**: このアクセス許可を付与されると、アプリケーションは、サインイン済みのユーザーとして、そのユーザーが実行可能な操作の一部を行うことができます。 たとえば、アプリケーションに対し、サインイン済みユーザーのカレンダーを読み取る委任アクセス許可を付与できます。
-- **アプリケーション専用**: このアクセス許可は、アプリケーションの ID に直接付与されます。 たとえば、アプリケーションに、アプリケーションにサインインしているユーザーに関係なく、テナントのユーザーの一覧を読み取るアプリケーション専用アクセス許可を付与できます。
-
-通常のユーザーが一部のアクセス許可に同意できる一方、それ以外のユーザーにはテナント管理者の同意が必要なものがあります。
-
-ユーザーおよび管理者の同意の詳細については、「[管理者の同意ワークフローの構成](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/configure-admin-consent-workflow)」を参照してください。
-
-#### 管理者の同意
-
-アプリケーション専用アクセス許可では、常にテナント管理者の同意が必要になります。 アプリケーションがアプリケーション専用アクセス許可を要求する場合に、ユーザーがそのアプリケーションにサインインしようとすると、このユーザーは同意できないことを示すエラー メッセージが表示されます。
-
-一部の委任アクセス許可でも、テナント管理者の同意が必要になります。 たとえば、サインイン済みユーザーとして Microsoft Entra ID に書き戻しを行うアクセス許可には、テナント管理者の同意が必要です。 アプリケーション専用アクセス許可と同様に、管理者の同意が必要な委任アクセス許可を要求するアプリケーションに通常のユーザーがサインインしようとすると、アプリでエラーが発生します。 リソースを公開した開発者は、アクセス許可に管理者の同意が必要かどうかを決定します。この情報はリソースのドキュメントで確認できます。 [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/permissions-reference) のアクセス許可に関するドキュメントには、管理者の同意が必要なアクセス許可が示されています。
-
-アプリケーションで管理者の同意が必要なアクセス許可を使用する場合は、管理者が操作を開始できるボタンやリンクを追加することを検討してください。 通常、この操作に対してアプリケーションから送信される要求は OAuth2/OpenID Connect 承認要求ですが、この要求には `prompt=consent` クエリ文字列パラメーターも含まれています。 管理者が同意し、ユーザーのテナントにサービス プリンシパルが作成されると、以降のサインイン要求では `prompt=consent` パラメーターは不要になります。 管理者は要求されたアクセス許可を承認しているため、テナント内の他のユーザーが同意を求められることはありません。
-
-テナント管理者は、通常ユーザーによるアプリケーションへの同意を無効にすることができます。 通常ユーザーによる同意が無効化された場合、テナントでアプリケーションを使用するには常に管理者の同意が必要になります。 Microsoft Entra 管理センターでは、エンドユーザーの同意を無効にしてアプリケーションをテストできます。 **[エンタープライズ アプリケーション]**&gt;[\[同意とアクセス許可\]](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/ConsentPoliciesMenuBlade/%7E/UserSettings) で、**[ユーザーの同意を許可しない]** を選択します。
-
-`prompt=consent` パラメーターは、管理者の同意を必要としないアクセス許可を要求するアプリケーションでも使用できます。 ユース ケースの一例は、テナント管理者が 1 回 "サインアップする" と、その時点からは他のユーザーが同意を求められないというエクスペリエンスを必須とするアプリケーションです。
-
-アプリケーションが管理者の同意を必要とし、管理者はサインインしたが、`prompt=consent` パラメーターが送信されない場合、管理者がアプリケーションへの同意に成功すると、**自分のユーザー アカウントについてのみ**適用されます。 通常のユーザーは、アプリケーションへのサインインも同意も実行できません。 この機能は、他のユーザーのアクセスを許可する前に、テナント管理者がアプリケーションを調査できるようにしたい場合に役立ちます。
-
-#### 同意と多層アプリケーション
-
-一部のアプリケーションは多層化されており、それぞれの層が個別の Microsoft Entra ID 登録で表されている場合があります。 たとえば、Web API を呼び出すネイティブ アプリケーションや、Web API を呼び出す Web アプリケーションなどです。 どちらの場合でも、クライアント (ネイティブ アプリケーションまたは Web アプリケーション) は、リソース (Web API) を呼び出すアクセス許可を要求します。 クライアントがユーザーのテナントに対する同意を得られるようにするには、アクセス許可を要求されるリソースがすべて、あらかじめユーザーのテナントに存在する必要があります。 この条件が満たされない場合、Microsoft Entra ID は、最初にリソースを追加する必要があることを示すエラーを返します。
-
-##### 1 つのテナント内の複数の階層
-
-論理アプリケーションが 2 つ以上のアプリケーション登録 (別々のクライアントとリソースなど) で構成されている場合は、問題が発生する場合があります。 たとえば、まず外部テナントにリソースを追加するにはどうすればいいのでしょうか。 Microsoft Entra ID では、ワンステップでクライアントとリソースが同意されるようにすることによって、この状況に対応します。 ユーザーには、同意ページにクライアントとリソースの両方によって要求されたアクセス許可の合計が表示されます。 この動作を有効にするには、リソースのアプリケーション登録で、`knownClientApplications`に  というクライアントのアプリ ID を含める必要があります。 次に例を示します。
-
-```json
-"knownClientApplications": ["12ab34cd-56ef-78gh-90ij11kl12mn"]
-```
-
-デモについては、[マルチテナント アプリケーションのサンプル](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/blob/master/2-WebApp-graph-user/2-3-Multi-Tenant/README.md)を参照してください。 次の図は、1 つのテナントに登録されている多層アプリケーションのための同意の概要を示しています。
-
-[Image: 多層の既知のクライアント アプリへの同意を示す図。]
-
-##### 複数のテナント内の複数の階層
-
-同様のケースは、アプリケーションの各層を別々のテナントに登録する場合にも起こります。 たとえば、Exchange Online API を呼び出すネイティブ クライアント アプリケーションを構築する場合を考えます。 ネイティブ アプリケーションを開発するため、また開発後にユーザーのテナントでこのネイティブ アプリケーションを実行するために、Exchange Online のサービス プリンシパルが存在する必要があります。 ここでは、開発者とユーザーは、テナントでサービス プリンシパルを作成するために、Exchange Online を購入する必要があります。
-
-API が Microsoft 以外の組織によって作成されている場合、この API の開発者は、ユーザーがユーザーのテナントでアプリケーションに対して同意する手段を提供する必要があります。 推奨される設計は、サード パーティー開発者向けに、サインアップを実装する Web クライアントとしても機能できるような API を構築することです。 次のことが行えます。
-
-1. 前述のセクションに従って、API がマルチテナント アプリケーションの登録およびコード要件を実装していることを確認します。
-2. API のスコープとロールの公開に加えて、登録に、"サインインとユーザー プロファイルの読み取り" アクセス許可 (既定で提供) が含まれていることを確認します。
-3. Web クライアントでサインイン/サインアップ ページを実装し、管理者の同意のガイダンスに従います。
-4. ユーザーがアプリケーションに同意し、テナントにサービス プリンシパルと同意の委任のリンクが作成されたら、ネイティブ アプリケーションで API のトークンを取得できます。
-
-次の図に、異なるテナントに登録されている多層アプリケーションの同意の概要を示します。
-
-[Image: 多層の複数のアプリへの同意を示す図。]
-
-#### 同意の取り消し
-
-ユーザーおよび管理者は、次の方法により、いつでもアプリケーションに対する同意を取り消すことができます。
-
-- ユーザーは、[\[アクセス パネル アプリケーション\]](https://myapps.microsoft.com) リストから個々のアプリケーションを削除することで、アプリケーションへのアクセス許可を取り消します。
-- 管理者は、Microsoft Entra 管理センターの [\[エンタープライズ アプリケーション\]](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/%7E/AppAppsPreview) セクションを使用してアプリケーションを削除することで、アプリケーションへのアクセス許可を取り消します。 アプリケーションを選択し、**[アクセス許可]** タブに移動してアクセスを取り消します。
-
-管理者が、テナント内のすべてのユーザーについてアプリケーションへの同意を行った場合、ユーザーが個別にアクセス許可を取り消すことはできません。 アクセス許可を取り消すことができるのは管理者のみであり、取り消しの対象はすべてのアプリケーションのみになります。
-
-### マルチテナント アプリケーションとアクセス トークンのキャッシュ
-
-マルチテナント アプリケーションでは、Microsoft Entra ID で保護されている API を呼び出すアクセス トークンを取得することもできます。 マルチテナント アプリケーションで Active Directory 認証ライブラリ (MSAL) を使用する際によくあるエラーは、最初に `/common` を使用してユーザーのトークンを要求し、応答を受信した後で、同じユーザーの後続のトークンも `/common` を使用して要求することです。 Microsoft Entra ID からの応答は `/common` ではなくテナントから送信されるため、MSAL ではトークンがテナントから送信されたものとしてキャッシュされます。 ユーザーのアクセス トークンを取得するためのその後の `/common` への呼び出しでは、キャッシュ エントリが見つからないため、ユーザーはもう一度サインインするように求められます。 キャッシュが見つからない問題を回避するために、サインイン済みのユーザーに対する以降の呼び出しは、テナントのエンドポイントに向けて行われるようにしてください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-create-self-signed-certificate"} -->
-## 自己署名公開証明書を作成してアプリケーションを認証する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate
-- Service: identity-platform
-- Article date: 2025-01-14
-- Summary: 自己署名公開証明書を作成してアプリケーションを認証します。
-
-Microsoft Entra ID では、サービス プリンシパル用に、**パスワードベースの認証** (アプリ シークレット) と**証明書ベースの認証**という 2 種類の認証がサポートされています。 アプリ シークレットは Azure portal や、 Microsoft Graph のような Microsoft API を使用して簡単に作成できますが、有効期間が長く、証明書ほど安全ではありません。 そのため、アプリケーションではシークレットではなく証明書を使用することをお勧めします。
-
-テストでは、証明機関 (CA) で署名された証明書ではなく、自己署名公開証明書を使用できます。 この方法では、PowerShell を使用して自己署名証明書を作成およびエクスポートします。
-
-注意事項
-
-自己署名証明書は、信頼されたサード パーティ CA によって署名されていないデジタル証明書です。 自己署名証明書は、Web サイトまたはソフトウェアの署名を担当する企業または開発者によって作成、発行、署名されます。 このため、自己署名証明書は、公開 Web サイトやアプリケーションでは安全でないと見なされます。
-
-PowerShell を使用して証明書を作成する際には、暗号化アルゴリズムやハッシュ アルゴリズム、証明書の有効期間、ドメイン名などのパラメーターを指定できます。 その後、秘密キーを含めるかどうかをアプリケーションのニーズに応じて選択したうえで、証明書をエクスポートできます。
-
-認証セッションを開始するアプリケーションでは秘密キーが必要ですが、認証を確認するアプリケーションでは公開キーが必要です。 そのため、PowerShell デスクトップ アプリから Microsoft Entra ID に対して認証を行っている場合は、公開キー (*.cer* ファイル) のみをエクスポートして Azure portal にアップロードします。 PowerShell アプリではローカル証明書ストアの秘密キーを使用して認証を開始し、Microsoft Graph のような Microsoft API を呼び出すためのアクセス トークンを取得します。
-
-アプリケーションが、Azure Automation などの別のマシンから実行されている場合もあります。 このシナリオでは、公開キーと秘密キーのペアをローカル証明書ストアからエクスポートして、公開キーは Azure portal に、秘密キー (*.pfx* ファイル) は Azure Automation にアップロードします。 Azure Automation で実行されているアプリケーションでは、秘密キーを使用して認証を開始し、Microsoft Graph のような Microsoft API を呼び出すためのアクセス トークンを取得します。
-
-この記事では、`New-SelfSignedCertificate` PowerShell コマンドレットを使用して自己署名証明書を作成し、`Export-Certificate` コマンドレットを使用して、簡単にアクセスできる場所にエクスポートします。 これらのコマンドレットは、最新バージョンの Windows (Windows 8.1 以降、および Windows Server 2012R2 以降) に組み込まれています。 自己署名証明書には、以下の構成があります。
-
-- 2,048 ビットのキー長。 より長い値がサポートされていますが、セキュリティとパフォーマンスの組み合わせが最適な 2,048 ビットのサイズを強くお勧めします。
-- RSA 暗号アルゴリズムを使用します。 Microsoft Entra ID では現在、RSA のみがサポートされています。
-- 証明書は、SHA256 ハッシュ アルゴリズムで署名されています。 Microsoft Entra ID では、SHA384 および SHA512 ハッシュ アルゴリズムで署名された証明書もサポートされています。
-- 証明書は 1 年間のみ有効です。
-- 証明書は、クライアントとサーバーの両方の認証で使用できるようにサポートされています。
-
-証明書の開始日と有効期限、およびその他のプロパティをカスタマイズするには、「[New-SelfSignedCertificate](https://learn.microsoft.com/ja-jp/powershell/module/pki/new-selfsignedcertificate?view=windowsserver2019-ps&preserve-view=true)」を参照してください。
-
-### 公開証明書を作成してエクスポートする
-
-この方法を使用して作成した証明書を使用して、自分のマシンで実行されているアプリケーションから認証を行います。 たとえば、PowerShell から認証します。
-
-PowerShell プロンプトで次のコマンドを実行し、PowerShell コンソール セッションを開いたままにします。 `{certificateName}` を、証明書に付ける名前に置き換えます。
-
-```powershell
-$certname = "{certificateName}"    ## Replace {certificateName}
-$cert = New-SelfSignedCertificate -Subject "CN=$certname" -CertStoreLocation "Cert:\CurrentUser\My" -KeyExportPolicy Exportable -KeySpec Signature -KeyLength 2048 -KeyAlgorithm RSA -HashAlgorithm SHA256
-
-```
-
-前のコマンドの `$cert` 変数には現在のセッションの証明書が格納されるため、それをエクスポートできます。
-
-次のコマンドでは、証明書を *.cer* 形式でエクスポートします。 また、*.pem*、*.crt* など、Azure portal でサポートされている他の形式でエクスポートすることもできます。
-
-```powershell
-
-Export-Certificate -Cert $cert -FilePath "C:\Users\admin\Desktop\$certname.cer"   ## Specify your preferred location
-
-```
-
-これで、証明書を Azure portal にアップロードする準備ができました。 アップロードが完了したら、アプリケーションの認証に使用する証明書の拇印を取得します。
-
-### (オプション): 秘密キーがある公開証明書をエクスポートする
-
-アプリケーションが別のコンピューターやクラウド (Azure Automation など) から実行される場合は、秘密キーも必要になります。
-
-前のコマンドに続いて、証明書の秘密キーのパスワードを作成し、変数に保存します。 `{myPassword}` を、証明書の秘密キーを保護するために使用するパスワードに置き換えてください。
-
-```powershell
-
-$mypwd = ConvertTo-SecureString -String "{myPassword}" -Force -AsPlainText  ## Replace {myPassword}
-
-```
-
-`$mypwd` 変数に格納したパスワードを使用して、秘密キーを保護し、エクスポートします。次のコマンドを使用します。
-
-```powershell
-
-Export-PfxCertificate -Cert $cert -FilePath "C:\Users\admin\Desktop\$certname.pfx" -Password $mypwd   ## Specify your preferred location
-
-```
-
-これで、証明書 (*.cer* ファイル) を Azure portal にアップロードする準備ができました。 秘密キー (*.pfx* ファイル) は暗号化され、他の関係者からは読み取ることができません。 アップロードが完了したら、証明書の拇印を取得します。これは、アプリケーションの認証に使用できます。
-
-### 省略可能なタスク: キーストアから証明書を削除する。
-
-次のコマンドを実行して証明書の拇印を取得することで、個人用ストアからキー ペアを削除できます。
-
-```powershell
-
-Get-ChildItem -Path "Cert:\CurrentUser\My" | Where-Object {$_.Subject -Match "$certname"} | Select-Object Thumbprint, FriendlyName
-
-```
-
-次に、表示されている拇印をコピーし、それを使用して証明書とその秘密キーを削除します。
-
-```powershell
-
-Remove-Item -Path Cert:\CurrentUser\My\{pasteTheCertificateThumbprintHere} -DeleteKey
-
-```
-
-#### 証明書の有効期限を確認する
-
-上の手順に従って作成した自己署名証明書には、有効期限があります。 Azure portal の **[アプリの登録]** セクションで、**[証明書とシークレット]** 画面に証明書の有効期限が表示されます。 Azure Automation を使用している場合は、Automation アカウントの **[証明書]** 画面に証明書の有効期限が表示されます。 前の手順に従って、新しい自己署名証明書を作成します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-create-service-principal-portal"} -->
-## Microsoft Entra アプリを登録し、サービス プリンシパルを作成する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-service-principal-portal
-- Service: identity-platform
-- Article date: 2025-05-26
-- Summary: Azure Resource Manager でロールベースのアクセス制御を使用してリソースへのアクセスを管理するために、新しいMicrosoft Entra アプリとサービス プリンシパルを作成します。
-
-この記事では、ロールベースのアクセス制御 (RBAC) で使用できる、Microsoft Entra のアプリケーションとサービス プリンシパルを作成する方法について説明します。 Microsoft Entra ID に新しいアプリケーションを登録すると、アプリの登録用にサービス プリンシパルが自動的に作成されます。 サービス プリンシパルは、Microsoft Entra テナント内のアプリの ID です。 リソースへのアクセスはサービス プリンシパルに割り当てられているロールによって制限されるため、どのリソースに、どのレベルでアクセスできるかを制御することができます。 セキュリティ上の理由から、自動化ツールにはユーザー ID でのサインインを許可するのではなく、常にサービス プリンシパルを使用することを推奨します。
-
-この例は、1 つの組織内で使用される基幹業務アプリケーションに適用できます。 [Azure PowerShell](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-authenticate-service-principal-powershell) または [Azure CLI](https://learn.microsoft.com/ja-jp/cli/azure/create-an-azure-service-principal-azure-cli) を使用してサービス プリンシパルを作成することもできます。
-
-重要
-
-サービス プリンシパルを作成する代わりに、アプリケーション ID 用に Azure リソースのマネージド ID を使用することを検討します。 コードが、マネージド ID をサポートするサービス上で実行され、Microsoft Entra 認証をサポートするリソースにアクセスする場合、マネージド ID は優れた選択肢となります。 現在サポートされているサービスなど、Azure リソースのマネージド ID の詳細については、「 [Azure リソースのマネージド ID とは」を](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)参照してください。
-
-アプリの登録、アプリケーション オブジェクト、およびサービス プリンシパル間の関係の詳細については、 [Microsoft Entra ID のアプリケーション オブジェクトとサービス プリンシパル オブジェクトを参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)。
-
-### 前提条件
-
-Microsoft Entra テナントにアプリケーションを登録するには、次のものが必要です。
-
-- Microsoft Entra ユーザー アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)できます。
-- アプリケーションを Microsoft Entra テナントに登録し、Azure サブスクリプションでそのアプリケーションにロールを割り当てるために、十分なアクセス許可。 これらのタスクを完了するには、`Application.ReadWrite.All` アクセス許可が必要です。
-
-### Microsoft Entra ID にアプリケーションを登録し、サービス プリンシパルを作成する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **Entra ID**&gt;**App registrations** に移動し、[**新しい登録**] を選択します。
-3. *アプリケーションに例アプリ*などの名前を付けます。
-4. [ **サポートされているアカウントの種類**] *で、[この組織のディレクトリ内のアカウントのみ*] を選択します。
-5. [ **リダイレクト URI**] で、作成するアプリケーションの種類として **[Web** ] を選択します。 アクセス トークンの送信先の URI を入力します。
-6. [ **登録**] を選択します。
-
-    [Image: アプリケーション登録ページを示すスクリーンショット。]
-
-### アプリケーションにロールを割り当てる
-
-サブスクリプション内のリソースにアクセスするには、アプリケーションにロールを割り当てる必要があります。 これは、Azure portal を使用して行う必要があります。 どのロールがそのアプリケーションに適切なアクセス許可を提供するかを判断します。 使用可能なロールの詳細については、 [Azure の組み込みロールに関するページを](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)参照してください。
-
-スコープは、サブスクリプション、リソース グループ、またはリソースのレベルで設定できます。 アクセス許可は、スコープの下位レベルに継承されます。
-
-1. [Azure portal](https://portal.azure.com) にサインインします。
-2. 画面の上部にある検索バーで、[サブスクリプション] を検索して選択 **します**。
-3. 新しいウィンドウで、変更するサブスクリプションを選択します。 探しているサブスクリプションが表示されない場合は、 **グローバル サブスクリプション フィルターを選択します**。 必要なサブスクリプションがテナントで選択されていることを確認してください。
-4. 左側のウィンドウで、[ **アクセス制御 (IAM)]** を選択します。
-5. [ **追加]** を選択し、[ **ロールの割り当ての追加]** を選択します。
-6. [ **ロール** ] タブで、一覧からアプリケーションに割り当てるロールを選択し、[ **次へ**] を選択します。
-7. [ **メンバー** ] タブの [ **アクセスの割り当て]** で、[ **ユーザー、グループ、またはサービス プリンシパル**] を選択します。
-8. [ **メンバーの選択] を選択します**。 既定では、Microsoft Entra アプリケーションは、使用可能なオプションに表示されません。 アプリケーションを検索するには、名前で検索します。
-9. [選択] ボタンを **選択** し、[ **確認と割り当て**] を選択します。
-
-    [Image: ロールの割り当てと、メンバーの追加方法の強調表示を示すスクリーンショット。]
-
-サービス プリンシパルが設定されました。 それを使用してスクリプトまたはアプリの実行を開始できます。 サービス プリンシパル (アクセス許可、ユーザーが同意したアクセス許可、同意したユーザーの確認、アクセス許可の確認、サインイン情報の表示など) を管理するには、 **エンタープライズ アプリケーション**に移動します。
-
-次のセクションでは、プログラムでサインインするときに必要な値を取得する方法を示します。
-
-### アプリケーションにサインインする
-
-プログラムでサインインするときは、認証要求でディレクトリ (テナント) ID とアプリケーション (クライアント) ID を渡します。 証明書または認証キーも必要です。 ディレクトリ ID とアプリケーション ID を取得するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)**のホーム ページを**開きます。
-2. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択します。
-3. アプリの [概要] ページで、ディレクトリ (テナント) ID 値をコピーし、アプリケーション コードに保存します。
-4. アプリケーション (クライアント) ID 値をコピーし、アプリケーション コードに保存します。
-
-### 認証の設定
-
-サービス プリンシパルで使用できる認証には、パスワードベースの認証 (アプリケーション シークレット) と証明書ベースの認証の 2 種類があります。 *証明機関によって発行された信頼された証明書を使用することをお勧めします*が、アプリケーション シークレットを作成したり、テスト用に自己署名証明書を作成したりすることもできます。
-
-#### オプション 1 (推奨): 証明機関によって発行された信頼された証明書をアップロードする
-
-証明書ファイルをアップロードする。
-
-1. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択します。
-2. **[証明書とシークレット**] を選択します。
-3. [ **証明書**] を選択し、[ **証明書のアップロード** ] を選択し、アップロードする証明書ファイルを選択します。
-4. **追加**を選択します。 証明書がアップロードされると、サムプリント、開始日、有効期限の値が表示されます。
-
-アプリケーション登録ポータルでアプリケーションに証明書を登録した後、 [機密クライアント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-flows-app-scenarios#single-page-public-client-and-confidential-client-applications) コードで証明書を使用できるようにします。
-
-#### オプション 2: テストのみ: 自己署名証明書を作成してアップロードする
-
-必要に応じて、テスト目的でのみ自己署名証明書を作成できます。 自己署名証明書を作成するには、Windows PowerShell を開き、次のパラメーターを指定 [して New-SelfSignedCertificate](https://learn.microsoft.com/ja-jp/powershell/module/pki/new-selfsignedcertificate) を実行して、コンピューター上のユーザー証明書ストアに証明書を作成します。
-
-```powershell
-$cert=New-SelfSignedCertificate -Subject "CN=DaemonConsoleCert" -CertStoreLocation "Cert:\CurrentUser\My"  -KeyExportPolicy Exportable -KeySpec Signature
-```
-
-Windows コントロール パネルからアクセスできる [ユーザー証明書の管理](https://learn.microsoft.com/ja-jp/dotnet/framework/wcf/feature-details/how-to-view-certificates-with-the-mmc-snap-in) MMC スナップインを使用して、この証明書をファイルにエクスポートします。
-
-1. **[スタート**] メニューから [**実行**] を選択し、「**certmgr.msc**」と入力します。 現在のユーザーの証明書マネージャー ツールが表示されます。
-2. 証明書を表示するには、左側のウィンドウの [ **証明書 - 現在のユーザー** ] で、[ **個人用** ] ディレクトリを展開します。
-3. 作成した証明書を右クリックし、[ **すべてのタスク- &gt;Export**] を選択します。
-4. 証明書のエクスポート ウィザードに従います。
-
-証明書をアップロードするには、次の手順に従います。
-
-1. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択します。
-2. **[証明書とシークレット**] を選択します。
-3. [ **証明書**] を選択し、[ **証明書のアップロード** ] を選択し、証明書 (既存の証明書またはエクスポートした自己署名証明書) を選択します。
-4. **追加**を選択します。
-
-アプリケーション登録ポータルでアプリケーションに証明書を登録した後、 [機密クライアント アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-flows-app-scenarios#single-page-public-client-and-confidential-client-applications) コードで証明書を使用できるようにします。
-
-#### 手順 3: 新しいクライアント シークレットを作成する
-
-証明書を使わないことを選んだ場合は、新しいクライアント シークレットを作成できます。
-
-1. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択します。
-2. **[証明書とシークレット**] を選択します。
-3. [ **クライアント シークレット**] を選択し、[ **新しいクライアント シークレット**] を選択します。
-4. シークレットの説明と期間を指定します。
-5. **追加**を選択します。
-
-クライアント シークレットを保存すると、クライアント シークレットの値が表示されます。 これは一度しか表示されないので、この値をコピーし、アプリケーションから取得できる場所 (通常、アプリケーションが `clientId` や `authority` のような値をソース コードに保持する場所) に格納してください。 アプリケーションとしてサインインするアプリケーションのクライアント ID と共にシークレット値を指定します。
-
-### リソースに対するアクセス ポリシーを構成する
-
-アプリケーションからアクセスする必要があるリソースに対する追加のアクセス許可の構成が必要になる場合があります。 たとえば、 [キー コンテナーのアクセス ポリシーを更新](https://learn.microsoft.com/ja-jp/azure/key-vault/general/security-features#privileged-access) して、アプリケーションがキー、シークレット、または証明書にアクセスできるようにする必要もあります。
-
-アクセス ポリシーを構成するには:
-
-1. [Azure portal](https://portal.azure.com) にサインインします。
-2. キー コンテナーを選択し、[ **アクセス ポリシー**] を選択します。
-3. [ **アクセス ポリシーの追加]** を選択し、アプリケーションに付与するキー、シークレット、証明書のアクセス許可を選択します。 以前に作成したサービス プリンシパルを選択します。
-4. [ **追加]** を選択してアクセス ポリシーを追加し、[ **保存]** を選択します。
-
-    [Image: アクセス ポリシーを追加する]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-get-list-of-all-auth-library-apps"} -->
-## 方法: テナントで Active Directory 認証ライブラリ (ADAL) を使用しているすべてのアプリの一覧を取得する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-get-list-of-all-auth-library-apps
-- Service: identity-platform
-- Article date: 2024-05-01
-- Summary: この攻略ガイドでは、テナントで ADAL を使用しているすべてのアプリの完全な一覧を取得します。
-
-この記事では、Azure Monitor ブックを使用して、テナントで ADAL を使用するすべてのアプリの一覧を取得する方法について説明します。
-
-Azure Active Directory 認証ライブラリ (ADAL) は非推奨です。 ADAL に代わる Microsoft 認証ライブラリ (MSAL) に移行することを強くお勧めします。 Microsoft **は、ADAL の新機能とセキュリティ修正プログラムをリリースしなくなりました**。 ADAL を使用するアプリケーションでは最新のセキュリティ機能を利用できず、将来のセキュリティ上の脅威に対して脆弱なままです。 ADAL を使用する既存のアプリケーションがある場合は、必ず [MSAL に移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-migration)してください。
-
-### サインイン ブック
-
-ブックは、Microsoft Entra ログで使用できる情報を収集して視覚化するクエリのセットです。 [サインイン ログ スキーマの詳細については、こちらをご覧ください](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-azure-monitor-sign-ins-log-schema)。
-
-Microsoft Entra 管理センターのサインイン ブックには、対話型、非対話型、サービス プリンシパルのサインインなど、さまざまな種類のサインイン イベントのログが統合されています。この集計では、テナント全体での ADAL アプリケーションの使用に関する詳細な分析情報が提供され、ADAL アプリケーションの移行を完全に理解して管理するのに役立ちます。
-
-以下では、ブックへのアクセスに関する包括的な手順を示し、その後、アプリケーションの一覧を視覚化するための効果的な方法を示します。
-
-### 手順 1: Microsoft Entra サインイン イベントを Azure Monitor に送信する
-
-Microsoft Entra ID では、サインイン イベントは既定で Azure Monitor に送信されません。これは Azure Monitor のサインイン ブックで必要になります。
-
-[「Microsoft Entra サインインと監査ログ](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs)を Azure Monitor と統合する」の手順に従って、Azure Monitor にサインイン イベントを送信するように AD を構成します。 **診断設定**の構成手順**で、[SignInLogs**] チェック ボックスをオンにします。
-
-Azure Monitor にイベントを送信するように Microsoft Entra ID を構成する "前" に発生したサインイン イベントは、サインイン ブックに表示されません。
-
-### 手順 2: Microsoft Entra 管理センターでサインイン ブックにアクセスする
-
-Microsoft Entra サインインと監査ログを、Azure Monitor 統合に指定されている Azure Monitor と統合したら、サインイン ブックにアクセスします。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[レポート閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#reports-reader)としてサインインします。
-2. **Entra ID**&gt;**Monitoring & health**&gt;**Workbooks** に移動します。
-3. **使用法**セクションで、**サインイン**ワークブックを開きます。
-
-[Image: Microsoft Entra 管理センターのワークブックインターフェースでサインイン ワークブックがハイライトされているスクリーンショット。]
-
-### 手順 3: ADAL を使用するアプリを識別する
-
-[サインイン ブック] ページの下部にあるテーブルには、過去 30 日間にアクティブだった ADAL アプリが一覧表示されます。 ダウンロード ボタンを選択して、これらのアプリのリストをエクスポートすることもできます。 MSAL を使用するようにこれらのアプリを更新します。
-
-[Image: Active Directory 認証ライブラリを使用するアクティブなアプリが表示されているサインイン ブックのスクリーンショット。]
-
-ADAL を使用しているアプリがない場合、ブックのこのセクションには、次に示すようなビューが表示されます。
-
-[Image: アプリが Active Directory 認証ライブラリを使用していない場合のサインイン ブックのスクリーンショット。]
-
-ブックの次のセクションには、すべてのアプリのサインイン データが表示されます。 これには、場所やデバイスを含むアプリとサインインのアクティビティの合計数が含まれます。
-
-[Image: アプリの詳細なサインイン情報を示すサインイン ブックのスクリーンショット。]
-
-### 手順 4: 詳細を調べ、アプリケーションの使用と認証データを分析する
-
-テナント内の ADAL アプリケーションの影響を十分に評価するには、単なる識別以外の詳細なデータを分析することが重要です。
-
-- **アプリケーション ID**: 各アプリケーションの一意の識別子。
-- **アプリの表示名**: 組織全体でアプリを簡単に識別するのに役立つアプリケーションの名前。
-- **SigninCount**: アプリケーションごとのサインインの数。
-- **ADAL バージョン**: アプリケーションで使用される ADAL の特定のバージョン。
-- **IP アドレス**: サインイン試行の送信元のクライアントの IP アドレスを表示します。
-- **場所**: 市区町村、都道府県、国/地域、およびサインイン要求が行われた場所を提供します。
-- **デバイスによるサインイン: 特定**のバージョンを含むデバイスの OS の詳細を共有します。
-
-この拡張データ ビューにアクセスするには、ブック内でカスタム フィルターとクエリを適用します。 この情報は、重要なアプリケーションを特定するのに役立つだけでなく、その使用と公開レベルに基づいてアプリケーションを優先順位付けすることで、移行戦略を計画するのにも役立ちます。
-
-### 手順 5: ADAL アプリケーションを更新する
-
-ADAL を使用してアプリケーションを特定したら、MSAL への更新に進みます。 移行プロセスは、使用しているアプリケーションの種類によって異なります。 アプリケーションの種類ごとに、以下に示すガイドラインに従ってください。
-
-**シングルページ アプリ (SPA)**
-
-- [ADAL.js から MSAL.jsまで](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-compare-msal-js-and-adal-js)
-
-**Web アプリ**
-
-- [ADAL ノードから MSAL ノードへ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-node-migration)
-- [ADAL.NET から MSAL.NET へ](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/msal-net-migration)
-
-**ウェブAPI**
-
-- [ADAL Java から MSAL Java へ](https://learn.microsoft.com/ja-jp/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python から MSAL Python へ](https://learn.microsoft.com/ja-jp/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET から MSAL.NET へ](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/msal-net-migration)
-
-**デスクトップ アプリ**
-
-- [ADAL Java から MSAL Java へ](https://learn.microsoft.com/ja-jp/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python から MSAL Python へ](https://learn.microsoft.com/ja-jp/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET から MSAL.NET へ](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/msal-net-migration)
-
-**モバイル アプリ**
-
-- [ADAL.Android から MSAL.Android へ](https://learn.microsoft.com/ja-jp/entra/identity-platform/migrate-android-adal-msal)
-- [ADAL.iOS から MSAL.iOS](https://learn.microsoft.com/ja-jp/entra/msal/objc/migrate-objc-adal-msal)
-
-**サービス/デーモン アプリ**
-
-- [ADAL Python から MSAL Python へ](https://learn.microsoft.com/ja-jp/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET から MSAL.NET へ](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/msal-net-migration)
-- [ADAL ノードから MSAL ノードへ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-node-migration)
-- [ADAL Java から MSAL Java へ](https://learn.microsoft.com/ja-jp/entra/msal/java/advanced/migrate-adal-msal-java)
-
-### 手順 6: 移行が成功したことを監視して検証する
-
-手順 4 の詳細なデータを使用すると、アプリケーションの MSAL への移行プロセスの優先度付けと管理を効果的に行うことができます。 このデータを使用してサインイン シナリオを調査し、スムーズな移行を実現する方法を次に示します。
-
-- **優先順位付け**: `SigninCount` が多く、 `ADAL Version` が古いアプリケーションは、使用率が高く、リスクが高くなる可能性があるため、優先順位を付ける必要があります。 これらのアプリケーションを最初に移行して、組織にとって最も重大なリスクを最小限に抑えます。
-- **セキュリティ分析**: `IP Address` を使用してサインイン パターンを検出します。 たとえば、ユーザーまたは組織が所有するサービスからサインイン要求が行われ、通話元を識別する場合などです。
-- **互換性チェック**: 移行する前に、アプリケーションによって使用される `ADAL Version` を評価します。 一部のバージョンでは、特定の MSAL 機能に関する既知の問題が発生している可能性があります。 これらの違いを理解することは、機能の中断を最小限に抑える移行の計画に役立ちます。
-- **テスト シナリオ**: MSAL に更新した後、監視して移行前と移行後の動作を比較します。 この比較は、移行が成功し、新しい環境でアプリケーションが期待どおりに動作することを確認するのに役立ちます。
-
-サインイン ブックの詳細なデータを活用すると、組織は ADAL から MSAL への移行を戦略的に計画および実行し、中断を最小限に抑え、堅牢なセキュリティ プロトコルを維持できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-handle-samesite-cookie-changes-chrome-browser"} -->
-## Chrome ブラウザーにおける SameSite Cookie の変更を処理する方法 - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-handle-samesite-cookie-changes-chrome-browser
-- Service: identity-platform
-- Article date: 2024-02-09
-- Summary: Chrome ブラウザーにおける SameSite Cookie の変更の処理について説明します。
-
-### SameSite とは
-
-`SameSite` は、Web アプリケーションでのクロスサイト リクエスト フォージェリ (CSRF) 攻撃を防ぐために、HTTP Cookie で設定できるプロパティです。
-
-- `SameSite` が **Lax** に設定されている場合、Cookie は同じサイト内の要求と、他のサイトからの GET 要求で送信されます。 ドメインを越えた GET 要求では送信されません。
-- **Strict** の値を指定すると、同じサイト内の要求でのみ Cookie が送信されることが保証されます。
-
-既定では、`SameSite` の値はブラウザーで設定されていません。そのため、要求で送信される Cookie に制限はありません。 アプリケーションは、要件に応じて **Lax** または **Strict** を設定して、CSRF 保護をオプトインする必要があります。
-
-### SameSite の変更と認証への影響
-
-最近行われた [SameSite の標準への更新](https://tools.ietf.org/html/draft-west-cookie-incrementalism-00)では、Lax に設定されている値が 1 つもない場合、`SameSite` の既定の動作を行うことでアプリを保護することが提案されています。 この軽減策は、 Cookie が、他のサイトから行われた GET 以外の HTTP 要求に制限されることを意味します。 また、送信される Cookie に対する制限を除去するために、**None** の値が導入されました。 これらの更新は間もなく、Chrome ブラウザーの今後のバージョンでリリースされる予定です。
-
-Web アプリが応答モード "form\_post" を使用して Microsoft ID プラットフォームで認証すると、ログイン サーバーは、トークンまたは認証コードを送信するために、HTTP POST を使用してアプリケーションに応答します。 この要求はドメイン間要求 (`login.microsoftonline.com` から自分のドメイン、たとえば `https://contoso.com/auth`) のため、お使いのアプリによって設定された Cookie は、Chrome の新しいルールに該当するようになりました。 クロスサイトのシナリオで使用する必要がある Cookie は、 *state* と *nonce* の値を保持する Cookie で、これはログイン要求でも送信されす。 セッションを保持するために Microsoft Entra ID によって削除された他の Cookie があります。
-
-Web アプリを更新しないと、この新しい動作によって認証エラーが発生します。
-
-### 軽減策とサンプル
-
-認証エラーが発生しないようにするために、Microsoft ID プラットフォームで認証を行う Web アプリで、Chrome ブラウザーでの実行時にクロスドメイン シナリオで使用される Cookie の `SameSite` プロパティを `None` に設定できます。 その他のブラウザー (完全な一覧については[こちら](https://www.chromium.org/updates/same-site/incompatible-clients)を参照) は、`SameSite` の以前の動作に従い、`SameSite=None` が設定されている場合は Cookie が含まれません。 そのため、複数のブラウザーでの認証をサポートするには、Web アプリで、Chrome に対してのみ `SameSite` 値を `None` に設定し、他のブラウザーに対してはこの値を空のままにする必要があります。
-
-このアプローチを次のサンプル コードで示します。
-
-## [.NET](#tab/dotnet)
-次の表は、ASP.NET と ASP.NET Core サンプルでの SameSite の変更を回避するプル要求を示しています。
-
-| サンプル | Pull request |
-| --- | --- |
-| [ASP.NET Core Web アプリの増分チュートリアル](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2) | [SameSite Cookie の修正 #261](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/pull/261) |
-| [ASP.NET MVC Web アプリのサンプル](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect) | [SameSite Cookie の修正 #35](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect/pull/35) |
-| [active-directory-dotnet-admin-restricted-scopes-v2](https://github.com/azure-samples/active-directory-dotnet-admin-restricted-scopes-v2) | [SameSite Cookie の修正 #28](https://github.com/Azure-Samples/active-directory-dotnet-admin-restricted-scopes-v2/pull/28) |
-
-ASP.NET と ASP.NET Core で SameSite Cookie を処理する方法の詳細については、以下も参照してください:
-
-- [ASP.NET Core での SameSite cookie の使用](https://learn.microsoft.com/ja-jp/aspnet/core/security/samesite)。
-- [SameSite の問題に関する ASP.NET ブログ](https://devblogs.microsoft.com/aspnet/upcoming-samesite-cookie-changes-in-asp-net-and-asp-net-core/)
-
-## [Python](#tab/python)
-| サンプル |
-| --- |
-| [ms-identity-python-webapp](https://github.com/Azure-Samples/ms-identity-python-webapp) |
-
-## [Java](#tab/java)
-| サンプル | Pull request |
-| --- | --- |
-| [ms-identity-java-webapp](https://github.com/Azure-Samples/ms-identity-java-webapp) | [SameSite Cookie の修正 #24](https://github.com/Azure-Samples/ms-identity-java-webapp/pull/24) |
-| [ms-identity-java-webapi](https://github.com/Azure-Samples/ms-identity-java-webapi) | [SameSite Cookie の修正 #4](https://github.com/Azure-Samples/ms-identity-java-webapi/pull/4) |
-
----
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-implement-rbac-for-apps"} -->
-## アプリケーションにロールベースのアクセス制御を実装する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-implement-rbac-for-apps
-- Service: identity-platform
-- Article date: 2024-10-29
-- Summary: アプリケーションにロールベースのアクセス制御を実装する方法について説明します。
-
-ロールベースのアクセス制御 (RBAC) を使用すると、ユーザーまたはグループに、リソースにアクセスして管理するための特定のアクセス許可を付与できます。 一般に、RBAC を実装してリソースを保護することには、Web アプリケーション、シングルページ アプリケーション (SPA)、または API を保護することが含まれます。 この保護は、アプリケーションまたは API 全体、特定の領域と機能、あるいは API メソッドを対象にすることができます。 認可の基本の詳細については、「[承認の基本](https://learn.microsoft.com/ja-jp/entra/identity-platform/authorization-basics)」を参照してください。
-
-「[アプリケーション開発者向けのロールベースのアクセス制御](https://learn.microsoft.com/ja-jp/entra/identity-platform/custom-rbac-for-developers)」で説明したように、Microsoft ID プラットフォームを使用して RBAC を実装するには、次の 3 つの方法があります。
-
-- **アプリ ロール** – アプリケーション内のロジックを使用する[アプリケーションのアプリ ロール機能](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#declare-roles-for-an-application)を使用して、受信したアプリ ロールの割り当てを解釈します。
-- **グループ** – アプリケーション内のロジックを使用する受信 ID のグループ割り当てを使用して、グループ割り当てを解釈します。
-- **カスタム データ ストア** – アプリケーション内のロジックを使用して、ロールの割り当てを取得して解釈します。
-
-*アプリ ロール*は実装が最も簡単なため、これを使用することをお勧めします。 このアプローチは、Microsoft ID プラットフォームを利用するアプリの構築に使用される SDK によって直接サポートされています。 アプローチの選択方法について詳しくは、「[アプローチの選択](https://learn.microsoft.com/ja-jp/entra/identity-platform/custom-rbac-for-developers#choose-an-approach)」を参照してください。
-
-### アプリ ロールを定義する
-
-アプリケーションに RBAC を実装するための最初の手順は、アプリケーション用のアプリ ロールを定義し、ユーザーまたはグループをそれに割り当てることです。 このプロセスの概要は、「[方法: アプリケーションにアプリ ロールを追加してトークンで受け取る](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)」に記載されています。 アプリ ロールを定義し、それらにユーザーまたはグループを割り当てた後、アプリケーションに送信されるトークンでロール割り当てにアクセスし、それらを適宜操作します。
-
-### ASP.NET Core で RBAC を実装する
-
-ASP.NET Core では、ASP.NET Core Web アプリケーションまたは Web API に RBAC を追加することがサポートされます。 ASP.NET Core の *Authorize* 属性で[ロール チェック](https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks)を使用することで、RBAC を追加して簡単に実装できます。 また、[ポリシーベースのロール チェック](https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#policy-based-role-checks)に対する ASP.NET Core のサポートも使用できます。
-
-#### ASP.NET Core MVC Web アプリケーション
-
-ASP.NET Core MVC Web アプリケーションに RBAC を実装するのは簡単です。 多くの場合、*Authorize* 属性を使用して、特定のコントローラーまたはコントローラーでのアクションへのアクセスを許可するロールを指定する必要があります。 ASP.NET Core MVC アプリケーションに RBAC を実装するには、次の手順に従います。
-
-1. 上記の「*アプリ ロールを定義する*」で説明されているように、アプリ ロールおよび割り当てと共にアプリケーションの登録を作成します。
-2. 次のいずれかの手順を実行します。
-
-    - **dotnet cli** を使用して、新しい ASP.NET Core MVC Web アプリケーション プロジェクトを作成します。 `SingleOrg` (シングルテナント認証の場合) または `MultiOrg` (マルチテナント認証の場合) のいずれかと共に `--auth` フラグを指定します。アプリケーション登録からの場合はクライアントで `--client-id` フラグ、Microsoft Entra テナントからの場合はテナントで `--tenant-id` フラグを指定します。
-
-        ```bash
-        dotnet new mvc --auth SingleOrg --client-id <YOUR-APPLICATION-CLIENT-ID> --tenant-id <TENANT-ID>  
-        ```
-    - Microsoft.Identity.Web および Microsoft.Identity.Web.UI ライブラリを既存の ASP.NET Core MVC プロジェクトに追加します。
-
-        ```bash
-        dotnet add package Microsoft.Identity.Web 
-        dotnet add package Microsoft.Identity.Web.UI 
-        ```
-3. 「[クイック スタート: ASP.NET Core Web アプリに Microsoft サインインを追加する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&preserve-view=true)」で指定されている手順に従って、アプリケーションに認証を追加します。
-4. [ロール チェックの追加](https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks)に関するページで説明されているように、コントローラー アクションに対するロール チェックを追加します。
-5. 保護されている MVC ルートのいずれかへのアクセスを試して、アプリケーションをテストします。
-
-#### ASP.NET Core Web API
-
-ASP.NET Core Web API で RBA を実装するには多くの場合、*Authorize* 属性を使用して、特定のコントローラーまたはコントローラーでのアクションへのアクセスを許可するロールを指定する必要があります。 ASP.NET Core Web API に RBAC を実装するには、次の手順に従います。
-
-1. 上記の「*アプリ ロールを定義する*」で説明されているように、アプリ ロールおよび割り当てと共にアプリケーションの登録を作成します。
-2. 次のいずれかの手順を実行します。
-
-    - **dotnet cli** を使用して、新しい ASP.NET Core MVC Web API プロジェクトを作成します。 `SingleOrg` (シングルテナント認証の場合) または `MultiOrg` (マルチテナント認証の場合) のいずれかと共に `--auth` フラグを指定します。アプリケーション登録からの場合はクライアントで `--client-id` フラグ、Microsoft Entra テナントからの場合はテナントで `--tenant-id` フラグを指定します。
-
-        ```bash
-        dotnet new webapi --auth SingleOrg --client-id <YOUR-APPLICATION-CLIENT-ID> --tenant-id <TENANT-ID> 
-        ```
-    - Microsoft.Identity.Web および Swashbuckle.AspNetCore ライブラリを既存の ASP.NET Core Web API プロジェクトに追加します。
-
-        ```bash
-        dotnet add package Microsoft.Identity.Web
-        dotnet add package Swashbuckle.AspNetCore 
-        ```
-3. 「[クイック スタート: ASP.NET Core Web アプリに Microsoft サインインを追加する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&preserve-view=true)」で指定されている手順に従って、アプリケーションに認証を追加します。
-4. [ロール チェックの追加](https://learn.microsoft.com/ja-jp/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks)に関するページで説明されているように、コントローラー アクションに対するロール チェックを追加します。
-5. クライアント アプリケーションから API を呼び出します。 エンド ツー エンドのサンプルについては、[ASP .NET Core Web API を呼び出して、アプリ ロールを使用してロールベースのアクセス制御を実装する、Angular シングルページ アプリケーション](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/samples/msal-angular-samples)に関するページを参照してください。
-
-### 他のプラットフォームに RBAC を実装する
-
-#### Angular SPA
-
-Angular SPA に RBAC を実装するには、アプリケーション内に含まれる Angular ルートへのアクセスを認可するために、[Angular 用 Microsoft Authentication Library](https://www.npmjs.com/package/@azure/msal-angular) を使用する必要があります。 例は、[MSAL Angular v3 サンプル](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/samples/msal-angular-samples)の中に示されています。
-
-注
-
-クライアント側 RBAC の実装では、認可されていないアプリケーションによる機密性の高いリソースへのアクセスを防ぐために、サーバー側 RBAC と組み合わせる必要があります。
-
-#### Express アプリケーションを使用する Node.js
-
-Express アプリケーションを使用して Node.js に RBAC を実装するには、アプリケーション内に含まれる Express ルートへのアクセスを認可するために MSAL を使用する必要があります。 [Node.js Web アプリで、Microsoft ID プラットフォームを使用してユーザーをサインインできるようにし、かつ API を呼び出せるようにする](https://github.com/Azure-Samples/ms-identity-javascript-nodejs-tutorial#chapter-4-control-access-to-your-app-using-app-roles-and-security-groups)ことを示すサンプルで例が示されています。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-modify-supported-accounts"} -->
-## 方法: アプリケーションによってサポートされるアカウントの種類を変更する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-modify-supported-accounts
-- Service: identity-platform
-- Article date: 2023-09-15
-- Summary: このハウツー記事では、アプリケーションにアクセスできるユーザー (アカウント) を変更する目的で Microsoft ID プラットフォームに登録されているアプリケーションを構成します。
-
-アプリケーションを Microsoft ID プラットフォームに登録するときに、アプリケーションにアクセスできるユーザー (アカウントの種類) を指定しました。 たとえば、組織内のアカウントを指定した場合、それは "*シングルテナント*" アプリです。 また、(自分の組織を含む) 任意の組織内のアカウントを指定した場合、それは "*マルチテナント*" アプリです。
-
-後続のセクションでは、アプリの登録を変更して、アプリケーションにアクセスできる人やアカウントの種類を変更する方法について説明します。
-
-### 前提条件
-
-- [Microsoft Entra テナントに登録されているアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)
-
-### 異なるアカウントをサポートするようにアプリケーションの登録を変更する
-
-既存のアプリ登録でサポートされているアカウントの種類に別の設定を指定するには:
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使用し、**[ディレクトリとサブスクリプション]** メニューからアプリケーション登録が含まれるテナントに切り替えます。
-3. **Entra ID**&gt;**アプリ登録**に移動します。
-4. アプリケーションを選択し、**[マニフェスト]** を選択して、マニフェスト エディターを使用します。
-5. マニフェスト JSON ファイルをローカルにダウンロードします。
-6. ここで、対象のアプリケーションを使用できるユーザーを指定します。これは、"*サインインの対象ユーザー*" と呼ばれる場合もあります。 マニフェスト JSON ファイルで *signInAudience* プロパティを探し、次のいずれかのプロパティ値に設定します。
-
-    | プロパティ値 | サポートされているアカウントの種類 | 説明 |
-    | --- | --- | --- |
-    | **AzureADMyOrg** | [Accounts in this organizational directory only (Microsoft only - Single tenant) ] (この組織ディレクトリのみに含まれるアカウント (Microsoft のみ - 単一テナント)) | ディレクトリ内のすべてのユーザー アカウントとゲスト アカウントが、このアプリケーションまたは API を使用できます。 対象ユーザーが組織の内部にいる場合は、このオプションを使用します。 |
-    | **AzureADMultipleOrgs** | 任意の組織ディレクトリ (Microsoft Entra ディレクトリ - マルチテナント) 内のアカウント | Microsoft の職場または学校アカウントを持つすべてのユーザーが、このアプリケーションまたは API を使用できます。 これには、Office 365 を使用する学校や企業が含まれます。 対象者がビジネスまたは教育関係のお客様であり、マルチテナント機能を有効にする場合にこのオプションを使用します。 |
-    | **Azure AD と個人用 Microsoft アカウント** | 任意の組織ディレクトリ (Microsoft Entra ディレクトリ - マルチテナント) 内のアカウントと、個人用の Microsoft アカウント (Skype、Xbox など) | 職場または学校アカウントあるいは個人用 Microsoft アカウントを持つすべてのユーザーが、このアプリケーションまたは API を使用できます。 これには、Office 365 を使用する学校と企業、および Xbox や Skype などのサービスへのサインインに使用されている個人用アカウントが含まれます。 最も幅広い Microsoft ID のセットを対象として、マルチテナント機能を有効にする場合にこのオプションを使用します。 |
-    | **PersonalMicrosoftアカウント** | 個人用 Microsoft アカウントのみ | Xbox や Skype などのサービスのサインインに使用する個人用アカウント。 さまざまな Microsoft ID を対象とする場合に、このオプションを使用します。 |
-7. 変更をローカルの JSON ファイルに保存してから、マニフェスト エディターで **[アップロード]** を選択し、更新されたマニフェスト JSON ファイルをアップロードします。
-
-#### マルチテナントへの変更が失敗する理由
-
-アプリケーション ID URI (アプリ ID URI) の名前の競合が原因で、アプリの登録をシングルテナントからマルチテナントに切り替える操作が失敗することがあります。 `https://contoso.onmicrosoft.com/myapp` は、アプリ ID URI の一例です。
-
-アプリ ID URI は、プロトコル メッセージでアプリケーションを識別する手段の 1 つです。 シングル テナント アプリケーションの場合、アプリ ID URI はそのテナント内でのみ一意である必要があります。 マルチテナント アプリケーションの場合、Microsoft Entra ID が全テナントから該当するアプリを特定できるように、アプリ ID URI がグローバルで一意になっている必要があります。 グローバルな一意性を確保するには、アプリ ID URI のホスト名が Microsoft Entra テナントの[検証済み発行元ドメイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-publisher-domain)のいずれかと一致している必要があります。
-
-たとえば、テナントの名前が *contoso.onmicrosoft.com* の場合、`https://contoso.onmicrosoft.com/myapp` は有効なアプリ ID URI です。 また、テナントの検証済みドメインが *contoso.com* の場合、有効なアプリ ID URI は `https://contoso.com/myapp` のようになります。 アプリ ID URI が 2 番目のパターン `https://contoso.com/myapp` に従っていない場合は、アプリ登録のマルチテナントへの変換は失敗します。
-
-検証済み発行元ドメインの構成の詳細については、[検証済みドメインの構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-publisher-domain)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-remove-app"} -->
-## 方法: Microsoft ID プラットフォームから登録済みのアプリを削除する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-remove-app
-- Service: identity-platform
-- Article date: 2023-06-21
-- Summary: Microsoft ID プラットフォームに登録されたアプリケーションを削除する方法について説明します。
-
-アプリケーションを Microsoft ID プラットフォームに登録したエンタープライズ開発者や SaaS (サービスとしてのソフトウェア) プロバイダーは、アプリケーションの登録の削除が必要になる場合があります。
-
-ヒント
-
-アプリケーションを完全に削除する前に、代わりに [非アクティブ化することを](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/deactivate-application-portal) 検討してください。 無効化により、調査や再アクティブ化が可能な状態でアプリケーションの構成を保持しつつ、トークンの発行を防ぎます。これにより、削除よりも破壊的でない選択肢となります。
-
-後続のセクションでは、次の操作を行う方法について学習します。
-
-- 自分または自分の組織が作成したアプリケーションを削除する
-- 他の組織が作成したアプリケーションを削除する
-
-### 前提条件
-
-- [Microsoft Entra テナントに登録されているアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)
-
-### 自分または自分の組織が作成したアプリケーションを削除する
-
-自分または自分の組織が登録したアプリケーションは、テナント内のアプリケーション オブジェクトとサービス プリンシパル オブジェクトの両方で表されます。 詳細については、[アプリケーション オブジェクトとサービス プリンシパル オブジェクト](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)に関するページを参照してください。
-
-注意
-
-アプリケーションを削除すると、アプリケーションのホーム ディレクトリ内のサービス プリンシパル オブジェクトも削除されます。 マルチテナント アプリケーションの場合、他のディレクトリ内のサービス プリンシパル オブジェクトは削除されません。
-
-1. [クラウド アプリケーション管理者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使用し、**[ディレクトリとサブスクリプション]** メニューからアプリケーション登録が含まれるテナントに切り替えます。
-3. **Entra ID**&gt;**App 登録**に移動し、構成するアプリケーションを選択します。 アプリを選択すると、アプリケーションの **[概要]** ページが表示されます。
-4. **[概要]** ページで **[削除]** を選択します。
-5. 削除の結果を確認します。 ペインの下部にボックスが表示されている場合は、オンにします。
-6. アプリの削除を確認する画面で **[削除]** を選択します。
-
-### 他の組織が作成したアプリケーションを削除する
-
-テナントのコンテキストで **[アプリの登録]** を表示している場合、**[すべてのアプリ]** タブに表示されるアプリケーションの一部は、別のテナントからのものであり、同意プロセス中にご自分のテナントに登録されました。 さらに具体的には、組織のテナントの中に対応するアプリケーション オブジェクトが存在せず、サービス プリンシパル オブジェクトのみによって表されるアプリケーションです。 アプリケーション オブジェクトとサービス プリンシパル オブジェクトの違いの詳細については、「[Microsoft Entra ID のアプリケーション オブジェクトとサービス プリンシパル オブジェクト](https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals)」を参照してください。
-
-(同意を与えた後に) ディレクトリに対するアプリケーションのアクセス権を削除するには、会社の管理者がアプリケーションのサービス プリンシパルを削除する必要があります。 管理者は、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)アクセス権を持っている必要があります。 サービス プリンシパルを削除する方法については、「[エンタープライズ アプリケーションの削除](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/delete-application-portal)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-restore-app"} -->
-## 方法: Microsoft ID プラットフォームで最近削除されたアプリケーションを復元または削除する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-restore-app
-- Service: identity-platform
-- Article date: 2023-06-21
-- Summary: このハウツーでは、Microsoft ID プラットフォームに登録されていて最近削除されたアプリケーションを復元または完全に削除する方法について説明します。
-
-アプリの登録を削除した後、アプリは 30 日間、停止状態のままになります。 その 30 日の期間中に、アプリの登録をそのすべてのプロパティと共に復元することができます。 その 30 日の期間が経過した後は、アプリの登録を復元できず、永続的な削除プロセスが自動的に開始される可能性があります。 この機能は、ディレクトリに関連付けられているアプリケーションにのみ適用されます。 個人用 Microsoft アカウントからアプリケーションを使用することはできず、復元できません。
-
-削除されたアプリケーションを表示したり、削除されたアプリケーションを復元したり、Microsoft Entra 管理センターの **Entra ID**&gt;**App 登録** を使用してアプリケーションを完全に削除したりできます。
-
-お客様も Microsoft カスタマー サポートも、完全に削除されたアプリケーション、または 30 日より前に削除されたアプリケーションを復元することはできません。
-
-### 前提条件
-
-アプリケーションを完全に削除するには、次のいずれかのロールが必要です。
-
-- アプリケーション管理者
-- クラウド アプリケーション管理者
-- ハイブリッド ID の管理者
-- アプリケーション所有者
-
-アプリケーションを復元するには、次のいずれかのロールが必要です。
-
-- アプリケーション所有者
-
-### 削除されたアプリケーションを表示する
-
-論理的に削除された状態のすべてのアプリケーションを表示することができます。 復元できるのは、削除されてから 30 日未満のアプリケーションのみです。
-
-復元可能なアプリケーションを表示するには、次のようにします。
-
-1. 前提条件に記載されているロールのいずれかを使用して [、Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
-2. **Entra ID**&gt;**App 登録**に移動し、[**削除されたアプリケーション**] タブを選択します。
-
-アプリケーションの一覧を確認します。 復元できるのは、過去 30 日以内に削除されたアプリケーションのみです。 アプリの登録の検索プレビューを使用している場合は、[削除日] 列でフィルター処理して、これらのアプリケーションのみを表示できます。
-
-### 最近削除されたアプリケーションを復元する
-
-アプリの登録が組織から削除されると、そのアプリは停止状態になり、構成が保持されます。 アプリの登録を復元すると、その構成も復元されます。 ただし、アプリケーションのホーム テナントの **エンタープライズ アプリケーション** に格納されている特定の組織のアクセス許可の同意やユーザーとグループの割り当てなど、組織固有の設定があった場合は、アプリの登録と共に復元されます。
-
-アプリケーションを復元するには、次のようにします。
-
-1. [ **削除されたアプリケーション** ] タブに移動します。30 日以内に削除されたアプリケーションのいずれかを検索して選択します。
-2. [ **アプリの登録の復元**] を選択します。
-
-### アプリケーションを完全に削除する
-
-組織からアプリケーションを手動で完全に削除することができます。 完全に削除されたアプリケーションは、担当の管理者も、別の管理者も、Microsoft カスタマー サポートも復元することができません。 ただし、この操作で対応するサービス プリンシパルが完全に削除されるわけではありません。 対応するアクティブなアプリケーションがない場合、サービス プリンシパルは復元できません。そのため、サービス プリンシパルは手動で (この場合は完全に) 削除できます。 何もしない場合、アプリケーションの削除から 30 日後にサービス プリンシパルは完全に削除されます。
-
-アプリケーションを完全に削除するには、次のようにします。
-
-1. [ **削除されたアプリケーション** ] タブに移動します。使用可能なアプリケーションのいずれかを検索して選択します。
-2. [ **完全に削除] を選択します**。
-3. 警告テキストを読み、[ **はい**] を選択します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-restrict-your-app-to-a-set-of-users"} -->
-## Microsoft Entra アプリを一連のユーザーのみに制限する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users
-- Service: identity-platform
-- Article date: 2024-07-19
-- Summary: Microsoft Entra ID に登録されたアプリへのアクセスを選択したユーザーのセットに制限する方法についてご確認ください。
-
-Microsoft Entra テナントに登録されたアプリケーションは、既定ではテナントの正常に認証されたすべてのユーザーが利用できます。 アプリケーションを一連のユーザーに制限するには、ユーザーの割り当てを要求するようにアプリケーションを構成します。 アプリケーションまたはサービスにアクセスしようとするユーザーやサービスをこのアプリケーションに割り当てる必要があります。そうしないと、サインインしたりアクセス トークンを取得したりできなくなります。
-
-同様に、[マルチ テナント型](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-convert-app-to-be-multi-tenant)のアプリケーションでは、アプリケーションがプロビジョニングされている Microsoft Entra テナント内のすべてのユーザーは、それぞれのテナントで正常に認証されると、アプリケーションにアクセスできます。
-
-テナントの管理者と開発者には、多くの場合、アプリを特定のユーザーまたはアプリ (サービス) のセットに制限しなければならない要件があります。 アプリケーションを特定のユーザー、アプリ、またはセキュリティ グループのセットに制限するには、次の 2 つの方法があります。
-
-- 開発者は、Azure ロールベースのアクセス制御 (Azure RBAC) のような一般的な [承認パターンを使用できます](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-implement-rbac-for-apps)。
-- テナント管理者および開発者は、Microsoft Entra ID の組み込み機能を使用できます。
-
-### 前提条件
-
-- Microsoft Entra ユーザー アカウント。 まだお持ちでない場合は、[無料のアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)してください。
-- [Microsoft Entra テナントに登録されているアプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)
-- アプリケーションの所有者であるか、少なくともテナント内の[クラウドアプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)である必要があります。
-
-### サポートされているアプリの構成
-
-テナントのユーザー、アプリ、またはセキュリティ グループの特定のセットにアプリを制限するオプションは、次の種類のアプリケーションで動作します。
-
-- SAML ベースの認証を使用したフェデレーション シングル サインオン用に構成されたアプリケーション。
-- Microsoft Entra 事前認証を使用する アプリケーション プロキシのアプリケーション。
-- ユーザーまたは管理者がそのアプリケーションに同意した後に OAuth 2.0/OpenID Connect 認証を使用する Microsoft Entra アプリケーション プラットフォームに直接構築されたアプリケーション。
-
-### アプリを更新してユーザーの割り当てを要求にする
-
-アプリケーションを更新してユーザーの割当を要求するには、Enterprise アプリのアプリケーションの所有者であるか、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)である必要があります。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. 複数のテナントにアクセスできる場合は、上部のメニューの **[ディレクトリとサブスクリプション]** フィルター  を使用し、**[ディレクトリとサブスクリプション]** メニューからアプリケーション登録が含まれるテナントに切り替えます。
-3. **Entra ID**&gt;**Enterprise アプリ**に移動し、[**すべてのアプリケーション**] を選択します。
-4. 構成して割り当てを要求するアプリケーションを選択します。 ウィンドウの上部にあるフィルターを使用して、特定のアプリケーションを検索します。
-5. アプリケーションの **[概要]** ページの **[管理]** の下で **[プロパティ]** を選択します。
-6. **[割り当てが必要ですか?]** という設定を見つけ、それを **[はい]** に設定します。
-7. 上部バーにある **[保存]** を選択します。
-
-アプリケーションが割り当てを要求する場合、そのアプリケーションに対するユーザーの同意は許可されません。 これは、そのアプリに対するユーザーの同意がそれ以外の場合に許可されている場合でも当てはまります。 割り当てを必要とするアプリに対して、[テナント全体の管理者の同意を付与](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-admin-consent)してください。
-
-注
-
-ユーザーが全体管理者の場合、ユーザー割り当ての要件は適用されません。 グローバル管理者は、Microsoft Entra ID のすべての管理機能へのアクセスを許可し、アクセス権を昇格させてすべての Azure サブスクリプションと管理グループを管理できる、高い特権を持つロールです。
-
-### アプリをユーザーとグループに割り当ててアクセスを制限する
-
-ユーザーの割り当てを有効にするようにアプリを構成したら、次はユーザーとグループにそのアプリを割り当てることができます。
-
-1. **[管理]** で、**[ユーザーとグループ]** を選択し、**[ユーザーまたはグループの追加]** を選択します。
-2. **[ユーザー]** で **[選択されていません]** を選択すると、**[ユーザー]** セレクター ウィンドウが開くので、そこで複数のユーザーやグループを選択できます。
-3. ユーザーやグループの追加が完了したら、**[選択]**を選択します。
-    1. (オプション) アプリケーションでアプリ ロールを定義している場合、 **[ロールの選択]** オプションを使用して、選択したユーザーとグループにアプリのロールを割り当てることができます。
-4. **[割り当て]** を選択して、ユーザーとグループへのアプリの割り当てを完了します。
-5. **[ユーザーとグループ]** ページに戻ると、新しく追加されたユーザーやグループが、更新された一覧に表示されます。
-
-### 他のサービス (クライアント アプリ) を割り当てて、アプリ (リソース) へのアクセスを制限する
-
-このセクションの手順に従って、テナントのアプリ間認証アクセスをセキュリティで保護します。
-
-1. テナントのサービス プリンシパル サインイン ログに移動して、テナント内のリソースにアクセスするための認証サービスを見つけます。
-2. アプリ ID を使用して、アクセスを管理するテナント内のリソースとクライアントの両方のアプリにサービス プリンシパルが存在するかどうかを確認します。
-
-    ```powershell
-    Get-MgServicePrincipal `
-    -Filter "AppId eq '$appId'"
-    ```
-3. サービス プリンシパルが存在しない場合は、アプリ ID を使用してを作成します。
-
-    ```powershell
-    New-MgServicePrincipal `
-    -AppId $appId
-    ```
-4. リソース アプリにクライアント アプリを明示的に割り当てます (この機能は API でのみ使用でき、Microsoft Entra 管理センターでは使用できません)。
-
-    ```powershell
-    $clientAppId = “[guid]”
-                   $clientId = (Get-MgServicePrincipal -Filter "AppId eq '$clientAppId'").Id
-    New-MgServicePrincipalAppRoleAssignment `
-    -ServicePrincipalId $clientId `
-    -PrincipalId $clientId `
-    -ResourceId (Get-MgServicePrincipal -Filter "AppId eq '$appId'").Id `
-    -AppRoleId "00000000-0000-0000-0000-000000000000"
-    ```
-5. 明示的に割り当てられたユーザーまたはサービスにのみアクセスを制限するには、リソース アプリケーションの割り当てが必要です。
-
-    ```powershell
-    Update-MgServicePrincipal -ServicePrincipalId (Get-MgServicePrincipal -Filter "AppId eq '$appId'").Id -AppRoleAssignmentRequired:$true
-    ```
-
-注
-
-アプリケーションに対してトークンを発行しない場合、またはテナント内のユーザーまたはサービスからアプリケーションにアクセスできないようにするには、アプリケーションのサービス プリンシパルを作成し、それに対する[ユーザー サインインを無効にします](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/disable-user-sign-in-portal)。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/howto-update-permissions"} -->
-## Microsoft Entra ID でアプリの要求されたアクセス許可を更新する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-update-permissions
-- Service: identity-platform
-- Article date: 2024-10-01
-- Summary: 開発者が、アプリケーションによる不要なアクセス許可の要求を防ぎ、Microsoft ID プラットフォームでアプリケーションに新しいアクセス許可を追加する方法について説明します。
-
-Microsoft Entra ID でアプリケーションを設定するとき、開発者はアクセス許可を使って他のアプリやサービスのデータへのアクセスを要求できます。 アクセス許可の要求は、アプリのマニフェストに静的アクセス許可を追加するか、実行時にアクセス許可を動的に要求することで、行うことがことできます。 その後、ユーザーまたは管理者は、同意の際にアクセス許可を付与して、アプリが必要とするデータにアクセスできるようにします。
-
-アプリケーションの機能が進化すると、アクセスする必要があるリソースも変わります。 これらの変更には、新機能の有効化、不要なアクセスの排除、高い特権のアクセス許可の低い特権のものへの置き換えが含まれる場合があります。 この記事では、Microsoft Entra 管理センターと Microsoft Graph API の呼び出しを使って、アプリケーションが要求するアクセス許可を更新する方法について説明します。
-
-アプリのアクセス許可の更新は、セキュリティのベスト プラクティスであるだけでなく、アプリのユーザー エクスペリエンスと導入を強化する方法でもあります。 次のセクションでは、アプリのアクセス許可を更新するいくつかの利点について説明します。
-
-- アプリに新しい機能ができた場合は、さらに多くのアクセス許可を要求して、アプリが必要とする追加のリソースにアクセスできるようにします。
-- 顧客は、アプリケーションが機能するために必要な最小限の特権のアクセス許可のみを要求する場合、それを導入する可能性が高くなります。 これは、アプリが顧客のプライバシーとデータ保護を尊重し、必要以上のリソースにアクセスしないことを示しています。
-- さらに、アプリが侵害された場合、特権アクセス許可が少ない、または低いほど、影響を受ける範囲が狭くなります。 つまり、攻撃者がアクセスできる顧客のデータやリソースが少なくなり、可能性のある損害が軽減されます。
-- アプリのアクセス許可を更新することで、アプリのセキュリティ、使いやすさ、コンプライアンスを向上させ、顧客との信頼を築くことができます。
-
-### Prerequisites
-
-アプリの要求されたアクセス許可を更新するには、次のものが必要です。
-
-- Microsoft Entra ユーザー アカウント。 まだお持ちでない場合は、[無料のアカウントを作成](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)してください。
-- 次のいずれかのロール: アプリケーション管理者、クラウド アプリケーション管理者。 管理者ではないアプリケーション所有者は、アプリの要求されたアクセス許可を更新できます。
-
-### アクセス許可の更新のシナリオ
-
-次のセクションでは、アプリケーションが要求するアクセス許可を更新する必要がある 3 つの主なシナリオを示します。
-
-- アクセス許可をアプリケーションに追加する
-- 使われていないアクセス許可をアプリケーションから削除する
-- アクセス許可を差し替える
-
-Note
-
-アプリケーションの要求されたアクセス許可を更新しても、保護されたリソースへのアクセスをアプリが自動的に許可または取り消しを行うことはありません。 顧客または組織内の管理者が、新しく追加されたアクセス許可への同意を許可するか、手動でアクセス許可自体を取り消す必要があります。
-
-### アクセス許可をアプリケーションに追加する
-
-アプリに、以前は必要なかったアクセス許可を必要とする新しい機能がある場合は、アクセス許可を追加できます。
-
-アプリが機能するために必要な最小限のアクセス許可へのアクセスのみを要求するのがベスト プラクティスです。 アプリの新機能をサポートするために新しいアクセス許可を追加する必要がある場合は、その機能のための最小特権のアクセス許可のみを要求するようにします。 たとえば、メール通知機能をアプリケーションに追加するには、ユーザーのメールにアクセスする必要があります。 そのためには、`Mail.ReadWrite` アクセス許可でのアクセスを要求する必要があります。
-
-#### 静的な同意へアクセス許可を追加する
-
-静的同意は、実行時ではなく、アプリケーションの登録時にユーザーまたは管理者にアクセス許可を要求する方法です。 静的同意を行うには、Microsoft Entra 管理センターの [ **アプリの登録** ] ウィンドウで、必要なすべてのアクセス許可をアプリで宣言する必要があります。 Microsoft Entra 管理センターを使って更新できるのは、静的同意に関するアクセス許可のみです。 同意のさまざまな種類について詳しくは、[同意の種類](https://learn.microsoft.com/ja-jp/entra/identity-platform/consent-types-developer)に関する記事をご覧ください。 動的同意のアクセス許可を更新する方法については、この記事の Microsoft Graph のタブをご覧ください。
-
-::: zone pivot="portal"
-
-このセクションでは、静的同意にアクセス許可を追加する方法について説明します。
-
-Microsoft Entra 管理センターでは、2 つの方法で静的同意にアクセス許可を追加できます。
-
-#### オプション 1: **[API のアクセス** 許可] ウィンドウでアクセス許可を追加する
-
-1. 少なくとも[クラウド アプリケーション管理者](https://entra.microsoft.com)またはアプリケーション所有者として、[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**アプリケーションの登録**&gt;**すべてのアプリケーション**に移動します。
-3. アクセス許可を追加するアプリ登録を見つけて選択します。 アクセス許可は 2 つの方法で追加できます。
-4. **[API のアクセス許可**] ウィンドウでアクセス許可を追加します。
-    1. **[API のアクセス許可**] ウィンドウを見つけて、[**アクセス許可の追加]** を選択します。
-    2. アクセスする API と、使用可能なオプションの一覧から要求するアクセス許可を選択し、[ **アクセス許可の追加]** を選択します。
-
-        [Image: [API のアクセス許可] ウィンドウのスクリーンショット。]
-
-#### オプション 2: アプリケーション マニフェストにアクセス許可を追加する
-
-1. 左側のナビゲーション ウィンドウの [ **管理** ] メニュー グループで、[マニフェスト] を選択 **します**。 選択するとエディターが開き、アプリ登録オブジェクトの属性を直接編集できます。
-2. アプリケーションのマニフェスト ファイルで `requiredResourceAccess` プロパティを慎重に編集します。
-3. `resourceAppId` プロパティと `resourceAccess` プロパティを追加し、必要なアクセス許可を割り当てます。
-4. 変更を保存します。
-
-::: zone-end
-
-::: zone pivot="ms-graph"
-
-アクセス許可を追加する以下の手順を完了するには、次のリソースと特権が必要です。
-
-- アプリ内や Graph エクスプローラーなど、任意のツールで HTTP 要求を実行します。
-- 少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)であるユーザーまたはターゲット アプリ登録の所有者として、API を実行します。
-- これらの変更を行うために使うアプリには、`Application.ReadWrite.All` アクセス許可が付与されている必要があります。
-
-1. アプリで必要なアクセス許可、そのアクセス許可 ID、およびそれがアプリの役割 (アプリケーションのアクセス許可) か委任されたアクセス許可かを明らかにします。 たとえば、Microsoft Graph のアクセス許可を要求する場合は、[Microsoft Graph のアクセス許可](https://learn.microsoft.com/ja-jp/graph/permissions-reference#permission-scenarios)に関する記事で、アクセス許可とその ID の一覧を参照してください。
-2. 必要な Microsoft Graph のアクセス許可をアプリに追加します。
-
-    次の例では、 [Update アプリケーション](https://learn.microsoft.com/ja-jp/graph/api/application-update) API を呼び出して、オブジェクト ID `aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb`で識別されるアプリ登録に必要な Microsoft Graph アクセス許可を追加します。 この例では、委任されたアクセス許可 `Analytics.Read` とアプリケーションのアクセス許可 `Application.Read.All` を使います。 Microsoft Graph は、グローバルに一意の `00000003-0000-0000-c000-000000000000` の値 `AppId` によって、ServicePrincipal オブジェクトとして識別されます。
-
-    ```http
-    PATCH https://graph.microsoft.com/v1.0/applications/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
-    Content-Type: application/json
-     {
-         "requiredResourceAccess": [
-             {
-                 "resourceAppId": "00000003-0000-0000-c000-000000000000",
-                 "resourceAccess": [
-                     {
-                         "id": "e03cf23f-8056-446a-8994-7d93dfc8b50e",
-                         "type": "Scope"
-                     },
-                     {
-                         "id": "9a5d68dd-52b0-4cc2-bd40-abcf44ac3a30",
-                         "type": "Role"
-                     }
-                 ]
-             }
-         ]
-     }
-    ```
-
-#### 動的同意にアクセス許可を追加する
-
-動的同意は、実行時にユーザーまたは管理者にアクセス許可を要求する方法であり、[ **アプリの登録** ] ウィンドウで静的に宣言する方法です。 動的同意を使うと、アプリは特定の機能に必要なアクセス許可のみを要求し、必要なときにユーザーまたは管理者から同意を得ることができます。 動的同意は、委任されたアクセス許可と共に使用でき、`/.default` スコープと組み合わせて、すべてのアクセス許可に対する管理者の同意を要求できます。
-
-動的同意にアクセス許可を追加するには:
-
-- **Microsoft Graph を使う**: アプリの登録に必要な Microsoft Graph のアクセス許可を追加します。 この例では、委任されたアクセス許可 `Analytics.Read` とアプリケーションのアクセス許可 `Application.Read.All` を使います。 `scopes` の値を、アプリ用に構成したい任意の Microsoft Graph の委任アクセス許可の値に置き換えます。
-
-    要求は次の例のようになります。
-
-    `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00001111-aaaa-2222-bbbb-3333cccc4444&response_type=code&scope=Analytics.Read+Application.Read`
-- **MSAL.js**使用: "スコープ" の値を、アプリ用に構成する Microsoft Graph の委任されたアクセス許可の値に置き換えます。
-
-    ```msal
-      const Request = {
-          scopes: ["openid", "profile"],
-          loginHint: "example@domain.net"
-      };
-    
-      myMSALObj.ssoSilent(Request)
-          .then((response) => {
-              // your logic
-          }).catch(error => {
-              console.error("Silent Error: " + error);
-              if (error instanceof msal.InteractionRequiredAuthError) {
-                  myMSALObj.loginRedirect(loginRequest);
-              }
-      });
-    ```
-
-::: zone-end
-
-### エンタープライズ アプリケーションの追加されるアクセス許可に対する同意を許可する
-
-アクセス許可がアプリケーションに追加された後、ユーザーまたは管理者は新しいアクセス許可に対する同意を許可する必要があります。 管理者ではないユーザーがアプリにサインインすると、同意を求めるメッセージが表示されます。 一方、管理者ユーザーは、アプリに初めてサインインするとき、または Microsoft Entra 管理センターで、組織内のすべてのユーザーに代わって、新しいアクセス許可に対する同意を許可できます。
-
-追加されたアクセス許可で管理者の同意が必要な場合、必要なアクションはアプリの種類によって異なります。
-
-- **ホーム テナント内のシングル テナント アプリとマルチテナント アプリ**: ユーザーは、少なくとも[特権ロール管理者ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインし、[テナント全体の同意を許可する](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/grant-admin-consent)必要があります。
-- **顧客のテナントのマルチテナント アプリ**: ユーザーが次にサインインを試みたときに、新しい同意プロンプトが表示されます。 アクセス許可で必要なのがユーザーの同意のみの場合、ユーザーは同意を許可できます。 アクセス許可で管理者の同意が必要な場合、ユーザーは管理者に連絡して同意の許可を求める必要があります。
-
-#### 使われていないアクセス許可の要求を停止する
-
-アクセス許可を削除すると、機密データの漏えいやセキュリティの侵害が発生するリスクが減り、ユーザーまたは管理者の同意プロセスが簡単になります。 アプリでアクセス許可が不要になった場合は、アプリの登録の必要なリソース アクセスとコードからアクセス許可を削除することで、アプリがアクセス許可を要求しないようにする必要があります。 たとえば、メール通知を送信しなくなったアプリケーションでは、`Mail.ReadWrite` アクセス許可を削除できます。
-
-Important
-
-アプリの登録からアクセス許可を削除しても、アプリに既に付与されているアクセス許可は自動的に取り消されません。 手動でアクセス許可を取り消す必要があります。 詳しくは、この記事の「エンタープライズ アプリケーションの削除されたアクセス許可の同意を取り消す」セクションをご覧ください。
-
-### 静的同意に対するアクセス許可の要求を停止する
-
-::: zone pivot="portal"
-
-静的な同意を必要とするアクセス許可の要求を停止するには、[ **アプリの登録** ] ウィンドウからアクセス許可を削除する必要があります。 テナントの管理者は、[ **エンタープライズ アプリケーション** ] ウィンドウでアクセス許可を取り消す必要もあります。 エンタープライズ アプリケーションに付与されたアクセス許可を取り消す方法について詳しくは、[エンタープライズ アプリケーションのアクセス許可の取り消し](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-application-permissions#review-and-revoke-permissions-in-the-microsoft-entra-admin-center)に関する記事をご覧ください。
-
-このセクションでは、静的同意のアクセス許可の要求を停止する方法について説明します。
-
-Microsoft Entra 管理センターでは、2 つの方法で静的同意からアクセス許可を取り消すことができます。
-
-#### オプション 1: **[API のアクセス許可** ] ウィンドウから
-
-1. 少なくとも[クラウド アプリケーション管理者](https://entra.microsoft.com)またはアプリケーション所有者として、[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)にサインインします。
-2. **Entra ID**&gt;**アプリケーションの登録**&gt;**すべてのアプリケーション**に移動します。
-3. アクセス許可を削除する対象のアプリ登録を見つけて、選択します。
-4. **[API のアクセス許可**] ウィンドウからアクセス許可を削除します。
-    1. **[API のアクセス許可**] ウィンドウを見つけて、削除するアクセス許可を見つけます。
-    2. 削除する API を選んでから、**[管理者の同意を取り消す]**、**[アクセス許可の削除]** の順に選びます。 これにより、付与されたアクセス許可がお客様のテナントから削除されるようになります。
-
-        [Image: [API のアクセス許可] ウィンドウを使ってアクセス許可を削除する方法を示すスクリーンショット。]
-
-#### オプション 2: アプリケーション マニフェストから
-
-1. 左側のナビゲーション ウィンドウの [ **管理** ] メニュー グループで、[マニフェスト] を選択 **します**。 エディターが開き、アプリ登録オブジェクトの属性を直接編集できます。
-2. アプリケーションのマニフェスト ファイルで `requiredResourceAccess` プロパティを慎重に編集します。
-3. 不要なアクセス許可を `resourceAppId` プロパティと `resourceAccess` プロパティから削除します。
-4. 変更を保存します。
-
-::: zone-end
-
-::: zone pivot="ms-graph"
-
-アクセス許可を削除する以下の手順を完了するには、次のリソースと特権が必要です。
-
-- アプリ内や Graph エクスプローラーなど、任意のツールで HTTP 要求を実行します。
-- 少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)またはターゲット アプリ登録の所有者として、API を呼び出します。
-- これらの変更を行うために使うアプリには、`Application.ReadWrite.All` アクセス許可が付与されている必要があります。
-
-1. アプリのアクセス許可を特定します。
-2. たとえば、アプリが Microsoft Graph のアクセス許可を要求しないようにするには、アプリの Microsoft Graph のアクセス許可、そのアクセス許可 ID、およびそれがアプリの役割 (アプリケーションのアクセス許可) か委任されたアクセス許可かを明らかにします。
-3. 不要な Microsoft Graph のアクセス許可をアプリから削除します。 次の例では、 [Update アプリケーション](https://learn.microsoft.com/ja-jp/graph/api/application-update) API を呼び出して、サンプル クライアント ID `00001111-aaaa-2222-bbbb-3333cccc4444`で識別されるアプリ登録から不要な Microsoft Graph アクセス許可を削除します。 この例では、アプリケーションには `Analytics.Read`、`User.Read`、`Application.Read.All` があります。 委任されたアクセス許可 `Analytics.Read` とアプリケーションのアクセス許可 `Application.Read.All` を削除する必要があります。 Microsoft Graph は、グローバルに一意の `00000003-0000-0000-c000-000000000000` である `AppId` と、`DisplayName` および `AppDisplayName` である Microsoft Graph を持つ ServicePrincipal オブジェクトとして識別されます。
-
-    ```http
-    PATCH https://graph.microsoft.com/v1.0/applications/00001111-aaaa-2222-bbbb-3333cccc4444
-    Content-Type: application/json
-    {
-        "requiredResourceAccess": [
-            {
-                "resourceAppId": "00000003-0000-0000-c000-000000000000",
-                "resourceAccess": [
-                    {
-                        "id": "311a71cc-e848-46a1-bdf8-97ff7156d8e6 ",
-                        "type": "Scope"
-                    }
-                ]
-            }
-        ]
-    }
-    ```
-
-#### 動的同意でのアクセス許可の要求を停止する
-
-動的同意要求から委任されたアクセス許可を削除する必要がある場合は、削除するアクセス許可を除外してスコープ パラメーターを指定します。 アクセス許可を削除すると、アプリは対応する API を呼び出さなくなります。
-
-このメソッドは、委任されたアクセス許可に対してのみ機能します。 アプリケーションのアクセス許可は、静的な同意を通じて管理者によって要求および付与され、OAuth 2.0 認可要求中にスコープ パラメーターに含まれません。
-
-動的同意でのアクセス許可の要求を停止するには:
-
-- **Microsoft Graph の使用**: "scopes" パラメーターから不要な Microsoft Graph の委任されたアクセス許可を削除します。 この例のアプリケーションは、3 つの委任されたアクセス許可 `Analytics.Read`、`User.Read`、`Application.Read` を要求しています。 委任されたアクセス許可 `Analytics.Read` と `Application.Read` は、このアプリでは不要になりました。 `User.Read` だけが必要です。
-
-要求は次の例のようになる必要があります。
-
-`https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00001111-aaaa-2222-bbbb-3333cccc4444&response_type=code&scope=User.Read`
-
-- **using MSAL.js**: 'scopes' の不要な Microsoft Graph の委任されたアクセス許可を削除します。
-
-    ```msal
-        const Request = {
-            scopes: ["openid", "profile"],
-            loginHint: "example@domain.net"
-        };
-    
-        myMSALObj.ssoSilent(Request)
-            .then((response) => {
-                // your logic
-            }).catch(error => {
-                console.error("Silent Error: " + error);
-                if (error instanceof msal.InteractionRequiredAuthError) {
-                    myMSALObj.loginRedirect(loginRequest);
-                }
-        });
-    ```
-
-::: zone-end
-
-### エンタープライズ アプリケーションの削除されたアクセス許可の同意を取り消す
-
-アプリの登録からアクセス許可を削除した後、テナントの管理者は、組織のデータを保護するために同意を取り消す必要もあります。 削除されたアクセス許可で管理者の同意が必要な場合、必要なアクションはアプリの種類によって異なります。
-
-- **シングル テナント アプリとホーム テナントのマルチテナント アプリ**: シングル テナント アプリの場合は、テナントの管理者に連絡し、アプリに既に付与されているアクセス許可を取り消してもらいます。 マルチテナント アプリの場合は、アプリケーションのインスタンスが存在するすべてのテナントの管理者に連絡して、[エンタープライズ アプリケーションに付与されているアクセス許可を取り消してもらいます](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/manage-application-permissions)。 削除されたアクセス許可への同意を取り消すと、削除されたアクセス許可を通じてアプリケーションがアクセスを維持することがなくなります。
-- **顧客のテナント内のマルチテナント アプリ**: お知らせ、ブログ、その他の通信チャネルを通じたアクセス許可を取り消すよう、顧客に伝えます。
-
-シングル テナントアプリとマルチテナント アプリの両方で、ユーザーの同意が有効になっているテナントの管理者以外のユーザーは、MyApps ポータルを使って、以前に付与したアクセス許可への同意を取り消すことができます。 エンド ユーザーが MyApps ポータルでアクセス許可を取り消す方法について詳しくは、[エンド ユーザーの同意の取り消し](https://support.microsoft.com/account-billing/edit-or-revoke-application-permissions-in-the-my-apps-portal-169be2b4-ee26-4338-aea8-d19bb2f329ee)に関する記事をご覧ください。
-
-#### アクセス許可を差し替える
-
-低い特権のアクセス許可で十分な場合は、高い特権を持つアクセス許可を置き換える必要があります。
-
-また、アクセス許可を置き換えると、機密データが公開されたり、セキュリティが侵害されたりするリスクが減り、ユーザー エクスペリエンスと信頼が向上します。 アプリで `Directory.ReadWrite.All` などの高い特権のアクセス許可を使っている場合は、`User.ReadWrite.All` などの低い特権のアクセス許可でアプリの機能に十分かどうかを検討する必要があります。
-
-Note
-
-静的同意に対するアプリの要求されたアクセス許可を変更する場合は、顧客が同意し直す必要があります。 同意し直すことで、以前に許可したすべてのアクセス許可が取り消され、新しいものへの同意が許可されます。 動的同意に対するアプリの要求されたアクセス許可を変更しても、以前に許可したアクセス許可は取り消されません。 顧客は、アクセス許可を手動で取り消す必要があります。
-
-アクセス許可を置き換えるには、不要なアクセス許可を削除し、代わりのものを追加する必要があります。 この手順は、この記事の「使われていないアクセス許可の要求を停止する」およびアクセス許可の追加に関するセクションで説明されている手順に似ています。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/id-token-claims-reference"} -->
-## ID トークンの要求のリファレンス - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/id-token-claims-reference
-- Service: identity-platform
-- Article date: 2023-05-30
-- Summary: Microsoft ID プラットフォームから発行される ID トークンに含まれる要求の詳細について説明します。
-
-ID トークンは [JSON Web トークン (JWT)](https://wikipedia.org/wiki/JSON_Web_Token) です。 v1.0 と v2.0 の ID トークンは、含まれる情報に違いがあります。 バージョンは、要求元のエンドポイントに基づきます。 既存のアプリケーションでは Azure AD v1.0 エンドポイントを使用する場合が多いですが、新しいアプリケーションでは v2.0 エンドポイントを使用する必要があります。
-
-- v1.0: `https://login.microsoftonline.com/common/oauth2/authorize`
-- v2.0: `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`
-
-次のセクションに示す JWT 要求はすべて、特に明記されていない限り、v1.0 と v2.0 のトークンの両方に表示されます。 ID トークンは、ヘッダー、ペイロード、署名で構成されます。 ヘッダーと署名は、トークンの信頼性を確認するために使用されます。ペイロードには、クライアントによって要求されたユーザーの情報が含まれます。
-
-### ヘッダーのクレーム
-
-次の表は、ID トークンに存在するヘッダーの要求をまとめたものです。
-
-| 要求 | フォーマット | 説明 |
-| --- | --- | --- |
-| `typ` | 文字列 - 常に "JWT" | トークンが JWT トークンであることを示します。 |
-| `alg` | 糸 | トークンの署名に使用されたアルゴリズムを示します。 例: "RS256" |
-| `kid` | 糸 | トークンの署名を検証するために使用できる公開キーの拇印を指定します。 v1.0 と v2.0 のどちらの ID トークンでも生成されます。 |
-| `x5t` | 糸 | `kid` と同様に機能します (使用方法も値も同じ)。 `x5t` は、互換性を目的として v1.0 ID トークンでのみ生成されるレガシ クレームです。 |
-
-### ペイロードのクレーム
-
-次の表は、(明記されている場合を除き) 既定でほとんどの ID トークンに含まれる要求をまとめたものです。 ただし、アプリは、[省略可能なクレーム](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims)を使用して、ID トークンで追加のクレームを要求することができます。 省略可能なクレームは、`groups` 要求から、ユーザーの名前に関する情報にまで及ぶ場合があります。
-
-| 要求 | フォーマット | 説明 |
-| --- | --- | --- |
-| `aud` | 文字列、アプリケーション ID GUID | トークンの受信者を示します。 `id_tokens`では、対象の受信者は Azure portal でアプリに割り当てられたアプリのアプリケーション ID です。 この値は検証する必要があります。 アプリのアプリケーション ID と一致しない場合は、トークンを拒否する必要があります。 |
-| `iss` | 文字列、発行者 URI | トークンを作成して返す発行者、つまり "承認サーバー" を特定します。 また、ユーザーが認証されたテナントも識別します。 トークンが v2.0 エンドポイントによって発行された場合、URI の末尾は `/v2.0` になります。 ユーザーが Microsoft アカウントを持つコンシューマー ユーザーであることを示す GUID は `9188040d-6c67-4c5b-b112-36a304b66dad` です。 要求の GUID 部分を使用して、アプリにサインインできるテナントのセットを制限します (該当する場合)。 |
-| `iat` | int、Unix タイムスタンプ | トークンの認証がいつ行われたのかを示します。 |
-| `idp` | 文字列 (通常は STS URI) | トークンのサブジェクトを認証した ID プロバイダーを記録します。 この値は、発行者とテナントが異なるユーザー アカウント (たとえばゲスト) の場合を除いて、発行者要求の値と同じです。 クレームが存在しない場合は、代わりに `iss` の値を使用できることを示しています。 個人用アカウントが組織のコンテキストで使用されている場合 (たとえば、個人用アカウントがテナントに招待された場合)、`idp` 要求は "live.com" または Microsoft アカウント テナント `9188040d-6c67-4c5b-b112-36a304b66dad` を含む STS URI である可能性があります。 この要求は、ゲスト ユーザーが関係するフェデレーション ドメイン シナリオで生成され、常にマネージド ドメイン のシナリオで送信する必要があります。 |
-| `nbf` | int、Unix タイムスタンプ | JWT が有効になる日時を示します。これ以前にその JWT を受け入れて処理することはできません。 |
-| `exp` | int、Unix タイムスタンプ | それ以降 JWT の処理を受け入れることができなくなる時刻を示します。 特定の状況下では、この時点より前にリソースによってトークンが拒否される可能性があります。 たとえば、認証の変更が必要な場合や、トークンの失効が検出された場合などです。 |
-| `c_hash` | 糸 | コード ハッシュは、ID トークンが OAuth 2.0 認証コードと共に発行される場合にのみ、ID トークンに含まれます。 これを使用して、認証コードの信頼性を検証できます。 この検証を実行する方法については、[OpenID Connect の仕様](https://openid.net/specs/openid-connect-core-1_0.html#HybridIDToken)を参照してください。 この要求は、/token エンドポイントからの ID トークンでは返されません。 |
-| `at_hash` | 糸 | アクセス トークン ハッシュは、ID トークンが `/authorize` エンドポイントから OAuth 2.0 アクセス トークンと共に発行される場合にのみ、ID トークンに含まれます。 これを使用して、アクセス トークンの信頼性を検証できます。 この検証を実行する方法については、[OpenID Connect の仕様](https://openid.net/specs/openid-connect-core-1_0.html#HybridIDToken)を参照してください。 この要求は、`/token` エンドポイントからの ID トークンでは返されません。 |
-| `aio` | あいまいな文字列 | トークン再利用のためにデータの記録に使用される内部要求。 無視してください。 |
-| `preferred_username` | 糸 | ユーザーを表すプライマリ ユーザー名です。 電子メール アドレス、電話番号、または指定された書式のない一般的なユーザー名を指定できます。 その値は、変更可能であり、時間の経過と共に変化することがあります。 これは変更可能であるため、この値は承認の決定には使用できません。 これは、ユーザー名のヒントとして使用することや、人間が判読できる UI でユーザー名として使用することができます。 この要求を受け取るには `profile` スコープが必要です。 v2.0 トークンにのみ存在します。 |
-| `email` | 糸 | メールアドレスを持つゲスト アカウントに対して既定で使用されます。 アプリでは、`email`である  を使用して、管理対象ユーザー (リソースと同じテナントのユーザー) の電子メール要求を要求できます。 この値は正しいとは限りません。また、時間の経過と共に変化する場合があります。 認可に使用したり、ユーザーのデータを保存したりすることはできません。 アプリでアドレス指定可能なメール アドレスが必要な場合は、この要求を提案として使用するか、UX に事前に入力して、このデータをユーザーに直接要求します。 v2.0 エンドポイントでは、アプリで `email` OpenID Connect スコープを要求することもできます (要求を取得するためにオプション要求とスコープの両方を要求する必要はありません)。 |
-| `name` | 糸 | `name`要求は、トークンのサブジェクトを識別する、人が認識できる値を示します。 この値は一意であるとは限らず、変更可能であり、表示目的でのみ使用する必要があります。 この要求を受け取るには `profile` スコープが必要です。 |
-| `nonce` | 糸 | nonce は、IDP に対する元の承認要求に含まれるパラメーターと一致します。 一致しない場合は、アプリケーションによってトークンが拒否されます。 |
-| `oid` | 文字列、GUID | オブジェクト (ここではユーザー アカウント) に対する変更不可の識別子です。 この ID によって、複数のアプリケーションでユーザーが一意に識別されます。同じユーザーにサインインする 2 つの異なるアプリケーションは `oid` 要求で同じ値を受け取ります。 Microsoft Graph は、この ID をユーザー アカウントの `id` プロパティとして返します。 `oid` では複数のアプリがユーザーを関連付けることができるため、この要求を受け取るには `profile` スコープが必要です。 1 人のユーザーが複数のテナントに存在する場合、そのユーザーのオブジェクト ID はテナントごとに異なります。つまり、そのユーザーが同じ資格情報で各アカウントにログインしても、それぞれ異なるアカウントと見なされます。 `oid` 要求は GUID であり、再利用することはできません。 |
-| `roles` | 文字列の配列 | ログインしているユーザーに割り当てられた一連のロール。 |
-| `rh` | あいまいな文字列 | トークンの再検証に使用される内部要求。 無視してください。 |
-| `sub` | 糸 | トークン内の情報のサブジェクト。 たとえば、アプリのユーザーです。 この値は変更不可で、再割り当ても再利用もできません。 サブジェクトはペアワイズ識別子で、アプリケーション ID に一意です。 1 人のユーザーが 2 つの異なるクライアント ID を使用して 2 つの異なるアプリにサインインすると、そのアプリは、サブジェクト要求に対して 2 つの異なる値を受け取ることになります。 2 つの値が必要かどうかは、アーキテクチャやプライバシーの要件によって異なります。 |
-| `tid` | 文字列、GUID | ユーザーがサインインしているテナントを表します。 職場または学校アカウントの場合、GUID はユーザーがサインインしている組織の不変のテナント ID です。 個人用 Microsoft アカウント テナント (Xbox、Teams for Life、Outlook のようなサービス) へのサインインの場合、値は `9188040d-6c67-4c5b-b112-36a304b66dad` です。 |
-| `sid` | 文字列、GUID | セッションの一意識別子を表し、新しいセッションが確立されたときに生成されます。 |
-| `unique_name` | 糸 | v1.0 トークンにのみ存在します。 トークンのサブジェクトを識別する、人が判読できる値を提供します。 この値は、テナント内で一意であることが保証されているわけではなく、表示目的でのみ使用する必要があります。 |
-| `uti` | 糸 | トークン識別子要求。JWT 仕様の `jti` と同等です。 大文字と小文字を区別する一意のトークンごとの識別子。 |
-| `ver` | 文字列、1.0 または 2.0 | ID トークンのバージョンを示します。 |
-| `hasgroups` | ボーリアン | 存在する場合、常に true であり、ユーザーが 1 つ以上のグループに属していることを示します。 クライアントが Microsoft Graph API を使用して、ユーザーのグループを決定する必要があることを示します (`https://graph.microsoft.com/v1.0/users/{userID}/getMemberObjects`)。 |
-| `groups:src1` | JSON オブジェクト | 長さは制限されていない (`hasgroups` を参照) が、まだトークンには大きすぎるトークン要求の場合は、そのユーザーの完全なグループ リストへのリンクが含まれます。 SAML では `groups` 要求の代わりに新しい要求として、JWT では分散要求として使用されます。 **JWT 値の例**: `"groups":"src1"``"_claim_sources`: `"src1" : { "endpoint" : "https://graph.microsoft.com/v1.0/users/{userID}/getMemberObjects" }` 詳細については、「グループ超過要求」を参照してください。 |
-
-### 要求を使用してユーザーを確実に識別する
-
-ユーザーを識別する場合は、時間が経過しても一定で一意の情報を使用することが重要です。 レガシ アプリケーションでは、メールアドレス、電話番号、UPN などのフィールドが使われることがあります。 これらのフィールドはすべて時間の経過と共に変わることがあり、時間の経過と共に再利用されることもあります。 たとえば、従業員の名前が変わったり、または従業員に以前の存在しなくなった従業員のメール アドレスに一致するアドレスが与えられたりする場合などです。 ユーザーを識別するために、人間が判読できるデータをアプリケーションで使用することはできません。 `sub`や`oid`要求など、Microsoft が提供する拡張要求を使用できます。
-
-ユーザーごとに情報を正しく格納するには、`sub` または `oid` を単独で使用し (GUID は一意であるため)、必要に応じて `tid` をルーティングまたはシャーディングに使用します。 サービス間でデータを共有する必要がある場合は、すべてのアプリで、テナントで活動するユーザーに対して同じ `oid` と `tid` 要求が取得されるため、`oid` と `tid` が最適です。 `sub` 要求は、一意のペアワイズ値です。 値は、トークンの受信者、テナント、ユーザーの組み合わせに基づきます。 ユーザーに対して ID トークンを要求する 2 つのアプリは、`sub` 要求は異なっていても、そのユーザーに対して同じ `oid` 要求を受け取ることになります。
-
-注意
-
-テナント間でユーザーを関連付けようとして、`idp` 要求を使用して、ユーザーに関する情報を格納しないでください。 これは機能しません。ユーザーの `oid` および `sub` 要求は、設計によってテナント間で変わり、アプリケーションで、テナントを越えてユーザーを追跡できないようにしているためです。
-
-ユーザーが 1 つのテナントに所属し、別のテナントで認証するゲスト シナリオでは、ユーザーがサービスに対して新しいユーザーであるかのように、ユーザーを処理する必要があります。 あるテナントのドキュメントと特権は、別のテナントには適用できません。 この制限は、テナント間での偶発的なデータ漏えいを防ぎ、データのライフサイクルを実施するために重要です。 テナントからゲストを退去させると、そのテナントで作成したデータへのゲストのアクセスも削除されます。
-
-### グループ超過要求
-
-トークンのサイズが HTTP ヘッダー サイズの上限を超えないよう、`groups` 要求に含まれるオブジェクト ID の数は制限されています。 超過制限 (SAML トークンの場合は 150、JWT トークンの場合は 200) を超えるグループのメンバーにユーザーがなっている場合、グループ要求はトークンに出力されません。 代わりに、Microsoft Graph API に照会してユーザーのグループ メンバーシップを取得するようアプリケーションに指示する超過要求がトークンに追加されます。
-
-```json
-{
-  ...
-  "_claim_names": {
-   "groups": "src1"
-    },
-    {
-  "_claim_sources": {
-    "src1": {
-        "endpoint":"[Url to get this user's group membership from]"
-        }
-       }
-     }
-  ...
-}
-```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/id-tokens"} -->
-## Microsoft ID プラットフォームの ID トークン - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/id-tokens
-- Service: identity-platform
-- Article date: 2025-05-14
-- Summary: Microsoft ID プラットフォームで使用される ID トークンについて説明します。
-
-ID トークンは、認証の証明として機能し、ユーザーが正常に認証されたことを確認するセキュリティ トークンです。 ID トークンの情報により、クライアントは、電話会議での名前タグと同様に、ユーザーが自分の主張するユーザーであることを確認できます。 ID トークンは承認サーバーによって発行され、ユーザーについての情報を伝えるクレームを含んでいます。 これらはアクセス トークンと共に、またはその代わりに送信することができ、常に JWT (JSON Web トークン) 形式です。
-
-ID トークンは、認可の証明として機能する [アクセス トークン](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens)とは異なります。 機密クライアントは ID トークンを検証する必要があります。 API を呼び出すために ID トークンを使用しないでください。
-
-サードパーティのアプリケーションは ID トークンを理解するように設計されます。 承認のために ID トークンを使用しないでください。 承認には、アクセス トークンを使用します。 ID トークンによって提供されるクレームは、アプリケーション内の UX でデータベースのキーとして使用でき、クライアント アプリケーションへのアクセスが提供されます。 ID トークンで使用されるクレームの詳細については、「[ID トークン クレーム リファレンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/id-token-claims-reference)」を参照してください。 クレームベースの認可の詳細については、「[クレームを検証してアプリケーションと API をセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-validation)」を参照してください。
-
-### トークンの形式
-
-Microsoft ID プラットフォームで使用できる ID トークンには、v1.0 と v2.0 の 2 つのバージョンがあります。 トークンに含まれるクレームは、これらのバージョンによって決まります。 v1.0 と v2.0 の ID トークンは、含まれる情報に違いがあります。 バージョンは、要求元のエンドポイントに基づきます。 新しいアプリケーションでは、v2.0 を使用してください。
-
-- v1.0: `https://login.microsoftonline.com/common/oauth2/authorize`
-- v2.0: `https://login.microsoftonline.com/common/oauth2/v2.0/authorize`
-
-#### v1.0 ID トークンのサンプル
-
-```
-eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjdfWnVmMXR2a3dMeFlhSFMzcTZsVWpVWUlHdyIsImtpZCI6IjdfWnVmMXR2a3dMeFlhSFMzcTZsVWpVWUlHdyJ9.eyJhdWQiOiJiMTRhNzUwNS05NmU5LTQ5MjctOTFlOC0wNjAxZDBmYzljYWEiLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC9mYTE1ZDY5Mi1lOWM3LTQ0NjAtYTc0My0yOWYyOTU2ZmQ0MjkvIiwiaWF0IjoxNTM2Mjc1MTI0LCJuYmYiOjE1MzYyNzUxMjQsImV4cCI6MTUzNjI3OTAyNCwiYWlvIjoiQVhRQWkvOElBQUFBcXhzdUIrUjREMnJGUXFPRVRPNFlkWGJMRDlrWjh4ZlhhZGVBTTBRMk5rTlQ1aXpmZzN1d2JXU1hodVNTajZVVDVoeTJENldxQXBCNWpLQTZaZ1o5ay9TVTI3dVY5Y2V0WGZMT3RwTnR0Z2s1RGNCdGsrTExzdHovSmcrZ1lSbXY5YlVVNFhscGhUYzZDODZKbWoxRkN3PT0iLCJhbXIiOlsicnNhIl0sImVtYWlsIjoiYWJlbGlAbWljcm9zb2Z0LmNvbSIsImZhbWlseV9uYW1lIjoiTGluY29sbiIsImdpdmVuX25hbWUiOiJBYmUiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC83MmY5ODhiZi04NmYxLTQxYWYtOTFhYi0yZDdjZDAxMWRiNDcvIiwiaXBhZGRyIjoiMTMxLjEwNy4yMjIuMjIiLCJuYW1lIjoiYWJlbGkiLCJub25jZSI6IjEyMzUyMyIsIm9pZCI6IjA1ODMzYjZiLWFhMWQtNDJkNC05ZWMwLTFiMmJiOTE5NDQzOCIsInJoIjoiSSIsInN1YiI6IjVfSjlyU3NzOC1qdnRfSWN1NnVlUk5MOHhYYjhMRjRGc2dfS29vQzJSSlEiLCJ0aWQiOiJmYTE1ZDY5Mi1lOWM3LTQ0NjAtYTc0My0yOWYyOTU2ZmQ0MjkiLCJ1bmlxdWVfbmFtZSI6IkFiZUxpQG1pY3Jvc29mdC5jb20iLCJ1dGkiOiJMeGVfNDZHcVRrT3BHU2ZUbG40RUFBIiwidmVyIjoiMS4wIn0=.UJQrCA6qn2bXq57qzGX_-D3HcPHqBMOKDPx4su1yKRLNErVD8xkxJLNLVRdASHqEcpyDctbdHccu6DPpkq5f0ibcaQFhejQNcABidJCTz0Bb2AbdUCTqAzdt9pdgQvMBnVH1xk3SCM6d4BbT4BkLLj10ZLasX7vRknaSjE_C5DI7Fg4WrZPwOhII1dB0HEZ_qpNaYXEiy-o94UJ94zCr07GgrqMsfYQqFR7kn-mn68AjvLcgwSfZvyR_yIK75S_K37vC3QryQ7cNoafDe9upql_6pB2ybMVlgWPs_DmbJ8g0om-sPlwyn74Cc1tW3ze-Xptw_2uVdPgWyqfuWAfq6Q
-```
-
-この v1.0 のサンプル トークンは [jwt.ms](https://jwt.ms/#id_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IjdfWnVmMXR2a3dMeFlhSFMzcTZsVWpVWUlHdyIsImtpZCI6IjdfWnVmMXR2a3dMeFlhSFMzcTZsVWpVWUlHdyJ9.eyJhdWQiOiJiMTRhNzUwNS05NmU5LTQ5MjctOTFlOC0wNjAxZDBmYzljYWEiLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC9mYTE1ZDY5Mi1lOWM3LTQ0NjAtYTc0My0yOWYyOTU2ZmQ0MjkvIiwiaWF0IjoxNTM2Mjc1MTI0LCJuYmYiOjE1MzYyNzUxMjQsImV4cCI6MTUzNjI3OTAyNCwiYWlvIjoiQVhRQWkvOElBQUFBcXhzdUIrUjREMnJGUXFPRVRPNFlkWGJMRDlrWjh4ZlhhZGVBTTBRMk5rTlQ1aXpmZzN1d2JXU1hodVNTajZVVDVoeTJENldxQXBCNWpLQTZaZ1o5ay9TVTI3dVY5Y2V0WGZMT3RwTnR0Z2s1RGNCdGsrTExzdHovSmcrZ1lSbXY5YlVVNFhscGhUYzZDODZKbWoxRkN3PT0iLCJhbXIiOlsicnNhIl0sImVtYWlsIjoiYWJlbGlAbWljcm9zb2Z0LmNvbSIsImZhbWlseV9uYW1lIjoiTGluY29sbiIsImdpdmVuX25hbWUiOiJBYmUiLCJpZHAiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC83MmY5ODhiZi04NmYxLTQxYWYtOTFhYi0yZDdjZDAxMWRiNDcvIiwiaXBhZGRyIjoiMTMxLjEwNy4yMjIuMjIiLCJuYW1lIjoiYWJlbGkiLCJub25jZSI6IjEyMzUyMyIsIm9pZCI6IjA1ODMzYjZiLWFhMWQtNDJkNC05ZWMwLTFiMmJiOTE5NDQzOCIsInJoIjoiSSIsInN1YiI6IjVfSjlyU3NzOC1qdnRfSWN1NnVlUk5MOHhYYjhMRjRGc2dfS29vQzJSSlEiLCJ0aWQiOiJmYTE1ZDY5Mi1lOWM3LTQ0NjAtYTc0My0yOWYyOTU2ZmQ0MjkiLCJ1bmlxdWVfbmFtZSI6IkFiZUxpQG1pY3Jvc29mdC5jb20iLCJ1dGkiOiJMeGVfNDZHcVRrT3BHU2ZUbG40RUFBIiwidmVyIjoiMS4wIn0=.UJQrCA6qn2bXq57qzGX_-D3HcPHqBMOKDPx4su1yKRLNErVD8xkxJLNLVRdASHqEcpyDctbdHccu6DPpkq5f0ibcaQFhejQNcABidJCTz0Bb2AbdUCTqAzdt9pdgQvMBnVH1xk3SCM6d4BbT4BkLLj10ZLasX7vRknaSjE_C5DI7Fg4WrZPwOhII1dB0HEZ_qpNaYXEiy-o94UJ94zCr07GgrqMsfYQqFR7kn-mn68AjvLcgwSfZvyR_yIK75S_K37vC3QryQ7cNoafDe9upql_6pB2ybMVlgWPs_DmbJ8g0om-sPlwyn74Cc1tW3ze-Xptw_2uVdPgWyqfuWAfq6Q) で表示できます。
-
-#### v2.0 ID トークンのサンプル
-
-```
-eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjFMVE16YWtpaGlSbGFfOHoyQkVKVlhlV01xbyJ9.eyJ2ZXIiOiIyLjAiLCJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vOTEyMjA0MGQtNmM2Ny00YzViLWIxMTItMzZhMzA0YjY2ZGFkL3YyLjAiLCJzdWIiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFJa3pxRlZyU2FTYUZIeTc4MmJidGFRIiwiYXVkIjoiNmNiMDQwMTgtYTNmNS00NmE3LWI5OTUtOTQwYzc4ZjVhZWYzIiwiZXhwIjoxNTM2MzYxNDExLCJpYXQiOjE1MzYyNzQ3MTEsIm5iZiI6MTUzNjI3NDcxMSwibmFtZSI6IkFiZSBMaW5jb2xuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWJlTGlAbWljcm9zb2Z0LmNvbSIsIm9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC02NmYzLTMzMzJlY2E3ZWE4MSIsInRpZCI6IjkxMjIwNDBkLTZjNjctNGM1Yi1iMTEyLTM2YTMwNGI2NmRhZCIsIm5vbmNlIjoiMTIzNTIzIiwiYWlvIjoiRGYyVVZYTDFpeCFsTUNXTVNPSkJjRmF0emNHZnZGR2hqS3Y4cTVnMHg3MzJkUjVNQjVCaXN2R1FPN1lXQnlqZDhpUURMcSFlR2JJRGFreXA1bW5PcmNkcUhlWVNubHRlcFFtUnA2QUlaOGpZIn0.1AFWW-Ck5nROwSlltm7GzZvDwUkqvhSQpm55TQsmVo9Y59cLhRXpvB8n-55HCr9Z6G_31_UbeUkoz612I2j_Sm9FFShSDDjoaLQr54CreGIJvjtmS3EkK9a7SJBbcpL1MpUtlfygow39tFjY7EVNW9plWUvRrTgVk7lYLprvfzw-CIqw3gHC-T7IK_m_xkr08INERBtaecwhTeN4chPC4W3jdmw_lIxzC48YoQ0dB1L9-ImX98Egypfrlbm0IBL5spFzL6JDZIRRJOu8vecJvj1mq-IUhGt0MacxX8jdxYLP-KUu2d9MbNKpCKJuZ7p8gwTL5B7NlUdh_dmSviPWrw
-```
-
-この v2.0 のサンプル トークンは [jwt.ms](https://jwt.ms/#id_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjFMVE16YWtpaGlSbGFfOHoyQkVKVlhlV01xbyJ9.eyJ2ZXIiOiIyLjAiLCJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vOTEyMjA0MGQtNmM2Ny00YzViLWIxMTItMzZhMzA0YjY2ZGFkL3YyLjAiLCJzdWIiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFJa3pxRlZyU2FTYUZIeTc4MmJidGFRIiwiYXVkIjoiNmNiMDQwMTgtYTNmNS00NmE3LWI5OTUtOTQwYzc4ZjVhZWYzIiwiZXhwIjoxNTM2MzYxNDExLCJpYXQiOjE1MzYyNzQ3MTEsIm5iZiI6MTUzNjI3NDcxMSwibmFtZSI6IkFiZSBMaW5jb2xuIiwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWJlTGlAbWljcm9zb2Z0LmNvbSIsIm9pZCI6IjAwMDAwMDAwLTAwMDAtMDAwMC02NmYzLTMzMzJlY2E3ZWE4MSIsInRpZCI6IjkxMjIwNDBkLTZjNjctNGM1Yi1iMTEyLTM2YTMwNGI2NmRhZCIsIm5vbmNlIjoiMTIzNTIzIiwiYWlvIjoiRGYyVVZYTDFpeCFsTUNXTVNPSkJjRmF0emNHZnZGR2hqS3Y4cTVnMHg3MzJkUjVNQjVCaXN2R1FPN1lXQnlqZDhpUURMcSFlR2JJRGFreXA1bW5PcmNkcUhlWVNubHRlcFFtUnA2QUlaOGpZIn0.1AFWW-Ck5nROwSlltm7GzZvDwUkqvhSQpm55TQsmVo9Y59cLhRXpvB8n-55HCr9Z6G_31_UbeUkoz612I2j_Sm9FFShSDDjoaLQr54CreGIJvjtmS3EkK9a7SJBbcpL1MpUtlfygow39tFjY7EVNW9plWUvRrTgVk7lYLprvfzw-CIqw3gHC-T7IK_m_xkr08INERBtaecwhTeN4chPC4W3jdmw_lIxzC48YoQ0dB1L9-ImX98Egypfrlbm0IBL5spFzL6JDZIRRJOu8vecJvj1mq-IUhGt0MacxX8jdxYLP-KUu2d9MbNKpCKJuZ7p8gwTL5B7NlUdh_dmSviPWrw) で表示できます。
-
-### トークンの有効期間
-
-既定では、ID トークンの有効期間は 1 時間です。1 時間後、クライアントは新しい ID トークンを取得する必要があります。
-
-ID トークンの有効期間を調整すると、クライアント アプリケーションがアプリケーション セッションを期限切れにする頻度と、ユーザーに再認証を自動的にまたは対話形式で要求する頻度を制御できます。 詳細については、[構成可能なトークンの有効期間](https://learn.microsoft.com/ja-jp/entra/identity-platform/configurable-token-lifetimes)に関する記事を参照してください。
-
-### トークンを検証する
-
-ID トークンを検証するために、クライアントは、トークンが改ざんされていないかどうかを確認することができます。 また、発行者を検証して、正しい発行者がトークンを送り返したことを確認することもできます。 ID トークンは常に JWT トークンであるため、トークンを検証する多くのライブラリが存在しています。自ら検証するのではなく、これらのライブラリのいずれかを使用することをお勧めします。 ID トークンの検証は必ず Confidential クライアントで行う必要があります。 詳しくは、「[要求を検証してアプリケーションと API をセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-validation)」をご覧ください。
-
-パブリック アプリケーション (ユーザーのブラウザーやホーム ネットワークなど、制御できないデバイスまたはネットワークで完全に実行されるコード) は、ID トークンの検証から利点が得られません。 このケースでは、悪意のあるユーザーによって、トークンの検証に使用するキーがインターセプトされて編集されるおそれがあります。
-
-以下の JWT クレームは、トークン上の署名を検証した後、ID トークンで検証する必要があります。 トークン検証ライブラリで、次のクレームを検証することもできます。
-
-- タイムスタンプ: `iat`、`nbf`、`exp` の各タイムスタンプがすべて、現在の時刻の前か後であることが必要です (該当する場合)。
-- 対象: `aud` 要求がアプリケーションのアプリ ID と一致する必要があります。
-- nonce: ペイロードの `nonce` 要求が、最初の要求で `/authorize` エンドポイントに渡された nonce パラメーターと一致する必要があります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/identifier-uri-restrictions"} -->
-## Microsoft Entra アプリケーションの識別子 URI に関する制限事項 - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/identifier-uri-restrictions
-- Service: identity-platform
-- Article date: 2025-01-29
-- Summary: アプリ管理ポリシーが識別子 URI の追加をブロックする理由を理解し、識別子 URI に適用されるポリシーと制限の詳細を確認する
-
-Microsoft Entra アプリケーションの `identifierUri` ( `Application ID URI` - プロパティとも呼ばれます) は、通常、リソース (API) アプリケーションで構成されるプロパティです。 このプロパティを安全に構成することは、リソースのセキュリティにとって重要です。
-
-### セキュリティで保護されたパターン
-
-次の API および HTTP スキームベースのアプリケーション ID URI 形式がサポートされます。 表の後の一覧の説明に従って、プレースホルダーの値を置き換えてください。
-
-| サポートされるアプリケーション IDURI 形式 | アプリ ID URI の例 |
-| --- | --- |
-| *api://&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee* |
-| *api://&lt;tenantId&gt;/&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/00001111-aaaa-2222-bbbb-3333cccc4444* |
-| *api://&lt;tenantId&gt;/&lt;string&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/api* |
-| *api://&lt;string&gt;/&lt;appId&gt;* | *api://productapi/00001111-aaaa-2222-bbbb-3333cccc4444* |
-| *https://&lt;tenantInitialDomain&gt;.onmicrosoft.com/&lt;string&gt;* | *`https://contoso.onmicrosoft.com/productsapi`* |
-| *https://&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://contoso.com/productsapi`* |
-| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;* | *`https://product.contoso.com`* |
-| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://product.contoso.com/productsapi`* |
-| *api://&lt;string&gt;.&lt;verifiedCustomDomainOrInitialDomain&gt;/&lt;string&gt;* | *`api://contoso.com/productsapi`* |
-
-- * &lt;appId&gt;* - アプリケーション オブジェクトのアプリケーション ID (appId) プロパティ。
-- * &lt;string&gt;* - ホストまたは API パスのセグメントの文字列値。
-- * &lt;tenantId&gt;* - Azure 内のテナントを表すために Azure によって生成された GUID。
-- * &lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*。*&lt;tenantInitialDomain&gt;* は、テナント作成時にテナント作成者が指定した初期ドメイン名です。
-- * &lt;verifiedCustomDomain&gt;* - Microsoft Entra テナント用に構成された[検証済みのカスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)。
-
-注
-
-*api://* スキームを使用している場合は、"api://" の直後に文字列値を追加します。 たとえば、*api://&lt;string&gt;* です。 その文字列値には、GUID または任意の文字列を指定できます。 GUID 値を追加する場合は、アプリ ID またはテナント ID と一致する必要があります。 文字列値を使用する場合は、テナントの検証済みのカスタム ドメインまたは初期ドメインを使用する必要があります。 *api://&lt;appId&gt;* を使用することをお勧めします。
-
-Von Bedeutung
-
-アプリケーション ID URI の値は、スラッシュ "/" 文字で終わってはいけません。
-
-Von Bedeutung
-
-アプリケーション ID URI の値は、テナント内で一意である必要があります。
-
-### ポリシーを使用してセキュリティで保護されたパターンを適用する
-
-Microsoft は、Microsoft Entra アプリケーションで識別子 URI ("アプリ ID URI" とも呼ばれます) の安全でない構成から保護するセキュリティ設定を導入しました。 このセキュリティ設定により、v1 アプリケーションに新しく追加された URI が、上記の セキュリティで保護されたパターン に準拠します。
-
-#### ポリシーの動作
-
-この設定を有効にすると、セキュリティで保護されたパターンが厳密に適用されます。 有効にすると、組織内の誰かが セキュリティで保護されたパターンに準拠していない識別子 URI を追加しようとすると、次のようなエラーが表示されます。
-
-`Failed to add identifier URI {uri}. All newly added URIs must contain a tenant verified domain, tenant ID, or app ID, as per the default tenant policy of your organization. See https://aka.ms/identifier-uri-addition-error for more information on this error.`
-
-アプリケーションの `api.requestedAccessTokenVersion` プロパティを `2` に設定することで、v2.0 Entra ID トークンを使用するように構成されているアプリケーションは、既定で除外されます。 サービス プリンシパルの `preferredSingleSignOnMode` プロパティを `SAML` に設定することで、SSO に SAML プロトコルを使用するように構成されているアプリケーションも、既定で除外されます。
-
-アプリで既に構成されている既存の識別子 URI は影響を受けず、すべてのアプリは引き続き通常どおりに機能します。 これは、Microsoft Entra アプリ構成の新しい更新にのみ影響します。
-
-有効になっていない場合でも、一部の安全でないパターンを引き続き使用できます。 たとえば、 `api://{string}` 形式の URI は引き続き追加できます。 ただし、設定が無効になっている場合でも、一部のシナリオ (たとえば、 `https://` スキームを使用する場合) には、テナントの検証済みドメインまたは初期ドメインが必要になることがあります。
-
-#### ポリシーの有効化と管理
-
-Microsoft は、セキュリティを強化するために、組織内でこのポリシーを既に有効にしている可能性があります。 [このスクリプト](https://aka.ms/check-identifier-uri-protection-state)を実行して確認できます。
-
-Microsoft が組織内のポリシーを有効にした場合でも、テナント管理者はそのポリシーを完全に制御できます。 特定の Microsoft Entra アプリケーション、自分自身、組織内の別のユーザー、または組織が使用する任意のサービスまたはプロセスに [除外を付与](https://aka.ms/identifier-uri-protection-grant-exemptions) できます。 または、管理者は [ポリシーを無効](https://aka.ms/disable-identifier-uri-protection) にすることができます (**推奨されません**)。
-
-変更によって中断される可能性のあるプロセスが組織で検出された場合、Microsoft は組織内のポリシーを有効にしません。 代わりに、組織内の管理者が自分で [有効にすることができます](https://aka.ms/enable-identifier-uri-protection) (**推奨**)。
-
-#### 開発者向けのガイダンス
-
-開発者で、所有する Microsoft Entra API に識別子 URI (アプリ ID URI とも呼ばれます) を追加しようとしているが、 このエラーが発生した場合は、このセクションをお読みください。
-
-アプリに識別子 URI を追加するには、3 つの方法があります。 次の順序で行うことをお勧めします。
-
-1. セキュリティで保護された URI パターンのいずれかを使用する
-2. このエラーが発生した場合は、API で現在 v1.0 トークンが使用されていることを意味します。 v2.0 トークンを受け入れるようにサービスを更新することで、自分でブロックを解除できます。 V2.0 トークンは v1.0 に似ていますが、いくつかの [違いがあります](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-token-claims-reference)。 サービスが v2.0 トークンを処理できるようになったら、Microsoft Entra から v2.0 トークンが送信されるようにアプリ構成を更新できます。 これを行う簡単な方法は、 [Microsoft Entra 管理センターのアプリ登録エクスペリエンス](https://aka.ms/ra/prod)のマニフェスト エディターを使用することです。
-
-    [Image: 更新トークンのバージョン エクスペリエンスのスクリーンショット。]
-
-    ただし、 **この変更を行う場合は注意が**必要です。 これは、アプリが v2.0 トークン形式に更新されると、非準拠識別子 URI が構成されている場合、除外が許可されていない限り v1.0 トークンに切り替えることができないためです (オプション 3 を参照)。
-3. v2.0 トークン形式に更新する前に、準拠していない識別子 URI をアプリに追加する必要がある場合は、 [アプリに除外を付与](https://aka.ms/identifier-uri-protection-grant-exemptions)するように管理者に要求できます。
-
-### 追加のセキュリティ設定
-
-Microsoft では、 `identifierUris` プロパティに対してより制限の厳しいセキュリティ ポリシーも提供しています。 このより制限の厳しいポリシーは、 `nonDefaultUriAddition`と呼ばれます。
-
-この保護を有効にすると、既知のセキュリティで保護されたシナリオを除き、その組織内のどのアプリケーションにも新しいカスタム識別子 URI を追加できません。 具体的には、次のいずれかの条件が満たされている場合でも、識別子 URI を追加できます。
-
-- アプリに追加される識別子 URI は、"既定" URI の 1 つであり、 `api://{appId}` または `api://{tenantId}/{appId}`
-- アプリは、 `v2.0` Entra トークンを受け入れます。 これは、アプリの `api.requestedAccessTokenVersion` プロパティが `2` に設定されている場合に当てはまります。
-- このアプリでは、シングル サインオン (SSO) に SAML プロトコルを使用します。 これは、アプリのサービス プリンシパルの `preferredSingleSignOnMode` プロパティが `SAML` に設定されている場合に当てはまります。
-- URI が追加されているアプリ、または追加を実行しているユーザーまたはサービスに対して、管理者によって [除外](https://aka.ms/exempt-identifier-uri-additional-restriction) が付与されています。
-
-この保護が有効になると、組織内の誰かが v1 アプリケーションにカスタム識別子 URI を追加しようとすると、次のようなエラーが表示されます。
-
-`The newly added URI {uri} must comply with the format 'api://{appId}' or 'api://{tenantId}/{appId}' as per the default app management policy of your organization. If the requestedAccessTokenVersion is set to 2, this restriction may not apply. See https://aka.ms/identifier-uri-addition-error for more information on this error.`
-
-このより制限の厳しいポリシーは、 `audience` 要求の一般的なトークン検証エラーから組織を保護するのに役立ちます。 可能であれば有効にすることをお勧めしますが、Microsoft はユーザーに代わって有効にしません。
-
-組織内でこのより制限の厳しいポリシーを有効にするには、 [このスクリプト](https://aka.ms/enable-identifier-uri-additional-restriction)を実行します。
-
-他のポリシーと同様に、管理者はこのポリシーに [除外を付与](https://aka.ms/exempt-identifier-uri-additional-restriction) したり、有効にした後 [で無効](https://aka.ms/disable-identifier-uri-additional-restriction) にしたりすることもできます。
-
-### FAQ
-
-#### 識別子 URI とは
-
-識別子 URI ("アプリ ID URI" とも呼ばれます) を使用すると、リソース (API) 開発者はアプリケーションの文字列値をその識別子として指定できます。 API のトークンを取得したクライアントは、OAuth 要求中にこの文字列値を使用できます。 たとえば、API が `https://api.contoso.com` の識別子 URI を構成している場合、API のクライアントは、Microsoft Entra への OAuth 要求でその値を指定できます。 この識別子 URI は、v1.0 アクセス トークンの対象ユーザー要求として使用されます。
-
-識別子 URI は、アプリ登録の [API の公開] ページを使用して構成 [されます](https://aka.ms/ra/prod)。 アプリの登録では、識別子 URI はアプリケーション ID URI と呼ばれます。これは識別子 URI と同義です。
-
-[Image: 識別子 URI 構成エクスペリエンスのスクリーンショット。]
-
-#### これらのポリシーのしくみ
-
-適用は、組織の [アプリ管理ポリシー](https://learn.microsoft.com/ja-jp/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true)を構成することによって有効になります。 テナント管理者は、そのオンとオフを切り替えることができます。 Microsoft では、2025 年 6 月と 7 月の間に、一部の組織で既定で有効にしています。
-
-[組織で保護が有効になっているかどうかを確認する方法について説明します](https://aka.ms/check-identifier-uri-protection-state)
-
-Microsoft では既定でこの設定を有効にしていますが、テナント管理者は管理を維持します。 オン、オフ、または例外を許可することができます。
-
-#### SAML アプリケーションを構成するときにこのエラーが発生する理由
-
-SAML アプリケーションは、既定では識別子 URI の制限から除外されます。 ただし、除外を適用するには、明示的に SAML アプリケーションとして指定する必要があります。
-
-[エンタープライズ アプリケーション] の [シングル サインオン] ページを使用して SAML セットアップが構成されている場合、アプリは SAML アプリとして自動的に示されます。 そうでない場合は、サービス プリンシパルの `preferredSingleSignOn` mode プロパティを `SAML` に設定することで、アプリを SAML アプリとして指定できます。
-
-これを行うには、次の要求を行います。 サービス プリンシパルのオブジェクト ID は、 [Enterprise アプリケーション エクスペリエンス](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/%7E/AppAppsPreview)から取得できます。
-
-```http
-PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{objectIdOfServicePrincipal}
-```
-
-```json
-{
-    "preferredSingleSignOnMode": "SAML"
-}
-```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/identity-platform-integration-checklist"} -->
-## Microsoft ID プラットフォームに関するベスト プラクティス - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/identity-platform-integration-checklist
-- Service: identity-platform
-- Article date: 2023-11-22
-- Summary: Microsoft ID プラットフォームと統合する場合のベスト プラクティス、推奨事項、よくある見落としについて説明します。
-
-この記事では、Microsoft ID プラットフォームと統合する場合のベスト プラクティス、推奨事項、よくある見落としについて説明します。 このチェックリストに従うと、高品質で安全な統合を実現できます。 この一覧を定期的に確認して、アプリと ID プラットフォームとの統合の品質とセキュリティを維持してください。 チェックリストは、アプリケーション全体を確認することを目的としていません。 チェックリストの内容は、プラットフォームの改善に伴って変更される可能性があります。
-
-まだ使い始めたばかりの場合は、[Microsoft ID プラットフォームのドキュメント](https://learn.microsoft.com/ja-jp/entra/identity-platform/)を確認して、Microsoft ID プラットフォームでの認証の基本、アプリケーション シナリオなどについて学習してください。
-
-次のチェックリストは、アプリケーションが [Microsoft ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity-platform/)と効果的に統合されていることを確認するために使用します。
-
-ヒント
-
-"*統合アシスタント*" は、これらのベスト プラクティスと推奨事項の多くを適用するのに役立ちます。 アシスタントを使い始めるには、いずれかのアプリの登録を選び、**[統合アシスタント]** メニュー項目を選択します。
-
-### 基本
-
-[Image: チェックボックス][Microsoft プラットフォーム ポリシー](https://learn.microsoft.com/ja-jp/legal/microsoft-identity-platform/terms-of-use)を読んで理解します。 ユーザーとプラットフォームを保護するために設計時に要点をまとめた条項にアプリケーションが従っていることを確認します。
-
-### 所有権
-
-[Image: チェックボックス] アプリの登録と管理に使用したアカウントに関連付けられている情報が最新であることを確認します。
-
-### ブランディング
-
-[Image: チェックボックス] 「[アプリケーションのブランド化ガイドライン](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-branding-in-apps)」に従います。
-
-[Image: チェックボックス] アプリケーションにわかりやすい名前とロゴを用意します。 この情報は、[アプリケーションの同意プロンプト](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)に表示されます。 ユーザーが情報に基づいて決定を下せるように、名前とロゴが会社や製品を表現するものにします。 商標に違反していないことを確認します。
-
-### プライバシー
-
-[Image: チェックボックス] アプリのサービス使用条件とプライバシーに関する声明のリンクを用意します。
-
-### セキュリティ
-
-[Image: チェックボックス] リダイレクト URI を管理します。
-
-- すべてのリダイレクト URI の所有権を維持し、それらの DNS レコードを最新の状態に保ちます。
-- URI にワイルドカード (\*) を使用しないでください。
-- Web アプリの場合は、すべての URI がセキュリティで保護され、暗号化されていることを確認します (たとえば、https スキームの使用など)。
-- パブリック クライアントの場合、該当する場合 (主に iOS および Android) はプラットフォーム固有のリダイレクト URI を使用します。 それ以外の場合は、アプリにコール バックするときの競合を防ぐために、ランダム性が高いリダイレクト URI を使用します。
-- アプリが独立した Web エージェントから使用されている場合は、`https://login.microsoftonline.com/common/oauth2/nativeclient` を使用できます。
-- 未使用または不要なリダイレクト URI を定期的に確認して整理します。
-
-[Image: チェックボックス] アプリがディレクトリに登録されている場合は、アプリ登録所有者の一覧を最小化して手動で監視します。
-
-[Image: チェックボックス] 明示的に必要な場合を除き、[OAuth2 の暗黙的な許可フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-implicit-grant-flow)のサポートを有効にしないでください。
-
-[Image: チェックボックス] ユーザー名/パスワードにうまく対処します。 ユーザーのパスワードを直接処理する[リソース所有者パスワード資格情報フロー (ROPC)](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc) は使わないでください。 このフローには高度な信頼とユーザーの公開が必要であり、他のより安全なフローを使用できない場合にのみ使用します。 このフローは、一部のシナリオ (DevOps など) ではまだ必要ですが、それを使用するとアプリケーションに制約が課せされることに注意してください。 最新の手法については、「[認証フローとアプリケーションのシナリオ](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-flows-app-scenarios)」を参照してください。
-
-[Image: チェックボックス] Web アプリ、Web API、およびデーモン アプリに対応した機密アプリの資格情報を保護および管理します。 パスワードの資格情報 (クライアント シークレット) ではなく、[証明書の資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/certificate-credentials)を使用します。 パスワードの資格情報を使用する必要がある場合は、手動で設定しないでください。 資格情報は、コードまたは構成に格納しないでください。また、資格情報の人間による処理を許可しないでください。 可能であれば、[Azure リソースのマネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) または [Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/basic-concepts) を使用して資格情報を格納し、定期的にローテーションします。
-
-[Image: チェックボックス] アプリケーションで最低限の特権のアクセス許可が要求されていることを確認します。 アプリケーションに絶対に必要なアクセス許可のみを必要なときにのみ必須とします。 [各種アクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#types-of-permissions)を理解します。 必要に応じて、アプリケーションのアクセス許可のみを使用します。可能であれば、委任されたアクセス許可を使用してください。 Microsoft Graph のアクセス許可の一覧については、こちらの[アクセス許可リファレンス](https://learn.microsoft.com/ja-jp/graph/permissions-reference)を参照してください。
-
-[Image: チェックボックス] Microsoft ID プラットフォームを使用して API をセキュリティで保護している場合は、公開する必要があるアクセス許可について慎重に検討します。 ソリューションに適した細分性と、管理者の同意が必要なアクセス許可を考慮します。 どのような承認でも、決定する前に受信トークンで予想されるアクセス許可を確認します。
-
-### 実装
-
-[Image: チェックボックス] 最新の認証ソリューション (OAuth 2.0、[OpenID Connect](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc)) を使用して安全にユーザーのサインインを行います。
-
-[Image: チェックボックス] OAuth 2.0 や Open ID などのプロトコルに対する直接的なプログラミングは行いません。 代わりに、[Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を活用してください。 MSAL ライブラリでは、使いやすいライブラリ内に安全にセキュリティ プロトコルがラップされており、[条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)のシナリオに対する組み込みのサポート、デバイス全体の[シングル サインオン (SSO)](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on)、および組み込みのトークン キャッシュ サポートを利用できます。 詳細については、Microsoft でサポートされている[クライアント ライブラリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-v2-libraries)の一覧を参照してください。 認証プロトコル用に手作業でコーディングする必要がある場合、[Microsoft SDL](https://www.microsoft.com/sdl/default.aspx) か同様の開発手法に従ってください。 各プロトコルの標準仕様におけるセキュリティの考慮事項に十分注意してください。
-
-[Image: チェックボックス] アクセス トークンの値を調べたり、クライアントとして解析を試みたり**しないでください**。 値や形式が変化したり、警告なしで暗号化されたりする可能性があります。クライアントでユーザーに関する情報が必要な場合は、常に ID トークンを使ってください。 アクセス トークンの解析は、Web API でのみ行う必要があります (これは、形式の定義と暗号化キーの設定は、Web API で行われているためです)。 アクセス トークンは、特定のリソースへのアクセスを許可する機密の資格情報であるため、クライアントがそれを API に直接送信することはセキュリティ リスクです。 開発者は、アクセス トークンを検証するためにクライアントを信頼できると想定しないようにする必要があります。
-
-[Image: チェックボックス] Azure Active Directory Authentication Library (ADAL) から [Microsoft Authentication Library](https://learn.microsoft.com/ja-jp/entra/msal/) へ既存のアプリを移行します。 MSAL は Microsoft の最新の ID プラットフォーム ソリューションであり、.NET、JavaScript、Android、iOS、macOS、Python、Java で利用できます。 [ADAL.NET](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/msal-net-migration)、[ADAL.js](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-compare-msal-js-and-adal-js)、および [ADAL.NET と iOS ブローカー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-net-migration-ios-broker)アプリの移行に関する詳細を確認してください。
-
-[Image: チェックボックス] モバイル アプリの場合、アプリケーションの登録エクスペリエンスを使用して、各プラットフォームを構成します。 アプリケーションでのシングル サインインに Microsoft Authenticator または Microsoft ポータル サイトを利用するには、アプリに "ブローカー リダイレクト URI" が構成されている必要があります。 これにより、認証後に Microsoft からアプリケーションに制御を返すことができます。 各プラットフォームを構成するときに、アプリの登録エクスペリエンスにプロセスが表示されます。 クイックスタートを使用して、実際の例をダウンロードします。 iOS 上では、可能な限りブローカーと System Webview を使用します。
-
-[Image: チェックボックス] Web アプリまたは Web API では、アカウントごとに 1 つのトークン キャッシュを保持します。 Web アプリの場合、トークン キャッシュは、アカウント ID によってキー指定されている必要があります。 Web API の場合、アカウントは、API の呼び出しに使用されるトークンのハッシュによって、キー指定されている必要があります。 MSAL.NET では、.NET と .NET Framework の両方でカスタム トークン キャッシュのシリアル化が提供されます。 セキュリティとパフォーマンス上の理由から、ユーザーごとに 1 つのキャッシュをシリアル化することをお勧めします。 詳細については、[トークン キャッシュのシリアル化](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/how-to/token-cache-serialization)に関するページを参照してください。
-
-[Image: チェックボックス] アプリに必要なデータを [Microsoft Graph](https://developer.microsoft.com/graph) を介して入手できる場合は、個々の API ではなく Microsoft Graph エンドポイントを使用してこのデータに対するアクセス許可を要求します。
-
-### エンド ユーザー エクスペリエンス
-
-[Image: チェックボックス][同意エクスペリエンスを理解し](https://learn.microsoft.com/ja-jp/entra/identity-platform/application-consent-experience)、アプリを信頼するかどうかを判断できる十分な情報がエンド ユーザーと管理者に与えられるように、アプリの同意プロンプトを構成します。
-
-[Image: チェックボックス] 対話フローの前にサイレント認証 (サイレント トークン取得) を試行することで、アプリの使用中にユーザーがログイン資格情報を入力する必要がある回数を最小限に抑えます。
-
-[Image: チェックボックス] サインインするたびに "prompt=consent" を使わないでください。 追加のアクセス許可について同意を求める必要があると判断した場合 (たとえば、アプリに必要なアクセス許可を変更した場合など) に限り、"prompt=consent" を使います。
-
-[Image: チェックボックス] 該当する場合は、ユーザー データを使用してアプリケーションを強化します。 これを行うには、[Microsoft Graph API](https://developer.microsoft.com/graph) を使用するのが簡単です。 初めて利用するときに役立つ [Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer) ツール。
-
-[Image: チェックボックス] 管理者がテナントに簡単に同意を許可できるように、アプリに必要なすべてのアクセス許可を登録します。 実行時に[増分同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#consent)を使用して、最初の起動時に要求されたときにユーザーが懸念する、または混乱する可能性があるアクセス許可をアプリケーションが要求する理由をわかりやすくします。
-
-[Image: チェックボックス][クリーン シングル サインアウト エクスペリエンス](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-6-SignOut)を実装します。 これはプライバシーとセキュリティの要件であり、優れたユーザー エクスペリエンスのために役立ちます。
-
-### テスト
-
-[Image: チェックボックス] ユーザーがアプリケーションを使うことができるかどうかに影響する[条件付きアクセス ポリシー](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/1-WebApp-OIDC/1-6-SignOut)をテストします。
-
-[Image: チェックボックス] サポートする予定がある可能性のあるすべてのアカウント (職場または学校のアカウント、個人用の Microsoft アカウント、子供のアカウント、ソブリン アカウントなど) を使用してアプリケーションをテストします。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/identity-videos"} -->
-## Microsoft ID プラットフォームのビデオ - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/identity-videos
-- Service: identity-platform
-- Article date: 2023-01-06
-- Summary: 先進認証および Microsoft ID プラットフォームに関するビデオの一覧
-
-先進認証の基礎、Microsoft ID プラットフォームと Microsoft 認証ライブラリ (MSAL) について説明します。
-
-### 開発者向け Microsoft ID プラットフォーム
-
-Microsoft ID プラットフォームの主要なコンポーネントと機能について説明します。
-
-[Microsoft ID プラットフォームとは](https://www.youtube.com/watch?v=uDU1QTSw7Ps) (14:54)
-
-[先進認証の基本 - Microsoft ID プラットフォーム](https://www.youtube.com/watch?v=tkQJSHFsduY) (12:28)
-
-[概要:モバイル アプリケーションでのシングル サインオンの実装 - Microsoft ID プラットフォーム](https://www.youtube.com/watch?v=JpeMeTjQJ04) (20:30)
-
-[先進認証: ここまでの軌跡 – Microsoft ID プラットフォーム](https://www.youtube.com/watch?v=7_vxnHiUA1M) (15:47)
-
-### 開発者向けトレーニング シリーズ
-
-"開発者向け ID" のビデオ シリーズでは、Matthijs Hoekstra と Kyle Marsh が Microsoft ID プラットフォームに関する概要をガイド付きで提供します。 プラットフォームの主要なコンポーネントと機能、およびその認証ライブラリを使用してアプリへの最新のセキュリティ保護された認証の追加を始める方法について学習してください。
-
-このシリーズの内容は実施された多くのトレーニング セッションを通して厳選され、磨き上げられており、開発者が Azure での ID の使用を始めるのに最適です。
-
-1 - [開発者向け Microsoft ID プラットフォームの概要](https://www.youtube.com/watch?v=zjezqZPPOfc&amp;list=PLLasX02E8BPBxGouWlJV-u-XZWOc2RkiX&amp;index=1) (33:55)
-
-2 - [Microsoft ID プラットフォームを使用してアプリのユーザーを認証する方法](https://www.youtube.com/watch?v=Mtpx_lpfRLs&amp;list=PLLasX02E8BPBxGouWlJV-u-XZWOc2RkiX&amp;index=2) (29:09)
-
-3 - [Microsoft ID プラットフォームのアクセス許可と同意のフレームワーク](https://www.youtube.com/watch?v=toAWRNqqDL4&amp;list=PLLasX02E8BPBxGouWlJV-u-XZWOc2RkiX&amp;index=3) (45:08)
-
-4 - [Microsoft ID プラットフォームを使用して API を保護する方法](https://www.youtube.com/watch?v=IIQ7QW4bYqA&amp;list=PLLasX02E8BPBxGouWlJV-u-XZWOc2RkiX&amp;index=4) (33:17)
-
-5 - [Microsoft ID プラットフォームでのアプリケーション ロールとセキュリティ グループ](https://www.youtube.com/watch?v=-BK2iBDrmNo&amp;list=PLLasX02E8BPBxGouWlJV-u-XZWOc2RkiX&amp;index=5) (15:52)
-
-### 認証の基礎
-
-ID プロバイダー、セキュリティ トークン、要求、対象ユーザーなどの概念に詳しくない場合は、このビデオ シリーズを見ると、最新の認証における概念とコンポーネントのことがよくわかります。
-
-1 - [基本: 先進認証の概念](https://www.youtube.com/watch?v=fbSVgC8nGz4&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=1) (4:33)
-
-2 - [Web アプリケーションの先進認証](https://www.youtube.com/watch?v=tCNcG1lcCHY&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=2) (6:02)
-
-3 - [Web シングル サインオン](https://www.youtube.com/watch?v=51B-jSOBF8U&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=3) (4:13)
-
-4 - [フェデレーション Web 認証](https://www.youtube.com/watch?v=CjarTgjKcX8&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=4) (6:19)
-
-5 - [ネイティブ クライアント アプリケーション - パート 1](https://www.youtube.com/watch?v=OGMDnuDrAcQ&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=5) (8:12)
-
-6 - [ネイティブ クライアント アプリケーション - パート 2](https://www.youtube.com/watch?v=2RE6IhXfmHY&amp;list=PLLasX02E8BPD5vC2XHS_oHaMVmaeHHPLy&amp;index=6) (5:33)
-
-### Microsoft ID プラットフォームの基礎
-
-Microsoft ID プラットフォームである Microsoft Authentication Library (MSAL) のコンポーネントの概要と、これらのコンポーネントが Microsoft Entra ID とどのように連携するかについて説明します。 One Dev Question のビデオの長さは 1 から 2 分です。
-
-[Microsoft ID プラットフォームの概要](https://www.youtube.com/watch?v=bNlcFuIo3r8)
-
-[ライブラリの MSAL ファミリとは何ですか?](https://www.youtube.com/watch?v=yLVEBU9Z96Q)
-
-[範囲の説明](https://www.youtube.com/watch?v=eiPHOoLmGJs)
-
-[ブローカーとは](https://www.youtube.com/watch?v=Zd_Uubnu0U0)
-
-[リダイレクト URI の機能](https://www.youtube.com/watch?v=znSN_3JAuoU)
-
-[テナントの説明](https://www.youtube.com/watch?v=mDhT4Zv1fZU)
-
-[Microsoft Entra ID のロール](https://www.youtube.com/watch?v=zDEC7A5ZS2Q)
-
-[Microsoft Entra アプリ オブジェクトのロール](https://www.youtube.com/watch?v=HEpq_YSmuWw)
-
-[Microsoft の組織アカウントと個人アカウントの違い](https://www.youtube.com/watch?v=E2OUluQQKSk)
-
-[SPA と Web アプリの違い](https://www.youtube.com/watch?v=ZJirt7eTVw8)
-
-[アプリケーションのアクセス許可と委任されたアクセス許可の違いは何か?](https://www.youtube.com/watch?v=6R3W9T01gdE)
-
-[Microsoft ID プラットフォーム OpenID Connect 認定とは何か?](https://www.youtube.com/watch?v=Gm6sALdXtpg)
-
-[Microsoft Entra アプリにはどのような種類があり、どのような違いがあるか?](https://www.youtube.com/watch?v=NrydwrckYaw)
-
-[MSAL を使用する場合にプロトコルの本質的な概念としてどのようなことを知っておく必要があるか?](https://www.youtube.com/watch?v=cZKgTqF4o88)
-
-[ID トークン、アクセス トークン、更新トークン、セッション トークンの違いは何か?](https://www.youtube.com/watch?v=41vmzPdbfXM)
-
-[承認要求とトークンの関係はどのようなものか?](https://www.youtube.com/watch?v=jEEwN7XAtUo)
-
-[MSAL ライブラリによってプロトコルがどのように使いやすくなるか?](https://www.youtube.com/watch?v=4pwuRYcZbz4)
-
-### v1.0 から v2.0 に移行する
-
-Active Directory 認証ライブラリ (ADAL) から MSAL への移行など、最新バージョンの Microsoft ID プラットフォームへの移行について説明します。
-
-[ADAL から MSAL に移行する理由](https://www.youtube.com/watch?v=qpdC45tZYDg)
-
-[ADAL コードベースを MSAL に移行する](https://www.youtube.com/watch?v=xgL_z9yCnrE)
-
-[MSAL が ADAL より優れている点](https://www.youtube.com/watch?v=q-TDszj2O-4)
-
-[v1 認証と v2 認証の違いは何か?](https://www.youtube.com/watch?v=aBMUxC4evhU)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-desktop"} -->
-## デスクトップ アプリケーション認証のドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-desktop
-- Service: identity-platform
-- Article date: 2025-02-11
-- Summary: Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、デスクトップ アプリケーションでのユーザーのサインインと Web API へのアクセスの方法について説明します。 
-
-Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、デスクトップ アプリケーションでのユーザーのサインインと Web API へのアクセスの方法について説明します。
-
-### 作業の開始
-
-#### クイックスタート
-
-- [Node.js - Electron](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-nodejs-electron-sign-in)
-- [Windows Presentation Foundation (WPF)](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-wpf-sign-in)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [Node.js - Electron](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-nodejs-desktop)
-- [Windows Presentation Foundation (WPF)](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-windows-desktop)
-
-### シナリオの詳細
-
-#### 攻略ガイド
-
-- [Web API を呼び出すデスクトップ アプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-app-configuration)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-mobile"} -->
-## モバイル アプリケーション認証に関するドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-mobile
-- Service: identity-platform
-- Article date: 2025-02-11
-- Summary: クイック スタート、チュートリアル、詳細なハウツー ガイドを使用して、モバイル アプリケーションでユーザーをサインインさせ、Web API にアクセスする方法について説明します。 
-
-クイック スタート、チュートリアル、詳細なハウツー ガイドを使用して、モバイル アプリケーションでユーザーをサインインさせ、Web API にアクセスする方法について説明します。
-
-### 始めましょう
-
-#### クイックスタート
-
-- [アンドロイド](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-android-sign-in)
-- [iOS と macOS](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-ios-sign-in)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [アンドロイド](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-android)
-- [Android - 共有デバイス モード](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-shared-device-mode)
-- [iOS と macOS](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-ios)
-
-### シナリオの詳細
-
-#### 攻略ガイド
-
-- [Web API を呼び出すモバイル アプリケーション](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-mobile-app-configuration)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-service"} -->
-## バックエンド サービス、デーモン、スクリプトの認証に関するドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-service
-- Service: identity-platform
-- Article date: 2025-02-11
-- Summary: デーモン、サービス、非対話型スクリプトの保護された Web API にアクセスする方法については、クイック スタート、チュートリアル、詳細なハウツー ガイドを参照してください。 
-
-デーモン、サービス、非対話型スクリプトの保護された Web API にアクセスする方法については、クイック スタート、チュートリアル、詳細なハウツー ガイドを参照してください。
-
-### 始めましょう
-
-#### クイックスタート
-
-- [ASP.NET コア](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-daemon-dotnet-acquire-token)
-- [ジャワ](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-daemon-app-java-acquire-token)
-- [Node.js](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-console-app-nodejs-acquire-token)
-- [Python（プログラミング言語）](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-daemon-app-python-acquire-token)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [ASP.NET](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-aspnet-daemon-web-app)
-- [Node.js](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-nodejs-console)
-
-### シナリオの詳細
-
-#### 攻略ガイド
-
-- [Web API を呼び出すサービス、デーモン、またはスクリプト](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-daemon-app-configuration)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-spa"} -->
-## シングルページ アプリケーション (SPA) のドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-spa
-- Service: identity-platform
-- Article date: 2025-02-11
-- Summary: Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、シングルページ アプリでのユーザーのサインインと Web API へのアクセスの方法について説明します。 
-
-Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、シングルページ アプリでのユーザーのサインインと Web API へのアクセスの方法について説明します。
-
-### 作業の開始
-
-#### クイックスタート
-
-- [JavaScript](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in)
-- [反応する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in)
-- [Angular（アンギュラー）](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in)
-- [Blazor WebAssembly（ブレイザー ウェブアセンブリ）](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-blazor-wasm-sign-in)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [JavaScript](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app)
-- [反応する](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-single-page-app-react-prepare-app)
-- [Angular（アンギュラー）](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-angular-auth-code)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-web-api"} -->
-## Web API のドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-web-api
-- Service: identity-platform
-- Article date: 2025-04-04
-- Summary: Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、Web API の保護、およびアップストリーム API からのダウンストリーム Web API の呼び出しの方法について説明します。 
-
-Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、Web API の保護、およびアップストリーム API からのダウンストリーム Web API の呼び出しの方法について説明します。
-
-### 作業の開始
-
-#### クイックスタート
-
-- [ASP.NET](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-api-aspnet-protect-api)
-- [ASP.NET コア](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-api-aspnet-core-protect-api)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [ASP.NET Core - Web API の構築と保護](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-api-dotnet-core-build-app)
-- [ASP.NET Core - 保護された Web API を呼び出す](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-api-dotnet-core-call-protected-api)
-
-### 詳細なシナリオ
-
-#### 攻略ガイド
-
-- [cURL を使用して Web API を呼び出す](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-call-a-web-api-with-curl)
-- [Insomnia を使用して Web API を呼び出す](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-call-a-web-api-with-rest-client)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/index-web-app"} -->
-## Web アプリケーションのドキュメント - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/index-web-app
-- Service: identity-platform
-- Article date: 2025-02-11
-- Summary: Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、サーバーベースの Web アプリでのユーザーのサインインと Web API へのアクセスの方法について説明します。 
-
-Microsoft が提供するクイック スタート、チュートリアル、および詳細な攻略ガイドを使用して、サーバーベースの Web アプリでのユーザーのサインインと Web API へのアクセスの方法について説明します。
-
-### 概要
-
-#### クイックスタート
-
-- [ユーザーがサインインする Web アプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-sign-in)
-
-### 構築して学習する
-
-#### チュートリアル
-
-- [ASP.NET Core](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-app-dotnet-prepare-app)
-- [Node.js (Express 使用)](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-v2-nodejs-webapp-msal)
-- [パイソンフラスコ](https://learn.microsoft.com/ja-jp/entra/identity-platform/tutorial-web-app-python-register-app)
-
-### Web アプリの詳細
-
-#### 攻略ガイド
-
-- [Web API を呼び出す Web アプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-web-api-call-api-app-configuration)
-
-### 詳細なシナリオ
-
-#### チュートリアル
-
-- [Web アプリ アクセスのストレージと Microsoft Graph をセキュリティで保護する](https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-overview)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/ios-qr-code-pin-authentication"} -->
-## iOS/macOS アプリで QR コードと PIN 認証を設定する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/ios-qr-code-pin-authentication
-- Service: identity-platform
-- Article date: 2025-07-24
-- Summary: iOS および macOS 用の Microsoft 認証ライブラリを使用して QR コードと PIN 認証を使用するように iOS アプリを構成する方法について説明します。
-
-QR コード認証方法を使用すると、現場担当者は共有デバイス上のアプリにすばやく簡単にサインインできます。 ユーザーは、管理者が提供する一意の QR コードを使用し、PIN を入力してサインインできるため、ユーザー名とパスワードを入力する必要がなくなります。
-
-*login.microsoft.com* で利用できる QR コード Web サインイン エクスペリエンスを使用できます。 このユーザー エントリ ポイントでは、開発者の変更は必要ありません。 ユーザーが [**サインイン オプション**] を選択&gt;**組織にサインイン**&gt;**QR コードでサインイン**します。 サインイン ページにエントリ ポイントを指定することで、QR コードのサインイン エクスペリエンスを最適化し、ユーザーが 2 回クリックする必要がなくなります。 QR コード認証方法を利用するために、アプリ開発者と [認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference) は連携して作業します。
-
-- アプリ開発者は、iOS および macOS 用の Microsoft Authentication Library (MSAL) を使用して、QR コード認証の最適化されたエントリ ポイントをアプリに統合します。
-- 認証ポリシー管理者は、Microsoft Entra IDで[認証方法](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-qr-code)を構成します。
-
-### QR コード認証を使用するようにアプリを構成する
-
-QR コード認証を使用するようにアプリを構成するには、MSAL で `getDeviceInformationWithParameters` API を呼び出して、 `MSALDeviceInformation` オブジェクトを受け取ることができます。 このオブジェクトでは、シングル サインオン (SSO) 拡張機能の構成で管理者が構成した QR コード認証を反映する新しいフラグを使用できます。 次のコード スニペットは、優先する認証方法を取得する方法を示しています。
-
-```objectivec
-
-@property (nonatomic, readonly) MSALPreferredAuthMethod configuredPreferredAuthMethod; 
-
-```
-
-`MSALPreferredAuthMethod` は、使用可能なさまざまな認証方法を記述する列挙体です。 `configuredPreferredAuthMethod` プロパティを使用すると、アプリケーションの優先認証方法を取得できます。 現在、QR コードはプライベート列挙値 1 です。 一般提供 (GA) としてリリースされると、それは `MSALPreferredAuthMethodQRPIN` です。
-
-`MSALInteractiveTokenParameters` また、 `MSALPreferredAuthMethod: preferredAuthMethod`型の新しい省略可能なパラメーターも定義します。 このパラメーターが QR コード認証に設定されている場合、結果として得られる対話型サインイン UI は、ユーザーを QR コード認証エントリ ページに直接移動します。 次のコード スニペットは、QR コード認証を使用するようにアプリを構成する方法を示しています。
-
-```objectivec
-MSALWebviewParameters *webParameters = [[MSALWebviewParameters alloc] initWithAuthPresentationViewController:viewController]; 
-
-MSALInteractiveTokenParameters *interactiveParams = [[MSALInteractiveTokenParameters alloc] initWithScopes:scopes webviewParameters:webParameters]; 
-
-interactiveParams.preferredAuthMethod = 1; //Currently need to use the private enum value 
-
-[application acquireTokenWithParameters:interactiveParams completionBlock:^(MSALResult *result, NSError *error) { 
-
-    // When token acquisition completes 
-
-}]; 
-
-```
-
-このコード スニペットは、QR コード認証に重点を置いて、iOS アプリで MSAL を使用してトークンを構成して取得します。 認証 Web ビューのビュー コントローラーを使用して `MSALWebviewParameters` を初期化し、必要なスコープと Web パラメーターを使用して `MSALInteractiveTokenParameters` を作成します。 推奨される認証方法は、QR コード認証に設定されます。
-
-最後に、構成されたパラメーターと完了ブロックを使用して、`acquireTokenWithParameters` インスタンスの`MultipleAccountPublicClientApplication`を呼び出して結果を処理します。 この設定により、認証フローで安全で便利なユーザー認証に QR コード認証方法が使用されるようになります。
-
-管理者が QR コード認証方法を構成しているかどうかを調べるには、MSAL で `getDeviceInformationWithParameters` API を呼び出すようにお勧めします。 存在する場合、アプリは UI を更新して、QR コード認証方法がサインイン オプションとして使用できることを示すことができます。
-
-### カメラの同意プロンプトを表示しない
-
-既定では、QR コード認証は、カメラを使用して QR コードをスキャンする必要があるたびに、ユーザーにカメラのアクセス許可を求めます。
-
-[Image: iOS でカメラへのアクセスを許可する方法のスクリーンショット。]
-
-管理者は、この動作を抑制し、カメラのアクセス許可の要求をスキップできます。 要求を構成するには、次の SSO 拡張機能の構成を設定します。
-
-- **キー**: suppress\_camera\_consent
-- **型**: 整数
-- **値**: 1 または 0。 既定では、この値は 0 に設定されます。
-
-場所は、preferred\_auth\_methodを構成できる場所と同じです。 SSO 拡張機能の構成の詳細については、「 [Apple デバイス用の Microsoft Enterprise SSO プラグインのその他の構成オプション](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin#more-configuration-options)」を参照してください。
-
-Note
-
-オペレーティング システムの要件により、カメラの同意プロンプトに 1 回表示されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/jwt-claims-customization"} -->
-## アプリの JSON Web Token (JWT) クレームをカスタマイズする - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/jwt-claims-customization
-- Service: identity-platform
-- Article date: 2025-05-30
-- Summary: Microsoft ID プラットフォームによってエンタープライズ アプリケーション用に JSON Web Token (JWT) トークンで発行されるクレームをカスタマイズする方法について説明します。
-
-Microsoft ID プラットフォームは、Microsoft Entra アプリケーション ギャラリーとカスタム アプリケーションのほとんどの事前統合アプリケーションで [シングル サインオン (SSO)](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on) をサポートしています。 ユーザーが OIDC プロトコルを使用して Microsoft ID プラットフォーム経由でアプリケーションに対する認証を行うと、アプリケーションにトークンが送信されます。 アプリケーションはトークンを検証し、ユーザー名とパスワードの入力を求める代わりに、そのトークンを使ってユーザーをサインインさせます。
-
-OIDC および OAuth アプリケーションで使用されるこれらの JSON Web トークン (JWT) には、 *クレーム*と呼ばれるユーザーに関する情報が含まれています。 要求とは、そのユーザーに発行するトークンの中にあるユーザーに関する ID プロバイダーが提示した情報を指します。 [OIDC 応答](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc)では、要求データは通常、JWT の形式で ID プロバイダーによって発行された ID トークンに含まれます。
-
-### クレームを表示または編集する
-
-オプションの JWT クレームは、元のアプリケーションの登録で構成できますが、エンタープライズ アプリケーション内でも構成できます。 アプリケーションの JWT で発行されたクレームを表示または編集するには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
-2. **[Entra ID]**&gt;**[エンタープライズ アプリ]**&gt;**[すべてのアプリケーション]** を参照します。
-3. アプリケーションを選択し、左側のメニューで **[シングル サインオン**] を選択し、[**属性と要求**] セクションで **[編集]** を選択します。
-
-アプリケーションでは、さまざまな理由でクレームのカスタマイズが必要になる場合があります。 たとえば、アプリケーションで、別の一連のクレーム URI やクレーム値が必要な場合です。 **[属性と要求**] セクションを使用すると、アプリケーションの要求を追加または削除できます。 ユース ケースに基づいて、アプリケーションに固有のカスタム クレームを作成することもできます。
-
-次の手順は、定数値を割り当てる方法を示しています。
-
-1. 変更するクレームを選択します。
-2. 組織に従って **Source 属性** に引用符なしで定数値を入力し、[保存] を選択 **します**。
-
-属性の概要には、定数値が表示されます。
-
-### 特別なクレームの変換
-
-特別なクレームの変換関数を使用できます。
-
-| Function | 説明 |
-| --- | --- |
-| **ExtractMailPrefix()** | メール アドレスまたはユーザー プリンシパル名からドメイン サフィックスを除去します。 この関数は、ユーザー名の最初の部分のみを抽出します。 たとえば、`joe_smith` の代わりに `joe_smith@contoso.com` となります。 |
-| **ToLower()** | 選択した属性の文字を小文字に変換します。 |
-| **ToUpper()** | 選択した属性の文字を大文字に変換します。 |
-
-### アプリケーション固有のクレームを追加する
-
-アプリケーション固有の要求を追加するには:
-
-1. **[ユーザー属性] & [要求**] で、[**新しい要求の追加]** を選択して、[**ユーザー要求の管理**] ページを開きます。
-2. 要求の **名前** を入力します。 値は、URI パターンに厳密に従う必要はありません。 URI パターンが必要な場合は、[ **名前空間]** フィールドに配置できます。
-3. 要求の値を取得する **ソース** を選択します。 ソース属性のドロップダウンからユーザー属性を選択するか、または要求として生成する前にユーザー属性に変換を適用することができます。
-
-#### 要求の変換
-
-ユーザー属性に変換を適用するには、次の手順を行います。
-
-1. [ **要求の管理**] で、要求ソースとして *[変換* ] を選択し、[ **変換の管理** ] ページを開きます。
-2. 変換ドロップダウンから関数を選択します。 選択した関数に応じて、変換で評価するパラメーターと定数値を指定します。
-3. **ソースを複数値として扱う** は、変換がすべての値に適用されるか、最初の値のみに適用されるかを示します。 既定では、複数値クレームの最初の要素に変換が適用されます。 このチェックボックスをオンにすると、すべてに適用されます。 このチェックボックスは、複数値の属性に対してのみ有効になります。 たとえば、「 `user.proxyaddresses` 」のように入力します。
-4. 複数の変換を適用するには、[ **変換の追加]** を選択します。 要求には、最大 2 つの変換を適用できます。 たとえば、最初に `user.mail` のメール プレフィックスを抽出できます。 次に、文字列を大文字にします。
-
-次の関数を使用して、要求を変換できます。
-
-| Function | 説明 |
-| --- | --- |
-| **ExtractMailPrefix()** | メール アドレスまたはユーザー プリンシパル名からドメイン サフィックスを除去します。 この関数は、ユーザー名の最初の部分のみを抽出します。 たとえば、`joe_smith` の代わりに `joe_smith@contoso.com` となります。 |
-| **Join()** | 2 つの属性を結合することで、新しい値を作成します。 必要に応じて、2 つの属性の間に区切り記号を使用できます。 NameID の要求の変換で、変換入力にドメイン部分がある場合、Join() 関数は特定の動作をします。 入力からドメイン部分を削除した後、区切り記号および選択されたパラメーターを結合します。 たとえば、変換の入力が `joe_smith@contoso.com`、区切り記号が `@`、パラメーターが `fabrikam.com` の場合、この入力の組み合わせでは `joe_smith@fabrikam.com` という結果になります。 |
-| **ToLowercase()** | 選択した属性の文字を小文字に変換します。 |
-| **ToUppercase()** | 選択した属性の文字を大文字に変換します。 |
-| **Contains()** | 入力が指定した値と一致する場合、属性または定数を出力します。 一致しない場合は、別の出力を指定できます。 たとえば、値がユーザーのメール アドレスで、そこに `@contoso.com` というドメインが含まれる場合、そのクレームは出力し、それ以外の場合はユーザーのプリンシパル名を出力したいとします。 この関数を実行するには、次の値を構成します。*パラメーター 1 (入力):* user.email*値*: "@contoso.com"Parameter 2 (出力): user.emailParameter 3 (一致しない場合の出力): user.userprincipalname |
-| **EndWith()** | 入力が指定した値で終わっている場合、属性または定数を出力します。 一致しない場合は、別の出力を指定できます。たとえば、ユーザーの従業員 ID が `000` で終わっている場合は従業員 ID を値とするクレームを出力し、それ以外の場合は拡張属性を出力するとします。 この関数を実行するには、次の値を構成します。*パラメーター 1 (入力):*user.employeeid*値*: "000"Parameter 2 (出力): user.employeeidParameter 3 (一致しない場合の出力): user.extensionattribute1 |
-| **StartWith()** | 入力が指定した値で始まっている場合、属性または定数を出力します。 一致しない場合は、別の出力を指定できます。たとえば、国または地域が `US` で始まっている場合はユーザーの従業員 ID を値とするクレームを出力し、それ以外の場合は拡張属性を出力するとします。 この関数を実行するには、次の値を構成します。*パラメーター 1 (入力)*: user.country*値*: "US"Parameter 2 (出力): user.employeeidParameter 3 (一致しない場合の出力): user.extensionattribute1 |
-| **Extract() - 照合後** | 指定した値との一致より後の部分文字列を返します。たとえば、入力の値が `Finance_BSimon` で、一致する値が `Finance_` の場合、クレームの出力は `BSimon` です。 |
-| **Extract() - マッチングの前** | 指定した値との一致より前の部分文字列を返します。たとえば、入力の値が `BSimon_US` で、一致する値が `_US` の場合、クレームの出力は `BSimon` です。 |
-| **Extract() - 一致の間** | 指定した値との一致より前の部分文字列を返します。たとえば、入力の値が `Finance_BSimon_US`、1 番目の一致する値が `Finance_`、2 番目の一致する値が `_US` の場合、クレームの出力は `BSimon` です。 |
-| **ExtractAlpha() - プレフィックス** | 文字列のプレフィックスのアルファベット部分を返します。たとえば、入力の値が `BSimon_123` の場合、`BSimon` が返されます。 |
-| **ExtractAlpha() - サフィックス** | 文字列のサフィックスのアルファベット部分を返します。たとえば、入力の値が `123_Simon` の場合、`Simon` が返されます。 |
-| **ExtractNumeric() - プレフィックス** | 文字列のプレフィックスの数字部分を返します。たとえば、入力の値が `123_BSimon` の場合、`123` が返されます。 |
-| **ExtractNumeric() - サフィックス** | 文字列のサフィックスの数字部分を返します。たとえば、入力の値が `BSimon_123` の場合、`123` が返されます。 |
-| **IfEmpty()** | 入力が null または空の場合、属性または定数を出力します。たとえば、特定のユーザーの従業員 ID が空の場合に、拡張属性に格納されている属性を出力したいとします。 この関数を実行するには、次の値を構成します。Parameter 1 (入力): user.employeeidParameter 2 (出力): user.extensionattribute1Parameter 3 (一致しない場合の出力): user.employeeid |
-| **IfNotEmpty()** | 入力が null または空ではない場合、属性または定数を出力します。たとえば、特定のユーザーの従業員 ID が空でない場合に、拡張属性に格納されている属性を出力したいとします。 この関数を実行するには、次の値を構成します。Parameter 1 (入力): user.employeeidParameter 2 (出力): user.extensionattribute1 |
-| **Substring() - 固定長** | 指定した位置にある文字から始まる文字列要求の種類の一部が抽出され、指定した文字数が返されます。SourceClaim - 実行する必要がある変換のクレーム ソース。StartIndex - このインスタンス内の substring の 0 から始まる開始文字位置。Length - substring の文字の長さ。例えば次が挙げられます。sourceClaim - これを今すぐ抽出してくださいStartIndex - 6長さ - 11出力: ExtractThis |
-| **Substring() - EndOfString** | 指定した位置にある文字から始まる文字列要求の種類の一部が抽出され、指定した開始インデックスから要求の残りが返されます。 SourceClaim - 変換のクレーム ソース。StartIndex - このインスタンス内の substring の 0 から始まる開始文字位置。例えば次が挙げられます。sourceClaim - これを今すぐ抽出してくださいStartIndex - 6出力: ExtractThisNow |
-| **RegexReplace()** | RegexReplace() 変換は、入力パラメーターとして次を受け入れます。- パラメーター1：正規表現入力としてのユーザー属性- ソースを複数値として信頼するオプション‐正規表現パターン‐置換パターン。 置換パターンには、正規表現出力グループを指す参照、および追加の入力パラメーターと共に、静的テキスト形式を含めることができます。 |
-
-他の変換が必要な場合は、[SaaS アプリケーション](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789) カテゴリ*の Microsoft Entra ID のフィードバック フォーラムで*アイデアを送信してください。
-
-### 正規表現ベースのクレーム変換
-
-正規表現を使用して要求を変換できます。 正規表現ベースの要求変換を使用する場合、最大 20 個の正規表現置換を行うことができます。
-
-次の画像は、変換の第 1 レベルの例を示したものです。
-
-[Image: 変換の最初のレベルのスクリーンショット。]
-
-次の表では、変換の第 1 レベルに関する情報を示します。 表に示されているアクションは、前の画像のラベルに対応しています。 [ **編集] を** 選択して要求変換ブレードを開きます。
-
-| アクション | フィールド | 説明 |
-| --- | --- | --- |
-| 1 | `Transformation` | **[変換**] オプションから **RegexReplace()** オプションを選択して、要求変換に正規表現ベースの要求変換メソッドを使用します。 |
-| 2 | `Parameter 1` | 正規表現変換の入力。 たとえば、`admin@fabrikam.com` のようなユーザー メール アドレスを含む user.mail。 |
-| 3 | `Treat source as multivalued` | 一部の入力ユーザー属性は、複数値のユーザー属性になれます。 選択したユーザー属性が複数の値をサポートしていて、変換に複数の値を使用する場合は、[ **ソースを複数値として扱う**] を選択する必要があります。 オンにした場合は、すべての値が正規表現の照合に使われ、オフにした場合は、最初の値のみが使われます。 |
-| 4 | `Regex pattern` | "パラメーター 1" として選ばれたユーザー属性の値に対して評価される正規表現。 たとえば、ユーザーのメール アドレスからユーザーの別名を抽出する正規表現は、`(?'domain'^.*?)(?i)(\@fabrikam\.com)$` と表します。 |
-| 5 | `Add additional parameter` | 複数のユーザー属性を変換に使用できます。 その場合、属性の値は正規表現の変換出力とマージされます。 最大 5 つの追加パラメーターがサポートされています。 |
-| 6 | `Replacement pattern` | 置換パターンは、正規表現の結果に対するプレースホルダーを含むテキスト テンプレートです。 {group-name} のように、すべてのグループ名を中かっこで囲む必要があります。 たとえば、管理者は他のドメイン名 (例: `xyz.com`) と共にユーザーの別名を使い、国名をそれとマージしたいとします。 このケースでは、置換パターンは `{country}.{domain}@xyz.com` になります。`{country}` は入力パラメーターの値であり、`{domain}` は正規表現の評価からのグループ出力です。 このようなケースでは、予想される結果は `US.swmal@xyz.com` になります。 |
-
-次の画像は、変換の 2 番目のレベルの例を示したものです。
-
-[Image: 要求変換の第 2 レベルのスクリーンショット。]
-
-次の表では、変換の 2 番目のレベルに関する情報を示します。 表に示されているアクションは、前の画像のラベルに対応しています。
-
-| アクション | フィールド | 説明 |
-| --- | --- | --- |
-| 1 | `Transformation` | 正規表現ベースのクレーム変換は、第 1 の変換に限定されず、第 2 レベルの変換としても使用できます。 その他のいかなる変換方法も、最初の変換として使用できます。 |
-| 2 | `Parameter 1` | **RegexReplace()** が第 2 レベル変換として選択されている場合、第 1 レベル変換の出力が第 2 レベル変換の入力として使用されます。 変換を適用するには、第 2 レベルの正規表現式が、第 1 の変換の出力と一致する必要があります。 |
-| 3 | `Regex pattern` | **正規表現パターン** は、第 2 レベル変換の正規表現です。 |
-| 4 | `Parameter input` | 第 2 レベルの変換に対するユーザー属性の入力。 |
-| 5 | `Parameter input` | パラメーターが不要になった場合、管理者は選んだ入力パラメーターを削除できます。 |
-| 6 | `Replacement pattern` | 置換パターンは、正規表現の結果グループ名、入力パラメーター グループ名、静的テキスト値のプレースホルダーを含むテキスト テンプレートです。 `{group-name}` のように、すべてのグループ名を中かっこで囲む必要があります。 たとえば、管理者は他のドメイン名 (例: `xyz.com`) と共にユーザーの別名を使い、国名をそれとマージしたいとします。 このケースでは、置換パターンは `{country}.{domain}@xyz.com` になります。`{country}` は入力パラメーターの値であり、`{domain}` は正規表現の評価からのグループ出力です。 このようなケースでは、予想される結果は `US.swmal@xyz.com` になります。 |
-| 7 | `Test transformation` | RegexReplace() 変換は、 *パラメーター 1* に対して選択されたユーザー属性の値が **、Regex パターン** テキスト ボックスに指定された正規表現と一致する場合にのみ評価されます。 一致しない場合は、既定のクレーム値がトークンに追加されます。 入力パラメーター値に対して正規表現を検証するには、変換ブレード内でテスト エクスペリエンスを使用できます。 このテスト エクスペリエンスはダミー値でのみ動作します。 追加の入力パラメーターを使うと、実際の値ではなく、パラメーターの名前がテスト結果に追加されます。 テスト セクションにアクセスするには、[ **テスト変換**] を選択します。 |
-
-次の図は、変換のテストの例を示したものです。
-
-[Image: 変換のテストのスクリーンショット。]
-
-次の表では、変換のテストに関する情報を示します。 表に示されているアクションは、前の画像のラベルに対応しています。
-
-| アクション | フィールド | 説明 |
-| --- | --- | --- |
-| 1 | `Test transformation` | [閉じる] または [(X)] ボタンを選択してテスト セクションを非表示にし、ブレードで [ **テスト変換** ] ボタンをもう一度レンダリングします。 |
-| 2 | `Test regex input` | 正規表現テストの評価に使われる入力を受け入れます。 正規表現ベースのクレーム変換が第 2 レベルの変換として構成されている場合、第 1 の変換の予想される出力を値として指定します。 |
-| 3 | `Run test` | テスト正規表現入力が指定され、 **Regex パターン**、 **置換パターン** 、 **および入力パラメーター** が構成されたら、[ **テストの実行**] を選択して式を評価できます。 |
-| 4 | `Test transformation result` | 評価に成功すると、テスト変換の出力が **テスト変換の結果** ラベルに対してレンダリングされます。 |
-| 5 | `Remove transformation` | 2 番目のレベルの変換は、[変換の **削除**] を選択して削除できます。 |
-| 6 | `Specify output if no match` | *正規表現*と一致しない**パラメーター 1** に対して正規表現入力値が構成されている場合、変換はスキップされます。 このような場合は、代替ユーザー属性を構成できます。これは、 **一致しない場合に出力を指定**するチェック をオンにして、要求のトークンに追加されます。 |
-| 7 | `Parameter 3` | 条件に一致しない場合に代替ユーザー属性を返す必要があり、**一致しない場合の出力を指定**が選択されている場合は、ドロップダウンメニューを使用して代替ユーザー属性を選択できます。 このドロップダウンは **、パラメーター 3 (一致しない場合の出力)** に対して使用できます。 |
-| 8 | `Summary` | ブレードの下部には、簡単なテキストで変換の意味を説明するフォーマットの概要が表示されます。 |
-| 9 | `Add` | 変換の構成設定が検証されたら、[ **追加**] を選択して要求ポリシーに保存できます。 [**要求の管理**] ブレードで **[保存]** を選択して変更を保存します。 |
-
-RegexReplace() 変換は、グループ要求変換でも使用できます。
-
-#### 変換の検証
-
-**[テストの追加**] または **[実行**] を選択した後に次の条件が発生した場合に、メッセージに詳細が表示されます。
-
-- ユーザー属性が重複する入力パラメーターが使用された。
-- 使われていない入力パラメーターが見つかりました。 定義された入力パラメーターは、置換パターン テキストでそれぞれ使用される必要があります。
-- 指定されたテスト正規表現入力が、指定された正規表現と一致しません。
-- 置換パターンのグループのソースが見つからない。
-
-### 条件に基づいてクレームを出力する
-
-ユーザーの種類とユーザーが属するグループに基づいて、要求のソースを指定することができます。
-
-ユーザーの種類は次のとおりです。
-
-- **Any** - すべてのユーザーがアプリケーションにアクセスできます。
-- **メンバー**: テナントのネイティブ メンバー
-- **すべてのゲスト**: ユーザーは、Microsoft Entra ID の有無にかかわらず外部組織から移動しました。
-- **Microsoft Entra ゲスト**: ゲスト ユーザーは、Microsoft Entra ID を使用して別の組織に属しています。
-- **外部ゲスト**: ゲスト ユーザーは、Microsoft Entra ID を持たない外部組織に属しています。
-
-ユーザーの種類が役立つのは、クレームのソースが、ゲストとアプリケーションにアクセスする従業員とで異なる場合です。 ユーザーが従業員である場合は NameID を user.email から取得するように指定できます。 ユーザーがゲストの場合は、NameID は user.extensionattribute1 から取得されます。
-
-要求条件を追加するには、次の手順を行います。
-
-1. [ **要求の管理]** で、[要求の条件] を展開します。
-2. ユーザーの種類を選択します。
-3. ユーザーが属するグループを選択します。 特定のアプリケーションに対するすべての要求で、最大 50 個の一意のグループを選択できます。
-4. 要求の値を取得する **ソース** を選択します。 ソース属性のドロップダウンからユーザー属性を選択するか、または要求として生成する前にユーザー属性に変換を適用することができます。
-
-条件を追加する順序は重要です。 Microsoft Entra では、まず、すべての条件をソース `Attribute` で評価し、次に、すべての条件をソース `Transformation` で評価して、クレームに出力する値を決定します。 Microsoft Entra ID では、上から下まで同じソースで条件を評価します。 クレームによって、クレームの式と一致する最後の値が出力されます。 `IsNotEmpty` や `Contains` などの変換は、制限のように機能します。
-
-たとえば、Britta Simon は Contoso テナントのゲスト ユーザーです。 Britta は、Microsoft Entra ID も使用する別の組織に属しています。 Fabrikam アプリケーションが次のように構成されている場合、Britta が Fabrikam にサインインしようとすると、Microsoft ID プラットフォームで条件が評価されます。
-
-まず、Microsoft ID プラットフォームは、Britta のユーザーの種類が **[すべてのゲスト]** であるかどうかを確認します。 種類は **[すべてのゲスト]** であるため、Microsoft ID プラットフォームは要求のソースを `user.extensionattribute1`に割り当てます。 次に、Microsoft ID プラットフォームは、Britta のユーザーの種類が **Microsoft Entra ゲスト**であるかどうかを確認します。 種類は **[すべてのゲスト]** であるため、Microsoft ID プラットフォームは要求のソースを `user.mail`に割り当てます。 最終的に、クレームは Britta の `user.mail` の値を使って出力されます。
-
-もう 1 つの例として、Britta Simon が次の構成を使用してサインインしようとする場合を考えてみます。 Microsoft Entra では、まず、すべての条件をソース `Attribute` で評価します。 Britta のユーザータイプが `user.mail` である場合、要求の根拠は  です。 次に、Microsoft Entra ID によって変換が評価されます。 Britta はゲストであるため、`user.extensionattribute1` がクレームの新しいソースです。 Britta は **Microsoft Entra ゲスト**にあるため、 `user.othermail` がこの要求の新しいソースです。 最終的に、クレームは Britta の `user.othermail` の値を使って出力されます。
-
-最後の例として、Britta の `user.othermail` が構成されていない場合、または空の場合にどうなるかを考えます。 どちらの場合も、条件エントリは無視され、クレームは `user.extensionattribute1` にフォールバックします。
-
-### セキュリティに関する考慮事項
-
-トークンを受信するアプリケーションは、改ざんできないクレーム値に依存しています。 クレームのカスタマイズによってトークンの内容を変更すると、この前提が通用しなくなることがあります。 アプリケーションでは、悪意のあるアクターによって作成されたカスタマイズから自身を保護するために、トークンが変更されていることを明示的に承認する必要があります。 次のいずれかの方法で不適切なカスタマイズから保護します。
-
-- カスタム署名キーを構成する
-- は、マップされた要求を受け入れるようにアプリケーション マニフェストを更新します。
-
-これを指定しないと、Microsoft Entra ID は [AADSTS50146エラー コード](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-error-codes#aadsts-error-codes)を返します。
-
-### カスタム署名キーを構成する
-
-マルチテナント アプリでは、カスタム署名キーを使用する必要があります。 アプリ マニフェストには `acceptMappedClaims` を設定しないでください。 Azure portal でアプリをセットアップすると、アプリ登録オブジェクトとサービス プリンシパルがテナントに作成されます。 そのアプリでは Azure グローバル サインイン キーを使用します。このキーではトークンのクレームをカスタマイズできません。 トークンにカスタム クレームを使用するには、証明書からカスタム サインイン キーを作成してサービス プリンシパルに追加します。 テスト目的で、自己署名証明書を使用してもかまいません。 カスタム署名キーを構成したら、アプリケーション コードでトークン署名キーを検証する必要があります。
-
-次の情報をサービス プリンシパルに追加します。
-
-- 秘密キー ( [キー資格情報](https://learn.microsoft.com/ja-jp/graph/api/resources/keycredential?view=graph-rest-1.0&preserve-view=true)として)
-- パスワード ([パスワード資格情報](https://learn.microsoft.com/ja-jp/graph/api/resources/passwordcredential?view=graph-rest-1.0&preserve-view=true))
-- 公開キー ( [キー資格情報](https://learn.microsoft.com/ja-jp/graph/api/resources/keycredential?view=graph-rest-1.0&preserve-view=true)として)
-
-証明書からエクスポートした PFX ファイルから、base-64 でエンコードした秘密キーと公開キーを抽出します。 “Sign” に使用する `keyId` の `keyCredential` が `keyId` の `passwordCredential` に一致することを確認します。 証明書の拇印のハッシュを取得することで、`customkeyIdentifier` を生成できます。
-
-### リクエスト
-
-注
-
-最初に、Microsoft Entra 管理センターのアプリ登録ブレードから新しく作成されたアプリの [サービス プリンシパル ロック構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-app-instance-property-locks) を無効にしてから、サービス プリンシパルに対して PATCH を実行すると、400 無効な要求が発生します。
-
-次の例は、カスタム署名キーをサービス プリンシプルに追加する HTTP PATCH 要求の形式を示しています。 `keyCredentials` プロパティの “key” の値は、読みやすいように短縮してあります。 この値は base-64 でエンコードしてあります。 秘密キーでは、プロパティの "usage" (用途) は `Sign` です。 公開キーでは、プロパティの "usage" (用途) は `Verify` です。
-
-```JSON
-PATCH https://graph.microsoft.com/v1.0/servicePrincipals/aaaaaaaa-bbbb-cccc-1111-222222222222
-
-Content-type: servicePrincipals/json
-Authorization: Bearer {token}
-
-{
-    "keyCredentials":[
-        {
-            "customKeyIdentifier": "aB1cD2eF3gH4iJ5kL6-mN7oP8qR=", 
-            "endDateTime": "2021-04-22T22:10:13Z",
-            "keyId": "aaaaaaaa-0b0b-1c1c-2d2d-333333333333",
-            "startDateTime": "2020-04-22T21:50:13Z",
-            "type": "X509CertAndPassword",
-            "usage": "Sign",
-            "key":"cD2eF3gH4iJ5kL6mN7-oP8qR9sT==",
-            "displayName": "CN=contoso"
-        },
-        {
-            "customKeyIdentifier": "aB1cD2eF3gH4iJ5kL6-mN7oP8qR=",
-            "endDateTime": "2021-04-22T22:10:13Z",
-            "keyId": "bbbbbbbb-1c1c-2d2d-3e3e-444444444444",
-            "startDateTime": "2020-04-22T21:50:13Z",
-            "type": "AsymmetricX509Cert",
-            "usage": "Verify",
-            "key": "cD2eF3gH4iJ5kL6mN7-oP8qR9sT==",
-            "displayName": "CN=contoso"
-        }
-
-    ],
-    "passwordCredentials": [
-        {
-            "customKeyIdentifier": "aB1cD2eF3gH4iJ5kL6-mN7oP8qR=",
-            "keyId": "cccccccc-2d2d-3e3e-4f4f-555555555555",
-            "endDateTime": "2022-01-27T19:40:33Z",
-            "startDateTime": "2020-04-20T19:40:33Z",
-            "secretText": "mypassword"
-        }
-    ]
-}
-```
-
-### PowerShell でカスタム署名キーを設定する
-
-PowerShell を使用して [MSAL パブリック クライアント アプリケーションをインスタンス化](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/getting-started/initializing-client-applications#initializing-a-public-client-application-from-code) し、 [承認コード付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) フローを使用して Microsoft Graph の委任されたアクセス許可アクセス トークンを取得します。 このアクセス トークンを使用して Microsoft Graph を呼び出し、サービス プリンシパルに対してカスタム署名キーを設定します。 カスタム署名キーを構成したら、アプリケーション コードで トークン署名キーを検証する必要があります。
-
-このスクリプトを実行するには、次のものが必要です。
-
-- アプリケーションのサービス プリンシパルのオブジェクト ID。Azure portal の [エンタープライズ アプリケーション] から、目的のアプリケーションの項目の **[概要]** ブレードで確認できます。
-- ユーザーをサインインさせ、Microsoft Graph を呼び出すアクセス トークンを取得するためのアプリの登録。 Azure portal の [App registrations]\(アプリの登録)\ の目的のアプリケーションの項目の [Overview]\(概要\) ブレードで、このアプリのアプリケーション (クライアント) ID を取得します。 アプリの登録には次の構成が必要です。
-    - "http://localhost" のリダイレクト URI。モバイル **アプリケーションとデスクトップアプリケーション** プラットフォームの構成に記載されています。
-    - **API のアクセス許可**で、Microsoft Graph によって委任されたアクセス許可 **Application.ReadWrite.All** と **User.Read** (これらのアクセス許可に対する管理者の同意を必ず付与してください)。
-- ログインして Microsoft Graph アクセス トークンを取得するユーザー。 このユーザーは、次の Microsoft Entra 管理者ロールのいずれかである必要があります (サービス プリンシパルの更新に必要です)。
-    - クラウド アプリケーション管理者
-    - アプリケーション管理者
-- アプリケーションのカスタム署名キーに設定する証明書。 自己署名証明書を作成する方法と、信頼できる証明機関から証明書を取得する方法があります。 スクリプトでは、証明書に含まれる次の要素を使用します。
-    - 公開キー (通常は *.cer* ファイル)
-    - PKCS#12 形式の秘密キー ( *.pfx* ファイル内)
-    - 秘密キーのパスワード (*.pfx* ファイル)
-
-重要
-
-Microsoft Entra ID では他の形式をサポートしていないため、秘密キーは PKCS#12 形式である必要があります。 誤った形式を使用した場合、`keyCredentials` に証明書情報が格納されているサービス プリンシパルに対して、Microsoft Graph で PATCH を実行すると、"Invalid certificate: Key value is invalid certificate" (無効な証明書: キー値が無効な証明書です) というエラーが発生する可能性があります。
-
-```powershell
-##########################################################
-# Replace the variables below with the appropriate values 
-
-$fqdn="yourDomainHere" # This is used for the 'issued to' and 'issued by' field of the certificate
-$pwd="password" # password for exporting the certificate private key
-$tenantId   = "aaaabbbb-0000-cccc-1111-dddd2222eeee" # Replace with your Tenant ID
-$appObjId = "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb" # Replace with the Object ID of the App Registration
-
-##########################################################
-
-# Create a self-signed cert
-
-$cert = New-SelfSignedCertificate -certstorelocation cert:\currentuser\my -DnsName $fqdn
-$pwdSecure = ConvertTo-SecureString -String $pwd -Force -AsPlainText
-$path = 'cert:\currentuser\my\' + $cert.Thumbprint
-$location="C:\\temp" # path to folder where both the pfx and cer file will be written to
-$cerFile = $location + "\\" + $fqdn + ".cer"
-$pfxFile = $location + "\\" + $fqdn + ".pfx"
- 
-# Export the public and private keys
-Export-PfxCertificate -cert $path -FilePath $pfxFile -Password $pwdSecure
-Export-Certificate -cert $path -FilePath $cerFile
-
-$pfxpath = $pfxFile # path to pfx file
-$cerpath = $cerFile # path to cer file
-$password = $pwd  # password for the pfx file
- 
-# Check PowerShell version (minimum 5.1) (.Net) or PowerShell Core (.Net Core) and read the certificate file accordingly
- 
-if ($PSVersionTable.PSVersion.Major -gt 5)
-    { 
-        $core = $true
-    }
-else
-    { 
-        $core = $false
-    }
- 
-    #  this is for PowerShell Core
-    $Secure_String_Pwd = ConvertTo-SecureString $password -AsPlainText -Force
- 
-    # reading certificate files and creating Certificate Object
-    if ($core)
-    {
-        $pfx_cert = get-content $pfxpath -AsByteStream -Raw
-        $cer_cert = get-content $cerpath -AsByteStream -Raw
-        $cert = Get-PfxCertificate -FilePath $pfxpath -Password $Secure_String_Pwd
-    }
-    else
-    {
-        $pfx_cert = get-content $pfxpath -Encoding Byte
-        $cer_cert = get-content $cerpath -Encoding Byte
-        # calling Get-PfxCertificate in PowerShell 5.1 prompts for password - using alternative method
-        $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfxpath, $password)
-    }
-
-    # base 64 encode the private key and public key
-    $base64pfx = [System.Convert]::ToBase64String($pfx_cert)
-    $base64cer = [System.Convert]::ToBase64String($cer_cert)
- 
-    # getting id for the keyCredential object
-    [string]$guid1 = New-Guid
-    [string]$guid2 = New-Guid
- 
-    # get the custom key identifier from the certificate thumbprint:
-    $hasher = [System.Security.Cryptography.HashAlgorithm]::Create('sha256')
-    $hash = $hasher.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($cert.Thumbprint))
-    $customKeyIdentifier = [System.Convert]::ToBase64String($hash)
- 
-    # get end date and start date for our keycredentials
-    $endDateTime = ($cert.NotAfter).ToUniversalTime().ToString( "yyyy-MM-ddTHH:mm:ssZ" )
-    $startDateTime = ($cert.NotBefore).ToUniversalTime().ToString( "yyyy-MM-ddTHH:mm:ssZ" )
- 
-    # building our json payload
-    $object = [ordered]@{    
-    keyCredentials = @(       
-         [ordered]@{            
-            customKeyIdentifier = $customKeyIdentifier
-            endDateTime = $endDateTime
-            keyId = $guid1
-            startDateTime = $startDateTime 
-            type = "AsymmetricX509Cert"
-            usage = "Sign"
-            key = $base64pfx
-            displayName = "CN=$fqdn" 
-        },
-        [ordered]@{            
-            customKeyIdentifier = $customKeyIdentifier
-            endDateTime = $endDateTime
-            keyId = $guid2
-            startDateTime = $startDateTime 
-            type = "AsymmetricX509Cert"
-            usage = "Verify"
-            key = $base64cer
-            displayName = "CN=$fqdn"   
-        }
-        )  
-    passwordCredentials = @(
-        [ordered]@{
-            customKeyIdentifier = $customKeyIdentifier
-            displayName = "CN=$fqdn"
-            keyId = $guid1           
-            endDateTime = $endDateTime
-            startDateTime = $startDateTime
-            secretText = $password
-            hint = $null
-        }
-    )
-    }
- 
-Connect-MgGraph -tenantId $tenantId -Scopes Application.ReadWrite.All
-$graphuri = "https://graph.microsoft.com/v1.0/applications/$appObjId"
-Invoke-MgGraphRequest -Method PATCH -Uri $graphuri -Body $object
-
-    $json = $object | ConvertTo-Json -Depth 99
-    Write-Host "JSON Payload:"
-    Write-Output $json
-```
-
-### トークン署名キーを承認する
-
-要求マッピングが有効になっているアプリでは、`appid={client_id}`にを追加してトークン署名キーを検証する必要があります。 次の例は、使用する必要がある OpenID Connect メタデータ ドキュメントの形式を示しています。
-
-```http
-https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration?appid={client-id}
-```
-
-### アプリケーション マニフェストを更新する
-
-シングル テナント アプリの場合は、`acceptMappedClaims` プロパティを`true`でするように設定できます。 [`apiApplication` リソースの種類](https://learn.microsoft.com/ja-jp/graph/api/resources/apiapplication?view=graph-rest-1.0&preserve-view=true#properties)に関するドキュメントに記載されているとおり。 このプロパティを設定すると、アプリケーションでカスタム署名キーを指定せずにクレーム マッピングを使用できるようになります。
-
-警告
-
-マルチテナント アプリでは、acceptMappedClaims プロパティを true に設定しないでください。悪意のあるアクターが、アプリのクレームマッピング ポリシーを作成できるようになる可能性があります。
-
-要求されたトークンの対象者は、Microsoft Entra テナントの検証済みドメイン名を使用する必要があります。つまり、(アプリケーション マニフェストで `Application ID URI` で表される) `identifierUris` を、たとえば `https://contoso.com/my-api` に設定するか、(単に既定のテナント名を使用して) `https://contoso.onmicrosoft.com/my-api` に設定する必要があります。
-
-検証済みドメインを使用していない場合、Microsoft Entra ID から `AADSTS501461` エラー コードが返され、"\_AcceptMappedClaims is only supported for a token audience matching the application GUID or an audience within the tenant's verified domains. Either change the resource identifier or use an application-specific signing key." (\_AcceptMappedClaims は、アプリケーション GUID と一致するトークン対象者、またはテナントの検証済みドメイン内の対象者でのみサポートされます。リソース識別子を変更するか、アプリケーション固有の署名キーを使用してください。) というメッセージが表示されます。
-
-### クレームの詳細オプション
-
-同じクレームを SAML トークンとして公開するには、OIDC アプリケーションに対してクレームの詳細オプションを構成します。 また、SAML2.0 と OIDC の両方の応答トークンに同じクレームを使用するアプリケーションについても同様です。
-
-[要求の管理] ブレードの [ **詳細要求オプション** ] の下にあるチェック ボックスをオンにして、詳細 **要求** オプションを構成します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/mark-app-as-publisher-verified"} -->
-## アプリを発行者確認済みとしてマークする - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/mark-app-as-publisher-verified
-- Service: identity-platform
-- Article date: 2024-05-31
-- Summary: アプリを発行者確認済みとしてマークする方法を説明します。 アプリケーションが発行者確認済みとしてマークされている場合は、発行者 （アプリケーション開発者）が検証プロセスを完了したクラウド パートナー プログラム （CPP） アカウントを使用して組織の真正性を検証し、この CPP アカウントをそのアプリケーション登録に関連付けたことを意味します。
-
-アプリの登録に確認済み発行者が含まれている場合は、アプリの発行者がMicrosoft AI Cloud Partner Program アカウントを使用して自身の ID を[確認](https://learn.microsoft.com/ja-jp/partner-center/verification-responses)し、このアカウントと自身のアプリの登録を関連付けていることを意味します。 この記事では、[発行者の確認](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview)プロセスを完了する方法について説明します。
-
-### クイックスタート
-
-[Microsoft AI Cloud Partner Program](https://learn.microsoft.com/ja-jp/partner-center/intro-to-cloud-partner-program-membership) に既に登録していて、[前提条件](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview#requirements)を満たしている場合は、すぐに始めることができます。
-
-1. [多要素認証](https://aka.ms/PublisherVerificationPreview)を使用して、[アプリ登録ポータル](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-licensing)にサインインします
-2. アプリを選択し、**[ブランド化とプロパティ]** を選択します。
-3. **[Add Partner ID to verify publisher] (発行者を検証するための Partner ID を追加する)** を選択し、表示される要件を確認します。
-4. 自分の Partner One ID を入力し、**[Verify and save] (確認して保存)** を選択します。
-
-具体的な利点、要件、およびよく寄せられる質問の詳細については、[概要](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview)に関するページを参照してください。
-
-### アプリを発行者確認済みとしてマークする
-
-[前提条件](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview#requirements)が満たされていることを確認した後、以下の手順に従って、アプリを発行者確認済みとしてマークします。
-
-1. パートナー センターの Microsoft AI Cloud Partner Program アカウントで、発行者確認済みとしてマークするアプリを変更することが許可されている組織 (Microsoft Entra) アカウントに、[多要素認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-licensing)を使用してサインインします。
-
-    - Microsoft Entra ユーザーには、次のいずれかの[ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)が必要です: アプリケーション管理者、クラウド アプリケーション管理者、全体管理者。
-    - パートナー センターでは、このユーザーには次の[ロール](https://learn.microsoft.com/ja-jp/partner-center/permissions-overview)が必要です。Microsoft AI Cloud Partner Program Admin、または Accounts Admin。
-2. **[アプリの登録]** ブレードに移動します。
-3. 発行者確認済みとしてマークするアプリを選択し、**[ブランド化とプロパティ]** ブレードを開きます。
-4. アプリの[パブリッシャー ドメイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-configure-publisher-domain)が設定されていることを確認します。
-5. テナントのパブリッシャー ドメインまたは DNS 検証済みの[カスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)のいずれかが、CPP アカウントの検証プロセスで使用されたメール アドレスのドメインと一致することを確認します。
-6. ページの下部近くにある **[Add Partner ID to verify publisher] (発行者を検証するための Partner ID を追加する)** を選択します。
-7. **Partner ID** を入力してください。
-
-- 確認プロセスが完了している有効な クラウド パートナー プログラム アカウント。
-
-    - 組織のパートナー グローバル アカウント (PGA)。
-
-1. **[Verify and save]** を選択します。
-2. 要求が処理されるまで待ちます。これには数分かかることがあります。
-3. 確認が成功した場合は、発行者確認ウィンドウが閉じ、**[ブランド化とプロパティ]** ブレードに戻ります。 確認済みの **[発行者の表示名]** の横に、青い確認済みバッジが表示されます。
-4. アプリへの同意を求めるメッセージが表示されるユーザーに対しては、プロセスが正常に終了した直後から、バッジが表示されるようになります。ただし、この情報がシステム全体に複製されるまで、少し時間がかかる場合があります。
-5. アプリケーションにサインインし、確認済みバッジが同意画面に表示されることを確認して、この機能をテストします。 アプリへの同意を既に許可しているユーザーとしてサインインしている場合は、*prompt=consent* クエリ パラメーターを使用して、同意プロンプトを強制することができます。 このパラメーターはテストのみに使用し、アプリの要求にはハードコーディングしないでください。
-6. バッジを表示する追加のアプリについて、必要に応じてこれらの手順を繰り返します。 Microsoft Graph を使用してこの処理を一括ですばやく行うことができ、間もなく PowerShell コマンドレットが利用可能になります。 詳細については、「[Microsoft Graph API の呼び出しを行う](https://learn.microsoft.com/ja-jp/entra/identity-platform/troubleshoot-publisher-verification#making-microsoft-graph-api-calls)」を参照してください。
-
-これで終了です。 プロセス、結果、または一般的な機能に関するフィードバックがある場合は、お知らせください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/migrate-spa-implicit-to-auth-code"} -->
-## 暗黙的な許可から承認ワークフロー フローに JavaScript のシングルページ アプリを移行する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/migrate-spa-implicit-to-auth-code
-- Service: identity-platform
-- Article date: 2025-05-12
-- Summary: MSAL.js 2.x を使用して JavaScript SPA を更新し、PKCE と CORS をサポートする承認コード フローを更新する方法。
-
-Microsoft Authentication Library for JavaScript (MSAL.js) v2.0 では、Microsoft ID プラットフォームでのシングルページ アプリケーションに対する、PKCE、CORS を使用した承認コード フローがサポートされます。 暗黙的な許可を使用して MSAL.js 1.x アプリケーションを MSAL.js 2.0 以降 (以降 *2.x*) と認証コード フローに移行するには、以下のセクションの手順に従います。
-
-MSAL.js 2.x は、ブラウザーで暗黙的な許可のフローではなく承認コード フローをサポートすることで、MSAL.js 1.x よりも強化されています。 MSAL.js 2.x では、暗黙的フローはサポート **されません** 。
-
-### 移行手順を実行する
-
-MSAL.js 2.x と承認コード フローにアプリケーションを更新するには、主に 3 つの手順があります。
-
-1. アプリ登録リダイレクト URI を **Web** プラットフォームから**シングルページ アプリケーション** プラットフォームに切り替えます。
-2. コードを MSAL.js 1.x から **2.x** に更新します。
-3. 登録を共有するすべてのアプリケーションが MSAL.js 2.x と認証コード フローに更新されている場合は、アプリの登録で 暗黙的な許可 を無効にします。
-
-後続のセクションでは、各手順についてさらに詳しく説明します。
-
-### リダイレクト URI を SPA プラットフォームに切り替える
-
-アプリケーションの既存のアプリ登録を使い続ける場合、Microsoft Entra 管理センター を使用し、登録のリダイレクト URI を SPA プラットフォームに更新します。 これを行うと、登録を利用するアプリに対して PKCE および CORS サポートを使用した承認コード フローが有効になります (ただし、アプリケーションのコードを MSAL.js v2.x に更新する必要があります)。
-
-**Web** プラットフォーム リダイレクト URI で現在構成されているアプリの登録については、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**App 登録**に移動し、アプリケーションを選択して、[**認証**] を選択します。
-3. [**リダイレクト URI] の** [**Web** プラットフォーム] タイルで、URI を移行する必要があることを示す警告バナーを選択します。
-
-    [Image: Entra 管理センターの Web アプリ タイルの暗黙的なフロー警告バナー。]
-4. アプリケーションで MSAL.js 2.x を使用するもののみリダイレクト URI *を*選択し、次に [**設定**] を選択します。
-
-    [Image: Entra 管理センターの SPA ペインでリダイレクト URI ペインを選択します。]
-
-これらのリダイレクト URI が **シングルページ アプリケーション** プラットフォーム タイルに表示され、承認コード フローでの CORS のサポートと、これらの URI に対する PKCE が有効であることが示されます。
-
-[Image: Azure portal でのアプリ登録のシングルページ アプリケーション タイル]
-
-### コードを MSAL.js 2.x に更新する
-
-MSAL 1.x で、次のように UserAgentApplication を初期化し、アプリケーション インスタンスを作成しました。
-
-```javascript
-// MSAL 1.x
-import * as msal from "msal";
-
-const msalInstance = new msal.UserAgentApplication(config);
-```
-
-MSAL 2.x では、代わりに [PublicClientApplication][msal-js-publicclientapplication] を初期化します。
-
-```javascript
-// MSAL 2.x
-import * as msal from "@azure/msal-browser";
-
-const msalInstance = new msal.PublicClientApplication(config);
-```
-
-コードに加える必要があるその他の変更については、GitHub の [移行ガイド](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/v1-migration.md) を参照してください。
-
-### 暗黙的な許可設定の無効化
-
-このアプリ登録とそのクライアント ID を使用するすべての運用アプリケーションを MSAL 2.x と承認コード フローに更新したら、アプリ登録の **[認証** ] メニューの下にある暗黙的な許可設定をオフにする必要があります。
-
-アプリ登録で暗黙的な許可設定のチェックマークをオフにすると、登録とそのクライアント ID を利用するすべてのアプリケーションに対して暗黙的フローが無効になります。
-
-すべてのアプリケーションを MSAL.js 2.x と [PublicClientApplication][msal-js-publicclientapplication] に更新する前に、暗黙的な許可フローを無効に**しないでください**。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/mobile-sso-support-overview"} -->
-## 開発するモバイル アプリでシングル サインオンとアプリ保護ポリシーをサポートする - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/mobile-sso-support-overview
-- Service: identity-platform / workforce
-- Article date: 2020-10-14
-- Summary: MicrosoftID プラットフォームを使用し、Microsoft Entra ID と統合してシングル サインオンとアプリ保護ポリシーをサポートするモバイル アプリケーションの構築に関する説明と概要。
-
-**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
-
-シングル サインオン (SSO) は、アプリ ユーザーに簡単で安全なログインを提供する、Microsoft ID プラットフォームと Microsoft Entra ID の重要なオファリングです。 さらに、アプリ保護ポリシー (APP) を使用すると、ユーザーのデータを安全に保つ主要なセキュリティ ポリシーをサポートできます。 これらの機能を併用することにより、ユーザーのログインとアプリのデータの管理がセキュリティで保護されます。
-
-この記事では、SSO と APP が重要である理由について説明し、これらの機能をサポートするモバイル アプリケーションをビルドするための概略的なガイダンスを示します。 これは、電話とタブレットの両方のアプリに適用されます。 組織の Microsoft Entra テナント全体に SSO をデプロイする IT 管理者は、[シングル サインオンのデプロイを計画するためのガイダンス](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/plan-sso-deployment)を確認してください。
-
-### シングル サインオンとアプリ保護ポリシーについて
-
-[シングル サインオン (SSO)](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/plan-sso-deployment) を使用すると、ユーザーは 1 回サインインするだけで、資格情報を再入力することなく他のアプリケーションにアクセスできます。 これにより、アプリへのアクセスが簡単になり、ユーザーがユーザー名とパスワードの長いリストを記憶する必要がなくなります。 これをアプリに実装すると、アプリへのアクセスと使用が簡単になります。
-
-さらに、アプリでシングル サインオンを有効にすると、[パスワードなしログイン](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)などの先進認証を使用する新しい認証メカニズムがロック解除されます。 ユーザー名とパスワードは、アプリケーションに対する最も一般的な攻撃ベクトルの 1 つであり、SSO を有効にすると、条件付きアクセスまたはパスワードレス ログインを適用して、セキュリティを強化したり、より安全な認証メカニズムに依存したりすることで、このリスクを軽減できます。 最後に、シングル サインオンを有効にすると、[シングル サインアウト](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc#single-sign-out)も有効になります。これは、共有デバイスで使用される作業アプリケーションのような状況で役立ちます。
-
-[アプリ保護ポリシー (APP)](https://learn.microsoft.com/ja-jp/mem/intune/apps/app-protection-policy) を使用すると、組織のデータが安全に格納され続けます。 これにより、企業はアプリ内のデータを管理および保護し、アプリとそのデータにアクセスできるユーザーを制御できるようになります。 アプリ保護ポリシーを実装すると、アプリは条件付きアクセス ポリシーによって保護されているリソースにユーザーを接続し、他の保護されたアプリとの間で安全にデータを転送することができます。 アプリ保護ポリシーによってロック解除されるシナリオには、アプリを開くために PIN を要求する、アプリ間のデータ共有を制御する、会社のアプリ データが個人用ストレージの場所に保存されないようにする、などがあります。
-
-### シングル サインオンの実装
-
-アプリでシングル サインオンを利用できるようにするには、次のことをお勧めします。
-
-#### Microsoft 認証ライブラリ (MSAL) を使用する
-
-アプリケーションでシングル サインオンを実装する場合は、[Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用することをお勧めします。 MSAL を使用すると、最小限のコードおよび API 呼び出しでアプリに認証を追加し、[Microsoft ID プラットフォーム](https://learn.microsoft.com/ja-jp/entra/identity-platform/)のすべての機能を取得して、セキュリティで保護された認証ソリューションのメンテナンスを Microsoft で処理できるようにすることができます。 既定では、MSAL によってアプリケーションの SSO サポートが追加されます。 さらに、アプリ保護ポリシーも実装する場合は、MSAL の使用が必須となります。
-
-注
-
-埋め込み Web ビューを使用するように MSAL を構成することもできます。 この場合は、シングル サインオンが阻止されます。 SSO を確実に機能させるには、既定の動作 (つまり、システム Web ブラウザー) を使用します。
-
-iOS アプリケーションの場合、MSAL を使用してサインインを設定する方法と、[さまざまな SSO シナリオで MSAL を構成するためのガイダンス](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-v2-ios)を示す[クイック スタート](https://learn.microsoft.com/ja-jp/entra/msal/objc/single-sign-on-macos-ios)があります。
-
-Android アプリケーションの場合は、MSAL を使用してサインインを設定する方法を示す[クイックスタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-v2-android)と、[Android で MSAL を使用してクロスアプリ SSO を有効にする方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-android-single-sign-on)についてのガイダンスが用意されています。
-
-#### システム Web ブラウザーを使用する
-
-対話型の認証には Web ブラウザーが必要です。 MSAL 以外の先進認証ライブラリ (つまり、他の OpenID Connect または SAML ライブラリ) を使用するモバイル アプリの場合、あるいは独自の認証コードを実装する場合は、認証画面としてシステム ブラウザーを使用して SSO を有効にする必要があります。
-
-Google では、Android アプリケーションでこれを行うためのガイダンス: 「[Chrome Custom Tabs - Google Chrome](https://developer.chrome.com/multidevice/android/customtabs)」(Chrome のカスタム タブ - Google Chrome) が用意されています。
-
-Apple では、iOS アプリケーションでこれを行うためのガイダンス: 「[Authenticating a User Through a Web Service | Apple Developer Documentation](https://developer.apple.com/documentation/authenticationservices/authenticating_a_user_through_a_web_service)」(Web サービスを使用したユーザーの認証 | Apple 開発者ドキュメント) が用意されています。
-
-ヒント
-
-[Apple デバイス用の SSO プラグイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/apple-sso-plugin)を使用すると、Intune により、管理対象デバイスで埋め込み Web ビューを使用する iOS アプリに対して SSO が許可されます。 すべてのユーザーに対して SSO を有効にするアプリを開発するための最適なオプションとして、MSAL とシステム ブラウザーを使用することをお勧めします。ただし、この場合、SSO を使用できない一部のシナリオで SSO が許可されます。
-
-### アプリ保護ポリシーを有効にする
-
-アプリ保護ポリシーを有効にするには、[Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用します。 MSAL は Microsoft ID プラットフォームの認証および承認ライブラリであり、Intune SDK はこれと連動するように開発されています。
-
-また、認証にブローカー アプリを使用する必要があります。 ブローカーにより、アプリのコンプライアンスを確保するために、アプリケーションとデバイスの情報を提供するようアプリに要求されます。 [ブローカー認証](https://support.microsoft.com/account-billing/sign-in-to-your-accounts-using-the-microsoft-authenticator-app-582bdc07-4566-4c97-a7aa-56058122714c)に、iOS ユーザーは [Microsoft Authenticator アプリ](https://play.google.com/store/apps/details?id=com.microsoft.windowsintune.companyportal)を使用し、Android ユーザーは Microsoft Authenticator アプリまたは[ポータル サイト アプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-android-single-sign-on)を使用します。 既定では、MSAL によって、認証要求を満たすための最初の選択肢としてブローカーが使用されます。したがって、既製の MSAL を使用する場合、認証のためのブローカーの使用がアプリに対して自動的に有効になります。
-
-最後に、アプリ保護ポリシーを有効にするために、アプリに [Intune SDK を追加](https://learn.microsoft.com/ja-jp/mem/intune/developer/app-sdk-get-started)します。 ほとんどの場合、SDK はインターセプト モデルに従い、アプリ保護ポリシーが自動的に適用されて、アプリで実行されているアクションが許可されるかどうかが判断されます。 特定のアクションに制限があるかどうかをアプリに通知するために、手動で呼び出すことができる API もあります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/msal-acquire-cache-tokens"} -->
-## Microsoft Authentication Library (MSAL) を使用してトークンを取得しキャッシュする - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-acquire-cache-tokens
-- Service: identity-platform
-- Article date: 2025-05-14
-- Summary: MSAL を使用したトークンの取得とキャッシュについて説明します。
-
-[Access tokens](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens) enable clients to securely call web APIs protected by Azure. Microsoft Authentication Library (MSAL) を使用してトークンを取得するには、いくつかの方法があります。 Web ブラウザーを使用したユーザー操作が必要なものもあれば、ユーザーの操作を必要としないものもあります。 通常、トークンを取得するために使われる方法は、アプリケーションがパブリック クライアント アプリケーション (デスクトップまたはモバイル) か、機密クライアント アプリケーション (Web アプリ、Web API、またはデーモン アプリ) かによって異なります。
-
-MSAL では、トークンは取得された後でキャッシュされます。 アプリケーション コードでは、他の手段でトークンの取得を試行する前に、まず、キャッシュからのトークンの自動的な取得を試みる必要があります。
-
-また、キャッシュからアカウントを削除することで、トークン キャッシュをクリアすることもできます。 ただし、これによってブラウザーにあるセッション Cookie が削除されることはありません。
-
-### トークンを取得するときのスコープ
-
-[Scopes](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview) are the permissions that a web API exposes that client applications can request access to. クライアント アプリケーションでは、Web API にアクセスするためのトークンを取得するために認証要求を行うとき、これらのスコープに対するユーザーの同意を要求します。 MSAL を使うと、Microsoft ID プラットフォーム API にアクセスするためのトークンを取得できます。 v2.0 プロトコルでは、リソースではなくスコープが要求で使用されます。 受け付けるトークンのバージョンに関する Web API の構成に基づいて、v2.0 エンドポイントから MSAL にアクセス トークンが返されます。
-
-いくつかの MSAL のトークン取得方法には、`scopes` パラメーターが必要です。 `scopes` パラメーターは、要求された必要とするアクセス許可とリソースを宣言する文字列のリストです。 よく知られたスコープとしては、[Microsoft Graph アクセス許可](https://learn.microsoft.com/ja-jp/graph/permissions-reference)があります。
-
-#### Web API のスコープを要求する
-
-アプリケーションでリソース API に対する特定のアクセス許可を備えたアクセス トークンを要求する必要がある場合、API のアプリ ID URI を含むスコープを、`<app ID URI>/<scope>` 形式で渡します。
-
-さまざまなリソースのスコープ値の例を次に示します。
-
-- Microsoft Graph API: `https://graph.microsoft.com/User.Read`
-- カスタム Web API: `api://aaaabbbb-0000-cccc-1111-dddd2222eeee/api.read`
-
-スコープ値の形式は、アクセス トークンを受け取るリソース (API) と、それが受け入れる `aud` 要求の値によって異なります。
-
-Microsoft Graph の場合のみ、`user.read` スコープは `https://graph.microsoft.com/User.Read` にマップされ、両方のスコープ形式を同じ意味で使用できます。
-
-Azure Resource Manager API (`https://management.core.windows.net/`) などの特定の Web API では、アクセス トークンの audience クレーム (`/`) に末尾のスラッシュ (`aud`) が必要です。 この場合は、二重スラッシュ (`https://management.core.windows.net//user_impersonation`) を含めて、スコープを `//` として渡します。
-
-その他の API では、スコープ値に*スキームやホストが含まれない*ことが必要になる場合があり、アプリ ID (GUID) とスコープ名のみを想定する場合もあります。次に例を示します。
-
-```json
-00001111-aaaa-2222-bbbb-3333cccc4444/api.read
-```
-
-Tip
-
-ダウンストリーム リソースが制御下にない場合、アクセス トークンをリソースに渡すときに `401` またはその他のエラーが発生した場合は、異なるスコープ値の形式 (たとえば、スキームとホストを含めたり省略したりする) を試すことが必要な場合もあります。
-
-#### 増分同意のために動的スコープを要求する
-
-アプリケーションによって提供される機能やその要件が変更されると、スコープ パラメーターを使用して、必要に応じて追加のアクセス許可を要求できます。 Such *dynamic scopes* allow your users to provide incremental consent to scopes.
-
-たとえば、ユーザーをサインインさせますが、最初はすべてのリソースへのアクセスを拒否します。 その後、トークン取得メソッドで予定表のスコープを要求して、そうすることへのユーザーの同意を取得することにより、ユーザーの予定表を表示する機能を提供できます。 たとえば、`https://graph.microsoft.com/User.Read` と `https://graph.microsoft.com/Calendar.Read` のスコープを要求して行います。
-
-### (キャッシュからの) トークンの自動的な取得
-
-MSAL は、1 つのトークン キャッシュ (または、機密クライアント アプリケーションの場合は 2 つのキャッシュ) を保持しており、取得した後のトークンをキャッシュします。 多くの場合、トークンを自動的に取得しようとすると、キャッシュ内のトークンに基づいて、より多くのスコープを備える別のトークンが取得されます。 また、期限切れが近いトークンを更新することもできます (トークン キャッシュには更新トークンも含まれるため)。
-
-#### パブリック クライアント アプリケーションの推奨される呼び出しパターン
-
-アプリケーションのソース コードでは、まず、キャッシュからトークンを自動的に取得することを試みる必要があります。 メソッドの呼び出しで "UI が必要" エラーまたは例外が返される場合、他の手段でトークンの取得を試みます。
-
-There are two flows where you **should not** attempt to silently acquire a token:
-
-- [クライアント資格情報フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#client-credentials)では、ユーザー トークン キャッシュは使用されず、アプリケーション トークン キャッシュが使用されます。 この方法では、セキュリティ トークン サービス (STS) に要求を送信する前に、このアプリケーション トークン キャッシュの確認が行われます。
-- Web アプリの[承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#authorization-code)では、ユーザーをサインインさせることでアプリケーションが取得したコードを引き換えて、より多くのスコープに同意させます。 (アカウントでなく) コードがパラメーターとして渡されるため、メソッドはコードを引き換える前にキャッシュを参照することができません。そのため、サービスの呼び出しを起動します。
-
-#### 承認コード フローが使用される Web アプリで推奨される呼び出しパターン
-
-[OpenID Connect 認可コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc)が使われる Web アプリケーションの場合、コントローラーで推奨されるパターンは次のとおりです。
-
-- カスタマイズされたシリアル化を使用してトークン キャッシュで機密クライアント アプリケーションをインスタンス化します。
-- 承認コード フローを使用してトークンを取得します
-
-### Acquiring tokens
-
-トークンを取得する方法は、アプリケーションがパブリック クライアントか機密クライアントかによって決まります。
-
-#### パブリック クライアント アプリケーション
-
-パブリック クライアント アプリケーション (デスクトップとモバイル) では、以下のことができます。
-
-- UI またはポップアップ ウィンドウを使用してユーザーをサインインさせ、対話形式でトークンを取得します。
-- ドメインまたは Azure に参加済みの Windows コンピューターでデスクトップ アプリケーションが実行されている場合、[統合 Windows 認証](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#integrated-windows-authentication-iwa) (IWA および Kerberos) を使用して、サインインしたユーザーのトークンを、確認を表示せずに取得します。
-- .NET Framework デスクトップ クライアント アプリケーションで、[ユーザー名とパスワード](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#usernamepassword-ropc)を使用してトークンを取得します (推奨されません)。 機密クライアント アプリケーションでは、ユーザー名とパスワードを使わないでください。
-- Web ブラウザーがないデバイスで実行されているアプリケーションでは、[デバイス コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#device-code)を使用してトークンを取得します。 ユーザーは URL とコードを提供された後、別のデバイスの Web ブラウザーに移動し、コードを入力してサインインします。 その後、Microsoft Entra ID はブラウザーのないデバイスにトークンを送り返します。
-
-#### 機密クライアント アプリケーション
-
-機密クライアント アプリケーション (Web アプリ、Web API、または Windows サービスなどのデーモン アプリ) の場合は、以下のことができます。
-
-- **クライアント資格情報フロー**を使用して、ユーザーではなく[アプリケーション自体に対する](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#client-credentials)トークンを取得します。 この手法は、同期ツールに対して、または特定のユーザーではなくユーザー一般を処理するツールに対して、使用できます。
-- ユーザーに代わって API を呼び出す Web API に対しては、[On-Behalf-Of (OBO) フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#on-behalf-of-obo)を使用します。 ユーザー アサーションに基づいてトークンを取得するため、アプリケーションはクライアントの資格情報で識別されます (たとえば、SAML または JWT トークン)。 このフローは、サービス間呼び出しで特定のユーザーのリソースにアクセスする必要があるアプリケーションによって使用されます。 トークンは、ユーザー単位ではなくセッション単位でキャッシュする必要があります。
-- Web アプリでは、ユーザーが承認要求 URL でサインインした後、[承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows#authorization-code)を使用してトークンを取得します。 OpenID Connect アプリケーションでは、通常、このメカニズム (ユーザーは OpenID Connect を使用してサインイン可能) を使用してから、ユーザーに代わって Web API にアクセスします。 トークンは、ユーザー単位またはセッション単位でキャッシュできます。 ユーザーベースでトークンをキャッシュする場合は、Microsoft Entra ID が条件付きアクセス ポリシーの状態を頻繁に確認できるように、セッションの有効期間を制限することをお勧めします。
-
-### Authentication results
-
-クライアントがアクセス トークンを要求すると、Microsoft Entra ID はアクセス トークンに関するメタデータを含む認証結果も返します。 この情報には、アクセス トークンの有効期限や、それが有効なスコープが含まれます。 このデータを使用すると、アプリはアクセス トークン自体を解析しなくても、そのアクセス トークンのインテリジェントなキャッシュを実行できます。 認証結果では以下が公開されます。
-
-- The [access token](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens) for the web API to access resources. This string is usually a Base64-encoded JWT, but the client should **never** look inside the access token. この形式が変わらないことは保証されておらず、リソース用に暗号化できます。 クライアント上のアクセス トークンのコンテンツに応じてコードを記述している人は、エラーとクライアント ロジックの中断を起こす最も一般的な原因の 1 つです。
-- The [ID token](https://learn.microsoft.com/ja-jp/entra/identity-platform/id-tokens) for the user (a JWT).
-- トークンの有効期限。トークンの有効期限が切れる日付と時刻を示します。
-- テナント ID には、ユーザーが見つかったテナントが含まれています。 ゲスト ユーザー (Microsoft Entra B2B のシナリオ) の場合、テナント ID は一意のテナントではなく、ゲスト テナントです。 トークンがユーザーの名前で提供されると、認証結果にはこのユーザーに関する情報も含まれます。 (アプリケーションの) ユーザーなしでトークンが要求される機密クライアント フローの場合、このユーザー情報は null です。
-- トークンが発行されたスコープ。
-- ユーザーの一意の ID。
-
-### (上級) バックグラウンドのアプリやサービスで、キャッシュされたユーザーのトークンにアクセスする
-
-不在のユーザーに代わって操作を続けられるよう、アクセス トークン キャッシュの使用をバックグラウンドのアプリ、API、サービスに許可するため、MSAL のトークン キャッシュ実装を利用できます。 これは特に、ユーザーがフロントエンド Web アプリを終了した後、バックグラウンドのアプリやサービスがユーザーの代わりに作業を続けなければならない場合に便利です。
-
-Today, most background processes use [application permissions](https://learn.microsoft.com/ja-jp/graph/auth/auth-concepts#microsoft-graph-permissions) when they need to work with a user's data without them being present to authenticate or reauthenticate. アプリケーションのアクセス許可は多くの場合、特権の昇格を必要とする管理者の同意を必要とするため、不要な衝突が発生します。その理由は、開発者のアプリに対してユーザーが最初に同意した以上のアクセス権を取得することを開発者が意図しなかったことにあります。
-
-GitHub にあるこのコード サンプルからは、バックグラウンド アプリから MSAL のトークン キャッシュにアクセスすることでこの不要な衝突を回避する方法を確認できます。
-
-[バックグラウンドのアプリ、API、サービスからログイン ユーザーのトークン キャッシュにアクセスする](https://github.com/Azure-Samples/ms-identity-dotnet-advanced-token-cache)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/msal-authentication-flows"} -->
-## MSAL での認証フローのサポート - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-authentication-flows
-- Service: identity-platform
-- Article date: 2025-03-21
-- Summary: アプリを効果的にセキュリティで保護するために、承認コード、クライアント資格情報、デバイス コードなど、MSAL でサポートされる認証フローについて説明します。
-
-Microsoft Authentication Library (MSAL) では、さまざまなアプリケーションの種類とシナリオで使用できる複数の承認許可および関連付けられたトークン・フローがサポートされています。
-
-| 認証フロー | 可能になること | サポートされているアプリケーションの種類 |
-| --- | --- | --- |
-| 承認コード | ユーザーに代わって、ユーザーのサインインと Web API へのアクセスを行います。 | [デスクトップ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-app-configuration)[モバイル](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-mobile-app-configuration)[シングルページ アプリ (SPA)](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-spa-app-registration) (PKCE が必要) [ウェブ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-web-api-call-api-app-configuration) |
-| クライアント資格情報 | アプリケーション自体の ID を使用して Web API にアクセスします。 通常は、サーバー間通信や、ユーザー操作を必要としない自動化されたスクリプトに使用されます。 | [デーモン](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-daemon-app-configuration) |
-| デバイス コード | スマート TV や IoT デバイスなど、入力に制約のあるデバイスでユーザーに代わって、ユーザーのサインインと Web API へのアクセスを行います。 コマンド ライン インターフェイス (CLI) アプリケーションでも使用されます。 | [デスクトップ、モバイル](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-acquire-token-device-code-flow) |
-| 暗黙的な許可 | ユーザーに代わって、ユーザーのサインインと Web API へのアクセスを行います。 *このフローは使用しないでください。代わりに PKCE で承認コードを使用してください。* | \* [シングルページ アプリ (SPA)](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-spa-app-registration) \* [ウェブ](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-web-api-call-api-app-configuration) |
-| On-Behalf-of (OBO) | ユーザーに代わって、"アップストリーム" Web API から "ダウンストリーム" Web API にアクセスします。 ユーザーの ID と委任されたアクセス許可は、アップストリーム API からダウンストリーム API に渡されます。 | [Web API](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-web-api-call-api-app-configuration) |
-| ユーザー名/パスワード (ROPC) | アプリケーションはパスワードを直接処理することによって、ユーザーをサインインさせることができます。 *このフローは使用しないでください。* | [デスクトップ、モバイル](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-acquire-token-username-password) |
-| 統合 Windows 認証 (IWA) | ドメインまたは Microsoft Entra 参加済みコンピューター上のアプリケーションが、(ユーザーからの UI 操作なしで) トークンを自動的に取得 *できるようにします。Workforce テナントのみ*。 | [デスクトップ、モバイル](https://learn.microsoft.com/ja-jp/entra/identity-platform/scenario-desktop-acquire-token-integrated-windows-authentication) |
-
-### トークン
-
-アプリケーションでは、1 つ以上の認証フローを使用できます。 各フローでは、認証、承認、トークンの更新に特定のトークンの種類が使用され、一部では承認コードも使用されます。
-
-| 認証フローまたはアクション | 必要 | ID トークン | アクセス トークン | 更新トークン | Authorization code (承認コード) |
-| --- | --- | --- | --- | --- | --- |
-| [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) |  | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] | [Image: 承認フローは更新トークンに対して機能する] | [Image: 承認コードは機能する] |
-| [クライアント資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) |  |  | [Image: 承認フローはアクセス トークンに対して機能する] (アプリのみ) |  |  |
-| [デバイス コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-device-code) |  | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] | [Image: 承認フローは更新トークンに対して機能する] |  |
-| [暗黙的なフロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-implicit-grant-flow) |  | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] |  |  |
-| [On-Behalf-Of フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow) | アクセス トークン | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] | [Image: 承認フローは更新トークンに対して機能する] |  |
-| [ユーザー名/パスワード](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc) (ROPC) | ユーザー名、パスワード | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] | [Image: 承認フローは更新トークンに対して機能する] |  |
-| [ハイブリッド OIDC フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-protocols-oidc#protocol-diagram-access-token-acquisition) |  | [Image: 承認フローは ID トークンに対して機能する] |  |  | [Image: 承認コードは機能する] |
-| [更新トークンの使用](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow#refresh-the-access-token) | 更新トークン | [Image: 承認フローは ID トークンに対して機能する] | [Image: 承認フローはアクセス トークンに対して機能する] | [Image: 承認フローは更新トークンに対して機能する] |  |
-
-#### 対話型と非対話型の認証
-
-これらのフローのいくつかでは、対話型と非対話型の両方のトークンの取得がサポートされています。
-
-- **対話型** - ユーザーに対して、承認サーバーから入力を求めるプロンプトが出される場合があります。 たとえば、サインインを要求したり、多要素認証 (MFA) を実行したり、追加のリソース アクセス許可に対する同意を付与したりすることができます。
-- **非対話型 (サイレント)** - ユーザーに入力を求めるプロンプトを*出せません*。 "サイレント" トークン取得とも呼ばれ、アプリケーションは、承認サーバーがユーザーに入力を求めるプロンプトを*出さない*方法を使用してトークンを取得します。
-
-MSAL ベースのアプリケーションでは、最初にトークンをサイレントで取得しようとします。その後、非対話型での試行が失敗した場合にのみ対話型の方法を試みます。 このパターンの詳細については、「[Microsoft Authentication Library (MSAL) を使用してトークンを取得し、キャッシュする](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-acquire-cache-tokens)」を参照してください。
-
-### Authorization code (承認コード)
-
-[OAuth 2.0 承認コード付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)は、Web アプリ、シングルページ アプリ (SPA)、ネイティブ (モバイルおよびデスクトップ) アプリで、Web API などの保護されたリソースにアクセスへのアクセス権を付与するために使用できます。
-
-ユーザーが Web アプリケーションにサインインすると、アプリケーションは、Web API を呼び出すアクセス トークンに引き換えることができる承認コードを受け取ります。
-
-下の図では、アプリケーションは次の処理を行います。
-
-1. アクセス トークンと引き換えられた承認コードを要求します
-2. アクセス トークンを使用して Web API (Microsoft Graph) を呼び出します
-
-[Image: 承認コード フローの図。]
-
-#### 承認コードの制約
-
-- シングルページ アプリケーションでは、承認コード付与フローを使用するときに、*Proof Key for Code Exchange (PKCE)* が必要です。 PKCE は MSAL でサポートされています。
-- OAuth 2.0 仕様では、承認コードを使用してアクセス トークンを "1 回だけ" 引き換える必要があります。
-
-    同じ承認コードを使用してアクセス トークンを複数回取得しようとすると、Microsoft ID プラットフォームから次のようなエラーが返されます。 一部のライブラリとフレームワークでは自動的に承認コードが要求されるため、そのような場合に手動でコードを要求した場合にもこのエラーが発生します。
-
-    ```console
-    AADSTS70002: Error validating credentials. AADSTS54005: OAuth2 Authorization code was already redeemed, please retry with a new valid code or use an existing refresh token.
-    ```
-
-### クライアント資格情報
-
-[OAuth 2.0 クライアントの資格情報フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)により、アプリケーションの ID を使って Web でホストされているリソースにアクセスできます。 この種類の許可は、バックグラウンドでの実行が必要なサーバー間の相互作用に使用され、ユーザーとの即時の相互動作は必要ありません。 これらのアプリケーションは、デーモンまたはサービス アカウントと呼ばれます。
-
-クライアント資格情報許可フローでは、Web サービス (Confidential クライアント) が別の Web サービスを呼び出すときに、ユーザーを偽装する代わりに、独自の資格情報を使用して認証することができます。 このシナリオでは、クライアントは通常、中間層の Web サービス、デーモン サービス、または Web サイトです。 高いレベルの保証では、Microsoft ID プラットフォームにより、呼び出し元サービスが、資格情報として (共有シークレットではなく) 証明書を使用することもできます。
-
-#### アプリケーション シークレット
-
-下の図では、アプリケーションは次の処理を行います。
-
-1. アプリケーションのシークレットまたはパスワード資格情報を使用してトークンを取得します
-2. トークンを使用してリソースの要求を行います
-
-[Image: パスワードを使用する機密クライアントの図。]
-
-#### 証明書
-
-下の図では、アプリケーションは次の処理を行います。
-
-1. 証明書の資格情報を使用してトークンを取得します
-2. トークンを使用してリソースの要求を行います
-
-[Image: 証明書を使用する機密クライアントの図。]
-
-これらのクライアント資格情報では以下のことが必要です。
-
-- Microsoft Entra ID に登録されている
-- コード内の機密クライアント アプリケーションのオブジェクトの構築時に渡される
-
-#### クライアント資格情報の制約
-
-機密クライアントフローは、Android、iOS、UWP などのモバイル プラットフォームでは**サポートされません**。 モバイル アプリケーションは、資格情報の機密性を保証できないパブリック クライアント アプリケーションと見なされます。
-
-### デバイス コード
-
-[OAuth 2.0 デバイス コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-device-code)では、ユーザーがスマート TV、IoT デバイス、プリンターなどの入力制限のあるデバイスにサインインできます。 Microsoft Entra ID による対話型認証には Web ブラウザーが必要です。 Web ブラウザーを提供しないデバイスまたはオペレーティング システムでは、ユーザーはデバイス コード フローによって別のデバイス (コンピューターや携帯電話など) を使用して対話形式でサインインできます。
-
-デバイス コード フローを使用すると、アプリケーションでは、これらのデバイスおよびオペレーティング システム用に設計された 2 ステップ プロセスを通じてトークンを取得します。 このようなアプリケーションには、IoT デバイスで実行されているアプリケーションやコマンドライン インターフェイス (CLI) ツールなどがあります。
-
-次の図をご覧ください。
-
-1. ユーザー認証が必要になるたびに、アプリがコードを提供し、ユーザーに別のデバイス (インターネットに接続されたスマートフォンなど) を使用して特定の URL (たとえば、`https://microsoft.com/devicelogin`) に移動するよう求めます。 その後、ユーザーはコードの入力を求められ、必要に応じて、同意のプロンプトや[多要素認証](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-howitworks)を含む通常の認証エクスペリエンスが実行されます。
-2. 認証が成功すると、コマンドライン アプリはバック チャネル経由で必要なトークンを受信し、それらを使用して必要な Web API の呼び出しを実行します。
-
-[Image: デバイス コード フローの図。]
-
-#### デバイス コードの制約
-
-- デバイス コード フローは、パブリック クライアント アプリケーションでのみ使用できます。
-- MSAL でパブリック クライアント アプリケーションを初期化する場合は、次のいずれかの形式の機関を使用します。
-    - テナント: `https://login.microsoftonline.com/{tenant}/,` ここで、`{tenant}` は、テナント ID またはテナントに関連付けられているドメイン名です。
-    - 職場または学校のアカウント: `https://login.microsoftonline.com/organizations/`
-
-### Implicit grant (暗黙的な付与)
-
-暗黙的な許可フローは、クライアント側のシングルページ アプリケーション (SPA) で推奨される、よりセキュアなトークン許可フローとして、[PKCE を使用した承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)に置き換えられました
-
-警告
-
-暗黙的な許可フローを使用することは推奨されなくなりました。 SPA を構築する場合は、代わりに PKCE を使用した承認コード フローを使用してください。
-
-JavaScript で記述されたシングルページ Web アプリ (Angular、Vue.js、React.js などのフレームワークを含む) がサーバーからダウンロードされ、そのコードがブラウザーで直接実行されます。 クライアント側のコードが Web サーバーではなくブラウザーで実行されるため、従来のサーバー側の Web アプリケーションとは異なるセキュリティ特性を持ちます。 承認コード フローに対して Proof Key for Code Exchange (PKCE) が使用可能になる前は、アクセストークンを取得する際の応答性と効率を向上させるために、暗黙的な許可フローが SPA によって使用されていました。
-
-[OAuth 2.0 の暗黙的な許可のフロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-implicit-grant-flow)では、バックエンド サーバーとの資格情報交換を実行しなくても、アプリによって Microsoft ID プラットフォームからアクセス トークンを取得できます。 暗黙的な許可フローを使用すると、アプリで、ユーザーのサインイン、セッションの維持、ユーザー エージェント (通常は Web ブラウザー) によってダウンロードおよび実行される JavaScript コード内からの他の Web API のトークンの取得が可能になります。
-
-[Image: 暗黙的な許可のフローの図]
-
-#### 暗黙的な許可の制約
-
-暗黙的な許可フローには、Electron や React Native などのクロスプラットフォーム JavaScript フレームワークを使用するアプリケーション シナリオは含まれていません。 このようなクロスプラットフォーム フレームワークでは、それらが動作するデスクトップおよびモバイルのネイティブ プラットフォームと対話するための追加の機能が必要です。
-
-暗黙的モードで発行されたトークンには、URL によってブラウザーに返されるために**長さの制限**があります (`response_mode` は `query` または `fragment` のいずれか)。 一部のブラウザーでは、ブラウザーのバー内の URL の長さが制限され、長すぎると失敗します。 そのため、これらの暗黙的なフロー トークンには `groups` または `wids` 要求が含まれていません。
-
-### オンビハーフ・オブ (OBO)
-
-[OAuth 2.0 の On-Behalf-Of 認証フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)は、アプリケーションでサービスまたは Web API を呼び出し、それがさらに別のサービスまたは Web API を呼び出す必要がある場合に、使用されます。 その目的は、委任されたユーザー ID とアクセス許可を要求チェーンを介して伝達することです。 中間層サービスがダウンストリーム サービスに認証済み要求を発行するには、そのサービスは Microsoft ID プラットフォームからのアクセス トークンをユーザーに*代わって*セキュリティ保護する必要があります。
-
-次の図をご覧ください。
-
-1. アプリケーションは Web API 用のアクセス トークンを取得します。
-2. クライアント (Web、デスクトップ、モバイル、またはシングルページ アプリケーション) が保護された Web API を呼び出し、HTTP 要求の認証ヘッダーのベアラー トークンとしてアクセス トークンを追加します。 Web API がユーザーを認証します。
-3. クライアントが Web API を呼び出すと、Web API はユーザーの代わりに別のトークンを要求します。
-4. 保護された Web API は、このトークンを使用して、ユーザーの代わりにダウンストリームの Web API を呼び出します。 Web API は、他のダウンストリーム API のトークンを (ただし、ここでも同じユーザーの代わりとして) 後で要求することもできます。
-
-[Image: on-behalf-of フローの図。]
-
-### ユーザー名/パスワード (ROPC)
-
-[OAuth 2.0 のリソース所有者のパスワード資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc) (ROPC) の付与により、アプリケーションでは、ユーザーのパスワードを直接処理することでユーザーをサインインさせることができます。 デスクトップ アプリケーションでは、ユーザー名/パスワードのフローを使ってサイレントにトークンを取得できます。 アプリケーションを使用するときに UI は必要ありません。
-
-警告
-
-ROPC フローは非推奨となりました。より安全なフローを使用してください。 移行 [ガイダンスについては、このガイド](https://aka.ms/msal-ropc-migration) に従ってください。 ROPC には、高度な信頼と資格情報の公開が必要です。詳細については、「 [パスワードの増大する問題の解決策とは」](https://news.microsoft.com/features/whats-solution-growing-problem-passwords-says-microsoft/)を参照してください。
-
-下の図では、アプリケーションは次の処理を行います。
-
-1. ID プロバイダーにユーザー名とパスワードを送信することによって、トークンを取得します
-2. トークンを使用して Web API を呼び出します
-
-[Image: ユーザー名/パスワード フローの図。]
-
-Windows ドメインに参加済みのマシン上でサイレントにトークンを取得する場合は、ROPC ではなく統合 Windows 認証 (IWA) をお勧めします。 その他のシナリオでは、デバイス コード フローを使用してください。
-
-#### ROPC の制約
-
-ROPC フローを使用するアプリケーションには、次の制約が適用されます。
-
-- シングル サインオンは**サポートされません**。
-- 多要素認証 (MFA) は**サポートされません**。
-    - このフローを使用する前に、テナント管理者に確認してください。MFA は一般的に使用されている機能です。
-- 条件付きアクセスは**サポートされません**。
-- ROPC は職場および学校のアカウントに*のみ*有効です。
-- ROPC では、個人の Microsoft アカウント (MSA) は**サポートされません**。
-- ROPC は、.NET デスクトップおよび ASP.NET Core のアプリケーションで**サポートされます**。
-- ROPC は、ユニバーサル Windows プラットフォーム (UWP) アプリケーションでは**サポートされません**。
-- Azure AD B2C での ROPC は、ローカル アカウントで*のみ*サポートされます。
-    - MSAL.NET と Azure AD B2C の ROPC の詳細については、[Azure AD B2C での ROPC の使用](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities#resource-owner-password-credentials-ropc)に関する記事を参照してください。
-
-### 統合 Windows 認証 (IWA)
-
-MSAL では、ドメイン参加済みまたは Microsoft Entra 参加済み Windows コンピューター上で実行されるデスクトップおよびモバイルのアプリケーションに対して統合 Windows 認証 (IWA) がサポートされています。 IWA を使用すると、これらのアプリケーションは、ユーザーによる UI 操作なしでトークンをサイレントに取得します。
-
-下の図では、アプリケーションは次の処理を行います。
-
-1. 統合 Windows 認証を使用してトークンを取得します
-2. トークンを使用してリソースの要求を行います
-
-[Image: 統合 Windows 認証の図。]
-
-#### IWA の制約
-
-**互換性**
-
-統合 Windows 認証 (IWA) は、.NET デスクトップ、.NET、および Windows ユニバーサル プラットフォームの各アプリに対して有効です。
-
-IWA は AD FS フェデレーション ユーザー、つまり Active Directory で作成され、Microsoft Entra ID による支援があるユーザー*のみ*をサポートします。 Microsoft Entra ID で直接作成され、Active Directory のサポートのないユーザー (マネージド ユーザー) はこの認証フローを使用できません。
-
-**多要素認証 (MFA)**
-
-Microsoft Entra テナントで MFA が有効になっていて、Microsoft Entra ID によって MFA チャレンジが発行されている場合、IWA の非対話型 (サイレント) 認証は失敗する可能性があります。 IWA が失敗した場合は、前述のように、対話型の認証方式に切り替える必要があります。
-
-Microsoft Entra ID では、AI を使用して、2 要素認証が必要な状況を判別します。 通常、2 要素認証は、ユーザーが別の国/地域からサインインする場合、VPN を使用せずに企業ネットワークに接続する場合、および VPN 経由で \*接続されている場合に必要になります。 MFA の構成とチャレンジの頻度は開発者が制御できないため、アプリケーションが、IWA のサイレント トークン取得の失敗を適切に処理する必要があります。
-
-**機関 URI の制限**
-
-パブリック クライアント アプリケーションを構築するときに渡される機関は、次のいずれかである必要があります。
-
-- `https://login.microsoftonline.com/{tenant}/` - この機関は、サインイン対象ユーザーが指定された Microsoft Entra テナント内のユーザーに制限されている、シングル テナント アプリケーションを示します。 `{tenant}` の値には、GUID 形式のテナント ID、またはテナントに関連付けられているドメイン名を指定できます。
-- `https://login.microsoftonline.com/organizations/` - この機関は、サインイン対象ユーザーが任意の Microsoft Entra テナントのユーザーであるマルチテナント アプリケーションを示します。
-
-個人の Microsoft アカウント (MSA) は IWA でサポートされないため、機関の値に `/common` または `/consumers` を含めてはなりません。
-
-**同意の要件**
-
-IWA はサイレント フローであるため、次のようになります。
-
-- アプリケーションのユーザーが、アプリケーションの使用に事前に同意しておく必要があります。
-
-    *又は*
-- テナント管理者が、テナント内のすべてのユーザーによるアプリケーションの使用に事前に同意しておく必要があります。
-
-いずれかの要件を満たすには、次のいずれかの操作が完了している必要があります。
-
-- アプリケーション開発者が Azure portal で自分自身に対して**[許可]**を選択しておきます。
-- テナント管理者が Azure portal のアプリ登録の **[API のアクセス許可]** タブにある **[{テナント ドメイン} の管理者の同意を付与/取り消す]** を選択しておきます (「[Web API にアクセスするためのアクセス許可を追加する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-configure-app-access-web-apis#add-permissions-to-access-your-web-api)」を参照)。
-- ユーザーがアプリケーションに同意する方法を指定しておきます (「[ユーザーの同意](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview#user-consent)」を参照)。
-- テナント管理者がアプリケーションに同意する方法を指定しておきます ([管理者の同意](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/user-admin-consent-overview#admin-consent)に関するセクションを参照)。
-
-同意の詳細については、[アクセス許可と同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#consent)に関するページを参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/msal-b2c-overview"} -->
-## Azure AD B2C で MSAL.js を使用する - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-b2c-overview
-- Service: identity-platform
-- Article date: 2023-03-07
-- Summary: Microsoft Authentication Library for JavaScript (MSAL.js) を使用すると、アプリケーションは Azure AD B2C を操作し、セキュリティで保護された Web API を呼び出すトークンを取得できます。 これらの Web API には、Microsoft Graph、他の Microsoft API、他のユーザーの Web API、または独自の Web API を使用できます。
-
-Von Bedeutung
-
-2025 年 5 月 1 日より、Azure Active Directory B2C (Azure AD B2C) は新規のお客様が購入できなくなります。 詳細については、FAQ の [「Azure AD B2C を引き続き購入できますか?」を](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) 参照してください。
-
-[JavaScript 用 Microsoft Authentication Library (MSAL.js)](https://github.com/AzureAD/microsoft-authentication-library-for-js) を使用すると、JavaScript 開発者は [Azure Active Directory B2C (Azure AD B2C](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/overview)) を使用して、ソーシャル ID とローカル ID でユーザーを認証できます。
-
-Id 管理サービスとして Azure AD B2C を使用すると、顧客がアプリケーションを使用する際のプロファイルのサインアップ、サインイン、および管理方法をカスタマイズおよび制御できます。
-
-Azure AD B2C を使用すると、認証プロセス中にアプリケーションに表示される UI をブランド化およびカスタマイズすることもできます。
-
-### サポートされているアプリの種類とシナリオ
-
-MSAL.js を使用すると、[シングルページ アプリケーション](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/application-types#single-page-applications)は、PKCE を用いた[認可コードフロー](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/authorization-code-flow)を利用して Azure AD B2C にユーザーがサインインできます。 MSAL.js と Azure AD B2C の場合:
-
-- ユーザー **は、** ソーシャル ID とローカル ID で認証できます。
-- ユーザーは、Azure AD B2C で保護されたリソースへのアクセスを承認 **できます** (ただし、Microsoft Entra で保護されたリソースにはアクセスできません)。
-- ユーザー**は**[、委任されたアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#types-of-permissions)を使用して Microsoft API (MS Graph API など) のトークンを取得できません。
-- 管理者特権を持つユーザーは、**委任されたアクセス許可**を使用して Microsoft API (MS Graph API など) のトークンを取得[できます](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#types-of-permissions)。
-
-詳細については、「[Azure AD B2C の使用](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/working-with-b2c.md)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity-platform/msal-client-application-configuration"} -->
-## クライアント アプリケーションの構成 (MSAL) - Microsoft identity platform
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-client-application-configuration
-- Service: identity-platform
-- Article date: 2025-05-14
-- Summary: Microsoft Authentication Library (MSAL) を使用したパブリック クライアント アプリケーションと機密クライアント アプリケーションの構成オプションについて説明します。
-
-認証してトークンを取得するために、コードで新しいパブリックまたは機密クライアント アプリケーションを初期化します。 Microsoft Authentication Library (MSAL) でクライアント アプリを初期化するときに、いくつかの構成オプションを設定できます。 これらのオプションは、次の 2 つのグループに分類されます。
-
-- 登録オプション。以下が含まれます。
-    - 機関 (アプリの ID プロバイダー インスタンス とサインイン 対象ユーザー で構成され、場合によってはテナント ID)
-    - クライアント ID
-    - リダイレクト URI
-    - クライアント シークレット (機密クライアント アプリケーション用)
-    - 証明書 (機密クライアント アプリケーション用)
-    - フェデレーション ID 資格情報 (機密クライアント アプリケーション用)
-- ログ レベル、個人データの制御、ライブラリを使用したコンポーネントの名前などのログ オプション
-
-### 権威
-
-機関は、MSAL がトークンを要求できるディレクトリを示す URL です。
-
-一般的な機関を次に示します。
-
-| 一般的な機関の URL | 使用する場合 |
-| --- | --- |
-| `https://login.microsoftonline.com/<tenant>/` | 特定の組織のユーザーのみのサインイン。 URL の `<tenant>` は、Microsoft Entra テナントのテナント ID (GUID) またはそのテナント ドメインです。 |
-| `https://login.microsoftonline.com/common/` | 職場および学校アカウント、または個人用 Microsoft アカウントを持つユーザーのサインイン。 |
-| `https://login.microsoftonline.com/organizations/` | 職場および学校アカウントを持つユーザーのサインイン。 |
-| `https://login.microsoftonline.com/consumers/` | 個人用の Microsoft アカウント (MSA) のみを持つユーザーのサインイン。 |
-
-コードで指定する機関は、Azure portal のアプリ登録でアプリに対して指定 **したサポートされているアカウントの種類** と一致 **している** 必要があります。
-
-以下の機関が可能です。
-
-- Microsoft Entra クラウド機関。
-- Azure AD B2C 機関。 [B2C の詳細を参照してください](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities)。
-- Active Directory フェデレーション サービス (AD FS) 機関。 [AD FS のサポート](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/acquiring-tokens/desktop-mobile/adfs-support)を参照してください。
-
-Microsoft Entra クラウド機関には、次の 2 つの部分があります。
-
-- ID プロバイダー *インスタンス*
-- アプリのサインイン*対象ユーザー*
-
-インスタンスと対象ユーザーを連結して、機関 URL として指定できます。 次の図は、機関 URL がどのように構成されるかを示しています。
-
-[Image: 権威 URL の構成方法]
-
-### クラウド インスタンス
-
-*このインスタンス*は、アプリが Azure パブリック クラウドまたは国内クラウドのユーザーに署名するかどうかを指定するために使用されます。 コードで MSAL を使用すると、列挙を使用するか、 メンバーとして`Instance`に URL を渡すことによって、Azure クラウド インスタンスを設定できます。
-
-`Instance`と`AzureCloudInstance`の両方が指定されている場合、MSAL.NET は明示的な例外をスローします。
-
-インスタンスを指定しない場合、アプリは Azure パブリック クラウド インスタンス (URL `https://login.onmicrosoftonline.com`のインスタンス) を対象とします。
-
-### アプリケーションの対象ユーザー
-
-サインイン対象ユーザーは、アプリのビジネス ニーズによって異なります。
-
-- 基幹業務 (LOB) 開発者の場合は、組織でのみ使用されるシングルテナント アプリケーションを作成する可能性があります。 その場合、テナント ID (Microsoft Entra インスタンスの ID) か、Microsoft Entra インスタンスに関連付けられたドメイン名で組織を指定します。
-- ISV の方であれば、ユーザーに、すべての組織または一部の組織で職場および学校アカウントを使用してサインインしてもらうケースが考えられます (マルチテナント アプリ)。 ただし、ユーザーに個人用 Microsoft アカウントでサインインしてもらうこともあります。
-
-#### コード/構成で対象ユーザーを指定する方法
-
-コードで MSAL を使用する場合は、次のいずれかの値を使用して対象ユーザーを指定します。
-
-- Microsoft Entra 機関の対象ユーザー列挙
-- テナント ID (次のいずれか)
-    - シングルテナント アプリケーションの GUID (Microsoft Entra インスタンスの ID)
-    - Microsoft Entra インスタンスに関連付けられているドメイン名 (これもシングルテナント アプリケーション用)
-- Microsoft Entra 機関の対象ユーザーの列挙に代わるテナント ID として、次のいずれかのプレースホルダーを使用します:
-    - `organizations`: マルチテナント アプリケーションの場合
-    - `consumers`: ユーザーの個人アカウントでのみサインインする場合
-    - `common`: 職場および学校アカウント、または個人用 Microsoft アカウントを持つユーザーのサインインに使用
-
-Microsoft Entra 機関の対象ユーザーとテナント ID の両方を指定すると、MSAL は意味のある例外をスローします。
-
-対象ユーザーを指定することをお勧めします。多くのテナントとその中にデプロイされるアプリケーションにはゲスト ユーザーが含まれるためです。 アプリケーションが外部ユーザーを対象としている場合は、 `common` と `organization` エンドポイントを避けてください。 対象ユーザーを指定しない場合、アプリは Microsoft Entra ID と個人の Microsoft アカウントを対象ユーザーとして対象とし、 `common` が指定されたかのように動作します。
-
-#### 有効な対象ユーザー
-
-アプリケーションで有効な対象ユーザーは、アプリに設定した対象ユーザーとアプリの登録で指定された対象ユーザーの最小値 (共通集合がある場合) になります。 実際、 [アプリの登録](https://aka.ms/appregistrations) エクスペリエンスでは、アプリの対象ユーザー (サポートされているアカウントの種類) を指定できます。 詳細については、「 [クイック スタート: アプリケーションを Microsoft ID プラットフォームに登録する」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)参照してください。
-
-現時点では、個人用 Microsoft アカウントのみを持つユーザーのサインインをアプリで実行する唯一の方法は、次の両方の設定を構成することです。
-
-- アプリの登録の対象ユーザーを `Work and school accounts and personal accounts` に設定する。
-- コードまたは構成で、対象ユーザーを `AadAuthorityAudience.PersonalMicrosoftAccount` (または `TenantID` = "consumers") に設定する。
-
-### クライアントID
-
-クライアント ID は、アプリが登録されたときに Microsoft Entra ID によってアプリに割り当てられた一意のアプリケーション **(クライアント)** ID です。 **アプリケーション (クライアント) ID** は、アプリケーションの [概要] ページの **Entra ID**&gt;**Enterprise アプリ**にあります。
-
-### リダイレクト URI
-
-リダイレクト URI は、ID プロバイダーがセキュリティ トークンを返送する URI です。
-
-#### パブリック クライアント アプリ用のリダイレクト URI
-
-MSAL を使用してパブリック クライアント アプリを開発している場合:
-
-- デスクトップ アプリケーション (MSAL.NET 4.1 以降) で `.WithDefaultRedirectUri()` を使用する必要があります。 `.WithDefaultRedirectUri()` メソッドは、パブリック クライアント アプリケーションのリダイレクト URI プロパティを、パブリック クライアント アプリケーションの既定の推奨リダイレクト URI に設定します。
-
-    | プラットフォーム | リダイレクト URI |
-    | --- | --- |
-    | デスクトップ アプリ (.NET Framework) | `https://login.microsoftonline.com/common/oauth2/nativeclient` |
-    | ユニバーサル Windows プラットフォーム (UWP) | `WebAuthenticationBroker.GetCurrentApplicationCallbackUri()` の値。 これは、登録する必要がある WebAuthenticationBroker.GetCurrentApplicationCallbackUri() の結果に値を設定することによって、ブラウザーでのシングル サインオン (SSO) を有効にします |
-    | 。網 | 今のところ、埋め込み Web ビュー用の UI が .NET には存在しないため、`https://localhost` によって、ユーザーはシステム ブラウザーを使用して対話型認証を実行できるようになります。 |
-
-`RedirectUri` プロパティを使用して、このリダイレクト URI をオーバーライドできます (ブローカーを使用する場合など)。 そのシナリオでのリダイレクト URI の例を次に示します。
-
-- `RedirectUriOnAndroid` = `"msauth-00001111-aaaa-2222-bbbb-3333cccc4444://com.microsoft.identity.client.sample";`
-- `RedirectUriOnIos` = `$"msauth.{Bundle.ID}://auth";`
-
-Android の詳細については、 [Android でのブローカー認証に](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-android-single-sign-on)関するページを参照してください。
-
-- MSAL Android を使用してアプリをビルドする場合は、初期`redirect_uri` 手順の中で  を構成するか、後で追加できます。
-
-    - リダイレクト URI の形式は次のとおりです。`msauth://<yourpackagename>/<base64urlencodedsignature>`
-    - 例: `redirect_uri` = `msauth://com.azuresamples.myapp/6/aB1cD2eF3gH4iJ5kL6-mN7oP8qR=`
-- MSAL Android アプリの構成の詳細については、 [MSAL Android の構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-configuration)に関するページを参照してください。
-- [アプリの登録](https://aka.ms/appregistrations)でリダイレクト URI を構成します。
-
-    [Image: [アプリの登録] ページの [リダイレクト URI] ウィンドウとオプションを示すスクリーンショット。]
-
-#### 機密性の高いクライアント アプリ用のリダイレクト URI
-
-Web アプリの場合、リダイレクト URI (または応答 URL) は、Microsoft Entra ID がアプリケーションにトークンを戻すために使用する URI です。 機密性の高いアプリが Web アプリと Web API のどちらかである場合は、その URL を使用できます。 リダイレクト URI は、アプリの登録で登録する必要があります。 この登録は、最初にローカルでテストを行ったアプリをデプロイするときに特に重要です。 アプリケーション登録ポータルで、デプロイ対象のアプリの応答 URL を追加する必要があります。
-
-デーモン アプリの場合は、リダイレクト URI を指定する必要はありません。
-
-### アプリケーション資格情報
-
-機密クライアント アプリケーションでは、資格情報を効果的に管理することが不可欠です。 資格情報には、フェデレーション資格情報 (推奨)、証明書、またはクライアント シークレットを指定できます。
-
-#### フェデレーション ID 資格情報
-
-フェデレーション ID 資格情報は、ワークロード (GitHub Actions、Kubernetes で実行されているワークロード、Azure 以外のコンピューティング プラットフォームで実行されているワークロードなど) が、[ワークロード ID フェデレーション](https://learn.microsoft.com/ja-jp/entra/workload-id/workload-identity-federation)を使用してシークレットを管理することなく Microsoft Entra で保護されたリソースにアクセスできるようにする資格情報の一種です。
-
-#### 証書
-
-このオプションでは、機密クライアント アプリの証明書を指定します。 *公開キー*と呼ばれることもあります。証明書は、クライアント シークレットよりも安全であると見なされるため、推奨される資格情報の種類です。
-
-#### クライアント シークレット
-
-このオプションでは、機密性の高いクライアント アプリ用のクライアント シークレットを指定します。 クライアント シークレット (アプリ パスワード) は、アプリケーション登録ポータルによって提供されるか、PowerShell Microsoft Entra ID、PowerShell AzureRM、Azure CLI のいずれかを使用したアプリの登録時に Microsoft Entra ID に対して提供されます。
-
-### ロギング（記録）
-
-デバッグと認証エラーのトラブルシューティングのシナリオを支援するために、MSAL は組み込みのログ記録をサポートしています。 各ライブラリでのログ記録については、次の記事で説明されています。
-
-- [MSAL.NET のログイン](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/advanced/exceptions/msal-logging)
-- [Android 用 MSAL でのログ記録](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-logging-android)
-- [MSAL.jsのログイン](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-logging-js)
-
-- [iOS/macOS 用 MSAL でのログ記録](https://learn.microsoft.com/ja-jp/entra/msal/objc/logging-ios)
-- [MSAL for Java でのログ記録](https://learn.microsoft.com/ja-jp/entra/msal/java/advanced/msal-logging-java)
-- [Python 用 MSAL でのログ記録](https://learn.microsoft.com/ja-jp/entra/msal/python/advanced/msal-logging-python)
-<!-- /MSL-PAGE -->
+Pages in this file: 49
 
 ---
 
@@ -4898,8 +9,6 @@ Web アプリの場合、リダイレクト URI (または応答 URL) は、Micr
 ## パブリックおよび機密のクライアント アプリ (MSAL) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-client-applications
-- Service: identity-platform
-- Article date: 2025-05-14
 - Summary: Microsoft Authentication Library (MSAL) でのパブリック クライアント アプリケーションと機密クライアント アプリケーションについて説明します。
 
 Microsoft Authentication Library (MSAL) には、パブリック クライアントと機密クライアントの 2 種類のクライアントが定義されています。 クライアントは、ID プロバイダーによって割り当てられた一意識別子を持つソフトウェア エンティティです。 クライアントの種類は、承認サーバーで安全に認証する機能と、ID を提供する機密情報を保持して、アクセスのスコープ内でその情報がユーザーにアクセスされたり知られたりできないようにする機能によって区別されます。
@@ -4988,8 +97,6 @@ S2S 通信などの場合、マネージド ID などのインフラストラク
 ## JavaScript アプリケーションを ADAL.js から MSAL.js に移行する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-compare-msal-js-and-adal-js
-- Service: identity-platform
-- Article date: 2021-07-06
 - Summary: Active Directory認証ライブラリ (ADAL) ではなく、認証と承認に Microsoft Authentication Library (MSAL) を使用するように既存の JavaScript アプリケーションを更新する方法。
 
 [Microsoft Authentication Library for JavaScript](https://github.com/AzureAD/microsoft-authentication-library-for-js) (MSAL.js, `msal-browser`) 2.x は、Microsoft ID プラットフォーム上の JavaScript アプリケーションで使用することをお勧めする認証ライブラリです。 この記事では、ADAL.js を使用しているアプリを MSAL.js 2.x に移行するために必要な変更について説明します。
@@ -5295,8 +402,6 @@ npm start
 ## MSAL.js におけるエラーと例外の処理 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-error-handling-js
-- Service: identity-platform
-- Article date: 2023-12-19
 - Summary: MSAL.js アプリケーションで、エラーと例外、条件付きアクセス、クレーム チャレンジ、再試行を処理する方法について説明します。
 
 この記事では、さまざまな種類のエラーの概要と、一般的なサインイン エラーを処理するための推奨事項を提供します。
@@ -5459,8 +564,6 @@ MSAL を呼び出すときには、独自の再試行ポリシーを実装する
 ## ページのリロードを回避する (MSAL.js) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-avoid-page-reloads
-- Service: identity-platform
-- Article date: 2019-05-29
 - Summary: JavaScript (MSAL.js) 用 Microsoft 認証ライブラリを使用してトークンを自動的に取得、更新するときにページのリロードを回避する方法を説明します。
 
 JavaScript (MSAL.js) 用 Microsoft Authentication Library では非表示の `iframe` 要素を使用して、バックグラウンドでトークンが自動的に取得、更新されます。 Microsoft Entra ID によって、トークン要求で指定された登録済み `redirect_uri` にトークンが戻されます (既定では、これはアプリのルート ページです)。 応答は 302 なので、結果は `redirect_uri` にロードされる `iframe` に対応する HTML になります。 通常、アプリの `redirect_uri` はルート ページで、これにより、リロードされます。
@@ -5594,8 +697,6 @@ export class MsalComponent {
 ## MSAL.js クライアント アプリを初期化する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-initializing-client-applications
-- Service: identity-platform
-- Article date: 2025-05-12
 - Summary: JavaScript 用 Microsoft Authentication Library (MSAL.js) を使用することによるクライアント アプリケーションの初期化について説明します。
 
 この記事では、ユーザー エージェント アプリケーションのインスタンスを使用して JavaScript 用 Microsoft Authentication Library (MSAL.js) を初期化する方法について説明します。
@@ -5734,8 +835,6 @@ MSAL.js 1.x および 2.x では、`UserAgentApplication` または`PublicClient
 ## Internet Explorer および Microsoft Edge での問題 (MSAL.js) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-known-issues-ie-edge-browsers
-- Service: identity-platform
-- Article date: 2020-05-18
 - Summary: JavaScript 用 Microsoft Authentication Library (MSAL.js) を Internet Explorer および Microsoft Edge ブラウザーで使用するときの既知の問題について説明します。
 
 ### セキュリティ ゾーンに起因する問題
@@ -5794,8 +893,6 @@ IE と Microsoft Edge での認証に関する問題が複数報告されてい�
 ## 認証要求でカスタム状態を渡す (MSAL.js) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-pass-custom-state-authentication-request
-- Service: identity-platform
-- Article date: 2026-01-09
 - Summary: Microsoft Authentication Library for JavaScript (MSAL.js) を使用して、認証要求でカスタム状態パラメーター値を渡す方法について説明します。
 
 OAuth 2.0 で定義されている *状態* パラメーターは認証要求に含まれており、クロスサイト要求フォージェリ攻撃を防ぐためにトークン応答にも返されます。 既定では、JavaScript 用 Microsoft Authentication Library (MSAL.js) は、ランダムに生成された一意の *状態* 認証要求のパラメーター値を渡します。
@@ -5828,8 +925,6 @@ myMSALObj.loginRedirect(loginRequest);
 ## MSAL.js でのプロンプトの動作 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-prompt-behavior
-- Service: identity-platform
-- Article date: 2019-04-24
 - Summary: JavaScript 用 Microsoft Authentication Library (MSAL.js) を使用して、プロンプトの動作をカスタマイズする方法について説明します。
 
 MSAL.js では、ログインまたはトークン要求のメソッドの一部としてプロンプト値を渡すことができます。 アプリケーションのシナリオに基づいて、**要求オブジェクト**の [prompt](https://azuread.github.io/microsoft-authentication-library-for-js/ref/modules/_azure_msal_common.html#commonauthorizationurlrequest) パラメーターを設定することで、要求に対する Microsoft Entra プロンプトの動作をカスタマイズできます:
@@ -5905,8 +1000,6 @@ MSAL.js が使う既定のプロンプト値を次に示します。
 ## シングル サインオン (MSAL.js) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-sso
-- Service: identity-platform
-- Article date: 2023-01-16
 - Summary: JavaScript 用 Microsoft Authentication Library (MSAL.js) を使用したシングル サインオン エクスペリエンスのビルドについて説明します。
 
 シングル サインオン (SSO) を使用すると、ユーザーが資格情報の入力を求められる回数が減り、よりシームレスなエクスペリエンスが提供されます。 ユーザーが資格情報を 1 回入力すると、それ以上プロンプトは表示されず、確立されたセッションを同じデバイス上の他のアプリケーションで再利用できます。
@@ -6109,8 +1202,6 @@ const msalInstance = new msal.PublicClientApplication(config);
 ## Internet Explorer の問題 (MSAL.js) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-js-use-ie-browser
-- Service: identity-platform
-- Article date: 2021-12-01
 - Summary: Internet Explorer ブラウザーで JavaScript 用 Microsoft Authentication Library (MSAL.js) を使用します。
 
 Internet Explorer との互換性を高めるために、Microsoft Authentication Library for JavaScript (MSAL.js) for [JavaScript ES5](https://262.ecma-international.org/5.1/) が生成されますが、アプリケーションの開発時に考慮すべき点は他にもあります。
@@ -6151,8 +1242,6 @@ Internet Explorer アプリで JavaScript Promise をサポートするには、
 ## MSAL.js でのエラーと例外のログ記録 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-logging-js
-- Service: identity-platform
-- Article date: 2023-12-19
 - Summary: MSAL.js でエラーと例外をログに記録する方法について説明します
 
 Microsoft Authentication Library (MSAL) アプリは、問題の診断に役立つログ メッセージを生成します。 アプリでは、数行のコードでログ記録を構成し、詳細レベルと個人データと組織データをログに記録するかどうかをカスタム制御できます。 MSAL ログの実装を作成し、ユーザーが認証の問題がある場合にログを送信する方法を提供することをお勧めします。
@@ -6242,8 +1331,6 @@ const msalConfig = {
 ## Microsoft Authentication Library (MSAL) への移行 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-migration
-- Service: identity-platform
-- Article date: 2025-02-27
 - Summary: Microsoft Authentication Library (MSAL) と Azure AD Authentication Library (ADAL) の違いと、MSAL への移行方法について説明します。
 
 お使いのアプリケーションで認証と承認の機能に Azure Active Directory 認証ライブラリ (ADAL) を使用している場合は、[Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/msal) に移行する時期です。
@@ -6362,8 +1449,6 @@ ADAL から MSAL へのアプリの移行について質問がある場合、こ
 ## 国内クラウド アプリで MSAL を使用する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-national-cloud
-- Service: identity-platform
-- Article date: 2021-09-21
 - Summary: Microsoft Authentication Library (MSAL) を使用すると、アプリケーション開発者はセキュリティで保護された Web API を呼び出すためにトークンを取得できます。 これらの Web API には、Microsoft Graph、他の Microsoft API、パートナー Web API、または独自の Web API を使用できます。 MSAL は、複数のアプリケーション アーキテクチャとプラットフォームをサポートします。
 
 [国内クラウド](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-national-cloud) (ソブリン クラウドとも呼ばれます) は、Azure の物理的に分離されたインスタンスです。 これらの Azure リージョンは、データ所在地、主権、コンプライアンスの要件が地理的な境界内で確実に遵守されるようにするのに役立ちます。
@@ -6557,8 +1642,6 @@ if let application = try? MSALPublicClientApplication(configuration: config) { /
 ## Xamarin Android のシステム ブラウザーに関する考慮事項 (MSAL.NET) - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-net-system-browser-android-considerations
-- Service: identity-platform
-- Article date: 2024-06-05
 - Summary: Microsoft Authentication Library for .NET (MSAL.NET) で Xamarin Android 上のシステム ブラウザーを使用する場合の考慮事項について説明します。
 
 この記事では、Microsoft Authentication Library for .NET (MSAL.NET) で Xamarin Android 上のシステム ブラウザーを使用する場合に考慮すべきことについて説明します。
@@ -6624,8 +1707,6 @@ Microsoft のテストでは、カスタム タブをサポートするブラウ
 ## Microsoft Authentication Extensions for Node に関する詳細 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-node-extensions
-- Service: identity-platform
-- Article date: 2022-02-04
 - Summary: Microsoft Authentication Extensions for Node を使用すると、アプリケーション開発者はクロスプラットフォーム トークン キャッシュのシリアル化と永続化を実行できます。 これにより、Node 用の Microsoft Authentication Library (MSAL Node) が追加でサポートされます。
 
 Microsoft Authentication Extensions for Node を使用すると、開発者はクロスプラットフォーム トークン キャッシュのシリアル化とディスクへの永続化を実行できます。 これにより、Node 用の Microsoft Authentication Library (MSAL) が追加でサポートされます。
@@ -6712,8 +1793,6 @@ PersistenceCreator.createPersistence(persistenceConfiguration).then(
 ## Node.js アプリケーションを ADAL から MSAL に移行する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-node-migration
-- Service: identity-platform
-- Article date: 2021-04-26
 - Summary: Active Directory認証ライブラリ (ADAL) ではなく、認証と承認に Microsoft Authentication Library (MSAL) を使用するように既存の Node.js アプリケーションを更新する方法。
 
 [Microsoft Authentication Library for Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) (MSAL ノード) が、Microsoft ID プラットフォームに登録されているアプリケーションの認証と承認を有効にするために推奨される SDK になりました。 この記事では、アプリを Active Directory Authentication Library for Node (ADAL Node) から MSAL Node に移行するために必要な重要な手順について説明します。
@@ -7113,8 +2192,6 @@ npm start
 ## Microsoft Authentication Library (MSAL) の概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview
-- Service: identity-platform
-- Article date: 2024-11-13
 - Summary: Microsoft Authentication Library (MSAL) を使用すると、アプリケーション開発者はセキュリティで保護された Web API を呼び出すためにトークンを取得できます。 これらの Web API には、Microsoft Graph、その他の Microsoft API、サード パーティの Web API、または、独自の Web API が含まれます。 MSAL は、複数のアプリケーション アーキテクチャとプラットフォームをサポートします。
 
 Microsoft Authentication Library (MSAL) を使用すると、ユーザーを認証し、セキュリティで保護された Web API にアクセスするため、開発者は Microsoft ID プラットフォームから[セキュリティ トークン](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-glossary#security-token)を取得できます。 これは、Microsoft Graph、その他の Microsoft API、サード パーティの Web API、または、独自の Web API へのセキュリティで保護されたアクセスを提供するために使用できます。 MSAL は、.NET、JavaScript、Java、Python、Android、iOS などの、さまざまなアプリケーション アーキテクチャとプラットフォームをサポートします。
@@ -7164,8 +2241,6 @@ Active Directory 認証ライブラリ (ADAL) のサポートは終了しまし�
 ## 共有デバイス モードの概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-shared-devices
-- Service: identity-platform / workforce
-- Article date: 2025-05-09
 - Summary: Microsoft Entra ID の共有デバイス モード機能を使用して、現場担当者のデバイス共有を有効にする方法について説明します。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -7224,8 +2299,6 @@ Active Directory 認証ライブラリ (ADAL) のサポートは終了しまし�
 ## チュートリアル - Web アプリからアプリとして Microsoft Graph にアクセスする - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-access-microsoft-graph-as-app
-- Service: identity-platform
-- Article date: 2024-02-17
 - Summary: このチュートリアルでは、マネージド ID を使って、Azure App Service で実行されている Web アプリから Microsoft Graph のデータにアクセスする方法について説明します。
 
 Azure App Service で実行されている Web アプリから Microsoft Graph にアクセスする方法について説明します。
@@ -7474,8 +2547,6 @@ getAuthenticatedClient = (accessToken) => {
 ## チュートリアル - Web アプリからユーザーとして Microsoft Graph にアクセスする - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-access-microsoft-graph-as-user
-- Service: identity-platform
-- Article date: 2023-09-15
 - Summary: このチュートリアルでは、サインインしているユーザーに代わって Web アプリから Microsoft Graph のデータにアクセスする方法について説明します。
 
 Azure App Service で実行されている Web アプリから Microsoft Graph にアクセスする方法について説明します。
@@ -7823,8 +2894,6 @@ getAuthenticatedClient = (accessToken) => {
 ## チュートリアル - マネージド ID を使用して Web アプリからストレージにアクセスする - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-access-storage
-- Service: identity-platform
-- Article date: 2025-05-12
 - Summary: マネージド ID を使用して Azure App Service の Web アプリから Azure Storage にアクセスする方法について説明します。 セキュリティを簡素化し、シークレットの管理を回避します。
 
 マネージド ID を使用して、Azure App Service で実行されている Web アプリ (サインインユーザーではない) から Azure Storage にアクセスする方法について説明します。 セキュリティを簡素化し、シークレットの管理を回避します。
@@ -8118,8 +3187,6 @@ async function uploadBlob(accountName, containerName, blobName, blobContents) {
 ## チュートリアル - Azure App Service に認証を追加する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-authentication-app-service
-- Service: identity-platform
-- Article date: 2024-02-17
 - Summary: このチュートリアルでは、Azure App Service で実行されている Web アプリの認証を有効にする方法について説明します。 Web アプリへのアクセスを組織内のユーザーに制限します。
 
 Azure App Service で実行されている Web アプリの認証を有効にし、アクセスを組織内のユーザーに制限する方法について説明します。
@@ -8201,8 +3268,6 @@ App Service の認証モジュールを有効にしたときに、Microsoft Entr
 ## チュートリアル: リソースをクリーンアップする - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-clean-up-resources
-- Service: identity-platform
-- Article date: 2024-02-17
 - Summary: このチュートリアルでは、Web アプリの作成時に割り当てられた Azure リソースをクリーンアップする方法について説明します。
 
 この複数のパートで構成されるチュートリアルのすべての手順を完了している場合、アプリ サービス、アプリ サービス ホスティング プラン、ストレージ アカウントがリソース グループに作成されています。 また、Microsoft Entra ID にアプリの登録も作成されています。 これらのリソースとアプリの登録が不要になったら、引き続き料金が発生することのないように、これらを削除します。
@@ -8235,8 +3300,6 @@ App Service の認証モジュールを有効にしたときに、Microsoft Entr
 ## チュートリアル - Azure App Service でセキュリティで保護された Web アプリを構築する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/multi-service-web-app-overview
-- Service: identity-platform
-- Article date: 2024-02-07
 - Summary: このチュートリアルでは、Azure App Service を使用して Web アプリを構築する方法、ユーザーを Web アプリにサインインさせる方法、Azure Storage を呼び出す方法、Microsoft Graph を呼び出す方法について説明します。
 
 このチュートリアルでは、一般的なアプリケーション シナリオである社内の従業員ダッシュボード Web アプリケーションについて説明します。 Web アプリは Azure App Service でホストされており、ダッシュボードで視覚化するデータを取得するには、Microsoft Graph と Azure Storage に接続する必要があります。 場合によっては、Web アプリで、サインインしているユーザーのみがアクセスできるデータを取得する必要があります。 それ以外の場合、Web アプリは、サインインしているユーザーではなく、アプリ自体の ID の下のデータにアクセスする必要があります。 Web アプリケーションへのアクセスは、組織内のユーザーに制限する必要があります。
@@ -8255,12 +3318,154 @@ App Service の認証モジュールを有効にしたときに、Microsoft Entr
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity-platform/oauth-oidc-protocol-versions"} -->
+## OAuth および OIDC プロトコルのバージョンと標準のサポート - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/oauth-oidc-protocol-versions
+- Summary: Microsoft ID プラットフォーム OAuth 2.0 エンドポイントと OAuth 2.1 プロファイル (2026-08) を比較し、使用するエンドポイントと検証規則を学習します。
+
+Microsoft ID プラットフォームには、OAuth および OpenID Connect (OIDC) サインイン エンドポイントの 3 つのバージョン (**v1.0**、**v2.0**、および **v2.0 モデルを拡張する OAuth 2.1 プロファイル (2026-08))** が用意されています。
+
+2026-08 プロファイルでは、アクセス トークンを変更したり、既存のアプリを中断したりすることなく、最新のクライアント (モデル コンテキスト プロトコル (MCP) クライアントや AI エージェントなど) が期待する検出メタデータとセキュリティの既定値が追加されます。
+
+### どのバージョンを使用する必要がありますか?
+
+- **MSAL を使用していますか?**[Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用し続けます。 MSAL は適切なエンドポイントを選択し、検証を処理します。
+- **新しいアプリ、MCP クライアント、または MCP サーバーをビルドしますか?** **OAuth 2.1 プロファイル (2026-08)** を使用します。 その検出メタデータには、最新のクライアントに必要な PKCE と発行者検証が示されています。
+- **既存の v1.0 または v2.0 アプリを実行していますか?** すぐに移行する必要はありませんが、OAuth 2.1 にアップグレードすると、アプリのセキュリティの既定値が強化されます。
+- **Web API または MCP サーバーでのアクセス トークンの検証** 検証コードは同じままです。 アクセス トークンでは、[アプリ マニフェスト](https://learn.microsoft.com/ja-jp/graph/api/resources/apiapplication) (`requestedAccessTokenVersion`) で設定されたバージョンが引き続き使用されます。
+
+| Version | Guidance | エンドポイント パス |
+| --- | --- | --- |
+| v1.0 | 既存のアプリでサポートされています。 OAuth 2.1 に移行すると、より強力なセキュリティと最新の標準のサポートが提供されます。 | `/oauth2/authorize` |
+| v2.0 | 暗黙的またはパスワード (ROPC) フローを含む既存のアプリでサポートされます。 OAuth 2.1 に移行すると、セキュリティの既定値が強化されます。 | `/oauth2/v2.0/authorize` |
+| 2026-08 | 新しいアプリ、MCP クライアントとサーバー、および OAuth 2.1 にアップグレードする既存のアプリに推奨されます。 | `/oauth21/2026-08/authorize` |
+
+### 日付付きプロファイルの変更のしくみ
+
+- **URL によるオプトイン:** プロファイルを使用するには、 `/oauth21/2026-08/` エンドポイントを呼び出します。 新しいエンドポイントを使用しないアプリには変更はありません。
+- **日付の変更:**`2026-08`は、OAuth 仕様バージョンやトークン バージョンではなく、Microsoft ID プラットフォームリビジョンを識別します。 今後の破壊的変更では、新しい日付パスが使用されるため、自分のスケジュールに従ってアップグレードできます。
+- **クライアント サインインのみ:** ディスカバリー、サインイン エンドポイント、および ID トークン`iss` はまとめて変更されます。 アクセス トークンは変更されません。
+- **バージョン間トークンのサポート:** あるバージョンで発行された承認コードと更新トークンは別のバージョンで動作するため、切り替えではユーザーはサインアウトしません。
+
+### 2026-08 プロファイルのエンドポイント
+
+グローバル Azure クラウドの場合は、次のベース URL を使用します (ソブリン クラウドの場合は、[各国のクラウド](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-national-cloud)を参照してください)。
+
+```
+https://login.microsoftonline.com/{tenant}/oauth21/2026-08
+```
+
+`{tenant}`をテナント ID、検証済みドメイン名、`common`、`organizations`、または`consumers`に置き換え、探索メタデータ ドキュメントからエンドポイント URL (承認、トークン、署名キー、サインアウト、デバイス承認) を読み取ります。
+
+検出メタデータは、まったく同じ JSON ドキュメントを返す次の 3 つの URL で利用できます。
+
+```
+https://login.microsoftonline.com/{tenant}/oauth21/2026-08/.well-known/openid-configuration
+https://login.microsoftonline.com/.well-known/openid-configuration/{tenant}/oauth21/2026-08
+https://login.microsoftonline.com/.well-known/oauth-authorization-server/{tenant}/oauth21/2026-08
+```
+
+#### 外部テナント
+
+Microsoft Entra 外部 IDの外部テナントの場合、プロファイルはテナントの`ciamlogin.com` ホスト上で、次の発行者を使用して実行されます。
+
+```
+https://{tenant-id}.ciamlogin.com/{tenant-id}/oauth21/2026-08
+```
+
+クライアントがメタデータ `issuer`が呼び出したベース URL と一致することを確認する場合は、`{subdomain}.ciamlogin.com`の代わりに`{tenant-id}.ciamlogin.com`を使用します。
+
+### v2.0 からの変更点
+
+| Area | v2.0 | 2026-08 |
+| --- | --- | --- |
+| PKCE | ほとんどのアプリでは省略可能です。 | `response_type`に`code`が含まれる場合は常に必須です。 `S256`（メタデータにも`plain`が一覧表示されます）を使用します。 |
+| 暗黙的フロー (`response_type` 内の`token`) | 有効な場合はサポートされます。 | 削除。 PKCE で [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) を使用します。 |
+| ハイブリッドフロー (`code id_token`) | ID トークンが有効になっている場合にサポートされます。 | 変更なし。 |
+| [パスワード サインイン (ROPC)](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc) (`grant_type=password`) | Supported. | 削除。 |
+| サインインの応答 `iss` | 返されなかった。 | 返されます。 メタデータ `issuer`と一致します。 |
+| サインイン応答 `session_state` | 返されました。 | 削除。 代わりに ID トークンの `sid` 要求を使用します (既定で含まれます)。 |
+| リダイレクト URI の一致 | エンコードされたバリアントを受け入れます。 | エンコードされた文字を含む完全一致。 たとえば、`.../callback%2Fadmin` は `.../callback/admin` と一致しません。 |
+| メタデータ `issuer` (`common` または `organizations`) | `{tenantid}`を含むプレースホルダー。 | 実際のベースURL（`.../common/oauth21/2026-08`など）。 |
+| ID トークン `iss` | `/v2.0`で終了します。 | `/oauth21/2026-08`で終了します（`ver`は`2.0`のまま）。 |
+| アクセス トークン | [アプリ マニフェストから書式を設定します](https://learn.microsoft.com/ja-jp/graph/api/resources/apiapplication)。 | 変更なし。 |
+
+[OAuth 2.1 ドラフト](https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-15.html#section-10.2)では、サインイン要求で PKCE が使用され、登録済みのリダイレクト URI と完全に一致する場合は、トークン要求の`redirect_uri`を省略できます。
+
+#### クライアント アサーションの audience
+
+署名された JWT クライアント アサーション (`private_key_jwt`) を使用してアプリが認証される場合は、 `aud` 要求を認証サーバーの発行者 URL ( `https://login.microsoftonline.com/{tenant-id}/oauth21/2026-08` など) に設定します。クエリ文字列やフラグメントは設定されません。
+
+- **登録済みアプリ**は、互換性維持のため、`login.microsoftonline.com`（またはテナントの `ciamlogin.com` ホスト）上の 2026-08 トークン エンドポイント URL を引き続き使用できます。
+- 2026-08 で**[クライアント ID メタデータ ドキュメント (CIMD)](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) を使用するアプリ**では、発行者 URL を使用する必要があります。
+
+### 検出メタデータの新機能
+
+v2.0 と比較して、2026-08 検出ドキュメントでは、次のキー フィールドが追加または更新されます。
+
+| フィールド | 共同作業の重要性 |
+| --- | --- |
+| `issuer` | クライアントが検出ドキュメントとサインイン応答を確認できるようにします。 |
+| `authorization_response_iss_parameter_supported` | クライアントがサインイン コールバックで発行者パラメーターを確認するように true に設定します。 |
+| `code_challenge_methods_supported` | サインイン前に MCP クライアントが確認する PKCE サポート (プレーンと S256) をアドバタイズします。 |
+| `response_types_supported` | code、id\_token、および code id\_token が一覧表示されます（暗黙的トークン応答は削除されます）。 |
+| `client_id_metadata_document_supported` | [クライアント ID メタデータ ドキュメント (CIMD)](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) のサポートを示します。 |
+
+`common`の完全なライブ JSON ドキュメントを表示するには、ブラウザーまたは HTTP クライアントで`https://login.microsoftonline.com/common/oauth21/2026-08/.well-known/openid-configuration`を開きます。
+
+### テナントの種類別の発行者の値
+
+ベース URL の `{tenant}` 値によって、各手順で返される発行者が決まります。
+
+| `{tenant}`ベース URL 内 | メタデータ`issuer` | サインイン応答`iss` | ID トークン`iss` |
+| --- | --- | --- | --- |
+| テナント ID | テナント ID を使用します。 | メタデータと同じです。 | メタデータと同じです。 |
+| ドメイン名または `consumers` | テナント ID を使用します。 | メタデータと同じです。 | メタデータと同じです。 |
+| `common` または `organizations` | `.../common/oauth21/2026-08`など、要求の値を使用します。 | メタデータと同じです。 | サインインしているユーザーのテナント ID を使用します。 |
+
+個人用Microsoft アカウント (`consumers`) の場合、テナント ID は`9188040d-6c67-4c5b-b112-36a304b66dad`。
+
+#### 発行者を検証する方法
+
+1. **検出メタデータ:** ベース URL でテナント ID、 `common`、または `organizations` を使用して、メタデータ `issuer` が呼び出した URL と一致するようにします。 個人アカウントの場合は、テナント ID として `9188040d-6c67-4c5b-b112-36a304b66dad` を使用します。
+2. **サインイン応答:**`iss`がメタデータ `issuer` (または構成された発行者) と一致することを確認し、一致しない場合は拒否します。 これにより、複数の ID プロバイダーと通信するクライアントは、サインイン応答の送信元を確認できます。
+3. **ID トークン:** 1 つのテナントの場合、 `iss` はメタデータ `issuer`と一致する必要があります。 `common`または`organizations`については、「[マルチテナント アプリケーションの発行者を検証する](https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens#multitenant-applications)」を参照してください。
+
+### 対応規格
+
+`2026-08` プロファイルでは、次の標準がサポートされています。
+
+| Standard | それがあなたに与えるもの |
+| --- | --- |
+| [OAuth 2.1 (ドラフト 15)](https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-15.html) | サインインは OAuth 2.1 の規則に従います。すべての認可コードを使ったサインインでの PKCE、正確なリダイレクト URI の照合、暗黙的フローやパスワードフローは使用しません。 |
+| [RFC 8414: 承認サーバー メタデータ](https://www.rfc-editor.org/rfc/rfc8414.html) | 呼び出した URL と一致する `issuer` を伴う標準的なディスカバリー。 |
+| [RFC 9207: 発行者の識別](https://www.rfc-editor.org/rfc/rfc9207.html) | すべてのサインイン応答の `iss` 値。アプリは、誰が送信したかを確認できます。 |
+| [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) | テナント ID、 `common`、および `organizations`の標準検出。 |
+| [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | 標準 ID トークン。 `iss`を確認するには、「発行者を検証する方法」を参照してください。 |
+| [MCP 認可 (2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) | PKCE のサポートを含む、サインイン前にMCP クライアントが確認する検出メタデータ |
+| [クライアント ID メタデータ ドキュメント](https://learn.microsoft.com/ja-jp/entra/agent-id/client-id-metadata-documents) | クライアントが最初に登録するのではなく、URL を使用して自身を識別できるようにします。 |
+
+v1.0 と v2.0 のエンドポイントは変更されません。
+
+### チェックリスト: アプリを 2026-08 プロファイルに移動する
+
+1. **ベース URL を `https://login.microsoftonline.com/{tenant}/oauth21/2026-08` に更新**するか、MSAL を最新バージョンに更新します。
+2. コードを返すすべてのサインイン要求で **PKCE (`S256`) を送信**します。
+3. **暗黙的フローとパスワード サインイン (ROPC) 呼び出しを削除** し、PKCE (またはサポートされている別の許可) で承認コード フローを使用します。
+4. 検出メタデータ、サインイン応答 ()、ID トークンで`iss`します。
+5. `sid`
+6. エンコードされた文字を含め、アプリの登録に一致する**正確なリダイレクト URI を使用**します。
+7. **不明なメタデータ フィールドを無視** して、今後の追加によって検出が中断されないようにします。
+8. アクセス トークンではアプリ マニフェストで構成されたバージョンが引き続き使用されるため、**Web API は変更しません**。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity-platform/optional-claims"} -->
 ## オプションのクレームを構成する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims
-- Service: identity-platform
-- Article date: 2026-08-11
 - Summary: Microsoft ID プラットフォームによって発行されたアクセス トークンで省略可能な要求と属性を構成する方法について説明します。省略可能な要求は、アプリに役立つユーザー情報を追加できます。
 
 Microsoft Entra によって返されるトークンは、それを要求するクライアントが最適なパフォーマンスを実現できるように、小さく抑えられます。 その結果、一部の要求が規定ではトークンに存在しなくなり、アプリケーションごとに特定して要求する必要があります。
@@ -8269,7 +3474,7 @@ Microsoft Entra 管理センターのアプリケーション UI またはマニ
 
 ### 前提条件
 
-- アクティブなサブスクリプションが含まれる Azure アカウント。 [アカウントを無料で作成します](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
 - [クイック スタートの完了: アプリケーションを登録する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)
 
 ### アプリケーションで省略可能な要求を構成する
@@ -8278,14 +3483,14 @@ Microsoft Entra 管理センターのアプリケーション UI またはマニ
 2. **Entra ID**&gt;**アプリ登録**に移動します。
 3. シナリオと目的の結果に基づいて、オプションの要求を構成するアプリケーションを選択します。
 
-## [アプリ UI を続行する](#tab/appui)
+## [アプリ UI で続行](#tab/appui)
 1. [ **管理**] で、[ **トークンの構成**] を選択します。
 2. [ **省略可能な要求の追加]** を選択します。
 3. 構成するトークンの種類 ([アクセス] など) を選択します。
 4. 追加する省略可能な要求を選択します。
 5. **追加**を選択します。
 
-## [マニフェストを続行する](#tab/manifest)
+## [マニフェストの処理を続行する](#tab/manifest)
 1. [ **管理**] で、[マニフェスト] を選択 **します**。 Web ベースのマニフェスト エディターが開き、マニフェストを編集できます。 必要に応じて、[ **ダウンロード** ] を選択してマニフェストをローカルで編集し、[ **アップロード]** を使用してアプリケーションに再適用できます。 ファイルに `optionalClaims` プロパティが含まれていない場合は、追加できます。
 
     次のアプリケーション マニフェストのエントリにより、`auth_time`、`ipaddr`、`upn` の省略可能な要求が、ID、アクセス、および SAML トークンに追加されます。
@@ -8383,7 +3588,7 @@ Azure portal を使用してグループのオプションの要求を構成す�
 
     - "All" (このオプションには [SecurityGroup]、[DirectoryRole]、および [DistributionList] が含まれます)
     - セキュリティグループ
-    - ディレクトリの役割
+    - "DirectoryRole"
     - "ApplicationGroup " (このオプションには、アプリケーションに割り当てられているグループのみが含まれます)
 
     次に例を示します。
@@ -8400,8 +3605,8 @@ Azure portal を使用してグループのオプションの要求を構成す�
     次に示す複数のトークンの種類が、一覧に表示される可能性があります。
 
     - `idToken` (OIDC ID トークンの場合)
-    - `accessToken` (OAuth アクセス トークンの場合)
-    - `Saml2Token` (SAML トークンの場合)。
+    - `accessToken` OAuth アクセス トークンの場合
+    - `Saml2Token` は SAML トークン用です。
 
     `Saml2Token` の種類は、SAML 1.1と SAML 2.0 の両方の形式のトークンに適用されます。
 
@@ -8556,18 +3761,22 @@ Azure portal で要求を構成します。
 
 ### AMR 要求
 
-`amr` (認証方法参照) 要求は、ユーザーの認証方法を識別します。 `amr`要求は Salesforce アプリケーションに対して既定で送信されるため、これらのアプリの構成変更は必要ありません。 他のすべての SAML アプリケーションの場合、アプリケーション管理者は、AMR 要求を要求するために、オプションの `amr` 要求と `include_granular_amr` 追加プロパティをアプリ登録に追加する必要があります。 `multipleauthn`と`mfa`の値は、ユーザーが MFA を完了したときにのみ出力されます。
+`amr` (認証方法参照) 要求は、ユーザーの認証方法を識別します。 `multipleauthn`と`mfa`の値は、ユーザーが MFA を完了したときにのみ出力されます。
+
+Microsoft Entra IDには、Salesforce および Salesforce サンドボックス ギャラリー アプリの SAML アサーションを発行するときに、詳細な認証情報が自動的に含まれます。 その他の Salesforce 統合の場合、識別子が HTTPS を使用し、ホスト名が `.my.salesforce.com` で終わる場合 (例: )、Microsoft Entra ID は `https://contoso.my.salesforce.com` によってアプリを認識することもできます。 Microsoft Entra IDでは、このチェックに**応答 URL (Assertion Consumer Service URL)** または**サインオン URL は**使用されません。
+
+SAML 統合でこの情報が自動的に受信されない場合は、アプリ登録用のアプリケーション マニフェストを開きます。 `optionalClaims.saml2Token`で、`amr`要求を追加または更新し、要求の`additionalProperties`配列に`include_granular_amr`を含めます。 既存のオプションのクレームを保持します。 マニフェストの例については、「 SAML アプリケーションの詳細な AMR 値を構成する」を参照してください。
 
 #### SAML アプリケーションの詳細な AMR 値を構成する
 
-Microsoft Entra 管理センターでは現在、`include_granular_amr`の UI オプションは提供されていません。 アプリケーション マニフェストで、またはMicrosoft Graphを使用して、このプロパティを構成します。 `include_granular_amr` プロパティは、SAML トークンで詳細な認証方法の値を出力するように`amr`要求を変更します。
+Microsoft Entra 管理センターでは現在、`include_granular_amr`の UI オプションは提供されていません。 アプリケーション マニフェストで、またはMicrosoft Graphを使用して、このプロパティを構成します。 `include_granular_amr` プロパティは、SAML トークンで詳細な認証方法の値を出力するように `amr` クレームを変更します。
 
 アプリケーション マニフェストを構成するには:
 
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**アプリの登録**に移動します。
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**App の登録**に移動します。
 2. アプリの登録を選択します。
 3. [ **管理**] で、[マニフェスト] を選択 **します**。
-4. 次の構成で、 `optionalClaims` プロパティを追加または更新します。 アプリケーションに必要な既存の省略可能な要求を保持します。
+4. 次の構成で、 `optionalClaims` プロパティを追加または更新します。 アプリケーションに必要な既存の省略可能なクレームを保持します。
 
     ```json
     "optionalClaims": {
@@ -8584,7 +3793,7 @@ Microsoft Entra 管理センターでは現在、`include_granular_amr`の UI �
     ```
 5. **[保存] を選択します**。
 
-または、Microsoft Graph [Update アプリケーション](https://learn.microsoft.com/ja-jp/graph/api/application-update) API を使用します。 `{applicationObjectId}`をアプリケーション登録のオブジェクト ID に置き換えます。 要求本文に保持する既存の省略可能な要求構成を含めます。
+または、Microsoft Graph [Update アプリケーション](https://learn.microsoft.com/ja-jp/graph/api/application-update) API を使用します。 `{applicationObjectId}`をアプリケーション登録のオブジェクト ID に置き換えます。 要求本文には、保持を行う既存のオプションのクレーム構成をすべて含めてください。
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/applications/{applicationObjectId}
@@ -8605,11 +3814,11 @@ Content-Type: application/json
 }
 ```
 
-SAML 要求の詳細については、 [authnmethodreferences](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol#authnmethodreferences) を参照してください。
+SAML クレームの詳細については、[authnmethodreferences](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol#authnmethodreferences) を参照してください。
 
-#### OIDC アプリケーションの AMR 要求を構成する
+#### OIDC アプリケーションの AMR クレームを構成する
 
-OpenID Connect (OIDC) v2.0 アプリケーションの場合は、 `amr` 省略可能な要求を、アプリケーションに必要なトークンの種類に追加します。 `include_granular_amr` プロパティは SAML アプリケーションにのみ適用され、OIDC アプリケーションには必要ありません。 次のアプリケーション マニフェストは、ID とアクセス トークンの両方で `amr` 要求を要求します。
+OpenID Connect (OIDC) v2.0 アプリケーションの場合、アプリケーションで必要なトークン タイプに、`amr` というオプションのクレームを追加します。 `include_granular_amr` プロパティは SAML アプリケーションにのみ適用され、OIDC アプリケーションには必要ありません。 次のアプリケーション マニフェストは、ID トークンとアクセス トークンの両方で `amr` クレームを要求します。
 
 ```json
 "optionalClaims": {
@@ -8639,8 +3848,6 @@ OpenID Connect (OIDC) v2.0 アプリケーションの場合は、 `amr` 省略�
 ## 省略可能な要求参照 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims-reference
-- Service: identity-platform
-- Article date: 2026-07-22
 - Summary: Microsoft ID プラットフォームのトークンに含めることができる省略可能な要求の詳細を含む要求参照。
 
 省略可能な要求を使用すると、次のことができます。
@@ -8787,8 +3994,6 @@ Microsoftには、単一要素 Certificate-Based 認証 (CBA) とデバイス �
 ## Microsoft ID プラットフォームでのアクセス許可と同意の概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview
-- Service: identity-platform
-- Article date: 2025-03-18
 - Summary: Microsoft ID プラットフォームでの同意とアクセス許可に関する基本的な概念とシナリオについて説明します
 
 Microsoft ID プラットフォームでは、保護されたリソースへのアクセスを必要とするセキュリティで保護されたアプリケーションを開発するために、アクセス許可と同意を理解することが重要です。 この記事では、アクセス許可と同意に関連する基本的な概念とシナリオの概要について説明し、アプリケーション開発者がユーザーと管理者に必要な承認を要求するのに役立ちます。 これらの概念を理解することで、アプリケーションが必要とするアクセスのみを要求し、信頼とセキュリティを確保できます。
@@ -8875,8 +4080,6 @@ Microsoft ID プラットフォームでは、保護されたリソースへの�
 ## 発行者の確認の概要 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview
-- Service: identity-platform
-- Article date: 2024-08-13
 - Summary: Microsoft ID プラットフォームの発行者の確認プログラムで、特典、プログラムの要件、よく寄せられる質問について説明します。
 
 発行者の確認により、アプリ ユーザーと組織の管理者は、Microsoft ID プラットフォームと統合されたアプリを発行する開発者の組織の信頼性に関する情報を得られます。
@@ -8945,8 +4148,6 @@ Microsoft ID プラットフォームでは、保護されたリソースへの�
 ## クイック スタート - CLI アプリ Node.js サンプルでユーザーをサインインする - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-cli-app-node-sign-in-users
-- Service: identity-platform
-- Article date: 2024-11-20
 - Summary: 外部テナントのコマンド ライン インターフェイス (CLI) アプリケーション Node.js サンプルでユーザーを認証する方法について説明します
 
 **適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -9022,8 +4223,6 @@ Microsoft ID プラットフォームでは、保護されたリソースへの�
 ## Web API アプリの登録と API のアクセス許可 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-configure-app-access-web-apis
-- Service: identity-platform
-- Article date: 2025-01-27
 - Summary: このクイック スタートでは、Web API のアプリ登録と API アクセス許可を構成する方法と、これらのアクセス許可に管理者の同意を付与する方法について説明します。
 
 このハウツー ガイドでは、Microsoft ID プラットフォームに登録されているクライアント アプリに、独自の Web API へのスコープ付きアクセス許可ベースのアクセスを提供します。 また、クライアント アプリに Microsoft Graph へのアクセスを提供します。
@@ -9157,8 +4356,6 @@ Microsoft Graph に対する委任されたアクセス許可を構成するこ�
 ## Web API を公開するようにアプリケーションを構成する方法 - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-configure-app-expose-web-apis
-- Service: identity-platform
-- Article date: 2025-05-14
 - Summary: このハウツー ガイドでは、Web API を Microsoft ID プラットフォームに登録し、そのスコープを構成し、API のリソースへのアクセス許可ベースのアクセス許可をクライアントに公開します。
 
 このハウツー ガイドでは、Web API を Microsoft ID プラットフォームに登録し、スコープを追加してクライアント アプリに公開します。 Web API を登録し、スコープを介して公開し、所有者とアプリ ロールを割り当てると、API にアクセスする承認済みのユーザーおよびクライアント アプリに、リソースに対するアクセス許可ベースのアクセス権を付与できます。
@@ -9274,8 +4471,6 @@ Web API を登録し、アプリ ロールと所有者を割り当てると、AP
 ## Microsoft Entra テナントを作成する - Microsoft identity platform
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant
-- Service: identity-platform
-- Article date: 2025-04-16
 - Summary: このクイックスタートでは、認証と認可に Microsoft ID プラットフォームを利用するアプリケーションの開発に使用する Microsoft Entra テナントを作成する方法について学習します。
 
 ID とアクセスの管理に Microsoft ID プラットフォームを使用するアプリを構築するには、Microsoft Entra "テナント" にアクセスする必要があります。 アプリの登録と管理、Microsoft 365 や他の Web API のデータへのアクセスの構成、条件付きアクセスなどの機能の有効化は、Microsoft Entra テナント内で行います。
@@ -9339,4 +4534,5514 @@ Microsoft Entra テナントがまだない場合、または開発用に新し�
 ### ソーシャル アカウントとローカル アカウント
 
 ソーシャルおよびローカル アカウントにサインインする、外部に公開されるアプリケーションのビルドを開始するには、外部構成を使用してテナントを作成します。 最初に、 [外部構成を使用したテナントの作成に関するページを](https://learn.microsoft.com/ja-jp/entra/external-id/customers/quickstart-tenant-setup)参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-daemon-app-call-api"} -->
+## クイック スタート - サンプル デーモン アプリで Web API を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-daemon-app-call-api
+- Summary: Microsoft ID プラットフォームを使用して保護された Web API を呼び出すアクセス トークンを取得する方法を示すデーモン アプリ のコード サンプル クイック スタート
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイックスタートでは、サンプル デーモン アプリケーションを使用してアクセス トークンを取得し、 [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用して保護された Web API を呼び出します。
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+::: zone pivot="workforce"
+
+このクイック スタートで使用するサンプル アプリは、Microsoft Graph API を呼び出すアクセス トークンを取得します。
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+    - クラウド アプリケーション管理者
+- 従業員テナント。 既定のディレクトリを使用するか、 [新しいテナントを設定](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)できます。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+
+## [.NET](#tab/asp-dot-net-core-workforce)
+- [.NET 6.0 SDK](https://dotnet.microsoft.com/download/dotnet) の最小要件。
+- [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) または [Visual Studio Code](https://code.visualstudio.com/)。
+
+## [ノード](#tab/node-workforce)
+- [Node.js](https://nodejs.org/en/download/package-manager).
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [Python](#tab/python-workforce)
+- [Python 3 以降](https://www.python.org/downloads/release/python-364/)。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [ジャワ](#tab/java-workforce)
+- [Java Development Kit (JDK)](https://openjdk.java.net/) 8 以降。
+- [Maven](https://maven.apache.org/)。
+- 適切なコード エディター。
+
+---
+
+### デーモン アプリに API アクセス許可を付与する
+
+デーモン アプリが Microsoft Graph API のデータにアクセスするには、必要なアクセス許可を付与します。 デーモン アプリには、アプリケーションの種類のアクセス許可が必要です。 ユーザーはデーモン アプリケーションと対話できないため、テナント管理者はこれらのアクセス許可に同意する必要があります。 アクセス許可を付与して同意するには、次の手順を使用します。
+
+## [.NET](#tab/asp-dot-net-core-workforce)
+.NET デーモン アプリの場合、アクセス許可を付与して同意する必要はありません。 このデーモン アプリは、独自のアプリ登録情報を読み取るので、アプリケーションのアクセス許可を与えられていない状態で読み取ることができます。
+
+## [ノード](#tab/node-workforce)
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-client-app* など) を選択します。
+2. **[管理]** の下にある **[API のアクセス許可]** を選択します。
+3. [ **構成されたアクセス許可**] で、[ **アクセス許可の追加]** を選択します。
+4. [ **Microsoft API** ] タブで、[ **Microsoft Graph &gt;&gt; アプリケーションのアクセス許可**] を選択します。 アプリがそれ自体としてサインインする場合は [ **アプリケーションのアクセス許可** ] オプションを選択しますが、ユーザーの代わりにはサインインしません。
+5. [ **アクセス許可の選択** ] ボックスの一覧で、 **User.Read.All** を検索して選択します。 アプリが必要とするすべてのユーザーの完全なプロファイルを読み取ることができるように、このアクセス許可を付与します。
+6. [ **アクセス許可の追加]** ボタンを選択します。
+7. この時点で、アクセス許可が正しく割り当てられます。 ただし、デーモン アプリではユーザーが操作できないため、ユーザー自身がこれらのアクセス許可に同意することはできません。 テナント管理者は、テナント内のすべてのユーザーに代わって、次のアクセス許可に同意する必要があります。
+
+    1. [&lt; を選択し&gt;、[**はい**] を選択します。
+    2. [**最新の情報に更新**] を選択し、両方**のアクセス許可の [状態&lt;テナント名&gt;**が表示されることを確認します。
+
+## [Python](#tab/python-workforce)
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-client-app* など) を選択します。
+2. **[管理]** の下にある **[API のアクセス許可]** を選択します。
+3. [ **構成されたアクセス許可**] で、[ **アクセス許可の追加]** を選択します。
+4. [ **Microsoft API** ] タブで、[ **Microsoft Graph &gt;&gt; アプリケーションのアクセス許可**] を選択します。 アプリがそれ自体としてサインインする場合は [ **アプリケーションのアクセス許可** ] オプションを選択しますが、ユーザーの代わりにはサインインしません。
+5. [ **アクセス許可の選択** ] ボックスの一覧で、 **User.Read.All** を検索して選択します。 アプリが必要とするすべてのユーザーの完全なプロファイルを読み取ることができるように、このアクセス許可を付与します。
+6. [ **アクセス許可の追加]** ボタンを選択します。
+7. この時点で、アクセス許可が正しく割り当てられます。 ただし、デーモン アプリではユーザーが操作できないため、ユーザー自身がこれらのアクセス許可に同意することはできません。 テナント管理者は、テナント内のすべてのユーザーに代わって、次のアクセス許可に同意する必要があります。
+
+    1. [&lt; を選択し&gt;、[**はい**] を選択します。
+    2. [**最新の情報に更新**] を選択し、両方**のアクセス許可の [状態&lt;テナント名&gt;**が表示されることを確認します。
+
+## [ジャワ](#tab/java-workforce)
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-client-app* など) を選択します。
+2. **[管理]** の下にある **[API のアクセス許可]** を選択します。
+3. [ **構成されたアクセス許可**] で、[ **アクセス許可の追加]** を選択します。
+4. [ **Microsoft API** ] タブで、[ **Microsoft Graph &gt;&gt; アプリケーションのアクセス許可**] を選択します。 アプリがそれ自体としてサインインする場合は [ **アプリケーションのアクセス許可** ] オプションを選択しますが、ユーザーの代わりにはサインインしません。
+5. [ **アクセス許可の選択** ] ボックスの一覧で、 **User.Read.All** を検索して選択します。 アプリが必要とするすべてのユーザーの完全なプロファイルを読み取ることができるように、このアクセス許可を付与します。
+6. [ **アクセス許可の追加]** ボタンを選択します。
+7. この時点で、アクセス許可が正しく割り当てられます。 ただし、デーモン アプリではユーザーが操作できないため、ユーザー自身がこれらのアクセス許可に同意することはできません。 テナント管理者は、テナント内のすべてのユーザーに代わって、次のアクセス許可に同意する必要があります。
+
+    1. [&lt; を選択し&gt;、[**はい**] を選択します。
+    2. [**最新の情報に更新**] を選択し、両方**のアクセス許可の [状態&lt;テナント名&gt;**が表示されることを確認します。
+
+---
+
+### サンプル アプリケーションを複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、 *.zip* ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+## [.NET](#tab/asp-dot-net-core-workforce)
+```console
+git clone https://github.com/Azure-Samples/ms-identity-docs-code-dotnet.git
+```
+
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-dotnet/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [ノード](#tab/node-workforce)
+```console
+git clone https://github.com/azure-samples/ms-identity-javascript-nodejs-console.git 
+```
+
+- [.zip ファイルをダウンロードします](https://github.com/azure-samples/ms-identity-javascript-nodejs-console/archive/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [Python](#tab/python-workforce)
+```console
+git clone https://github.com/Azure-Samples/ms-identity-python-daemon.git 
+```
+
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-python-daemon/archive/master.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [ジャワ](#tab/java-workforce)
+```console
+git clone https://github.com/Azure-Samples/ms-identity-java-daemon.git
+```
+
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-java-daemon/archive/master.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### プロジェクトを構成する
+
+クライアント デーモン アプリ サンプルでアプリ登録の詳細を使用するには、次の手順に従います。
+
+## [.NET](#tab/asp-dot-net-core-workforce)
+1. コンソール ウィンドウを開き、 *ms-identity-docs-code-dotnet/console-daemon* ディレクトリに移動します。
+
+    ```console
+    cd ms-identity-docs-code-dotnet/console-daemon
+    ```
+2. *Program.cs*を開き、ファイルの内容を次のスニペットに置き換えます。
+
+    ```csharp
+     // Full directory URL, in the form of https://login.microsoftonline.com/<tenant_id>
+     Authority = " https://login.microsoftonline.com/Enter_the_tenant_ID_obtained_from_the_Microsoft_Entra_admin_center",
+     // 'Enter the client ID obtained from the Microsoft Entra admin center
+     ClientId = "Enter the client ID obtained from the Microsoft Entra admin center",
+     // Client secret 'Value' (not its ID) from 'Client secrets' in the Microsoft Entra admin center
+     ClientSecret = "Enter the client secret value obtained from the Microsoft Entra admin center",
+     // Client 'Object ID' of app registration in Microsoft Entra admin center - this value is a GUID
+     ClientObjectId = "Enter the client Object ID obtained from the Microsoft Entra admin center"
+    ```
+
+    - `Authority` - 機関は、MSAL がトークンを要求できるディレクトリを示す URL です。 *Enter\_the\_tenant\_ID\_obtained\_from\_the\_Microsoft\_Entra\_admin\_center*を、先ほど記録した**ディレクトリ (テナント) ID** の値に置き換えます。
+    - `ClientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、登録済みアプリケーションの概要ページから前に記録した `Application (client) ID` 値に置き換えます。
+    - `ClientSecret` - Microsoft Entra 管理センターでアプリケーション用に作成されたクライアント シークレット。 クライアント シークレットの **値** を入力します。
+    - `ClientObjectId` - クライアント アプリケーションのオブジェクト ID。 引用符で囲まれたテキストを、登録済みアプリケーションの概要ページから前に記録した `Object ID` 値に置き換えます。
+
+## [ノード](#tab/node-workforce)
+エディターで *.env* ファイルを開き、プレースホルダーを置き換えます。
+
+- `Enter_the_Application_Id_Here` は、先ほど登録したアプリケーションのアプリケーション (クライアント) ID で指定します。
+- `Enter_the_Tenant_Id_Here` ワークフォース テナントのテナント ID を使用します。
+- `Enter_the_Client_Secret_Here` 前に作成したクライアント シークレットを使用します。
+- `Enter_the_Cloud_Instance_Id_Here` と `https://login.microsoftonline.com`。
+- `Enter_the_Graph_Endpoint_Here` と `https://graph.microsoft.com/`。
+
+## [Python](#tab/python-workforce)
+1. *1-Call-MsGraph-WithSecret* ディレクトリに移動します。
+2. エディターで、 **parameters.json** ファイルを開き、プレースホルダーを置き換えます。
+
+    - `Enter_the_Application_Id_Here` は、先ほど登録したアプリケーションのアプリケーション (クライアント) ID で指定します。
+    - `Enter_the_Tenant_Id_Here` ワークフォース テナントのテナント ID を使用します。
+    - `Enter_the_Client_Secret_Here` 前に作成したクライアント シークレットを使用します。
+
+## [ジャワ](#tab/java-workforce)
+1. `msal-client-credential-secret` ディレクトリに移動します。
+2. エディターで、 `src\main\resources\application.properties` ファイルを開き、プレースホルダーを置き換えます。
+
+    - `Enter_the_Application_Id_Here` は、先ほど登録したアプリケーションのアプリケーション (クライアント) ID で指定します。
+    - `Enter_the_Tenant_Id_Here` ワークフォース テナントのテナント ID を使用します。
+    - `Enter_the_Client_Secret_Here` 前に作成したクライアント シークレットを使用します。
+
+---
+
+### アプリケーションを実行してテストする
+
+サンプル アプリを構成しました。 実行とテストに進むことができます。
+
+## [.NET](#tab/asp-dot-net-core-workforce)
+コンソール ウィンドウから次のコマンドを実行して、アプリケーションをビルドして実行します。
+
+```console
+dotnet run
+```
+
+アプリケーションが正常に実行されると、次のスニペットのような応答が表示されます (簡潔にするために短縮されます)。
+
+```console
+{
+"@odata.context": "https://graph.microsoft.com/v1.0/$metadata#applications/$entity",
+"id": "00001111-aaaa-2222-bbbb-3333cccc4444",
+"deletedDateTime": null,
+"appId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+"applicationTemplateId": null,
+"disabledByMicrosoftStatus": null,
+"createdDateTime": "2021-01-17T15:30:55Z",
+"displayName": "identity-dotnet-console-app",
+"description": null,
+"groupMembershipClaims": null,
+...
+}
+```
+
+#### 動作方法
+
+デーモン アプリケーションは、(ユーザーの代わりにではなく) それ自体に代わってトークンを取得します。 ユーザーは独自の ID を必要とするため、デーモン アプリケーションと対話できません。 この種類のアプリケーションは、アプリケーション ID、資格情報 (シークレットまたは証明書)、およびアプリケーション ID URI を提示することで、アプリケーション ID を使用してアクセス トークンを要求します。 デーモン アプリケーションは、標準の [OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用してアクセス トークンを取得します。
+
+アプリは、Microsoft ID プラットフォームからアクセス トークンを取得します。 アクセス トークンのスコープは、Microsoft Graph API です。 その後、アプリはアクセス トークンを使用して、Microsoft Graph API から独自のアプリケーション登録の詳細を要求します。 アクセス トークンに適切なアクセス許可がある限り、アプリは Microsoft Graph API から任意のリソースを要求できます。
+
+このサンプルでは、ユーザーの ID ではなく、無人ジョブまたは Windows サービスをアプリケーション ID で実行する方法を示します。
+
+## [ノード](#tab/node-workforce)
+1. 依存関係をインストールするには、次のコマンドを実行します。
+
+    ```console
+    npm install
+    ```
+2. アプリケーションを実行するには、次のコマンドを使用します。
+
+    ```console
+    node . --op getUsers
+    ```
+
+アプリが正常に実行されると、従業員テナントのすべてのユーザーの一覧を表す JSON 形式の出力が表示されます。 次のスニペットのようになります。
+
+```json
+{
+  '@odata.context': 'https://graph.microsoft.com/v1.0/$metadata#users',
+  value: [
+    {
+      businessPhones: [],
+      displayName: 'Casey Jensen',
+      givenName: 'Jense',
+      jobTitle: null,
+      mail: null,
+      mobilePhone: null,
+      officeLocation: null,
+      preferredLanguage: null,
+      surname: 'Casey',
+      userPrincipalName: 'jensen@contoso.onmicrosoft.com',
+      id: 'aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb'
+    },
+    ...
+  ]
+}
+
+```
+
+#### 動作方法
+
+デーモン アプリケーションは、(ユーザーの代わりにではなく) それ自体に代わってトークンを取得します。 ユーザーは独自の ID を必要とするため、デーモン アプリケーションと対話できません。 この種類のアプリケーションは、アプリケーション ID、資格情報 (シークレットまたは証明書)、およびアプリケーション ID URI を提示することで、アプリケーション ID を使用してアクセス トークンを要求します。 デーモン アプリケーションは、標準の [OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用してアクセス トークンを取得します。
+
+アプリは、Microsoft ID プラットフォームからアクセス トークンを取得します。 アクセス トークンのスコープは、Microsoft Graph API です。 その後、アプリはアクセス トークンを使用して、Microsoft Graph API からテナント内のすべてのユーザーを読み取る。 アクセス トークンに適切なアクセス許可がある限り、アプリは Microsoft Graph API から任意のリソースを要求できます。 この場合、すべてのユーザーの完全なプロファイルを **読み取ることができるように、アプリ User.Read.All** アプリのアクセス許可を付与しました。
+
+このサンプルでは、ユーザーの ID ではなく、無人ジョブまたは Windows サービスをアプリケーション ID で実行する方法を示します。
+
+## [Python](#tab/python-workforce)
+1. 依存関係をインストールするには、次のコマンドを実行します。
+
+    ```console
+    pip install -r requirements.txt
+    ```
+2. アプリケーションを実行するには、次のコマンドを使用します。
+
+    ```console
+    python confidential_client_secret_sample.py parameters.json
+    ```
+
+アプリが正常に実行されると、従業員テナントのすべてのユーザーの一覧を表す JSON 形式の出力が表示されます。 次のスニペットのようになります。
+
+```json
+{
+  '@odata.context': 'https://graph.microsoft.com/v1.0/$metadata#users',
+  value: [
+    {
+      businessPhones: [],
+      displayName: 'Casey Jensen',
+      givenName: 'Jense',
+      jobTitle: null,
+      mail: null,
+      mobilePhone: null,
+      officeLocation: null,
+      preferredLanguage: null,
+      surname: 'Casey',
+      userPrincipalName: 'jensen@contoso.onmicrosoft.com',
+      id: 'aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb'
+    },
+    ...
+  ]
+}
+
+```
+
+#### 動作方法
+
+デーモン アプリケーションは、(ユーザーの代わりにではなく) それ自体に代わってトークンを取得します。 ユーザーは独自の ID を必要とするため、デーモン アプリケーションと対話できません。 この種類のアプリケーションは、アプリケーション ID、資格情報 (シークレットまたは証明書)、およびアプリケーション ID URI を提示することで、アプリケーション ID を使用してアクセス トークンを要求します。 デーモン アプリケーションは、標準の [OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用してアクセス トークンを取得します。
+
+アプリは、Microsoft ID プラットフォームからアクセス トークンを取得します。 アクセス トークンのスコープは、Microsoft Graph API です。 その後、アプリはアクセス トークンを使用して、Microsoft Graph API からテナント内のすべてのユーザーを読み取る。 アクセス トークンに適切なアクセス許可がある限り、アプリは Microsoft Graph API から任意のリソースを要求できます。 この場合、すべてのユーザーの完全なプロファイルを **読み取ることができるように、アプリ User.Read.All** アプリのアクセス許可を付与しました。
+
+このサンプルでは、ユーザーの ID ではなく、無人ジョブまたは Windows サービスをアプリケーション ID で実行する方法を示します。
+
+## [ジャワ](#tab/java-workforce)
+IDE または から *ClientCredentialGrant.java* のメイン メソッドを実行して、サンプル アプリをテストできます。
+
+1. 本体から、次のコマンドを実行します。
+
+    ```
+    $ mvn clean compile assembly:single
+    ```
+
+    このコマンドは、*/targets* ディレクトリに*msal-client-credential-secret-1.0.0.jar* ファイルを生成します。
+2. */targets* ディレクトリに移動し、次のコマンドを使用して Java 実行可能ファイルを実行します。
+
+    ```
+    $ java -jar msal-client-credential-secret-1.0.0.jar
+    ```
+
+アプリが正常に実行されると、従業員テナントのすべてのユーザーの一覧を表す JSON 形式の出力が表示されます。 次のスニペットのようになります。
+
+```json
+{
+  '@odata.context': 'https://graph.microsoft.com/v1.0/$metadata#users',
+  value: [
+    {
+      businessPhones: [],
+      displayName: 'Casey Jensen',
+      givenName: 'Jense',
+      jobTitle: null,
+      mail: null,
+      mobilePhone: null,
+      officeLocation: null,
+      preferredLanguage: null,
+      surname: 'Casey',
+      userPrincipalName: 'jensen@contoso.onmicrosoft.com',
+      id: 'aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb'
+    },
+    ...
+  ]
+}
+
+```
+
+#### 動作方法
+
+デーモン アプリケーションは、(ユーザーの代わりにではなく) それ自体に代わってトークンを取得します。 ユーザーは独自の ID を必要とするため、デーモン アプリケーションと対話できません。 この種類のアプリケーションは、アプリケーション ID、資格情報 (シークレットまたは証明書)、およびアプリケーション ID URI を提示することで、アプリケーション ID を使用してアクセス トークンを要求します。 デーモン アプリケーションは、標準の [OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用してアクセス トークンを取得します。
+
+アプリは、Microsoft ID プラットフォームからアクセス トークンを取得します。 アクセス トークンのスコープは、Microsoft Graph API です。 その後、アプリはアクセス トークンを使用して、Microsoft Graph API からテナント内のすべてのユーザーを読み取る。 アクセス トークンに適切なアクセス許可がある限り、アプリは Microsoft Graph API から任意のリソースを要求できます。 この場合、すべてのユーザーの完全なプロファイルを **読み取ることができるように、アプリ User.Read.All** アプリのアクセス許可を付与しました。
+
+このサンプルでは、ユーザーの ID ではなく、無人ジョブまたは Windows サービスをアプリケーション ID で実行する方法を示します。
+
+---
+
+::: zone-end
+
+::: zone pivot="external"
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+    - クラウド アプリケーション管理者
+- 外部テナント。 作成するには、次の方法から選択します。
+    - (推奨) [Microsoft Entra 外部 ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace) を使用して、Visual Studio Code で外部テナントを直接設定します。
+    - Microsoft Entra 管理センターで[新しい外部テナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)します。
+- 次の構成で [、Microsoft Entra 管理センター](https://entra.microsoft.com) に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)参照してください。
+    - **名前**: *ciam-daemon-app*
+    - **サポートされているアカウントの種類**: *この組織のディレクトリ内のアカウントのみ (シングル テナント)*
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+- [.NET 7.0](https://dotnet.microsoft.com/learn/dotnet/hello-world-tutorial/install) 以降。
+- [Node.js](https://nodejs.org) (ノード実装のみ)
+
+### クライアント シークレットを作成する
+
+登録済みアプリケーションのクライアント シークレットを作成します。 アプリケーションは、トークンの要求時にクライアント シークレットを使用して ID を証明します。
+
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *Web アプリ クライアント シークレット*など) を選択して **[概要** ] ページを開きます。
+2. [ **管理**] で、 **証明書とシークレット**&gt;**クライアント シークレット**&gt;**新しいクライアント シークレット**の順に選択します。
+3. [ **説明** ] ボックスに、クライアント シークレットの説明 ( *Web アプリ クライアント シークレット*など) を入力します。
+4. [ **有効期限]** で、(組織のセキュリティ規則に従って) シークレットが有効な期間を選択し、[ **追加**] を選択します。
+5. シークレットの値を記録 **します**。 この値は、後の手順で構成に使用します。 **証明書とシークレット**から移動した後、シークレット値は再び表示されず、取得できません。 必ず記録してください。
+
+機密クライアント アプリケーションの資格情報を作成する場合:
+
+- アプリケーションを運用環境に移行する前に、クライアント シークレットの代わりに証明書を使用することをお勧めします。 証明書の使用方法の詳細については、 [Microsoft ID プラットフォーム アプリケーション認証証明書の資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/certificate-credentials)の手順を参照してください。
+- テスト目的で、自己署名証明書を作成し、それに対して認証するようにアプリを構成できます。 ただし、 **運用環境では**、既知の証明機関によって署名された証明書を購入し、 [Azure Key Vault](https://learn.microsoft.com/ja-jp/azure/key-vault/general/overview) を使用して証明書のアクセスと有効期間を管理する必要があります。
+
+### デーモン アプリに API アクセス許可を付与する
+
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-client-app* など) を選択します。
+2. **[管理]** の下にある **[API のアクセス許可]** を選択します。
+3. [ **構成されたアクセス許可**] で、[ **アクセス許可の追加]** を選択します。
+4. 組織で **使用している API** タブを選択します。
+5. API の一覧で、 *ciam-ToDoList-api などの API* を選択します。
+6. [ **アプリケーションのアクセス許可]** オプションを選択します。 このオプションは、アプリ自体としてサインインする場合に選択しますが、ユーザーの代わりには選択しません。
+7. アクセス許可の一覧から、 **TodoList.Read.All、ToDoList.ReadWrite.All** を選択します (必要に応じて検索ボックスを使用します)。
+8. [ **アクセス許可の追加]** ボタンを選択します。
+9. この時点で、アクセス許可が正しく割り当てられます。 ただし、デーモン アプリではユーザーが操作できないため、ユーザー自身がこれらのアクセス許可に同意することはできません。 この問題に対処するには、管理者がテナント内のすべてのユーザーに代わってこれらのアクセス許可に同意する必要があります。
+
+    1. [&lt; を選択し&gt;、[**はい**] を選択します。
+    2. [**最新の情報に更新**] を選択し、両方**のアクセス許可の [状態&lt;テナント名&gt;**が表示されることを確認します。
+
+### アプリ ロールを構成する
+
+API は、クライアント アプリがアクセス トークンをそれ自体として取得するために、アプリケーションに対して少なくとも 1 つのアプリ ロール ( [アプリケーションアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 アプリケーションのアクセス許可は、クライアント アプリケーションが自身として正常に認証できるようにし、ユーザーをサインインさせる必要がない場合に API が発行する必要があるアクセス許可の種類です。 アプリケーションのアクセス許可を発行するには、次の手順に従います。
+
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-ToDoList-api* など) を選択して **[概要** ] ページを開きます。
+2. [ **管理**] で、[ **アプリ ロール**] を選択します。
+3. [ **アプリ ロールの作成**] を選択し、次の値を入力し、[ **適用** ] を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | [表示名] | *ToDoList.Read.All* |
+    | 許可されるメンバー型 | **アプリケーション** |
+    | 価値 | *ToDoList.Read.All* |
+    | Description | *アプリが 'TodoListApi' を使用してすべてのユーザーの ToDo リストを読み取れるようにする* |
+    | このアプリ ロールを有効にしますか? | チェックしたままにする |
+4. [ **アプリ ロールの作成** ] をもう一度選択し、2 つ目のアプリ ロールに次の値を入力し、[ **適用** ] を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | [表示名] | *ToDoList.ReadWrite.All* |
+    | 許可されるメンバー型 | **アプリケーション** |
+    | 価値 | *ToDoList.ReadWrite.All* |
+    | Description | *アプリで 'ToDoListApi' を使用して、すべてのユーザーの ToDo リストの読み取りと書き込みを許可する* |
+    | このアプリ ロールを有効にしますか? | チェックしたままにする |
+
+### オプションクレームの設定
+
+**idtyp** の省略可能な要求を追加して、Web API がトークンがアプリ トークンか**アプリ** **+ ユーザー** トークンかを判断するのに役立ちます。 **scp** と**ロール**要求の組み合わせを同じ目的で使用できますが、**idtyp** 要求を使用すると、アプリ トークンとアプリ + ユーザー トークンを区別する最も簡単な方法です。 たとえば、トークンが *アプリ* 専用トークンの場合、この要求の値は app です。
+
+### サンプル デーモン アプリケーションと Web API を複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+## [ノード](#tab/node-external)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- または、 [ファイル .zip サンプルをダウンロード](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)し、名前の長さが 260 文字未満のファイル パスに抽出します。
+
+#### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Node.js サンプル アプリを含むディレクトリに移動します。
+
+    ```console
+    cd 2-Authorization\3-call-api-node-daemon\App
+    ```
+2. 次のコマンドを実行して、アプリの依存関係をインストールします。
+
+    ```console
+    npm install && npm update
+    ```
+
+## [.NET](#tab/asp-dot-net-core-external)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### サンプル デーモン アプリと API を構成する
+
+クライアント Web アプリ サンプルでアプリ登録の詳細を使用するには、次の手順に従います。
+
+## [ノード](#tab/node-external)
+1. コード エディターで、ファイル `App\authConfig.js` 開きます。
+2. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` を選択し、先ほど登録したデーモン アプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+    - `Enter_the_Client_Secret_Here` を選択し、前にコピーしたデーモン アプリ シークレット値に置き換えます。
+    - `Enter_the_Web_Api_Application_Id_Here` を選択し、先ほどコピーした Web API のアプリケーション (クライアント) ID に置き換えます。
+
+Web API サンプルでアプリの登録を使用するには:
+
+1. コード エディターで、ファイル `API\ToDoListAPI\appsettings.json` 開きます。
+2. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` を選択し、コピーした Web API のアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Id_Here` を選択し、先ほどコピーしたディレクトリ (テナント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+
+## [.NET](#tab/asp-dot-net-core-external)
+1. コード エディター *で、ms-identity-ciam-dotnet-tutorial/2-Authorization/3-call-own-api-dotnet-core-daemon/ToDoListClient/appsettings.json* ファイルを開きます。
+2. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` を選択し、先ほど登録したデーモン アプリケーションのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+    - `Enter_the_Client_Secret_Here` を選択し、前にコピーしたデーモン アプリケーション シークレット値に置き換えます。
+    - `Enter_the_Web_Api_Application_Id_Here` を選択し、先ほどコピーした Web API のアプリケーション (クライアント) ID に置き換えます。
+
+Web API サンプルでアプリの登録を使用するには:
+
+1. コード エディター *で、ms-identity-ciam-dotnet-tutorial/2-Authorization/3-call-own-api-dotnet-core-daemon/ToDoListAPI/appsettings.json* ファイルを開きます。
+2. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` を選択し、コピーした Web API のアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Id_Here` を選択し、先ほどコピーしたディレクトリ (テナント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+
+---
+
+### サンプル デーモン アプリと API の実行とテスト
+
+サンプル アプリを構成しました。 実行とテストに進むことができます。
+
+## [ノード](#tab/node-external)
+1. コンソール ウィンドウを開き、次のコマンドを使用して Web API を実行します。
+
+    ```console
+    cd 2-Authorization\3-call-api-node-daemon\API\ToDoListAPI
+    dotnet run
+    ```
+2. 次のコマンドを使用して、Web アプリ クライアントを実行します。
+
+    ```console
+    2-Authorization\3-call-api-node-daemon\App
+    node . --op getToDos
+    ```
+
+デーモン アプリと Web API が正常に実行されると、コンソール ウィンドウに次の JSON 配列のようなものが表示されます
+
+```json
+{
+    "id": 1,
+    "owner": "3e8....-db63-43a2-a767-5d7db...",
+    "description": "Pick up grocery"
+},
+{
+    "id": 2,
+    "owner": "c3cc....-c4ec-4531-a197-cb919ed.....",
+    "description": "Finish invoice report"
+},
+{
+    "id": 3,
+    "owner": "a35e....-3b8a-4632-8c4f-ffb840d.....",
+    "description": "Water plants"
+}
+```
+
+#### 動作方法
+
+Node.js アプリは [、OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用して、ユーザーではなく、それ自体のアクセス トークンを取得します。 アプリが要求するアクセス トークンには、ロールとして表されるアクセス許可が含まれます。 クライアント資格情報フローでは、アプリケーション トークンのユーザー スコープの代わりに、この一連のアクセス許可が使用されます。 前に Web API で これらのアプリケーションのアクセス許可を公開 し、 デーモン アプリに付与しました。
+
+API 側のサンプル .NET Web API では、API はアクセス トークンに必要なアクセス許可 (アプリケーションのアクセス許可) があることを確認する必要があります。 Web API は、必要なアクセス許可を持たないアクセス トークンを受け入れることはできません。
+
+#### データへのアクセス
+
+Web API エンドポイントは、ユーザーとアプリケーションの両方からの呼び出しを受け入れるように準備する必要があります。 したがって、それに応じて各要求に応答する方法が必要です。 たとえば、委任されたアクセス許可/スコープを介したユーザーからの呼び出しは、ユーザーのデータ to-do リストを受け取ります。 一方、アプリケーションのアクセス許可/ロールを介したアプリケーションからの呼び出しは、to-do リスト全体を受け取る場合があります。 ただし、この記事ではアプリケーション呼び出しのみを行っているので、委任されたアクセス許可/スコープを構成する必要はありませんでした。
+
+## [.NET](#tab/asp-dot-net-core-external)
+1. コンソール ウィンドウを開き、次のコマンドを使用して Web API を実行します。
+
+    ```console
+    cd 2-Authorization\3-call-own-api-dotnet-core-daemon\ToDoListAPI
+    dotnet run
+    ```
+2. 次のコマンドを使用してデーモン クライアントを実行します。
+
+    ```console
+    cd 2-Authorization\3-call-own-api-dotnet-core-daemon\ToDoListClient
+    dotnet run
+    ```
+
+    デーモン アプリケーションと Web API が正常に実行されると、コンソール ウィンドウに次の JSON 配列のようなものが表示されます。
+
+    ```bash
+    Posting a to-do...
+    Retrieving to-do's from server...
+    To-do data:
+    ID: 1
+    User ID: 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+    Message: Bake bread
+    Posting a second to-do...
+    Retrieving to-do's from server...
+    To-do data:
+    ID: 1
+    User ID: 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+    Message: Bake bread
+    ID: 2
+    User ID: 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+    Message: Butter bread
+    Deleting a to-do...
+    Retrieving to-do's from server...
+    To-do data:
+    ID: 2
+    User ID: 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+    Message: Butter bread
+    Editing a to-do...
+    Retrieving to-do's from server...
+    To-do data:
+    ID: 2
+    User ID: 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
+    Message: Eat bread
+    Deleting remaining to-do...
+    Retrieving to-do's from server...
+    There are no to-do's in server
+    ```
+
+### 動作方法
+
+デーモン アプリケーションは [、OAuth 2.0 クライアント資格情報付与フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow) を使用して、ユーザーではなく、それ自体のアクセス トークンを取得します。 アプリが要求するアクセス トークンには、ロールとして表されるアクセス許可が含まれます。 クライアント資格情報フローでは、アプリケーション トークンのユーザー スコープの代わりに、この一連のアクセス許可が使用されます。 前に Web API で これらのアプリケーションのアクセス許可を公開 し、 デーモン アプリに付与しました。 この記事のデーモン アプリでは [、Microsoft Authentication Library for .NET](https://learn.microsoft.com/ja-jp/entra/msal/dotnet/) を使用して、トークンを取得するプロセスを簡略化します。
+
+API 側のサンプル .NET Web API では、API はアクセス トークンに必要なアクセス許可 (アプリケーションのアクセス許可) があることを確認する必要があります。 Web API は、必要なアクセス許可を持たないアクセス トークンを拒否します。
+
+---
+
+### 関連コンテンツ
+
+## [ノード](#tab/node-external)
+- [アクセス トークンを取得し、独自の Node.js デーモン アプリで Web API を呼び出](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-daemon-node-call-api-prepare-tenant)します。
+- [Node.js 機密アプリで認証にシークレットの代わりにクライアント証明書を使用します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-web-app-node-use-certificate)。
+
+## [.NET](#tab/asp-dot-net-core-external)
+- [この .NET デーモン アプリを最初からビルドするには、マルチパートチュートリアル シリーズを使用します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-daemon-dotnet-call-api-prepare-tenant)
+
+---
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-desktop-app-sign-in"} -->
+## クイック スタート - サンプル デスクトップ アプリでユーザーをサインインする - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-sign-in
+- Summary: Microsoft ID プラットフォームを使用して従業員または顧客にサインインするようにサンプル デスクトップ アプリを構成するためのクイック スタート。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイック スタートでは、サンプル アプリケーションを使用して、デスクトップ アプリケーションに認証を追加する方法について説明します。 サンプル アプリケーションを使用すると、ユーザーはサインインしてサインアウトし、Microsoft Authentication Library (MSAL) を使用して認証を処理できます。
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+::: zone pivot="workforce"
+
+### 前提条件
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、[無料](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)アカウントを作成します。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 従業員テナント。 既定のディレクトリを使用するか、 [新しいテナントを設定](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)できます。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+
+## [Node.js Electron](#tab/node-js-workforce)
+- **モバイル アプリケーションとデスクトップ アプリケーション**のプラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost`
+- [Node.js](https://nodejs.org/en/download/package-manager)
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター
+
+## [Windows Presentation Foundation (WPF)](#tab/wpf-workforce)
+- **モバイル アプリケーションとデスクトップ アプリケーション**のプラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `https://login.microsoftonline.com/common/oauth2/nativeclient`
+    - **カスタム リダイレクト URI**: {client\_id} がアプリケーションのアプリケーション (クライアント) ID である `ms-appx-web://microsoft.aad.brokerplugin/{client_id}` 。
+- [ユニバーサル Windows プラットフォーム開発](https://visualstudio.microsoft.com/vs/)ワークロードがインストールされている [Visual Studio](https://learn.microsoft.com/ja-jp/windows/apps/windows-app-sdk/set-up-your-development-environment)
+
+---
+
+### サンプル プロジェクトのダウンロード
+
+## [Node.js Electron](#tab/node-js-workforce)
+注
+
+このチュートリアルで提供される Electron サンプルは、MSAL ノードで動作するように特別に設計されています。 MSAL-browser は、Electron アプリケーションではサポートされていません。 プロジェクトを正しく設定するには、次の手順を実行してください。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-javascript-nodejs-desktop.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-javascript-nodejs-desktop/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [Windows Presentation Foundation (WPF)](#tab/wpf-workforce)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/active-directory-dotnet-desktop-msgraph-v2.git
+    ```
+- [.zip ファイルをダウンロードする](https://github.com/Azure-Samples/active-directory-dotnet-desktop-msgraph-v2/archive/refs/heads/msal3x.zip)
+
+---
+
+### プロジェクトを構成する
+
+## [Node.js Electron](#tab/node-js-workforce)
+コード エディター *で、ms-identity-javascript-nodejs-desktop-main/App/authConfig.js* ファイルを開きます。 値を次のように置き換えます。
+
+| 変数 | 説明 | 例 |
+| --- | --- | --- |
+| `Enter_the_Cloud_Instance_Id_Here` | アプリケーションが登録されている Azure クラウド インスタンス | `https://login.microsoftonline.com/` (末尾のスラッシュを含む) |
+| `Enter_the_Tenant_Info_Here` | テナント ID またはプライマリ ドメイン | `contoso.microsoft.com` または `aaaabbbb-0000-cccc-1111-dddd2222eeee` |
+| `Enter_the_Application_Id_Here` | 登録したアプリケーションのクライアント ID | `00001111-aaaa-2222-bbbb-3333cccc4444` |
+| `Enter_the_Graph_Endpoint_Here` | アプリが呼び出す Microsoft Graph API クラウド インスタンス | `https://graph.microsoft.com/` (末尾のスラッシュを含む) |
+
+ファイルは次のようになります。
+
+```javascript
+const AAD_ENDPOINT_HOST = "https://login.microsoftonline.com/"; // include the trailing slash
+
+const msalConfig = {
+    auth: {
+        clientId: "00001111-aaaa-2222-bbbb-3333cccc4444",
+        authority: `${AAD_ENDPOINT_HOST}/aaaabbbb-0000-cccc-1111-dddd2222eeee`,
+    },
+    system: {
+        loggerOptions: {
+            loggerCallback(loglevel, message, containsPii) {
+                 console.log(message);
+             },
+             piiLoggingEnabled: false,
+             logLevel: LogLevel.Verbose,
+        }
+    }
+}
+
+const GRAPH_ENDPOINT_HOST = "https://graph.microsoft.com/"; // include the trailing slash
+
+const protectedResources = {
+     graphMe: {
+         endpoint: `${GRAPH_ENDPOINT_HOST}v1.0/me`,
+         scopes: ["User.Read"],
+     }
+};
+
+module.exports = {
+     msalConfig: msalConfig,
+     protectedResources: protectedResources,
+ };
+
+```
+
+## [Windows Presentation Foundation (WPF)](#tab/wpf-workforce)
+1. ディスクのルートに近いローカル フォルダー (例: **C:\Azure-Samples**) に zip ファイルを展開します。
+2. Visual Studio でプロジェクトを開きます。
+3. **active-directory-wpf-msgraph-v2/App.xaml.cs** を編集し、`ClientId`および`Tenant`フィールドの値を次のコードに置き換えます。
+
+    ```csharp
+    private static string ClientId = "Enter_the_Application_Id_here";
+    private static string Tenant = "Enter_the_Tenant_Info_Here";
+    ```
+
+どこ：
+
+- `Enter_the_Application_Id_here` - 登録したアプリケーションの**アプリケーション (クライアント) ID**。
+
+    **アプリケーション (クライアント) ID** の値を見つけるには、Microsoft Entra 管理センターのアプリの **[概要**] ページに移動します。
+- `Enter_the_Tenant_Info_Here` - 次のいずれかのオプションに設定します。
+
+    - アプリケーション **でこの組織ディレクトリのアカウント**がサポートされている場合は、この値 **をテナント ID** または **テナント名** (たとえば、contoso.microsoft.com) に置き換えます。
+    - アプリケーションが**任意の組織ディレクトリ内のアカウントを**サポートする場合には、この値を`organizations`と置き換えてください。
+    - アプリケーションで **組織のディレクトリ内のアカウントと個人用の Microsoft アカウント**がサポートされている場合は、この値を `common`に置き換えます。
+
+        **ディレクトリ (テナント) ID** と**サポートされているアカウントの種類**の値を見つけるには、Microsoft Entra 管理センターのアプリの **[概要**] ページに移動します。
+
+---
+
+### アプリケーションを実行する
+
+## [Node.js Electron](#tab/node-js-workforce)
+1. このサンプルの依存関係を 1 回インストールする必要があります。
+
+    ```console
+    cd ms-identity-javascript-nodejs-desktop-main
+    npm install
+    ```
+2. 次に、コマンド プロンプトまたはコンソールを使用して、アプリケーションを実行します。
+
+    ```console
+    npm start
+    ```
+3. **サインイン**を選択して、サインイン プロセスを開始します。
+
+    初めてサインインするときには、アプリケーションがサインインしてプロファイルにアクセスすることを許可することに同意するように求められます。 正常にサインインすると、アプリケーションにリダイレクトされます。
+
+## [Windows Presentation Foundation (WPF)](#tab/wpf-workforce)
+Visual Studio でサンプル アプリケーションをビルドして実行するには、次の手順に従います。
+
+1. [**デバッグ] メニュー**を選択&gt;**デバッグを開始**するか、F5 キーを押します。 アプリケーションの **MainWindow** が表示されます。
+2. [ **Microsoft Graph API の呼び出し** ] ボタンを選択します。
+3. Microsoft Entra アカウント (職場または学校アカウント) または Microsoft アカウント (live.com、outlook.com) の資格情報を使用してサインインします。
+4. アプリケーションを初めて実行する場合は、アプリケーションがユーザー プロファイルにアクセスしてサインインすることを許可する同意を求められます。 要求されたアクセス許可に同意すると、正常にログインしたことがアプリケーションに表示されます。
+
+Microsoft Graph API の呼び出しから取得した基本的なトークン情報とユーザー データが表示されます。
+
+---
+
+::: zone-end
+
+::: zone pivot="external"
+
+### 前提条件
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、[無料](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)アカウントを作成します。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
+    - アプリケーション管理者
+    - アプリケーション開発者
+    - クラウド アプリケーション管理者
+- 外部テナント。 作成するには、次の方法から選択します。
+    - (推奨) [Microsoft Entra External ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace) を使用して、Visual Studio Code で外部テナントを直接設定する
+    - Microsoft Entra 管理センターで[新しい外部テナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)する
+- ユーザーの流れ。 詳細については、 [外部テナント内のアプリのセルフサービス サインアップ ユーザー フローを作成する方法](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)に関するページを参照してください。 このユーザー フローは、複数のアプリケーションに使用できます。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+
+## [Node.js Electron](#tab/node-js-external)
+- **モバイル アプリケーションとデスクトップ アプリケーション**のプラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost`
+- [Node.js](https://nodejs.org)
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター\*
+
+## [.NET (MAUI)](#tab/wpfdotnet-maui-external)
+- **モバイル アプリケーションとデスクトップ アプリケーション**のプラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: {client\_id} がアプリケーションのアプリケーション (クライアント) ID である `msal{client_id}://auth` 。
+- [.NET 7.0 SDK](https://dotnet.microsoft.com/download/dotnet/7.0) 以降
+- MAUI ワークロードがインストールされている [Visual Studio 2022](https://aka.ms/vsdownloads):
+    - [Windows 向けのステップ](https://learn.microsoft.com/ja-jp/dotnet/maui/get-started/installation?tabs=vswin)
+    - [macOS 向けの手順](https://learn.microsoft.com/ja-jp/dotnet/maui/get-started/installation?tabs=vsmac)
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+
+## [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
+- **モバイル アプリケーションとデスクトップ アプリケーション**のプラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **カスタム リダイレクト URI**: `https://login.microsoftonline.com/common/oauth2/nativeclient`。 これは手動で入力する必要があります。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター
+- [.NET 7.0](https://dotnet.microsoft.com/download/dotnet/7.0) 以降
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+
+---
+
+### サンプル プロジェクトのダウンロード
+
+## [Node.js Electron](#tab/node-js-external)
+注
+
+このチュートリアルで提供される Electron サンプルは、MSAL ノードで動作するように特別に設計されています。 MSAL-browser は、Electron アプリケーションではサポートされていません。 プロジェクトを正しく設定するには、次の手順を実行してください。
+
+デスクトップ アプリのサンプル コードを取得するには、[.zip ファイルをダウンロードする](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)か、次のコマンドを実行して、GitHub からサンプル Web アプリケーションを複製します。
+
+```powershell
+git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+```
+
+`.zip` ファイルをダウンロードする場合は、パスの全長が 260 文字以下のフォルダーにサンプル アプリ ファイルを抽出します。
+
+#### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Electron サンプル アプリが含まれるディレクトリに移動します。
+
+    ```powershell
+    cd 1-Authentication\3-sign-in-electron\App
+    ```
+2. 次のコマンドを実行してアプリの依存関係をインストールします。
+
+    ```powershell
+    npm install && npm update
+    ```
+
+## [.NET (MAUI)](#tab/wpfdotnet-maui-external)
+.NET MAUI デスクトップ アプリケーションのサンプル コードを取得するには、次のコマンドを実行して、[.zip ファイルをダウンロード](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip)するか、GitHub からサンプルの .NET MAUI デスクトップ アプリケーションを複製します。
+
+```bash
+git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+```
+
+## [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### サンプル Web アプリを構成する
+
+## [Node.js Electron](#tab/node-js-external)
+1. コード エディターで、`App\authConfig.js` ファイルを開きます。
+2. プレースホルダーを見つけてください。
+
+    1. `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+    2. `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)。
+
+## [.NET (MAUI)](#tab/wpfdotnet-maui-external)
+1. Visual Studio で *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/appsettings.json* ファイルを開きます。
+2. プレースホルダーを見つける。
+    1. `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)。
+    2. `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+
+## [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
+1. IDE (Visual Studio や Visual Studio Code など) でプロジェクトを開き、コードを構成します。
+2. コード エディターで、*ms-identity-ciam-dotnet-tutorial*&gt;&gt; フォルダーの **appsettings.json** ファイルを開きます。
+3. `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+4. `Enter_the_Tenant_Subdomain_Here` を、ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、プライマリ ドメインが *contoso.onmicrosoft.com* である場合は、`Enter_the_Tenant_Subdomain_Here` を *contoso* に置き換えます。 プライマリ ドメインがない場合は、[テナントの詳細を読み取る](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)方法を確認してください。
+
+---
+
+### サンプル Web アプリを実行してテストする
+
+## [Node.js Electron](#tab/node-js-external)
+これで、サンプルの Electron デスクトップ アプリをテストできます。 アプリを実行すると、デスクトップ アプリ ウィンドウが自動的に表示されます。
+
+1. ご利用のターミナルで、次のコマンドを実行します。
+
+    ```powershell
+    npm start
+    ```
+
+    [Image: Electron デスクトップ アプリへのサインインのスクリーンショット。]
+2. 表示されたデスクトップ ウィンドウで、**[サインイン]** または **[サインアップ]** ボタンを選択します。 ブラウザー ウィンドウが開き、サインインが求められます。
+3. ブラウザーのサインイン ページで、**[メール アドレス]** を入力して **[次へ]** を選択し、**[パスワード]** を入力してから **[サインイン]** を選択します。 アカウントをお持ちでない場合は、**[アカウントをお持ちではない場合、作成できます]** リンクを選択します。これで、サインアップ フローが開始されます。
+4. サインアップ オプションを選択した場合は、メール、ワンタイム パスコード、新しいパスワード、その他のアカウントの詳細を入力すると、サインアップ フロー全体が完了します。 以下のスクリーンショットのようなページが表示されます。 サインイン オプションを選択すると、同様のページが表示されます。 このページには、トークン ID 要求が表示されます。
+
+    [Image: Electron デスクトップ アプリでのトークン要求の表示のスクリーンショット。]
+
+## [.NET (MAUI)](#tab/wpfdotnet-maui-external)
+.NET MAUI アプリは、複数のオペレーティング システムとデバイス上で実行できるように設計されています。 どのターゲットでアプリをテストしてデバッグしたいかを選択する必要があります。
+
+Visual Studio ツール バーの **[デバッグ ターゲット]** を、デバッグしてテストしたいデバイスに設定します。 次の手順は、**[デバッグ ターゲット]** を *Windows* に設定する方法を示しています。
+
+1. **[デバッグ ターゲット]** ドロップダウンを選択します。
+2. **フレームワーク**を選択します
+3. **[net7.0-windows...]** を選択します
+
+*F5* キーを押すか、Visual Studio の上部にある "再生ボタン" を選択してアプリを実行します。
+
+1. これでサンプルの .NET MAUI デスクトップ アプリケーションをテストできるようになりました。 アプリケーションを実行すると、デスクトップ アプリケーション ウィンドウが自動的に表示されます。
+
+    [Image: デスクトップ アプリケーションの [サインイン] ボタンのスクリーンショット]
+2. 表示されたデスクトップ ウィンドウで、**[サインイン]** ボタンを選択します。 ブラウザー ウィンドウが開き、サインインが求められます。
+
+    [Image: デスクトップ アプリケーションで資格情報を入力するためのユーザー プロンプトのスクリーンショット。]
+
+    サインイン プロセス中に、さまざまなアクセス許可を付与するように求められます (アプリケーションがデータにアクセスできるようにします)。 サインインと同意が成功すると、アプリケーション画面にメイン ページが表示されます。
+
+    [Image: サインインした後に表示されるデスクトップ アプリケーションのメイン ページのスクリーンショット。]
+
+## [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
+1. コンソール ウィンドウを開き、次の WPF デスクトップ サンプル アプリが含まれるディレクトリに変更します。
+
+    ```console
+    cd 1-Authentication\5-sign-in-dotnet-wpf
+    ```
+2. ターミナルで、次のコマンドを実行してアプリを実行します。
+
+    ```console
+    dotnet run
+    ```
+3. サンプルを起動すると、**サインイン** ボタンを含むウィンドウが表示されます。 **[サインイン]** ボタンを選択します。
+
+    [Image: WPF デスクトップ アプリケーションのサインイン画面のスクリーンショット。]
+4. サインイン ページで、アカウントのメール アドレスを入力します。 アカウントをお持ちでない場合は、**[アカウントをお持ちではない場合、作成できます]** を選択します。これで、サインアップ フローが開始されます。 このフローに従って、新しいアカウントを作成してサインインします。
+5. サインインすると、正常なサインインと、取得したトークンに保存されているユーザー アカウントに関する基本情報を表示する画面が表示されます。 サインイン画面の *[トークン情報* ] セクションに基本情報が表示されます
+
+---
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-desktop-app-uwp-sign-in"} -->
+## クイック スタート: ユニバーサル Windows プラットフォーム アプリでユーザーのサインインと Microsoft Graph の呼び出しを行う - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-uwp-sign-in
+- Summary: このクイックスタートでは、ユニバーサル Windows プラットフォーム (UWP) アプリケーションでアクセス トークンを取得し、Microsoft ID プラットフォームで保護されている API を呼び出す方法について説明します。
+
+このクイックスタートでは、ユニバーサル Windows プラットフォーム (UWP) アプリケーションでユーザーをサインインし、アクセス トークンを取得して Microsoft Graph API を呼び出す方法を示すコード サンプルをダウンロードして実行します。
+
+図については、「このサンプルのしくみ」を参照してください。
+
+### 前提条件
+
+- アクティブなサブスクリプションが含まれる Azure アカウント。 [無料でアカウントを作成できます](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- [Visual Studio](https://visualstudio.microsoft.com/vs/)
+
+注
+
+MSAL.NET バージョン 4.61.0 以降では、ユニバーサル Windows プラットフォーム (UWP)、Xamarin Android、Xamarin iOS はサポートされていません。 UWP アプリケーションを WINUI などの最新のフレームワークに移行することをお勧めします。 この非推奨化については、「[Announcing the Upcoming Deprecation of MSAL.NET for Xamarin and UWP](https://devblogs.microsoft.com/identity/uwp-xamarin-msal-net-deprecation/)」で詳しく説明しています。
+
+### クイック スタート アプリを登録してダウンロードする
+
+クイック スタート アプリケーションを開始する方法としては、次の 2 つの選択肢があります。
+
+- [簡易] 選択肢 1: アプリを登録して自動構成を行った後、コード サンプルをダウンロードする
+- [手動] 選択肢 2: アプリケーションを登録し、コード サンプルを手動で構成する
+
+#### オプション 1: アプリを登録して自動構成を行った後、コード サンプルをダウンロードする
+
+1. [Microsoft Entra 管理センターの \[アプリの登録\]](https://entra.microsoft.com/#blade/Microsoft_AAD_RegisteredApps/applicationsListBlade/quickStartType/UwpQuickstartPage/sourceType/docs) クイックスタート エクスペリエンスに移動します。
+2. アプリケーションの名前を入力し、 **[登録]** を選択します。
+3. 指示に従って新しいアプリケーションをダウンロードし、自動構成します。
+
+#### オプション 2:アプリケーションを登録し、アプリケーションとコード サンプルを手動で構成する
+
+##### 手順 1:アプリケーションの登録
+
+アプリケーションを登録し、その登録情報をソリューションに追加するには、次の手順を実行します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. 複数のテナントにアクセスできる場合は、上部のメニューの **[設定]** アイコン  を使い、**[ディレクトリとサブスクリプション]** メニューからアプリケーションを登録するテナントに切り替えます。
+3. **Entra ID**&gt;**App registrations** に移動し、[**新規登録**] を選択します。
+4. アプリケーションの**名前**を入力します (例: `UWP-App-calling-MsGraph`)。 この名前は、アプリのユーザーに表示される場合があります。また、後で変更することができます。
+5. **[サポートされているアカウントの種類]** セクションで、 **[Accounts in any organizational directory and personal Microsoft accounts (for example, Skype, Xbox, Outlook.com)](任意の組織のディレクトリ内のアカウントと個人用の Microsoft アカウント (例: Skype、Xbox、Outlook.com))** を選択します。
+6. **[登録]** を選択してアプリケーションを作成し、後の手順で使用する**アプリケーション (クライアント) ID** を記録します。
+7. **[管理]** で、 **[認証]** を選択します。
+8. **[プラットフォームを追加]**&gt;**[モバイル アプリケーションとデスクトップ アプリケーション]** を選択します。
+9. **[リダイレクト URI]** で `https://login.microsoftonline.com/common/oauth2/nativeclient` を選択します。
+10. **[構成]** をクリックします。
+
+##### 手順 2:プロジェクトのダウンロード
+
+[UWP サンプル アプリケーションのダウンロード](https://github.com/Azure-Samples/active-directory-dotnet-native-uwp-v2/archive/msal3x.zip)
+
+ヒント
+
+Windows におけるパスの長さの制限に起因したエラーを防ぐため、ドライブのルートに近いディレクトリをアーカイブの展開先またはリポジトリのクローン先とすることをお勧めします。
+
+##### 手順 3: プロジェクトを構成する
+
+1. .zip アーカイブを、ドライブのルートに近いローカル フォルダーに抽出します。 たとえば、**C:\Azure-Samples** にします。
+2. Visual Studio でプロジェクトを開きます。 **[ユニバーサル Windows プラットフォーム開発]** ワークロードをインストールします。また、SDK コンポーネントのインストールを求められた場合は、個々のコンポーネントをインストールします。
+3. *MainPage.Xaml.cs* で、`ClientId` 変数の値を、先ほど登録したアプリケーションの**アプリケーション (クライアント) ID** に変更します。
+
+    ```csharp
+    private const string ClientId = "Enter_the_Application_Id_here";
+    ```
+
+    **アプリケーション (クライアント) ID** は、Microsoft Entra 管理センター (**Entra ID**&gt;&gt;) のアプリの *[概要*] ウィンドウにあります。
+4. パッケージに使用する新しい自己署名テスト証明書を作成して選択します。
+
+    1. **ソリューション エクスプローラー**で、*Package.appxmanifest* ファイルをダブルクリックします。
+    2. **[パッケージ]**&gt;**[証明書の選択]**&gt;**[作成]** を選択します。
+    3. パスワードを入力し、 **[OK]** を選択します。 *Native\_UWP\_V2\_TemporaryKey.pfx* という名前の証明書が作成されます。
+    4. **[OK]** を選択して **[証明書の選択]** ダイアログを閉じ、ソリューション エクスプローラーに *Native\_UWP\_V2\_TemporaryKey.pfx* が表示されることを確認します。
+    5. **[ソリューション エクスプローラー]** で、 **[Native\_UWP\_V2]** プロジェクトを右クリックし、 **[プロパティ]** を選択します。
+    6. **[署名]** を選択し、 **[厳密な名前のキー ファイルを選択してください]** ボックスの一覧から、作成した .pfx を選択します。
+
+##### 手順 4:アプリケーションの実行
+
+ローカル コンピューターでサンプル アプリケーションを実行するには、次の手順に従います。
+
+1. Visual Studio ツールバーで、適切なプラットフォーム (おそらく ARM ではなく、**x64** または **x86**) を選択します。 ターゲット デバイスが *[デバイス]* から *[ローカル コンピューター]* に変わります。
+2. **[デバッグ]**&gt;**[デバッグなしで開始]** を選択します。
+
+    **開発者モード**を有効にするよう求められた場合は、まず開発者モードを有効にしたうえで、 **[デバッグなしで開始]** を再度選択し、アプリを起動してください。
+
+アプリのウィンドウが表示されたら、 **[Call Microsoft Graph API](Microsoft Graph API を呼び出す)** ボタンを選択し、資格情報を入力して、アプリケーションから要求されたアクセス許可に同意してください。 成功した場合、Microsoft Graph API を呼び出すことによって取得したデータとトークン情報が表示されます。
+
+### このサンプルのしくみ
+
+[Image: このクイックスタートで生成されたサンプル アプリの動作を示す図。]
+
+#### MSAL.NET
+
+MSAL ([Microsoft.Identity.Client](https://learn.microsoft.com/ja-jp/dotnet/api/microsoft.identity.client)) は、ユーザーをサインインし、セキュリティ トークンを要求するために使用されるライブラリです。 セキュリティ トークンは、Microsoft ID プラットフォームによって保護されている API にアクセスするために使用されます。 MSAL は、Visual Studio の "*パッケージ マネージャー コンソール*" で次のコマンドを実行してインストールできます。
+
+```powershell
+Install-Package Microsoft.Identity.Client
+```
+
+#### MSAL の初期化
+
+MSAL への参照を追加するには、次のコードを追加します。
+
+```csharp
+using Microsoft.Identity.Client;
+```
+
+その後、MSAL は次のコードを使用して初期化されます。
+
+```csharp
+public static IPublicClientApplication PublicClientApp;
+PublicClientApp = PublicClientApplicationBuilder.Create(ClientId)
+                                                .WithRedirectUri("https://login.microsoftonline.com/common/oauth2/nativeclient")
+                                                    .Build();
+```
+
+`ClientId` の値は、Microsoft Entra 管理センターに登録されているアプリの **アプリケーション (クライアント) ID**です。 この値は、Microsoft Entra 管理センターのアプリの **[概要]** ページで確認できます。
+
+#### トークンの要求
+
+MSAL には、UWP アプリでトークンを取得するための 2 つのメソッド [`AcquireTokenInteractive`](https://learn.microsoft.com/ja-jp/dotnet/api/microsoft.identity.client.acquiretokeninteractiveparameterbuilder) および [`AcquireTokenSilent`](https://learn.microsoft.com/ja-jp/dotnet/api/microsoft.identity.client.acquiretokensilentparameterbuilder) があります。
+
+##### ユーザー トークンを対話形式で取得する
+
+ユーザーは Microsoft ID プラットフォームの操作を強制される場合があります。その場合、各自の資格情報の検証または同意を行うポップアップ ウィンドウが表示されます。 次に例をいくつか示します。
+
+- ユーザーが初めてアプリケーションにサインインした場合
+- パスワードの有効期限が切れているため、ユーザーが資格情報を再入力する必要がある場合
+- ご使用のアプリケーションが、ユーザーによる同意が必要なリソースへのアクセスを要求している場合
+- 2 要素認証が必須である場合
+
+```csharp
+authResult = await PublicClientApp.AcquireTokenInteractive(scopes)
+                      .ExecuteAsync();
+```
+
+`scopes` パラメーターには、要求するスコープが格納されます (Microsoft Graph の `{ "user.read" }`、カスタム Web API の `{ "api://<Application ID>/access_as_user" }` など)。
+
+##### ユーザートークンを静かに取得する
+
+最初の `AcquireTokenSilent` メソッドを呼び出した後、`AcquireTokenInteractive` メソッドを使用して、保護されたリソースにアクセスするためのトークンを取得します。 リソースへのアクセスを必要とするたびに自分の資格情報を確認するようユーザーに要求したくありません。 ほとんどの場合は、ユーザーの操作なしにトークンの取得や更新を求めます。
+
+```csharp
+var accounts = await PublicClientApp.GetAccountsAsync();
+var firstAccount = accounts.FirstOrDefault();
+authResult = await PublicClientApp.AcquireTokenSilent(scopes, firstAccount)
+                                      .ExecuteAsync();
+```
+
+- `scopes` には、要求するスコープが格納されます (Microsoft Graph の `{ "user.read" }`、カスタム Web API の `{ "api://<Application ID>/access_as_user" }` など)。
+- `firstAccount` は、キャッシュ内の最初のユーザー アカウントを指定します (MSAL は、1 つのアプリで複数のユーザーをサポート)。
+
+### ヘルプとサポート
+
+サポートが必要な場合、問題をレポートする場合、またはサポート オプションについて知りたい場合は、[開発者向けのヘルプとサポート](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-support-help-options)に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-mobile-app-call-api"} -->
+## クイック スタート - サンプル アプリでユーザーをサインインさせ、Web API を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-call-api
+- Summary: ユーザーをサインインさせ、Microsoft ID プラットフォームを使用して Web API を呼び出すようにサンプル モバイル アプリを構成するためのクイック スタート。
+
+**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+このガイドでは、ユーザーをサインインさせ、ASP.NET Core Web API を呼び出すようにサンプル モバイル アプリケーションを構成する方法について説明します。
+
+## [Android](#tab/android-external)
+この記事では、次のタスクを実行します。
+
+- Web アプリケーションにプラットフォーム リダイレクト URL を追加します。
+- パブリック クライアント フローを有効にします。
+- 顧客テナントの詳細に独自の Microsoft Entra 外部 ID を使用するように Android 構成コードサンプル ファイルを更新します。
+- サンプルの Android モバイル アプリケーションを実行してテストします。
+- 保護された Web API を呼び出します。
+
+## [iOS/macOS](#tab/ios-macos-external)
+この記事では、次のタスクを実行します。
+
+- Web アプリケーションにプラットフォーム リダイレクト URL を追加します。
+- アプリケーションへのパブリック クライアント フローを有効にします。
+- 顧客テナントの詳細に独自の Microsoft Entra 外部 ID を使用するように、iOS 構成コードサンプル ファイルを更新します。
+- サンプルの iOS モバイル アプリケーションを実行してテストします。
+
+---
+
+### [前提条件]
+
+## [Android](#tab/android-external)
+- [Android Studio](https://developer.android.com/studio)。
+- 外部テナント。 まだお持ちでない場合は、 [無料試用版にサインアップ](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl)してください。
+- Microsoft [Entra 管理センター](https://entra.microsoft.com)に新しいクライアント Web アプリを登録します。 *これは、組織のディレクトリと個人用の Microsoft アカウントのアカウント*用に構成されています。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要** ] ページから次の値を記録します。
+
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- 少なくとも 1 つのスコープ (委任されたアクセス許可) と、 *ToDoList.Read* などの 1 つのアプリ ロール (アプリケーションアクセス許可) を公開する Web API 登録。 まだ行っていない場合は、[ASP.NET Core Web API のクイックスタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-api-dotnet-protect-app?tabs=aspnet-core)に従って、機能的に保護された ASP.NET Core Web API を作成してください。 次の手順を完了していることを確認します。
+
+    - API スコープを構成する
+    - アプリ ロールを構成する
+    - オプションクレームの設定
+    - サンプル Web API を複製またはダウンロードする
+    - サンプル Web API の構成と実行
+
+## [iOS/macOS](#tab/ios-macos-external)
+- [Xcode](https://developer.apple.com/xcode/resources/)。
+- 外部テナント。 まだお持ちでない場合は、 [無料試用版にサインアップ](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl)してください。
+- Microsoft [Entra 管理センター](https://entra.microsoft.com)に新しいクライアント Web アプリを登録します。 *これは、組織のディレクトリと個人用の Microsoft アカウントのアカウント*用に構成されています。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要** ] ページから次の値を記録します。
+
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID\*
+- 少なくとも 1 つのスコープ (委任されたアクセス許可) と、 *ToDoList.Read* などの 1 つのアプリ ロール (アプリケーションアクセス許可) を公開する API 登録。 まだ行っていない場合は、[ASP.NET Core Web API のクイックスタート](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-api-dotnet-protect-app?tabs=aspnet-core)に従って、機能的に保護された ASP.NET Core Web API を作成してください。 次の手順を完了していることを確認します。
+
+    - API スコープを構成します。
+    - アプリ ロールを構成します。
+    - 省略可能な要求を構成します。
+    - サンプル Web API を複製またはダウンロードします。
+    - サンプル Web API を構成して実行します。
+
+---
+
+### プラットフォーム リダイレクト URL を追加する
+
+## [Android](#tab/android-external)
+アプリの登録にアプリの種類を指定するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **プラットフォームの構成** ] ページで、[ **プラットフォームの追加**] を選択し、[ **Android** ] オプションを選択します。
+3. プロジェクトのパッケージ名を入力します。 [サンプル コード](https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-android-sample)をダウンロードした場合、この値は`com.azuresamples.msaldelegatedandroidkotlinsampleapp`。
+4. [**Android アプリの構成**] ウィンドウの [**署名ハッシュ**] セクションで、[**開発署名ハッシュの生成] を選択します。これは開発環境ごとに変更されます。**ターミナルでオペレーティング システムの KeyTool コマンドをコピーして実行します。
+5. KeyTool によって生成された **署名ハッシュ** を入力します。
+6. **設定**を選択します。
+7. **Android** **の構成ウィンドウから MSAL 構成**をコピーし、後でアプリを構成するために保存します。
+8. **完了**を選択します。
+
+## [iOS/macOS](#tab/ios-macos-external)
+アプリの登録にアプリの種類を指定するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **プラットフォームの構成** ] ページで、[ **プラットフォームの追加**] を選択し、[ **iOS/ macOS** ] オプションを選択します。
+3. プロジェクトのバンドル ID を入力します。 [サンプル コード](https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-ios-sample.git)をダウンロードした場合、この値は`com.microsoft.identitysample.ciam.MSALiOS`。
+4. 後でアプリを**構成**するときに入力できるように、**iOS/macOS 構成**ウィンドウに表示される [構成] を選択して **MSAL** 構成を保存します。
+5. **完了**を選択します。
+
+---
+
+### パブリック クライアント フローを有効にする
+
+アプリをパブリック クライアントとして識別するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **詳細設定]** の [ **パブリック クライアント フローを許可**する] で、[ **はい**] を選択します。
+3. **[保存]** を選択して変更を保存します。
+
+### サンプル アプリに Web API のアクセス許可を付与する
+
+クライアント アプリと Web API の両方を登録し、スコープを作成して API を公開したら、次の手順に従って API に対するクライアントのアクセス許可を構成できます。
+
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-client-app* など) を選択して **[概要]** ページを開きます。
+2. **[管理]** の下にある **[API のアクセス許可]** を選択します。
+3. [ **構成されたアクセス許可**] で、[ **アクセス許可の追加]** を選択します。
+4. 組織で **使用している API** タブを選択します。
+5. API の一覧で、 *ciam-ToDoList-api などの API* を選択します。
+6. [ **委任されたアクセス許可** ] オプションを選択します。
+7. アクセス許可の一覧から **ToDoList.Read、ToDoList.ReadWrite** を選択します (必要に応じて検索ボックスを使用します)。
+8. [ **アクセス許可の追加]** ボタンを選択します。
+9. この時点で、アクセス許可が正しく割り当てられました。 ただし、テナントは顧客のテナントであるため、コンシューマー ユーザー自身はこれらのアクセス許可に同意できません。 これに対処するには、管理者がテナント内のすべてのユーザーに代わってこれらのアクセス許可に同意する必要があります。
+
+    1. テナント名の管理者同意を付与する を選択し、その後、[はい] を選択します。
+    2. **[最新の情報に更新]** を選択し、両方のアクセス許可の **[状態]** に、**Granted for &lt;your tenant name&gt;** (「あなたのテナント名」に付与されました) と表示されていることを確認し
+10. **[構成済みのアクセス許可**] ボックスの一覧で、**ToDoList.Read** および **ToDoList.ReadWrite** のアクセス許可を一度に 1 つずつ選択し、後で使用できるようにアクセス許可の完全な URI をコピーします。 完全なアクセス許可 URI は、 `api://{clientId}/{ToDoList.Read}` または `api://{clientId}/{ToDoList.ReadWrite}`のようになります。
+
+### サンプル モバイル アプリケーションを複製する
+
+## [Android](#tab/android-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-android-sample
+    ```
+
+## [iOS/macOS](#tab/ios-macos-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-ios-sample.git
+    ```
+
+---
+
+### サンプル Android モバイル アプリケーションを構成する
+
+## [Android](#tab/android-external)
+認証と Web API リソースへのアクセスを有効にするには、次の手順に従ってサンプルを構成します。
+
+1. Android Studio で、複製したプロジェクトを開きます。
+2. */app/src/main/res/raw/auth\_config\_ciam.json* ファイルを開きます。
+3. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here`、先ほど登録したアプリの**アプリケーション (クライアント) ID** に置き換えて、
+    - `Enter_the_Redirect_Uri_Here`プラットフォーム リダイレクト URL を追加したときに前にダウンロードしたMicrosoft Authentication Library (MSAL) 構成ファイルの*redirect\_uri*の値に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがわからない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)る方法について説明します。
+4. */app/src/main/AndroidManifest.xml* ファイルを開きます。
+5. プレースホルダーを見つけます。
+
+    - `ENTER_YOUR_SIGNATURE_HASH_HERE` プラットフォームのリダイレクト URL を追加したときに生成した **署名ハッシュ** に置き換えます。
+6. */app/src/main/java/com/azuresamples/msaldelegatedandroidkotlinsampleapp/MainActivity.kt* ファイルを開きます。
+7. `WEB_API_BASE_URL`という名前のプロパティを検索し、URL を Web API に設定します。
+8. `scopes`という名前のプロパティを検索し、「Web API のアクセス許可を Android サンプル アプリに付与する」に記録されているスコープを設定します。
+
+    ```kotlin
+    private const val scopes = "" // Developers should set the respective scopes of their web API here. For example, private const val scopes = "api://{clientId}/{ToDoList.Read} api://{clientId}/{ToDoList.ReadWrite}"
+    ```
+
+アプリを構成し、実行する準備ができました。
+
+## [iOS/macOS](#tab/ios-macos-external)
+認証と Web API リソースへのアクセスを有効にするには、次の手順に従ってサンプルを構成します。
+
+1. Xcode で、複製したプロジェクトを開きます。
+2. */MSALiOS/Configuration.swift ファイルを*開きます。
+3. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` を、先ほど登録したアプリの **アプリケーション (クライアント) ID** に置き換えます。
+    - `Enter_the_Redirect_URI_Here`プラットフォーム リダイレクト URL を追加したときに前にダウンロードしたMicrosoft Authentication Library (MSAL) 構成ファイルの *kRedirectUri* の値に置き換えます。
+    - `Enter_the_Protected_API_Full_URL_Here` Web API の URL に置き換えます。 *Enter\_the\_Protected\_API\_Full\_URL\_Here*には、ASP.NET Web API のベース URL (デプロイされた Web API URL) とエンドポイント (/api/todolist) を含める必要があります。
+    - `Enter_the_Protected_API_Scopes_Here`iOS サンプル アプリに Web API のアクセス許可を付与するに記録されているスコープに置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがわからない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)る方法について説明します。
+
+アプリを構成し、実行する準備ができました。
+
+---
+
+### サンプル アプリを実行して Web API を呼び出す
+
+## [Android](#tab/android-external)
+アプリをビルドして実行するには、次の手順に従います。
+
+1. ツール バーの [実行構成] メニューからアプリを選択します。
+2. ターゲット デバイス メニューで、アプリを実行するデバイスを選択します。
+
+    デバイスが構成されていない場合は、Android Emulator を使用する Android 仮想デバイスを作成するか、物理 Android デバイスを接続する必要があります。
+3. [ **実行** ] ボタンを選択します。
+4. アクセス トークンを要求するには、[ **対話形式でトークンを取得** する] を選択します。
+5. **[API - Get を実行**] を選択して、以前に設定した ASP.NET Core Web API を呼び出します。 Web API の呼び出しが成功すると HTTP 200 が返され、HTTP 403 は未承認のアクセスを意味します。
+
+## [iOS/macOS](#tab/ios-macos-external)
+アプリをビルドして実行するには、次の手順に従います。
+
+1. コードをビルドして実行するには、Xcode の **[製品**] メニューから [**実行**] を選択します。 ビルドが成功すると、Xcode はシミュレーターでサンプル アプリを起動します。
+2. アクセス トークンを要求するには、[ **対話形式でトークンを取得** する] を選択します。
+3. **[API - Get を実行**] を選択して、以前に設定した ASP.NET Core Web API を呼び出します。 Web API の呼び出しが成功すると HTTP `200`が返され、HTTP `403` は未承認のアクセスを示します。
+
+---
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-mobile-app-sign-in"} -->
+## クイック スタート - サンプル モバイル アプリでユーザーをサインインする - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-mobile-app-sign-in
+- Summary: Microsoft ID プラットフォームを使用して従業員または顧客にサインインするようにサンプル モバイル アプリを構成するためのクイック スタート。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+::: zone pivot="workforce"
+
+## [Android](#tab/android-workforce)
+このクイック スタートでは、Android アプリケーションがユーザーをサインインさせ、Microsoft Graph API を呼び出すアクセス トークンを取得する方法を示すコード サンプルをダウンロードして実行します。
+
+アプリケーションは、Microsoft ID プラットフォームがアプリケーションにトークンを提供できるように、Microsoft Entra ID のアプリ オブジェクトによって表される必要があります。
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+このクイック スタートでは、ネイティブ iOS または macOS アプリケーションがユーザーをサインインさせ、Microsoft Graph API を呼び出すアクセス トークンを取得する方法を示すコード サンプルをダウンロードして実行します。
+
+このクイック スタートは、iOS アプリと macOS アプリの両方に適用されます。 一部の手順は iOS アプリにのみ必要であり、そのように示されます。
+
+---
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 従業員テナント。 既定のディレクトリを使用するか、 [新しいテナントを設定](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)できます。
+
+## [Android](#tab/android-workforce)
+- [組織のディレクトリと個人用](https://entra.microsoft.com)の Microsoft アカウントのアカウント用に構成された Microsoft *Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- Android Studio
+- Android 16 以降
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- XCode 10 以降
+- iOS 10 以降
+- macOS 10.12 以降
+
+---
+
+### リダイレクト URI を追加する
+
+ダウンロードしたコード サンプルとの互換性を確保するには、アプリ登録で特定のリダイレクト URI を構成する必要があります。 これらの URI は、ユーザーが正常にサインインした後にアプリにリダイレクトするために不可欠です。
+
+## [Android](#tab/android-workforce)
+1. [**管理**] で、**認証**&gt;**プラットフォームの追加**&gt;Android を選択**します**。
+2. 上記でダウンロードしたサンプルの種類に基づいて、プロジェクトのパッケージ名を入力します。
+
+    - Java サンプル - `com.azuresamples.msalandroidapp`
+    - Kotlin サンプル - `com.azuresamples.msalandroidkotlinapp`
+3. [**Android アプリの構成**] ウィンドウの [**署名ハッシュ**] セクションで、[**開発署名ハッシュの生成**] を選択し、KeyTool コマンドをコマンド ラインにコピーします。
+
+    - KeyTool.exe は、Java Development Kit (JDK) の一部としてインストールされます。 また、KeyTool コマンドを実行するには、OpenSSL ツールをインストールする必要があります。 詳細については、 [キーの生成に関する Android ドキュメントを](https://developer.android.com/studio/publish/app-signing#generate-key) 参照してください。
+4. KeyTool によって生成された **署名ハッシュ** を入力します。
+5. **後で**アプリを構成するときに入力できるように、[構成] を選択し、[**Android 構成**] ウィンドウに表示される **MSAL** 構成を保存します。
+6. **完了**を選択します。
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+1. [ **管理**] で、 **認証**&gt;**プラットフォームの追加**&gt;**iOS** を選択します。
+2. アプリケーションの **バンドル識別子** を入力します。 バンドル識別子は、 `com.<yourname>.identitysample.MSALMacOS`など、アプリケーションを一意に識別する一意の文字列です。 使用する値を書き留めます。 iOS 構成は macOS アプリケーションにも適用されることに注意してください。
+3. このクイック スタートの後半で、[ **構成]** を選択し **、MSAL 構成** の詳細を保存します。
+4. **完了**を選択します。
+
+---
+
+### サンプル アプリをダウンロードする
+
+## [Android](#tab/android-workforce)
+- Java: [コードをダウンロードします](https://github.com/Azure-Samples/ms-identity-android-java/archive/master.zip)。
+- Kotlin: [コードをダウンロードします](https://github.com/Azure-Samples/ms-identity-android-kotlin/archive/master.zip)。
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+サンプル プロジェクトをダウンロードする
+
+- [iOS 用のコード サンプルをダウンロードする](https://github.com/Azure-Samples/active-directory-ios-swift-native-v2/archive/master.zip)
+- [macOS 用のコード サンプルをダウンロードする](https://github.com/Azure-Samples/active-directory-macOS-swift-native-v2/archive/master.zip)
+
+#### 依存関係のインストール
+
+1. zip ファイルを抽出します。
+2. ターミナル ウィンドウで、ダウンロードしたコード サンプルを含むフォルダーに移動し、 `pod install` 実行して最新の MSAL ライブラリをインストールします。
+
+---
+
+### サンプル アプリケーションを構成する
+
+## [Android](#tab/android-workforce)
+1. Android Studio のプロジェクト ウィンドウで、 **app\src\main\res** に移動します。
+2. **res** を右クリックし、[**新規**&gt;Directory] を選択**します**。 新しいディレクトリ名として「 `raw` 」と入力し、[ **OK] を選択します**。
+3. **app**&gt;**src**&gt;**main**&gt;**res**&gt;**raw** で、`auth_config_single_account.json`という名前の JSON ファイルに移動し、前に保存した MSAL 構成を貼り付けます。
+
+    リダイレクト URI の下に、次のように貼り付けます。
+
+    ```json
+      "account_mode" : "SINGLE",
+    ```
+
+    構成ファイルは次の例のようになります。
+
+    ```json
+    {
+      "client_id": "00001111-aaaa-bbbb-3333-cccc4444",
+      "authorization_user_agent": "WEBVIEW",
+      "redirect_uri": "msauth://com.azuresamples.msalandroidapp/00001111%cccc4444%3D",
+      "broker_redirect_uri_registered": false,
+      "account_mode": "SINGLE",
+      "authorities": [
+        {
+          "type": "AAD",
+          "audience": {
+            "type": "AzureADandPersonalMicrosoftAccount",
+            "tenant_id": "common"
+          }
+        }
+      ]
+    }
+    ```
+4. */app/src/main/AndroidManifest.xml* ファイルを開きます。
+5. プレースホルダーを見つけます。
+
+    - `enter_the_signature_hash` プラットフォームのリダイレクト URL を追加したときに生成した **署名ハッシュ** に置き換えます。
+
+    このチュートリアルでは、単一アカウント モードでアプリを構成する方法のみを示しています。詳細については、 [単一アカウント モードと複数アカウント モード](https://learn.microsoft.com/ja-jp/entra/identity-platform/single-multi-account) の構成に関 [するページを参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-configuration) 。
+
+### サンプル アプリを実行する
+
+Android Studio の **使用可能な** デバイス ドロップダウンからエミュレーターまたは物理デバイスを選択し、アプリを実行します。
+
+サンプル アプリは **、シングル アカウント モード** 画面で起動します。 既定のスコープ **user.read** は既定で提供されます。これは、Microsoft Graph API 呼び出し中に独自のプロファイル データを読み取るときに使用されます。 既定では、Microsoft Graph API 呼び出しの URL が提供されます。 必要に応じて、これらの両方を変更できます。
+
+[Image: 1 つのアカウントと複数のアカウントの使用状況を示す MSAL サンプル アプリのスクリーンショット。]
+
+アプリ メニューを使用して、1 つのアカウント モードと複数のアカウント モードを変更します。
+
+シングル アカウント モードでは、職場または自宅のアカウントを使用してサインインします。
+
+1. [ **グラフ データを対話的に取得** する] を選択して、ユーザーに資格情報の入力を求めます。 Microsoft Graph API の呼び出しからの出力が画面の下部に表示されます。
+2. サインインしたら、[ **グラフ データを自動的に取得** する] を選択して、ユーザーに資格情報の入力を求めずに Microsoft Graph API を呼び出します。 Microsoft Graph API の呼び出しからの出力が画面の下部に表示されます。
+
+複数アカウント モードでは、同じ手順を繰り返すことができます。 さらに、サインインしているアカウントを削除できます。これにより、そのアカウントのキャッシュされたトークンも削除されます。
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+上記のオプション 1 を選択した場合は、これらの手順をスキップできます。
+
+1. XCode でプロジェクトを開きます。
+2. **ViewController.swift を**編集し、'let kClientID' で始まる行を次のコード スニペットに置き換えます。 このクイック スタートでアプリを登録したときに保存した clientID を使用して、 `kClientID` の値を必ず更新してください。
+
+    ```swift
+    let kClientID = "Enter_the_Application_Id_Here"
+    ```
+3. [Microsoft Entra National クラウド](https://learn.microsoft.com/ja-jp/graph/deployments#app-registration-and-token-service-root-endpoints)用のアプリを構築する場合は、'let kGraphEndpoint' と 'let kAuthority' で始まる行を正しいエンドポイントに置き換えます。 グローバル アクセスの場合は、既定値を使用します。
+
+    ```swift
+    let kGraphEndpoint = "https://graph.microsoft.com/"
+    let kAuthority = "https://login.microsoftonline.com/common"
+    ```
+4. その他のエンドポイントについては、 [こちらをご覧ください](https://learn.microsoft.com/ja-jp/graph/deployments#app-registration-and-token-service-root-endpoints)。 たとえば、Microsoft Entra Germany でクイック スタートを実行するには、次のコマンドを使用します。
+
+    ```swift
+    let kGraphEndpoint = "https://graph.microsoft.de/"
+    let kAuthority = "https://login.microsoftonline.de/common"
+    ```
+5. プロジェクト設定を開きます。 [ID] セクション **で** 、[ **バンドル識別子**] を入力します。
+6. **Info.plist** を右クリックし、[Open **As**&gt;**Source Code**] を選択します。
+7. dict ルート ノードで、 `Enter_the_bundle_Id_Here` をポータルで使用した ***バンドル ID*** に置き換えます。 文字列内の `msauth.` プレフィックスに注目してください。
+
+    ```xml
+    <key>CFBundleURLTypes</key>
+    <array>
+       <dict>
+          <key>CFBundleURLSchemes</key>
+          <array>
+             <string>msauth.Enter_the_Bundle_Id_Here</string>
+          </array>
+       </dict>
+    </array>
+    ```
+8. アプリをビルドして実行します。
+
+---
+
+### サンプルのしくみ
+
+## [Android](#tab/android-workforce)
+[Image: このクイック スタートで生成されたサンプル アプリの動作を示す図。]
+
+このコードは、1 つのアカウントと複数のアカウント MSAL アプリを記述する方法を示すフラグメントに編成されています。 コード ファイルは次のように編成されています。
+
+| File | 対象 |
+| --- | --- |
+| MainActivity | UI を管理します |
+| MSGraphRequestWrapper | MSAL によって提供されるトークンを使用して Microsoft Graph API を呼び出します |
+| MultipleAccountModeFragment | マルチアカウント アプリケーションを初期化し、ユーザー アカウントを読み込み、Microsoft Graph API を呼び出すトークンを取得します |
+| SingleAccountModeFragment | 単一アカウント アプリケーションを初期化し、ユーザー アカウントを読み込み、Microsoft Graph API を呼び出すトークンを取得します |
+| res/auth\_config\_multiple\_account.json | 複数アカウント構成ファイル |
+| res/auth\_config\_single\_account.json | 単一アカウント構成ファイル |
+| Gradleスクリプト/build.grade (モジュール:app) | MSAL ライブラリの依存関係がここに追加されます |
+
+次に、これらのファイルについて詳しく説明し、各ファイルで MSAL 固有のコードを呼び出します。
+
+## [iOS/macOS](#tab/ios-macos-workforce)
+[Image: このクイック スタートで生成されたサンプル アプリの動作を示す図。]
+
+---
+
+::: zone-end
+
+::: zone pivot="external"
+
+このクイック スタートでは、アプリケーションの登録、リダイレクト URL の設定、構成の更新、アプリのテストを行って、ユーザーをサインインさせるサンプル Android、.NET MAUI Android、iOS/macOS アプリを構成する方法について説明します。
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 外部テナント。 作成するには、次の方法から選択します。
+    - [Microsoft Entra 外部 ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace)を使用して、Visual Studio Code で外部テナントを直接設定します。 *(おすすめ)*
+    - Microsoft Entra 管理センターで[新しい外部テナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)します。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+
+## [Android](#tab/android-external)
+- [Android Studio](https://developer.android.com/studio)。
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+- ユーザー フロー。 詳細については、 [外部テナント内のアプリのセルフサービス サインアップ ユーザー フローを作成する方法](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)に関するページを参照してください。 このユーザー フローは、複数のアプリケーションに使用できます。
+- [アプリケーションをユーザー フローに追加](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)します。
+- [.NET 7.0 SDK (英語)](https://dotnet.microsoft.com/download/dotnet/7.0)
+- MAUI ワークロードがインストールされている [Visual Studio 2022](https://aka.ms/vsdownloads):
+    - [Windows の手順](https://learn.microsoft.com/ja-jp/dotnet/maui/get-started/installation?tabs=vswin)
+    - [macOS の手順](https://learn.microsoft.com/ja-jp/dotnet/maui/get-started/installation?tabs=vsmac)
+
+## [iOS/macOS](#tab/ios-macos-external)
+- [Xcode](https://developer.apple.com/xcode/resources/)。
+
+---
+
+### プラットフォーム リダイレクト URL を追加する
+
+ダウンロードしたコード サンプルとの互換性を確保するには、アプリ登録で特定のリダイレクト URI を構成する必要があります。 これらの URI は、ユーザーが正常にサインインした後にアプリにリダイレクトするために不可欠です。
+
+## [Android](#tab/android-external)
+アプリの登録にアプリの種類を指定するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **プラットフォームの構成** ] ページで、[ **プラットフォームの追加**] を選択し、[ **Android** ] オプションを選択します。
+3. プロジェクトのパッケージ名を入力します。 [サンプル コード](https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-android-sample)をダウンロードした場合、この値は`com.azuresamples.msaldelegatedandroidkotlinsampleapp`。
+4. [**Android アプリの構成**] ウィンドウの [**署名ハッシュ**] セクションで、[**開発署名ハッシュの生成] を選択します。これは開発環境ごとに変更されます。**ターミナルでオペレーティング システムの KeyTool コマンドをコピーして実行します。
+5. KeyTool によって生成された **署名ハッシュ** を入力します。
+6. **設定**を選択します。
+7. **Android** **の構成ウィンドウから MSAL 構成**をコピーし、後でアプリを構成するために保存します。
+8. **完了**を選択します。
+
+### パブリック クライアント フローを有効にする
+
+アプリをパブリック クライアントとして識別するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **詳細設定]** の [ **パブリック クライアント フローを許可**する] で、[ **はい**] を選択します。
+3. **[保存]** を選択して変更を保存します。
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+アプリの登録にアプリの種類を指定するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **プラットフォームの構成** ] ページで、[ **プラットフォームの追加**] を選択し、[ **モバイル アプリケーションとデスクトップ アプリケーション** ] オプションを選択します。
+3. **[リダイレクト URI] に**「`msal{client_id}://auth`」と入力します。 `{client_id}`がアプリ登録の値と一致していることを確認します。 **設定**を選択します。
+4. **[保存]** を選択して変更を保存します。
+
+## [iOS/macOS](#tab/ios-macos-external)
+アプリの登録にアプリの種類を指定するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **プラットフォームの構成** ] ページで、[ **プラットフォームの追加**] を選択し、[ **iOS/ macOS** ] オプションを選択します。
+3. プロジェクトのバンドル ID を入力します。 [サンプル コード](https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-ios-sample.git)をダウンロードした場合、この値は`com.microsoft.identitysample.ciam.MSALiOS`。
+4. 後でアプリを**構成**するときに入力できるように、**iOS/macOS 構成**ウィンドウに表示される [構成] を選択して **MSAL** 構成を保存します。
+5. **完了**を選択します。
+
+### パブリック クライアント フローを有効にする
+
+アプリをパブリック クライアントとして識別するには、次の手順に従います。
+
+1. [**管理**] で、[**認証**] を選択します。
+2. [ **詳細設定]** の [ **パブリック クライアント フローを許可**する] で、[ **はい**] を選択します。
+3. **[保存]** を選択して変更を保存します。
+
+---
+
+### サンプル アプリケーションの複製
+
+## [Android](#tab/android-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、 [.zip ファイルとしてダウンロード](https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-android-sample/archive/refs/heads/main.zip)します。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-android-sample
+    ```
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+.NET MAUI Android アプリケーションのサンプル コードを取得するには、次のコマンドを実行して [、.zip ファイルをダウンロード](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip) するか、GitHub からサンプルの .NET MAUI Android アプリケーションを複製します。
+
+```bash
+git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+```
+
+## [iOS/macOS](#tab/ios-macos-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-browser-delegated-ios-sample.git
+    ```
+
+---
+
+### サンプル アプリケーションを構成する
+
+## [Android](#tab/android-external)
+認証と Microsoft Graph リソースへのアクセスを有効にするには、次の手順に従ってサンプルを構成します。
+
+1. Android Studio で、複製したプロジェクトを開きます。
+2. */app/src/main/res/raw/auth\_config\_ciam.json* ファイルを開きます。
+3. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` をクリックし、先ほど登録したアプリの **アプリケーション (クライアント) ID** に置き換えます。
+    - `Enter_the_Redirect_Uri_Here` プラットフォーム リダイレクト URL を追加したときに前にダウンロードした Microsoft Authentication Library (MSAL) 構成ファイルの *redirect\_uri* の値に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがわからない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)る方法について説明します。
+4. */app/src/main/AndroidManifest.xml* ファイルを開きます。
+5. プレースホルダーを見つけます。
+
+    - `ENTER_YOUR_SIGNATURE_HASH_HERE` プラットフォームのリダイレクト URL を追加したときに生成した **署名ハッシュ** に置き換えます。
+6. */app/src/main/java/com/azuresamples/msaldelegatedandroidkotlinsampleapp/MainActivity.kt* ファイルを開きます。
+7. `scopes`という名前のプロパティを検索し、[[管理者の同意の付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)] に記録されているスコープを設定します。 スコープを記録していない場合は、このスコープ リストを空のままにすることができます。
+
+    ```kotlin
+    private const val scopes = "" // Developers should set the respective scopes of their Microsoft Graph resources here. For example, private const val scopes = "api://{clientId}/{ToDoList.Read} api://{clientId}/{ToDoList.ReadWrite}"
+    ```
+
+アプリを構成し、実行する準備ができました。
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+1. Visual Studio で、 *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/appsettings.json* ファイルを開きます。
+2. プレースホルダーを見つけます。
+    1. `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+    2. `Enter_the_Application_Id_Here` をクリックし、先ほど登録したアプリの **アプリケーション (クライアント) ID** に置き換えます。
+3. Visual Studio で、 *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/Platforms/Android/AndroidManifest.xml* ファイルを開きます。
+4. プレースホルダーを見つけます。
+    1. `Enter_the_Application_Id_Here` をクリックし、先ほど登録したアプリの **アプリケーション (クライアント) ID** に置き換えます。
+
+## [iOS/macOS](#tab/ios-macos-external)
+認証と Microsoft Graph リソースへのアクセスを有効にするには、次の手順に従ってサンプルを構成します。
+
+1. Xcode で、複製したプロジェクトを開きます。
+2. */MSALiOS/Configuration.swift ファイルを*開きます。
+3. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` をクリックし、先ほど登録したアプリの **アプリケーション (クライアント) ID** に置き換えます。
+    - `Enter_the_Redirect_URI_Here` プラットフォーム リダイレクト URL を追加したときに前にダウンロードした Microsoft Authentication Library (MSAL) 構成ファイルの *kRedirectUri* の値に置き換えます。
+    - `Enter_the_Protected_API_Scopes_Here` をクリックし、「 [管理者の同意を付与](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app#grant-admin-consent-external-tenants-only)する」に記録されているスコープに置き換えます。 スコープを記録していない場合は、このスコープ リストを空のままにすることができます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがわからない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+
+アプリを構成し、実行する準備ができました。
+
+---
+
+### サンプル アプリを実行してテストする
+
+## [Android](#tab/android-external)
+アプリをビルドして実行するには、次の手順に従います。
+
+1. ツール バーの [実行構成] メニューからアプリを選択します。
+2. ターゲット デバイス メニューで、アプリを実行するデバイスを選択します。
+
+    デバイスが構成されていない場合は、Android Emulator を使用する Android 仮想デバイスを作成するか、物理 Android デバイスを接続する必要があります。
+3. [ **実行** ] ボタンを選択します。
+4. アクセス トークンを要求するには、[ **対話形式でトークンを取得** する] を選択します。
+5. **[API - Perform GET]** を選択して保護された ASP.NET Core Web API を呼び出すと、エラーが発生します。
+
+保護された Web API の呼び出しの詳細については、次の手順を参照してください。
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+.NET MAUI アプリは、複数のオペレーティング システムとデバイスで実行するように設計されています。 アプリをテストしてデバッグするターゲットを選択する必要があります。
+
+Visual Studio ツール バーの **デバッグ ターゲット** を、デバッグしてテストするデバイスに設定します。 次の手順は、 **デバッグ ターゲット** を Android に設定する方法を示 *しています*。
+
+1. [ **デバッグ ターゲット]** ドロップダウンを選択します。
+2. **[Android エミュレーター]** を選択します。
+3. エミュレーター デバイスを選択します。
+
+*F5* キーを押すか、Visual Studio の上部にある*再生ボタン*を選択して、アプリを実行します。
+
+1. サンプルの .NET MAUI Android アプリをテストできるようになりました。 アプリを実行すると、エミュレーターに Android アプリ ウィンドウが表示されます。
+
+    [Image: Android アプリケーションのサインイン ボタンのスクリーンショット。]
+2. 表示された Android ウィンドウ **で、[サインイン** ] ボタンを選択します。 ブラウザー ウィンドウが開き、サインインするように求められます。
+
+    [Image: Android アプリケーションで資格情報を入力するためのユーザー プロンプトのスクリーンショット。]
+
+    サインイン プロセス中に、さまざまなアクセス許可を付与するように求められます (アプリケーションがデータにアクセスできるようにします)。 サインインと同意が成功すると、アプリケーション画面にメイン ページが表示されます。
+
+    [Image: サインイン後の Android アプリケーションのメイン ページのスクリーンショット。]
+
+## [iOS/macOS](#tab/ios-macos-external)
+アプリをビルドして実行するには、次の手順に従います。
+
+1. コードをビルドして実行するには、Xcode の **[製品**] メニューから [**実行**] を選択します。 ビルドが成功すると、Xcode はシミュレーターでサンプル アプリを起動します。
+2. アクセス トークンを要求するには、[ **対話形式でトークンを取得** する] を選択します。
+3. **[API - Perform GET]** を選択して保護された ASP.NET Core Web API を呼び出すと、エラーが発生します。
+
+保護された Web API の呼び出しの詳細については、次の手順を参照してください。
+
+---
+
+### 次のステップ
+
+## [Android](#tab/android-external)
+- [サンプル Android (Kotlin) アプリでユーザーをサインインさせ、保護された Web API を呼び出](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api)します。
+
+## [Android(.NET MAUI)](#tab/android-netmaui-external)
+- [既定のブランドをカスタマイズします](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers)。
+- [Google でサインインを構成します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-google-federation-customers)。
+
+## [iOS/macOS](#tab/ios-macos-external)
+- [サンプル iOS (Swift) アプリでユーザーをサインインさせ、保護された Web API を呼び出します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api)。
+
+---
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-native-authentication"} -->
+## クイックスタート: 埋め込み型ネイティブ認証を使用してサインインする - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-native-authentication
+- Summary: テナント検証済みのカスタム ドメイン エッジで JavaScript SDK と CORS を使用して、埋め込みネイティブ認証用の React Next.js サンプルを構成します。
+
+**適用対象**: [Image: 緑色の円の中に白いチェックマークの記号があり、このコンテンツが「外部テナント」に適用されることを示しています。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+**認証アプローチ:** 埋め込みネイティブ認証。
+
+このクイックスタートでは、Microsoft Authentication Library (MSAL) for JavaScript 5.31.0 以降を使用した埋め込みネイティブ認証用の React Next.js サンプルを構成します。 電子メールとパスワードのフローでは、テナントで検証済みのカスタム ドメインと、エッジでのクロスオリジン リソース共有 (CORS) を使用します。
+
+### Prerequisites
+
+- 埋め込みネイティブ認証用に構成された外部テナントとパブリック クライアント アプリケーション。 [アプリケーションの構成](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-native-authentication-configure-app)を完了します。
+- テナント検証済みカスタム ドメイン、アプリケーション ID、ディレクトリ テナント GUID。
+- `http://localhost:3000` のサンプルのブラウザーのオリジン用に構成された、カスタム ドメイン エッジでの CORS。 配信元、プレフライト、SDK ヘッダー、成功応答とエラー応答に対して [共有プロキシ コントラクト](https://learn.microsoft.com/ja-jp/entra/identity-platform/concept-native-authentication-cors#proxy-contract) を適用します。
+- 電子メールとパスワードを持つ顧客アカウント。 テナント ポリシーで多要素認証 (MFA) が必要な場合は、このサンプル フローに対して有効な電子メールまたは SMS の認証要素を準備します。
+- Node.js 20.9.0 以降、npm、Git、およびコードエディターが必要です。
+- アプリケーションで使用できるポートはポート 3000 です。
+- 既存の V1 統合については、 [SDK の互換性と V1 からの移行](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility)を確認してください。
+
+### サンプルを入手する
+
+このサンプルには、V1 と V2 用の統合ランチャーがあります。 次の手順では、サンプルの依存関係を含む MSAL Browser 5.31.0 をインストールします。
+
+1. リポジトリを複製し、その React Next.js アプリケーションを開きます。
+
+    ```bash
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples
+    cd ms-identity-ciam-native-javascript-samples
+    cd typescript/native-auth/react-nextjs-sample
+    ```
+2. サンプルの依存関係を含む SDK をインストールします。
+
+    ```bash
+    npm install @azure/msal-browser@5.31.0
+    ```
+
+### アプリケーションの構成
+
+このクイック スタートでは、 `http://localhost:3000`を許可するように CORS が構成されたテナント検証済みカスタム ドメインを使用します。 `auth.authority`と`customAuth.authApiProxyUrl`の両方を`https://<tenant-verified-custom-domain>/<tenant-GUID>`に設定します。 SDK は、サービスから返されたリンクに従う要求を含め、このドメインを介して認証要求を送信します。 ブラウザーの構成にクライアント シークレットを追加しないでください。
+
+1. `src/config/auth-config.ts` を開きます。
+2. `Enter_the_Application_Id_Here`をアプリケーション ID に置き換えます。
+3. 完全な `auth.authority` 値を `https://<tenant-verified-custom-domain>/<tenant-GUID>` に置き換えます。その際、確認済みのホスト名とテナント GUID を使用します。
+4. スキームやパスを指定せずに、検証済みのホスト名を含む配列として `auth.knownAuthorities` を追加します。
+5. 必要な `customAuth.authApiProxyUrl` 文字列を同じ完全な `https://<tenant-verified-custom-domain>/<tenant-GUID>` 機関に設定します。 両方の SDK URL 設定にテナント GUID を含めます。
+6. 構成ファイルを保存します。 V2 サンプルでは、カスタム クレームなしで SDK の既定のスコープを使用します。 MFA の要件は、V2 を選択することではなく、テナント ポリシーに由来します。
+
+### サンプルを実行する
+
+サンプル ディレクトリからアプリケーションを実行します。 このカスタム ドメイン エッジ構成では、サンプルのローカル CORS プロキシは使用されません。
+
+1. アプリケーションを起動します。
+
+    ```bash
+    npm run dev
+    ```
+2. ブラウザーで `http://localhost:3000` を開き、[ **V2**] を選択します。 テスト中はアプリケーション プロセスを実行したままにします。
+
+### テスト用顧客でサインイン
+
+サンプルの統合ランチャーを使用して、現在のトランザクションで有効になっているメソッドのみをテストしてください。
+
+1. テスト用の顧客のメール アドレスを入力し、[ **サインイン**] を選択します。
+2. サービスで複数の第1要素の認証方法が提供されている場合は、パスワード方式を選択します。 要求されたらパスワードを入力し、[ **サインイン**] を選択します。
+3. サービスから MFA が要求された場合は、返された電子メールまたは SMS の方法を選択して、その確認コードを入力します。
+4. サンプル レポートがサインインを完了したことを確認します。 スクリーンショット、ログ、またはサポート出力でトークンを公開しないでください。
+
+メールによるワンタイム パスコード サインインでは、この方法用に構成された顧客アカウントとユーザー フローが使用されます。 このクイックスタートでは、電子メールとパスワードのフローを説明します。
+
+### セッションをクリーンアップする
+
+共有テナント構成を削除せずにローカル テストを終了します。
+
+サンプルからサインアウトしても、他のアプリケーションまたはブラウザー セッションは終了しません。
+
+1. サンプルからサインアウトし、アカウント関連のアプリケーション UI を消去します。
+2. そのターミナルでアプリケーションのプロセスを停止します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-register-app"} -->
+## Microsoft Entra IDにアプリを登録する方法 - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app
+- Summary: Microsoft Entra ID でアプリを登録し、シングルテナントまたはマルチテナントで使用できるように構成する方法について説明します。
+
+このハウツー ガイドでは、Microsoft Entra ID でアプリケーションを登録する方法について説明します。 このプロセスは、アプリケーションと Microsoft ID プラットフォームの間に信頼関係を確立するために不可欠です。 このクイックスタートを完了すると、アプリの ID とアクセス管理 (IAM) を有効にして、Microsoft のサービスと API と安全に対話できるようになります。
+
+### 前提条件
+
+- アクティブなサブスクリプションが含まれる Azure アカウント。 [アカウントを無料で作成します](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- Azure アカウントは、少なくとも [Application Developer](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer) である必要があります。
+- 従業員または外部テナント。 このクイック スタートでは **、既定のディレクトリ** を使用できます。 外部テナントが必要な場合は、 [外部テナントの設定を完了します](https://learn.microsoft.com/ja-jp/entra/external-id/customers/quickstart-tenant-setup)。
+
+### アプリケーションを登録する
+
+Microsoft Entra にアプリケーションを登録すると、アプリと Microsoft ID プラットフォームの間に信頼関係が確立されます。 信頼は一方向です。 アプリは Microsoft ID プラットフォームを信頼しますが、他の方法では信頼しません。 一度作成すると、異なるテナント間でアプリケーション オブジェクトを移動することはできません。
+
+アプリ登録を作成するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[アプリケーション開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)としてサインインします。
+2. 複数のテナントにアクセスできる場合は、上部メニューの **[設定]** アイコン  を使用して、アプリケーションを登録するテナントに切り替えます。
+3. **Entra ID**&gt;**アプリの登録** に移動し、[**新規登録**] を選択します。
+4. アプリのわかりやすい **名前** を入力します。たとえば、 *identity-client-app* です。 アプリ ユーザーはこの名前を表示でき、いつでも変更できます。 同じ名前で複数のアプリ登録を行うことができます。
+5. [ **サポートされているアカウントの種類**] で、ドロップダウンを開き、アプリケーションを使用できるユーザーを選択します。 ほとんどのアプリケーションには、**シングル テナントのみ - &lt;ご利用のテナント&gt;**をお勧めします。 各オプションの詳細については、表を参照してください。
+
+    | サポートされているアカウントの種類 | 説明 |
+    | --- | --- |
+    | **シングルテナントのみ - &lt;ご利用のテナント&gt;** | *テナント内の*ユーザー (またはゲスト) のみが使用するシングルテナント アプリの*場合*。 |
+    | **複数の Entra ID テナント** | *マルチテナント* アプリの場合、*any* Microsoft Entra テナントのユーザーがアプリケーションを使用できるようにする場合。 複数の組織に提供する予定のサービスとしてのソフトウェア (SaaS) アプリケーションに最適です。 |
+    | **任意の Entra ID テナント + 個人用 Microsoft アカウント** | 組織と個人の両方の Microsoft アカウント (Skype、Xbox、Live、Hotmail など) をサポートする *マルチテナント* アプリの場合。 |
+    | **個人用アカウントのみ** | 個人のMicrosoft アカウントでのみ使用されるアプリの場合 (例: Xbox、Live、Hotmail)。 |
+6. [ **登録** ] を選択してアプリの登録を完了します。
+7. アプリケーションの **[概要]** ページが表示されます。 **アプリケーション (クライアント) ID を**記録します。この ID は、アプリケーションを一意に識別し、Microsoft ID プラットフォームから受け取るセキュリティ トークンの検証の一環としてアプリケーションのコードで使用されます。
+
+重要
+
+新しいアプリの登録は、既定ではユーザーに対して非表示になっています。 ユーザーが自分の [\[マイ アプリ\] ページ](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510) にアプリを表示する準備ができたら、それを有効にすることができます。 アプリを有効にするには、Microsoft Entra 管理センターで **Entra ID**&gt;**Enterprise apps** に移動し、アプリを選択します。 次に、[**プロパティ**] ページで [**ユーザーに表示**] を [**はい**] に設定します。
+
+### 管理者の同意を付与する (外部テナントのみ)
+
+アプリケーションを登録すると、 **User.Read** アクセス許可が割り当てられます。 ただし、外部テナントの場合、顧客ユーザーはアクセス許可自体に同意できません。 管理者は、テナント内のすべてのユーザーに代わって、このアクセス許可に同意する必要があります。
+
+1. アプリ登録の **[概要**] ページの [**管理**] で **[API のアクセス許可**] を選択します。
+2. [**テナント名&lt;&gt;管理者の同意を付与**する] を選択し、[**はい**] を選択します。
+3. **[更新]** を選択し、その後、[**&lt;テナント名に付与されました&gt;**] が権限の **[状態]** に表示されていることを確認します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-single-page-app-sign-in"} -->
+## クイック スタート - シングルページ アプリ (SPA) でユーザーをサインインさせ、Microsoft Graph API を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-single-page-app-sign-in
+- Summary: Microsoft ID プラットフォームを使用して従業員または顧客をサインインさせるサンプル SPA を構成する方法を示すクイック スタート
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイック スタートでは、サンプルシングルページ アプリ (SPA) を使用して、Proof Key for Code Exchange (PKCE) で [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) を使用してユーザーをサインインさせ、Microsoft Graph API を呼び出す方法を示します。 このサンプルでは、 [Microsoft 認証ライブラリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用して認証を処理します。
+
+::: zone pivot="workforce"
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 従業員テナント。 既定のディレクトリを使用するか、 [新しいテナントを設定](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)できます。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [JavaScript](#tab/javascript-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/`
+- [Node.js](https://nodejs.org/en/download/)
+
+## [反応する](#tab/react-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/`
+- [Node.js](https://nodejs.org/en/download/)
+
+## [角度](#tab/angular-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:4200/`
+- [Node.js](https://nodejs.org/en/download/)
+
+## [Blazor](#tab/blazor-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:5000/authentication/login-callback.`
+- [.NET SDK](https://dotnet.microsoft.com/download/dotnet)
+
+---
+
+### サンプル アプリケーションを複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+## [JavaScript](#tab/javascript-workforce)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-javascript.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-javascript/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [反応する](#tab/react-workforce)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-javascript.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-javascript/tree/main)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [角度](#tab/angular-workforce)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-javascript.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-javascript/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [Blazor](#tab/blazor-workforce)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-dotnet.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-dotnet/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### プロジェクトを構成する
+
+## [JavaScript](#tab/javascript-workforce)
+1. IDE で、サンプルを含むプロジェクト フォルダー *ms-identity-docs-code-javascript* を開きます。
+2. *vanillajs-spa/App/public/authConfig.js* を開き、管理センターに記録された情報で次の値を更新します。
+
+    ```JavaScript
+    /**
+     * Configuration object to be passed to MSAL instance on creation. 
+     * For a full list of MSAL.js configuration parameters, visit:
+     * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/configuration.md 
+     */
+    const msalConfig = {
+        auth: {
+             clientId: "Enter_the_Application_Id_Here",
+             // WORKFORCE TENANT
+             authority: "https://login.microsoftonline.com/Enter_the_Tenant_Info_Here", //  Replace the placeholder with your tenant info
+             // EXTERNAL TENANT
+             // authority: "https://Enter_the_Tenant_Subdomain_Here.ciamlogin.com/", // Replace the placeholder with your tenant subdomain
+            redirectUri: '/', // You must register this URI on App Registration. Defaults to window.location.href e.g. http://localhost:3000/
+            navigateToLoginRequestUrl: true, // If "true", will navigate back to the original request location before processing the auth code response.
+        },
+        cache: {
+            cacheLocation: 'sessionStorage', // Configures cache location. "sessionStorage" is more secure, but "localStorage" gives you SSO.
+            storeAuthStateInCookie: false, // set this to true if you have to support IE
+        },
+        system: {
+            loggerOptions: {
+                loggerCallback: (level, message, containsPii) => {
+                    if (containsPii) {
+                        return;
+                    }
+                    switch (level) {
+                        case msal.LogLevel.Error:
+                            console.error(message);
+                            return;
+                        case msal.LogLevel.Info:
+                            console.info(message);
+                            return;
+                        case msal.LogLevel.Verbose:
+                            console.debug(message);
+                            return;
+                        case msal.LogLevel.Warning:
+                            console.warn(message);
+                            return;
+                    }
+                },
+            },
+        },
+    };
+    
+    /**
+     * Scopes you add here will be prompted for user consent during sign-in.
+     * By default, MSAL.js will add OIDC scopes (openid, profile, email) to any login request.
+     * For more information about OIDC scopes, visit: 
+     * https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview#openid-connect-scopes
+     */
+    const loginRequest = {
+        scopes: ["User.Read"],
+    };
+    
+    /**
+     * An optional silentRequest object can be used to achieve silent SSO
+     * between applications by providing a "login_hint" property.
+     */
+    
+    // const silentRequest = {
+    //   scopes: ["openid", "profile"],
+    //   loginHint: "example@domain.net"
+    // };
+    
+    // exporting config object for jest
+    if (typeof exports !== 'undefined') {
+        module.exports = {
+            msalConfig: msalConfig,
+            loginRequest: loginRequest,
+        };
+    }
+    ```
+
+    - `clientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、前に記録した **アプリケーション (クライアント) ID** 値に置き換えます。
+    - `authority` - 機関は、MSAL がトークンを要求できるディレクトリを示す URL です。 *Enter\_the\_Tenant\_Info\_Here*を、先ほど記録した**ディレクトリ (テナント) ID** の値に置き換えます。
+    - `redirectUri` - アプリケーションの **リダイレクト URI** 。 必要に応じて、引用符で囲まれたテキストを、前に記録したリダイレクト URI に置き換えます。
+
+## [反応する](#tab/react-workforce)
+1. IDE で、サンプルを含む ms-identity-docs-code-javascript/react-spaプロジェクト フォルダーを開きます。
+2. *react-spa/src/authConfig.js* を開き、管理センターに記録された情報で次の値を更新します。
+
+    ```JavaScript
+    /*
+     * Copyright (c) Microsoft Corporation. All rights reserved.
+     * Licensed under the MIT License.
+     */
+    
+    import { LogLevel } from "@azure/msal-browser";
+    
+    /**
+     * Configuration object to be passed to MSAL instance on creation. 
+     * For a full list of MSAL.js configuration parameters, visit:
+     * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/configuration.md 
+     */
+    
+    export const msalConfig = {
+        auth: {
+            clientId: "Enter_the_Application_Id_Here",
+            authority: "https://login.microsoftonline.com/Enter_the_Tenant_Info_Here",
+            redirectUri: "http://localhost:3000",
+        },
+        cache: {
+            cacheLocation: "sessionStorage", // This configures where your cache will be stored
+            storeAuthStateInCookie: false, // Set this to "true" if you are having issues on IE11 or Edge
+        },
+        system: {	
+            loggerOptions: {	
+                loggerCallback: (level, message, containsPii) => {	
+                    if (containsPii) {		
+                        return;		
+                    }		
+                    switch (level) {
+                        case LogLevel.Error:
+                            console.error(message);
+                            return;
+                        case LogLevel.Info:
+                            console.info(message);
+                            return;
+                        case LogLevel.Verbose:
+                            console.debug(message);
+                            return;
+                        case LogLevel.Warning:
+                            console.warn(message);
+                            return;
+                        default:
+                            return;
+                    }	
+                }	
+            }	
+        }
+    };
+    
+    /**
+     * Scopes you add here will be prompted for user consent during sign-in.
+     * By default, MSAL.js will add OIDC scopes (openid, profile, email) to any login request.
+     * For more information about OIDC scopes, visit: 
+     * https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent#openid-connect-scopes
+     */
+    export const loginRequest = {
+        scopes: ["User.Read"]
+    };
+    
+    /**
+     * Add here the scopes to request when obtaining an access token for MS Graph API. For more information, see:
+     * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/resources-and-scopes.md
+     */
+    export const graphConfig = {
+        graphMeEndpoint: "https://graph.microsoft.com/v1.0/me",
+    };
+    ```
+
+    - `clientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、前に記録した **アプリケーション (クライアント) ID** 値に置き換えます。
+    - `authority` - 機関は、MSAL がトークンを要求できるディレクトリを示す URL です。 *Enter\_the\_Tenant\_Info\_Here*を、先ほど記録した**ディレクトリ (テナント) ID** の値に置き換えます。
+    - `redirectUri` - アプリケーションの **リダイレクト URI** 。 必要に応じて、引用符で囲まれたテキストを、前に記録したリダイレクト URI に置き換えます。
+
+## [角度](#tab/angular-workforce)
+1. IDE で、サンプルを含むプロジェクト フォルダー *ms-identity-docs-code-javascript/angular-spa* を開きます。
+2. *angular-spa/src/app/app.module.ts* を開き、管理センターに記録されている情報で次の値を更新します。
+
+    ```JavaScript
+    // Required for Angular multi-browser support
+    import { BrowserModule } from '@angular/platform-browser';
+    
+    // Required for Angular
+    import { NgModule } from '@angular/core';
+    
+    // Required modules and components for this application
+    import { AppRoutingModule } from './app-routing.module';
+    import { AppComponent } from './app.component';
+    import { ProfileComponent } from './profile/profile.component';
+    import { HomeComponent } from './home/home.component';
+    
+    // HTTP modules required by MSAL
+    import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+    
+    // Required for MSAL
+    import { IPublicClientApplication, PublicClientApplication, InteractionType, BrowserCacheLocation, LogLevel } from '@azure/msal-browser';
+    import { MsalGuard, MsalInterceptor, MsalBroadcastService, MsalInterceptorConfiguration, MsalModule, MsalService, MSAL_GUARD_CONFIG, MSAL_INSTANCE, MSAL_INTERCEPTOR_CONFIG, MsalGuardConfiguration, MsalRedirectComponent } from '@azure/msal-angular';
+    
+    const isIE = window.navigator.userAgent.indexOf('MSIE ') > -1 || window.navigator.userAgent.indexOf('Trident/') > -1;
+    
+    export function MSALInstanceFactory(): IPublicClientApplication {
+      return new PublicClientApplication({
+        auth: {
+          // 'Application (client) ID' of app registration in the Microsoft Entra admin center - this value is a GUID
+          clientId: "Enter_the_Application_Id_Here",
+          // Full directory URL, in the form of https://login.microsoftonline.com/<tenant>
+          authority: "https://login.microsoftonline.com/Enter_the_Tenant_Info_Here",
+          // Must be the same redirectUri as what was provided in your app registration.
+          redirectUri: "http://localhost:4200",
+        },
+        cache: {
+          cacheLocation: BrowserCacheLocation.LocalStorage,
+          storeAuthStateInCookie: isIE
+        }
+      });
+    }
+    
+    // MSAL Interceptor is required to request access tokens in order to access the protected resource (Graph)
+    export function MSALInterceptorConfigFactory(): MsalInterceptorConfiguration {
+      const protectedResourceMap = new Map<string, Array<string>>();
+      protectedResourceMap.set('https://graph.microsoft.com/v1.0/me', ['user.read']);
+    
+      return {
+        interactionType: InteractionType.Redirect,
+        protectedResourceMap
+      };
+    }
+    
+    // MSAL Guard is required to protect routes and require authentication before accessing protected routes
+    export function MSALGuardConfigFactory(): MsalGuardConfiguration {
+      return { 
+        interactionType: InteractionType.Redirect,
+        authRequest: {
+          scopes: ['user.read']
+        }
+      };
+    }
+    
+    // Create an NgModule that contains the routes and MSAL configurations
+    @NgModule({
+      declarations: [
+        AppComponent,
+        HomeComponent,
+        ProfileComponent
+      ],
+      imports: [
+        BrowserModule,
+        AppRoutingModule,
+        HttpClientModule,
+        MsalModule
+      ],
+      providers: [
+        {
+          provide: HTTP_INTERCEPTORS,
+          useClass: MsalInterceptor,
+          multi: true
+        },
+        {
+          provide: MSAL_INSTANCE,
+          useFactory: MSALInstanceFactory
+        },
+        {
+          provide: MSAL_GUARD_CONFIG,
+          useFactory: MSALGuardConfigFactory
+        },
+        {
+          provide: MSAL_INTERCEPTOR_CONFIG,
+          useFactory: MSALInterceptorConfigFactory
+        },
+        MsalService,
+        MsalGuard,
+        MsalBroadcastService
+      ],
+      bootstrap: [AppComponent, MsalRedirectComponent]
+    })
+    export class AppModule { }
+    ```
+
+    - `clientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、前に記録した **アプリケーション (クライアント) ID** 値に置き換えます。
+    - `authority` - 機関は、MSAL がトークンを要求できるディレクトリを示す URL です。 *Enter\_the\_Tenant\_Info\_Here*を、先ほど記録した**ディレクトリ (テナント) ID** の値に置き換えます。
+    - `redirectUri` - アプリケーションの **リダイレクト URI** 。 必要に応じて、引用符で囲まれたテキストを、前に記録したリダイレクト URI に置き換えます。
+
+## [Blazor](#tab/blazor-workforce)
+1. IDE で、サンプルを含むプロジェクト フォルダー *ms-identity-docs-code-dotnet/spa-blazor-wasm* を開きます。
+2. *spa-blazor-wasm/wwwroot/appsettings.json* を開き、管理センターで前に記録した情報で次の値を更新します。
+
+    ```JavaScript
+    {
+      "AzureAd": {
+        "Authority": "https://login.microsoftonline.com/<Enter the tenant ID obtained from the Microsoft Entra admin center>",
+        "ClientId": "Enter the client ID obtained from the Microsoft Entra admin center",
+        "ValidateAuthority": true
+      }
+    }
+    ```
+
+    - `Authority` - 機関は、MSAL がトークンを要求できるディレクトリを示す URL です。 *Enter\_the\_Tenant\_Info\_Here*を、先ほど記録した**ディレクトリ (テナント) ID** の値に置き換えます。
+    - `ClientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、前に記録した **アプリケーション (クライアント) ID** 値に置き換えます。
+
+---
+
+### アプリケーションを実行してサインインしてサインアウトする
+
+## [JavaScript](#tab/javascript-workforce)
+Node.js を使用して Web サーバーでプロジェクトを実行します。
+
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd vanillajs-spa/App
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL (`https://localhost:3000`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 ワンタイム パスコードを送信できるように、メール アドレスが要求されます。 メッセージが表示されたら、コードを入力します。
+4. アプリケーションは、アクセス権を付与したデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します。 [ **承諾]** を選択します。 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す JavaScript アプリのスクリーンショット。]
+
+## [反応する](#tab/react-workforce)
+Node.js を使用して Web サーバーでプロジェクトを実行します。
+
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd react-spa
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL (`https://localhost:3000`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 1 回限りパスコードを送信できるように、電子メール アドレスが要求されます。 メッセージが表示されたら、コードを入力します。
+4. アプリケーションは、アクセス権を付与したデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します。 [ **承諾]** を選択します。 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す JavaScript アプリのスクリーンショット。]
+
+## [角度](#tab/angular-workforce)
+Node.js を使用して Web サーバーでプロジェクトを実行します。
+
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd angular-spa
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL ( `https://localhost:4200`など) をコピーし、ブラウザーのアドレス バーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 ワンタイム パスコードを送信できるように、メール アドレスが要求されます。 メッセージが表示されたら、コードを入力します。
+4. アプリケーションは、アクセス権を付与したデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します。 [ **承諾]** を選択します。 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す JavaScript アプリのスクリーンショット。]
+
+## [Blazor](#tab/blazor-workforce)
+dotnet を使用して Web サーバーでプロジェクトを実行します。
+
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd spa-blazor-wasm
+    dotnet workload install wasm-tools
+    dotnet run
+    ```
+2. ターミナルに表示される `http` URL (`http://localhost:5000`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 ワンタイム パスコードを送信できるように、メール アドレスが要求されます。 メッセージが表示されたら、コードを入力します。
+4. アプリケーションは、アクセス権を付与したデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します。 [ **承諾]** を選択します。 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す Blazor WASM SPA アプリのスクリーンショット。]
+
+---
+
+::: zone-end
+
+::: zone pivot="external"
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 以下のいずれの Microsoft Entra ロールにも、必要なアクセス許可が含まれています。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 外部テナント。 作成するには、次の方法から選択します。
+    - [Microsoft Entra 外部 ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace)を使用して、Visual Studio Code で外部テナントを直接設定します。 *(おすすめ)*
+    - Microsoft Entra 管理センターで[新しい外部テナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)します。
+- ユーザーの流れ。 詳細については、 [外部テナント内のアプリのセルフサービス サインアップ ユーザー フローを作成する方法](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)に関するページを参照してください。 このユーザー フローは、複数のアプリケーションに使用できます。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [JavaScript](#tab/javascript-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/`
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Node.js](https://nodejs.org/en/download/)
+
+## [反応する](#tab/react-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/`
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Node.js](https://nodejs.org/en/download/)
+
+## [角度](#tab/angular-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **シングルページ アプリケーション** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:4200/`
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Node.js](https://nodejs.org/en/download/)
+
+---
+
+### サンプル SPA を複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+## [JavaScript](#tab/javascript-external)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- [サンプルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [反応する](#tab/react-external)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- [サンプルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [角度](#tab/angular-external)
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- [サンプルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### サンプル SPA を構成する
+
+## [JavaScript](#tab/javascript-external)
+1. `App/public/authConfig.js`開き、次の値を Microsoft Entra 管理センターから取得した値に置き換えます。
+
+    - `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+2. ファイルを保存します。
+
+## [反応する](#tab/react-external)
+1. `SPA\src\authConfig.js`開き、次の値を Microsoft Entra 管理センターから取得した値に置き換えます。
+
+    - `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+2. ファイルを保存します。
+
+## [角度](#tab/angular-external)
+1. `SPA/src/app/auth-config.ts`開き、次の値を Microsoft Entra 管理センターから取得した値に置き換えます。
+
+    - `Enter_the_Application_Id_Here` を、前に登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+2. ファイルを保存します。
+
+---
+
+### プロジェクトを実行してサインインする
+
+## [JavaScript](#tab/javascript-external)
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd 1-Authentication\0-sign-in-vanillajs\App
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL (`https://localhost:3000`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. テナントに登録されているアカウントでサインインします。
+4. 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す JavaScript アプリのスクリーンショット。]
+
+## [反応する](#tab/react-external)
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd 1-Authentication\1-sign-in-react\SPA
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL (`https://localhost:3000`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 外部テナントに登録されているアカウントでサインインします。
+4. 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+## [角度](#tab/angular-external)
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd 1-Authentication\2-sign-in-angular\SPA
+    npm install
+    npm start
+    ```
+2. ターミナルに表示される `https` URL (`https://localhost:4200`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 外部テナントに登録されているアカウントでサインインします。
+4. 次のスクリーンショットは、アプリケーションにサインインし、Microsoft Graph API からプロファイルの詳細にアクセスしたことを示しています。
+
+    [Image: API 呼び出しの結果を示す JavaScript アプリのスクリーンショット。]
+
+---
+
+::: zone-end
+
+### アプリケーションからサインアウトする
+
+1. ページの **[サインアウト** ] ボタンを見つけて選択します。
+2. サインアウト元のアカウントを選択するように求められます。 サインインに使用したアカウントを選択します。
+
+サインアウトしたことを示すメッセージが表示されます。ブラウザー ウィンドウを閉じることができるようになりました。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-v2-windows-desktop"} -->
+## クイック スタート: Windows デスクトップ アプリケーションでユーザーをサインインさせ、Microsoft Graph を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-v2-windows-desktop
+- Summary: このクイック スタートでは、Windows Presentation Foundation (WPF) アプリがアクセス トークンを取得し、Microsoft ID プラットフォームによって保護された API を呼び出す方法について説明します。
+
+ようこそ。 ご要望のページを表示できません。 問題の修正に取り組んでいますが、次のリンクから目的の記事にアクセスできるかお試しください。
+
+>
+> [クイック スタート: Windows デスクトップ アプリでユーザーをサインインさせ、Microsoft Graph を呼び出す](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-desktop-app-wpf-sign-in)
+
+ご不便をおかけして申し訳ありませんが、問題が解決するまで今しばらくお待ちください。
+
+このクイック スタートでは、Windows Presentation Foundation (WPF) アプリケーションがユーザーをサインインさせ、Microsoft Graph API を呼び出すアクセス トークンを取得する方法を示すコード サンプルをダウンロードして実行します。
+
+図については、「このサンプルのしくみ」を参照してください。
+
+##### 手順 1:Azure portal でのアプリケーションの構成
+
+このクイックスタートのコード サンプルを機能させるには、と`https://login.microsoftonline.com/common/oauth2/nativeclient`の`ms-appx-web://microsoft.aad.brokerplugin/{client_id}`追加します。
+
+[Image: 構成済み] アプリケーションはこれらの属性で構成されています。
+
+##### 手順 2:Visual Studio プロジェクトをダウンロードする
+
+Visual Studio 2019 を使用してプロジェクトを実行します。
+
+ヒント
+
+Windows におけるパスの長さの制限に起因したエラーを防ぐため、ドライブのルートに近いディレクトリをアーカイブの展開先またはリポジトリのクローン先とすることをお勧めします。
+
+##### 手順 3:アプリが構成され、実行準備ができる
+
+アプリのプロパティの値を使用してプロジェクトを構成したら、実行する準備は完了です。
+
+注
+
+`Enter_the_Supported_Account_Info_Here`
+
+### 詳細情報
+
+#### このサンプルのしくみ
+
+[Image: このクイック スタートで生成されたサンプル アプリの動作の紹介]
+
+#### MSAL.NET
+
+MSAL ([Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client)) は、ユーザーのサインインと、Microsoft ID プラットフォームによって保護された API へのアクセスに使用されるトークンの要求に使用されるライブラリです。 MSAL は、Visual Studio の "**パッケージ マネージャー コンソール**" で次のコマンドを実行してインストールできます。
+
+```powershell
+Install-Package Microsoft.Identity.Client -IncludePrerelease
+```
+
+#### MSAL の初期化
+
+MSAL への参照を追加するには、次のコードを追加します。
+
+```csharp
+using Microsoft.Identity.Client;
+```
+
+続いて、次のコードを使用して MSAL を初期化します。
+
+```csharp
+IPublicClientApplication publicClientApp = PublicClientApplicationBuilder.Create(ClientId)
+                .WithRedirectUri("https://login.microsoftonline.com/common/oauth2/nativeclient")
+                .WithAuthority(AzureCloudInstance.AzurePublic, Tenant)
+                .Build();
+```
+
+| 場所は: | 説明 |
+| --- | --- |
+| `ClientId` | Azure portal に登録されているアプリケーションの "**アプリケーション (クライアント) ID**"。 この値は、Azure portal のアプリの **[概要]** ページで確認できます。 |
+
+#### トークンの要求
+
+MSAL には、トークンを取得するための 2 つの方法 ( `AcquireTokenInteractive` と `AcquireTokenSilent`) があります。
+
+##### ユーザー トークンを対話形式で取得する
+
+状況によっては、ユーザーが資格情報を検証したり同意したりするために、ポップアップ ウィンドウを介して Microsoft ID プラットフォームとやり取りする必要があります。 いくつかの例を次に示します。
+
+- ユーザーが初めてアプリケーションにサインインした場合
+- パスワードの有効期限が切れているため、ユーザーが資格情報を再入力する必要がある場合
+- アプリケーションが、ユーザーが同意する必要があるリソースへのアクセスを要求している場合
+- 2 要素認証が必須である場合
+
+```csharp
+authResult = await App.PublicClientApp.AcquireTokenInteractive(_scopes)
+                                      .ExecuteAsync();
+```
+
+| 場所は: | 説明 |
+| --- | --- |
+| `_scopes` | 要求するスコープを含む (Microsoft Graph 用の `{ "user.read" }` またはカスタム Web API 用の `{ "api://<Application ID>/access_as_user" }` など) |
+
+##### ユーザートークンを静かに取得する
+
+リソースにアクセスする必要があるたびに、ユーザーに資格情報の検証を要求する必要はありません。 ほとんどの場合、ユーザーの操作なしでトークンの取得と更新を行う必要があります。 `AcquireTokenSilent` メソッドを使用すると、最初の`AcquireTokenInteractive`メソッドの後に、保護されたリソースにアクセスするためのトークンを取得できます。
+
+```csharp
+var accounts = await App.PublicClientApp.GetAccountsAsync();
+var firstAccount = accounts.FirstOrDefault();
+authResult = await App.PublicClientApp.AcquireTokenSilent(scopes, firstAccount)
+                                      .ExecuteAsync();
+```
+
+| 場所は: | 説明 |
+| --- | --- |
+| `scopes` | 要求するスコープを含む (Microsoft Graph 用の `{ "user.read" }` またはカスタム Web API 用の `{ "api://<Application ID>/access_as_user" }` など) |
+| `firstAccount` | キャッシュ内の最初のユーザーを指定します (MSAL は 1 つのアプリで複数のユーザーをサポートします)。 |
+
+### ヘルプとサポート
+
+ヘルプが必要な場合、問題を報告したい場合、またはサポート オプションについて知りたい場合は、「 [開発者向けのヘルプとサポート](https://learn.microsoft.com/ja-jp/entra/identity-platform/developer-support-help-options)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-web-api-dotnet-protect-app"} -->
+## クイック スタート: Microsoft ID プラットフォームによって保護されている Web API を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-api-dotnet-protect-app
+- Summary: このクイック スタートでは、承認に Microsoft ID プラットフォームを使用して ASP.NET Web API を保護する方法を示すコード サンプルをダウンロードして変更します。
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイック スタートでは、サンプル Web アプリを使用して、Microsoft ID プラットフォームを使用して ASP.NET Web API を保護する方法について説明します。 このサンプルでは、 [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用して認証と承認を処理します。
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 [アカウントを無料で作成します](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- [Microsoft Entra 管理センター](https://entra.microsoft.com)で新しいアプリを登録し、アプリ**の [概要**] ページからその識別子を記録します。 詳細については、「 [アプリケーションの登録」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app)参照してください。
+    - **名前**: *NewWebAPI1*
+    - **サポートされているアカウントの種類**: *この組織のディレクトリ内のアカウントのみ (シングル テナント)*
+
+## [ASP.NET](#tab/aspnet)
+- Visual Studio 2022。 [Visual Studio を無料でダウンロードします](https://www.visualstudio.com/downloads/)。
+
+## [ASP.NET Core](#tab/aspnet-core)
+- [Visual Studio Code](https://code.visualstudio.com/download)
+
+---
+
+### API を公開する
+
+API が登録されると、API がクライアント アプリケーションに公開するスコープを定義することで、そのアクセス許可を構成することができます。 クライアント アプリケーションは、アクセス トークンとその要求を保護された Web API に渡すことで、操作を実行するためのアクセス許可を要求します。 そして Web API は、受け取ったアクセス トークンに必要なスコープが含まれている場合のみ、要求された操作を実行します。
+
+## [ASP.NET](#tab/aspnet)
+1. [**管理**] で、[**API の公開**] を選択&gt;**スコープを追加します**。 `api://{clientId}` を選択して、提案されたアプリケーション ID URI () を受け入れ、次の情報を入力します。
+
+    1. **[スコープ名]** に「`access_as_user`」と入力します。
+    2. [ **同意できるユーザー**] で、[ **管理者とユーザー** ] オプションが選択されていることを確認します。
+    3. [ **管理者の同意の表示名** ] ボックスに「 `Access TodoListService as a user`」と入力します。
+    4. [ **管理者の同意の説明** ] ボックスに「 `Accesses the TodoListService web API as a user`」と入力します。
+    5. [ **ユーザーの同意の表示名** ] ボックスに「 `Access TodoListService as a user`」と入力します。
+    6. [ **ユーザーの同意の説明** ] ボックスに「 `Accesses the TodoListService web API as a user`」と入力します。
+    7. **[状態]** の場合は、**[有効]**のままにします。
+2. [ **スコープの追加] を選択します**。
+
+## [ASP.NET Core](#tab/aspnet-core)
+#### 委任されたアクセス許可 (スコープ) を追加する
+
+API は、クライアント アプリがユーザーのアクセス トークンを正常に取得するために、少なくとも 1 つのスコープ ( [委任されたアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 スコープを発行するには、次の手順に従います。
+
+1. [ **アプリの登録** ] ページで、作成した API アプリケーション (*ciam-ToDoList-api*) を選択して **[概要** ] ページを開きます。
+2. [ **管理**] で、[ **API の公開**] を選択します。
+3. ページの上部にある [ **アプリケーション ID URI**] の横にある **[追加** ] リンクを選択して、このアプリに対して一意の URI を生成します。
+4. 提案されたアプリケーション ID URI ( `api://{clientId}`など) を受け入れ、[ **保存]** を選択します。 Web アプリケーションで Web API のアクセス トークンを要求すると、API に対して定義する各スコープのプレフィックスとしてこの URI が追加されます。
+5. **この API で定義されているスコープで**、[**スコープの追加]** を選択します。
+6. API への読み取りアクセスを定義する次の値を入力し、[ **スコープの追加]** を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | スコープ名 | *ToDoList.Read* |
+    | 誰が同意できるか | **管理者のみ** |
+    | 管理者の同意の表示名 | *'TodoListApi' を使用してユーザーの ToDo リストを読み取る* |
+    | 管理者の同意の説明 | *アプリが 'TodoListApi' を使用してユーザーの ToDo リストを読み取*れるようにします。 |
+    | 状態 | **有効** |
+7. もう一度 [ **スコープの追加]** を選択し、API への読み取りと書き込みのアクセス スコープを定義する次の値を入力します。 [ **スコープの追加]** を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | スコープ名 | *ToDoList.ReadWrite* |
+    | 誰が同意できるか | **管理者のみ** |
+    | 管理者の同意の表示名 | *'ToDoListApi' を使用したユーザーの ToDo リストの読み取りと書き込み* |
+    | 管理者の同意の説明 | *アプリが 'ToDoListApi' を使用してユーザーの ToDo リストの読み取りと書き込みを行えるようにする* |
+    | 状態 | **有効** |
+
+Web API [のアクセス許可を発行するときの最小特権の原則](https://learn.microsoft.com/ja-jp/security/zero-trust/develop/protected-api-example) の詳細について説明します。
+
+#### アプリケーションのアクセス許可 (アプリ ロール) を追加する
+
+API は、クライアント アプリがアクセス トークンをそれ自体として取得するために、アプリケーションに対して少なくとも 1 つのアプリ ロール ( [アプリケーションアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 アプリケーションのアクセス許可は、クライアント アプリケーションが自身として正常に認証できるようにして、ユーザーをサインインさせる必要がないようにする場合に、API が発行するアクセス許可の種類です。 アプリケーションのアクセス許可を発行するには、次の手順に従います。
+
+1. [ **アプリの登録** ] ページで、作成したアプリケーション ( *ciam-ToDoList-api* など) を選択して **[概要** ] ページを開きます。
+2. [ **管理**] で、[ **アプリ ロール**] を選択します。
+3. [ **アプリ ロールの作成**] を選択し、次の値を入力し、[ **適用** ] を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | 表示名 | *ToDoList.Read.All* |
+    | Allowed member types (許可されるメンバーの種類) | **アプリケーション** |
+    | 価値 | *ToDoList.Read.All* |
+    | 説明 | *アプリが 'TodoListApi' を使用してすべてのユーザーの ToDo リストを読み取れるようにする* |
+    | このアプリ ロールを有効にしますか? | オンのままにする |
+4. [ **アプリ ロールの作成** ] をもう一度選択し、2 つ目のアプリ ロールに次の値を入力し、[ **適用** ] を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | 表示名 | *ToDoList.ReadWrite.All* |
+    | Allowed member types (許可されるメンバーの種類) | **アプリケーション** |
+    | 価値 | *ToDoList.ReadWrite.All* |
+    | 説明 | *アプリで 'ToDoListApi' を使用して、すべてのユーザーの ToDo リストの読み取りと書き込みを許可する* |
+    | このアプリ ロールを有効にしますか? | オンのままにする |
+
+[Image: API にスコープを追加するときのフィールド値を示すスクリーンショット。]
+
+---
+
+### サンプル アプリケーションを複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、 *.zip* ファイルとしてダウンロードします。
+
+## [ASP.NET](#tab/aspnet)
+```console
+git clone https://github.com/AzureADQuickStarts/AppModelv2-NativeClient-DotNet.git
+```
+
+- [ZIP ファイルとしてダウンロードします](https://github.com/AzureADQuickStarts/AppModelv2-NativeClient-DotNet/archive/complete.zip)。
+
+ヒント
+
+Windows におけるパスの長さの制限に起因したエラーを防ぐため、ドライブのルートに近いディレクトリをアーカイブの展開先またはリポジトリのクローン先とすることをお勧めします。
+
+## [ASP.NET Core](#tab/aspnet-core)
+```console
+git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+```
+
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+---
+
+### サンプル アプリケーションを構成する
+
+登録済みの Web API と一致するようにコード サンプルを構成します。
+
+## [ASP.NET](#tab/aspnet)
+1. Visual Studio でソリューションを開き、TodoListService プロジェクトのルートにある *appsettings.json* ファイルを開きます。
+2. `Enter_the_Application_Id_here` および  の両方のプロパティで、`ClientID` の値を`Audience`ポータルで登録したアプリケーションのクライアント ID (アプリケーション ID) に置き換えます。
+
+#### 新しいスコープを app.config ファイルに追加する
+
+TodoListClient *app.config* ファイルに新しいスコープを追加するには、次の手順に従います。
+
+1. TodoListClient プロジェクトのルート フォルダーで、 *app.config* ファイルを開きます。
+2. `TodoListServiceScope` パラメーターで TodoListService プロジェクトに登録したアプリケーションのアプリケーション ID を貼り付け、`{Enter the Application ID of your TodoListService from the app registration portal}` 文字列を置き換えます。
+
+注
+
+アプリケーション ID の形式が `api://{TodoListService-Application-ID}/access_as_user` になっていることを確認してください (`{TodoListService-Application-ID}` は TodoListService アプリのアプリケーション ID を表す GUID です)。
+
+### Web アプリを登録する (TodoListClient)
+
+Microsoft Entra 管理センターの **アプリ登録** で TodoListClient アプリを登録し、TodoListClient プロジェクトでコードを構成します。 クライアントとサーバーが同じアプリケーションと見なされる場合は、手順 2 で登録したアプリケーションを再利用できます。 ユーザーが個人用 Microsoft アカウントでサインインできるようにするには、同じアプリケーションを使用します。
+
+#### アプリを登録する
+
+TodoListClient アプリを登録するには、これらの手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[クラウド アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)としてサインインします。
+2. **Entra ID**&gt;**App registrations** に移動し、[**新規登録**] を選択します。
+3. [ **新しい登録**] を選択します。
+4. [ **アプリケーションの登録] ページ** が開いたら、アプリケーションの登録情報を入力します。
+
+    1. [ **名前** ] セクションに、アプリのユーザーに表示されるわかりやすいアプリケーション名 ( **NativeClient-DotNet-TodoListClient** など) を入力します。
+    2. **[サポートされているアカウントの種類**] で、**任意の組織ディレクトリの [アカウント**] を選択します。
+    3. [ **登録** ] を選択してアプリケーションを作成します。
+
+    注
+
+    TodoListClient プロジェクト *app.config* ファイルでは、 `ida:Tenant` の既定値は `common` に設定されます。 指定できる値は次のとおりです。
+
+    - `common`: 職場または学校のアカウントまたは個人の Microsoft アカウントを使用してサインインできます (前の手順 **で任意の組織のディレクトリで [アカウント]** を選択したため)。
+    - `organizations`:職場または学校アカウントを使用してサインインできます。
+    - `consumers`:Microsoft の個人用アカウントを使用してのみサインインできます。
+5. アプリの **[概要** ] ページで [ **認証**] を選択し、次の手順を実行してプラットフォームを追加します。
+
+    1. [ **プラットフォームの構成**] で、[ **プラットフォームの追加] ボタンを** 選択します。
+    2. **モバイル アプリケーションとデスクトップ アプリケーションの場合は**、[**モバイル アプリケーションとデスクトップ アプリケーション**] を選択します。
+    3. **[リダイレクト URI] で**、[`https://login.microsoftonline.com/common/oauth2/nativeclient`] チェック ボックスをオンにします。
+    4. **構成**を選択します。
+6. **API のアクセス許可**を選択し、次の手順を実行してアクセス許可を追加します。
+
+    1. [ **アクセス許可の追加] ボタンを** 選択します。
+    2. [ **マイ API** ] タブを選択します。
+    3. API の一覧で、 **AppModelv2-NativeClient-DotNet-TodoListService API** または Web API に入力した名前を選択します。
+    4. まだ選択されていない場合は、[ **access\_as\_user** アクセス許可] チェック ボックスをオンにします。 必要に応じて検索ボックスを使用します。
+    5. [ **アクセス許可の追加]** ボタンを選択します。
+
+#### プロジェクトを構成する
+
+*app.config* ファイルにアプリケーション ID を追加して、TodoListClient プロジェクトを構成します。
+
+1. **アプリ登録**ポータルの **[概要**] ページで、**アプリケーション (クライアント) ID** の値をコピーします。
+2. TodoListClient プロジェクトのルート フォルダーから  *、app.config* ファイルを開き、 `ida:ClientId` パラメーターにアプリケーション ID の値を貼り付けます。
+
+## [ASP.NET Core](#tab/aspnet-core)
+1. IDE で、サンプルを含むプロジェクト フォルダー *ms-identity-ciam-dotnet-tutorial/2-Authorization/3-call-own-api-dotnet-core-daemon/ToDoListAPI* を開きます。
+2. 次のコード スニペットを含む `appsettings.json` ファイルを開きます。
+
+    ```json
+    {
+      "AzureAd": {
+        "Instance": "Enter_the_Authority_URL_Here", //For external tenants, use instance in the form of "https://Enter_the_Tenant_Subdomain_Here.ciamlogin.com/"
+        "TenantId": "Enter_the_Tenant_Id_Here",
+        "ClientId": "Enter_the_Application_Id_Here",
+        "Scopes": {
+          "Read": ["ToDoList.Read", "ToDoList.ReadWrite"],
+          "Write": ["ToDoList.ReadWrite"]
+        },
+        "AppPermissions": {
+          "Read": ["ToDoList.Read.All", "ToDoList.ReadWrite.All"],
+          "Write": ["ToDoList.ReadWrite.All"]
+        }
+      },
+      "Logging": {...},
+      "AllowedHosts": "*"
+    }
+    ```
+
+    次の値を見つけます。
+
+    - `ClientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれた`value`テキストを、登録済みアプリケーションの **[概要**] ページから先ほど記録したアプリケーション **(クライアント) ID** に置き換えます。
+    - `TenantId` - アプリケーションが登録されているテナントの識別子。 引用符で囲まれた`value`テキストを、登録済みアプリケーションの **[概要**] ページから前に記録した**ディレクトリ (テナント) ID** 値に置き換えます。
+    - `Instance` - Microsoft 認証ライブラリ (MSAL) がトークンを要求できるディレクトリを指定します。 シナリオに応じて、 `Enter_the_Authority_URL_Here`を次のいずれかの値に置き換えます。
+        - 従業員テナントの場合は、インスタンスとして `https://login.microsoftonline.com/` を使用します。
+        - 外部テナントの場合は、次の形式で機関 URL を追加します。 `https://<Enter_the_Tenant_Subdomain_Here>.ciamlogin.com/`
+
+---
+
+### サンプル アプリケーションの実行
+
+## [ASP.NET](#tab/aspnet)
+両方のプロジェクトを開始します。 Visual Studio ユーザーの場合は次のとおりです。
+
+1. Visual Studio ソリューションを右クリックし、[**プロパティ**] を選択します
+2. **[共通プロパティ] で**、[**スタートアップ プロジェクト**] を選択し、[**複数のスタートアップ プロジェクト**] を選択します。
+3. 両方のプロジェクトで、アクションとして **[開始** ] を選択します
+4. 上向きの矢印を使用して TodoListService サービスを一覧の最初の位置に移動し、最初に開始されるようにします。
+
+TodoListClient プロジェクトにサインインして実行します。
+
+1. F5 キーを押して、プロジェクトを開始します。 サービスのページと、デスクトップ アプリケーションが開きます。
+2. TodoListClient の右上にある [ **サインイン**] を選択し、アプリケーションの登録に使用したのと同じ資格情報でサインインするか、同じディレクトリ内のユーザーとしてサインインします。
+
+    初めてサインインする場合は、TodoListService Web API に同意するように求められることがあります。
+
+    TodoListService Web API にアクセスして *To-Do リストを* 操作するために、サインインは *access\_as\_user* スコープへのアクセス トークンも要求します。
+
+### クライアント アプリケーションを事前承認する
+
+Web API にアクセスするクライアント アプリケーションを事前承認することで、他のディレクトリのユーザーに Web API へのアクセスを許可することができます。 これを行うには、クライアント アプリから Web API の事前認証されたアプリケーションの一覧にアプリケーション ID を追加します。 事前認証されたクライアントを追加することで、ユーザーは同意を得ることなく Web API にアクセスできるようになります。
+
+1. **アプリ登録**ポータルで、TodoListService アプリのプロパティを開きます。
+2. [ **API の公開** ] セクションの [ **承認されたクライアント アプリケーション**] で、[ **クライアント アプリケーションの追加]** を選択します。
+3. [ **クライアント ID** ] ボックスに、TodoListClient アプリのアプリケーション ID を貼り付けます。
+4. [ **承認されたスコープ** ] セクションで、 `api://<Application ID>/access_as_user` Web API のスコープを選択します。
+5. [ **アプリケーションの追加] を選択します**。
+
+#### プロジェクトの実行
+
+1. F5 キーを押してプロジェクトを実行します。 TodoListClient アプリが開きます。
+2. 右上にある [ **サインイン**] を選択し、個人の Microsoft アカウント ( *live.com* 、 *hotmail.com* アカウント、職場または学校アカウントなど) を使用してサインインします。
+
+### 省略可能:サインイン アクセスを特定のユーザーに制限する
+
+既定では、 *outlook.com* アカウントや *live.com* アカウント、Microsoft Entra ID と統合されている組織の職場または学校アカウントなどの個人アカウントは、トークンを要求して Web API にアクセスできます。
+
+アプリケーションにサインインできるユーザーを指定するには、`TenantId` ファイルの  プロパティを変更します。
+
+## [ASP.NET Core](#tab/aspnet-core)
+1. Web API プロジェクト ディレクトリのルートから次のコマンドを実行して、アプリを起動します。
+
+    ```bash
+    dotnet run
+    ```
+2. すべてが正常に機能した場合、ターミナルには次のような出力が表示されます。
+
+    ```bash
+     Building...
+         info: Microsoft.Hosting.Lifetime[14]
+               Now listening on: https://localhost:{port}
+         info: Microsoft.Hosting.Lifetime[0]
+               Application started. Press Ctrl+C to shut down.
+         info: Microsoft.Hosting.Lifetime[0]
+               Hosting environment: Development
+    ...
+    ```
+
+    ポート番号を `https://localhost:{port}` URL に記録します。
+3. エンドポイントが保護されていることを確認するには、次の cURL コマンドのベース URL を、前の手順で受信した URL と一致するように更新し、コマンドを実行します。
+
+    ```bash
+    curl -k -X GET https://localhost:<your-api-port>/api/todolist -w "%{http_code}\n"
+    ```
+
+    想定される応答は 401 Unauthorized です。
+
+---
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-web-app-node-sign-in-call-api"} -->
+## クイック スタート - サンプル Nodejs Web アプリから Web API を呼び出す - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-node-sign-in-call-api
+- Summary: Node.js Web アプリのコード サンプルを構成して、ユーザーをサインインさせ、外部テナントで API を呼び出す方法について説明します。
+
+**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイック スタートでは、ユーザーをサインインさせ、外部テナントの Node.js Web アプリケーションから Web API を呼び出す方法について説明します。 サンプル アプリケーションは.NET API を呼び出します。 サンプル Web アプリケーションでは、Node 用の [Microsoft Authentication Library (MSAL)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) を使用して認証を処理します。
+
+### [前提条件]
+
+- 「[クイック スタート: サンプル Web アプリでユーザーをサインインする」](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=node-external) 記事の手順と前提条件を完了します。 この記事では、サンプルの Node.js Web アプリを使用してユーザーにサインインする方法について説明します。
+- 外部テナント。 作成するには、次の方法から選択します。
+    - (推奨)[Microsoft Entra External ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace) を使用して、Visual Studio Code で外部テナントを直接設定します。
+    - [Microsoft Entra 管理センターで新しい外部テナント](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal) を作成します。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*で、Web API 用の新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコードエディター。
+- [Node.js](https://nodejs.org)。
+- [.NET 7.0](https://dotnet.microsoft.com/learn/dotnet/hello-world-tutorial/install) 以降。
+
+### API のスコープとロールを構成する
+
+Web API を登録することで、クライアント アプリケーションが Web API へのアクセスを要求できるアクセス許可を定義するように API スコープを構成する必要があります。 さらに、ユーザーまたはアプリケーションで使用できるロールを指定するようにアプリ ロールを設定し、Web API を呼び出せるようにするために必要な API アクセス許可を Web アプリに付与する必要があります。
+
+#### API スコープを構成する
+
+クライアント アプリがユーザーのアクセス トークンを正常に取得するために、API は少なくとも 1 つのスコープ ([委任されたアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 スコープを発行するには、次の手順に従います。
+
+1. **[アプリの登録]** ページで、作成した API アプリケーション (*ciam-ToDoList-api*) を選択して **[概要]** ページを開きます。
+2. **[管理]** の **[API の公開]** を選択します。
+3. ページ上部の **[アプリケーション ID URI]** の横にある **[追加]** リンクを選択して、このアプリに一意の URI を生成します。
+4. 提案されたアプリケーション ID URI (`api://{clientId}` など) を受け入れ、**[保存]** を選択します。 Web アプリケーションで Web API のアクセス トークンを要求すると、API に対して定義する各スコープのプレフィックスとしてこの URI が追加されます。
+5. **[この API で定義されるスコープ]** で、 **[スコープの追加]** を選択します。
+6. API への読み取りアクセスを定義する次の値を入力した後に、**[スコープの追加]** を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | スコープ名 | *ToDoList.Read* |
+    | 誰が同意できるか | **管理者のみ** |
+    | 管理者の同意の表示名 | *'TodoListApi' を使用してユーザーの ToDo リストを読み取る* |
+    | 管理者の同意の説明 | *'TodoListApi' を使用して、アプリがユーザーの ToDo リストを読み取ることを許可します*。 |
+    | 状態 | **有効** |
+7. もう一度 **[スコープの追加]** を選択し、API への読み取りおよび書き込みアクセスを定義する次の値を入力します。 **[スコープの追加]** を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | スコープ名 | *ToDoList.ReadWrite* |
+    | 誰が同意できるか | **管理者のみ** |
+    | 管理者の同意の表示名 | *'ToDoListApi' を使用した、ユーザーの ToDo リストの読み取りと書き込み* |
+    | 管理者の同意の説明 | *'ToDoListApi' を使用して、アプリからユーザーの ToDo リストを読み書きできるようにする* |
+    | 状態 | **有効** |
+
+Web API の[アクセス許可を発行するときの最小限の特権の原則](https://learn.microsoft.com/ja-jp/security/zero-trust/develop/protected-api-example)について説明します。
+
+#### アプリ ロールを構成する
+
+API は、クライアント アプリがアクセス トークンをそれ自体として取得するために、アプリケーションに対して少なくとも 1 つのアプリ ロール ( [アプリケーションアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 アプリケーションのアクセス許可は、クライアント アプリケーションが自身として正常に認証できるようにして、ユーザーをサインインさせる必要がないようにする場合に、API が発行するアクセス許可の種類です。 アプリケーションのアクセス許可を発行するには、次の手順に従います。
+
+1. **[アプリの登録]** ページから、作成したアプリケーション (*ciam-ToDoList-api* など) を選択して、その **[概要]** ページを開きます。
+2. **[管理]** で、**[アプリ ロール]** を選択します。
+3. **[アプリ ロールの作成]** を選択し、次の値を入力し、**[適用]** を選択して変更を保存します:
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | 表示名 | *ToDoList.Read.All* |
+    | Allowed member types (許可されるメンバーの種類) | **アプリケーション** |
+    | 価値 | *ToDoList.Read.All* |
+    | 説明 | *'ToDoListApi' を使用して、アプリがすべてのユーザーの ToDo リストを読むことができるようにする* |
+    | このアプリ ロールを有効にしますか? | オンのままにする |
+4. もう一度 **[アプリ ロールの作成]** を選択し、2 番目のアプリ ロールに次の値を入力し、**[適用]** を選択して変更を保存します:
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | 表示名 | *ToDoList.ReadWrite.All* |
+    | Allowed member types (許可されるメンバーの種類) | **アプリケーション** |
+    | 価値 | *ToDoList.ReadWrite.All* |
+    | 説明 | *'ToDoListApi' を使用して、アプリがすべてのユーザーの ToDo リストを読み書きできるようにする* |
+    | このアプリ ロールを有効にしますか? | オンのままにする |
+
+#### オプションクレームの設定
+
+**idtyp** の省略可能な要求を追加すると、Web API がトークンが **アプリ** トークンなのか **アプリ + ユーザー** トークンなのかを判断するのに役立ちます。 **scp** と**ロール**要求の組み合わせを同じ目的で使用できますが、**idtyp** 要求を使用すると、アプリ トークンとアプリ + ユーザー トークンを区別する最も簡単な方法です。 たとえば、トークンがアプリ専用トークンの場合、この要求の値は *app* です。
+
+アクセス トークンに [idtyp](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims?tabs=appui) 要求を追加するには、*オプションの要求の構成*に関する記事の手順を使用します。
+
+- **[トークンの種類**] で [**アクセス**] を選択します。
+- 省略可能な要求の一覧から **idtyp** を選択します。
+
+#### Web アプリに API のアクセス許可を付与する
+
+クライアント アプリ (*ciam-client-app*) に API のアクセス許可を付与するには、次の手順に従います。
+
+1. [**アプリの登録**] ページで、作成したアプリケーション (ciam-client-app など) を選択して、**の [概要]** ページを開きます。
+2. [**管理**] で **API 許可**を選択します。
+3. **[構成されたアクセス許可]** の下で **[アクセス許可の追加]** を選択します。
+4. **[所属する組織で使用している API]** タブを選択します。
+5. API の一覧で、API (*ciam-ToDoList-api* など) を選択します。
+6. **[委任されたアクセス許可]** オプションを選択します。
+7. アクセス許可の一覧で **[ToDoList.Read, ToDoList.ReadWrite]** を選択します (必要に応じて検索ボックスを使用します)。
+8. **[アクセス許可の追加]** ボタンを選択します。 この時点で、アクセス許可が正しく割り当てられました。 ただし、このテナントは顧客のテナントであるため、コンシューマー ユーザー自身がこれらのアクセス許可に同意することはできません。 この問題に対処するには、管理者が次のように、テナント内のすべてのユーザーに代わってこれらのアクセス許可に同意する必要があります。
+
+    1. **[&lt;テナント名&gt; に管理者の同意を与えます]** を選択してから、**[はい]** を選択します。
+    2. **[最新の情報に更新]** を選択し、両方のスコープの &lt; に、"**&gt;テナント名 に付与されました**" と表示されていることを確認します。
+9. **[Configured permissions] (構成されたアクセス許可)** の一覧で**ToDoList.Read** と **ToDoList.ReadWrite** のアクセス許可を一度に 1 つずつ選択し、後で使用するためにアクセス許可の完全な URI をコピーします。 完全なアクセス許可 URI は、`api://{clientId}/{ToDoList.Read}` または `api://{clientId}/{ToDoList.ReadWrite}` のようになります。
+
+### サンプル Web アプリケーションと Web API を複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Node.js/Express サンプル アプリが含まれるディレクトリに移動します。
+
+    ```console
+    cd 2-Authorization\4-call-api-express\App
+    ```
+2. 次のコマンドを実行して Web アプリの依存関係をインストールします。
+
+    ```console
+    npm install && npm update
+    ```
+
+### サンプル Web アプリと API を構成する
+
+クライアント Web アプリのサンプルでアプリの登録を使用するには:
+
+1. コード エディターで、`App\authConfig.js` ファイルを開きます。
+2. プレースホルダーを見つけてください。
+
+    - `Enter_the_Application_Id_Here` をクリックし、先ほど登録したクライアント アプリのアプリケーション (クライアント) ID に置き換えます。 クライアント アプリは、前提条件に登録したアプリです。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)。
+    - `Enter_the_Client_Secret_Here` を、先ほどコピーしたアプリ シークレットの値に置き換えます。
+    - `Enter_the_Web_Api_Application_Id_Here` 前提条件の一部として先ほどコピーした Web API のアプリケーション (クライアント) ID に置き換えます。
+
+Web API サンプルでアプリの登録を使用するには:
+
+1. コード エディターで、`API\ToDoListAPI\appsettings.json` ファイルを開きます。
+2. プレースホルダーを見つけてください。
+
+    - `Enter_the_Application_Id_Here` を、コピーした Web API のアプリケーション (クライアント) ID に置き換えます。 Web API アプリは、前提条件の一環として以前に登録したものです。
+    - `Enter_the_Tenant_Id_Here` を、先ほどコピーしたディレクトリ (テナント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)。
+
+### サンプル Web アプリと API を実行してテストする
+
+1. コンソール ウィンドウを開き、次のコマンドを使用して Web API を実行します。
+
+    ```console
+    cd 2-Authorization\4-call-api-express\API\ToDoListAPI
+    dotnet run
+    ```
+2. 次のコマンドを使用して Web アプリ クライアントを実行します。
+
+    ```console
+    cd 2-Authorization\4-call-api-express\App
+    npm install
+    npm start
+    ```
+3. ブラウザーを開き、http://localhost:3000. に移動します
+4. **[サインイン]** ボタンを選択します。 サインインするように要求されます。
+
+    [Image: ノード Web アプリへのサインインのスクリーンショット。]
+5. サインイン ページで、**[メール アドレス]** を入力して **[次へ]** を選択し、**[パスワード]** を入力してから **[サインイン]** を選択します。 アカウントをお持ちでない場合は、**[アカウントをお持ちではない場合、作成できます]** リンクを選択します。これで、サインアップ フローが開始されます。
+6. サインアップ オプションを選択した場合は、メール、ワンタイム パスコード、新しいパスワード、その他のアカウントの詳細を入力すると、サインアップ フロー全体が完了します。 以下のスクリーンショットのようなページが表示されます。 サインイン オプションを選択すると、同様のページが表示されます。
+
+    [Image: ノード Web アプリへのサインインと API の呼び出しのスクリーンショット。]
+
+#### API の呼び出し
+
+1. API を呼び出すには、**[View your todolist] (Todolist の表示)** リンクを選択します。 以下のスクリーンショットのようなページが表示されます。
+
+    [Image: API To Do リストを操作するスクリーンショット。]
+2. 項目を作成および削除して、To Do リストを操作します。
+
+#### 動作方法
+
+タスクを表示、追加、または削除するたびに、API 呼び出しをトリガーします。 API 呼び出しをトリガーするたびに、クライアント Web アプリは API エンドポイントを呼び出すために必要なアクセス許可 (スコープ) を持つアクセス トークンを取得します。 たとえば、タスクを読み取るために、クライアント Web アプリは `ToDoList.Read` アクセス許可/スコープを持つアクセス トークンを取得する必要があります。
+
+Web API エンドポイントは、クライアント アプリによって提供されるアクセス トークンのアクセス許可またはスコープが有効かどうかを確認する必要があります。 アクセス トークンが有効な場合、エンドポイントは HTTP 要求に応答し、それ以外の場合は `401 Unauthorized` の HTTP エラーで応答します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-web-app-node-sign-in-edit-profile"} -->
+## クイック スタート - サンプル Node.js Web アプリでプロファイルを編集する - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-node-sign-in-edit-profile
+- Summary: ユーザーのプロファイルを編集できるようにサンプルの Web アプリを構成する方法について説明します。 プロファイルの編集操作を行うには、顧客ユーザーが多要素認証 (MFA) を完了する必要があります
+
+**適用対象**: [Image: 次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+このクイック スタートでは、Web アプリ Node.js サンプルを使用して、Web アプリでサインインとプロファイルの編集を追加する方法について説明します。 このサンプル Web アプリでは、[Microsoft Authentication Library for Node (MSAL Node)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) と Microsoft Graph API を使用して、サインインとプロファイルの編集操作を完了します。 プロファイルの編集操作では、ユーザーが多要素認証 (MFA) を完了する必要があります。
+
+### 前提条件
+
+- 「[クイック スタート: サンプル Web アプリでユーザーをサインインする」](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=node-external) 記事の手順と前提条件を完了します。 このクイック スタートでは、Web アプリ Node.js サンプルを使用してユーザーをサインインさせる方法について説明します。
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *edit-profile-service* という名前で、*Microsoft Entra 管理センター*で Web API 用の新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+
+### API のスコープとロールを構成する
+
+Web API を登録することで、クライアント アプリケーションが Web API へのアクセスを要求できるアクセス許可を定義するように API スコープを構成する必要があります。 さらに、ユーザーまたはアプリケーションで使用できるロールを指定するようにアプリ ロールを設定し、Web API を呼び出せるようにするために必要な API アクセス許可を Web アプリに付与する必要があります。
+
+#### EditProfileService アプリの API スコープを構成する
+
+EditProfileService アプリは、Web API を呼び出すためにクライアント アプリが取得するアクセス許可を公開する必要があります。
+
+クライアント アプリがユーザーのアクセス トークンを正常に取得するために、API は少なくとも 1 つのスコープ ([委任されたアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview)とも呼ばれます) を発行する必要があります。 スコープを発行するには、次の手順に従います。
+
+1. **[アプリの登録]** ページで、作成した API アプリケーション (例: *edit-profile-service*) を選択して **[概要]** ページを開きます。
+2. **[管理]** の **[API の公開]** を選択します。
+3. ページ上部の **[アプリケーション ID URI]** の横にある **[追加]** リンクを選択して、このアプリに一意の URI を生成します。
+4. 提案されたアプリケーション ID URI (`api://{clientId}` など) を受け入れ、**[保存]** を選択します。 Web アプリケーションで Web API のアクセス トークンを要求すると、API に対して定義する各スコープのプレフィックスとしてこの URI が追加されます。
+5. **[この API で定義されるスコープ]** で、 **[スコープの追加]** を選択します。
+6. API への読み取りアクセスを定義する次の値を入力した後に、**[スコープの追加]** を選択して変更を保存します。
+
+    | プロパティ | 価値 |
+    | --- | --- |
+    | スコープ名 | *EditProfileService.ReadWrite* |
+    | 誰が同意できるか | **管理者のみ** |
+    | 管理者の同意の表示名 | *クライアントがプロファイルの編集サービスを使用してプロファイルを編集する* |
+    | 管理者の同意の説明 | *クライアント Web アプリがプロファイルの編集サービスを呼び出してプロファイルを編集できるスコープ*。 |
+    | 状態 | **有効** |
+
+#### EditProfileService アプリに User.ReadWrite アクセス許可を付与する
+
+*User.ReadWrite* は、ユーザーが自分のプロファイルを更新できるようにする Microsoft Graph API のアクセス許可です。 EditProfileService アプリに *User.ReadWrite* アクセス許可を付与するには、次の手順に従います。
+
+1. **[アプリの登録]** ページで作成したアプリケーション (例: *edit-profile-service*) を選択し、**[概要]** ページを開きます。
+2. [**管理**] で **API 許可**を選択します。
+3. **[Microsoft API]** タブを選択し、**[よく使用される Microsoft API]** で **[Microsoft Graph]** を選択します。
+4. **[委任されたアクセス許可]** を選択し、アクセス許可の一覧で **[User.ReadWrite]** を検索して選択します。
+5. **[アクセス許可の追加]** ボタンを選択します。
+6. EditProfileService アプリに *User.ReadWrite* アクセス許可が正しく割り当てられている。 ただし、テナントは外部テナントであるため、顧客ユーザー自身がこれらのアクセス許可に同意することはできません。 テナント管理者は、テナント内のすべてのユーザーに代わってこのアクセス許可に同意する必要があります。
+
+    1. **[&lt;テナント名&gt; に管理者の同意を与えます]** を選択してから、**[はい]** を選択します。
+    2. **[最新の情報に更新]** を選択し、両方のスコープの &lt; に、"**&gt;テナント名 に付与されました**" と表示されていることを確認します。
+
+### クライアント Web アプリに API のアクセス許可を付与する
+
+このセクションでは、前に登録したクライアント Web アプリ (前提条件) に API アクセス許可を付与します。
+
+クライアント Web アプリに *EditProfileService.ReadWrite* アクセス許可を付与します。 このアクセス許可は EditProfileService アプリによって公開され、MFA を使用して更新プロファイル操作を保護します。 クライアント Web アプリに *EditProfileService.ReadWrite* アクセス許可を付与するには、次の手順に従います。
+
+1. **[アプリの登録]** ページで、作成した API アプリケーション (例: *ciam-client-app*) を選択し、**[概要]** ページを開きます。
+2. [**管理**] で **API 許可**を選択します。
+3. **[構成されたアクセス許可]** の下で **[アクセス許可の追加]** を選択します。
+4. **[所属する組織で使用している API]** タブを選択します。
+5. API の一覧で、*edit-profile-service* などの API を選択します。
+6. **[委任されたアクセス許可]** オプションを選択します。
+7. アクセス許可の一覧から、**[EditProfileService.ReadWrite]** を選択します。
+8. **[アクセス許可の追加]** ボタンを選択します。
+9. **[構成されたアクセス許可]** の一覧で **[EditProfileService.ReadWrite]** アクセス許可を選択し、後で使用するためにアクセス許可の完全な URI をコピーします。 アクセス許可の完全な URI は、`api://{clientId}/{EditProfileService.ReadWrite}` のようになります。
+10. \**EditProfileService.ReadWrite* アクセス許可がクライアント Web アプリに正しく割り当てられている。 ただし、テナントは外部テナントであるため、顧客ユーザー自身がこれらのアクセス許可に同意することはできません。 テナント管理者は、テナント内のすべてのユーザーに代わってこのアクセス許可に同意する必要があります。
+
+    1. **[&lt;テナント名&gt; に管理者の同意を与えます]** を選択してから、**[はい]** を選択します。
+    2. **[最新の情報に更新]** を選択し、両方のスコープの &lt; に、"**&gt;テナント名 に付与されました**" と表示されていることを確認します。
+
+### 条件付きアクセス MFA ポリシーを作成する
+
+先ほど登録した EditProfileService アプリは、MFA で保護するリソースです。
+
+MFA 条件付きアクセス (CA) ポリシーを作成するには、「[アプリ](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-multifactor-authentication-customers)に多要素認証を追加する」の手順を使用します。 ポリシーを作成する際には、次の設定を使用します。
+
+- **[名前]** には、"MFA ポリシー" を使用します。
+- [ターゲット リソース] には、前に登録した EditProfileService API アプリ (*edit-profile-service* など) を選びます。
+
+### サンプル Web API を複製またはダウンロードする
+
+[サンプル アプリは前提条件から](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial) 複製済みですが、まだ複製していない場合は、GitHub から複製するか、`.zip` ファイルとしてダウンロードできます。
+
+[.zip ファイルをダウンロードする](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)か、次のコマンドを実行して GitHub からサンプル Web アプリを複製します。
+
+```Console
+git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+```
+
+### サンプル Web アプリを構成する
+
+このコード サンプルには、クライアント Web アプリと API アプリ (EditProfileService アプリ) の 2 つのアプリが含まれています。 外部テナント設定を使用するには、これらのアプリを更新する必要があります。 そのためには、次の手順を行ってください。
+
+1. コード エディターで `1-Authentication\7-edit-profile-with-mfa-express\App\authConfig.js` ファイルを開き、次のプレースホルダーを検索します。
+
+    - `Enter_the_Application_Id_Here` し、先ほど登録したクライアント Web アプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)。
+    - `Enter_the_Client_Secret_Here` し、先ほどコピーしたクライアント Web アプリのアプリ シークレット値に置き換えます。
+    - `graph_end_point`を Microsoft Graph API エンドポイントである`https://graph.microsoft.com/`に置き換えます。
+    - `Add_your_protected_scope_here` を API アプリ (EditProfileService アプリ) スコープに置き換えます。 この値は、*api://{clientId}/EditProfileService.ReadWrite* のようになります。 `{clientId}` は、先ほど登録した *EditProfileService* のアプリケーション (クライアント) ID 値です。
+2. コード エディターで `1-Authentication\7-edit-profile-with-mfa-express\Api\authConfig.js` ファイルを開き、次のプレースホルダーを検索します。
+
+    - `Enter_the_Tenant_Subdomain_Here`。これを、ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com` の場合は、`contoso` を使用します。 テナント名がない場合は、[テナントの詳細を読み取る方法を確認してください](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)。
+    - `Enter_the_Tenant_ID_Here`。これを、テナント ID に置き換えます。 テナント ID がわからない場合は、[テナントの詳細を読み取る](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)方法を確認してください。
+    - `Enter_the_Edit_Profile_Service_Application_Id_Here` を使用して、 *EditProfileService* アプリケーションのアプリケーション (クライアント) ID 値に置き換えます。
+    - `Enter_the_Client_Secret_Here` 前提条件の一部として作成されたクライアント シークレット値に置き換えます。
+    - `graph_end_point`を Microsoft Graph API エンドポイントである`https://graph.microsoft.com/`に置き換えます。
+
+### プロジェクトの依存関係をインストールしてアプリを実行する
+
+アプリをテストするには、クライアント アプリとサービス/API アプリの両方にプロジェクトの依存関係をインストールし、次にそれらのアプリを実行します。
+
+1. クライアント アプリを実行するには、ターミナル ウィンドウを開き、次のコマンドを実行します。
+
+    ```Console
+    cd 1-Authentication\7-edit-profile-with-mfa-express\App
+    npm install
+    npm start
+    ```
+2. サービス/API の編集アプリを実行するには、ディレクトリをサービス/API の編集アプリ (*1-Authentication\7-edit-profile-with-mfa-express\Api*) に変更し、次のコマンドを実行します。
+
+    ```Console
+    npm install
+    npm start
+    ```
+3. ブラウザーを開き、http://localhost:3000. に移動します SSL 証明書エラーが発生した場合は、`.env` ファイルを作成し、次の構成を追加します。
+
+    ```Console
+    # Use this variable only in the development environment. 
+    # Remove the variable when you move the app to the production environment.
+    NODE_TLS_REJECT_UNAUTHORIZED='0'
+    ```
+4. **[サインイン]** ボタンを選択し、サインインします。
+5. サインイン ページで、**[メール アドレス]** を入力して **[次へ]** を選択し、**[パスワード]** を入力してから **[サインイン]** を選択します。 アカウントをお持ちでない場合は、**[アカウントをお持ちではない場合、作成できます]** リンクを選択します。これで、サインアップ フローが開始されます。
+6. プロファイルを更新するには、**[プロファイル編集]** リンクを選択します。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: ユーザー プロファイルの更新のスクリーンショット。]
+7. プロファイルを編集するには、**[プロファイルの編集]** ボタンを選択します。 MFA チャレンジをまだ完了していない場合、アプリから、完了するように求められます。
+8. プロファイルの詳細を変更し、**[保存]** ボタンを選択します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/quickstart-web-app-sign-in"} -->
+## クイック スタート - サンプル Web アプリでユーザーをサインインする - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-sign-in
+- Summary: 従業員テナントの従業員または外部テナントの顧客をサインインさせるサンプル Web アプリを構成する方法を示す Web アプリのクイック スタート
+
+**適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 従業員テナント [Image: :次の内容が外部テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] 外部テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
+
+::: zone pivot="workforce"
+
+このクイック スタートでは、サンプル Web アプリを使用して、従業員テナントでユーザーをサインインさせ、Microsoft Graph API を呼び出す方法を示します。 サンプル アプリでは、 [Microsoft 認証ライブラリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用して認証を処理します。
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 従業員テナント。 既定のディレクトリを使用するか、 [新しいテナントを設定](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-create-new-tenant)できます。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [ノード](#tab/node-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/auth/redirect`
+    - **フロント チャネル ログアウト URL**: `https://localhost:5001/signout-callback-oidc`
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+- [Node.js](https://nodejs.org/en/download/package-manager)
+
+## [ASP.NET Core](#tab/asp-dot-net-core-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `https://localhost:5001/signin-oidc`
+    - **フロント チャネル ログアウト URL**: `https://localhost:5001/signout-callback-oidc`
+- アプリの登録に自己署名証明書を追加します。 実稼働アプリでは自己署名証明書を使用**しないでください**。 代わりに、信頼された証明機関またはフェデレーション資格情報の証明書を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=certificate)。 次のコマンドを使用して証明書を作成します。
+
+    ```console
+    dotnet dev-certs https -ep ./certificate.crt --trust
+    ```
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet) の最小要件
+
+## [Python Flask](#tab/python-flask-workforce)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:5000/getAToken`
+- [Python 3 +](https://www.python.org/downloads/)
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+
+---
+
+### サンプル Web アプリケーションを複製またはダウンロードする
+
+サンプル アプリケーションを取得するには、GitHub から複製するか、 *.zip* ファイルとしてダウンロードします。
+
+## [ノード](#tab/node-workforce)
+- [.zip ファイルをダウンロード](https://github.com/Azure-Samples/ms-identity-node/archive/refs/heads/main.zip)し、名前の長さが 260 文字未満のファイル パスに抽出するか、リポジトリを複製します。
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-node.git
+    ```
+
+## [ASP.NET Core](#tab/asp-dot-net-core-workforce)
+- [.zip ファイルをダウンロード](https://github.com/Azure-Samples/ms-identity-docs-code-dotnet/archive/refs/heads/main.zip)し、名前の長さが 260 文字未満のファイル パスに抽出するか、リポジトリを複製します。
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-dotnet.git
+    ```
+
+## [Python Flask](#tab/python-flask-workforce)
+- [Python コード サンプルをダウンロード](https://github.com/Azure-Samples/ms-identity-docs-code-python/archive/refs/heads/main.zip) し、名前の長さが 260 文字未満のファイル パスに抽出するか、リポジトリを複製します。
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+```Console
+git clone https://github.com/Azure-Samples/ms-identity-docs-code-python/
+```
+
+---
+
+### サンプル Web アプリを構成する
+
+サンプル アプリを使用してユーザーをサインインさせるには、アプリとテナントの詳細でユーザーを更新する必要があります。
+
+## [ノード](#tab/node-workforce)
+*ms-identity-node* フォルダーで *App/.env* ファイルを開き、次のプレースホルダーを置き換えます。
+
+| Variable | Description | 例 |
+| --- | --- | --- |
+| `Enter_the_Cloud_Instance_Id_Here` | アプリケーションが登録されている Azure クラウド インスタンス | `https://login.microsoftonline.com/` (末尾のスラッシュを含む) |
+| `Enter_the_Tenant_Info_here` | テナント ID またはプライマリ ドメイン | `contoso.microsoft.com` または `aaaabbbb-0000-cccc-1111-dddd2222eeee` |
+| `Enter_the_Application_Id_Here` | 登録したアプリケーションのクライアント ID | `00001111-aaaa-2222-bbbb-3333cccc4444` |
+| `Enter_the_Client_Secret_Here` | 登録したアプリケーションのクライアント シークレット | `A1b-C2d_E3f.H4i,J5k?L6m!N7o-P8q_R9s.T0u` |
+| `Enter_the_Graph_Endpoint_Here` | アプリが呼び出す Microsoft Graph API クラウド インスタンス | `https://graph.microsoft.com/` (末尾のスラッシュを含む) |
+| `Enter_the_Express_Session_Secret_Here` | Express セッション Cookie の署名に使用されるランダムな文字列 | `A1b-C2d_E3f.H4...` |
+
+変更を加えた後、ファイルは次のスニペットのようになります。
+
+```env
+CLOUD_INSTANCE=https://login.microsoftonline.com/
+TENANT_ID=aaaabbbb-0000-cccc-1111-dddd2222eeee
+CLIENT_ID=00001111-aaaa-2222-bbbb-3333cccc4444
+CLIENT_SECRET=A1b-C2d_E3f.H4...
+
+REDIRECT_URI=http://localhost:3000/auth/redirect
+POST_LOGOUT_REDIRECT_URI=http://localhost:3000
+
+GRAPH_API_ENDPOINT=https://graph.microsoft.com/
+
+EXPRESS_SESSION_SECRET=6DP6v09eLiW7f1E65B8k
+```
+
+## [ASP.NET Core](#tab/asp-dot-net-core-workforce)
+1. IDE で、サンプルを含むプロジェクト フォルダー *ms-identity-docs-code-dotnet\web-app-aspnet* を開きます。
+2. *appsettings.json* を開き、ファイルの内容を次のスニペットに置き換えます。
+
+    ```json
+    {
+    "AzureAd": {
+      "Instance": "https://login.microsoftonline.com/",
+      "TenantId": "Enter the tenant ID obtained from the Microsoft Entra admin center",
+      "ClientId": "Enter the client ID obtained from the Microsoft Entra admin center",
+      "ClientCredentials": [
+        {
+          "SourceType": "StoreWithThumbprint",
+          "CertificateStorePath": "CurrentUser/My",
+          "CertificateThumbprint": "Enter the certificate thumbprint obtained the Microsoft Entra admin center"
+        }   
+      ],
+      "CallbackPath": "/signin-oidc"
+    },
+      "DownstreamApis": {
+        "MicrosoftGraph" :{
+          "BaseUrl": "https://graph.microsoft.com/v1.0/",
+          "RelativePath": "me",
+          "Scopes": [ 
+            "user.read" 
+          ]
+       }
+      },
+      "Logging": {
+        "LogLevel": {
+          "Default": "Information",
+          "Microsoft.AspNetCore": "Warning"
+        }
+      },
+      "AllowedHosts": "*"
+    }
+    ```
+
+    - `TenantId` - アプリケーションが登録されているテナントの識別子。 引用符で囲まれたテキストを、登録済みアプリケーションの概要ページから前に記録した `Directory (tenant) ID` に置き換えます。
+    - `ClientId` - アプリケーションの識別子 。クライアントとも呼ばれます。 引用符で囲まれたテキストを、登録済みアプリケーションの概要ページから前に記録した `Application (client) ID` 値に置き換えます。
+    - `ClientCertificates` - 自己署名証明書は、アプリケーションでの認証に使用されます。 `CertificateThumbprint`のテキストを、以前に記録した証明書の拇印に置き換えます。
+
+## [Python Flask](#tab/python-flask-workforce)
+1. IDE でダウンロードしたアプリケーションを開き、サンプル アプリのルート フォルダーに移動します。
+
+    ```console
+    cd flask-web-app
+    ```
+2. .*env.sample.entra-id* をガイドとして使用して、プロジェクトのルート フォルダーに .*env* ファイルを作成します。
+
+    ```python
+    # The following variables are required for the app to run.
+    CLIENT_ID=<Enter_your_client_id>
+    CLIENT_SECRET=<Enter_your_client_secret>
+    AUTHORITY=<Enter_your_authority_url>
+    ```
+
+    - `CLIENT_ID`の値を、概要ページで使用可能な登録済みアプリケーションのアプリケーション **(クライアント) ID** に設定します。
+    - `CLIENT_SECRET`の値を、登録済みアプリケーションの**証明書とシークレット**で作成したクライアント シークレットに設定します。
+    - `AUTHORITY`の値を`https://login.microsoftonline.com/<TENANT_GUID>`に設定します。 **ディレクトリ (テナント) ID** は、アプリ登録の概要ページで使用できます。
+
+    環境変数は *app\_config.py*で参照され、ソース管理から除外するために別の *.env* ファイルに保持されます。 指定された *.gitignore* ファイルを使用すると、 *.env* ファイルがチェックインされなくなります。
+
+---
+
+### サンプル Web アプリの実行とテスト
+
+サンプル アプリを構成しました。 実行とテストに進むことができます。
+
+## [ノード](#tab/node-workforce)
+1. サーバーを起動するには、プロジェクト ディレクトリ内から次のコマンドを実行します。
+
+    ```console
+    cd App
+    npm install
+    npm start
+    ```
+2. `http://localhost:3000/` にアクセスします。
+3. [ **サインイン** ] を選択してサインイン プロセスを開始します。
+
+初めてサインインすると、アプリケーションによるサインインとプロファイルへのアクセスを許可する同意を求められます。 正常にサインインすると、アプリケーションのホーム ページにリダイレクトされます。
+
+#### アプリのしくみ
+
+このサンプルでは、localhost のポート 3000 で Web サーバーをホストします。 Web ブラウザーがこのアドレスにアクセスすると、アプリによってホーム ページがレンダリングされます。 ユーザーが **[サインイン**] を選択すると、アプリは MSAL Node ライブラリによって生成された URL を使用して、ブラウザーを Microsoft Entra サインイン画面にリダイレクトします。 ユーザーの同意後、ブラウザーは ID とアクセス トークンと共にユーザーをアプリケーションのホーム ページにリダイレクトします。
+
+## [ASP.NET Core](#tab/asp-dot-net-core-workforce)
+1. プロジェクト ディレクトリで、ターミナルを使用して次のコマンドを入力します。
+
+    ```console
+    cd ms-identity-docs-code-dotnet/web-app-aspnet
+    dotnet run
+    ```
+2. ターミナルに表示される `https` URL ( `https://localhost:5001`など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+3. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 ワンタイム パスコードを送信できるように、電子メール アドレスを指定するように求められます。 メッセージが表示されたら、コードを入力します。
+4. アプリケーションは、アクセス権を付与したデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します。 [ **承諾]** を選択します。 次のスクリーンショットが表示されます。 これは、アプリケーションにサインインしていて、Microsoft Graph API からプロファイルの詳細を表示していることを示します。
+
+    [Image: API 呼び出しの結果を示すスクリーンショット。]
+
+#### アプリケーションからサインアウトする
+
+1. ページの右上隅にある **[サインアウト** ] リンクを見つけて選択します。
+2. サインアウトするアカウントを選択するように求められます。 サインインに使用したアカウントを選択します。
+3. サインアウトしたことを示すメッセージが表示されます。ブラウザー ウィンドウを閉じることができるようになりました。
+
+## [Python Flask](#tab/python-flask-workforce)
+1. アプリの仮想環境を作成します。
+
+    - **Windows** の場合は、次のコマンドを実行します。
+
+    ```console
+    py -m venv .venv
+    .venv\scripts\activate
+    ```
+
+    - **macOS/Linux** の場合は、次のコマンドを実行します。
+
+    ```console
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+2. `pip`を使用して要件をインストールします。
+
+    ```Console
+    pip install -r requirements.txt
+    ```
+3. コマンド ラインからアプリを実行します。 前に構成したリダイレクト URI と同じポートでアプリが実行されていることを確認します。
+
+    ```Console
+    flask run --debug --host=localhost --port=5000
+    ```
+4. ターミナルに表示される https URL ( https://localhost:5000など) をコピーし、ブラウザーに貼り付けます。 プライベートまたはシークレット のブラウザー セッションを使用することをお勧めします。
+5. 手順に従い、Microsoft アカウントでサインインするために必要な詳細を入力します。 サインインするための電子メール アドレスとパスワードを指定するように求められます。
+6. アプリケーションは、アクセスを許可するデータへのアクセスを維持し、サインインしてプロファイルを読み取るアクセス許可を要求します (スクリーンショットを参照)。 [ **承諾]** を選択します。
+
+    [Image: 必要なアクセス許可にアクセスするための同意を要求するサンプル アプリを示す図。]
+7. 次のスクリーンショットが表示されます。これは、アプリケーションに正常にサインインしたことを示しています。
+
+[Image: サンプル アプリがユーザーに正常にサインインした方法を示す図。]
+
+#### アプリのしくみ
+
+次の図は、サンプル アプリのしくみを示しています。
+
+[Image: このクイック スタートで生成されたサンプル アプリのしくみを示す図。]
+
+1. アプリケーションは[、`identity` パッケージ](https://github.com/azure-samples/ms-identity-python)を使用して、Microsoft ID プラットフォームからアクセス トークンを取得します。 このパッケージは、Web アプリでの認証と承認を簡素化するために、Python 用 Microsoft Authentication Library (MSAL) の上に構築されています。
+2. 前の手順で取得したアクセス トークンは、Microsoft Graph API を呼び出すときにユーザーを認証するためのベアラー トークンとして使用されます。
+
+---
+
+::: zone-end
+
+::: zone pivot="external"
+
+このクイック スタートでは、サンプル Web アプリを使用して、外部テナントのユーザーをサインインさせる方法を示します。 サンプル アプリでは、 [Microsoft 認証ライブラリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/msal-overview) を使用して認証を処理します。
+
+開始する前に、このページの上部にある **[テナントの種類** の選択] セレクターを使用して、テナントの種類を選択します。 Microsoft Entra ID には、 [従業員](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#workforce-tenants) と [外部](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations#external-tenants)の 2 つのテナント構成が用意されています。 従業員テナントの構成は、従業員、内部アプリ、およびその他の組織リソースを対象としています。 外部テナントは、顧客向けのアプリ用です。
+
+### [前提条件]
+
+- アクティブなサブスクリプションを持つ Azure アカウント。 アカウントをまだお持ちでない場合は、 [無料でアカウントを作成してください](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)。
+- この Azure アカウントには、アプリケーションを管理するためのアクセス許可が必要です。 次の Microsoft Entra ロールには、必要なアクセス許可が含まれます。
+    - アプリケーション管理者
+    - アプリケーション開発者
+- 外部テナント。 作成するには、次の方法から選択します。
+    - [Microsoft Entra 外部 ID 拡張機能](https://aka.ms/ciamvscode/samples/marketplace)を使用して、Visual Studio Code で外部テナントを直接設定します。 *(おすすめ)*
+    - Microsoft Entra 管理センターで[新しい外部テナントを作成](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal)します。
+- ユーザー フロー。 詳細については、 [外部テナント内のアプリのセルフサービス サインアップ ユーザー フローを作成する方法](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-sign-up-sign-in-customers)に関するページを参照してください。 このユーザー フローは、複数のアプリケーションに使用できます。
+- [Visual Studio Code](https://code.visualstudio.com/download) または別のコード エディター。
+
+## [ノード](#tab/node-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:3000/auth/redirect`
+    - **フロント チャネル ログアウト URL**: `https://localhost:5001/signout-callback-oidc`
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Node.js](https://nodejs.org/en/download/package-manager)
+
+## [ASP.NET Core](#tab/asp-dot-net-core-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `https://localhost:5001/signin-oidc`
+    - **フロント チャネル ログアウト URL**: `https://localhost:5001/signout-callback-oidc`
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [.NET 8.0 SDK の](https://dotnet.microsoft.com/download/dotnet)最小バージョン。
+
+## [Python - Django](#tab/python-django-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:5000/getAToken`
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Python 3 +](https://www.python.org/downloads/)
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+
+## [Python Flask](#tab/python-flask-external)
+- [この組織のディレクトリ内のアカウント専用](https://entra.microsoft.com)に構成された *Microsoft Entra 管理センター*に新しいアプリを登録します。 詳細については、「 [アプリケーションの登録](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-register-app) 」を参照してください。 後で使用するために、アプリケーション **の [概要**] ページから次の値を記録します。
+    - アプリケーション (クライアント) ID
+    - ディレクトリ (テナント) ID
+- **Web** プラットフォーム構成を使用して、次のリダイレクト URI を追加します。 詳細については、「 [アプリケーションにリダイレクト URI を追加する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-redirect-uri)」を参照してください。
+    - **リダイレクト URI**: `http://localhost:5000/getAToken`
+- [アプリケーションをユーザー フローに追加する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-user-flow-add-application)
+- [Python 3 +](https://www.python.org/downloads/)
+- アプリの登録にクライアント シークレットを追加します。 運用アプリではクライアント シークレットを使用**しないでください**。 代わりに、証明書またはフェデレーション資格情報を使用してください。 詳細については、「 [アプリケーションに資格情報を追加する」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/how-to-add-credentials?tabs=client-secret)。
+
+---
+
+### サンプル Web アプリケーションを複製またはダウンロードする
+
+## [ノード](#tab/node-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial.git
+    ```
+- または、 [サンプル .zip ファイルをダウンロード](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/archive/refs/heads/main.zip)し、名前の長さが 260 文字未満のファイル パスに抽出します。
+
+#### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Node.js サンプル アプリを含むディレクトリに移動します。
+
+    ```console
+    cd 1-Authentication\5-sign-in-express\App
+    ```
+2. 次のコマンドを実行して、アプリの依存関係をインストールします。
+
+    ```console
+    npm install
+    ```
+
+## [ASP.NET Core](#tab/asp-dot-net-core-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+## [Python - Django](#tab/python-django-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-python.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-python/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+#### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Flask サンプル Web アプリを含むディレクトリに移動します。
+
+    ```console
+    cd django-web-app
+    ```
+2. 仮想環境を設定します。
+
+    - **Windows** の場合は、次のコマンドを実行します。
+
+    ```console
+    py -m venv .venv
+    .venv\scripts\activate
+    ```
+
+    - **macOS/Linux** の場合は、次のコマンドを実行します。
+
+    ```console
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+3. アプリの依存関係をインストールするには、次のコマンドを実行します。
+
+    ```console
+    python3 -m pip install -r requirements.txt
+    ```
+
+## [Python Flask](#tab/python-flask-external)
+サンプル アプリケーションを取得するには、GitHub から複製するか、.zip ファイルとしてダウンロードします。
+
+- サンプルを複製するには、コマンド プロンプトを開き、プロジェクトを作成する場所に移動し、次のコマンドを入力します。
+
+    ```console
+    git clone https://github.com/Azure-Samples/ms-identity-docs-code-python.git
+    ```
+- [.zip ファイルをダウンロードします](https://github.com/Azure-Samples/ms-identity-docs-code-python/archive/refs/heads/main.zip)。 名前の長さが 260 文字未満のファイル パスに抽出します。
+
+#### プロジェクトの依存関係をインストールする
+
+1. コンソール ウィンドウを開き、Flask サンプル Web アプリを含むディレクトリに移動します。
+
+    ```console
+    cd flask-web-app
+    ```
+2. 仮想環境を設定します。
+
+    - **Windows** の場合は、次のコマンドを実行します。
+
+    ```console
+    py -m venv .venv
+    .venv\scripts\activate
+    ```
+
+    - **macOS/Linux** の場合は、次のコマンドを実行します。
+
+    ```console
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+3. アプリの依存関係をインストールするには、次のコマンドを実行します。
+
+    ```console
+    python3 -m pip install -r requirements.txt
+    ```
+
+---
+
+### サンプル Web アプリを構成する
+
+サンプル アプリを使用してユーザーをサインインさせるには、アプリとテナントの詳細でユーザーを更新する必要があります。
+
+## [ノード](#tab/node-external)
+1. コード エディターで、 *App\authConfig.jsファイルを*  開きます。
+2. プレースホルダーを見つけます。
+
+    - `Enter_the_Application_Id_Here` をクリックし、先ほど登録したアプリのアプリケーション (クライアント) ID に置き換えます。
+    - `Enter_the_Tenant_Subdomain_Here` ディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント名がない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)る方法について説明します。
+    - `Enter_the_Client_Secret_Here` を選択し、先ほどコピーしたアプリ シークレットの値に置き換えます。
+
+## [ASP.NET Core](#tab/asp-dot-net-core-external)
+1. ASP.NET Core サンプル アプリを含むルート ディレクトリに移動します。
+
+    ```console
+    cd 1-Authentication\1-sign-in-aspnet-core-mvc
+    ```
+2. *appsettings.json* ファイルを開きます。
+3. **[機関]** で、`Enter_the_Tenant_Subdomain_Here`を見つけて、テナントのサブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが *caseyjensen@onmicrosoft.com*されている場合、入力する必要がある値は *casyjensen です*。
+4. `Enter_the_Application_Id_Here`値を見つけ、Microsoft Entra 管理センターに登録したアプリのアプリケーション ID (clientId) に置き換えます。
+5. `Enter_the_Client_Secret_Here`を設定したクライアント シークレットの値に置き換えます。
+
+## [Python - Django](#tab/python-django-external)
+1. Visual Studio Code または使用しているエディターでプロジェクト ファイルを開きます。
+2. .*env.sample.external-id* ファイルをガイドとして使用して、プロジェクトのルート フォルダーに .*env* ファイルを作成します。
+3. *.env* ファイルで、次の環境変数を指定します。
+
+    1. `CLIENT_ID` これは、先ほど登録したアプリのアプリケーション (クライアント) ID です。
+    2. `CLIENT_SECRET` これは、前にコピーしたアプリ シークレットの値です。
+    3. `AUTHORITY` トークン機関を識別する URL です。 これは *、{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com https://* 形式である必要があります。 *サブドメイン*をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)る方法について説明します。
+    4. `REDIRECT_URI` これは、前に登録したリダイレクト URI と同じにする必要があります。これは、構成と一致する必要があります。
+
+## [Python Flask](#tab/python-flask-external)
+1. Visual Studio Code または使用しているエディターでプロジェクト ファイルを開きます。
+2. .*env.sample.external-id* ファイルをガイドとして使用して、プロジェクトのルート フォルダーに .*env* ファイルを作成します。
+3. *.env* ファイルで、次の環境変数を指定します。
+
+    - `CLIENT_ID` これは、先ほど登録したアプリのアプリケーション (クライアント) ID です。
+    - `CLIENT_SECRET` これは、前にコピーしたアプリ シークレットの値です。
+    - `AUTHORITY` トークン機関を識別する URL です。 これは *、{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com https://* 形式である必要があります。 *サブドメイン*をディレクトリ (テナント) サブドメインに置き換えます。 たとえば、テナントのプライマリ ドメインが `contoso.onmicrosoft.com`されている場合は、 `contoso`を使用します。 テナント サブドメインがない場合は、 [テナントの詳細を読み取](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details)る方法について説明します。
+4. リダイレクト URI が適切に構成されていることを確認します。 前に登録したリダイレクト URI は、構成と一致している必要があります。 このサンプルでは、既定でリダイレクト URI パスが `/getAToken`に設定されます。 この構成は、 *REDIRECT\_PATHとしてapp\_config.py* ファイル内 *にあります*。
+
+---
+
+### サンプル Web アプリの実行とテスト
+
+## [ノード](#tab/node-external)
+Web アプリ Node.js サンプルをテストできるようになりました。 Node.js サーバーを起動し、 `http://localhost:3000`のブラウザーからアクセスする必要があります。
+
+1. ターミナルで、次のコマンドを実行します。
+
+    ```console
+    npm start 
+    ```
+2. ブラウザーを開き、 `http://localhost:3000`に移動します。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: ノード Web アプリへのサインインのスクリーンショット。]
+3. ページの読み込みが完了したら、メッセージが表示されたら **[サインイン** ] を選択します。
+4. サインイン ページで、 **メール アドレス**を入力し、[ **次へ**] を選択し、 **パスワード**を入力して、[ **サインイン**] を選択します。 アカウントをお持ちでない場合は、[アカウントなし] を選択してください **。1 つの** リンクを作成して、サインアップ フローを開始します。
+5. サインアップ オプションを選択した場合は、メール、ワンタイム パスコード、新しいパスワード、その他のアカウントの詳細を入力した後、サインアップ フロー全体を完了します。 次のスクリーンショットのようなページが表示されます。 サインイン オプションを選択すると、同様のページが表示されます。
+
+    [Image: ビュー ID トークン要求のスクリーンショット。]
+6. [ **サインアウト** ] を選択してユーザーを Web アプリからサインアウトするか、[ **ID トークン要求の表示** ] を選択して Microsoft Entra から返された ID トークン要求を表示します。
+
+#### 動作方法
+
+ユーザーが **[サインイン** ] リンクを選択すると、アプリは認証要求を開始し、ユーザーを Microsoft Entra 外部 ID にリダイレクトします。 表示されるサインインまたはサインアップ ページで、ユーザーが正常にサインインするか、アカウントを作成すると、Microsoft Entra External ID は ID トークンをアプリに返します。 アプリは ID トークンを検証し、要求を読み取り、セキュリティで保護されたページをユーザーに返します。
+
+ユーザーが **[サインアウト** ] リンクを選択すると、アプリはセッションをクリアし、ユーザーを Microsoft Entra External ID サインアウト エンドポイントにリダイレクトして、ユーザーがサインアウトしたことを通知します。
+
+実行したサンプルと同様のアプリを構築する場合は、「 [独自の Node.js Web アプリケーションの記事でユーザーをサインイン](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant) させる」の手順を実行します。
+
+## [ASP.NET Core](#tab/asp-dot-net-core-external)
+1. シェルまたはコマンド ラインから、次のコマンドを実行します。
+
+    ```console
+    dotnet run
+    ```
+2. Web ブラウザーを開き、 `https://localhost:7274`に移動します。
+3. 外部テナントに登録されているアカウントでサインインします。
+4. サインインすると、次のスクリーンショットに示すように、[ **サインアウト** ] ボタンの横に表示名が表示されます。
+
+    [Image: ASP.NET Core Web アプリへのサインインのスクリーンショット。]
+5. アプリケーションからサインアウトするには、[ **サインアウト** ] ボタンを選択します。
+
+## [Python - Django](#tab/python-django-external)
+アプリを実行して、サインイン エクスペリエンスを確認します。
+
+1. ターミナルで、次のコマンドを実行します。
+
+    ```console
+    python manage.py runserver localhost:5000                                             
+    ```
+
+    選択したポート番号を使用できます。
+2. ブラウザーを開き、 `http://localhost:5000`に移動します。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: Django Web アプリのサンプル サインイン ページのスクリーンショット。]
+3. ページの読み込みが完了したら、[ **サインイン** ] リンクを選択します。 サインインするように求められます。
+4. サインイン ページで、 **メール アドレス**を入力し、[ **次へ**] を選択し、 **パスワード**を入力して、[ **サインイン**] を選択します。 アカウントをお持ちでない場合は、[アカウントなし] を選択してください **。1 つの** リンクを作成して、サインアップ フローを開始します。
+5. サインアップ オプションを選択した場合は、サインアップ フローを実行します。 メール、ワンタイム パスコード、新しいパスワード、その他のアカウントの詳細を入力して、サインアップ フロー全体を完了します。
+6. サインインまたはサインアップすると、Web アプリにリダイレクトされます。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: 認証が成功した後の Flask Web アプリサンプルのスクリーンショット。]
+7. **[ログアウト**] を選択してユーザーを Web アプリからサインアウトするか、[**ダウンストリーム API を呼び出**して Microsoft Graph エンドポイントを呼び出す] を選択します。
+
+#### 動作方法
+
+ユーザーが **[サインイン** ] リンクを選択すると、アプリは認証要求を開始し、ユーザーを Microsoft Entra 外部 ID にリダイレクトします。 ユーザーは、表示されるページにサインインするか、ページにサインアップします。 必要な資格情報を入力し、必要なスコープに同意すると、Microsoft Entra External ID によって、承認コードを使用してユーザーが Web アプリにリダイレクトされます。 その後、Web アプリはこの承認コードを使用して、Microsoft Entra 外部 ID からトークンを取得します。
+
+ユーザーが **[ログアウト** ] リンクを選択すると、アプリはセッションをクリアし、ユーザーを Microsoft Entra External ID サインアウト エンドポイントにリダイレクトして、ユーザーがサインアウトしたことを通知します。その後、ユーザーは Web アプリにリダイレクトされます。
+
+## [Python Flask](#tab/python-flask-external)
+アプリを実行して、サインイン エクスペリエンスを確認します。
+
+1. ターミナルで、次のコマンドを実行します。
+
+    ```console
+    python3 -m flask run --debug --host=localhost --port=3000
+    ```
+
+    選択したポートを使用できます。 これは、先ほど登録したリダイレクト URI のポートに似ています。
+2. ブラウザーを開き、 `http://localhost:3000`に移動します。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: Flask Web アプリのサンプル サインイン ページのスクリーンショット。]
+3. ページの読み込みが完了したら、[ **サインイン** ] リンクを選択します。 サインインするように求められます。
+4. サインイン ページで、 **メール アドレス**を入力し、[ **次へ**] を選択し、 **パスワード**を入力して、[ **サインイン**] を選択します。 アカウントをお持ちでない場合は、[アカウントなし] を選択してください **。1 つの** リンクを作成して、サインアップ フローを開始します。
+5. サインアップ オプションを選択した場合は、sign-uo フローを実行します。 サインアップ フロー全体を完了するには、メール、ワンタイム パスコード、新しいパスワード、その他のアカウントの詳細を入力します。
+6. サインインまたはサインアップすると、Web アプリにリダイレクトされます。 次のスクリーンショットのようなページが表示されます。
+
+    [Image: 認証が成功した後の Flask Web アプリサンプルのスクリーンショット。]
+7. **[ログアウト**] を選択してユーザーを Web アプリからサインアウトするか、[**ダウンストリーム API を呼び出**して Microsoft Graph エンドポイントを呼び出す] を選択します。
+
+#### 動作方法
+
+ユーザーが **[サインイン** ] リンクを選択すると、アプリは認証要求を開始し、ユーザーを Microsoft Entra 外部 ID にリダイレクトします。 ユーザーは、表示されるページにサインインするか、ページにサインアップします。 必要な資格情報を入力し、必要なスコープに同意すると、Microsoft Entra External ID によって、承認コードを使用してユーザーが Web アプリにリダイレクトされます。 その後、Web アプリはこの承認コードを使用して、Microsoft Entra 外部 ID からトークンを取得します。
+
+ユーザーが **[ログアウト** ] リンクを選択すると、アプリはセッションをクリアし、ユーザーを Microsoft Entra External ID サインアウト エンドポイントにリダイレクトして、ユーザーがサインアウトしたことを通知します。その後、ユーザーは Web アプリにリダイレクトされます。
+
+---
+
+### 関連コンテンツ
+
+## [ノード](#tab/node-external)
+- [Node.js Web アプリケーションでユーザーをサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant)
+- [クイック スタート - サンプル Node.js Web アプリでユーザーをサインインさせ、Web API を呼び出す](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-node-sign-in-call-api)
+- [クイック スタート - サンプル Node.js Web アプリでプロファイルを編集する](https://learn.microsoft.com/ja-jp/entra/identity-platform/quickstart-web-app-node-sign-in-edit-profile)
+
+## [ASP.NET Core](#tab/asp-dot-net-core-external)
+- [マルチパートチュートリアルシリーズを使用して、この ASP.NET Web アプリケーションをゼロから構築する](https://learn.microsoft.com/ja-jp/entra/external-id/customers/tutorial-web-app-dotnet-sign-in-prepare-app)
+- [パスワード リセットを有効にする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-enable-password-reset-customers)
+- [既定のブランドをカスタマイズする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers)
+
+## [Python - Django](#tab/python-django-external)
+- [サンプルの Flask Web アプリケーションを使用してユーザーをサインインする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/sample-web-app-python-flask-sign-in)
+- [パスワード リセットを有効にする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-enable-password-reset-customers)
+- [既定のブランドをカスタマイズする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers)
+
+## [Python Flask](#tab/python-flask-external)
+- [パスワード リセットを有効にする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-enable-password-reset-customers)
+- [既定のブランドをカスタマイズする](https://learn.microsoft.com/ja-jp/entra/external-id/customers/how-to-customize-branding-customers)
+
+---
+
+::: zone-end
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/reference-app-manifest"} -->
+## アプリ マニフェストについて (Azure AD Graph 形式) - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-app-manifest
+- Summary: Microsoft Entra テナントでのアプリケーションの ID 構成を表す Microsoft Entra アプリ マニフェストについて説明します。
+
+アプリケーション マニフェストには、Microsoft ID プラットフォーム内のアプリケーション オブジェクトのすべての属性の定義が含まれます。 それは、アプリケーション オブジェクトを更新するメカニズムとしても機能します。 Application エンティティとそのスキーマの詳細については、 [Graph API アプリケーション エンティティのドキュメントを参照してください](https://learn.microsoft.com/ja-jp/graph/api/resources/application)。
+
+アプリの属性は、Microsoft Entra 管理センターから構成することも、 [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/resources/application) または [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.applications/?view=graph-powershell-1.0&preserve-view=true) を使用してプログラムで構成することもできます。 ただし、一部のシナリオでは、アプリ マニフェストを編集してアプリの属性を構成する必要があります。 これらのシナリオには、以下が含まれます。
+
+- Microsoft Entra マルチテナントと個人用 Microsoft アカウントの設定でアプリを登録した場合、サポートされる Microsoft アカウントを UI で変更することはできません。 代わりに、アプリケーション マニフェスト エディターを使用して、サポートされるアカウントの種類を変更する必要があります。
+- アプリでサポートされるアクセス許可とロールを定義するには、アプリケーション マニフェストを変更する必要があります。
+
+### アプリ マニフェストを構成する
+
+アプリケーション マニフェストを構成するには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[アプリケーション開発者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)としてサインインします。
+2. **Entra ID**&gt;**App 登録に移動します**。
+3. 構成するアプリを選択します。
+4. アプリの **[管理** ] セクションで、[マニフェスト] を選択 **します**。 Web ベースのマニフェスト エディターが開き、マニフェストを編集できます。 必要に応じて、[ **ダウンロード** ] を選択してマニフェストをローカルで編集し、[ **アップロード]** を使用してアプリケーションに再適用できます。
+
+### マニフェスト リファレンス
+
+ここでは、アプリケーション マニフェストで見られる属性について説明します。
+
+#### id 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| 身分証明書 | 糸 |
+
+ディレクトリ内のアプリの一意識別子。 この ID は、いずれかのプロトコル トランザクション内のアプリを識別するために使用される識別子ではありません。 これは、ディレクトリ クエリ内のオブジェクトを参照するために使用されます。
+
+例:
+
+```json
+"id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee"
+```
+
+#### acceptMappedClaims 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| acceptMappedClaims | Null 許容ブール値 |
+
+[`apiApplication` リソースの種類](https://learn.microsoft.com/ja-jp/graph/api/resources/apiapplication#properties)に関するドキュメントに記載されているように、これにより、アプリケーションはカスタム署名キーを指定せずに[要求マッピング](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization)を使用できます。 トークンを受信するアプリケーションは、クレーム値が Microsoft Entra ID によって正式に発行され、改ざんできないという事実に依存しています。 ただし、クレームマッピング ポリシーによってトークンの内容を変更すると、この前提は通用しなくなります。 悪意のある目的で作成されたクレームマッピング ポリシーからアプリケーションを保護するため、アプリケーションでは、クレームマッピング ポリシーの作成者がトークンを変更したことを、明示的に確認する必要があります。
+
+警告
+
+マルチテナント アプリでは `acceptMappedClaims` プロパティを `true` に設定しないでください。悪意のある者がアプリのクレームマッピング ポリシーを作成することを許可してしまう場合があります。
+
+例:
+
+```json
+"acceptMappedClaims": true
+```
+
+#### requestedAccessTokenVersion 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| requestedAccessTokenVersion | Null 許容の Int32 |
+
+リソースで想定されているアクセス トークンのバージョンを指定します。 このパラメーターを使うと、アクセス トークンを要求するために使用されたエンドポイントまたはクライアントとは関係なく、生成される JWT のバージョンと形式を変更できます。
+
+使用されるエンドポイント (v1.0 または v2.0) はクライアントによって選択され、id\_token のバージョンにのみ影響します。 リソースでは、サポートされるアクセス トークンの形式を明示的に示すように、`requestedAccessTokenVersion` を構成する必要があります。
+
+`requestedAccessTokenVersion` に指定できる値は、1、2、または null です。 値が null の場合、このパラメーターの既定値は 1 であり、v1.0 のエンドポイントに対応します。
+
+`signInAudience` が `AzureADandPersonalMicrosoftAccount` の場合は、値は `2` である必要があります。
+
+例:
+
+```json
+
+"requestedAccessTokenVersion": 2
+
+```
+
+#### addIns 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| addIns | コレクション |
+
+使用するサービスが特定のコンテキストでアプリの呼び出しに使用できるカスタム動作を定義します。 たとえば、ファイル ストリームをレンダリングできるアプリケーションでは、その "FileHandler" 機能の `addIns` プロパティを設定できます。 このパラメーターを使うと、Microsoft 365 などのサービスで、ユーザーが作業中のドキュメントのコンテキストでアプリケーションを呼び出すことができます。
+
+例:
+
+```json
+"addIns": [
+    {
+        "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+        "type": " FileHandler",
+        "properties": [
+            {
+                "key": "version",
+                "value": "2"
+            }
+        ]
+    }
+]
+```
+
+#### allowPublicClient 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| allowPublicClient | ブール値 |
+
+フォールバック アプリケーションの種類を指定します。 Microsoft Entra ID は、既定では replyUrlsWithType からアプリケーションの種類を推測します。 Microsoft Entra ID がクライアント アプリの種類を判断できない特定のシナリオがあります。 たとえば、このようなシナリオの 1 つは、HTTP 要求が URL リダイレクトなしで行われる [ROPC](https://tools.ietf.org/html/rfc6749#section-4.3) フローです)。 そのような場合、Microsoft Entra ID では、このプロパティの値に基づいて、アプリケーションの種類を解釈します。 この値が true に設定されている場合、フォールバック アプリケーションの種類は、モバイル デバイス上で実行されているインストール済みのアプリなど、パブリック クライアントとして設定されます。 既定値は false です。これは、フォールバック アプリケーションの種類が、Web アプリなどの機密クライアントであることを意味します。
+
+例:
+
+```json
+"allowPublicClient": false
+```
+
+#### appId 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| アプリID | 糸 |
+
+Microsoft Entra ID によってアプリに割り当てられた一意識別子を指定します。
+
+例:
+
+```json
+"appId": "00001111-aaaa-2222-bbbb-3333cccc4444"
+```
+
+#### appRoles 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| appRoles | コレクション |
+
+アプリが宣言する可能性のあるロールのコレクションを指定します。 これらのロールは、ユーザー、グループ、またはサービス プリンシパルに割り当てることができます。 詳細な例と情報については、「 [アプリケーションにアプリ ロールを追加し、トークンで受け取る」を参照してください](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)。
+
+アプリ ロールと公開された委任されたアクセス許可スコープは、アプリケーションまたはサービス プリンシパルごとに既定の制限である 700 個のアクセス許可定義を共有します。 無効な定義もカウントされます。 制限を超える既存のオブジェクトのルールと動作のカウントについては、「 [アプリ ロール](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#app-role-limits) の制限」を参照してください。
+
+例:
+
+```json
+"appRoles": [
+    {
+        "allowedMemberTypes": [
+            "User"
+        ],
+        "description": "Read-only access to device information",
+        "displayName": "Read Only",
+        "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
+        "isEnabled": true,
+        "value": "ReadOnly"
+    }
+]
+```
+
+#### errorUrl 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| エラーURL | 糸 |
+
+サポートされていません。
+
+#### groupMembershipClaims 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| groupMembershipClaims | 糸 |
+
+アプリが期待する、ユーザーまたは OAuth 2.0 アクセス トークンで発行される `groups` 要求を構成します。 この属性を設定するには、次のいずれかの有効な文字列値を使用します。
+
+- `"None"`
+- `"SecurityGroup"`(セキュリティ グループと Microsoft Entra ロールの場合)
+- `"ApplicationGroup"` (このオプションには、アプリケーションに割り当てられているグループのみが含まれます)
+- `"DirectoryRole"` (ユーザーがメンバーになっている Microsoft Entra ディレクトリ ロールを取得します)
+- `"All"` (これは、サインイン ユーザーがメンバーになっているすべてのセキュリティ グループ、配布グループ、Microsoft Entra ディレクトリ ロールを取得します)。
+
+例:
+
+```json
+"groupMembershipClaims": "SecurityGroup"
+```
+
+#### optionalClaims 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| optionalClaims | 糸 |
+
+この特定のアプリのセキュリティ トークン サービスによってトークンで返される省略可能な要求。
+
+個人アカウントと Microsoft Entra ID の両方をサポートするアプリでは、省略可能な要求を使用できません。 ただし、v2.0 エンドポイントを使用して Microsoft Entra ID のみに登録されたアプリは、マニフェストで要求した省略可能な要求を取得することができます。 詳細については、「 [省略可能な要求](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims)」を参照してください。
+
+例:
+
+```json
+"optionalClaims": null
+```
+
+#### identifierUris 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| identifierUris | 文字列配列 |
+
+Microsoft Entra テナントまたは検証済みの顧客所有ドメイン内で Web アプリを一意に識別するユーザー定義 URI。 アプリケーションをリソース アプリとして使用する場合、リソースを一意に識別してアクセスするために、identifierUri 値が使用されます。 パブリック クライアント アプリケーションは、identifierUris の値を持つことはできません。
+
+次の API および HTTP スキームベースのアプリケーション ID URI 形式がサポートされます。 表の後の一覧の説明に従って、プレースホルダーの値を置き換えてください。
+
+| サポートされるアプリケーション IDURI 形式 | アプリ ID URI の例 |
+| --- | --- |
+| *api://&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee* |
+| *api://&lt;tenantId&gt;/&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/00001111-aaaa-2222-bbbb-3333cccc4444* |
+| *api://&lt;tenantId&gt;/&lt;string&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/api* |
+| *api://&lt;string&gt;/&lt;appId&gt;* | *api://productapi/00001111-aaaa-2222-bbbb-3333cccc4444* |
+| *https://&lt;tenantInitialDomain&gt;.onmicrosoft.com/&lt;string&gt;* | *`https://contoso.onmicrosoft.com/productsapi`* |
+| *https://&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://contoso.com/productsapi`* |
+| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;* | *`https://product.contoso.com`* |
+| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://product.contoso.com/productsapi`* |
+| *api://&lt;string&gt;.&lt;verifiedCustomDomainOrInitialDomain&gt;/&lt;string&gt;* | *`api://contoso.com/productsapi`* |
+
+- *&lt;appId&gt;* - アプリケーション オブジェクトのアプリケーション識別子 (appId) プロパティ。
+- *&lt;string&gt;* - ホストまたは API パス セグメントの文字列値。
+- *&lt;tenantId&gt;* - Azure 内のテナントを表すために Azure によって生成された GUID。
+- *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*。*ここで、&lt;tenantInitialDomain&gt; はテナント*の作成時にテナント作成者が指定した初期ドメイン名です。
+- *&lt;verifiedCustomDomain&gt;* - Microsoft Entra テナント用に構成 [された検証済みのカスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain) 。
+
+注
+
+*api://* スキームを使用する場合は、"api://" の直後に文字列値を追加します。 たとえば、 *api://&lt;string&gt;*。 その文字列値には、GUID または任意の文字列を指定できます。 GUID 値を追加する場合は、アプリ ID またはテナント ID と一致する必要があります。 文字列値を使用する場合は、テナントの検証済みのカスタム ドメインまたは初期ドメインを使用する必要があります。 *api://&lt;appId&gt;* を使用することをお勧めします。
+
+重要
+
+アプリケーション ID URI の値は、スラッシュ "/" 文字で終わる必要があります。
+
+重要
+
+アプリケーション ID URI の値は、テナント内で一意である必要があります。
+
+例:
+
+```json
+"identifierUris": "https://contoso.onmicrosoft.com/00001111-aaaa-2222-bbbb-3333cccc4444"
+```
+
+#### informationalUrls 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| informationalUrls | 糸 |
+
+アプリのサービス利用規約とプライバシーに関する声明へのリンクを指定します。 サービス利用規約とプライバシーに関する声明は、ユーザーの同意エクスペリエンスからユーザーに提示されます。 詳細については、「 [方法: 登録済みの Microsoft Entra アプリのサービス利用規約とプライバシーに関する声明を追加する」](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-terms-of-service-privacy-statement)を参照してください。
+
+例:
+
+```json
+"informationalUrls": {
+    "termsOfService": "https://MyRegisteredApp/termsofservice",
+    "support": "https://MyRegisteredApp/support",
+    "privacy": "https://MyRegisteredApp/privacystatement",
+    "marketing": "https://MyRegisteredApp/marketing"
+}
+```
+
+#### keyCredentials 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| keyCredentials | コレクション |
+
+アプリで割り当てられた資格情報、文字列ベースの共有シークレット、および X.509 証明書への参照を保持します。 これらの資格情報は、アクセス トークンを要求するときに使用されます (そのアプリがリソースとしてではなく、クライアントとして機能している場合)。
+
+例:
+
+```json
+"keyCredentials": [
+    {
+        "customKeyIdentifier": null,
+        "endDateTime": "2018-09-13T00:00:00Z",
+        "keyId": "<guid>",
+        "startDateTime": "2017-09-12T00:00:00Z",
+        "type": "AsymmetricX509Cert",
+        "usage": "Verify",
+        "value": null
+    }
+]
+```
+
+#### knownClientApplications 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| knownClientApplications | 文字列配列 |
+
+クライアント アプリとカスタム Web API アプリの 2 つの部分を含むソリューションがある場合に、同意をバンドルするために使用されます。 この値にクライアント アプリの appID を入力すると、ユーザーは、クライアント アプリに 1 回同意するだけで済みます。 クライアントへの同意が Web API への暗黙的な同意を意味することが Microsoft Entra ID によって認識されます。 クライアントと Web API の両方のサービス プリンシパルが同時に自動でプロビジョニングされます。 クライアントと Web API アプリの両方が同じテナントに登録されている必要があります。
+
+例:
+
+```json
+"knownClientApplications": ["00001111-aaaa-2222-bbbb-3333cccc4444"]
+```
+
+#### logoUrl 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| logoUrl | 糸 |
+
+アップロードされたロゴへの CDN URL を指す値のみを読み取ります。
+
+例:
+
+```json
+"logoUrl": "https://MyRegisteredAppLogo"
+```
+
+#### logoutUrl 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| logoutUrl | 糸 |
+
+アプリからサインアウトするための URL。
+
+例:
+
+```json
+"logoutUrl": "https://MyRegisteredAppLogout"
+```
+
+#### name 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| 名前 | 糸 |
+
+アプリの表示名。
+
+例:
+
+```json
+"name": "MyRegisteredApp"
+```
+
+#### oauth2AllowImplicitFlow 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| oauth2AllowImplicitFlow | ブール値 |
+
+この Web アプリで OAuth2.0 暗黙的フロー アクセス トークンを要求できるかどうかを指定します。 既定値は false です。 このフラグは、ブラウザーベースのアプリ (JavaScript シングルページ アプリなど) に使用されます。 詳細については、目次に「`OAuth 2.0 implicit grant flow`」と入力し、暗黙的フローに関するトピックを表示します。 ただし、SPA でも暗黙的な許可を使用することはお勧めしません。PKCE で [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) を使用することをお勧めします。
+
+例:
+
+```json
+"oauth2AllowImplicitFlow": false
+```
+
+#### oauth2AllowIdTokenImplicitFlow 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| oauth2AllowIdTokenImplicitFlow | ブール値 |
+
+この Web アプリで OAuth2.0 暗黙的フロー ID トークンを要求できるかどうかを指定します。 既定値は false です。 このフラグは、ブラウザーベースのアプリ (JavaScript シングルページ アプリなど) に使用されます。 ただし、SPA でも暗黙的な許可を使用することはお勧めしません。PKCE で [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) を使用することをお勧めします。
+
+Microsoft Graph アプリ マニフェストでは、この属性は、`enableIdTokenIssuance`属性の`implicitGrantSettings` プロパティの`web` プロパティに置き換えられます。
+
+例:
+
+```json
+"oauth2AllowIdTokenImplicitFlow": false
+```
+
+#### oauth2Permissions 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| oauth2Permissions | コレクション |
+
+Web API (リソース) アプリがクライアント アプリに公開する OAuth 2.0 アクセス許可スコープのコレクションを指定します。 これらのアクセス許可スコープは、同意中にクライアント アプリに付与できます。
+
+例:
+
+```json
+"oauth2Permissions": [
+    {
+        "adminConsentDescription": "Allow the app to access resources on behalf of the signed-in user.",
+        "adminConsentDisplayName": "Access resource1",
+        "id": "<guid>",
+        "isEnabled": true,
+        "type": "User",
+        "userConsentDescription": "Allow the app to access resource1 on your behalf.",
+        "userConsentDisplayName": "Access resources",
+        "value": "user_impersonation"
+    }
+]
+```
+
+#### oauth2RequiredPostResponse 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| oauth2RequiredPostResponse | ブール値 |
+
+OAuth 2.0 トークン要求の一部として、Microsoft Entra ID が GET 要求ではなく、POST 要求を許可するかどうかを指定します。 既定値は false です。これは、GET 要求のみが許可されることを指定します。
+
+例:
+
+```json
+"oauth2RequirePostResponse": false
+```
+
+#### parentalControlSettings 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| parentalControlSettings | 糸 |
+
+- `countriesBlockedForMinors` は、未成年者に関してアプリがブロックされる国/地域を指定します。
+- `legalAgeGroupRule` は、アプリのユーザーに適用される法的年齢グループ ルールを指定します。 `Allow`、`RequireConsentForPrivacyServices`、`RequireConsentForMinors`、`RequireConsentForKids`、`BlockMinors` のいずれかに設定できます。
+
+例:
+
+```json
+"parentalControlSettings": {
+    "countriesBlockedForMinors": [],
+    "legalAgeGroupRule": "Allow"
+}
+```
+
+#### passwordCredentials 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| passwordCredentials | コレクション |
+
+`keyCredentials` プロパティの説明を参照してください。
+
+例:
+
+```json
+"passwordCredentials": [
+    {
+        "customKeyIdentifier": null,
+        "displayName": "Generated by App Service",
+        "endDateTime": "2022-10-19T17:59:59.6521653Z",
+        "hint": "Nsn",
+        "keyId": "<guid>",
+        "secretText": null,
+        "startDateTime": "2022-10-19T17:59:59.6521653Z"
+    }
+]
+```
+
+#### preAuthorizedApplications 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| preAuthorizedApplications | コレクション |
+
+暗黙的に同意するアプリケーションと要求されたアクセス許可がリストされます。 管理者がアプリケーションに同意する必要があります。 preAuthorizedApplications では、ユーザーが要求されたアクセス許可に同意する必要はありません。 PreAuthorizedApplications でリストされるアクセス許可にはユーザーの同意は必要ありません。 しかし、preAuthorizedApplications にリストされていない追加の要求されたアクセス許可にはユーザーの同意が必要です。
+
+例:
+
+```json
+"preAuthorizedApplications": [
+    {
+        "appId": "00001111-aaaa-2222-bbbb-3333cccc4444",
+        "permissionIds": [
+            "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb"
+        ]
+    }
+]
+```
+
+#### publisherDomain 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| publisherDomain | 糸 |
+
+アプリケーションの確認された発行元のドメイン。 読み取り専用です。
+
+例:
+
+```json
+"publisherDomain": "{tenant}.onmicrosoft.com"
+```
+
+#### replyUrlsWithType 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| replyUrlsWithType | コレクション |
+
+この複数値プロパティには、トークンを返すときに Microsoft Entra ID が送信先として受け入れる登録済みの redirect\_uri 値の一覧が保持されます。 各 URI 値には、関連付けられているアプリの種類の値を含める必要があります。 サポートされる種類の値は次のとおりです。
+
+- `Web`
+- `InstalledClient`
+- `Spa`
+
+詳細については、 [replyUrl の制限事項と制限事項に関するページを](https://learn.microsoft.com/ja-jp/entra/identity-platform/reply-url)参照してください。
+
+例:
+
+```json
+"replyUrlsWithType": [
+    {
+        "url": "https://localhost:4400/services/office365/redirectTarget.html",
+        "type": "InstalledClient"
+    }
+]
+```
+
+#### requiredResourceAccess 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| requiredResourceAccess | コレクション |
+
+動的な同意では、静的な同意を使用しているユーザーに対する管理者の同意エクスペリエンスおよびユーザーの同意エクスペリエンスが `requiredResourceAccess` によって作動します。 ただし、このパラメーターを使用しても、一般的な場合のユーザーの同意エクスペリエンスは促進されません。
+
+- `resourceAppId` は、アプリがアクセスする必要があるリソースの一意識別子です。 この値は、ターゲット リソース アプリで宣言された appId に等しくなるようにしてください。
+- `resourceAccess` は、指定されたリソースに対してアプリが必要とする OAuth2.0 アクセス許可スコープとアプリ ロールを格納する配列です。 指定されたリソースの `id` と `type` の値が格納されます。
+
+例:
+
+```json
+"requiredResourceAccess": [
+    {
+        "resourceAppId": "00000002-0000-0000-c000-000000000000",
+        "resourceAccess": [
+            {
+                "id": "311a71cc-e848-46a1-bdf8-97ff7156d8e6",
+                "type": "Scope"
+            }
+        ]
+    }
+]
+```
+
+#### samlMetadataUrl 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| samlMetadataUrl | 糸 |
+
+アプリの SAML メタデータへの URL。
+
+例:
+
+```json
+"samlMetadataUrl": "https://MyRegisteredAppSAMLMetadata"
+```
+
+#### signInUrl 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| signInUrl | 糸 |
+
+アプリのホーム ページへの URL を指定します。
+
+例:
+
+```json
+"signInUrl": "https://MyRegisteredApp"
+```
+
+#### signInAudience 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| signInAudience | 糸 |
+
+現在のアプリケーションでサポートされる Microsoft アカウントを指定します。 サポートされる値は次のとおりです。
+
+- `AzureADMyOrg` - 自分の組織の Microsoft Entra テナント (たとえば、シングル テナント) に、Microsoft の職場アカウントまたは学校アカウントを持つユーザー
+- `AzureADMultipleOrgs` - 任意の組織の Microsoft Entra テナント (たとえば、マルチテナント) に、Microsoft の職場アカウントまたは学校アカウントを持つユーザー
+- `AzureADandPersonalMicrosoftAccount` - 個人用の Microsoft アカウント、または任意の組織の Microsoft Entra テナントに職場アカウントまたは学校アカウントを持つユーザー
+- `PersonalMicrosoftAccount` - Xbox や Skype などのサービスのサインインに使用する個人用アカウント。
+
+例:
+
+```json
+"signInAudience": "AzureADandPersonalMicrosoftAccount"
+```
+
+#### tags 属性
+
+| 鍵 | 値の型 |
+| --- | --- |
+| タグ | 文字列配列 |
+
+アプリケーションの分類と特定に使用できるカスタム文字列。
+
+個々のタグは、1 ~ 256 文字 (両端を含む) である必要があります。 空白や重複するタグは使用できません。 一般的なマニフェスト サイズの制限に従って、追加できるタグの数に特定の制限はありません。
+
+例:
+
+```json
+"tags": [
+    "ProductionApp"
+]
+```
+
+### 一般的な問題
+
+#### マニフェストの制限
+
+個々のコレクションにも制限があります。 アプリ ロールと公開された委任されたアクセス許可スコープは、集計マニフェストの制限とは別に、既定の制限である 700 個のアクセス許可定義を共有します。 「 [アプリ ロールの制限」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps#app-role-limits)参照してください。
+
+アプリケーション マニフェストには、appRoles、keyCredentials、knownClientApplications、identifierUris、redirectUris、requiredResourceAccess、oauth2Permissions など複数の属性があり、コレクションと呼ばれています。 任意のアプリケーションの完全なアプリケーション マニフェスト内では、すべてのコレクションを組み合わせたときのエントリの合計数は 1200 個に制限されています。 アプリケーション マニフェストで 100 個のリダイレクト URI を以前に指定した場合、マニフェストを構成する他の組み合わされたコレクション全体で使用できるエントリ数は残りの 1,100 個です。
+
+注
+
+アプリケーション マニフェストに 1,200 を超えるエントリを追加しようとすると、 **"アプリケーション xxxxxx の更新に失敗しました。エラーの詳細: マニフェストのサイズが制限を超えています。値の数を減らして、要求を再試行してください。**
+
+#### サポート外の属性
+
+アプリケーション マニフェストは、Microsoft Entra ID の基礎となっているアプリケーション モデルのスキーマを表しています。 基礎となるスキーマの進化に応じて、マニフェスト エディターは新しいスキーマを反映するように随時更新されます。 このため、アプリケーション マニフェストに新しい属性が表示される場合があります。 まれに、既存の属性が構文上またはセマンティックに変更されていたり、以前に存在していた属性がサポートされなくなっていたりする場合があります。 たとえば、アプリの登録に新しい属性が表示されます。これは、 [アプリ登録](https://go.microsoft.com/fwlink/?linkid=2083908) (レガシ) エクスペリエンスで別の名前で認識されます。
+
+| アプリの登録 (レガシ) | アプリの登録 |
+| --- | --- |
+| `availableToOtherTenants` | `signInAudience` |
+| `displayName` | `name` |
+| `errorUrl` | - |
+| `homepage` | `signInUrl` |
+| `objectId` | `Id` |
+| `publicClient` | `allowPublicClient` |
+| `replyUrls` | `replyUrlsWithType` |
+
+これらの属性の説明については、 マニフェストリファレンス セクションを参照してください。
+
+以前にダウンロードしたマニフェストをアップロードしようとすると、次のいずれかのエラーが表示される場合があります。 マニフェスト エディターで現在サポートされている新しいバージョンのスキーマが、アップロードしようとしているスキーマと一致していないためにこのエラーが発生している可能性があります。
+
+- "xxxxxx アプリケーションを更新できませんでした。 エラーの詳細:無効なオブジェクト識別子 'undefined' です。 []."
+- "xxxxxx アプリケーションを更新できませんでした。 エラーの詳細:指定した 1 つ以上のプロパティ値が無効です。 []."
+- "xxxxxx アプリケーションを更新できませんでした。 エラーの詳細:この API バージョンで更新用に availableToOtherTenants を設定することはできません。 []."
+- "xxxxxx アプリケーションを更新できませんでした。 エラーの詳細:'replyUrls' プロパティの更新は、このアプリケーションでは許可されていません。 代わりに、'replyUrlsWithType' プロパティを使用してください。 []."
+- "xxxxxx アプリケーションを更新できませんでした。 エラーの詳細:型名のない値が見つかりましたが、使用できる必要な型がありません。 モデルが指定されている場合、ペイロード内の値ごとに型が必要です。その型は、ペイロードで指定できる型か、呼び出し元による明示的な型か、親値から暗黙的に推定される型にすることができます。 []"
+
+これらのエラーのいずれかが表示された場合、以下の操作を実行することをお勧めします。
+
+1. 以前にダウンロードしたマニフェストのアップロードではなく、マニフェスト エディターで個別に属性を編集します。 関心のある属性を正常に編集できるように、 マニフェスト参照 テーブルを使用して、古い属性と新しい属性の構文とセマンティクスを理解します。
+2. ワークフローで後で使用するためにソース リポジトリにマニフェストを保存する必要がある場合は、リポジトリに保存されたマニフェストを、 **アプリ登録** エクスペリエンスに表示されるマニフェストと再調整することをお勧めします。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/reference-breaking-changes"} -->
+## 更新プログラムと破壊的変更 - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-breaking-changes
+- Summary: アプリケーションに影響を与える可能性があるMicrosoft ID プラットフォームの変更について説明します。
+
+Microsoft は、セキュリティ、使いやすさ、標準へのコンプライアンスを向上させるために、Microsoft ID プラットフォームの機能を定期的に追加および変更します。
+
+特に記載がない限り、ここで説明する変更は、指定された変更の有効日の後に登録されたアプリケーションにのみ適用されます。
+
+この記事を定期的に調べて、以下の内容を確認してください。
+
+- 既知の問題と修正
+- プロトコルの変更
+- 非推奨の機能
+
+Tip
+
+このページの更新に関する通知を受け取るには、この URL を RSS フィード リーダーに追加してください。`https://learn.microsoft.com/api/search/rss?search=%22Azure+Active+Directory+breaking+changes+reference%22&locale=en-us`
+
+### 2024 年 8 月
+
+#### フェデレーション ID 資格情報で大文字と小文字が区別される照合が使用されるようになりました
+
+**有効日:** 2024 年 9 月
+
+**影響を受けたプロトコル:** ワークロード ID フェデレーション
+
+**変更**
+
+以前は、外部 IdP によって Microsoft Entra ID に送信されたトークンに含まれる値と`issuer`、フェデレーション ID 資格情報 (FIC) `subject``audience`、および値を照合`issuer``subject`するときに、大文字と`audience`小文字を区別しない照合が使用されていました。 よりきめ細かな制御を顧客に提供するために、大文字と小文字を区別した照合の適用に切り替えています。
+
+無効な例:
+
+- トークンの件名: `repo:contoso/contoso-org:ref:refs/heads/main`
+- FIC の件名: `repo:Contoso/Contoso-Org:ref:refs/heads/main`
+
+これら 2 つのサブジェクト値は大文字と小文字が区別されないので、検証は失敗します。 同じメカニズムが適用 `issuer` され、 `audience` 検証されます。
+
+この変更は、最初に後に作成された `August 14th, 2024`アプリケーションまたはマネージド ID に適用されます。 非アクティブなアプリケーションまたはマネージド ID は、その期間`August 1st, 2024``August 31st, 2024`の間にアプリケーションまたはマネージド ID によって行われたワークロード ID フェデレーション要求がゼロであることによって決定され、開始時`September 27th, 2024`に大文字と小文字を区別する照合を使用する必要があります。 アクティブなアプリケーションの場合、大文字と小文字が区別される照合は後日伝達されます。
+
+大文字と小文字の区別によるエラーをより適切に強調表示するために、`AADSTS700213`のエラー メッセージを改良しています。 次に、次の状態になります。
+
+```
+`AADSTS700213: No matching federated identity record found for presented assertion subject '{subject}'. Please note that matching is done using a case-sensitive comparison. Check your federated identity credential Subject, Audience, and Issuer against the presented assertion.` 
+```
+
+プレースホルダー `'{subject}'` は、外部 IdP から Microsoft Entra ID に送信されるトークンに含まれるサブジェクト要求の値を提供します。 このエラー テンプレートは、大文字と小文字を区別しないエラーの周囲 `issuer` と `audience` 検証にも使用されます。 このエラーが発生した場合は、エラーに対応するフェデレーション ID 資格情報、または`issuer`エラーに`subject``audience`一覧表示されているフェデレーション ID 資格情報を見つけ、対応する値が大文字と小文字を区別する観点から同等であることを確認する必要があります。 不一致がある場合は、FIC の現在 `issuer`の値、 `subject`または `audience` 値を、エラー メッセージに `issuer`含まれていた 、 `subject`または `audience` 値に置き換える必要があります。
+
+Note
+
+GitHub Actions を使用し、このエラーが発生するAzure アプリサービスのお客様の場合 このガイダンスは、Azure アプリ サービスのシナリオにのみ適用されます。 別のシナリオでこのエラーが発生した場合は、上記のガイダンスを参照してください。
+
+### 2024 年 6 月
+
+#### アプリケーションは 1 つのディレクトリに登録する必要がある
+
+**発効日**: 2024 年 6 月
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**影響を受けたプロトコル**: すべてのフロー
+
+**変更**
+
+以前は、Microsoft Entra アプリ登録エクスペリエンス[を使用して](https://aka.ms/ra/prod)アプリケーションを登録するときに、ユーザーが個人の Microsoft アカウント (MSA) でサインインした場合、アプリケーションを自分の個人用アカウントにのみ関連付ける選択をできました。 つまり、アプリケーションはディレクトリ ("テナント" または "組織" とも呼ばれます) に関連付けられていないか、または含まれません。 ただし、2024 年 6 月以降は、すべてのアプリケーションを 1 つのディレクトリに登録する必要があります。 これは、既存のディレクトリ、または個人の Microsoft アカウント ユーザーが Microsoft Entra アプリケーションやその他の Microsoft リソースを格納するために作成する新しいディレクトリです。 ユーザーは、Microsoft 365 開発者プログラム[に参加するか](https://aka.ms/signUpForAzure)[、Azure](https://aka.ms/joinM365DeveloperProgram) にサインアップすることで、この目的に使用する新しいディレクトリを簡単に作成できます。
+
+アプリケーションを個人用アカウントに関連付けるのではなく、ディレクトリに登録すると、さまざまな利点があります。 これらには次のものが含まれます。
+
+- ディレクトリに登録されているアプリケーションには、アプリに複数の所有者を追加する機能や、アプリを [発行元が確認](https://learn.microsoft.com/ja-jp/entra/identity-platform/publisher-verification-overview) する機能など、より多くの機能があります。
+- アプリケーションは、開発者が使用する他の Microsoft リソース (Azure リソースなど) と同じ場所にあります。
+- アプリケーションは、回復性の向上の利点を受け取ります。
+
+これは、個人用アカウントにのみ関連付けられている既存のアプリケーションを含め、既存のアプリケーションには影響しません。 新しいアプリケーションを登録する機能のみが影響を受けます。
+
+### 2023 年 10 月
+
+#### 更新された RemoteConnect UX プロンプト
+
+**発効日**: 2023 年 10 月
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**影響を受けたプロトコル**: RemoteConnect
+
+RemoteConnect は、[プライマリ更新トークン](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-primary-refresh-token)など、Microsoft 認証ブローカーと Microsoft Intune 関連のシナリオに使用されるクロスデバイス フローです。 フィッシング攻撃を防ぐために、RemoteConnect フローは更新された UX 言語を受け取り、フローの正常な完了時にリモート デバイス (フローを開始したデバイス) が組織で使用されるすべてのアプリケーションにアクセスできることを呼び出しています。
+
+表示されるプロンプトは次のようになります。
+
+[Image: [You will be signed in on a remote device or service, you will be signed in a remote device or service, you to access any apps used by your organization](リモート デバイスまたはサービスでサインインし、組織で使用されるすべてのアプリにアクセスできるようにする) という更新されたリモート接続プロンプトのスクリーンショット。]
+
+### 2023 年 6 月
+
+#### 未確認のドメイン所有者を持つ電子メール要求の省略
+
+**発効日**: 2023 年 6 月
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**変更**
+
+**マルチテナント アプリケーション**の場合、トークン ペイロードで省略可能な`email`要求が要求されると、ドメイン所有者が検証されていない電子メールは既定で省略されます。
+
+次の場合、電子メールはドメイン所有者を確認済みと見なされます。
+
+1. ユーザー アカウントが存在するテナントにドメインが属しており、テナント管理者によってドメインの確認が行われた。
+2. Microsoft アカウント (MSA) からの電子メールである。
+3. Google アカウントからの電子メールである。
+4. ワンタイム パスコード (OTP) フローを使用した認証に使用された電子メールである。
+
+また、Facebook アカウントと SAML/WS-Fed アカウントには、検証済みドメインがないことに注意する必要があります。
+
+### 2023 年 5 月
+
+#### Power BI 管理者ロールの名称は Fabric 管理者に変更されます。
+
+**発効日**: 2023 年 6 月
+
+**影響を受けたエンドポイント**:
+
+- roleDefinitions の一覧表示 - Microsoft Graph v1.0
+- directoryRoles の一覧表示 - Microsoft Graph v1.0
+
+**変更**
+
+Power BI 管理者ロールの名前がファブリック管理者に変更されました。
+
+2023 年 5 月 23 日、Microsoft は Microsoft Fabric を発表しました。Data Factory によるデータ統合エクスペリエンス、Synapse によるデータ エンジニアリング、データ ウェアハウス、データ サイエンス、リアルタイム分析エクスペリエンス、Power BI を使ったビジネス インテリジェンス (BI) を備えており、これらすべてがレイク中心の SaaS ソリューションでホストされています。 これらのエクスペリエンス用のテナントと容量の管理は、Fabric 管理ポータル (旧称は Power BI 管理ポータル) に一元化されています。
+
+2023 年 6 月以降、このロールのスコープと責任の変化に合わせて、Power BI 管理者ロールの名前がファブリック管理者に変更されます。 Microsoft Entra ID、Microsoft Graph API、Microsoft 365、GDAP を含むすべてのアプリケーションには、今後数週間で新しいロール名が反映される予定です。
+
+アプリケーション コードやスクリプトでは、ロール名や表示名に基づいて決定を下さないように注意してください。
+
+### 2021 年 12 月
+
+#### AD FS ユーザーには、正しいユーザーがサインインしていることを確認するための追加のログイン プロンプトが表示されます。
+
+**発効日**: 2021 年 12 月
+
+**影響を受けたエンドポイント**: 統合Windows認証
+
+**影響を受けたプロトコル**: 統合Windows認証
+
+**変更**
+
+現在、ユーザーは認証のために AD FS に送られると、AD FS とのセッションが既に存在するアカウントに自動的にサインインさせられます。 この自動サインインは、ユーザーが別のユーザー アカウントにサインインするつもりであっても発生します。 この誤ったサインインの発生頻度を減らすために、12 月より、Windows の Web アカウント マネージャーがサインイン時にサインインに特定のユーザーが必要であることを示すパラメーター `prompt=login` を Microsoft Entra ID に提供した場合、Microsoft Entra ID は AD FS にパラメーター `login_hint` を送信するようになります。
+
+上記の要件が満たされている場合 (サインインに向けてユーザーを Microsoft Entra ID に送信するために WAM が使用され、`login_hint` が含まれており、[ユーザーのドメインの AD FS インスタンスが `prompt=login` をサポートしている場合](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/ad-fs-prompt-login))、ユーザーは自動的にサインインされません。代わりに AD FS にサインインし続けるユーザー名を指定する必要があります。 既存の AD FS セッションにサインインする場合は、ログイン プロンプトの下に表示される [現在のユーザーとして続行] オプションを選択できます。 それ以外の場合は、サインインに使用するユーザー名で続行できます。
+
+この変更は、2021 年 12 月、数週間にかけて展開されます。 次の場合、サインインの動作は変更されません。
+
+- IWA を直接使用するアプリケーション
+- OAuth を使用するアプリケーション
+- AD FS インスタンスにフェデレーションされていないドメイン
+
+### 2021 年 10 月
+
+#### 対話型認証中にエラー 50105 が`interaction_required`返されない問題を修正しました
+
+**発効日**: 2021 年 10 月
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**影響を受けたプロトコル**: ユーザー[割り当てを必要とする](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-access-management#requiring-user-assignment-for-an-app)アプリのすべてのユーザー フロー
+
+**変更**
+
+割り当てられていないユーザーが、管理者がユーザー割り当てを要求するとマークしたアプリにサインインしようとすると、エラー 50105 (現在の指定) が生成されます。 これは一般的なアクセス制御パターンであり、ユーザーは多くの場合、アクセスのブロックを解除するために割り当てを要求する管理者を見つける必要があります。 エラーには、`interaction_required`エラー応答を正しく処理する適切にコード化されたアプリケーションで無限ループを引き起こすバグが存在しました。 `interaction_required`は対話型認証を実行するようにアプリに指示しますが、その後もMicrosoft Entra ID`interaction_required`エラー応答が返されます。
+
+エラー シナリオが更新されたので、非対話型認証 (`prompt=none`はUX を非表示にする場合) に、`interaction_required`エラー応答を使用して対話型認証を実行するようにアプリに指示されます。 その後の対話型認証では、Microsoft Entra ID がユーザーを保持し、エラーメッセージを直接表示して、ループが発生しないようにします。
+
+アプリケーション コードでは、`AADSTS50105` のようなエラー コード文字列に基づいて決定を行うべきではないことに注意してください。 代わりに、[エラー処理に関するガイダンスに従い](https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-error-codes#handling-error-codes-in-your-application)、応答の標準  フィールドにある `interaction_required` や `login_required` のような`error`を使用します。 他の応答フィールドは、問題のトラブルシューティングを行う人間による使用のみを目的としています。
+
+エラー検索サービス `https://login.microsoftonline.com/error?code=50105` では、50105 エラーの現在のテキストと詳細を確認できます。
+
+#### シングル テナント アプリケーションの AppId URI には、既定のスキームまたは検証済みドメインを使用する必要があります
+
+**発効日**: 2021 年 10 月
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**影響を受けたプロトコル**: すべてのフロー
+
+**変更**
+
+シングル テナント アプリケーションの場合、AppId URI を追加または更新すると、HTTPS スキームの URI のドメインが顧客テナントの検証済みドメイン リストに含まれるか、または Microsoft Entra ID によって提供される既定のスキーム (`api://{appId}`) がその値で使われているかが検証されます。 これにより、ドメインが検証済みドメイン リストに含まれない場合、または値で既定のスキームが使用されていない場合は、アプリケーションで AppID URI を追加できないおそれがあります。 検証済みドメインの詳細については、[カスタム ドメインのドキュメント](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)を参照してください。
+
+この変更は、AppID URI で未検証のドメインが使用されている既存のアプリケーションには影響しません。 検証が行われるのは、新しいアプリケーションの場合、または既存のアプリケーションで識別子 URI が更新されるか、新しいものが identifierUri コレクションに追加されるときだけです。 新しい制限は、2021 年 10 月 15 日より後にアプリの identifierUris コレクションに追加された URI にのみ適用されます。 2021 年 10 月 15 日に制限が有効になった時点でアプリケーションの identifierUris コレクションに既に存在している AppId URI は、そのコレクションに新しい URI が追加されても引き続き機能します。
+
+検証チェックで要求に問題があった場合、作成および更新用のアプリケーション API からは HostNameNotOnVerifiedDomain を示す `400 badrequest` がクライアントに返されます。
+
+次の API および HTTP スキームベースのアプリケーション ID URI 形式がサポートされます。 表の後の一覧の説明に従って、プレースホルダーの値を置き換えてください。
+
+| サポートされるアプリケーション IDURI 形式 | アプリ ID URI の例 |
+| --- | --- |
+| *api://&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee* |
+| *api://&lt;tenantId&gt;/&lt;appId&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/00001111-aaaa-2222-bbbb-3333cccc4444* |
+| *api://&lt;tenantId&gt;/&lt;string&gt;* | *api://aaaabbbb-0000-cccc-1111-dddd2222eeee/api* |
+| *api://&lt;string&gt;/&lt;appId&gt;* | *api://productapi/00001111-aaaa-2222-bbbb-3333cccc4444* |
+| *https://&lt;tenantInitialDomain&gt;.onmicrosoft.com/&lt;string&gt;* | *`https://contoso.onmicrosoft.com/productsapi`* |
+| *https://&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://contoso.com/productsapi`* |
+| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;* | *`https://product.contoso.com`* |
+| *https://&lt;string&gt;.&lt;verifiedCustomDomain&gt;/&lt;string&gt;* | *`https://product.contoso.com/productsapi`* |
+| *api://&lt;string&gt;.&lt;verifiedCustomDomainOrInitialDomain&gt;/&lt;string&gt;* | *`api://contoso.com/productsapi`* |
+
+- *&lt;appId&gt;* - アプリケーション オブジェクトのアプリケーション識別子 (appId) プロパティ。
+- *&lt;string&gt;* - ホストまたは API パス セグメントの文字列値。
+- *&lt;tenantId&gt;* - Azure内のテナントを表すためにAzureによって生成される GUID。
+- *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*。ここで*、&lt;tenantInitialDomain&gt; はテナント*の作成時にテナント作成者が指定した初期ドメイン名です。
+- *&lt;verifiedCustomDomain&gt;* - Microsoft Entra テナント用に構成[された検証済みのカスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)。
+
+Note
+
+*api://* スキームを使用している場合は、"api://" の直後に文字列値を追加します。 たとえば、*api://&lt;string&gt;* です。 その文字列値には、GUID または任意の文字列を指定できます。 GUID 値を追加する場合は、アプリ ID またはテナント ID と一致する必要があります。 文字列値を使用する場合は、テナントの検証済みのカスタム ドメインまたは初期ドメインを使用する必要があります。 *api://&lt;appId&gt;* を使用することをお勧めします。
+
+Important
+
+アプリケーション ID URI の値は、スラッシュ "/" 文字で終わる必要があります。
+
+Important
+
+アプリケーション ID URI の値は、テナント内で一意である必要があります。
+
+Note
+
+現在のテナント内でアプリ登録の identifierUris を削除しても問題はありませんが、identifierUris を削除すると、クライアントが他のアプリ登録で失敗する可能性があります。
+
+### 2021 年 8 月
+
+#### 条件付きアクセスは、明示的に要求されたスコープに対してのみトリガーされる
+
+**発効日**: 2021 年 8 月。段階的なロールアウトは 4 月から開始されます。
+
+**影響を受けたエンドポイント**: v2.0
+
+**影響を受けたプロトコル**: [動的同意](https://learn.microsoft.com/ja-jp/entra/identity-platform/permissions-consent-overview#user-consent)を使用するすべてのフロー
+
+現在、動的な同意が使用されているアプリケーションでは、名前を指定して `scope` パラメーターで要求されなかった場合でも、同意があるすべてのアクセス許可が付与されます。 たとえば、`user.read` のみが要求されているが、`files.read` に対する同意も含まれているアプリでは、`files.read` のために割り当てられている条件付きアクセス要件が強制的に渡される場合があります。
+
+不要な条件付きアクセスのプロンプト数を減らすため、Microsoft Entra ID では、スコープがアプリケーションに提供される方法を変更し、明示的に要求されたスコープのみによって条件付きアクセスがトリガーされるようにします。 *all*スコープをトークンに含めるというMicrosoft Entra IDの以前の動作に依存しているアプリケーションは、要求されたかどうかに関係なく、スコープが不足しているために中断される可能性があります。
+
+今後、アプリでは、混合したアクセス許可 (要求されたトークンと、同意はあるが、条件付きアクセスのプロンプトが必要ないもの) が含まれたアクセス トークンを受け取ります。 トークンに対するアクセスのスコープは、トークン応答の `scope` パラメーターに反映されます。
+
+この変更は、この動作に対して、依存関係が確認されたものを除く、すべてのアプリを対象に行われます。 それらが追加の条件付きアクセス プロンプトに依存している可能性があるため、この変更から除外されている場合、開発者はアウトリーチを受け取ります。
+
+**Examples**
+
+アプリには、`user.read`、`files.readwrite`、および `tasks.read` に対する同意があります。 `files.readwrite` には条件付きアクセス ポリシーが適用されていますが、他の 2 つには適用されません。 アプリで `scope=user.read` に対するトークン要求が行われ、現在サインインしているユーザーが条件付きアクセス ポリシーを渡していない場合、結果として得られるトークンは `user.read` と `tasks.read` のアクセス許可を対象としたものになります。 `tasks.read` は、アプリに同意があり、条件付きアクセス ポリシーを適用する必要がないために含まれます。
+
+次に、アプリで `scope=files.readwrite` が要求されると、テナントによって要求される条件付きアクセスがトリガーされ、条件付きアクセス ポリシーを満たすことができる対話型認証プロンプトの表示がアプリに対して強制されます。 返されるトークンには、3 つすべてのスコープが含まれます。
+
+次に、アプリがその 3 つのスコープのいずれか (たとえば、`scope=tasks.read`) に対して最後の要求を行うと、Microsoft Entra ID では、ユーザーが `files.readwrite` に必要な条件付きアクセス ポリシーを既に完了していることを確認し、3 つすべてのアクセス許可が含まれたトークンを再び発行します。
+
+### 2021年 6 月
+
+#### デバイス コード フロー UX にアプリの確認プロンプトが含まれるようになります
+
+**発効日**: 2021 年 6 月。
+
+**影響を受けたエンドポイント**: v2.0 と v1.0
+
+**影響を受けたプロトコル**: [デバイス コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-device-code)
+
+フィッシング攻撃を防ぐために、デバイス コード フローに、ユーザーが予想するアプリにサインインしていることを検証するプロンプトが含まれるようになりました。
+
+表示されるプロンプトは次のように表示されます。
+
+[Image: 新しいプロンプト「Azure CLIにサインインしようとしていますか?」]
+
+### 2020 年 5 月
+
+#### バグ修正: Microsoft Entra ID が状態パラメーターを 2 回 URL エンコードしなくなります
+
+**発効日**: 2021 年 5 月
+
+**影響を受けたエンドポイント**: v1.0 と v2.0
+
+**影響を受けたプロトコル**: `/authorize` エンドポイントにアクセスするすべてのフロー (暗黙的フローと承認コード フロー)
+
+Microsoft Entra 承認応答でバグが見つかり、修正されました。 認証の `/authorize` 段階では、応答に要求からの `state` パラメーターが含まれます。これにより、アプリの状態が維持され、CSRF 攻撃を防ぐことができます。 `state` パラメーターがエンコードされた応答に、このパラメーターを挿入する前に、Microsoft Entra ID により、誤ってこのパラメーターがもう一度 URL エンコードされます。 これにより、アプリケーションが Microsoft Entra ID からの応答を誤って拒否する可能性があります。
+
+Microsoft Entra ID によるこのパラメーターのダブルエンコードがなくなり、アプリで結果を正しく解析できるようになります。 この変更はすべてのアプリケーションに対して行われます。
+
+#### Azure Government エンドポイントの変更
+
+**発効日**:2020年5月5日(2020年6月終了)
+
+**影響を受けたエンドポイント**: すべて
+
+**影響を受けたプロトコル**: すべてのフロー
+
+2018 年 6 月 1 日、Azure Government の公式 Microsoft Entra Authority が `https://login-us.microsoftonline.com` から `https://login.microsoftonline.us` に変更されました。 この変更は、Azure Government Microsoft Entra ID でもサービスが提供される Microsoft 365 GCC High および DoD にも適用されます。 米国政府テナント内でアプリケーションを所有している場合は、`.us` エンドポイントでユーザーをサインインさせるようにアプリケーションを更新する必要があります。
+
+2020 年 5 月 5 日に、Microsoft Entra ID でエンドポイントの変更の適用が開始され、政府ユーザーはパブリック エンドポイント (`microsoftonline.com`) を使用して米国政府テナントでホストされているアプリにサインインできなくなります。 影響を受けるアプリでは、`AADSTS900439` - `USGClientNotSupportedOnPublicEndpoint` エラーが表示されるようになります。 このエラーは、アプリがパブリック クラウド エンドポイントで米国政府ユーザーのサインインを試みていることを示します。 アプリがパブリック クラウド テナント内にあり、米国政府ユーザーのサポートを意図している場合は、[それらのユーザーを明示的にサポートするようにアプリを更新する](https://learn.microsoft.com/ja-jp/entra/identity-platform/authentication-national-cloud)必要があります。 これには、米国政府機関向けクラウドで新しいアプリの登録を作成することが必要になる場合があります。
+
+この変更の適用は、米国政府のクラウドからアプリケーションにサインインするユーザーの頻度に基づいて、段階的なロールアウトを使用して行われます。米国政府ユーザーがサインインする頻度の少ないアプリは最初に適用され、米国政府ユーザーが頻繁に使用するアプリは最後に適用されます。 2020 年 6 月には、すべてのアプリで適用が完了するものと思われます。
+
+詳細については、[この移行に関する Azure Government ブログ記事](https://devblogs.microsoft.com/azuregov/azure-government-aad-authority-endpoint-update/)を参照してください。
+
+### 2020 年 3 月
+
+#### ユーザーのパスワードは、256 文字に制限されます。
+
+**発効日**: 2020 年 3 月 13 日
+
+**影響を受けたエンドポイント**: すべて
+
+**影響を受けたプロトコル**: すべてのユーザー フロー。
+
+Microsoft Entra ID に直接サインインし、パスワードが 256 文字を超えるユーザー (AD FS のようなフェデレーション IDP ではない) は、サインインする前にパスワードの変更を求められます。 管理者は、ユーザーのパスワード リセットを支援するように要求される場合があります。
+
+サインイン ログのエラーは、*AADSTS 50052: InvalidPasswordExceedsMaxLength* とほぼ同じです。
+
+メッセージ: `The password entered exceeds the maximum length of 256. Please reach out to your admin to reset the password.`
+
+Remediation:
+
+パスワードが許可されている最大長を超えているため、ユーザーはログインできません。 パスワードをリセットするには、管理者に連絡する必要があります。 テナントで SSPR が有効になっている場合は、[パスワードを忘れた場合] のリンクを使用してパスワードをリセットできます。
+
+### 2020 年 2 月
+
+#### ログイン エンドポイントからのすべての HTTP リダイレクトに空のフラグメントが追加されます。
+
+**発効日**: 2020 年 2 月 8 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: `response_type=query` を使用する OAuth フローと OIDC フロー -これは、場合によっては [承認コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow) と [暗黙的フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-implicit-grant-flow)を対象とします。
+
+認証応答が HTTP リダイレクトを介して *login.microsoftonline.com* からアプリケーションに送信されると、サービスは応答 URL に空のフラグメントを追加します。 これにより、ブラウザーで認証要求内の既存のフラグメントがすべて消去され、リダイレクト攻撃のクラスを防止できます。 アプリはこの動作に依存しないようにしてください。
+
+### 2019 年 8 月
+
+#### POST フォームのセマンティクスがより厳密に適用され、スペースおよび引用符は無視されます
+
+**発効日**: 2019 年 9 月 2 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: 任意の場所で POST が使用されます ([クライアント資格情報](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)、 [承認コードの利用](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)、 [ROPC](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth-ropc)、 [OBO](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)、 [更新トークンの引き換え](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow#refresh-the-access-token))
+
+2019 年 9 月 2 日の週から、POST メソッドを使用する認証要求は、より厳格な HTTP 標準を使用して検証されます。 具体的には、スペースと二重引用符 (") が要求フォームの値から削除されなくなります。 これらの変更によって、既存のクライアントが中断されることはなく、Microsoft Entra ID に送信された要求は毎回確実に処理されます。 今後 (上記参照)、重複するパラメーターを拒否し、要求内の BOM を無視することをさらに計画しています。
+
+Example:
+
+現在、`?e=    "f"&g=h` は `?e=f&g=h` と同じように解析されるため、`e` == `f` となります。 この変更により、これは `e` == `    "f"` と解析されるようになりました。これは有効な引数である可能性が低く、要求は失敗します。
+
+### 2019 年 7 月
+
+#### シングルテナント アプリケーションのアプリ専用トークンは、クライアント アプリがリソース テナントに存在する場合にのみ発行される
+
+**発効日**: 2019 年 7 月 26 日
+
+**影響を受けたエンドポイント**: v1.0 と [v2.0 の](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-client-creds-grant-flow)両方
+
+**影響を受けたプロトコル**: クライアント資格情報 (アプリ専用トークン)
+
+(クライアント資格情報の付与による) アプリ専用トークンの発行方法を変更するセキュリティの変更が、2019 年 7 月 26 日に有効になりました。 以前は、テナント内の存在またはそのアプリケーションに対して同意されているロールに関係なく、アプリケーションではトークンを取得して他のアプリを呼び出すことができました。 この動作が更新され、シングルテナント (既定) に設定されているリソース (Web API と呼ばれることもあります) の場合、クライアント アプリケーションはリソース テナント内に存在する必要があります。 クライアントと API の間の既存の同意は依然として必須ではなく、アプリでは、`roles` 要求が存在し、API に必要な値が含まれていることを確認するために、独自の承認チェックを実行する必要があります。
+
+現在、このシナリオのエラー メッセージは次のようになっています。
+
+`The service principal named <appName> was not found in the tenant named <tenant_name>. This can happen if the application has not been installed by the administrator of the tenant.`
+
+この問題を解決するには、管理者の同意エクスペリエンスを使ってテナントにクライアント アプリケーション サービス プリンシパルを作成するか、手動で作成します。 この要件により、テナントによってアプリケーションにテナント内で動作するアクセス許可が付与されていることが確認されます。
+
+##### 要求の例
+
+`https://login.microsoftonline.com/contoso.com/oauth2/authorize?resource=https://gateway.contoso.com/api&response_type=token&client_id=ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0&...` この例では、リソース テナント (機関) が contoso.com され、リソース アプリは Contoso テナントの `gateway.contoso.com/api` と呼ばれるシングルテナント アプリであり、クライアント アプリは `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`。 クライアント アプリが Contoso.com 内にサービス プリンシパルを持っている場合は、この要求を続行できます。 そうでない場合、要求は上記のエラーで失敗します。
+
+ただし、Contoso ゲートウェイ アプリがマルチテナント アプリケーションの場合は、クライアント アプリのサービス プリンシパルが Contoso.com 内にあるかどうかに関係なく、要求は続行されます。
+
+#### リダイレクト URI にクエリ文字列パラメーターを含めることができるようになった
+
+**発効日**: 2019 年 7 月 22 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: すべてのフロー
+
+[RFC 6749](https://tools.ietf.org/html/rfc6749#section-3.1.2) ごとに、Microsoft Entra アプリケーションは、OAuth 2.0 要求の静的クエリ パラメーター (`https://contoso.com/oauth2?idp=microsoft` など) を使用してリダイレクト (応答) URI を登録して使用できるようになりました。 動的リダイレクト URI は、セキュリティ上のリスクがあり、認証要求全体で状態情報を保持するために使用できないため、引き続き許可されません。そのためには、`state` パラメーターを使用します。
+
+静的クエリ パラメーターは、リダイレクト URI の他の部分と同様に、リダイレクト URI の文字列照合の対象になります。URI でデコードされたリダイレクト URI に一致する文字列が登録されていない場合、要求は拒否されます。 アプリの登録で URI が見つかった場合は、静的クエリ パラメーターを含む文字列全体が、ユーザーをリダイレクトするために使われます。
+
+現時点 (2019 年 7 月末) では、Azure portal のアプリ登録 UX では、クエリ パラメーターが引き続きブロックされます。 ただし、アプリケーション マニフェストを手動で編集して、クエリ パラメーターを追加し、アプリでこれをテストすることができます。
+
+### 2019 年 3 月
+
+#### クライアントのループ処理が中断されます
+
+**発効日**: 2019 年 3 月 25 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: すべてのフロー
+
+クライアント アプリケーションが誤動作し、短期間に数百の同じログイン要求を発行する場合があります。 これらの要求は成功する場合もしない場合もありますが、そのすべてがユーザー エクスペリエンスの低下や IDP のワークロードの増加につながるため、すべてのユーザーの待ち時間が長くなり、IDP の可用性が低下します。 これらのアプリケーションは通常の使用の範囲外で動作しており、正しく動作するように更新する必要があります。
+
+重複した要求を複数回発行するクライアントには `invalid_grant` エラー: `AADSTS50196: The server terminated an operation because it encountered a loop while processing a request` が送信されます。
+
+ほとんどのクライアントは、動作を変更してこのエラーを回避する必要はありません。 正しく構成されていない (トークンのキャッシュを使用していない、または既にプロンプト ループを示している) クライアントのみがこのエラーの影響を受けます。 クライアントは、次の要因に対して (Cookie 経由で) ローカルにインスタンスごとに追跡されます。
+
+- ユーザー ヒント (存在する場合)
+- 要求されているスコープまたはリソース
+- クライアント ID
+- リダイレクトURI
+- 応答の種類とモード
+
+短期間 (5 分) に複数の (15 を超える) 要求を発行しているアプリは、ループ処理していることを示す `invalid_grant` エラーを受信します。 要求されているトークンには十分に長い有効期間 (最小 10 分、既定では 60 分) があるため、この期間にわたって繰り返される要求は必要ありません。
+
+すべてのアプリが、確認なしでトークンを要求するのではなく、対話型プロンプトを示すことによって `invalid_grant` を処理する必要があります。 このエラーを回避するために、クライアントは、受信したトークンを正しくキャッシュしていることを確認する必要があります。
+
+### 2018 年 10 月
+
+#### 認証コードを再利用できなくなりました
+
+**発効日**: 2018 年 11 月 15 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: [コード フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow)
+
+2018 年 11 月 15 日以降、Microsoft Entra ID では、以前使用されていた、アプリの認証コードの受け入れが停止されます。 このセキュリティの変更により、Microsoft Entra ID と OAuth の仕様が一致するようになります。この変更は、v1 と v2 両方のエンドポイントに適用されます。
+
+お使いのアプリで承認コードを再利用して複数のリソースに対するトークンを取得している場合は、コードを使用して更新トークンを取得した後、その更新トークンを使用して他のリソース用のトークンを追加取得することお勧めします。 承認コードは 1 回しか使用できませんが、更新トークンは複数のリソースで複数回使用できます。 OAuth コード フローの使用時に新しいアプリで認証コードを再利用しようとすると、invalid\_grant エラーが発生します。
+
+更新トークンについて詳しくは、「[アクセス トークンの更新](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow#refresh-the-access-token)」をご覧ください。 MSAL を使用している場合、これはライブラリによって自動的に処理されます。 `AcquireTokenByAuthorizationCodeAsync` の 2 番目のインスタンスを `AcquireTokenSilentAsync`に置き換えます。
+
+### 2018 年 5 月
+
+#### ID トークンは、OBO フローに使用できません
+
+**日付**: 2018 年 5 月 1 日
+
+**影響を受けたエンドポイント**: v1.0 と v2.0 の両方
+
+**影響を受けたプロトコル**: 暗黙的フローと [代理フロー](https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-on-behalf-of-flow)
+
+2018 年 5 月 1 日以降、id\_tokens は新しいアプリケーションの OBO フローでアサーションとして使用できません。 代わりに、アクセス トークンを使用して、同じアプリケーションのクライアントと中間層の間でも、API のセキュリティを確保する必要があります。 2018 年 5 月 1 日より前に登録されたアプリは、引き続き動作し、id\_tokens をアクセス トークンに交換することができますが、このパターンはベスト プラクティスとは見なされません。
+
+この変更を回避するには、次の操作を行います。
+
+1. 1 つ以上のスコープを使用して、アプリケーション用の Web API を作成します。 この明示的なエントリ ポイントにより、きめ細かな制御とセキュリティが可能になります。
+2. アプリのマニフェストで、[Azure ポータル](https://portal.azure.com)または [app 登録ポータル](https://apps.dev.microsoft.com)で、暗黙的フローを介してアクセス トークンを発行できることを確認します。 これは `oauth2AllowImplicitFlow` キーによって制御されます。
+3. クライアント アプリケーションで `response_type=id_token` を使用して id\_token を要求した場合、上記で作成した Web API に対してもアクセス トークン (`response_type=token`) を要求します。 したがって、v2.0 エンドポイントを使用する場合、`scope` パラメータは `api://GUID/SCOPE` と同様のものになります。 v1.0 エンドポイントでは、`resource` パラメータを Web API のアプリ URI にする必要があります。
+4. このアクセストークンを、id\_token の代わりに、中間層に渡します。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity-platform/reference-claims-customization"} -->
+## 要求のカスタマイズ - Microsoft identity platform
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity-platform/reference-claims-customization
+- Summary: カスタム要求ポリシーと要求マッピング ポリシーの種類について説明します。これは、Microsoft ID プラットフォームのトークンで出力される要求を変更するために使用されます。
+
+ポリシー オブジェクトは、組織の個々のアプリケーションまたはすべてのアプリケーションに適用される規則のセットを表しています。 それぞれのポリシーの種類は、割り当てられているオブジェクトに適用されるプロパティのセットを含む一意の構造体を持ちます。
+
+Microsoft Entra IDでは、アプリケーションに対して Microsoft Graph/PowerShell を使用して要求をカスタマイズする 2 つの方法がサポートされています。
+
+- [カスタム クレーム ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-customization-custom-claims-policy) の使用
+- [要求マッピング ポリシー](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-customization-powershell)の使用
+
+カスタム要求ポリシーと要求マッピング ポリシーは、トークン内に含まれる要求を変更するポリシー オブジェクトの異なる 2 つのタイプです。
+
+[カスタム要求ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/graph/api/resources/customclaimspolicy) を使用すると、管理者はアプリケーションに対する追加の要求をカスタマイズできます。 [claims のカスタマイズ](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization)と同じ意味で使用できます。このカスタマイズはMicrosoft Entra 管理センターを通じて提供され、管理者はMicrosoft Entra 管理センターまたは MS Graph/PowerShell を使用して要求を管理できます。 カスタム要求ポリシーと[要求のカスタマイズ](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization)の両方Microsoft Entra 管理センター使用して、同じ基になるポリシーを使用して、サービス プリンシパルの追加要求を構成します。 ただし、管理者が 1 つのサービス プリンシパルに対して構成できる[カスタム要求ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/graph/api/resources/customclaimspolicy) は 1 つだけです。 `PUT` メソッドによって管理者はポリシー オブジェクトを作成したり、既存のポリシー オブジェクトを要求本文内で渡された値に置き換えたりすることができるのに対して、`PATCH` メソッドでは管理者は要求本文内で渡された値でポリシー オブジェクトを更新することができます。 カスタム要求ポリシーを使用して追加の要求を[構成して管理する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-customization-custom-claims-policy)をこちらで確認してください。
+
+管理者は[要求マッピング ポリシー](https://learn.microsoft.com/ja-jp/graph/api/resources/claimsmappingpolicy)でもアプリケーションに対する追加の要求をカスタマイズすることができます。 管理者は、1 つの要求マッピング ポリシーを構成し、それをテナント内の複数のアプリケーションに割り当てることができます。 管理者が要求マッピング ポリシーを使用してアプリケーションの追加の要求を管理することを選択した場合、それらのアプリケーションのMicrosoft Entra 管理センターの [[c0>カスタマイズ](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization) ブレードで要求を編集または更新することはできません。 要求マッピング ポリシーを使用して追加の要求を[構成して管理する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/claims-customization-powershell)をこちらで確認してください。
+
+注
+
+要求マッピング ポリシーは、カスタムクレーム ポリシーと [c0](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization)Microsoft Entra 管理センターを通じて提供されるカスタマイズの両方に優先します。 要求マッピング ポリシーを使用してアプリケーションの要求をカスタマイズすると、そのアプリケーションに対して発行されたトークンは、カスタム要求ポリシーの構成、またはMicrosoft Entra 管理センターの [c0](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization) ブレードの構成が無視されることを意味します。 要求のカスタマイズの詳細については、「[エンタープライズ アプリケーションに対するトークン内で発行された要求のカスタマイズ](https://learn.microsoft.com/ja-jp/entra/identity-platform/saml-claims-customization)」を参照してください。
+
+### 要求セット
+
+次の表に示す要求セットは、トークンで要求をいつ、どのように使用するかを定義したものです。
+
+| 要求セット | 説明 |
+| --- | --- |
+| コア要求セット | ポリシーに関係なく、すべてのトークンに存在します。 また、この要求は制限付きと見なされ、変更できません。 |
+| 基本要求セット | コア要求セットに加えて、既定でトークンに含められる要求が入っています。 カスタム要求ポリシーと要求マッピング ポリシーを使用することで、基本要求を省略または変更することができます。 |
+| 制限付き要求セット | ポリシーを使用して変更することはできません。 データ ソースを変更できず、要求を生成するときに変換が適用されません。 |
+
+#### JSON Web トークン (JWT) 制限付き要求セット
+
+JWT の制限付き要求セットには、以下の要求が含まれます。
+
+- `.`
+- `_claim_names`
+- `_claim_sources`
+- `aai`
+- `access_token`
+- `account_type`
+- `acct`
+- `acr`
+- `acrs`
+- `actor`
+- `actortoken`
+- `ageGroup`
+- `aio`
+- `altsecid`
+- `amr`
+- `app_chain`
+- `app_displayname`
+- `app_res`
+- `appctx`
+- `appctxsender`
+- `appid`
+- `appidacr`
+- `assertion`
+- `at_hash`
+- `aud`
+- `auth_data`
+- `auth_time`
+- `authorization_code`
+- `azp`
+- `azpacr`
+- `bk_claim`
+- `bk_enclave`
+- `bk_pub`
+- `brk_client_id`
+- `brk_redirect_uri`
+- `c_hash`
+- `ca_enf`
+- `ca_policy_result`
+- `capolids`
+- `capolids_latebind`
+- `cc`
+- `cert_token_use`
+- `child_client_id`
+- `child_redirect_uri`
+- `client_id`
+- `client_ip`
+- `cloud_graph_host_name`
+- `cloud_instance_host_name`
+- `cloud_instance_name`
+- `CloudAssignedMdmId`
+- `cnf`
+- `code`
+- `controls`
+- `controls_auds`
+- `credential_keys`
+- `csr`
+- `csr_type`
+- `ctry`
+- `deviceid`
+- `dns_names`
+- `domain_dns_name`
+- `domain_netbios_name`
+- `e_exp`
+- `email`
+- `endpoint`
+- `enfpolids`
+- `exp`
+- `expires_on`
+- `extn. as prefix`
+- `fido_auth_data`
+- `fido_ver`
+- `fwd`
+- `fwd_appidacr`
+- `grant_type`
+- `graph`
+- `group_sids`
+- `groups`
+- `hasgroups`
+- `hash_alg`
+- `haswids`
+- `home_oid`
+- `home_puid`
+- `home_tid`
+- `iat`
+- `identityprovider`
+- `idp`
+- `idtyp`
+- `in_corp`
+- `instance`
+- `inviteTicket`
+- `ipaddr`
+- `isbrowserhostedapp`
+- `iss`
+- `isViral`
+- `jwk`
+- `key_id`
+- `key_type`
+- `login_hint`
+- `mam_compliance_url`
+- `mam_enrollment_url`
+- `mam_terms_of_use_url`
+- `mdm_compliance_url`
+- `mdm_enrollment_url`
+- `mdm_terms_of_use_url`
+- `msgraph_host`
+- `msproxy`
+- `nameid`
+- `nbf`
+- `netbios_name`
+- `nickname`
+- `nonce`
+- `oid`
+- `on_prem_id`
+- `onprem_sam_account_name`
+- `onprem_sid`
+- `openid2_id`
+- `origin_header`
+- `password`
+- `platf`
+- `polids`
+- `pop_jwk`
+- `preferred_username`
+- `previous_refresh_token`
+- `primary_sid`
+- `prov_data`
+- `puid`
+- `pwd_exp`
+- `pwd_url`
+- `rdp_bt`
+- `redirect_uri`
+- `refresh_token`
+- `refresh_token_issued_on`
+- `refreshtoken`
+- `request_nonce`
+- `resource`
+- `rh`
+- `role`
+- `roles`
+- `rp_id`
+- `rt_type`
+- `scope`
+- `scp`
+- `secaud`
+- `sid`
+- `sid`
+- `signature`
+- `signin_state`
+- `source_anchor`
+- `src1`
+- `src2`
+- `sub`
+- `target_deviceid`
+- `tbid`
+- `tbidv2`
+- `tenant_ctry`
+- `tenant_display_name`
+- `tenant_id`
+- `tenant_region_scope`
+- `tenant_region_sub_scope`
+- `thumbnail_photo`
+- `tid`
+- `tokenAutologonEnabled`
+- `trustedfordelegation`
+- `ttr`
+- `unique_name`
+- `upn`
+- `user_agent`
+- `user_setting_sync_url`
+- `username`
+- `uti`
+- `ver`
+- `verified_primary_email`
+- `verified_secondary_email`
+- `vnet`
+- `vsm_binding_key`
+- `wamcompat_client_info`
+- `wamcompat_id_token`
+- `wamcompat_scopes`
+- `wids`
+- `win_ver`
+- `x5c_ca`
+- `xcb2b_rclient`
+- `xcb2b_rcloud`
+- `xcb2b_rtenant`
+- `ztdid`
+
+注
+
+`xms_` で始まる要求はすべて、制限付きです。
+
+#### SAML 制限付き要求セット
+
+次の表に、制限付き要求セットに含まれる SAML 要求を示します。
+
+制限付き要求の種類 (URI):
+
+- `http://schemas.microsoft.com/2012/01/devicecontext/claims/ismanaged`
+- `http://schemas.microsoft.com/2014/02/devicecontext/claims/isknown`
+- `http://schemas.microsoft.com/2014/03/psso`
+- `http://schemas.microsoft.com/2014/09/devicecontext/claims/iscompliant`
+- `http://schemas.microsoft.com/claims/authnmethodsreferences`
+- `http://schemas.microsoft.com/claims/groups.link`
+- `http://schemas.microsoft.com/identity/claims/accesstoken`
+- `http://schemas.microsoft.com/identity/claims/acct`
+- `http://schemas.microsoft.com/identity/claims/agegroup`
+- `http://schemas.microsoft.com/identity/claims/aio`
+- `http://schemas.microsoft.com/identity/claims/identityprovider`
+- `http://schemas.microsoft.com/identity/claims/objectidentifier`
+- `http://schemas.microsoft.com/identity/claims/openid2_id`
+- `http://schemas.microsoft.com/identity/claims/puid`
+- `http://schemas.microsoft.com/identity/claims/scope`
+- `http://schemas.microsoft.com/identity/claims/tenantid`
+- `http://schemas.microsoft.com/identity/claims/xms_et`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationinstant`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/confirmationkey`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/denyonlyprimarygroupsid`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/denyonlyprimarysid`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/denyonlywindowsdevicegroup`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/expiration`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/expired`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/groups`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/groupsid`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/ispersistent`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/samlissuername`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/wids`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsdeviceclaim`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsdevicegroup`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsfqbnversion`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowssubauthority`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsuserclaim`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/authentication`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/authorizationdecision`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/denyonlysid`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/privatepersonalidentifier`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/spn`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`
+- `http://schemas.xmlsoap.org/ws/2009/09/identity/claims/actor`
+
+これらの要求\*は既定では\*制限されますが、[カスタム署名キー*](https://learn.microsoft.com/ja-jp/entra/identity-platform/jwt-claims-customization#configure-a-custom-signing-key)がある場合 は制限されません。 アプリ マニフェストで `acceptMappedClaims` を設定しないでください。
+
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/primarygroupsid`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid`
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname`
+
+これらの要求\*は既定では\*制限されますが、[カスタム署名キー*](https://learn.microsoft.com/ja-jp/entra/identity-platform/jwt-claims-customization#configure-a-custom-signing-key)がある場合 は制限されません：
+
+- `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`
+- `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`
+
+### 要求のカスタマイズに使用されるポリシーのプロパティ
+
+含められる要求と、データのソースを制御するには、要求のカスタマイズに対するポリシーのプロパティを使用します。 ポリシーがない場合、システムは、次の要求が含まれるトークンを発行します。
+
+- コア要求セット。
+- 基本要求セット。
+- アプリケーションが受信することを選択した、[省略可能な要求](https://learn.microsoft.com/ja-jp/entra/identity-platform/optional-claims)。
+
+注
+
+コア要求セット内の要求については、このプロパティの設定に関係なく、すべてのトークンに提示されます。
+
+| 糸 | データ型 | まとめ |
+| --- | --- | --- |
+| **IncludeBasicClaimSet** | ブール値 (True または False) | このポリシーの影響を受けるトークンに、基本要求セットを含めるかどうかを決定します。 True に設定されている場合、基本要求セット内のすべての要求が、ポリシーの影響を受けるトークンに出力されます。 False に設定されている場合、基本要求セット内の要求は、同じポリシーの要求スキーマ プロパティに個別に追加されない限り、トークンに追加されません。 |
+| **ClaimsSchema** | 1 つ以上の要求スキーマ エントリを含む JSON BLOB | 基本要求セットおよびコア要求セットに加えて、このポリシーの影響を受けるトークンに含める要求を定義します。 このプロパティで定義されている要求スキーマ エントリごとに、特定の情報が必要です。 データのソース (**Value**、**Source/ID ペア**、または **Source/ExtensionID ペア**) と、**要求の種類** (**JWTClaimType** または **SamlClaimType** として出力される) を指定します。 |
+
+#### 要求スキーマ エントリ要素
+
+- **Value** - 要求で出力されるデータとして静的な値を定義します。
+- **SAMLNameForm**- この要求の NameFormat 属性の値を定義します。 存在する場合、使用可能な値は次のとおりです。
+    - `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`
+    - `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`
+    - `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
+- **Source/ID ペア** - 要求のデータのソースを定義します。
+- **Source/ExtensionID ペア** - 要求のデータのソースであるディレクトリ拡張属性を定義します。 詳細については、「[要求でディレクトリ拡張属性を使用する](https://learn.microsoft.com/ja-jp/entra/identity-platform/schema-extensions)」を参照してください。
+- **要求の種類** - **JwtClaimType** および **SamlClaimType**要素は、この要求スキーマ エントリが、どの要求を参照するかを定義します。
+    - **JwtClaimType** には、JWT で出力される要求の名前を含める必要があります。
+    - **SamlClaimType** には、SAML トークンで出力される要求の URI を含める必要があります。
+
+**Source** 要素を、次の表のいずれかの値に設定します。
+
+| 送信元の値 | 要求内のデータ |
+| --- | --- |
+| `user` | User オブジェクトのプロパティ。 |
+| `application` | アプリケーション (クライアント) サービス プリンシパルのプロパティ。 |
+| `resource` | リソース サービス プリンシパルのプロパティ。 |
+| `audience` | トークンのオーディエンスであるサービス プリンシパル (クライアントまたはリソースのサービス プリンシパル) のプロパティ。 |
+| `company` | リソース テナントの Company オブジェクトのプロパティ。 |
+| `transformation` | 要求の変換。 この要求を使用する場合、**TransformationID** 要素を、要求の定義に含める必要があります。 **TransformationID** 要素は、この要求のデータを生成する方法を定義する、**ClaimsTransformation** プロパティの変換エントリの ID 要素と一致する必要があります。 |
+
+ID 要素は、要求の値を提供するソースのプロパティを特定します。 次の表に、Source の各値に対する ID 要素の値を示します。
+
+| source | ID | 説明 |
+| --- | --- | --- |
+| `user` | `surname` | ユーザーの姓。 |
+| `user` | `givenname` | ユーザーの姓名の名。 |
+| `user` | `displayname` | ユーザーの表示名です。 |
+| `user` | `objectid` | ユーザーのオブジェクト ID。 |
+| `user` | `mail` | ユーザーのメール アドレス。 |
+| `user` | `userprincipalname` | ユーザーのユーザー プリンシパル名。 |
+| `user` | `department` | ユーザーの部署。 |
+| `user` | `onpremisessamaccountname` | ユーザーのオンプレミスの SAM アカウント名。 |
+| `user` | `netbiosname` | ユーザーの NetBios 名。 |
+| `user` | `dnsdomainname` | ユーザーの DNS ドメイン名。 |
+| `user` | `onpremisesecurityidentifier` | ユーザーのオンプレミスのセキュリティ ID。 |
+| `user` | `companyname` | ユーザーの組織名。 |
+| `user` | `streetaddress` | ユーザーの番地。 |
+| `user` | `postalcode` | ユーザーの郵便番号。 |
+| `user` | `preferredlanguage` | ユーザーの、優先する言語。 |
+| `user` | `onpremisesuserprincipalname` | ユーザーのオンプレミスの UPN。 代替 ID を使用する場合、オンプレミスの属性 `userPrincipalName` が `onPremisesUserPrincipalName` 属性と同期されます。 この属性は、代替 ID が構成されている場合にのみ使用できます。 |
+| `user` | `mailnickname` | ユーザーのメール ニックネーム。 |
+| `user` | `extensionattribute1` | 拡張属性 1。 |
+| `user` | `extensionattribute2` | 拡張属性 2。 |
+| `user` | `extensionattribute3` | 拡張属性 3。 |
+| `user` | `extensionattribute4` | 拡張属性 4。 |
+| `user` | `extensionattribute5` | 拡張属性 5。 |
+| `user` | `extensionattribute6` | 拡張属性 6。 |
+| `user` | `extensionattribute7` | 拡張属性 7。 |
+| `user` | `extensionattribute8` | 拡張属性 8。 |
+| `user` | `extensionattribute9` | 拡張属性 9。 |
+| `user` | `extensionattribute10` | 拡張属性 10。 |
+| `user` | `extensionattribute11` | 拡張属性 11。 |
+| `user` | `extensionattribute12` | 拡張属性 12。 |
+| `user` | `extensionattribute13` | 拡張属性 13。 |
+| `user` | `extensionattribute14` | 拡張属性 14。 |
+| `user` | `extensionattribute15` | 拡張属性 15。 |
+| `user` | `othermail` | ユーザーの他のメール。 |
+| `user` | `country` | ユーザーの国/地域。 |
+| `user` | `city` | ユーザーの市区町村。 |
+| `user` | `state` | ユーザーの都道府県。 |
+| `user` | `jobtitle` | ユーザーの役職。 |
+| `user` | `employeeid` | ユーザーの従業員 ID。 |
+| `user` | `facsimiletelephonenumber` | ユーザーのファックスの電話番号。 |
+| `user` | `assignedroles` | ユーザーに割り当てられたアプリ ロールの一覧。 |
+| `user` | `accountEnabled` | ユーザー アカウントが有効かどうかを示します。 |
+| `user` | `consentprovidedforminor` | 未成年者に対する同意が提供されたかどうかを示します。 |
+| `user` | `createddatetime` | ユーザー アカウントが作成された日時。 |
+| `user` | `creationtype` | ユーザー アカウントがどのように作成されたかを示します。 |
+| `user` | `lastpasswordchangedatetime` | パスワードが最後に変更された日時。 |
+| `user` | `mobilephone` | ユーザーの携帯電話。 |
+| `user` | `officelocation` | ユーザーのオフィスの所在地。 |
+| `user` | `onpremisesdomainname` | ユーザーのオンプレミスのドメイン名。 |
+| `user` | `onpremisesimmutableid` | ユーザーのオンプレミスの不変 ID。 |
+| `user` | `onpremisessyncenabled` | オンプレミスの同期が有効かどうかを示します。 |
+| `user` | `preferreddatalocation` | ユーザーの、優先されるデータの場所を定義します。 |
+| `user` | `proxyaddresses` | ユーザーのプロキシ アドレス。 |
+| `user` | `usertype` | ユーザー アカウントの種類。 |
+| `user` | `telephonenumber` | ユーザーの会社またはオフィスの電話。 |
+| `application`、`resource`、`audience` | `displayname` | オブジェクトの表示名。 |
+| `application`、`resource`、`audience` | `objectid` | オブジェクトの ID。 |
+| `application`、`resource`、`audience` | `tags` | オブジェクトのサービス プリンシパル タグ。 |
+| `company` | `tenantcountry` | テナントの国/地域。 |
+
+ユーザー オブジェクトで使用可能な複数値要求ソースは、Active Directory Connect から同期された複数値の拡張属性のみです。 その他のプロパティ (`othermails` や `tags` など) は、複数値ではありますが、ソースとして選択されたときに出力される値は 1 つだけです。
+
+制限付き要求セット内の要求の名前と URI は、要求の種類の要素に使用することはできません。
+
+#### グループ フィルター
+
+- **文字列** - GroupFilter
+- **データ型:** - JSON BLOB
+- **概要** - このプロパティを使用して、グループ要求に含めるユーザーのグループにフィルターを適用します。 このプロパティは、トークンのサイズを小さくする便利な方法です。
+- **MatchOn:** - フィルターを適用するグループ属性を特定します。 **MatchOn**プロパティは、次のいずれかの値に設定します。
+    - `displayname` - グループの表示名。
+    - `samaccountname` - オンプレミスの SAM アカウント名。
+- **Type** - **MatchOn** プロパティで選択された属性に適用するフィルターの種類を定義します。 **Type**プロパティは、次のいずれかの値に設定します。
+    - `prefix` - **MatchOn** プロパティの先頭が、指定された **Value** プロパティであるグループを含めます。
+    - `suffix` - **MatchOn** プロパティの末尾が、指定された **Value** プロパティであるグループを含めます。
+    - `contains` - **MatchOn** プロパティに、指定された **Value** プロパティが含まれるグループを含めます。
+
+#### 要求の変換
+
+- **文字列** - ClaimsTransformation
+- **データ型** - 1 つ以上の変換エントリを含む JSON BLOB
+- **概要** - このプロパティを使用して、共通の変換をソース データに適用し、要求スキーマで指定された要求の出力データを生成します。
+- **ID** - TransformationID 要求スキーマ エントリの変換エントリを参照します。 この値は、このポリシー内の変換エントリごとに一意である必要があります。
+- **TransformationMethod** - 要求のデータを生成するときに実行される操作を特定します。
+
+選択した方法に基づいて、一連の入力と出力が想定されます。 **InputClaims** 要素、**InputParameters** 要素、**OutputClaims** 要素を使用して入出力を定義します。
+
+| トランスフォーメーションメソッド | 想定される入力 | 想定される出力 | 説明 |
+| --- | --- | --- | --- |
+| **接続** | string1、string2、separator | 出力要求 | 入力文字列の間に区切り記号を使用して、その文字列を結合します。 例えば、string1:`foo@bar.com`、string2:`sandbox`、separator:`.` の結果は、出力要求: `foo@bar.com.sandbox` になります。 |
+| **ExtractMailPrefix** | 電子メールまたは UPN | 抽出された文字列 | ユーザーの UPN またはメール アドレスの値を格納する、拡張属性 1-15 または他のディレクトリ拡張。 たとえば、「 `johndoe@contoso.com` 」のように入力します。 メール アドレスのローカル部分を抽出します。 例えば、mail:`foo@bar.com` の結果は、出力要求: `foo` になります。 @ 記号がない場合、元の入力文字列が返されます。 |
+| **ToLowercase()** | 文字列 | 出力文字列 | 選択した属性の文字を小文字に変換します。 |
+| **ToUppercase()** | 文字列 | 出力文字列 | 選択した属性の文字を大文字に変換します。 |
+| **RegexReplace()** |  |  | RegexReplace() 変換は、入力パラメーターとして次を受け入れます。- パラメーター1：正規表現入力としてのユーザー属性- ソースを複数値として信頼するオプション‐正規表現パターン‐置換パターン。 置換パターンには、正規表現出力グループを指す参照、および追加の入力パラメーターと共に、静的テキスト形式を含めることができます。 |
+
+- **InputClaims** - 要求スキーマ エントリから変換にデータを渡すために使用されます。 **ClaimTypeReferenceId**、**TransformationClaimType**、**TreatAsMultiValue**という 3 つの属性があります。
+    - **ClaimTypeReferenceId** - 要求スキーマ エントリの ID 要素と結合され、該当する入力要求を検索します。
+    - **TransformationClaimType** は、この入力に一意の名前を指定します。 この名前は、変換方法に対する想定される入力のいずれかと一致する必要があります。
+    - **TreatAsMultiValue** は、変換の適用対象がすべての値か、それとも最初の値のみかを示すブール値のフラグです。 既定では、複数値の要求における、最初の要素にのみ変換が適用されます。 この値を true に設定すると、すべてに適用されます。 複数値の要求として処理する可能性が高い入力要求の例として、ProxyAddresses と groups の 2 つがあります。
+- **InputParameters** - 定数値を変換に渡します。 この要素には 2 つの属性があります。**Value** と **ID**です。
+    - **Value** は、渡される実際の定数値です。
+    - **ID** は、入力に一意の名前を指定するときに使用されます。 この名前は、変換方法に対する想定される入力のいずれかと一致する必要があります。
+- **OutputClaims** - 変換によって生成されたデータを保持し、要求スキーマ エントリに関連付けます。 この要素には 2 つの属性があります。**ClaimTypeReferenceId** と **TransformationClaimType**です。
+    - **ClaimTypeReferenceId** は要求スキーマ エントリの ID と結合され、該当する出力要求を検索します。
+    - **TransformationClaimType** は、出力に一意の名前を指定するときに使用されます。 この名前は、変換方法に対する想定される出力のいずれかと一致する必要があります。
+
+#### 例外と制限事項
+
+**SAML NameID と UPN** - NameID と UPN の値のソースとなる属性と、許可される要求変換には、制限があります。 カスタム要求プロバイダー属性は、MICROSOFT ENTRA ID SAML SSO では NameID ソースとして使用できません。
+
+| source | ID | 説明 |
+| --- | --- | --- |
+| `user` | `mail` | ユーザーのメール アドレス。 |
+| `user` | `userprincipalname` | ユーザーのユーザー プリンシパル名。 |
+| `user` | `onpremisessamaccountname` | オンプレミスの Sam アカウント名 |
+| `user` | `employeeid` | ユーザーの従業員 ID。 |
+| `user` | `telephonenumber` | ユーザーの会社またはオフィスの電話。 |
+| `user` | `extensionattribute1` | 拡張属性 1。 |
+| `user` | `extensionattribute2` | 拡張属性 2。 |
+| `user` | `extensionattribute3` | 拡張属性 3。 |
+| `user` | `extensionattribute4` | 拡張属性 4。 |
+| `user` | `extensionattribute5` | 拡張属性 5。 |
+| `user` | `extensionattribute6` | 拡張属性 6。 |
+| `user` | `extensionattribute7` | 拡張属性 7。 |
+| `user` | `extensionattribute8` | 拡張属性 8。 |
+| `user` | `extensionattribute9` | 拡張属性 9。 |
+| `user` | `extensionattribute10` | 拡張属性 10。 |
+| `user` | `extensionattribute11` | 拡張属性 11。 |
+| `user` | `extensionattribute12` | 拡張属性 12。 |
+| `user` | `extensionattribute13` | 拡張属性 13。 |
+| `user` | `extensionattribute14` | 拡張属性 14。 |
+| `User` | `extensionattribute15` | 拡張属性 15。 |
+
+次の表に示す変換方法は、SAML NameID に対して許可されています。
+
+| トランスフォーメーションメソッド | 制限 |
+| --- | --- |
+| **ExtractMailPrefix** | なし |
+| **接続** | 結合されているサフィックスは、リソース テナントの確認済みドメインである必要があります。 |
+
+#### アプリケーション ID 付きの発行者
+
+- **文字列** - issuerWithApplicationId
+- **データ型**- ブール値 (True または False)
+    - `True` に設定した場合、ポリシーの影響を受けるトークンの発行者の要求にアプリケーション ID が追加されます。
+    - `False` に設定した場合、ポリシーの影響を受けるトークンの発行者の要求にアプリケーション ID が追加されません。 (既定値)。
+- **概要** - 発行者の要求にアプリケーション ID を含めることができるようにします。 同じアプリケーションの複数のインスタンスが、各インスタンスで一意の要求値を持っていることを確認します。 アプリケーションのカスタム署名キーが構成されていない場合、この設定は無視されます。
+
+#### 対象ユーザーのオーバーライド
+
+- **文字列** - audienceOverride
+- **データ型** - 文字列
+- **概要** - アプリケーションに送信されたオーディエンス要求のオーバーライドを可能にします。 指定した値は有効な絶対 URI である必要があります。 アプリケーションのカスタム署名キーが構成されていない場合、この設定は無視されます。
 <!-- /MSL-PAGE -->

@@ -9,8 +9,6 @@ Pages in this file: 28
 ## Microsoft Entra ID Protection のドキュメント - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection
-- Service: entra-id-protection
-- Article date: 2025-03-07
 - Summary: Microsoft Entra ID Protection を使用して組織内の ID のリスクを特定し、対処する方法について説明します。
 
 Microsoft Entra ID Protection を使用して組織内の ID のリスクを特定し、対処する方法について説明します。
@@ -51,8 +49,6 @@ Microsoft Entra ID Protection を使用して組織内の ID のリスクを特�
 ## B2B ユーザー向けの Microsoft Entra ID Protection - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-b2b
-- Service: entra-id-protection
-- Article date: 2025-08-06
 - Summary: B2B ユーザーに Microsoft Entra ID Protection を使用して組織をセキュリティで保護する方法について説明します。 アカウントのブロックを解除する利点と手順について説明します。
 
 組織の資格情報を使用して、別の組織にゲストとしてサインインできます。 このプロセスは、[企業間または B2B コラボレーション](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)と呼ばれます。 組織は、資格情報が [危険にさら](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-risks)されていると見なされた場合にユーザーのサインインをブロックするように条件付きアクセス ポリシーを構成できます。 Microsoft Entra ID Protection は、B2B ユーザーを含む Microsoft Entra ユーザーの侵害された資格情報を検出します。 資格情報が侵害されたと検出された場合は、他のユーザーがあなたのパスワードを持っていて、不正に使用している可能性があることを意味します。 アカウントのリスクが高まるのを防ぐには、パスワードを安全にリセットし、悪意のある人物が侵害されたパスワードを使用できないようにすることが重要です。
@@ -111,8 +107,6 @@ B2B コラボレーション ユーザーのユーザー リスクは、ホー�
 ## Microsoft Entra ID 保護 のリスクベースのアクセス ポリシー - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies
-- Service: entra-id-protection
-- Article date: 2026-11-03
 - Summary: リスクに基づく条件付きアクセス ポリシーを識別する
 
 リスクベースのアクセス制御ポリシーを適用して、サインインまたはユーザーが危険にさらされていることが検出されたときに組織を保護できます。
@@ -233,8 +227,6 @@ Microsoft Entra 多要素認証の詳細については、「 [しくみ: Micros
 ## リスク検出とは - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-risks
-- Service: entra-id-protection
-- Article date: 2026-10-21
 - Summary: 各リスク イベントの種類の説明と共に、リスク検出とそれに対応するリスク イベントの種類の完全な一覧を確認します。
 
 Microsoft Entra ID 保護 は、組織内の疑わしいアクティビティを識別するために使用できる、幅広いリスク検出を提供できます。 この記事に含まれる表は、ライセンス要件を含むサインインとユーザー リスク検出の一覧、または検出がリアルタイムまたはオフラインで行われるかどうかをまとめたものです。 各リスク検出の詳細については、次の表を参照してください。
@@ -290,9 +282,11 @@ Note
 | Microsoft Entra脅威インテリジェンス (ユーザー) | リアルタイムまたはオフライン | Nonpremium | investigationsThreatIntelligence |
 | プライマリ更新トークン (PRT) へのアクセス試行の可能性 | Offline | Premium | attemptedPrtAccess |
 | 疑わしい API トラフィック | Offline | Premium | suspiciousAPITraffic |
+| 疑わしい認証識別子の再利用 | Offline | Nonpremium | suspiciousAuthenticationIdentifierReuse |
 | 疑わしい資格情報の追加 | Real-time | Premium | suspiciousCredentialAddition |
 | 疑わしい送信パターン | Offline | Premium | suspiciousSendingPatterns |
 | ユーザーが疑わしいアクティビティを報告しました | Offline | Premium | userReportedSuspiciousActivity |
+| 弱いパスワードまたは一般的なパスワードが使用されている | Real-time | Premium | WeakCommonCredential |
 
 ^ **追加のリスク検出** の riskEventType は、Microsoft Entra ID Free または Microsoft Entra ID P1 を持つテナントの *汎用* です。 危険なものが検出されましたが、Microsoft Entra ID P2 ライセンスがないと詳細は利用できません。
 
@@ -527,6 +521,13 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID P2
 
+#### 疑わしい認証識別子の再利用
+
+このリスク検出は、複数のユーザーまたはテナント間で通常とは異なる再利用を示す認証識別子に関連付けられているサインインを識別します。 これらの識別子は通常共有されないため、再利用は、攻撃者が複数のアカウントで同じ識別子を使用しており、ユーザーのアカウントが侵害されていることを示している可能性があります。
+
+- オフラインで計算されます。
+- ライセンス要件: Microsoft Entra ID Free または Microsoft Entra ID P1。
+
 #### 疑わしい資格情報の追加
 
 この検出は、疑わしい状況で新しい認証方法がアカウントに追加されるタイミングを識別します。 このアクティビティは、攻撃者がアカウントにアクセスし、新しい資格情報を登録したことを示している可能性があります。
@@ -549,6 +550,13 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 
 - オフラインで計算される
 - ライセンス要件: Microsoft Entra ID P2
+
+#### 弱いパスワードまたは一般的なパスワードが使用されている
+
+この検出により、一般的に使用されるパスワードまたは既知の脆弱なパスワードと一致するパスワードを使用してサインインするユーザーが識別されます。 Microsoft Entra ID 保護は、漏洩した資格情報インテリジェンスを使用して、頻繁に侵害されたパスワードを特定し、認証時に資格情報を評価します。 ユーザーの資格情報が一致すると、ユーザーのリスクが昇格されます。
+
+- リアルタイムで計算
+- ライセンス要件: Microsoft Entra ID P2
 <!-- /MSL-PAGE -->
 
 ---
@@ -557,8 +565,6 @@ Microsoft Entra 脅威インテリジェンスは、ユーザーにとって通�
 ## Microsoft Entra ID 保護での統一されたユーザー リスクシグナル - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-unified-risk
-- Service: entra-id-protection
-- Article date: 2026-06-30
 - Summary: 統合されたユーザー リスクシグナルが、複合ユーザー リスクを計算するためにMicrosoft Entra ID 保護とMicrosoft Defender全体の ID リスクを関連付ける方法について説明します。
 
 Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、およびその他のMicrosoftセキュリティ製品からの相関リスク信号を集計することで、ユーザー リスク評価を強化します。 統一されたユーザー リスクシグナルは、アラートを分離して評価する代わりに、製品間で ID 関連のシグナルを関連付け、同じ時間枠内でまとめて評価します。 この複合アプローチは、個々のアラートが見逃す可能性がある調整された攻撃またはステルス攻撃を検出します。
@@ -709,8 +715,6 @@ Microsoft Entraでユーザーのリスクを無視しても戻り続ける場�
 ## Microsoft Entra ID 保護 を使用したユーザーの自己修復 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-user-experience
-- Service: entra-id-protection
-- Article date: 2026-11-03
 - Summary: 管理者がリスクを許可する場合、ユーザーはどのようにしてリスクを自己修復できますか? そうでない場合のエクスペリエンスは何ですか?
 
 Microsoft Entra ID 保護 と条件付きアクセスを使うと、次のことができます。
@@ -793,8 +797,6 @@ IT スタッフは、「 [ユーザーのブロックを解除する](https://le
 ## リスク検出の種類とレベル - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-detection-types
-- Service: entra-id-protection
-- Article date: 2026-06-10
 - Summary: リアルタイム検出とオフライン検出の違いなど、リスク検出とリスク レベルについて説明します。
 
 Microsoft Entra ID 保護 は、組織にテナントでの疑わしいアクティビティに関する情報を提供し、さらにリスクが発生するのを防ぐために迅速に対応できるようにします。 リスク検出は、ディレクトリ内のユーザー アカウントとサービス プリンシパルに関連する疑わしいアクティビティや異常なアクティビティを含めることができる強力なリソースです。 ID Protection のリスク検出は、個々のユーザーまたはサインイン イベントにリンクし、 [危険なユーザー レポート](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports)で見つかった全体的なユーザー リスク スコアに貢献できます。
@@ -876,8 +878,6 @@ ID 保護は、認証後にリアルタイムまたはオフラインでいく�
 ## ID 保護リスク レポート - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports
-- Service: entra-id-protection
-- Article date: 2025-11-05
 - Summary: Microsoft Entra ID Protection リスク レポートにアクセスし、フィルター処理し、使用して、ユーザーとサインインを危険または確認された侵害としてマークする方法について説明します。
 
 Microsoft Entra ID Protection は、ID ベースのリスクを自動的に検出して対応することで、組織を保護するのに役立ちます。 自動修復は多くの脅威を処理しますが、状況によっては手動による調査とアクションが必要な場合があります。 ID Protection リスク レポートには、ユーザー、サインイン、ワークロード ID に影響を与える潜在的なセキュリティ上の脅威を特定、調査、対応するために必要な分析情報が表示されます。
@@ -1001,97 +1001,152 @@ Important
 ---
 
 <!-- MSL-PAGE {"url":"entra/id-protection/concept-risky-agents"} -->
-## エージェントの ID 保護 - Microsoft Entra ID Protection
+## 危険なエージェント (プレビュー) - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-agents
-- Service: entra-id-protection
-- Article date: 2026-06-17
-- Summary: 危険なエージェントMicrosoft Entra ID 保護識別する方法について説明します。
+- Summary: 動的エージェントリスクがセキュリティシグナルを組み合わせて、Microsoft Entra ID 保護の危険なエージェントに優先順位を付け、調査し、対応するのに役立つ方法について説明します。
 
-組織が自律 AI エージェントを導入、構築、デプロイするにつれて、それらのエージェントを監視および保護する必要性が重要になります。 Microsoft Entra ID 保護は、[Microsoft Entra エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id)によって提供されるエージェント ID を持つエージェントに対する ID ベースのリスクを自動的に検出して対応することで、組織を保護するのに役立ちます。
+Microsoft Securityは、動的エージェント リスク (プレビュー) を備えた包括的なエージェント リスク評価を提供し、Microsoft Entra ID 保護、Microsoft Defender、およびMicrosoft Purviewからの相関シグナルを組み合わせたものです。 アラートを分離して評価する代わりに、関連するランタイム アラートをエージェントの公開状況と影響範囲と共に評価して、個々のアラートが見逃す可能性がある攻撃パターンを特定します。 これにより、調査と修復の優先順位付けが可能になり、agentic flows 用に構成された有効なリスクベースの条件付きアクセス ポリシーをトリガーできます。
+
+**この記事では**
+
+- 前提条件。
+- 動的エージェント リスクのしくみ。
+- ID Protection エージェントのリスク検出。
+- レポートを表示。
+- リスクを調査。
+- エージェントのリスクベースの条件付きアクセス。
+- Microsoft Graphとエクスポート。
+- 関連するコンテンツ。
 
 ### [前提条件]
 
-#### 役割
+#### ローカル エージェント
 
-Risky Agent レポートを使用するには、次のいずれかの管理者ロールが割り当てられている必要があります。
-
-- [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)
-- [セキュリティ オペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-operator)
-- [セキュリティリーダー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader)
-
-エージェント リスクを条件として使用するポリシーを構成するには、 [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) ロールが割り当てられている必要があります。
+Windows デバイスでローカルに実行されるサポート対象のエージェントの場合は、[Microsoft Defender for Endpoint (プレビュー) による AI エージェントのランタイム保護](https://learn.microsoft.com/ja-jp/defender-endpoint/ai-agent-runtime-protection-overview)を有効にします。 悪意のあるプロンプトと危険なアクションを検出し、調査のためにアラートを生成します。
 
 #### ライセンス
 
-間もなく、エージェントの ID 保護では、Microsoft Entra エージェント IDを介してエージェントに保護を拡張するために、[Microsoft Agent 365 ライセンス](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)[が](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id#how-to-get-started)必要になります。
+- 動的エージェント リスクには**Microsoft 365 E7**が必要です。
+- エージェントの ID 保護には、次のいずれかのライセンス プランが必要です。
+    - **Microsoft 365 E7** には、Microsoft Agent 365 と Microsoft Entra スイート が含まれます。
+    - **Microsoftエージェント 365** ライセンスは、少なくとも Microsoft Entra ID P2 または Microsoft 365 E5 とペアリングされています。
 
-### 動作方法
+詳細については、「[Microsoft Agent 365 のプランと価格](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing)」を参照してください。
 
-エージェントはユーザーに代わって自律的に動作できるため、一意のサインイン動作を表示できます。 エージェントは、イニシアチブを取り、機密データと対話し、大規模に運用できます。 エージェントのMicrosoft Entra ID 保護は、これらの機能に関連するリスクを識別して軽減します。 **学習モード** では、十分なアクティビティ履歴がないエージェントの動作アラートが自動的に抑制され、オンボード中や非アクティブな期間後に誤検知が防止されます。 別の検出処理が並行して実行され、初期段階での真に悪意のある挙動も引き続き検出されるようにします。 エージェントが疑わしい動作を示すと、ID Protection によってアクティビティに危険なフラグが設定されます。
+#### 役割
 
-### リスクに貢献する活動
+次のロールは、Microsoft Entra 管理センターのタスクに適用されます。
 
-次の表に、リスクのフラグが設定されているエージェントに影響を与える可能性がある異常なアクティビティを示します。 現時点では、危険なエージェントのすべてのリスク検出はオフラインです。
+| Task | 必要な役割 |
+| --- | --- |
+| 危険なエージェント レポートを表示します。 | [セキュリティ閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-reader)、 [セキュリティ オペレーター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-operator)、 [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator)、 [コンプライアンス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#compliance-administrator)、 [AI 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-administrator)、 [AI 閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#ai-reader)、 [グローバル閲覧者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-reader)、または [グローバル管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) |
+| 侵害の確認、安全を確認、またはリスクの却下。 | [セキュリティ管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#security-administrator) |
+| リスクベースの条件付きアクセス ポリシーを構成します。 | [条件付きアクセス管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator) |
 
-Note
+### 動的エージェント リスクのしくみ
 
-エージェントがユーザーの委任されたアクセス許可を使用して動作する On-Behalf-of (OBO) フローでは、危険なアクティビティはエージェントではなく **ユーザー** に帰属します。 このアプローチは、他のユーザーのエージェントを中断することなく、侵害されたユーザー セッションでの修復を対象としています。 特に明記されていない限り、この表のリスク検出は自律エージェント アクティビティにのみ適用されます。
+動的エージェント リスクは、Microsoft Defender、Microsoft Purview、およびMicrosoft Entra IDからのシグナルを使用してエージェントの露出、ブラスト半径、ランタイム アクティビティを継続的に評価し、それらを 1 つの全体的なリスク レベルに結合します。 このレポートは、Microsoft Entra 管理センター、Microsoft Defender、Microsoft Purview、および Microsoft Agent 365 で表示できます。 各ディメンションは、エージェントのリスクに関する異なる質問に回答します。
 
-| エージェントのリスク検出 | Description | riskEventType |
+| Dimension | 評価内容 |
+| --- | --- |
+| 露出リスク | エージェントの構成、認証要件、指示、ガードレールに基づいて、エージェントがどの程度攻撃を受けやすいか。 結果は露出インジケーターとして表示され、それぞれに修正方法に関する推奨事項が示されます。 |
+| ブラスト半径 | アクセスできる ID、ツール、データ、接続されたシステム、エージェント、およびローカル エージェントに対して実行されるデバイスに基づいて、エージェントが侵害された場合の潜在的な影響。 |
+| ランタイム リスク | エージェントのアクティビティに関連付けられているセキュリティ アラートと検出。 |
+
+家を考えてみてください。 さらされるリスクは、ロック解除されたドアです。 影響範囲は内側にあるものです。 実行時のリスクは、誰かが実際に侵入を試みることです。
+
+サポートされているエージェントの種類の場合、動的エージェント リスクでは、これらの 3 つのディメンションが、低、中、または高の全体的なレベルに結合されます。
+
+エクスポージャー リスクは、エージェントの構成 (使用できるユーザー、認証が必要かどうか、どの程度自律的に動作するかなど) を調べます。 構成条件が確認されると、リスク レベルの説明に役立つエクスポージャ インジケーターになります。 たとえば、トリガーで実行され、その代わりに意思決定を行うツールを使用するエージェントは、高い自律性を持つ実行としてフラグが設定されます。 各インジケーターは、その状態の固有のリスクによって重み付けされ、インジケーターは開始点に加算されるため、1 つのインジケーターでレベルが設定されません。
+
+また、Exposure によって、影響の大きいアクションに対する人間の承認を追加するなど、推奨事項も生成されます。 各レコメンデーションには独自のレベルがあり、それが対処するインジケーターにアタッチされ、それらの条件が危険なパターンに結合されると重みが追加されます。 インジケーターを修正すると、その全体の貢献が削除されますが、組み合わせの別の部分のみを修正すると、余分な重みが削除されます。
+
+Blast radius は、エージェントの ID、ツール、データ、リソース、接続されたエージェントなど、エージェントが侵害された場合に攻撃者が到達する可能性のあるものをマップし、ローカル エージェントの場合は、エージェントが実行されているデバイスをマップします。 また、Microsoft Defender for Endpoint が重大と識別したデバイス上で実行されているエージェントなどのインジケーターも使用します。
+
+ランタイム リスクは、3 つの製品全体からのアラートと検出に基づいて、悪意のある可能性のあるアクティビティを反映します。 これは、エクスポージャー評価によって特定された弱点の悪用の可能性を示す証拠を提供します。これにより、調査に自信と緊急性が追加されます。 また、構成だけでは見えない公開状態と影響範囲を明らかにできるため、ランタイム データはそれらの側面に反映されます。
+
+アラートは、エージェントが既に持っている弱点と一致すると、より重みを持ちます。 同じアラートの繰り返しはスタックせず、信頼性が高いことが証明された検出はより重みを持ちます。 その後、影響範囲によって潜在的な影響が決まります。 リスクシグナルは調査に優先順位を付けるのに役立ちます。これらは侵害の決定的な証拠ではありません。
+
+リスクは、そのライフサイクルを通じてエージェントに伴います。 エージェントが作成されると、動的エージェント リスクは、その構成とアクセスを評価して、エクスポージャー リスクとブラスト半径を特定し、エージェントが変化するたびにそれらを再計算します。 構成とアクセスの変更は、1 日に数回検出されます。 新しく作成されたエージェントは引き続き評価中であり、すべてのレポートにまだ表示されない場合があります。
+
+エージェントがアクティブになったら、Microsoft Defender、Microsoft Purview、Microsoft Entra ID 保護 は、サポートされている場合、ランタイム リスクについてエージェントを監視します。 全体的なリスクが変化すると、有効になっているリスクベースの条件付きアクセス ポリシーによって新しいレベルが評価され、しきい値に達したエージェントをブロックできます。 全体的なリスクが高くなるには、中または高のランタイム リスク、または管理者による侵害の確認が必要です。 露出とブラスト半径だけでエージェントが中程度に制限されるため、誰かが攻撃する前に危険なセットアップを修正し、高リスクをターゲットとするポリシーによってこれらのエージェントがブロックされないようにすることができます。
+
+リスクの高いエージェントから始めて、優先順位に従ってエージェントを確認します。 Microsoft Defender、Microsoft Entra、Microsoft Purview、Microsoft Agent 365 には、サポートされているエージェントの種類に対して使用可能なリスク ディメンションが表示されるため、作業するポータルから開始できます。
+
+実行時リスクでは、Microsoft Defender XDRまたはMicrosoft Entra ID 保護での調査が必要です。 露出リスクでは、エージェントの推奨事項を所有者と共に確認して対応する必要があります。 影響範囲を抑えるには、エージェントが必要としないアクセス、ツール、接続を削除する必要があります。 Microsoft Entra 管理センターでは、管理者は侵害を確認したり、エージェントを無効にしたり、リスクを無視したり、エージェントが安全であることを確認することができます。
+
+時間の経過とともに、リスクに対するアラートの影響は薄れていき、解決されたアラートは、分類方法に応じて、未解決のアラートよりもより早く薄れていきます。 何も新しく起こらなければ、エージェントはその設定と到達範囲に見合ったレベルに落ち着きます。 数週間前のアラートでは、エージェントを無期限に高リスクに保つことはありません。 その背後にある弱点が残っている場合は、露出リスクによってエージェントがレビュー リストに保持され、アクティビティが戻った場合は、数分以内にレベルが再び上昇します。
+
+動的エージェント リスク評価は、次に対してサポートされます。
+
+| **エージェントの種類** | **評価されるリスク** |
+| --- | --- |
+| 独自の ID で動作するエージェント (例: Microsoft Foundry または Copilot Studio で構築されたエージェント) | ✅ 全体的なリスク ✅ 曝露リスク ✅ ランタイム リスク ✅ 影響範囲 |
+| Windows デバイスで実行されているローカル エージェント | エージェントの各インスタンスについて: ✅ 全体的なリスク ✅ 曝露リスク ✅ ランタイム リスク ✅ 影響範囲 |
+| ユーザーに代わって動作するエージェント (たとえば、Microsoft 365 Copilot で Agent Builder を使用して構築されたエージェント、SharePoint エージェント、Microsoft 365 Agents Toolkit で構築されたエージェント) | ❌ 全体的なリスク ✅ 曝露リスク ❌ ランタイム リスク ✅ 影響範囲 |
+| Microsoft クラウドの外部で実行されているクラウド エージェント | サポートしていません |
+| Windows以外のデバイスで実行されているローカル エージェント | ❌ 全体的なリスク ✅ 曝露リスク ❌ ランタイム リスク ✅ 影響範囲 |
+
+### ID Protection エージェントのリスク検出
+
+Microsoft Entra ID 保護は、他のMicrosoftセキュリティ製品からのシグナルに加えて、独自のエージェント リスク検出を生成します。 これらの検出はオフラインで計算され、自律エージェント アクティビティに適用されます。 On-Behalf-of フローでは、リスクの高いアクティビティが代わりにユーザーのリスクに影響します。
+
+| エージェントのリスク検出 | Description | `riskEventType` |
 | --- | --- | --- |
-| 侵害が確認されました | 管理者がエージェントのセキュリティ侵害を確認しました | adminConfirmedAgentCompromised |
-| 初期の生活の悪意のあるアクティビティ | 新しく作成されたエージェントは、攻撃者のように動作する複数の疑わしい動作パターンをすぐに示しました。 | earlyLifeMaliciousActivity |
-| Entra Directory の情報収集 | エージェントは、疑わしい偵察または危険度の高いディレクトリ操作を実行しました。 | entraDirectoryReconnaissance |
-| 失敗したアクセス試行 | エージェントが承認されていないリソースにアクセスしようとしましたが、アクセスできませんでした。 この検出は、攻撃者が承認されていないリソースに対してエージェントのトークンを再生しようとしていることを示している可能性があります。 | アクセス試行失敗 |
-| Microsoft Entra の脅威インテリジェンス | Microsoft内部および外部の脅威インテリジェンス ソースに基づいて、既知の攻撃パターンと一致するアクティビティを特定しました。 | 脅威インテリジェンスアカウント |
-| サインインの急増 | エージェントは、通常のサインイン頻度と比較して、より多くのサインインを行いました。 このスパイクは、攻撃者がオートメーションまたはツールキットを使用していることを示している可能性があります。 | ログインスパイク |
-| 疑わしい資格情報の使用 | この検出は、新しい資格情報がエージェント ブループリントに追加され、実際に使用されるときにフラグを設定します。 | 不審な資格情報の使用 |
-| 未知のリソース アクセス | エージェントが通常アクセスしないリソースを対象とします。 この検出は、攻撃者がエージェントの意図した目的を超えて機密性の高いリソースにアクセスしようとしていることを意味する可能性があります。 | 見慣れないリソースアクセス |
+| 侵害が確認されました | 管理者がエージェントのセキュリティ侵害を確認しました | `adminConfirmedAgentCompromised` |
+| 初期の生活の悪意のあるアクティビティ | 新しく作成されたエージェントは、攻撃者のように動作する複数の疑わしい動作パターンをすぐに示しました。 | `earlyLifeMaliciousActivity` |
+| Microsoft Entra ディレクトリ偵察 | エージェントは、疑わしい偵察または危険度の高いディレクトリ操作を実行しました。 | `entraDirectoryReconnaissance` |
+| 失敗したアクセス試行 | エージェントが承認されていないリソースにアクセスしようとしましたが、アクセスできませんでした。 この検出は、攻撃者が承認されていないリソースに対してエージェントのトークンを再生しようとしていることを示している可能性があります。 | `failedAccessAttempt` |
+| Microsoft Entra の脅威インテリジェンス | Microsoft内部および外部の脅威インテリジェンス ソースに基づいて、既知の攻撃パターンと一致するアクティビティを特定しました。 | `threatIntelligenceAccount` |
+| サインインの急増 | エージェントは、通常のサインイン頻度と比較して、より多くのサインインを行いました。 このスパイクは、攻撃者がオートメーションまたはツールキットを使用していることを示している可能性があります。 | `signInSpike` |
+| 疑わしい資格情報の使用 | この検出は、新しい資格情報がエージェント ブループリントに追加され、実際に使用されるときにフラグを設定します。 | `suspiciousCredentialUsage` |
+| 未知のリソース アクセス | エージェントが通常アクセスしないリソースを対象とします。 この検出は、攻撃者がエージェントの意図した目的を超えて機密性の高いリソースにアクセスしようとしていることを意味する可能性があります。 | `unfamiliarResourceAccess` |
 
-### 危険なエージェント レポートを表示する
+誤検知を回避するために、Microsoft Entra ID 保護は、アクティビティ履歴が不十分なエージェントの動作アラートを抑制する学習モード期間を実行します。ただし、その間に発生する可能性がある初期の悪意のあるアクティビティ検出を除きます。
 
-**危険なエージェント** レポートには、危険な動作のフラグが設定されたすべてのエージェントの一覧が表示されます。 危険なエージェントの概要が [ID 保護ダッシュボード](https://learn.microsoft.com/ja-jp/entra/id-protection/id-protection-dashboard)に表示されます。 このスナップショット ビューでは、リスク レベル別にリスクのフラグが設定されたエージェントの数の概要を示します。 [ **リスクの高いエージェントの表示** ] を選択して、完全なレポートを開きます。
+### レポートを表示する
 
-ID 保護ナビゲーション メニューから **危険なエージェント** レポートに直接移動することもできます。 フィルター処理と並べ替えによって、特定のエージェント、リスク状態、またはリスク レベルを検索します。
+1. 少なくともセキュリティ閲覧者として[Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID 保護**&gt;**危険なエージェント** に移動します。
+3. リスク レベルまたはリスク状態でエージェントをフィルター処理して並べ替えます。
 
-[Image: 危険なエージェント レポートを示すスクリーンショット。]
+エージェントを選択して、全体的なリスク、露出、爆発半径、ランタイム リスク、および裏付けとなる証拠を表示します。
 
-エージェントに対するアクションは、次のようなレポートから直接実行できます。
+### リスクの調査
 
-- **侵害の確認**: 手動調査または自動検出によってアカウントが侵害されていることを確認した後に選択します。 この手順は、さらなる損害を防ぐためにインシデント対応の一環として役立ちます。 侵害を確認すると、リスク レベルが自動的に [高] に設定され、エージェントの **リスク検出**でイベントが作成されます。 このアクションにより、高いエージェント リスクに対するアクセスをブロックするように構成されたリスクベースの条件付きアクセス ポリシーがトリガーされます。
-- **安全な状態を確認**する: 調査後にユーザーを安全としてマークし、リスク レベルを [なし] に設定して、そのユーザーのアクティブなリスク状態をクリアします。 このオプションは、誤検知をマークする場合や、システムが同様のアクティビティにフラグを設定しないようにする場合に使用します。
-- **リスクを却下**: エージェントに対する検出されたリスクが調査後に重要でないと判断された場合、または無害な真の陽性であり、システムが類似の活動を引き続きフラグ付けする必要があることをシステムに通知します。
-- **Disable**: Microsoft Entra IDおよび接続されているアプリ全体でそのエージェントのすべてのサインインを禁止します。
-
-### 危険なエージェントの詳細を表示する
-
-危険なエージェント レポートで、エントリを選択して、そのエージェントの対応するリスク検出を含む完全な詳細を表示します。 すべての ID Protection リスク レポートと同様に、レポートまたは詳細ビューからエージェントに対して直接アクションを実行できます。
-
-**危険なエージェントの詳細** は次のとおりです。
-
-- エージェントの表示名と ID
-- リスクの状態とリスク レベル
-- エージェントの種類とスポンサー (指定されている場合)
-
-また、 **リスク検出** レポートに移動し、[ **エージェントの検出** ] タブを選択して、過去 90 日間までの検出リスク イベントの完全な一覧を表示することもできます。 リスク検出は、調査目的で最大 90 日間保持されます。
-
-[Image: 危険なエージェントの詳細を示すスクリーンショット。]
+1. **調査するエージェントに優先順位を付けます。** リスクの高いエージェントから始めます。
+2. **露出リスクと影響範囲を調査する:**
+    1. **Microsoft Defender**&gt;**アセット**&gt;**AI エージェント** で、エージェントを選択します。
+    2. 関連する検出結果を開き、リンクをクリックしてMicrosoft Defenderにアクセスし、エージェントが到達可能な範囲の詳細とマップを確認します。 エージェントの所有者と推奨事項に対応します。
+3. **実行時のリスクを調査する:**ランタイム アクティビティがリスク レベルを推進する場合は、Microsoft Defender XDRまたはMicrosoft Entra ID 保護で調査できます。
+4. **封じ込めと軽減:**
+    1. **Microsoft Entra ID 保護**&gt;**Risky Agents** で、1 つ以上のエージェントを選択します。
+    2. **侵害を確認** してエージェントを侵害済みとしてマークし、解決まで全体的なリスクを **高** に引き上げます。
+    3. **無効にする**と、すべてのサインインを一時的にブロックできます。
+5. **対処:**
+    1. **Microsoft Entra ID 保護**&gt;**Risky Agents** で、1 つ以上のエージェントを選択します。
+    2. **リスクを却下** は、エージェントのすべてのリスクをクリアします。 同様のランタイム リスクに再度フラグを設定できますが、エクスポージャ リスク インジケーターに再びフラグが設定されることはありません。
+    3. **安全性を確認** すると、誤検知の検出後にリスクがクリアされ、同様の誤検知を防ぐことができます。
 
 ### エージェントのリスクベースの条件付きアクセス
 
-[エージェントの条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)を使用して、危険なエージェントがリソースやその他のエージェントにアクセスするのをブロックするリスク ポリシーを設定します。 この [条件付きアクセス テンプレート](https://aka.ms/CreateAgentRiskPolicy) を使用して、組織内でのこのポリシーの展開を簡略化します。
+[エージェントの条件付きアクセスを](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/agent-id)使用して、全体的なリスクに基づいてエージェントのアクセスをブロックします。 [エージェント リスク ポリシー テンプレート](https://aka.ms/CreateAgentRiskPolicy)から始めます。
 
-### Microsoft Graph
+既存のポリシーで複合された Dynamic agent risk が評価されるようになったため、より多くのエージェントがしきい値を満たす可能性があります。 ポリシーを適用する前に、レポート専用モードで結果を確認します。
 
-また、Microsoft Graph APIを使用して、危険なエージェント クエリを実行することもできます。 [ID Protection API](https://learn.microsoft.com/ja-jp/graph/api/resources/identityprotection-overview) には 2 つのコレクションがあります。
+### Microsoft Graph とエクスポート
 
-- `riskyAgents`
-- `agentRiskDetections`
+[Microsoft Graph ID 保護 API を使用します](https://learn.microsoft.com/ja-jp/graph/api/resources/identityprotection-overview):
 
-### リスク データのエクスポート
+- [`/identityProtection/riskyAgents`](https://learn.microsoft.com/ja-jp/graph/api/riskyagent-list?view=graph-rest-beta&preserve-view=true): Dynamic agent のリスクを照会します。
+- [`/identityProtection/agentRiskDetections`](https://learn.microsoft.com/ja-jp/graph/api/identityprotectionroot-list-agentriskdetections?view=graph-rest-beta&preserve-view=true): Microsoft Entra ID 保護 のランタイム検出をクエリします。
 
-データをエクスポートするには、[Microsoft Entra IDで診断設定](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-export-risk-data)を構成して、リスク データをLog Analytics ワークスペースに送信したり、ストレージ アカウントにアーカイブしたり、イベント ハブにストリーミングしたり、SIEM ソリューションに送信したりできます。
+`RiskyAgents`を構成して、`AgentRiskEvents` と  のデータを Log Analytics、ストレージ アカウント、イベント ハブ、またはパートナー SIEM にエクスポートします。
+
+Note
+
+動的エージェントのリスクに関する一部の詳細は、これらのエンドポイントまたはテーブルには含まれません。
 <!-- /MSL-PAGE -->
 
 ---
@@ -1100,8 +1155,6 @@ ID 保護ナビゲーション メニューから **危険なエージェント*
 ## 危険なユーザー レポート - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risky-user-report
-- Service: entra-id-protection
-- Article date: 2025-11-05
 - Summary: Microsoft Entra ID 保護 の危険なユーザー レポートについて説明します
 
 どのユーザーが危険にさらされているのか、 *なぜ* 危険にさらされているかを知ることは、セキュリティ管理者と ID 管理者の重要な責任です。 Microsoft Entra ID 保護 の危険なユーザー レポートには、リスク データの概要とアクティビティのタイムラインと共に、完全なレポートが用意されています。
@@ -1178,8 +1231,6 @@ ID リスク スコアは、危険なユーザー レポートから選択した
 ## Microsoft Entra ID 保護を使ったワークロード ID のセキュリティ保護 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/concept-workload-identity-risk
-- Service: entra-workload-id
-- Article date: 2025-08-06
 - Summary: Microsoft Entra ID 保護におけるワークロードのアイデンティティ リスク
 
 Microsoft Entra ID 保護は、ワークロード ID を検出、調査、修復して、ユーザー ID に加えてアプリケーションとサービス プリンシパルを保護できます。
@@ -1290,8 +1341,6 @@ ID Protection を使用すると、ワークロード IDのリスクを調査す
 ## Microsoft Entra ID 保護の展開の計画 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/how-to-deploy-identity-protection
-- Service: entra-id-protection
-- Article date: 2025-08-06
 - Summary: Microsoft Entra ID 保護をデプロイするプランを作成します。
 
 Microsoft Entra ID 保護は、ID ベースのリスクを検出して報告し、管理者がこれらのリスクを調査して修復して、組織の安全とセキュリティを維持できるようにします。 リスク データは、さらに条件付きアクセスなどのツールに送って、アクセスに関する決定を行ったり、セキュリティ情報イベント管理 (SIEM) ツールに送って、詳細な解析や調査を行ったりすることができます。
@@ -1397,8 +1446,6 @@ ID 保護 API を使用して他のツールに[リスク情報をエクスポ�
 ## Microsoft Entra ID 保護データのエクスポートと使用 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-export-risk-data
-- Service: entra-id-protection
-- Article date: 2025-09-30
 - Summary: Microsoft Entra ID 保護からリスク データをエクスポートするためのさまざまな長期データ保存および監視オプションについて説明します。
 
 Microsoft Entra ID は、定義された期間にわたるレポートとセキュリティ信号を格納します。 リスク情報に関しては、その期間が十分ではない場合があります。
@@ -1541,8 +1588,6 @@ Azure Event Hubs は Microsoft Entra ID 保護のようなソースからの受�
 ## MFA 登録ポリシーを構成する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-mfa-policy
-- Service: entra-id-protection
-- Article date: 2025-08-06
 - Summary: Microsoft Entra ID Protection 多要素認証登録ポリシーを構成する方法について説明します。
 
 Microsoft は、サインイン先の先進認証アプリに関係なく、MFA 登録を要求するように Microsoft Entra ID Protection ポリシーを構成することで、多要素認証 (MFA) の展開を管理するのに役立ちます。 多要素認証は、ユーザー名とパスワードに加えて、その他の要素を使用することでユーザーを確認する手段を提供します。 ユーザーのサインインに第 2 のセキュリティ層を提供します。ユーザーが MFA プロンプトに応答できるようにするには、まず、Microsoft Authenticator アプリなどの認証方法を登録する必要があります。
@@ -1582,8 +1627,6 @@ Microsoft Entra ID Protection は、次回対話形式でサインインする�
 ## Microsoft Entra ID 保護通知を構成する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-notifications
-- Service: entra-id-protection
-- Article date: 2026-05-27
 - Summary: 調査アクティビティをサポートするために、リスクの高いユーザーのアラートや毎週のダイジェスト メールなど、Microsoft Entra ID 保護通知を構成する方法について説明します。
 
 Microsoft Entra ID 保護 では、ユーザー リスクとリスク検出の管理に役立つ以下の 2 種類の自動通知メールを送信します。
@@ -1666,8 +1709,6 @@ Microsoft Entra ID 保護 では、ユーザー リスクとリスク検出の�
 ## リスク ポリシー - Microsoft Entra ID 保護 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies
-- Service: entra-id-protection
-- Article date: 2026-10-08
 - Summary: Microsoft Entra ID 保護 でリスク ポリシーを有効にし、構成します。
 
 Microsoft Entra 条件付きアクセスには、2 つの種類の設定可能な[リスク ポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-policies)があります。 これらのポリシーを使用すると、リスクへの対応を自動化し、リスクが検出されたときにユーザーが自己修復を行えるようにできます。
@@ -1891,8 +1932,6 @@ Microsoft Entra ID 保護 で構成された従来のリスク ポリシーは�
 ## Microsoft Graph PowerShell SDK と Microsoft Entra ID Protection - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-graph-api
-- Service: entra-id-protection
-- Article date: 2025-05-27
 - Summary: Microsoft Entra ID から Microsoft Graph のリスク検出と関連情報を照会する
 
 Microsoft Graph は、Microsoft 統合 API エンドポイントであり、 [Microsoft Entra ID Protection](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection) API のホームです。 この記事では、 [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/get-started) を使用して、危険なユーザーを PowerShell で管理する方法について説明します。 Microsoft Graph API に直接クエリを実行する組織は、「 [チュートリアル: Microsoft Graph API を使用してリスクを特定して修復](https://learn.microsoft.com/ja-jp/graph/tutorial-riskdetection-api) する」という記事を使用して、その体験を開始できます。
@@ -1973,8 +2012,6 @@ Invoke-MgDismissRiskyUser -UserIds $riskyUsers.Id
 ## Microsoft Entra ID 保護 を使用してリスクを調査する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk
-- Service: entra-id-protection
-- Article date: 2026-10-08
 - Summary: Microsoft Entra ID 保護で危険なユーザー、検出、およびサインインを調査する方法について説明します。
 
 Microsoft Entra ID 保護 には、環境内の ID リスクを調査するために使用できる複数のリスク [レポート](https://learn.microsoft.com/ja-jp/entra/id-protection/concept-risk-reports) が用意されています。 イベントの調査は、セキュリティ戦略の弱点を理解して識別するための鍵です。 ID Protection レポートは、ストレージ用にアーカイブすることも、セキュリティ情報およびイベント管理 (SIEM) ツールと統合してさらに分析することもできます。 組織は、Microsoft Defender、Microsoft Sentinel、および Microsoft Graph API の統合を利用して、他のソースとデータを集計することもできます。
@@ -2160,8 +2197,6 @@ Microsoft Entra 脅威インテリジェンス リスク検出を調査するに
 ## リスクを修復してユーザーをブロック解除する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-remediate-unblock
-- Service: entra-id-protection
-- Article date: 2026-10-08
 - Summary: ユーザーの自己修復を構成し、Microsoft Entra ID 保護で危険なユーザーを手動で修復する方法について説明します。
 
 [リスク調査](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-investigate-risk)を完了したら、リスクの高いユーザーを修復したり、ブロックを解除したりするアクションを実行する必要があります。 [リスクベースのポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies)を設定して、自動修復を有効にしたり、ユーザーのリスク状態を手動で更新したりできます。 Microsoftは、リスクを扱うときに時間が重要であるため、迅速に行動することをお勧めします。
@@ -2442,8 +2477,6 @@ Microsoft Graph PowerShell SDK プレビュー モジュールを使用すると
 ## Microsoft Entra ID Protection でリスクに関するフィードバックを提供する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-risk-feedback
-- Service: entra-id-protection
-- Article date: 2025-05-27
 - Summary: ID Protection リスク検出に関するフィードバックを提供する方法と理由。
 
 Microsoft Entra ID Protection では、リスク評価に関するフィードバックを提供することができます。
@@ -2495,8 +2528,6 @@ ID Protection のリスク検出に関するフィードバックはオフライ
 ## Microsoft Entra ID 保護 でリスク検出をシミュレートしてセキュリティを強化する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-simulate-risk
-- Service: entra-id-protection
-- Article date: 2026-05-27
 - Summary: Microsoft Entra ID 保護 でリスク検出をシミュレートしてセキュリティを強化する方法について説明します。 リスクベースのポリシーを効果的にテストします。
 
 管理者は、Microsoft Entra ID 保護 のリスク検出をシミュレートして、データを設定し、リスクベースの条件付きアクセス ポリシーをテストできます。
@@ -2635,8 +2666,6 @@ POST https://graph.microsoft.com/v1.0/identityProtection/riskyUsers/confirmCompr
 ## Microsoft Entra ID 保護 の概要 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/id-protection-dashboard
-- Service: entra-id-protection
-- Article date: 2026-03-20
 - Summary: Microsoft Entra ID 保護 の概要ダッシュボードで、セキュリティ体制を表示する方法について説明します。
 
 Microsoft Entra ID 保護 は、ID 攻撃を検出し、リスクを報告することで、ID の侵害を防ぎます。 リスクを監視し、調査し、リスクベースのアクセス ポリシーを構成して機密性の高いアクセスを保護し、リスクを自動的に修復することで、組織を保護できます。
@@ -2781,8 +2810,6 @@ Microsoft Entra ID 保護は、Microsoft Entra ID 保護、Microsoft Defender、
 ## Microsoft Entra ID 保護 よくある質問 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/id-protection-faq
-- Service: entra-id-protection
-- Article date: 2026-03-17
 - Summary: Microsoft Entra ID 保護 に関してよく寄せられる質問。
 
 この記事には、Microsoft Entra ID 保護 に関してよく寄せられる質問への回答が含まれています。 FAQ セクションには、検出、漏洩した資格情報、修復、ライセンス、B2B ユーザーが含まれます。
@@ -2920,8 +2947,6 @@ B2B ユーザーを組織のリスクベースの条件付きアクセス ポリ
 ## ID リスク管理エージェント - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/identity-risk-management-agent-get-started
-- Service: entra-id-protection
-- Article date: 2025-12-01
 - Summary: ID リスク管理エージェントと、Microsoft Entra ID 保護内のリスクを特定して軽減する役割について説明します。
 
 IT 管理者とセキュリティ アナリストは、ますます複雑化する環境を管理しながら、脅威を迅速に特定して対応するための高い圧力に直面しています。 多くの場合、大量のアラートに圧倒され、すぐに注意が必要なリスクに優先順位を付けるのに苦労し、組織のシステム全体に散在するデータ ポイントを接続するのが難しいと感じます。 Microsoft Entra の Identity Risk Management Agent と Security Copilot は、これらの専門家が潜在的なリスクを調査し、その効果を理解し、組織の重要な資産を保護するための決定的なアクションを実行するのに役立ちます。
@@ -2986,8 +3011,6 @@ Identity Risk Management エージェントは現在デプロイ中であり、�
 ## 危険なユーザー レポートでエージェントの結果を確認する - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/identity-risk-management-agent-risky-user-report
-- Service: entra-id-protection
-- Article date: 2025-11-08
 - Summary: ID リスク管理エージェントが Microsoft Entra ID 保護 の危険なユーザー レポートと連携する方法について説明します
 
 Microsoft Entra ID 保護の ID リスク管理エージェント (プレビュー) は、リスクの高い ID を分析し、それらを修復するためのアクションを提案することで、プロアクティブなリスク管理機能を提供します。 大規模言語モデルを使用することで、エージェントはセキュリティ管理者がセキュリティ インシデントに至る前に、危険なアクティビティを確認して対応するのに役立ちます。
@@ -3063,8 +3086,6 @@ Identity Risk Management エージェントは、既存のワークフローを�
 ## ID リスク管理エージェントの設定 - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/identity-risk-management-agent-settings
-- Service: entra-id-protection
-- Article date: 2025-10-20
 - Summary: Microsoft Entra ID Protection で Identity Risk Management エージェントの設定を構成する方法について説明します。
 
 Microsoft Entra ID Protection の ID リスク管理エージェントは、ユーザーの行動を分析し、潜在的な ID リスクを軽減するためのアクションを提案することで、プロアクティブなリスク管理機能を提供します。 実行頻度や電子メール通知など、組織のニーズに合わせて設定を構成できます。
@@ -3134,8 +3155,6 @@ Identity Risk Management エージェントは、フィードバックを使用�
 ## Microsoft Entra ID 保護とは - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection
-- Service: entra-id-protection
-- Article date: 2025-10-30
 - Summary: Microsoft Entra ID 保護でリスク データの検出、修復、調査、分析の自動化
 
 Microsoft Entra ID Protection を使うと、組織が ID に関するリスクを検出、調査、修復できます。 これらのリスクは、条件付きアクセスなどのツールに組み込んでアクセスの決定を行ったり、セキュリティ情報およびイベント管理 (SIEM) ツールに送信してさらに調査と相関関係を得ることができます。
@@ -3255,8 +3274,6 @@ Microsoft Entra ID Protection は、いくつかのリスク検出のために M
 ## リスク ベースのアクセス ポリシーの影響分析ガイド - Microsoft Entra ID Protection
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-protection/workbook-risk-based-policy-impact
-- Service: entra-id-protection
-- Article date: 2025-08-06
 - Summary: 環境内のリスクベースの条件付きアクセス ポリシーの影響を事前に確認します。
 
 すべてのユーザーに対して[リスクベースの条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/id-protection/howto-identity-protection-configure-risk-policies)を有効にすることをお勧めします。これを展開するには (望ましくない影響を把握するために)、時間、変更管理、場合によってはリーダーによる慎重な精査が必要になることはわかっています。 管理者に、これらのシナリオに自信をもって解決策を提供し、環境を迅速に保護するために必要な、リスクベースのポリシーを導入するための知識を提供します。

@@ -1,7 +1,852 @@
 # Microsoft Learn — Microsoft Entra / ハイブリッド ID (Connect / Cloud Sync) (part 2)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 64
+Pages in this file: 58
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/authenticate-application-id"} -->
+## アプリケーション ID を使用して Microsoft Entra ID に対する認証を行う - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/authenticate-application-id
+- Summary: この記事では、Microsoft Entra Connect アプリケーションが最新のセキュリティで保護された資格情報を使用して Microsoft Entra ID で認証できるようにする方法について説明します。
+
+Microsoft Entra Connect では、 [Microsoft Entra Connector アカウント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-accounts-permissions#accounts-used-for-microsoft-entra-connect) を使用して、Active Directory から Microsoft Entra Connect への ID の認証と同期を行います。 このアカウントでは、ユーザー名とパスワードを使用して要求を認証します。
+
+サービスのセキュリティを強化するために、Oauth 2.0 クライアント資格情報フローと証明書資格情報を使用するアプリケーション ID をロールアウトします。 この新しい方法では、Microsoft Entra または管理者は、Microsoft Entra ID で Microsoft 以外の単一テナント アプリケーションを作成し、次の関連する証明書管理オプションのいずれかを資格情報に使用します。
+
+Microsoft Entra Connect には、アプリケーションと証明書の管理に次の 3 つのオプションがあります。
+
+- Microsoft Entra Connect によって管理される (既定)
+- 自分の証明書を持参 (BYOC)
+- Bring Your Own Application (BYOA)
+
+注
+
+[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロールは、Azure AD Graph と Microsoft Graph のアプリケーションアクセス許可を除き、アプリケーションのアクセス許可に同意する権限を付与します。 つまり、アプリケーション管理者は、他のアプリ (特に AWS ファーストパーティ アプリや SSPR ファーストパーティ アプリ) に対するアプリケーションのアクセス許可に同意できます。
+
+このロールでは、アプリケーション資格情報を管理する機能も付与されます。 このロールに割り当てられたユーザーは、アプリケーション (特に Connect Sync) に資格情報を追加し、それらの資格情報を使用してアプリケーションの ID を偽装できます。 これは、ユーザーがロールの割り当てを使用して実行できる操作に対する特権の昇格である可能性があります。
+
+### Microsoft Entra Connect によって管理される (既定)
+
+Microsoft Entra Connect は、証明書の作成、ローテーション、削除を含むアプリケーションと証明書を管理します。 証明書は、 `CURRENT_USER` ストアに格納されます。 証明書の秘密キーを最適に保護するには、コンピューターでトラステッド プラットフォーム モジュール (TPM) ソリューションを使用して、ハードウェア ベースのセキュリティ境界を確立することをお勧めします。
+
+TPM が使用可能な場合、主要なサービス操作は専用のハードウェア環境内で実行されます。 これに対し、TPM を使用できない場合、Microsoft Entra Connect は既定の Microsoft ソフトウェア キー ストレージ プロバイダーに証明書を格納し、保護を強化するために秘密キーを nonexportable としてマークします。 TPM によって提供されるハードウェア分離がないと、ソフトウェアのみが秘密キーを保護し、同じレベルの保護を実現しません。
+
+TPM テクノロジの詳細については、「 [トラステッド プラットフォーム モジュール テクノロジの概要](https://learn.microsoft.com/ja-jp/windows/security/hardware-security/tpm/trusted-platform-module-overview)」を参照してください。
+
+[Image: アプリケーション ID を使用した認証を示す図。]
+
+キーを管理し、有効期限が切れたときに証明書を自動的にローテーションするため、Microsoft Entra Connect 証明書管理 (既定) オプションをお勧めします。 既定では、Microsoft Entra Connect は有効期間が 90 日間の証明書を生成します。
+
+Microsoft Entra Connect Sync では、スケジューラを使用して証明書がローテーションの期限かどうかを確認し、証明書を自動的にローテーションします。 スケジューラが中断されている場合、Microsoft Entra Connect Sync が証明書を管理している場合でも、証明書の自動ローテーションは行われません。
+
+### Bring Your Own Certificate
+
+Bring Your Own Certificate (BYOC) セットアップでは、管理者がアプリケーションで使用する証明書資格情報を管理します。 管理者は、証明書の作成、ローテーション、未使用または期限切れの証明書の削除を行う必要があります。 証明書は、 `LOCAL_MACHINE` ストアに格納する必要があります。
+
+管理者は、証明書の秘密キーをセキュリティで保護し、署名のために Microsoft Entra Connect Sync のみが秘密キーにアクセスできることを確認する責任があります。
+
+既定ではなく、TPM またはハードウェア セキュリティ モジュール (HSM) を使用してハードウェア ベースのセキュリティ境界を提供することをお勧めします。 TPM の状態を確認するには、 [Get-TPM](https://learn.microsoft.com/ja-jp/powershell/module/trustedplatformmodule/get-tpm) PowerShell コマンドレットを使用します。
+
+Hyper-V 仮想マシン (VM) を使用する場合は、 **セキュリティ**&gt;**使用可能な信頼されたプラットフォーム モジュール**を選択して TPM を有効にすることができます。 この手順は、第 2 世代 VM でのみ実行できます。 第 1 世代 VM を第 2 世代 VM に変換することはできません。 詳細については、「 [Hyper-V の第 2 世代 VM セキュリティ設定](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/learn-more/generation-2-virtual-machine-security-settings-for-hyper-v) 」および「 [既存の Azure Gen2 VM での信頼された起動を有効にする」を参照してください](https://learn.microsoft.com/ja-jp/azure/virtual-machines/trusted-launch-existing-vm)。
+
+### 独自のアプリケーションを持参する
+
+Bring Your Own Application (BYOA) セットアップでは、管理者は Microsoft Entra Connect Sync が Microsoft Entra ID、アプリケーションのアクセス許可、アプリケーションで使用する証明書資格情報に対する認証に使用するアプリケーションを管理します。
+
+管理者は [Microsoft Entra アプリを登録し、サービス プリンシパルを作成します](https://learn.microsoft.com/ja-jp/graph/tutorial-applications-basics)。 アプリケーションには、Microsoft Graph PowerShell コマンドを構成するために必要なアクセス許可が必要です。
+
+注
+
+アプリケーション ID を使用して Microsoft Entra ID に対する認証を行うには、Microsoft Entra Connect Sync バージョン 2.5.76.0 以降が必要です。
+
+注
+
+BYOA を使用するには、独自の証明書が必要です。
+
+### [前提条件]
+
+アプリケーション ID を使用して認証を実装するには、次の前提条件が必要です。
+
+Von Bedeutung
+
+新しい Microsoft Entra Connect Sync バージョンは、Microsoft Entra 管理センター経由でのみ使用できます。
+
+[新機能](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new-archive#general-availability---download-microsoft-entra-connect-sync-on-the-microsoft-entra-admin-center)のコミュニケーションの後、Microsoft Entra Connect Sync の新しいバージョンは、Microsoft Entra 管理センター内の [Microsoft Entra Connect ウィンドウ](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted)でのみ使用でき、[Microsoft ダウンロード センター](https://www.microsoft.com/en-us/download/details.aspx?id=47594)にリリースされなくなります。
+
+- 手動オンボードには、[Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) バージョン [2.5.3.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#2530) 以降が必要です。
+- 自動オンボード用の Microsoft Entra Connect バージョン [2.5.76.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#25760) 以降
+- 少なくとも[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロールを持つ Microsoft Entra アカウント。
+- 省略可能: TPM 2.0 が存在し、すぐに使用できます (セキュリティを強化することを強くお勧めします)。
+
+BYOA および BYOC 証明書管理オプションには、次の追加要件が必要です。
+
+- 証明書は、Cryptography API: Next Generation プロバイダーを使用して HSM または TPM に作成されます。 秘密キーはエクスポート不可としてマークされます。 TPM が使用されていない場合は、警告イベント 1014 が生成されます。 次の証明書構成がサポートされています。
+    - `KeyUsage`: DigitalSignature
+    - `KeyLength`: 2048
+    - `KeyAlgorithm`：RSA
+    - `KeyHashAlgorithm`: SHA256
+- 作成された証明書は、 `LOCAL_MACHINE` ストアに格納されます。
+- 秘密キーを使用して署名を実行するアクセス許可を Microsoft Entra Connect Sync アカウントに付与します。
+
+BYOA アプリケーション管理オプションには、次の追加要件が必要です。
+
+- 顧客は、前の BYOC 前提条件の指示に従って証明書を作成します。
+- 顧客は Microsoft Entra ID でアプリケーションを登録し、サービス プリンシパルを作成します。 必要なアクセス許可がアプリケーションに付与されます。
+- 顧客が証明書をアプリケーションに登録します。
+
+### 現在の認証構成を表示する
+
+現在の認証構成を表示するには、ウィザードを実行して **[タスク]** に移動し、[ **現在の構成の表示またはエクスポート**] を選択します。
+
+サーバーがアプリケーション ベースの認証を使用するように構成されている場合は、次のスクリーンショットに示すように、アプリケーション (クライアント) ID を確認できます。
+
+[Image: クライアント ID を示すスクリーンショット。]
+
+下にスクロールして証明書の詳細を表示します。 次の表に、証明書に関する情報を示します。
+
+| プロパティ | 説明 |
+| --- | --- |
+| **によって管理される証明書** | Microsoft Entra Connect Sync と BYOC のどちらを使用して証明書を管理するか |
+| **自動回転が有効** | 自動回転と手動回転のどちらを有効にするか |
+| **証明書の拇印** | 認定資格証の一意の識別子 |
+| **証明書 SHA256 ハッシュ** | SHA-256 ハッシュ アルゴリズムを使用して生成された証明書のフィンガープリント |
+| **以前は無効です** | 証明書が有効な最初の日付 |
+| **次の後に無効です** | 証明書が有効な最後の日付 |
+| **件名** | 証明書に関連付けられているエンティティを識別します |
+| **発行者** | 証明書の発行者は誰か |
+| **シリアル番号** | 同じ発行者によって証明書間で証明書を一意に識別する |
+| **プロバイダー名** | キー ストレージ プロバイダーを指定します。ソフトウェア証明書の`Microsoft Software Key Storage Provider`または TPM ベースの証明書の`Microsoft Platform Crypto Provider` |
+
+[Image: 証明書を示すスクリーンショット。]
+
+サーバーがユーザー名とパスワードを使用している場合は、次のスクリーンショットに示すようにアカウント名を確認できます。
+
+[Image: アカウント名を示すスクリーンショット。]
+
+### インストールとアップグレード (Microsoft Entra Connect によって管理)
+
+Microsoft Entra Connect Sync マネージド アプリケーションと資格情報は、初期インストールまたは手動の対話型アップグレード中に自動的に設定されます。 Microsoft Entra Connect がアプリケーション ID を使用していることを確認するには、 現在の認証構成を表示できます。
+
+### アプリケーションベースの認証に移行する
+
+#### 自動
+
+Microsoft Entra Connect Sync の新規インストールは、セットアップ時にアプリケーション ベースの認証用に構成されます。 Microsoft Entra Connect では、レガシ ディレクトリ同期アカウントを使用する既存のサーバーは自動的に切り替わりません。 既存のサーバーを切り替えるには、「 手動 」セクションの手順に従います。
+
+#### マニュアル
+
+アプリケーション認証が自動的に構成されていない場合は、アプリケーション ベースの認証に手動で切り替えることができます。
+
+既定のオプション (Microsoft Entra Connect によって管理) を使用してアプリケーション ベースの認証を構成する場合は、ウィザードを使用できます。 ただし、BYOC または BYOA を使用してアプリケーション ベースの認証を構成する場合は、PowerShell を使用する必要があります。
+
+## [既定のアプリケーション](#tab/default-application)
+1. Microsoft Entra Connect ウィザードを起動する
+2. **[その他のタスク**&gt;**アプリケーション ベースの認証を Microsoft Entra ID に構成する**] に移動し、プロンプトに従います。
+
+    [Image: [追加タスク] ウィンドウでのアプリケーション ベースの認証の構成を示すスクリーンショット。]
+
+## [BYOC と既定のアプリケーション](#tab/byoc-default-application)
+注
+
+Microsoft Entra Connect サーバー上にあり、Microsoft Entra Connect Sync (ADSync) PowerShell モジュールがインストールされていることを確認します。
+
+現在の 認証構成ウィザード ビュー を使用して、Microsoft Entra Connect がアプリケーション ID を使用していることを確認するか、PowerShell コマンドを使用して現在の認証方法を確認します。
+
+```powershell
+Get-ADSyncEntraConnectorCredential
+```
+
+このコマンドは、現在使用中の `ConnectorIdentityType` 値を返します。 値は、 `ServiceAccount` または `Application`できます。 認証で `ServiceAccount`を使用している場合は、次の手順に進み、 `ServiceAccount` から `Application`に切り替えます。 認証で `Application`を使用している場合は、「 **アプリケーション証明書を独自の証明書に変更する** 」の手順に進んでください。
+
+##### ServiceAccount から Application に切り替える
+
+1. Microsoft Entra Connect ウィザードを起動します。
+2. **[その他のタスク**&gt;**アプリケーション ベースの認証を Microsoft Entra ID に構成する**] に移動し、プロンプトに従います。
+
+    [Image: [追加タスク] ウィンドウでのアプリケーション ベースの認証の構成を示すスクリーンショット。]
+
+##### アプリケーション証明書を独自の証明書に変更する
+
+1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
+
+    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
+
+    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
+
+        ```powershell
+        certlm.msc
+        ```
+    2. コンソール ツリーで、エクスポートする証明書に移動します。
+    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
+    4. 画面で、[ **証明書のエクスポート ウィザードへようこそ**] を選択し、[ **次へ**] を選択します。
+    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
+    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
+    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
+    8. 概要を確認し、[ **完了]** を選択します。
+
+    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
+
+    ```powershell
+    $cerFile  = "C:\Temp\MyBYOC.cer"
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    Export-Certificate -Cert $cert -FilePath $cerFile
+    ```
+2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID** **アプリ登録**に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync でどのアプリケーションが使用されているかを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット** ] で[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
+
+    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
+3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
+
+    ```powershell
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    
+    # Get raw data from X509Certificate cert
+    $certRawDataString = $cert.GetRawCertData()
+    
+    # Compute SHA256Hash of certificate 
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $hashBytes = $sha256.ComputeHash($certRawDataString)
+    ```
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = [System.Convert]::ToHexString($hashBytes)
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
+    ```
+4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
+
+    ```powershell
+    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
+    ```
+
+    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
+    ```
+
+    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
+    ```
+5. 次のコマンドを実行して、アクセス許可を付与します。
+
+    ```powershell
+    $permissions = Get-Acl -Path $path
+    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
+    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
+    $permissions.AddAccessRule($rule)
+    Set-Acl -Path $path -AclObject $permissions
+    
+    # Verify permissions
+    $permissions = Get-Acl -Path $path
+    $permissions.Access
+    ```
+6. 同期スケジューラを無効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $false
+    ```
+7. ADSync モジュールのインポート
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
+    ```
+8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
+
+    ```powershell
+    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
+    ```
+9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
+10. 同期スケジューラを有効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $true
+    ```
+11. Microsoft Entra ID (推奨) からディレクトリ同期アカウント (DSA) を削除します。
+
+## [BYOC を使用した BYOA](#tab/byoa-with-byoc)
+##### PowerShell を使用してアプリケーションを作成する
+
+1. テナントに接続する
+
+    ```powershell
+    Connect-MgGraph -scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"
+    ```
+2. BYOA アプリケーションの作成と初期化
+
+    ```powershell
+    $BYOApp = New-MgApplication -DisplayName "My BYOA For Connect Sync serverName"
+    ```
+3. BYOA サービス プリンシパル名を作成して初期化する
+
+    ```powershell
+    $BYOA_ServicePrincipal = New-MgServicePrincipal -AppId $BYOApp.AppId
+    ```
+4. `ConnectSyncAppId`変数と`ConnectSyncSPId`変数を初期化します。
+
+    ```powershell
+    $ConnectSyncAppId = $BYOApp.AppId
+    $ConnectSyncSPId = $BYOA_ServicePrincipal.Id
+    ```
+5. `SynchronizationServiceAppId`のアプリケーション (クライアント) ID を表す変数初期化します。 値は`6bf85cfa-ac8a-4be5-b5de-425a0d0dc016`**すべてのクラウド**に対してです。
+
+    ```powershell
+    $SynchronizationServiceAppId = "6bf85cfa-ac8a-4be5-b5de-425a0d0dc016"
+    ```
+6. 変数 `SynchronizationServiceSPId` 初期化します。
+
+    ```powershell
+    $SynchronizationServiceSPId = (Get-MgServicePrincipal -Filter "appId eq '$SynchronizationServiceAppId'").Id
+    ```
+7. 変数 `SynchronizationServiceAppRoleId` 初期化します。
+
+    ```powershell
+    $SynchronizationServiceAppRoleId =  (Get-MgServicePrincipal -Filter "appId eq '$SynchronizationServiceAppId'").AppRoles | Where-Object {$_.Value -eq "ADSynchronization.ReadWrite.All"} | Select-Object -ExpandProperty Id
+    ```
+
+    注
+
+    **パスワード ライトバック**機能を使用している場合は、次の手順に進みます。それ以外の場合は、手順 11 に進むことができます。
+8. 変数 `PasswordResetServiceAppId` 初期化します。
+
+    アーリントンを除く **すべてのクラウド** では、次を使用します。
+
+    ```powershell
+    $PasswordResetServiceAppId = "93625bc8-bfe2-437a-97e0-3d0060024faa"
+    ```
+
+    **Arlington** クラウドの場合:
+
+    ```powershell
+    $PasswordResetServiceAppId = "2e5ecfc8-ea79-48bd-8140-c19324acb278"
+    ```
+9. 変数 `PasswordResetServiceSPId` 初期化します。
+
+    ```powershell
+    $PasswordResetServiceSPId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").Id
+    ```
+10. パスワードリセットのAppRoles変数を初期化します。
+
+    ```powershell
+    $PasswordResetServiceServiceOffboardClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.OffboardClient.All"} | Select-Object -ExpandProperty Id
+    $PasswordResetServiceServiceRegisterClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.RegisterClientVersion.All"} | Select-Object -ExpandProperty Id
+    $PasswordResetServiceServiceRefreshClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.RefreshClient.All"} | Select-Object -ExpandProperty Id
+    ```
+11. 変数 `RequiredResourceAccess` 初期化して、Microsoft Entra AD 同期サービスと Microsoft パスワード リセット サービスに必要なアクセス許可を構成します。
+
+    **パスワード ライトバックを使用しない**場合は、次を使用します。
+
+    ```powershell
+    $RequiredResourceAccess = @(
+        @{
+            ResourceAppId = $SynchronizationServiceAppId
+            ResourceAccess = @(
+                @{
+                    Id = $SynchronizationServiceAppRoleId
+                    Type = "Role"
+                }
+            )
+        }
+    )
+    ```
+
+    **パスワード ライトバックを使用**する場合は、以下を使用してください。
+
+    ```powershell
+    $RequiredResourceAccess = @(
+        @{
+            ResourceAppId = $SynchronizationServiceAppId
+            ResourceAccess = @(
+                @{
+                    Id = $SynchronizationServiceAppRoleId
+                    Type = "Role"
+                }
+            )
+        },
+        @{
+            ResourceAppId = $PasswordResetServiceAppId
+            ResourceAccess = @(
+                @{
+                    Id = $PasswordResetServiceServiceOffboardClientAppRoleId
+                    Type = "Role"
+                },
+                @{
+                    Id = $PasswordResetServiceServiceRegisterClientAppRoleId
+                    Type = "Role"
+                },
+                @{
+                    Id = $PasswordResetServiceServiceRefreshClientAppRoleId
+                    Type = "Role"
+                }
+            )
+        }
+    )
+    ```
+12. 必要なアクセス許可でアプリケーションを更新します。
+
+    ```powershell
+    Update-MgApplication -ApplicationId $BYOApp.Id -RequiredResourceAccess $RequiredResourceAccess
+    ```
+13. Synchronization Service のアプリ ロールの割り当てを作成します。
+
+    ```powershell
+    $SyncAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $SynchronizationServiceSPId -AppRoleId $SynchronizationServiceAppRoleId
+    ```
+
+    注
+
+    **パスワード ライトバック**機能を使用している場合は、次の手順に進みます。それ以外の場合は、手順 15 に進むことができます。
+14. パスワード ライトバック機能のアプリ ロールの割り当てを作成します。
+
+    ```powershell
+     $OffboardAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceOffboardClientAppRoleId
+    
+     $RegisterAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceRegisterClientAppRoleId
+    
+     $RefreshAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceRefreshClientAppRoleId
+    ```
+15. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
+
+    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
+
+    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
+
+        ```powershell
+        certlm.msc
+        ```
+    2. コンソール ツリーで、エクスポートする証明書に移動します。
+    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
+    4. [ **証明書のエクスポート ウィザードへようこそ** ] 画面で、[ **次へ**] を選択します。
+    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
+    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
+    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
+    8. 概要を確認し、[ **完了]** を選択します。
+
+    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
+
+    ```powershell
+    $cerFile  = "C:\Temp\MyBYOC.cer"
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    Export-Certificate -Cert $cert -FilePath $cerFile
+    ```
+16. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**App Registration** に移動し、手順 2 で作成したアプリケーションを選択します。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
+
+    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
+17. 次の PowerShell コマンドを使用して証明書ハッシュを取得します。
+
+    ```powershell
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    
+    # Get raw data from X509Certificate cert
+    $certRawDataString = $cert.GetRawCertData()
+    
+    # Compute SHA256Hash of certificate 
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $hashBytes = $sha256.ComputeHash($certRawDataString)
+    ```
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = [System.Convert]::ToHexString($hashBytes)
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
+    ```
+18. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
+
+    ```powershell
+    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
+    ```
+
+    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
+    ```
+
+    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
+    ```
+19. 次のコマンドを実行して、アクセス許可を付与します。
+
+    ```powershell
+    $permissions = Get-Acl -Path $path
+    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
+    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
+    $permissions.AddAccessRule($rule)
+    Set-Acl -Path $path -AclObject $permissions
+    
+    # Verify permissions
+    $permissions = Get-Acl -Path $path
+    $permissions.Access
+    ```
+20. 同期スケジューラを無効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $false
+    ```
+21. ADSync モジュールのインポート:
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
+    ```
+22. 新しいアプリケーションを認証に使用するように切り替える
+
+    ```powershell
+    Add-ADSyncApplicationRegistration -CertificateSHA256Hash $certHash –ApplicationAppId $ConnectSyncAppId 
+    ```
+23. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect がアプリケーション ID を使用していることを確認するか、PowerShell コマンドを使用して現在の認証方法を確認します。
+
+    ```powershell
+    Get-ADSyncEntraConnectorCredential
+    ```
+24. 同期スケジューラを有効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $true
+    ```
+25. Microsoft Entra ID (推奨) からディレクトリ同期アカウント (DSA) を削除します。
+
+---
+
+### 従来のサービス アカウントを削除する
+
+アプリケーション ベースの認証に移行し、Microsoft Entra Connect Sync が期待どおりに動作している場合は、PowerShell を使用して従来の DSA ユーザー名とパスワード サービス アカウントを削除することを強くお勧めします。 削除できないカスタムアカウントを使用する場合は、そのアカウントの特権を解除し、DSAロールを削除してください。
+
+レガシ サービス アカウントを削除するには、次の手順に従います。
+
+1. サービス アカウントのユーザー名とパスワードを追加します。
+
+    ```powershell
+    $HACredential = Get-Credential
+    ```
+2. Microsoft Entra 管理者の `UserPrincipalName` 値とパスワードを入力するように求められます。 ユーザー名とパスワードを入力します。
+3. 次に、サービス アカウントを削除します。
+
+    ```powershell
+    Remove-ADSyncAADServiceAccount -AADCredential $HACredential -Name <$serviceAccountName>
+    ```
+
+    `ServiceAccountName`値は、Microsoft Entra ID で使用されるサービス アカウントの`UserPrincipalName`値の最初の部分です。 このユーザーは、Microsoft Entra 管理センターのユーザーの一覧で確認できます。 UPN が`Sync_Server_id@tenant.onmicrosoft.com`されている場合は、`Sync_Server_id`値として `ServiceAccountName` を使用します。
+
+### PowerShell を使用してレガシ サービス アカウントにロールバックする
+
+従来のサービス アカウントに戻す場合は、PowerShell を使用してサービス アカウントの使用に戻し、問題を迅速に軽減できます。 次の手順を使用して、サービス アカウントにロールバックします。
+
+ロールバックの一環として、DSA アカウントを再作成します。 この新しいアカウントが有効になるまでに最大 15 分かかる場合があるため、同期サイクルを再度有効にすると、"アクセス拒否" エラーが発生する可能性があります。
+
+1. スケジューラを無効にして、この変更が完了するまで同期サイクルが実行されないようにします。
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $false
+    ```
+2. サービス アカウントを追加します。 Microsoft Entra 管理者の `UserPrincipalName` 値とパスワードを入力するように求められます。 RDP 資格情報を入力します。
+
+    ```powershell
+    Add-ADSyncAADServiceAccount
+    ```
+3. 現在の認証メカニズムを取得し、 `ConnectorIdentityType` 値が `ServiceAccount`に戻っていることを確認します。
+
+    ```powershell
+    Get-ADSyncEntraConnectorCredential
+    ```
+4. スケジューラを再び使用して同期サービスを開始します。
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $true
+    ```
+
+### 証明書のローテーション
+
+証明書が有効期間の 70% 以上を消費した場合、Microsoft Entra Connect によって警告が表示されます。 90 日間の証明書の場合、警告は 63 日頃から始まります。 証明書の有効期限が既に切れている場合は、エラーが生成されます。 これらの警告 (イベント ID 1011) とエラー (イベント ID 1012) は、アプリケーション イベント ログにあります。
+
+スケジューラが中断されていない場合、このメッセージはスケジューラの頻度で出力されます。 `Get-ADSyncScheduler`を実行して、スケジューラが中断されているかどうかを確認します。
+
+#### 自動
+
+Microsoft Entra Connect が証明書を管理する場合、スケジューラが中断されない限り、 *ユーザーは何も行う必要はありません* 。Microsoft Entra Connect Sync は新しい証明書資格情報をアプリケーションに追加し、古い証明書資格情報の削除を試みます。
+
+古い証明書の資格情報を削除できない場合は、 **イベント ビューアー**のアプリケーション ログにエラー イベントが表示されます。
+
+このエラーが表示された場合は、PowerShell で次のコマンドレットを実行して、Microsoft Entra ID から古い証明書の資格情報をクリーンアップします。 コマンドレットは、削除する必要がある証明書の `CertificateId` 値を受け取ります。この値は、ログまたは Microsoft Entra 管理センターから取得できます。
+
+```powershell
+Remove-EntraApplicationKey -CertificateId <certificateId>
+```
+
+#### マニュアル
+
+構成が証明書の自動ローテーションの対象ではない場合は、現在の証明書がまだローテーションの期限切れでも、現在の証明書の有効期限が切れている場合でも、いつでも証明書をローテーションできます。
+
+## [既定のアプリケーション](#tab/default-cert-renewal)
+1. **Microsoft Entra Connect ウィザード**を起動する
+2. **その他のタスク**&gt;**アプリケーション証明書のローテーション**に移動して、画面の指示に従います。
+
+[Image: [その他のタスク] ウィンドウの [アプリケーション証明書のローテーション] オプションを示すスクリーンショット。]
+
+## [BYOC と既定のアプリケーション](#tab/byoc-cert-renewal)
+Microsoft Entra Connect Sync から警告が表示されたら、新しいキーと証明書を生成し、Microsoft Entra Connect Sync で使用される *証明書をローテーションすることを強くお勧めします* 。
+
+1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
+
+    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
+
+    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
+
+        ```powershell
+        certlm.msc
+        ```
+    2. コンソール ツリーで、エクスポートする証明書に移動します。
+    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
+    4. [証明書の **エクスポート ウィザードへようこそ**] 画面で、[ **次へ**] を選択します。
+    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
+    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
+    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
+    8. 概要を確認し、[ **完了]** を選択します。
+
+        **オプション 2**: PowerShell を使用して証明書をエクスポートする:
+
+        ```powershell
+        $cerFile  = "C:\Temp\MyBYOC.cer"
+        $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+        Export-Certificate -Cert $cert -FilePath $cerFile
+        ```
+2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で**、[アプリの登録**] に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync で使用されるアプリケーションを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
+
+    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
+3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
+
+    ```powershell
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    
+    # Get raw data from X509Certificate cert
+    $certRawDataString = $cert.GetRawCertData()
+    
+    # Compute SHA256Hash of certificate 
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $hashBytes = $sha256.ComputeHash($certRawDataString)
+    ```
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = [System.Convert]::ToHexString($hashBytes)
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
+    ```
+4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
+
+    ```powershell
+    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
+    ```
+
+    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
+    ```
+
+    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
+    ```
+5. 次のコマンドを実行して、アクセス許可を付与します。
+
+    ```powershell
+    $permissions = Get-Acl -Path $path
+    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
+    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
+    $permissions.AddAccessRule($rule)
+    Set-Acl -Path $path -AclObject $permissions
+    
+    # Verify permissions
+    $permissions = Get-Acl -Path $path
+    $permissions.Access
+    ```
+6. 同期スケジューラを無効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $false
+    ```
+7. ADSync モジュールのインポート:
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
+    ```
+8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
+
+    ```powershell
+    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
+    ```
+9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
+10. 同期スケジューラを有効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $true
+    ```
+11. LOCAL\_MACHINE ストアから古い証明書を削除します。
+
+## [BYOC を使用した BYOA](#tab/byoa-with-byoc-cert-renewal)
+Microsoft Entra Connect Sync から警告が表示されたら、新しいキーと証明書を生成し、Microsoft Entra Connect Sync で使用される *証明書をローテーションすることを強くお勧めします* 。
+
+1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
+
+    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
+
+    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
+
+        ```powershell
+        certlm.msc
+        ```
+    2. コンソール ツリーで、エクスポートする証明書に移動します。
+    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
+    4. [証明書の **エクスポート ウィザードへようこそ**] 画面で、[ **次へ**] を選択します。
+    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
+    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
+    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
+    8. 概要を確認し、[ **完了]** を選択します。
+
+    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
+
+    ```powershell
+    $cerFile  = "C:\Temp\MyBYOC.cer"
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    Export-Certificate -Cert $cert -FilePath $cerFile
+    ```
+2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、[**アプリの登録**] に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync で使用されているアプリケーションを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
+
+    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
+3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
+
+    ```powershell
+    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
+    
+    # Get raw data from X509Certificate cert
+    $certRawDataString = $cert.GetRawCertData()
+    
+    # Compute SHA256Hash of certificate 
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $hashBytes = $sha256.ComputeHash($certRawDataString)
+    ```
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = [System.Convert]::ToHexString($hashBytes)
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
+
+    ```powershell
+    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
+    ```
+4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
+
+    ```powershell
+    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
+    ```
+
+    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
+    ```
+
+    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
+
+    ```powershell
+    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
+    ```
+5. 次のコマンドを実行して、アクセス許可を付与します。
+
+    ```powershell
+    $permissions = Get-Acl -Path $path
+    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
+    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
+    $permissions.AddAccessRule($rule)
+    Set-Acl -Path $path -AclObject $permissions
+    
+    # Verify permissions
+    $permissions = Get-Acl -Path $path
+    $permissions.Access
+    ```
+6. 同期スケジューラを無効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $false
+    ```
+7. ADSync モジュールのインポート:
+
+    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
+    ```
+
+    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
+
+    ```powershell
+    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
+    ```
+8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
+
+    ```powershell
+    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
+    ```
+9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
+10. 同期スケジューラを有効にする
+
+    ```powershell
+    Set-ADSyncScheduler -SyncCycleEnabled $true
+    ```
+11. LOCAL\_MACHINE ストアから古い証明書を削除します。
+
+---
+
+### 証明書失効プロセス
+
+Microsoft Entra Managed または BYOC のいずれかの自己署名証明書の場合、管理者は Microsoft Entra ID から `keyCredential` 値を削除して手動失効を実行する必要があります。 証明書のオンデマンド ローテーションもオプションです。
+
+Microsoft Entra ID に登録されている証明機関によって発行された BYOC 証明書の場合、管理者は [証明書失効プロセス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-certificate-revocation-list#enforce-crl-validation-for-cas)に従うことができます。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +854,6 @@ Pages in this file: 64
 ## Microsoft Entra ハイブリッド ID ソリューションの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/choose-ad-authn
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このガイドは、CEO、CIO、CISO、チーフ ID アーキテクト、エンタープライズ アーキテクト、セキュリティと IT に関する意思決定者など、中規模から大規模な組織で Microsoft Entra ハイブリッド ID ソリューションの認証方法の選択を担当するユーザーの役に立ちます。
 
 注
@@ -209,8 +1052,6 @@ ID システムによって、クラウドに移行して利用できるよう�
 ## Microsoft Entra のオンプレミスのワークロードに対するクラウド ガバナンス管理 - Azure - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/cloud-governed-management-for-on-premises
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、オンプレミスのワークロードに対するクラウド ガバナンス管理について説明します。
 
 Microsoft Entra ID は、何百万もの組織に使用されている包括的なサービスとしての ID (IDaaS) ソリューションです。その範囲は ID、アクセス管理、セキュリティのあらゆる面に及びます。 Microsoft Entra ID は 10 億を超えるユーザー ID を保持しており、ユーザーはサインインすると、以下の両方に安全にアクセスすることができます。
@@ -311,8 +1152,6 @@ Microsoft Entra ID のセルフサービス パスワード リセットを使�
 ## Microsoft Entra Connect: ADSync サービス アカウント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-adsync-service-account
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、ADSync サービス アカウントについて説明し、アカウントに関するベスト プラクティスを示します。
 
 Microsoft Entra Connect は、Active Directory と Microsoft Entra ID の間の同期を調整するオンプレミス サービスをインストールします。 Microsoft Entra ID Sync 同期サービス (ADSync) は、オンプレミス環境内のサーバー上で実行されます。 サービスの資格情報は、高速インストールでは既定で設定されますが、組織のセキュリティ要件を満たすようにカスタマイズできます。 これらの資格情報は、オンプレミス フォレストまたは Microsoft Entra ID への接続には使用されません。
@@ -349,7 +1188,7 @@ ADSync サービス アカウントの選択は、Microsoft Entra Connect をイ
 - sMSA - [スタンドアロンの管理されたサービス アカウント](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd548356%28v=ws.10%29)
 - gMSA - [グループの管理されたサービス アカウント](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831782%28v=ws.11%29)
 
-| マシンの種類 | ** LocalDB エクスプレス** | ** LocalDB/LocalSQL カスタム** | ** リモート SQL カスタム** |
+| マシンの種類 | **LocalDB エクスプレス** | **LocalDB/LocalSQL カスタム** | **リモート SQL カスタム** |
 | --- | --- | --- | --- |
 | **ドメインに参加しているコンピューター** | **VSA** | **VSA***sMSA* *gMSA* ローカル アカウント ドメイン アカウント | *gMSA*ドメイン アカウント |
 | ドメイン コントローラー | **sMSA** | **sMSA***gMSA* ドメイン アカウント | *gMSA*ドメイン アカウント |
@@ -406,8 +1245,6 @@ Microsoft Entra Connect をドメイン コントローラーにインストー�
 ## Microsoft Entra Connect Sync: アーキテクチャの概要 - Azure - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-architecture
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra Connect Sync のアーキテクチャと使用される用語について説明します。
 
 この記事では、Microsoft Entra Connect Sync の基本的なアーキテクチャについて説明します。以前の ID 同期テクノロジに慣れている場合は、この記事の内容も理解している可能性があります。 同期を初めて使用する場合は、この記事をお読みください。 Microsoft Entra Connect Sync (この記事では同期エンジンと呼ばれます) のカスタマイズを成功させるために、この記事の詳細を知る必要はありません。
@@ -664,8 +1501,6 @@ ID 管理プロセスは、異なる接続されたデータ ソース間で ID 
 ## Microsoft Entra Connect: 宣言型プロビジョニングについて - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect の宣言型プロビジョニング構成モデルについて説明します。
 
 この記事では、Microsoft Entra Connect の構成モデルについて説明します。 このモデルは宣言型プロビジョニングと呼ばれ、構成を簡単に変更できます。 この記事で説明する多くの事項は高度であり、ほとんどの顧客シナリオでは必要ありません。
@@ -805,8 +1640,6 @@ ImportedValue 関数は、属性名を角かっこではなく引用符で囲む
 ## Microsoft Entra Connect: 宣言型プロビジョニング式 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning-expressions
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: 宣言型のプロビジョニング式について説明します。
 
 Microsoft Entra Connect Sync は、Forefront Identity Manager 2010 で最初に導入された宣言型プロビジョニングに基づいています。 これにより、コンパイル済みのコードを記述しなくても、完全な ID 統合ビジネス ロジックを実装できます。
@@ -879,8 +1712,6 @@ Active Directory コネクタは、受信同期規則に対して次のパラメ
 ## Microsoft Entra Connect 同期: 既定の構成について - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-default-configuration
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect 同期の既定の構成について説明します。
 
 この記事では、既定の構成ルールについて説明します。 規則とそれが構成に与える影響について記載されています。 また、Microsoft Entra Connect 同期の既定の構成についても説明します。この記事の目標は、宣言型のプロビジョニングと呼ばれる構成モデルのしくみを実例を用いて読者に理解してもらうことです。 この記事では、インストール ウィザードを使用して Microsoft Entra Connect 同期をインストールして構成していることを前提としています。
@@ -1109,8 +1940,6 @@ NULL
 ## Microsoft Entra Connect Sync: ユーザー、グループ、および連絡先について - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/concept-azure-ad-connect-sync-user-and-contacts
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect Sync のユーザー、グループ、および連絡先について説明します。
 
 複数の Active Directory フォレストを使用することになる理由はさまざまあり、複数の異なるデプロイ トポロジがあります。 一般的なモデルとしては、アカウント リソース デプロイ、合併や買収の後で GAL 同期が行われたフォレストなどがあります。 ただし、純粋なモデルがある一方で、ハイブリッド モデルも一般的です。 Microsoft Entra Connect Sync の既定の構成では、特定のモデルは想定されていません。 ただし、インストール ガイドでユーザー マッチングがどのように選択されたかに応じて、さまざまな動作を確認できます。
@@ -1172,8 +2001,6 @@ Microsoft Entra ID にオブジェクトをプロビジョニングする場合�
 ## 非推奨バージョンの Microsoft Entra Connect の使用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/deprecated-azure-ad-connect
-- Service: entra-id / hybrid-connect
-- Article date: 2026-10-06
 - Summary: Microsoft Entra Connect がサポート終了となった場合の対応方法、バージョンの確認方法、Microsoft Entra Cloud Sync が同期ニーズを満たすかどうかについて確認してください。
 
 [Microsoft Entra Connect のバージョンが非推奨](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect-v2)になり、サポートされなくなったことを示す通知メールが届いた可能性があります。 または、Microsoft Entra Connect バージョンのアップグレードに関するポータルの推奨事項をお読みください。 次は何ですか?
@@ -1200,8 +2027,6 @@ Microsoft Entra Connect の非推奨およびサポートされていないバ�
 ## Microsoft Entra Connect Sync の更新プログラムの強化 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-30
 - Summary: Microsoft Entra Connect Sync をアップグレードして最小バージョン要件を満たし、2027 年 4 月 7 日以降の同期エラーを防ぐ方法について説明します。
 
 Microsoft Entra Connect のセキュリティ体制の強化の一環として、Microsoft は Active Directory と Microsoft Entra ID の間の同期を有効にする専用のファースト パーティ アプリケーションをデプロイしました。 この新しいアプリケーションは、"Microsoft Entra AD Synchronization Service" (アプリケーション ID: `6bf85cfa-ac8a-4be5-b5de-425a0d0dc016`) と呼ばれるファースト パーティ のサービス プリンシパルとしてマニフェストされ、Microsoft Entra 管理センター内のエンタープライズ アプリケーション エクスペリエンスに表示されます。 このアプリケーションは、Entra Connect を介してオンプレミスから Microsoft Entra ID への同期機能を継続して操作するために重要です。
@@ -1259,8 +2084,6 @@ Microsoft Entra Connect Sync のすべての同期サービスは失敗します
 ## Microsoft Entra テナントの BypassDirSyncOverridesEnabled 機能を使用する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-bypassdirsyncoverrides
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: BypassDirSyncOverridesEnabled テナント機能を使用して、オンプレミスの Active Directory から Mobile 属性と OtherMobile 属性の同期を復元する方法について説明します。
 
 この記事では、 *BypassDirSyncOverridesEnabled* 機能と、 *モバイル* および *他のMobile* 属性の同期を Microsoft Entra ID からオンプレミスの Active Directory に復元する方法について説明します。
@@ -1365,8 +2188,6 @@ Clear-ADSyncToolsDirSyncOverridesUser 'User1@Contoso.com'
 ## Microsoft Entra Connect: ADConnectivityTool PowerShell モジュールとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-adconnectivitytools
-- Service: entra-id / hybrid-connect
-- Article date: 2026-11-16
 - Summary: このドキュメントでは、新しい ADConnectivity PowerShell モジュールと、それを使用してトラブルシューティングを行う方法について説明します。
 
 ADConnectivity ツールは、次のいずれかで使用される PowerShell モジュールです。
@@ -1428,8 +2249,6 @@ Microsoft Entra Connect をインストールすると、ADConnectivityTools Pow
 ## Microsoft Entra Connect - Microsoft Entra Connect を使って Microsoft Entra ID による AD FS 信頼を管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-azure-ad-trust
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect による Microsoft Entra ID 信頼処理の運用に関する詳細。
 
 ### 概要
@@ -1541,8 +2360,6 @@ MICROSOFT Entra ID を使用して AD FS をフェデレーションする場合
 ## Microsoft Entra のコネクタ アカウントのパスワードを変更する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-azureadaccount
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra のコネクタ アカウントを復元する方法について説明します。
 
 Microsoft Entra のコネクタ アカウントは、無料で提供されるサービスとなっています。 その資格情報をリセットする必要がある場合、このトピックが役立ちます。
@@ -1574,8 +2391,6 @@ Event 6900 The server encountered an unexpected error while processing a passwor
 ## Microsoft Entra Connect: AD DS コネクタ アカウントのアクセス許可の構成  - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-configure-ad-ds-connector-account
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、新しい ADSyncConfig PowerShell モジュールを使用して AD DS コネクタ アカウントを構成する方法について詳しく説明します
 
 [`ADSyncConfig.psm1`](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-adsyncconfig) という名前の PowerShell モジュールがビルド 1.1.880.0 (2018 年 8 月にリリース) で導入されました。これには、Microsoft Entra Connect のデプロイ用の適切な Active Directory アクセス許可を構成するのに役立つコマンドレットのコレクションが含まれています。
@@ -1883,8 +2698,6 @@ Set-ADSyncRestrictedPermissions -ADConnectorAccountDN 'CN=ADConnectorAccount,OU=
 ## Microsoft Entra Connect で同期規則をカスタマイズする方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-create-custom-sync-rule
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: 同期規則エディターを使用して、新しい同期規則の編集や作成を行う方法について説明します。
 
 ### **推奨される手順**
@@ -1918,8 +2731,6 @@ Set-ADSyncRestrictedPermissions -ADConnectorAccountDN 'CN=ADConnectorAccount,OU=
 ## Microsoft Entra Connect: デバイス オプション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-device-options
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Microsoft Entra Connect で使用できるデバイス オプションについて詳しく説明します
 
 このドキュメントでは、Microsoft Entra Connect で使用できるさまざまなデバイス オプションについて説明します。 Microsoft Entra Connect を使用して、次の 2 つの操作を構成できます。
@@ -1945,8 +2756,6 @@ Set-ADSyncRestrictedPermissions -ADConnectorAccountDN 'CN=ADConnectorAccount,OU=
 ## Microsoft Entra Connect: デバイス ライトバックを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-device-writeback
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Microsoft Entra Connect を使用してデバイスライトバックを有効にする方法について詳しく説明します
 
 手記
@@ -2061,8 +2870,6 @@ Active Directory の構成を確認します。
 ## AD FS 証明書の緊急ローテーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-emergency-ad-fs-certificate-rotation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-18
 - Summary: この記事では、AD FS 証明書をただちに失効させて、更新する方法について説明します。
 
 Active Directory フェデレーション サービス (AD FS) 証明書をすぐにローテーションする必要がある場合は、この記事の手順に従うことができます。
@@ -2227,8 +3034,6 @@ SSL 証明書の失効は、証明書を発行した証明機関 (CA) で行う�
 ## Microsoft Entra フェデレーション互換性リスト - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-compatibility
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このページには、シングル サインオンの実装に使用できる Microsoft 以外の ID プロバイダーがあります。
 
 Microsoft Entra ID は、サード パーティのソリューションを必要とせずに、ハイブリッドおよびクラウドのみの実装に対して、Microsoft 365 やその他の Microsoft Online サービスにシングル サインオンと強化されたアプリケーション アクセス セキュリティを提供します。 Microsoft 365 は、Microsoft のほとんどのオンライン サービスと同様に、ディレクトリ サービス、認証、承認用の Microsoft Entra ID と統合されています。 Microsoft Entra ID では、何千もの SaaS アプリケーションとオンプレミス Web アプリケーションへのシングル サインオンも提供されます。 サポートされている SaaS アプリケーションについては、Microsoft Entra ID [アプリケーション ギャラリーの](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps) を参照してください。
@@ -2248,8 +3053,6 @@ Microsoft は、Microsoft Entra ID との互換性のために、独立した ID
 ## Microsoft Entra ID を使用してアプリケーションのグループ要求を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-group-claims
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra ID で使用するグループ要求を構成する方法に関する情報を取得します。
 
 Microsoft Entra ID では、アプリケーション内で使用するユーザー グループのメンバーシップ情報をトークンで提供できます。 この機能では、次の 3 つの主なパターンがサポートされています。
@@ -2382,7 +3185,7 @@ Active Directory グループにグループ名を出力するように Microsof
 
 **[詳細オプション]** の設定を使用して、グループ要求の出力方法を変更できます。
 
-**[グループ要求の名前をカスタマイズする]** を選択した場合は、グループ要求に別の要求の種類を指定できます。 **[名前]** ボックスに要求の種類を、**[名前空間] ** ボックスに要求のオプションの名前空間を入力します。
+**[グループ要求の名前をカスタマイズする]** を選択した場合は、グループ要求に別の要求の種類を指定できます。 **[名前]** ボックスに要求の種類を、**[名前空間]**  ボックスに要求のオプションの名前空間を入力します。
 
 [Image: 詳細オプションで、[グループ要求の名前をカスタマイズする] オプションが選択され、名前と名前属性の値が入力されたスクリーンショット。]
 
@@ -2537,8 +3340,6 @@ SAML および OIDC ID のトークンでロール要求として `NetbiosDomain
 ## Microsoft Entra Connect - AD FS の管理とカスタマイズ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-management
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect を使用して AD FS を管理する方法と、Microsoft Entra Connect および PowerShell を使用して AD FS ユーザー サインイン エクスペリエンスをカスタマイズする方法について説明します。
 
 この記事では、Microsoft Entra Connect を使用して、Active Directory フェデレーション サービス (AD FS) を管理およびカスタマイズする方法について説明します。
@@ -2800,8 +3601,6 @@ c1:[Type == "urn:anandmsft:tmp/idflag", Value =~ "useguid"]
 ## Microsoft 365 および Microsoft Entra ユーザーの証明書の更新 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-o365-certs
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-18
 - Summary: この記事では、Microsoft 365 ユーザーに、証明書の更新について通知する電子メールの問題を解決する方法について説明します。
 
 ### 概要
@@ -3008,8 +3807,6 @@ AD FS のトークン署名証明書の詳細については、「AD FS の[ト�
 ## Microsoft Entra Connect: シングル サインオンに SAML 2.0 ID プロバイダーを使用する - Azure - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-saml-idp
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、シングル サインオンに SAML 2.0 準拠の IDP を使用する方法について説明します。
 
 このドキュメントでは、SAML 2.0 に準拠している SP-Lite プロファイル ベースの ID プロバイダーを、優先セキュリティ トークン サービス (STS)/ID プロバイダーとして使用する方法について説明します。 このシナリオは、SAML 2.0 を使用してアクセスできるユーザー ディレクトリとパスワード ストアがオンプレミスに既にある場合に役立ちます。 この既存のユーザー ディレクトリを使用して、Microsoft 365 やその他の Microsoft Entra ID で保護されたリソースにサインオンできます。 SAML 2.0 SP-Lite プロファイルは、サインオンおよび属性交換フレームワークを提供するために広く使用されている Security Assertion Markup Language (SAML) フェデレーション ID 標準に基づいています。
@@ -3312,8 +4109,6 @@ SAML 2.0 SP-Lite ベースの ID プロバイダーで SSO を設定した後、
 ## Microsoft 365 証明書利用者信頼の署名ハッシュ アルゴリズムを変更する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-sha256-guidance
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このページでは、Microsoft 365 でフェデレーション信頼の SHA アルゴリズムを変更するガイドラインについて説明します。
 
 ### 概要
@@ -3356,8 +4151,6 @@ SHA1 よりセキュリティ保護されているという理由から、トー
 ## 1 つの AD FS を使用した複数の Microsoft Entra ID のフェデレーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-single-adfs-multitenant-federation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、複数の Microsoft Entra ID を 1 つの AD FS とフェデレーションする方法について説明します。
 
 1 つの高可用性 AD FS ファーム間に双方向の信頼がある場合、複数のフォレストをフェデレーションできます。 これらの複数のフォレストは、同じ Microsoft Entra ID に対応していても、していなくてもかまいません。 この記事では、AD FS の単一のデプロイと Microsoft Entra ID の複数のインスタンスの間でフェデレーションを構成する方法について説明します。
@@ -3445,8 +4238,6 @@ fabrikam.com のマネージド ドメインをフェデレーション ドメ�
 ## Microsoft Entra Connect - AD FS ファームの TLS/SSL 証明書の更新 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-ssl-update
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Microsoft Entra Connect を使用して AD FS ファームの TLS/SSL 証明書を更新する手順について詳しく説明します。
 
 ### 概要
@@ -3535,8 +4326,6 @@ AD FS ファームのサーバーに関する情報の確認が済むと、新�
 ## Microsoft Entra Connect とフェデレーション - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-whatis
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このページは、Microsoft Entra Connect を使用した AD FS の操作に関するすべてのドキュメントの中心となる場所です。
 
 Microsoft Entra Connect を使用すると、オンプレミスの Active Directory フェデレーション サービス (AD FS) と Microsoft Entra ID とのフェデレーションを構成できます。 フェデレーション サインインを使用すると、ユーザーがオンプレミスのパスワードを使用して Microsoft Entra ID ベースのサービスにサインインできます。また、企業ネットワーク上では、パスワードを再入力する必要はありません。 AD FS でフェデレーション オプションを使用すると、AD FS の新しいインストールを展開することも、Windows Server 2012 R2 ファームに既存のインストールを指定することもできます。
@@ -3573,8 +4362,6 @@ Microsoft Entra Connect を使用すると、オンプレミスの Active Direct
 ## 既定の規則に加えた変更の修正方法 - Microsoft Entra Connect - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fix-default-rules
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect に付属する既定の規則に加えた変更の修正方法について説明します。
 
 Microsoft Entra Connect には、同期のための既定の規則が付属しています。 残念ながら、これらの規則はすべての組織に普遍的には適用されません。 要件に基づいて、それらを変更する必要があります。 この記事では、最も一般的なカスタマイズの例を 2 つ検討し、正しくカスタマイズを行う方法について説明します。
@@ -3766,8 +4553,6 @@ Microsoft Entra Connect によって構成された既定の結合条件を使�
 ## Microsoft 365 グループの「グループ ライトバック」機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-group-writeback-enable
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、PowerShell とウィザードを使用して Microsoft Entra Connect でグループの書き戻しを有効にする方法について説明します。
 
 重要
@@ -3889,8 +4674,6 @@ Microsoft 365 グループを構成する方法の詳細については、「 [�
 ## Connect Health を使用した Microsoft Entra ID での AD FS サインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-ad-fs-sign-in
-- Service: entra-id / hybrid-connect
-- Article date: 2026-05-15
 - Summary: このドキュメントでは、AD FS サインインを Microsoft Entra Connect Health サインイン レポートに統合する方法について説明します。
 
 AD FS サインインは、Connect Health を使用して Microsoft Entra サインイン レポートに統合できるようになりました。 [Microsoft Entra サインイン レポート](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-sign-ins)には、ユーザー、アプリケーション、管理対象リソースがいつ Microsoft Entra にサインインしてリソースにアクセスしたかに関する情報が含まれています。
@@ -3956,7 +4739,7 @@ AD FS サインインを使用すると、組織内での AD FS へのサイン�
 
 #### よく寄せられる質問
 
-***どのような種類のサインインが表示されますか? ***サインイン レポートでは、O-Auth、WS-Fed、SAML、WS-Trust の各プロトコルを使用したサインインがサポートされています。
+***どのような種類のサインインが表示されますか?*** サインイン レポートでは、O-Auth、WS-Fed、SAML、WS-Trust の各プロトコルを使用したサインインがサポートされています。
 
 ***各種のサインインはサインイン レポートにどのように表示されますか? シームレス SSO サインインが実行される場合は、1 つの関連付け ID を含むサインインの 1 行が表示されます。*** シームレス SSO サインインが実行される場合は、1 つの関連付け ID を含むサインインの 1 行が表示されます。 単一要素認証が実行される場合は、2 行に同じ関連付け ID が表示されますが、2 つの異なる認証方法 (つまり、フォーム、SSO) が含まれます。 多要素認証の場合は、共有されている関連付け ID と 3 つの対応する認証方法 (つまり、フォーム、Microsoft Entra 多要素認証、多要素) を示す 3 行が表示されます。 この特定の例では、多要素はこの場合、SSO に MFA が含まれていることを示しています。
 
@@ -3981,8 +4764,6 @@ AD FS サインインを使用すると、組織内での AD FS へのサイン�
 ## AD DS での Microsoft Entra Connect Health の使用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adds
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: AD DS を監視する方法を説明する Microsoft Entra Connect Health のページです。
 
 次のドキュメントは、Microsoft Entra Connect Health を使用した Active Directory Domain Services の監視について記述しています。 サポートされている AD DS のバージョンは、Windows Server 2016、2019、2022、および 2025 です。
@@ -4040,8 +4821,6 @@ Microsoft Entra Connect Health を使用して AD FS を監視する方法の詳
 ## AD FS の Microsoft Entra Connect Health エージェント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: オンプレミスの AD FS インフラストラクチャを監視する方法を説明する Microsoft Entra Connect Health のページです。
 
 この記事では、Microsoft Entra Connect Health エージェントをインストールして構成する方法について説明します。 このドキュメントで以下に示す内容は、Microsoft Entra Connect Health を使用した AD FS インフラストラクチャのインストールと監視に特化しています。 Microsoft Entra Connect Health を使用した Microsoft Entra Connect (同期) の監視については、「[Microsoft Entra Connect Health for Sync の使用](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-sync)」を参照してください。また、Microsoft Entra Connect Health を使用した Active Directory ドメイン サービスの監視については、「[AD DS での Microsoft Entra Connect Health の使用](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adds)」を参照してください。
@@ -4329,8 +5108,6 @@ Microsoft Entra Connect Health for AD FS では、無効なユーザー名また
 ## Microsoft Entra Connect Health と AD FS の危険な IP のレポート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs-risky-ip
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: この記事では、Microsoft Entra Health の AD FS の危険な IP のレポートについて説明します。
 
 Active Directory フェデレーション サービス (AD FS) (AD FS) のお客様は、エンド ユーザーが Microsoft 365 などの SaaS アプリケーションにアクセスするための認証サービスを提供する目的で、パスワード認証エンドポイントをインターネットに公開する場合があります。
@@ -4453,8 +5230,6 @@ Note
 ## Microsoft Entra Connect Health の AD FS の危険な IP のレポート ブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs-risky-ip-workbook
-- Service: entra-id / hybrid-connect
-- Article date: 2026-05-15
 - Summary: Azure Monitor Workbooks を使用した Microsoft Entra Connect Health AD FS 危険な IP レポートについて説明します。
 
 注
@@ -4584,8 +5359,6 @@ badPasswordErrorCount + extranetLockoutErrorCount > [TODO: put error count thres
 ## Microsoft Entra ID に Microsoft Entra Connect Health エージェントをインストールする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install
-- Service: entra-id / hybrid-connect
-- Article date: 2026-05-26
 - Summary: Active Directory フェデレーション サービス (AD FS) 用、および同期用の Microsoft Entra Connect Health エージェントをインストールする方法について説明します。
 
 この記事では、Microsoft Entra Connect Health エージェントをインストールして構成する方法について説明します。
@@ -4872,8 +5645,6 @@ Test-MicrosoftEntraConnectHealthConnectivity -Role ADFS
 ## Microsoft Entra Connect Health - アラート カタログ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-alert-catalog
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Microsoft Entra Connect Health のすべてのアラートのカタログを示します。
 
 Microsoft Entra Connect Health サービスの送信アラートは、ID インフラストラクチャに問題があることを示します。 この記事には、各アラートのタイトル、説明、および修復手順が含まれています。  Connect Health サービスから生成されるアラートには、エラー、警告、および事前警告という 3 つの段階があります。 トリガーされたアラートには、すぐに対応することを強くお勧めします。  Microsoft Entra Connect Health アラートは、成功条件を満たすと解決されます。 Microsoft Entra Connect Health エージェントは、定期的に成功条件を検出してサービスにレポートします。 一部のアラートは、時間に基づいて抑制されます。 つまり、アラートの生成から 72 時間以内に同じエラー条件が観察されない場合、アラートは自動的に解決されます。
@@ -4896,7 +5667,7 @@ Microsoft Entra Connect Health サービスの送信アラートは、ID イン�
 | Microsoft Entra ID にエクスポートできませんでした | Microsoft Entra Connector へのエクスポート操作に失敗しました。 その結果、一部のオブジェクトが Microsoft Entra ID に正常にエクスポートされない場合があります。 | エクスポート操作のイベント ログ エラーで詳細を調べます。 |
 | パスワード ハッシュ同期のハートビートが 120 分間スキップされました | パスワード ハッシュ同期は、過去 120 分間に Microsoft Entra ID に接続されていません。 その結果、パスワードは Microsoft Entra ID と同期されません。 | Microsoft Entra ID 同期サービスを再起動する:  現在実行中の同期操作はすべて中断されます。 進行中の同期操作がない場合は、次の手順を実行できます。 1.**[スタート]** を選択し、**[ファイル名を指定して実行]** を選択し、「**Services.msc**」と入力して **[OK]** を選びます。 2.**[Microsoft Entra ID 同期]** を探して右クリックし、**[再起動]** を選択します。 |
 | CPU 使用率が高くなっていることが検出されました | CPU 消費率が、このサーバーの推奨しきい値を超えました。 | - これは、CPU 消費率の一時的なスパイクである可能性があります。 [監視] セクションで CPU 使用量の傾向を確認します。<br>- サーバー上の CPU 使用量が高いプロセスを調べます。<br>1. タスク マネージャーを使用するか、次の PowerShell コマンドを実行できます。*get-process | Sort-Object -Descending CPU | Select-Object -First 10*<br>2. CPU 使用率が高い予期しないプロセスがある場合は、次の PowerShell コマンドを使用してそのプロセスを停止します。*stop-process -ProcessName [プロセスの名前]*<br>- 前の一覧に示したプロセスがサーバーで実行されている目的のプロセスであり、CPU 消費量が継続的にしきい値に近い場合は、このサーバーの展開要件を再評価することを検討してください。<br>- フェールセーフ オプションとして、サーバーの再起動を検討できます。 |
-| メモリ使用量が多くなっていることを検出しました | サーバーのメモリ使用量が、このサーバーの推奨しきい値を超えています。 | サーバー上の メモリ使用量が多いプロセスを調べます。 タスク マネージャーを使用するか、次の PowerShell コマンドを実行できます。*get-process | Sort-Object -Descending WS | Select-Object -First 10*大量のメモリを消費している予期されないプロセスがある場合は、次の PowerShell コマンドを使用してプロセスを停止します。*stop-process -ProcessName [プロセスの名前] *- 前の一覧に示したプロセスがサーバーで実行されている目的のプロセスである場合は、このサーバーの展開要件を再評価することを検討してください。<br>- フェールセーフ オプションとして、サーバーの再起動を検討できます。 |
+| メモリ使用量が多くなっていることを検出しました | サーバーのメモリ使用量が、このサーバーの推奨しきい値を超えています。 | サーバー上の メモリ使用量が多いプロセスを調べます。 タスク マネージャーを使用するか、次の PowerShell コマンドを実行できます。*get-process | Sort-Object -Descending WS | Select-Object -First 10*大量のメモリを消費している予期されないプロセスがある場合は、次の PowerShell コマンドを使用してプロセスを停止します。*stop-process -ProcessName [プロセスの名前]* - 前の一覧に示したプロセスがサーバーで実行されている目的のプロセスである場合は、このサーバーの展開要件を再評価することを検討してください。<br>- フェールセーフ オプションとして、サーバーの再起動を検討できます。 |
 | パスワード ハッシュ同期が動作を停止しました | パスワード ハッシュ同期が停止しています。 その結果、パスワードは Microsoft Entra ID と同期されません。 | Microsoft Entra ID 同期サービスを再起動する:  現在実行中の同期操作はすべて中断されます。 進行中の同期操作がない場合は、次の手順を実行できます。 <br>1. [スタート] を選択し、[実行] を選択し、「Services.msc」と入力して、[OK] を選択します。<br>2. **[Microsoft Entra ID 同期]** を探して右クリックし、**[再起動]** を選択します。 |
 | Microsoft Entra ID へのエクスポートが停止されました。 予想外の削除のしきい値に達しました | Microsoft Entra ID へのエクスポート操作に失敗しました。 構成されたしきい値を超える数の削除されるオブジェクトがありました。 その結果、オブジェクトはエクスポートされませんでした。 | 削除対象としてマークされたオブジェクトの数が、設定された最大しきい値を超えています。 削除が保留中のオブジェクトを評価するには、[誤って削除するのを防ぐ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes)を参照してください。 |
 
@@ -4909,7 +5680,7 @@ Microsoft Entra Connect Health サービスの送信アラートは、ID イン�
 | SSL 証明書の有効期限がまもなく切れます | フェデレーション サーバーによって使用される TLS/SSL 証明書の有効期限が 90 日以内に切れます。 有効期限が切れると、有効な TLS 接続を必要とする要求はすべて失敗します。 たとえば、Microsoft 365 のお客様の場合、メール クライアントは認証できません。 | 各 AD FS サーバーの TLS/SSL 証明書を更新します。<br>1. 以下の要件がある TLS/SSL 証明書を取得します。<br>    1. 拡張キー使用法が少なくともサーバーの認証である。<br>    2. 証明書のサブジェクトまたはサブジェクトの別名 (SAN) に、フェデレーション サービスの DNS 名または適切なワイルドカードが含まれている。 例: sso.contoso.com や \*.contoso.com<br>2. 各サーバーのローカル コンピューターの証明書ストアに新しい TLS/SSL 証明書をインストールします。<br>3. AD FS サービス アカウントが、証明書の秘密キーに読み取りアクセスできることを確認します。<br><br><br>**Windows Server 2008R2 の AD FS 2.0 の場合:**<br><br>- 新しい TLS/SSL 証明書を、フェデレーション サービスをホストする IIS の Web サイトにバインドします。 この手順を、各フェデレーション サーバーとフェデレーション サーバー プロキシで実行する必要があります。<br><br><br>**Windows Server 2012 R2 以降のバージョンの AD FS の場合:**<br>- [AD FS と WAP での SSL 証明書の管理](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap)に関するページを参照してください。 |
 | AD FS service isn't running on the server (AD FS サービスがサーバーで実行されていません) | Active Directory フェデレーション サービス (Windows サービス) がこのサーバーで実行されていません。 このサーバーを対象とする要求はすべて失敗します。 | Active Directory フェデレーション サービス (Windows サービス) を開始するには:<br>1. サーバーに管理者としてログオンします。<br>2. services.msc を開きます<br>3. [Active Directory フェデレーション サービス] を見つけます<br>4. 右クリックし、[開始] を選択します |
 | フェデレーション サービスの DNS が正しく構成されていない可能性がある | AD FS ファーム名の CNAME レコードを使用するように DNS サーバーを構成できませんでした。 Windows 統合認証が企業ネットワーク内でシームレスに機能するためには、AD FS に A または AAAA レコードを使用することをお勧めします。 | AD FS ファーム `<Farm Name>` の DNS レコードの種類が CNAME でないことを確認します。 A または AAAA レコードになるように構成します。 |
-| AD FS の監査が無効です | サーバーに対する AD FS の監査が無効です。 このサーバーからのデータがポータルの AD FS 利用状況セクションに含まれなくなります。 | AD FS 監査が有効になっていない場合は、次の手順に従います:<br>1. AD FS サービス アカウントに、AD FS サーバーの "セキュリティ監査の生成" 権限を付与します。<br>2. サーバーの gpedit.msc でローカル セキュリティ ポリシーを開きます。<br>3. "Computer Configuration\Windows Settings\Local Policies\User Rights Assignment" に移動します。<br>4. AD FS サービス アカウントに、"セキュリティ監査の生成" 権限を追加します。<br>5. コマンド プロンプトで、次のコマンドを実行します。*auditpol.exe /set /subcategory:"Application Generated" /failure:enable /success:enable *<br>6. 成功の監査と失敗の監査を含むようにフェデレーション サービスを更新します。<br>7. AD FS コンソールで、[フェデレーション サービス プロパティの編集] を選択します<br>8. [フェデレーション サービスのプロパティ] ダイアログ ボックスで [イベント] タブを選択し、[成功の監査] と [失敗の監査] を選択します<br><br><br>これらの手順を実行すると、AD FS の監査イベントがイベント ビューアーに表示されます。 検証するには:<br><br>1. イベント ビューアーで、[Windows ログ]、[セキュリティ] の順に移動します。<br>2. [現在のログをフィルター] を選択し、[イベント ソース] ドロップダウン リストから [AD FS の監査] を選択します。 AD FS 監査が有効になっているアクティブな AD FS サーバーの場合は、フィルター処理のイベントを表示する必要があります。<br><br><br>これらの手順に従った場合でも、このアラートが引き続き表示される場合は、グループ ポリシー オブジェクトによって AD FS の監査が無効になっている可能性があります。 根本原因は、次のいずれかです。<br><br>1. AD FS サービス アカウントから "セキュリティ監査の生成" 権限が削除されている。<br>2. グループ ポリシー オブジェクトのカスタム スクリプトが、"生成されたアプリケーション" に基づく成功の監査と失敗の監査を無効にしている。<br>3. AD FS の構成で、成功/失敗の監査の生成が有効になっていない。 |
+| AD FS の監査が無効です | サーバーに対する AD FS の監査が無効です。 このサーバーからのデータがポータルの AD FS 利用状況セクションに含まれなくなります。 | AD FS 監査が有効になっていない場合は、次の手順に従います:<br>1. AD FS サービス アカウントに、AD FS サーバーの "セキュリティ監査の生成" 権限を付与します。<br>2. サーバーの gpedit.msc でローカル セキュリティ ポリシーを開きます。<br>3. "Computer Configuration\Windows Settings\Local Policies\User Rights Assignment" に移動します。<br>4. AD FS サービス アカウントに、"セキュリティ監査の生成" 権限を追加します。<br>5. コマンド プロンプトで、次のコマンドを実行します。*auditpol.exe /set /subcategory:"Application Generated" /failure:enable /success:enable*<br>6. 成功の監査と失敗の監査を含むようにフェデレーション サービスを更新します。<br>7. AD FS コンソールで、[フェデレーション サービス プロパティの編集] を選択します<br>8. [フェデレーション サービスのプロパティ] ダイアログ ボックスで [イベント] タブを選択し、[成功の監査] と [失敗の監査] を選択します<br><br><br>これらの手順を実行すると、AD FS の監査イベントがイベント ビューアーに表示されます。 検証するには:<br><br>1. イベント ビューアーで、[Windows ログ]、[セキュリティ] の順に移動します。<br>2. [現在のログをフィルター] を選択し、[イベント ソース] ドロップダウン リストから [AD FS の監査] を選択します。 AD FS 監査が有効になっているアクティブな AD FS サーバーの場合は、フィルター処理のイベントを表示する必要があります。<br><br><br>これらの手順に従った場合でも、このアラートが引き続き表示される場合は、グループ ポリシー オブジェクトによって AD FS の監査が無効になっている可能性があります。 根本原因は、次のいずれかです。<br><br>1. AD FS サービス アカウントから "セキュリティ監査の生成" 権限が削除されている。<br>2. グループ ポリシー オブジェクトのカスタム スクリプトが、"生成されたアプリケーション" に基づく成功の監査と失敗の監査を無効にしている。<br>3. AD FS の構成で、成功/失敗の監査の生成が有効になっていない。 |
 | AD FS の SSL 証明書が自己署名証明書です | 現在、AD FS ファームの TLS/SSL 証明書として自己署名証明書が使用されています。 その結果、Microsoft 365 のメール クライアント認証が失敗する | 各 AD FS サーバーの TLS/SSL 証明書を更新します。 <br><br>1. 以下の要件がある、公的に信頼されている TLS/SSL 証明書を取得します。<br>2. 証明書のインストール ファイルに、その秘密キーが含まれている。<br>3. 拡張キー使用法が少なくともサーバーの認証である。<br>4. 証明書のサブジェクトまたはサブジェクトの別名 (SAN) に、フェデレーション サービスの DNS 名または適切なワイルドカードが含まれている。 例: sso.contoso.com や \*.contoso.com<br><br><br>各サーバーのローカル コンピューターの証明書ストアに新しい TLS/SSL 証明書をインストールします。 <br><br>AD FS サービス アカウントが、証明書の秘密キーに読み取りアクセスできることを確認します。**Windows Server 2008R2 の AD FS 2.0 の場合:**1. 新しい TLS/SSL 証明書を、フェデレーション サービスをホストする IIS の Web サイトにバインドします。 この手順を、各フェデレーション サーバーとフェデレーション サーバー プロキシで実行する必要があります。<br>**Windows Server 2012 R2 以降のバージョンの AD FS の場合:**2. [AD FS と WAP での SSL 証明書の管理](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap)に関するページを参照してください。 |
 | The trust between the proxy server and federation server isn't valid (プロキシ サーバーとフェデレーション サーバーの間の信頼が無効です) | フェデレーション サーバー プロキシとフェデレーション サービスの間の信頼を確立または更新できませんでした。 | プロキシ サーバー上のプロキシ信頼証明書を更新します。 プロキシ構成ウィザードを再度実行します。 |
 | AD FS のエクストラネット ロックアウト保護が無効です | AD FS ファームでエクストラネット ロックアウト保護機能が無効になっています。 この機能は、インターネットからのブルート フォース パスワード攻撃からユーザーを保護し、AD DS アカウントのロックアウト ポリシーが有効な場合にユーザーに対するサービス拒否攻撃を防ぎます。 この機能を有効にすると、ユーザーのエクストラネット サインイン試行の失敗回数 (WAP サーバーと AD FS を介したサインイン試行) が 'ExtranetLockoutThreshold' を超えた場合、AD FS サーバーは 'ExtranetObservationWindow' に対する追加のサインイン試行の処理を停止します。AD FS サーバーでこの機能を有効にすることを強くお勧めします。 | AD FS エクストラネット ロックアウト保護を既定値で有効にするには、次のコマンドを実行します。*Set-AdfsProperties -EnableExtranetLockout $true*ユーザー用に AD ロックアウト ポリシーを構成している場合は、*'ExtranetLockoutThreshold'* プロパティが、AD DS のロックアウトしきい値未満の値に設定されていることを確認します。 これにより、AD FS のしきい値を超えている要求は削除され、AD DS サーバーに対する検証は行われません。 |
@@ -4920,7 +5691,7 @@ Microsoft Entra Connect Health サービスの送信アラートは、ID イン�
 | SSL 証明書の有効期限が切れました | AD FS サービスの TLS/SSL 証明書の有効期限が切れています。 その結果、有効な TLS 接続を必要とする認証要求はすべて失敗します。 たとえば、メール クライアント認証は Microsoft 365 で認証できません。 | 各 AD FS サーバーの TLS/SSL 証明書を更新します。<br>1. 以下の要件がある TLS/SSL 証明書を取得します。<br>2. 拡張キー使用法が少なくともサーバーの認証である。<br>3. 証明書のサブジェクトまたはサブジェクトの別名 (SAN) に、フェデレーション サービスの DNS 名または適切なワイルドカードが含まれている。 例: sso.contoso.com や \*.contoso.com<br>4. 各サーバーのローカル コンピューターの証明書ストアに新しい TLS/SSL 証明書をインストールします。<br>5. AD FS サービス アカウントが、証明書の秘密キーに読み取りアクセスできることを確認します。<br><br><br>**Windows Server 2008R2 の AD FS 2.0 の場合:**<br><br>- 新しい TLS/SSL 証明書を、フェデレーション サービスをホストする IIS の Web サイトにバインドします。 この手順を、各フェデレーション サーバーとフェデレーション サーバー プロキシで実行する必要があります。<br><br><br>**Windows Server 2012 R2 以降のバージョンの AD FS の場合:**以下を参照してください:[AD FS と WAP での SSL 証明書の管理](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap)に関するページ |
 | Microsoft Entra ID (Microsoft 365 用) の必須エンドポイントが有効になっていません | Exchange Online Services、Microsoft Entra ID、および Microsoft 365 に必要な次のエンドポイント セットが、フェデレーション サービスに対して有効になっていません: - /adfs/services/trust/2005/usernamemixed<br>- /adfs/ls/ | Microsoft Cloud Services のフェデレーション サービスで必要なエンドポイントを有効にします。Windows Server 2012 R2 以降のバージョンの AD FS の場合 - 以下を参照してください:[AD FS と WAP での SSL 証明書の管理](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap)に関するページ |
 | フェデレーション サーバーは、AD FS 構成データベースに接続できませんでした | AD FS サービス アカウントが AD FS 構成データベースに接続しているときに問題が発生しました。 その結果、このコンピューター上の AD FS サービスが期待どおりに機能しない可能性があります。 | - AD FS サービス アカウントが構成データベースにアクセスできることを確認します。<br>- AD FS 構成データベース サービスが使用可能であり、アクセス可能であることを確認します。 |
-| 必要な SSL バインディングが欠落しているか、構成されていません | 認証を正常に実行するために必要なこのフェデレーション サーバーの TLS バインドが正しく構成されていません。 その結果、AD FS では、着信要求を処理できません。 | Windows Server 2012 R2 の場合管理者特権のコマンド プロンプトを開き、次のコマンドを実行します。<br>1. 現在の TLS バインドを表示するには: *Get-AdfsSslCertificate *<br>2. 新しいバインドを追加するには: * netsh http add sslcert hostnameport=&lt;federation service name&gt;:443 certhash=AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00 appid={00001111-aaaa-2222-bbbb-3333cccc4444} certstorename=MY * |
+| 必要な SSL バインディングが欠落しているか、構成されていません | 認証を正常に実行するために必要なこのフェデレーション サーバーの TLS バインドが正しく構成されていません。 その結果、AD FS では、着信要求を処理できません。 | Windows Server 2012 R2 の場合管理者特権のコマンド プロンプトを開き、次のコマンドを実行します。<br>1. 現在の TLS バインドを表示するには: *Get-AdfsSslCertificate*<br>2. 新しいバインドを追加するには:  *netsh http add sslcert hostnameport=&lt;federation service name&gt;:443 certhash=AA11BB22CC33DD44EE55FF66AA77BB88CC99DD00 appid={00001111-aaaa-2222-bbbb-3333cccc4444} certstorename=MY* |
 | プライマリ AD FS トークン署名証明書の有効期限が切れています | AD FS トークン署名証明書の有効期限が切れています。 この証明書が有効でない場合、AD FS では署名付きトークンを発行できません。 | 証明書の自動ロールオーバーが有効になっている場合は、AD FS がトークン署名証明書を管理します。<br>証明書を手動で管理する場合は、次の手順に従います。 <br><br>1. **新しいトークン署名証明書を取得します。**<br>    1. 拡張キー使用法 (EKU) に "デジタル署名" が含まれていることを確認します<br>    2. サブジェクトまたはサブジェクトの別名 (SAN) には、何の制限もありません。<br>    3. トークン署名証明書を検証する際は、フェデレーション サーバー、リソース パートナーのフェデレーション サーバー、および証明書利用者のアプリケーション サーバーが、信頼されたルート証明機関にチェーンできる必要があります。<br>2. **各フェデレーション サーバーのローカル証明書ストアに証明書をインストールします。**<br>    - 証明書インストール ファイルに、各サーバーの証明書の秘密キーがあることを確認します。<br>3. **フェデレーション サービス アカウントが、新しい証明書の秘密キーにアクセスできることを確認します。**<br>4. **AD FS に新しい証明書を追加します。**<br>    1. [管理ツール] メニューから AD FS 管理を起動します。<br>    2. [サービス] を展開し、[証明書] を選択します。<br>    3. [操作] ウィンドウで、[トークン署名証明書の追加] を選択します。<br>    4. トークン署名に有効な証明書の一覧が表示されます。 新しい証明書が一覧にない場合は、戻って、証明書が秘密キーが関連付けられたローカル コンピューターの個人用ストアにあり、証明書にデジタル署名 KU があることを確認する必要があります。<br>    5. 新しいトークン署名証明書を選択し、[OK] を選択します<br>5. **すべての証明書利用者にトークン署名証明書の変更について通知します。**<br>    1. AD FS のフェデレーション メタデータを使用する証明書利用者が新しい証明書の使用を開始するには、新しいフェデレーション メタデータをプルする必要があります。<br>    2. AD FS のフェデレーション メタデータを使用しない証明書利用者は、新しいトークン署名証明書の公開キーを手動で更新する必要があります。 .cer ファイルを証明書利用者と共有します。<br>6. **新しいトークン署名証明書をプライマリとして設定します。**<br>    1. AD FS 管理で [証明書] ノードを選択すると、[トークン署名] の下に 2 つの証明書 (既存の証明書と新しい証明書)が表示されます。<br>    2. 新しい Token-Signing 証明書を選択し、右クリックして をプライマリ として設定します。<br>    3. 古い証明書はロールオーバー用にセカンダリのままにします。 古い証明書は、ロールオーバーに不要になったと確信できたら、または証明書の有効期限が切れたときに削除することを計画する必要があります。 署名されるのは現在のユーザーの SSO セッションであることを忘れないでください。 現在の AD FS プロキシの信頼関係は、古い証明書を使用して署名され、暗号化されているトークンを使用します。 |
 | プロキシ サーバーが輻輳制御のため要求をドロップしています | このプロキシ サーバーは、このプロキシ サーバーとフェデレーション サーバー間の待機時間が通常よりも長くなっているため、現在、エクストラネットからの要求をドロップしています。 その結果、AD FS プロキシ サーバーによって処理される認証要求の特定部分が失敗する可能性があります。 | - フェデレーション プロキシ サーバーとフェデレーション サーバー間のネットワークの待機時間が、許容範囲内であるかどうかを確認します。 監視セクションで "トークン要求待機時間" の傾向値を参照します待機時間が [1500 ミリ秒] を超える場合は、待機時間が長いとみなす必要があります。 待機時間が長い場合は、AD FS と AD FS プロキシ サーバー間のネットワークに接続の問題が発生していないことを確認します。<br>- フェデレーション サーバーが認証要求で過負荷になっていないことを確認します。 監視セクションに、秒あたりのトークン要求、CPU 使用率、およびメモリ消費量の傾向が表示されます。<br>- 上記の項目を検証してもこの問題が解消されない場合は、関連リンクのガイダンスに従って、各フェデレーション プロキシ サーバー上の輻輳回避設定を調整します。 |
 | AD FS サービス アカウントが、いずれかの証明書の秘密キーへのアクセスを拒否されています。 | AD FS サービス アカウントに、このコンピューター上のいずれかの AD FS 証明書の秘密キーにアクセスする権限がありません。 | AD FS サービス アカウントが、ローカル コンピューターの証明書ストアに格納されている TLS 証明書、トークン署名証明書、およびトークン暗号化解除証明書にアクセスできることを確認します。<br>1. コマンドラインから「MMC」と入力します。<br>2. [ファイル] へ移動し、[スナップインの追加/削除] を選択します<br>3. [証明書] を選び、[追加] を選びます。 -&gt; [コンピューター アカウント] を選択し、[次へ] を選択します。 -&gt; [ローカル コンピューター] を選択し、[完了] を選択します。 [OK] を選択します。<br><br>証明書 (ローカル コンピューター/個人/証明書) を開きます。AD FS によって使用されるすべての証明書に対して、次の操作を実行します。<br>1. 証明書を右クリックします。<br>2. 「全タスクを選択」→「秘密キーを管理」<br>3. グループまたはユーザー名の [セキュリティ] タブで、AD FS サービス アカウントが存在していることを確認します。 ない場合は、[追加] を選択し、AD FS サービス アカウントを追加します。<br>4. AD FS サービス アカウントを選択し、[&lt;AD FS Service Account Name&gt; のアクセス許可] で、読み取り権限が許可されている (オンになっている) ことを確認します。 |
@@ -4931,21 +5702,21 @@ Microsoft Entra Connect Health サービスの送信アラートは、ID イン�
 
 | アラート名 | 説明 | 対応策 |
 | --- | --- | --- |
-| LDAP ping を介してドメイン コントローラーに到達できません | LDAP Ping を介してドメイン コントローラーに到達できません。 これは、ネットワークの問題またはマシンの問題が原因で発生する可能性があります。 その結果、LDAP Ping は失敗します。 | - ドメイン コントローラーがアドバタイズされていないなど、関連するアラートがないかアラート一覧を調べます。<br>- 影響を受けているドメイン コントローラーに十分なディスク領域があることを確認します。 領域が不足していると、DC は、自身を LDAP サーバーとしてアドバタイズすることを停止します。<br>- PDC を検索: 次を実行します*netdom query fsmo * を影響を受けているドメイン コントローラーで実行します。<br>- 物理ネットワークが正しく構成されている/接続されていることを確認します。 |
+| LDAP ping を介してドメイン コントローラーに到達できません | LDAP Ping を介してドメイン コントローラーに到達できません。 これは、ネットワークの問題またはマシンの問題が原因で発生する可能性があります。 その結果、LDAP Ping は失敗します。 | - ドメイン コントローラーがアドバタイズされていないなど、関連するアラートがないかアラート一覧を調べます。<br>- 影響を受けているドメイン コントローラーに十分なディスク領域があることを確認します。 領域が不足していると、DC は、自身を LDAP サーバーとしてアドバタイズすることを停止します。<br>- PDC を検索: 次を実行します*netdom query fsmo*  を影響を受けているドメイン コントローラーで実行します。<br>- 物理ネットワークが正しく構成されている/接続されていることを確認します。 |
 | Active Directory のレプリケーション エラーが発生しました | このドメイン コントローラーでレプリケーションの問題が発生しています。レプリケーションの状態ダッシュボードで問題を確認できます。 レプリケーション エラーは、不適切な構成またはその他の関連する問題が原因である可能性があります。 プリケーション エラーを放置すると、データの不整合に至る可能性があります。 | 追加の詳細で、影響を受けているソースと送信先 DC の名前を確認します。 レプリケーションの状態ダッシュ ボードに移動し、影響を受けている DC 上のアクティブなエラーを探します。 エラーを選択してブレードを開くと、その特定のエラーを修復する方法の詳細が表示されます。 |
-| ドメイン コントローラーが PDC を検出できません | このドメイン コントローラーから PDC に到達できません。 これは、ユーザー ログオンへの影響、グループ ポリシーの変更の未適用、およびシステム時間の同期エラーにつながります。 | - PDC に影響する可能性のある関連アラートがないか、ドメイン コントローラーが宣伝されていないことなど、アラート一覧を調べます。<br>- PDC を検索: 次を実行します*netdom query fsmo * を影響を受けているドメイン コントローラーで実行します。<br>- ネットワークが正常に機能していることを確認します。 |
-| ドメイン コントローラーがグローバル カタログ サーバーを検出できません | このドメイン コントローラーからグローバル カタログ サーバーに到達できません。 その結果、このドメイン コントローラーを経由して行われる認証は失敗します。 | 影響を受けているサーバーが GC の可能性がある、"**ドメイン コントローラーがアドバタイズされていません**" アラートがないかアラートの一覧を調べます。 アドバタイズ アラートがない場合は、GC の SRV レコードをチェックします。 次を実行することで、それらを確認できます。* nltest /dnsgetdc: [ForestName] /gc * GC としてアドバタイズされている DC が一覧表示されます。 一覧が空の場合は、DNS 構成を調べて、GC によって SRV レコードが登録されていることを確認します。 DC は DNS でそれらを検索できます。 グローバル カタログをトラブルシューティングするには、「[Advertising as a Global Catalog Server.](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-2000-server/cc961811%28v=technet.10%29#ECAA)」(グローバル カタログ サーバーとしてのアドバタイズ) を参照してください。 |
+| ドメイン コントローラーが PDC を検出できません | このドメイン コントローラーから PDC に到達できません。 これは、ユーザー ログオンへの影響、グループ ポリシーの変更の未適用、およびシステム時間の同期エラーにつながります。 | - PDC に影響する可能性のある関連アラートがないか、ドメイン コントローラーが宣伝されていないことなど、アラート一覧を調べます。<br>- PDC を検索: 次を実行します*netdom query fsmo*  を影響を受けているドメイン コントローラーで実行します。<br>- ネットワークが正常に機能していることを確認します。 |
+| ドメイン コントローラーがグローバル カタログ サーバーを検出できません | このドメイン コントローラーからグローバル カタログ サーバーに到達できません。 その結果、このドメイン コントローラーを経由して行われる認証は失敗します。 | 影響を受けているサーバーが GC の可能性がある、"**ドメイン コントローラーがアドバタイズされていません**" アラートがないかアラートの一覧を調べます。 アドバタイズ アラートがない場合は、GC の SRV レコードをチェックします。 次を実行することで、それらを確認できます。 *nltest /dnsgetdc: [ForestName] /gc*  GC としてアドバタイズされている DC が一覧表示されます。 一覧が空の場合は、DNS 構成を調べて、GC によって SRV レコードが登録されていることを確認します。 DC は DNS でそれらを検索できます。 グローバル カタログをトラブルシューティングするには、「[Advertising as a Global Catalog Server.](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-2000-server/cc961811%28v=technet.10%29#ECAA)」(グローバル カタログ サーバーとしてのアドバタイズ) を参照してください。 |
 | Domain controller unable to reach local sysvol share (ドメイン コントローラーがローカル SYSVOL 共有に到達できません) | SYSVOL には、ドメインの DC 内で配布されるグループ ポリシー オブジェクトとスクリプトの重要な要素が含まれています。 DC は自身を DC としてアドバタイズしないため、グループ ポリシーは適用されません。 | [SYSVOL および Netlogon 共有が見つからない場合のトラブルシューティング方法](https://support.microsoft.com/kb/2958414)に関する記事を参照してください。 |
-| ドメイン コントローラーの時間が同期していません | このドメイン コントローラーの時間が、通常の時間のずれの範囲外にあります。 その結果、Kerberos 認証は失敗します。 | - Windows Time サービスを再起動します。*net stop w32time* を実行してから、*net start w32time* を影響を受けているドメイン コントローラーで実行します。<br>- Time を再起動します。*w32tm /resync * を影響を受けているドメイン コントローラーで実行します。 |
+| ドメイン コントローラーの時間が同期していません | このドメイン コントローラーの時間が、通常の時間のずれの範囲外にあります。 その結果、Kerberos 認証は失敗します。 | - Windows Time サービスを再起動します。*net stop w32time* を実行してから、*net start w32time* を影響を受けているドメイン コントローラーで実行します。<br>- Time を再起動します。*w32tm /resync*  を影響を受けているドメイン コントローラーで実行します。 |
 | Domain controller isn't advertising (ドメイン コントローラーがアドバタイズされていません) | このドメイン コントローラーでは、実行できる役割が正しくアドバタイズされていません。 これは、レプリケーションの問題、DNS の不適切な構成、重要なサービスの未実行、またはサーバーの不完全な初期化が原因で発生する可能性があります。 その結果、ドメイン コントローラー、ドメイン メンバー、およびその他のデバイスはこのドメイン コントローラーを見つけることができません。 さらに、他のドメイン コントローラーがこのドメイン コントローラーからレプリケートできない場合があります。 | アラートの一覧で、他の関連するアラートを調べます。例:レプリケーションが壊れています。 ドメイン コントローラーの時刻が同期していません。Netlogon サービスが実行されていません。 DFSRおよび/またはNTFRSサービスが実行されていません。 関連する DNS 問題を識別してトラブルシューティングします。影響を受けているドメイン コントローラーにログオンします。 システム イベント ログを開きます。 イベント 5774、5775、または 5781 がある場合は、[ドメイン コントローラー ロケーター DNS レコードの登録エラー](https://learn.microsoft.com/ja-jp/previous-versions/windows/it-pro/windows-2000-server/bb727055%28v=technet.10%29#ECAA)に関する記事を参照してください。関連する Windows Time サービスの問題を識別してトラブルシューティングします。Windows Time サービスが実行されていることを確認します。'**net start w32time**' を影響を受けているドメイン コントローラーで実行します。 Windows Time サービスを再起動します。'**net stop w32time**' と '**net start w32time**' を影響を受けているドメイン コントローラーで実行します。 |
-| GPSVC service isn't running (GPSVC サービスが実行されていません) | サービスが停止されているか無効な場合、管理者によって構成された設定は適用されず、グループ ポリシーによるアプリケーションとコンポーネントの管理はできません。 サービスが無効になっている場合、グループ ポリシー コンポーネントに依存するすべてのコンポーネントまたはアプリケーションは機能しないことがあります。 | 次を実行します*net start gpsvc * を影響を受けているドメイン コントローラーで実行します。 |
+| GPSVC service isn't running (GPSVC サービスが実行されていません) | サービスが停止されているか無効な場合、管理者によって構成された設定は適用されず、グループ ポリシーによるアプリケーションとコンポーネントの管理はできません。 サービスが無効になっている場合、グループ ポリシー コンポーネントに依存するすべてのコンポーネントまたはアプリケーションは機能しないことがあります。 | 次を実行します*net start gpsvc*  を影響を受けているドメイン コントローラーで実行します。 |
 | DFSR and/or NTFRS services aren't running (DFSR と NTFRS サービス、またはそのいずれかが実行されていません) | DFSR サービスと NTFRS サービスの両方が停止している場合、ドメイン コントローラーは sysvol データをレプリケートできません。 SYSVOL データの整合性が失われます。 | - DFSR を使用している場合:<br>'**net start dfsr**' を影響を受けているドメイン コントローラーで実行します。<br>- NTFRS を使用している場合:<br>'**net start ntfrs**' を影響を受けているドメイン コントローラーで実行します。 |
 | Netlogon service isn't running (Netlogon サービスが実行されていません) | この DC では、ログオン要求、登録、認証、およびドメイン コントローラーの検索は利用できません。 | '**net start netlogon**' を影響を受けているドメイン コントローラーで実行します。 |
 | W32Time service isn't running (W32Time サービスが実行されていません) | Windows タイム サービスが停止されている場合、日付と時刻の同期は使用できません。 このサービスが無効になっている場合、明示的に依存するすべてのサービスは開始に失敗します。 | '**net start win32Time**' を影響を受けているドメイン コントローラーで実行します。 |
 | ADWS service isn't running (ADWS サービスが実行されていません) | Active Directory Web Services サービスが停止または無効になっている場合、Active Directory PowerShell などのクライアント アプリケーションは、このサーバー上でローカルに実行されているディレクトリ サービス インスタンスにアクセスしたり管理したりできません。 | '**net start adws**' を影響を受けているドメイン コントローラーで実行します。 |
-| Root PDC isn't Syncing from NTP Server (ルート PDC が NTP サーバーから同期していません) | 外部または内部タイム ソースからの時間と同期するように PDC が構成されていない場合、PDC エミュレーターは内部クロックを使用し、それ自体がフォレストの信頼できるタイム ソースになります。 PDC 自体の時刻が正確でないと、すべてのコンピューターの時刻設定が不正確になります。 | 影響を受けているドメイン コントローラーで、コマンド プロンプトを開きます。 「net stop w32time」と入力して、Time サービスを停止します。- 外部タイム ソースを構成します。*w32tm /config /manualpeerlist: time.windows.com /syncfromflags:manual /reliable:yes *注:必要な外部タイム ソースのアドレスで time.windows.com を置き換えます。 Time サービスを開始します。*net start w32time * |
+| Root PDC isn't Syncing from NTP Server (ルート PDC が NTP サーバーから同期していません) | 外部または内部タイム ソースからの時間と同期するように PDC が構成されていない場合、PDC エミュレーターは内部クロックを使用し、それ自体がフォレストの信頼できるタイム ソースになります。 PDC 自体の時刻が正確でないと、すべてのコンピューターの時刻設定が不正確になります。 | 影響を受けているドメイン コントローラーで、コマンド プロンプトを開きます。 「net stop w32time」と入力して、Time サービスを停止します。- 外部タイム ソースを構成します。*w32tm /config /manualpeerlist: time.windows.com /syncfromflags:manual /reliable:yes* 注:必要な外部タイム ソースのアドレスで time.windows.com を置き換えます。 Time サービスを開始します。*net start w32time* |
 | ドメイン コントローラーが隔離されています | このドメイン コントローラーは、稼働している他のどのドメイン コントローラーにも接続されていません。 これは、不適切な構成が原因で発生する可能性があります。 その結果、この DC は使用されず、レプリケートは実行されません。 | 入力方向および出力方向のレプリケーションを有効にします。'**repadmin /options ServerName -DISABLE\_INBOUND\_REPL**' を影響を受けているドメイン コントローラーで実行します。 '**repadmin /options ServerName -DISABLE\_OUTBOUND\_REPL**' を影響を受けているドメイン コントローラーで実行します。 別のドメイン コントローラーへの新しいレプリケーション接続を作成します。<br>1. Active Directory サイトとサービスを開きます。[スタート] メニューの [管理ツール] をポイントし、[Active Directory サイトとサービス] を選択します。<br>2. コンソール ツリーで、[サイト]を 展開し、この DC が属するサイトを展開します。<br>3. サーバー コンテナーを展開して、サーバーの一覧を表示します。<br>4. この DC のサーバー オブジェクトを展開します。<br>5. NTDS 設定オブジェクトを右クリックし、[新しい Active Directory ドメイン サービス接続...] を選択します。<br>6. 一覧からサーバーを選択し、[OK] を選択します。<br><br>[How to remove orphaned domains from Active Directory](https://support.microsoft.com/kb/230306) (孤立したドメインを Active Directory から削除する方法) |
-| 出力方向のレプリケーションが無効です | 送信レプリケーションが無効になっている DC は、それ自体から発生した変更を分散できません。 | 影響を受けているドメイン コントローラーで出力方向のレプリケーションを有効にするには、次の手順に従います。[スタート] ボタンを選択し、[ファイル名を指定して実行] を選択し、「cmd」と入力し、[OK] を選択します。 次のテキストを入力し、ENTER キーを押します。*repadmin /options -DISABLE\_OUTBOUND\_REPL * |
+| 出力方向のレプリケーションが無効です | 送信レプリケーションが無効になっている DC は、それ自体から発生した変更を分散できません。 | 影響を受けているドメイン コントローラーで出力方向のレプリケーションを有効にするには、次の手順に従います。[スタート] ボタンを選択し、[ファイル名を指定して実行] を選択し、「cmd」と入力し、[OK] を選択します。 次のテキストを入力し、ENTER キーを押します。*repadmin /options -DISABLE\_OUTBOUND\_REPL* |
 | 入力方向のレプリケーションが無効です | 入力方向のレプリケーションが無効になっている DC では最新の情報を取得できません。 この状態では、ログオンに失敗する可能性があります。 | 影響を受けているドメイン コントローラーで入力方向のレプリケーションを有効にするには、次の手順に従います。[スタート] ボタンを選択し、[ファイル名を指定して実行] を選択し、「cmd」と入力し、[OK] を選択します。 次のテキストを入力し、ENTER キーを押します。*repadmin /options -DISABLE\_INBOUND\_REPL* |
 | LanmanServer service isn't running (LanmanServer サービスが実行されていません) | このサービスが無効になっている場合、明示的に依存するすべてのサービスは開始に失敗します。 | '**net start LanManServer**' を影響を受けているドメイン コントローラーで実行します。 |
 | Kerberos Key Distribution Center service isn't running (Kerberos キー配布センター サービスが実行されていません) | KDC サービスが停止している場合、ユーザーは Kerberos v5 認証プロトコルを使用してこの DC を介して認証を行うことはできません。 | '**net start kdc**' を影響を受けているドメイン コントローラーで実行します。 |
@@ -4959,8 +5730,6 @@ Microsoft Entra Connect Health サービスの送信アラートは、ID イン�
 ## Microsoft Entra Connect Health - ヘルス サービス データが最新ではありませんというアラート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-data-freshness
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: このドキュメントでは、"ヘルス サービス データが最新ではない" アラートの原因と、そのトラブルシューティング方法について説明します。
 
 ### 概要
@@ -5011,8 +5780,6 @@ Microsoft Entra Connect Health で監視されているオンプレミスのマ�
 ## Microsoft Entra Connect Health 命令のデータ取得 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-data-retrieval
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: このページでは、Microsoft Entra Connect Health からデータを取得する方法について説明します。
 
 このドキュメントでは、Microsoft Entra Connect を使用して Microsoft Entra Connect Health からデータを取得する方法について説明します。
@@ -5046,8 +5813,6 @@ Microsoft Entra Connect Health でアラートを受信するように構成さ�
 ## Microsoft Entra Connect Health - 重複する属性の同期エラーの診断 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-diagnose-sync-errors
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: このドキュメントでは、重複属性同期エラーの診断プロセスと、孤立したオブジェクトのシナリオを [Microsoft Entra 管理センター](https://entra.microsoft.com).) から直接修正できる可能性について説明します
 
 この記事では、重複する属性同期の一般的なシナリオを理解し、Microsoft Entra Connect Health の診断ワークフローに従います。
@@ -5199,8 +5964,6 @@ Microsoft Entra Connect Health では、同期エラーの解明をさらに一�
 ## Microsoft Entra Connect Health の操作 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-operations
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: この記事では、Microsoft Entra Connect Health のデプロイ後に実行できる追加操作について説明しています。
 
 このトピックでは、Microsoft Entra Connect Health によって実行できるさまざまな操作について説明しています。
@@ -5359,8 +6122,6 @@ IAM ページでは、現在のアクセス権を確認したり、ロールの�
 ## Microsoft Entra Connect Health を使用して同期する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-sync
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: これは、Microsoft Entra Connect Sync を監視する方法について説明する Microsoft Entra Connect Health ページです。
 
 次のドキュメントは、Microsoft Entra Connect (Sync) と Microsoft Entra Connect Health の監視に固有のものです。 Microsoft Entra Connect Health を使用した AD FS の監視の詳細については、「[Ad FS](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs)で Microsoft Entra Connect Health を使用する」を参照してください。 さらに、Microsoft Entra Connect Health を使用して Active Directory Domain Services を監視する方法については、「ad DSで Microsoft Entra Connect Health を使用する 」を参照してください。
@@ -5466,8 +6227,6 @@ Microsoft Entra Connect が既定の構成を使用していない場合 (たと
 ## Microsoft Entra Connect 構成設定のインポートとエクスポート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-import-export-config
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、クラウド プロビジョニングに関してよく寄せられる質問について説明します。
 
 Microsoft Entra Connect の展開は、単一フォレストの Express モードのインストールから、カスタム同期規則を使用して複数のフォレスト間で同期される複雑な展開までさまざまです。 構成オプションとメカニズムの数が多いため、どの設定が有効であるかを理解し、同じ構成を使用してサーバーを迅速にデプロイできることが重要です。 この機能では、特定の同期サーバーの構成をカタログ化し、新しい展開に設定をインポートする機能が導入されています。 異なる同期設定スナップショットを比較して、2 つのサーバーまたは同じサーバーの違いを時間の経過と同時に簡単に視覚化できます。
@@ -5571,8 +6330,6 @@ Microsoft Entra Connect のインストールが G-SQL コネクタまたは G-L
 ## Microsoft Entra Connect: 自動アップグレード - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-automatic-upgrade
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra Connect Sync の組み込みの自動アップグレード機能について説明します。
 
 Microsoft Entra Connect の自動アップグレードは、Microsoft Entra Connect の新しいバージョンを定期的にチェックする機能です。 サーバーで自動アップグレードが有効になっている場合、新しいバージョンが利用可能になると自動的にアップグレードされます。 セキュリティ上の理由により、自動アップグレードを実行するエージェントでは、ダウンロードされたバージョンのデジタル署名に基づいて Microsoft Entra Connect の新しいビルドが検証されます。
@@ -5680,8 +6437,6 @@ Microsoft Entra ID への接続が確認されたら、イベント ログを調
 ## Microsoft Entra Connect のインストールをカスタマイズする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-custom
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect のカスタム インストールのオプションについて説明します。 Microsoft Entra Connect から Active Directory をインストールするには、これらの手順を使用してください。
 
 インストールに関してさらに多くのオプションが必要な場合は、Microsoft Entra Connect の "カスタム設定" を使用します。 これらの設定は、たとえば複数のフォレストがある場合、またはオプションの機能を構成する場合に使用します。 [高速インストール](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-express)では対象のデプロイまたはトポロジのニーズに対応できないすべての場合に、カスタム設定を使用します。
@@ -6144,8 +6899,6 @@ ADSync データベースの削除後、 **[インストール]** を選択し�
 ## 既存の ADSync データベースを使用して Microsoft Entra Connect をインストールする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-existing-database
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、既存の ADSync データベースを使用する方法について説明します。
 
 Microsoft Entra Connect には、データを格納するための SQL Server データベースが必要です。 Microsoft Entra Connect と共にインストールされる既定の SQL Server 2019 Express LocalDB を使用するか、所有している完全バージョンの SQL を使用することができます。 以前は、Microsoft Entra Connect をインストールすると、ADSync という新しいデータベースが常に作成されました。 Microsoft Entra Connect バージョン 1.1.613.0 (以降) では、既存の ADSync データベースにリンクすることで、Microsoft Entra Connect をインストールできます。
@@ -6227,8 +6980,6 @@ Von Bedeutung
 ## 既存のテナント用に Microsoft Entra Connect を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant
-- Service: entra-id / hybrid-connect
-- Article date: 2026-07-01
 - Summary: Microsoft Entra Connect がオンプレミス のオブジェクトを既存のMicrosoft Entra テナントと照合して同期する方法と、ハード マッチの競合を解決する方法について説明します。
 
 Microsoft Entra Connect の使用方法に関する記事のほとんどは、ユーザーやその他のオブジェクトを持たない新しいMicrosoft Entra テナントから開始することを前提としています。 ただし、Microsoft Entra テナントの使用を開始し、ユーザーやその他のオブジェクトを設定し、Connect を使用する場合は、この記事が適しています。
@@ -6481,8 +7232,6 @@ Update-MgDirectoryOnPremiseSynchronization `
 ## Microsoft Entra Connect Sync: 簡易設定を使用して始める - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-express
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect Sync のセットアップ ウィザードをダウンロード、インストール、実行する方法について説明します。
 
 単一フォレスト トポロジがあり、認証に [パスワード ハッシュ同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization) を使用している場合は、Microsoft Entra Connect Sync をインストールするときに高速設定を使用することをお勧めします。高速設定は、Microsoft Entra Connect Sync をインストールするための既定のオプションであり、最も一般的に展開されるシナリオに使用されます。 ほんの少しの短いステップで、オンプレミスのディレクトリをクラウドに拡張できます。
@@ -6546,8 +7295,6 @@ Microsoft Entra Connect Sync のインストールを開始する前に、 [Micr
 ## Microsoft Entra Connect データベースを SQL Server Express からリモート SQL Server に移動する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-move-db
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect データベースを、既定のローカル SQL Server Express サーバーから、リモート SQL Server を実行しているコンピューターに移動する方法について説明します。
 
 この記事では、Microsoft Entra Connect データベースを、ローカル SQL Server Express サーバーから、リモート SQL Server を実行しているコンピューターに移動する方法について説明します。 この記事で説明されている手順を利用して、このタスクを実行することができます。
@@ -6619,8 +7366,6 @@ Microsoft Entra Connect Sync のインストールを開始する前に、 [Micr
 ## Microsoft Entra ID とのフェデレーションに使用するマルチ ドメイン サポート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-multiple-domains
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-18
 - Summary: このドキュメントでは、Microsoft 365 と Microsoft Entra ID で複数の最上位レベル ドメインを構成する方法について説明します。
 
 この記事では、Microsoft 365 または Microsoft Entra ドメインとのフェデレーション時に複数の最上位ドメインとサブドメインを使用する方法について説明します。
@@ -6760,8 +7505,6 @@ c:[Type == "http://schemas.xmlsoap.org/claims/UPN"] => issue(Type = "http://sche
 ## Microsoft Entra Connect: 前提条件とハードウェア - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-prerequisites
-- Service: entra-id / hybrid-connect
-- Article date: 2026-01-16
 - Summary: この記事では、Microsoft Entra Connect を使用するための前提条件とハードウェア要件について説明します。
 
 この記事では、Microsoft Entra Connect を使用するための前提条件とハードウェア要件について説明します。
@@ -7018,8 +7761,6 @@ AD FS または Web アプリケーション プロキシ サーバーを実行�
 ## Microsoft Entra Connect と Microsoft Entra Connect Health のインストール ロードマップ。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-roadmap
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
 - Summary: このドキュメントでは、Microsoft Entra Connect および Connect Health のインストールに使用できるインストール オプションとパスの概要について説明します。
 
 ### Microsoft Entra Connect をインストールする
@@ -7186,8 +7927,6 @@ Microsoft Entra Connect Health の使用を開始するには、次の手順に�
 ## Microsoft Entra Connect: インストールの種類を選択する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-select-installation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra Connect で使用するインストールの種類を選択する方法について説明します
 
 Microsoft Entra Connect には、簡易とカスタマイズの 2 種類のインストールが用意されています。 この記事は、インストール時に使用するオプションを決定するのに役立ちます。
@@ -7252,8 +7991,6 @@ Microsoft Entra Connect には、簡易とカスタマイズの 2 種類のイ�
 ## SQL の委任された管理者アクセス許可を使用して Microsoft Entra Connect をインストールする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-sql-delegation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、SQL dbo アクセス許可のみを持つアカウントを使用してインストールできる Microsoft Entra Connect の更新について説明します。
 
 最新の Microsoft Entra Connect ビルドの前に、SQL を必要とする構成をデプロイするときの管理委任はサポートされていませんでした。 Microsoft Entra Connect をインストールする必要があるユーザーは、SQL サーバーに対するサーバー管理者 (SA) アクセス許可を持っている必要があります。
@@ -7306,8 +8043,6 @@ SQL 管理者が以前の Microsoft Entra Connect バックアップから ADSyn
 ## Microsoft Entra Connect インストール ウィザードを再実行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-installation-wizard
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: 2 回目のインストール ウィザードの実行時の動作について説明します。
 
 初めて Microsoft Entra Connect のインストール ウィザードを実行すると、インストールの構成方法が手順に沿って表示されます。 インストール ウィザードをもう一度実行すると、メンテナンスのオプションが表示されます。
@@ -7384,8 +8119,6 @@ Microsoft Entra Connect を使って ADFS をインストールした場合は�
 ## Microsoft Entra Connect: あるフォレストから別のフォレストへグループを移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-migrate-groups
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect のフォレスト間でグループを正常に移行するために必要な手順について説明します。
 
 この記事では、移行されたグループ オブジェクトがクラウド内の既存のオブジェクトと一致するように、フォレスト間でグループを移行する方法について説明します。
@@ -7499,8 +8232,6 @@ Set-ADGroup -Identity $dn -Replace @{'mS-DS-ConsistencyGuid'=$targetGuid} -Error
 ## Microsoft Entra ID でフェデレーション構成の変更を監視する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-monitor-federation-changes
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra ID を使用してフェデレーション構成の変更を監視する方法について説明します。
 
 オンプレミス環境と Microsoft Entra ID をフェデレーションする際は、オンプレミスの ID プロバイダーと Microsoft Entra ID との間に信頼関係を構築します。
@@ -7537,662 +8268,4 @@ Set-ADGroup -Identity $dn -Replace @{'mS-DS-ConsistencyGuid'=$targetGuid} -Error
 注
 
 アラートの設定に加えて、Microsoft Entra テナント内で構成されているドメインを定期的に確認し、古いドメイン、認識されないドメイン、不審なドメインを削除することをお勧めします。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization"} -->
-## Microsoft Entra Connect 同期を使用してパスワード ハッシュ同期を実装する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: パスワード ハッシュ同期のしくみとその設定方法について説明します。
-
-この記事では、オンプレミスの Active Directory インスタンスからクラウドベースの Microsoft Entra インスタンスへのユーザー パスワードの同期に必要な情報を提供します。
-
-注
-
-miiserver.exe.config ファイルを変更すると、Connect 同期バージョン 2.5.190.0 と 2.6.1.0 を使用しているときに同期エラーが発生する可能性があります。 詳細については、「 [既知の問題: miiserver.exe.config が以前に変更された場合、アップグレード後に同期が失敗する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#known-issue-synchronization-fails-after-upgrade-if-miiserverexeconfig-was-previously-modified) 」を参照してください。
-
-### パスワード ハッシュ同期のしくみ
-
-Active Directory ドメイン サービスは、実際のユーザー パスワードをハッシュ値表現の形式で格納します。 ハッシュ値は、一方向の数学関数 ("*ハッシュ アルゴリズム*") の結果として求められます。 一方向の関数の結果をパスワードのプレーンテキスト バージョンに戻す方法はありません。
-
-パスワードを同期するため、Microsoft Entra Connect 同期はオンプレミスの Active Directory インスタンスからパスワード ハッシュを抽出します。 Microsoft Entra 認証サービスに同期される前のパスワード ハッシュには、追加のセキュリティ処理が適用されます。 パスワードは、ユーザーごとに、時間順に同期されます。
-
-パスワード ハッシュ同期処理の実際のデータ フローは、ユーザー データの同期と似ています。 ただし、パスワードは、他の属性に対する標準のディレクトリ同期ウィンドウよりも頻繁に同期されます。 パスワード ハッシュ同期プロセスは 2 分間隔で実行されます。 このプロセスの頻度を変更することはできません。 パスワードを同期すると、既存のクラウド パスワードが上書きされます。
-
-パスワード ハッシュ同期機能を初めて有効にすると、スコープ内のすべてのユーザーの初期同期が実行されます。 [段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-staged-rollout)を使用すると、ドメインをクラウド認証に切り替える前に、選択したユーザー グループでクラウド認証機能 (Microsoft Entra多要素認証、条件付きアクセス、Identity Protection、ID ガバナンスなど) をテストできます。 同期するユーザー パスワードのサブセットを明示的に定義することはできません。 ただし、複数のコネクタが存在する場合、[Set-ADSyncAADPasswordSyncConfiguration](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/tutorial-configure-password-hash-sync) コマンドレットを使って、一部のコネクタについてはパスワード ハッシュ同期を無効にし、それ以外についてはそうしないことができます。
-
-オンプレミス パスワードを変更すると、更新されたパスワードは、多くの場合、ほんの数分で同期されます。 同期の試行に失敗すると、パスワード ハッシュ同期機能により自動的に再試行が行われます。 パスワード同期の試行中にエラーが発生した場合、イベント ビューアーにエラーが記録されます。
-
-パスワードの同期によって、現在サインイン中のユーザーが影響を受けることはありません。 クラウド サービスへのサインイン中にパスワードの変更が同期された場合、現在のセッションは影響を受けません。
-
-ユーザーは、自社のネットワークにサインインしているかどうかに関係なく、Microsoft Entra ID に対して認証を行うには、会社の資格情報をもう一度入力する必要があります。 ただし、ユーザーがサインイン時に [サインインしたままにする] (KMSI) チェックボックスをオンにすると、このパターンを最小限に抑えることができます。 このチェックボックスをオンにすると、180 日間認証をバイパスするセッション Cookie が設定されます。 KMSI の動作は、Microsoft Entra 管理者が管理できます。 さらに、ユーザーが自社のネットワークに接続された会社のデバイスを使っているときは、ユーザーを自動的にサインインさせる、[Microsoft Entra 参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-directory-join)または [Microsoft Entra ハイブリッド参加](https://learn.microsoft.com/ja-jp/entra/identity/devices/concept-hybrid-join)を構成することで、パスワードのプロンプトを減らすことができます。
-
-#### その他の利点
-
-- 通常、パスワード ハッシュ同期は、フェデレーション サービスよりも実装が簡単です。 サーバーを追加する必要はなく、ユーザーを認証するために高可用性のフェデレーション サービスに依存しません。
-- フェデレーションだけでなく、パスワード ハッシュ同期を有効にすることもできます。 これは、フェデレーション サービスで障害が発生した場合に、フォールバックとして使用できます。
-
-注
-
-Active Directory では、パスワード同期がサポートされるのは、ユーザーオブジェクトの種類のみです。 オブジェクトの種類 iNetOrgPerson に対してはサポートされません。
-
-#### パスワード ハッシュ同期のしくみの詳しい説明
-
-次のセクションでは、Active Directory と Microsoft Entra ID の間でパスワード ハッシュ同期がどのように行われるのかを詳しく説明します。
-
-[Image: 詳細なパスワード フロー]
-
-1. AD Connect サーバー上のパスワード ハッシュ同期エージェントは、保存されたパスワード ハッシュ (unicodePwd 属性) を 2 分ごとに DC に要求します。 この要求は、DC 間でデータを同期するために使用される標準の [MS-DRSR](https://learn.microsoft.com/ja-jp/openspecs/windows_protocols/ms-drsr/f977faaa-673e-4f66-b9bf-48c640241d47) レプリケーション プロトコルを介して行われます。 パスワード ハッシュを取得するために、Active Directory Domain Services (ADDS) Connector では、ディレクトリの変更のレプリケートと、ディレクトリの変更をすべての AD にレプリケートの権限が必要になります (インストール時に既定で付与されます)。
-2. DC は、送信前に、リモート プロシージャ コール (RPC) セッション キーの MD5 ハッシュと salt キーを使用して [MD4](https://www.rfc-editor.org/rfc/rfc1321.txt) パスワード ハッシュを暗号化します。 次に、この結果を RPC 経由でパスワード ハッシュ同期エージェントに送信します。 DC は、DC レプリケーション プロトコルを使って同期エージェントにソルトも渡すので、エージェントはエンベロープの暗号化を解除できます。
-3. パスワード ハッシュ同期エージェントは、暗号化されたエンベロープを受け取ると、[MD5CryptoServiceProvider](https://learn.microsoft.com/ja-jp/dotnet/api/system.security.cryptography.md5cryptoserviceprovider) と salt を使用して、受信したデータの暗号化を解除し元の MD4 形式に戻すためのキーを生成します。 パスワード ハッシュ同期エージェントが、クリア テキストのパスワードにアクセスすることはありません。 パスワード ハッシュ同期エージェントは、ドメイン コントローラーのレプリケーション プロトコルとの互換性のためにのみ MD5 を使用します。 この使用は、ドメイン コントローラーとエージェント間のオンプレミス通信に限定されます。
-4. パスワード ハッシュ同期エージェントは、最初にハッシュを 32 バイトの 16 進数文字列に変換し、次にこの文字列を UTF-16 エンコーディングでバイナリに変換することで、16 バイトのバイナリ パスワード ハッシュを 64 バイトに拡張します。
-5. パスワード ハッシュ同期エージェントは、10 バイト長の salt で構成されるユーザーごとの salt を、64 バイトの バイナリに追加し、 元のハッシュの保護を強化します。
-6. それから、パスワード ハッシュ同期エージェントは、MD4 ハッシュとユーザーごとのsalt を結合し、それを [PBKDF2](https://www.ietf.org/rfc/rfc2898.txt) 関数に入力します。 [HMAC-SHA256](https://learn.microsoft.com/ja-jp/dotnet/api/system.security.cryptography.hmacsha256) キー付きハッシュ アルゴリズムの 1,000 回の反復が使われます。 詳しくは、[Microsoft Entra のホワイトペーパー](https://aka.ms/aaddatawhitepaper)をご覧ください。
-7. パスワード ハッシュ同期エージェントは、結果の 32 バイト ハッシュを取得し、(Microsoft Entra ID で使うために) ユーザーごとのソルトと SHA256 の反復の数の両方を連結した後、TLS 経由で Microsoft Entra Connect から Microsoft Entra ID にその文字列を送信します。
-8. ユーザーが Microsoft Entra ID にサインインしようとして自分のパスワードを入力すると、パスワードは同じ MD4 + ソルト + PBKDF2 + HMAC - SHA256 のプロセスで処理されます。 結果のハッシュが、Microsoft Entra ID に格納されているハッシュと一致する場合、ユーザーは正しいパスワードを入力しており、認証されることを意味します。
-
-注
-
-元の MD4 ハッシュは Microsoft Entra ID に送信されません。 代わりに、元の MD4 ハッシュの SHA256 ハッシュが送信されます。 その結果、Microsoft Entra ID に格納されているハッシュが取得されても、オンプレミスの Pass-the-Hash 攻撃では使用できません。
-
-注
-
-パスワード ハッシュ値が SQL に格納されることは**ありません**。 これらの値は、Microsoft Entra ID に送信される前にメモリ内でのみ処理されます。
-
-#### セキュリティに関する考慮事項
-
-パスワードを同期するとき、プレーンテキスト バージョンのパスワードは、パスワード ハッシュ同期機能、Microsoft Entra ID、またはどの関連サービスにも公開されません。
-
-ユーザー認証は、組織の独自の Active Directory インスタンスではなく、Microsoft Entra に対して行われます。 Microsoft Entra ID に格納される SHA256 パスワード データ (元の MD4 ハッシュのハッシュ) は、Active Directory に格納されるものより安全です。 さらに、この SHA256 ハッシュは解読できないため、組織の Active Directory 環境に戻し、Pass-the-Hash 攻撃で有効なユーザーのパスワードとして示すことはできません。
-
-#### パスワード ポリシーの考慮事項
-
-パスワード ハッシュ同期を有効にすることによって影響を受ける 2 種類のパスワード ポリシーがあります。
-
-- パスワードの複雑性のポリシー
-- パスワードの有効期限のポリシー
-
-##### パスワードの複雑性のポリシー
-
-パスワード ハッシュ同期が有効になっている場合、オンプレミスの Active Directory インスタンスでのパスワードの複雑性ポリシーによって、同期済みユーザーに対するクラウドでの複雑性ポリシーがオーバーライドされます。 オンプレミスの Active Directory インスタンスの任意の有効なパスワードを使用して、Microsoft Entra サービスにアクセスできます。
-
-注
-
-クラウド内で直接作成されたユーザーのパスワードには、引き続きクラウドで定義されているパスワード ポリシーが適用されます。
-
-##### パスワードの有効期限のポリシー
-
-ユーザーがパスワード ハッシュ同期のスコープ内にある場合、既定ではクラウド パスワードは *[期限なし*] に設定されます。
-
-オンプレミス環境で期限切れになった同期パスワードを利用し、引き続きクラウド サービスにサインインできます。 クラウドのパスワードは、次にオンプレミス環境でパスワードを変更したときに更新されます。
-
-注
-
-ユーザーのパスワードの有効期限が切れている場合でも、Cookie またはトークンを使用して、Microsoft Entra IDとのアクティブなサインイン セッションがある限り、ユーザーはパスワードの変更を求められません。 パスワード変更プロンプトは、ユーザーがパスワードを使用して認証を明示的に完了した場合にのみ表示されます。 ユーザーが既存のシングル サインオン (SSO) Cookie、更新トークン、またはプライマリ更新トークン (PRT) を持っている場合、パスワードの変更を求められることはありません。 さらに、ユーザーがパスワードなしの認証方法を使用してサインインした場合、パスワードの有効期限は評価されず、ユーザーはパスワードの変更を求められません。 詳細については、「 [トークンの失効](https://learn.microsoft.com/ja-jp/entra/identity-platform/refresh-tokens)」を参照してください。
-
-###### クラウドパスワードポリシーがパスワード同期ユーザーに対して有効になっています。
-
-Password-Synced ユーザーのクラウド パスワード ポリシー機能により、Microsoft Entra ID は、オンプレミスの Active Directory からパスワードが同期されるユーザーに対して、ネイティブ パスワード ポリシー (有効期限やロックアウトなど) が適用されます。 この機能を使用すると、同期されたユーザーに対して、同じオンプレミスの Active Directory パスワード ポリシーと Microsoft Entra パスワード ポリシーを調整できます。
-
-Microsoft Entra 統合サービスとのみやり取りし、パスワードの有効期限ポリシーにも準拠する必要がある同期ユーザーがいる場合は、 *CloudPasswordPolicyForPasswordSyncedUsersEnabled* 機能を有効にして、Microsoft Entra パスワードの有効期限ポリシーに準拠するように強制できます。
-
-*CloudPasswordPolicyForPasswordSyncedUsersEnabled* が無効になっていると (既定の設定)、Microsoft Entra Connect は、同期されるユーザーの PasswordPolicies 属性を "DisablePasswordExpiration" に更新します。 この更新は、ユーザーのパスワード ハッシュがクラウドに同期されるたびに行われ、そのユーザーのクラウド パスワード有効期限ポリシーを無視するように Microsoft Entra ID に指示します。
-
-次のコマンドを使用して、 [Microsoft Graph PowerShell](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/overview) モジュールを使用して PasswordPolicies 属性の値を確認できます。
-
-```powershell
-Connect-MgGraph -Scopes "User.ReadWrite.All"
-
-(Get-MgUser -UserId "<UPN or Object ID>" -Property PasswordPolicies).PasswordPolicies
-
-```
-
-*CloudPasswordPolicyForPasswordSyncedUsersEnabled* 機能を有効にするには、Graph PowerShell モジュールを使用して次のコマンドを実行します。
-
-```powershell
-Connect-MgGraph -Scopes "OnPremDirectorySynchronization.ReadWrite.All"
-
-$OnPremSync = Get-MgDirectoryOnPremiseSynchronization
-$OnPremSync.Features.CloudPasswordPolicyForPasswordSyncedUsersEnabled = $true
-
-Update-MgDirectoryOnPremiseSynchronization `
-  -OnPremisesDirectorySynchronizationId $OnPremSync.Id `
-  -Features $OnPremSync.Features
-
-```
-
-*CloudPasswordPolicyForPasswordSyncedUsersEnabled* が有効になると、Microsoft Entra ID は同期された各ユーザーの PasswordPolicies 属性からの`DisablePasswordExpiration`をクリアしません。 `DisablePasswordExpiration`値は、オンプレミス AD での次回のパスワード変更時に、各ユーザーの次のパスワード ハッシュ同期中にのみ削除されます。 さらに、クラウドに同期される新しいユーザーには PasswordPolicies が設定されません。
-
-ヒント
-
-パスワード ハッシュの初期同期によってユーザーの PasswordPolicies 属性に  値が追加されないようにするために、パスワード ハッシュ同期を有効にする前に、`DisablePasswordExpiration` を有効にすることをお勧めします。
-
-Graph PowerShell モジュールを使用して、次のコマンドを使用して、ユーザーの PasswordPolicy を手動でクリアできます。
-
-```powershell
-Connect-MgGraph -Scopes "User.ReadWrite.All"
-
-Update-MgUser -UserId "<UPN or Object ID>" -PasswordPolicies None
-
-```
-
-注
-
-仕様上、 [Update-MgUser](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.users/update-mguser) コマンドと [Update-MgDomain](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdomain) PowerShell コマンドはフェデレーション ドメインでは機能しません。
-
-オンプレミスの Active Directory のポリシーが異なる場合は、次の PowerShell コマンドを使用して、Microsoft Entra パスワード ポリシーを一致するように更新できます。 Microsoft Entra では、登録済みドメインごとに個別のパスワード有効期限ポリシーがサポートされています。
-
-```powershell
-Update-MgDomain -DomainId "<domain name>" -PasswordValidityPeriodInDays <Int32> [-PasswordNotificationWindowInDays <Int32>]
-```
-
-**注意事項:**対話型サインインに使用されていないサービス アカウントなど、Microsoft Entra IDに有効期限が切れていないパスワードが必要な同期されたアカウントがある場合は、Microsoft Entra IDでユーザーの PasswordPolicies 属性に`DisablePasswordExpiration`値を明示的に追加する必要があります。 この値は、次のコマンドを実行して追加できます。
-
-```powershell
-Update-MgUser -UserID "<UPN or Object ID>" -PasswordPolicies "DisablePasswordExpiration"
-```
-
-注意事項
-
-Microsoft Entra Domain Services を使用すると、Microsoft Entra Connect によってトリガーされる完全なパスワード ハッシュ同期によって、Microsoft Entra ディレクトリにパスワード ハッシュ更新が適用されます。 これにより、オンプレミスの Active Directory から Microsoft Entra ID を介して、および Microsoft Entra Domain Services でホストされているドメイン コントローラーに、すべてのパスワード ハッシュがエンド ツー エンドでレプリケートされます。 そのため、CloudPasswordPolicyForPasswordSyncedUsersEnabled 機能が有効になっていて、完全なパスワード ハッシュ同期がトリガーされると、Microsoft Entra は同期されたすべてのユーザーの PasswordPolicies 属性をクリアします。これは、クラウドでパスワード ハッシュが更新されたときの既定の動作であるためです。 このような場合は、Microsoft Entra ID で期限切れでないパスワードを持つ必要があるアカウントに対して、 `DisablePasswordExpiration` パスワード ポリシーをもう一度手動で設定する必要があります。
-
-##### 一時パスワードと "次回ログオン時にパスワード変更を強制" を同期する
-
-通常は、最初のログオン時にユーザーにパスワードの変更を強制します (特に、管理者によるパスワードのリセットが行われた後)。 これは一般に "一時" パスワードの設定と呼ばれており、Active Directory (AD) でユーザー オブジェクトの [ユーザーは次回ログオン時にパスワード変更が必要] フラグをオンにして実現します。
-
-一時パスワード機能を使用すると、資格情報の所有権の譲渡が初回使用時に確実に完了し、複数の個人がその資格情報に関する知識を持つ期間を最小限に抑えることができます。
-
-同期されたユーザーに対して Microsoft Entra ID で一時パスワードをサポートするには、Graph PowerShell モジュールを使って次のコマンドを実行して、*ForcePasswordChangeOnLogOn* 機能を有効にできます。
-
-```powershell
-$OnPremSync = Get-MgDirectoryOnPremiseSynchronization
-$OnPremSync.Features.UserForcePasswordChangeOnLogonEnabled = $true
-
-Update-MgDirectoryOnPremiseSynchronization `
-  -OnPremisesDirectorySynchronizationId $OnPremSync.Id `
-  -Features $OnPremSync.Features
-```
-
-注
-
-[ユーザーが **次回ログオン時にパスワードを変更する必要があります** ] オプションを選択して Active Directory に新しいユーザーを作成すると、Microsoft Entra ID は常にそのユーザーのクラウド アカウントを構成して **、最初のサインイン時にパスワードの変更を強制**します。 これは***、ForcePasswordChangeOnLogOn* 機能が有効かどうか**に関係なく発生します。最初に同期された新しいユーザー オブジェクトには Microsoft Entra ID にパスワードがないため、サインイン前にパスワードを強制的に設定する必要があります。 *ForcePasswordChangeOnLogOn* 機能自体は、初期ユーザー オブジェクト同期ではなく、オンプレミスからの管理者が開始したパスワード リセット シナリオにのみ影響します。 Active Directory で **"ユーザーは次回ログオン時にパスワードを変更する必要があります"** と共に、 *ForcePasswordChangeOnLogOn* と PasswordHashSync の両方の機能が無効な状態で作成された場合、ユーザーはサインイン時に (パスワード変更プロンプトではなく) "*アカウントまたはパスワードが正しくありません*" というエラーを受け取ります。 この問題を解決するには、Active Directory の **ユーザーの [ユーザーは次回ログオン時にパスワードを変更する必要があります]** チェック ボックスをオフにしてから、 **もう一度選択**します。 次の同期の後、Microsoft Entra ID は、サインイン時に想定どおりにパスワードを更新するようユーザーに求めます。
-
-**パスワード ハッシュ同期 (PHS)** が有効になっている場合、新しい各アカウントはパスワードなしで Microsoft Entra ID でプロビジョニングされます (初期オブジェクト同期にはユーザーのパスワードが含まれていないためです)。 ただし、PHS プロセスは、オンプレミス AD からクラウドにパスワード ハッシュを同期するために *頻繁* に (2 分ごとに) 実行されます。 ユーザーのパスワードが Microsoft Entra ID に同期された時点で、*UserForcePasswordChangeOnLogonEnabled* 機能が有効か無効かに基づいて、サービスは "**次回サインイン時にパスワードの変更を強制**する" フラグを適用またはスキップします。 つまり、 *UserForcePasswordChangeOnLogonEnabled* は、PHS が実際にパスワードをクラウドに同期するときにのみ有効になります。 ただし、 *UserForcePasswordChangeOnLogonEnabled* 機能が有効になっていない場合、同期クライアントは一時パスワードの同期を試みることはありません。 また、PHS が実行されていない場合、 *UserForcePasswordChangeOnLogonEnabled* 機能を有効または無効にしても、ユーザーのサインイン動作には影響しません。
-
-次の表は、機能の組み合わせと想定される動作を示しています。
-
-| **Sync Client PasswordHashSync** | **AD "ユーザーは次回ログオン時にパスワードを変更する必要があります"** | **Entra UserForcePasswordChangeOnLogonEnabled** | **Entra ID での結果としてのサインイン動作** |
-| --- | --- | --- | --- |
-| False (無効) | N/A (PHS が無効になっている場合、クラウドには影響しません) | N/A (PHS が無効になっている場合、クラウドには影響しません) | エラー: アカウントにパスワードがないため、"アカウントまたはパスワードが正しくありません"。 クラウド管理者は、アカウントのパスワードを設定する必要があります。 |
-| True (有効) | Enabled | True (有効) | ユーザーは、最初のサインイン時にパスワードの変更を求められます (一時パスワードが Entra ID に同期されました)。 |
-| True (有効) | Disabled | True (有効) | ユーザーは通常、同期されたパスワードでサインインします (パスワードの変更を求めるプロンプトはありません)。 |
-| True (有効) | Enabled | False (無効) | 一時パスワードが同期されていません。パスワードがオンプレミスで変更されて同期されるまで、ユーザーは Entra にサインインできません。 |
-| True (有効) | Disabled | False (無効) | ユーザーは通常、同期されたパスワードでサインインします (パスワードの変更を求めるプロンプトはありません)。 |
-
-注意事項
-
-この機能は、Self-Service パスワード リセットとパスワード ライトバックがテナントで有効になっている場合にのみ使用してください。 これは、ユーザーが SSPR を使用してパスワードを変更した場合に、Active Directory に同期されるようにするためです。
-
-##### アカウントの有効期限
-
-組織がユーザー アカウント管理の一部として accountExpires 属性を使っている場合、この属性は Microsoft Entra ID に同期されません。 結果として、パスワード ハッシュ同期用に構成された環境の期限切れの Active Directory アカウントは、Microsoft Entra ID で引き続きアクティブなままになります。 ユーザーの AD アカウントの有効期限が切れたら、アカウントを無効にするようスケジュールされた PowerShell スクリプトの使用をお勧めします ( [Set-ADUser](https://learn.microsoft.com/ja-jp/powershell/module/activedirectory/set-aduser) コマンドレットを使用 します)。 逆に、AD アカウントから有効期限を削除するプロセス中に、アカウントを再び有効にする必要があります。
-
-#### パスワード ハッシュ同期とスマート カード認証
-
-お客様は、ユーザーが CAC/PIV 物理スマート カードを使用し、Windows ドメインにログインするように要求できます。 Active Directory で **対話型ログオンに必要なスマート カード** (SCRIL) ユーザーのプロパティ設定を構成することにより、これを行います。
-
-ユーザー オブジェクトで SCRIL が有効になっていると、ユーザーの AD パスワードはドメイン コントローラーによって誰も知らない値にランダム化され、ユーザーはスマート カードを使用して Windows ドメインに登録したら、認証する必要があります。
-
-パスワード ハッシュ同期を有効にすると、この AD パスワード ハッシュは Microsoft Entra ID と同期されるため、クラウド認証にも使用できます。
-
-注
-
-Microsoft Entra Connect Sync の [version 2.4.18.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#24180) のリリースに伴い、ユーザー オブジェクトで SCRIL が再有効になったときに発生する問題が修正されました。 SCRIL の再有効化は、ユーザーがスマート カードを紛失し、新しいスマート カードが発行されるまで SCRIL を無効にしてユーザーに一時パスワードを提供する必要があるシナリオでは一般的です。
-
-以前は、SCRIL が再有効化されて新しいランダム化された AD パスワードが生成された場合でも、ユーザーは古いパスワードを使用して Microsoft Entra ID に認証を行うことができました。 これで Connect Sync が更新され、新しいランダム化された AD パスワードが Microsoft Entra ID に同期され、スマート カード ログインが有効になると古いパスワードを使用できなくなります。
-
-管理者が AD ドメインに SCRIL ビットを持つユーザーがいる場合は、次のいずれかのアクションを実行することをお勧めします
-
-1. [このガイド](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-password-hash-synchronization)に従って完全なパスワード ハッシュ同期を実行して、すべての SCRIL ユーザーのパスワードがスクランブリングされていることを確認します
-2. SCRIL 設定をオフにしてからオンに戻して、またはユーザーのパスワードを直接変更して、個々のユーザーのパスワードをスクランブルする
-3. SCRIL ユーザーのパスワードを定期的にローテーションします。 最終的に、そのようなすべてのユーザーのパスワードがスクランブルされる
-
-#### 同期されたパスワードの上書き
-
-管理者は、PowerShell を使って Microsoft Entra ID でパスワードを直接手動でリセットできます (ユーザーがフェデレーション ドメインに属している場合を除く)。
-
-この場合、新しいパスワードによって同期されたパスワードは上書きされ、クラウドで定義されているすべてのパスワード ポリシーが新しいパスワードに適用されます。
-
-オンプレミスのパスワードを再び変更した場合、新しいパスワードはクラウドに同期され、手動で更新したパスワードを上書きします。
-
-パスワードの同期によって、サインイン中の Azure ユーザーが影響を受けることはありません。 ユーザーがクラウド サービスにサインインしている間に行われた同期パスワード変更により、現在のクラウド サービス セッションがすぐに影響を受けることはありません。 KMSI を使用すると、この差異のある期間が長くなります。 クラウド サービスで認証が再び要求された場合は、新しいパスワードを指定する必要があります。
-
-### Microsoft Entra Domain Services のパスワード ハッシュ同期プロセス
-
-Microsoft Entra Domain Services を使って、Kerberos、LDAP、または NTLM を使う必要があるアプリケーションやサービスにレガシ認証を提供する場合、追加のプロセスがパスワード ハッシュ同期フローに含まれます。 Microsoft Entra Connect は、次のプロセスを使って、Microsoft Entra Domain Services で使うためにパスワード ハッシュを Microsoft Entra ID に同期します。
-
-重要
-
-Microsoft Entra Connect は、オンプレミスの ADDS 環境との同期用にのみインストールおよび構成する必要があります。 オブジェクトを Microsoft Entra ID に同期するために、Microsoft Entra Domain Services マネージド ドメインに Microsoft Entra Connect をインストールすることはサポートされていません。
-
-Microsoft Entra テナントに対して Microsoft Entra Domain Services を有効にすると、Microsoft Entra Connect はレガシ パスワード ハッシュのみを同期します。 次の手順は、Microsoft Entra Connect のみを使用してオンプレミスの ADDS 環境を Microsoft Entra ID と同期する場合には使用されません。
-
-レガシ アプリケーションで NTLM 認証または LDAP simple bind が使われていない場合は、Microsoft Entra Domain Services に対する NTLM パスワード ハッシュ同期を無効にすることをお勧めします。 詳しくは、「[弱い暗号スイートと NTLM 資格情報ハッシュの同期を無効にする](https://learn.microsoft.com/ja-jp/entra/identity/domain-services/secure-your-domain)」をご覧ください。
-
-1. Microsoft Entra Connect は、テナントの Microsoft Entra Domain Services インスタンスの公開キーを取得します。
-2. ユーザーがパスワードを変更すると、オンプレミスのドメイン コントローラーは、パスワード変更 (ハッシュ) の結果を次の 2 つの属性に格納します。
-    - *unicodePwd* は NTLM パスワード ハッシュ用です。
-    - *supplementalCredentials* は Kerberos パスワード ハッシュ用です。
-3. Microsoft Entra Connect は、ディレクトリ レプリケーション チャネル通してパスワードの変更を検出します (他のドメイン コントローラーにレプリケートする必要がある属性の変更)。
-4. パスワードが変更されたユーザーごとに、Microsoft Entra Connect によって次の手順が実行されます。
-    - ランダムな AES 256 ビット対称キーを生成します。
-    - 暗号化の最初のラウンドに必要なランダムな初期化ベクターを生成します。
-    - Kerberos パスワードハッシュを *supplementalCredentials* 属性から抽出します。
-    - Microsoft Entra Domain Services セキュリティ構成の *SyncNtlmPasswords*の設定を調べます。
-        - この設定が無効になっている場合、ランダムな高エントロピ NTLM ハッシュ (ユーザーのパスワードとは異なる) が生成されます。 このハッシュは、 *supplementalCredentials* 属性の正確な Kerberos パスワード ハッシュと 1 つのデータ構造に結合されます。
-        - 有効になっている場合は、*unicodePwd*属性の値と *supplementalCredentials* から抽出された Kerberos パスワード ハッシュが結合されて 1 つのデータ構造になります。
-    - AES 対称キーを使用して 1 つのデータ構造を暗号化します。
-    - テナントの Microsoft Entra Domain Services の公開キーを使って、AES 対称キーを暗号化します。
-5. Microsoft Entra Connect は、暗号化された AES 対称キー、パスワード ハッシュを含む暗号化されたデータ構造、初期化ベクターを、Microsoft Entra ID に送信します。
-6. Microsoft Entra ID は、ユーザーに対する暗号化された AES 対称キー、暗号化されたデータ構造、初期化ベクターを格納します。
-7. Microsoft Entra ID は、暗号化された HTTP セッションによる内部同期メカニズムを使って、暗号化された AES 対称キー、暗号化されたデータ構造、初期化ベクターを Microsoft Entra Domain Services にプッシュします。
-8. Microsoft Entra Domain Services は、テナントのインスタンスの秘密キーを Azure Key Vault から取得します。
-9. 暗号化されたデータのセット (1 人のユーザーのパスワード変更を表します) ごとに、Microsoft Entra Domain Services によって次の手順が実行されます。
-    - 秘密キーを使用して AES 対称キーを復号化します。
-    - AES 対称キーを初期化ベクターと共に使用し、暗号化されたデータ構造 (パスワード ハッシュが含まれる) を復号化します。
-    - 受け取った Kerberos パスワード ハッシュを、Microsoft Entra Domain Services ドメイン コントローラーに書き込みます。 ハッシュは、ユーザー オブジェクトの *supplementalCredentials* 属性 (これは、Microsoft Entra Domain Services ドメイン コントローラーの公開キーに暗号化されます) に保存されます。
-    - Microsoft Entra Domain Services は、受け取った NTLM パスワード ハッシュを、Microsoft Entra Domain Services ドメイン コントローラーに書き込みます。 ハッシュは、ユーザー オブジェクトの *unicodePwd* 属性 (これは、Microsoft Entra Domain Services ドメイン コントローラーの公開キーに暗号化されます) に保存されます。
-
-### パスワード ハッシュ同期を有効にする
-
-重要
-
-AD FS (または他のフェデレーション テクノロジ) からパスワード ハッシュ同期に移行している場合は、「[アプリケーションを Microsoft Entra ID に移行するためのリソース](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/migration-resources)」をご覧ください。
-
-**[簡単設定]** オプションを使って Microsoft Entra Connect をインストールすると、パスワード ハッシュ同期が自動的に有効になります。 詳しくは、「[簡単設定を使用した Microsoft Entra Connect の開始](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-express)」をご覧ください。
-
-Microsoft Entra Connect のインストール時にカスタム設定を使うと、ユーザー サインイン ページでパスワード ハッシュ同期を使用できるようになります。 詳しくは、「[Microsoft Entra Connect のカスタム インストール](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-custom)」をご覧ください。
-
-[Image: パスワード ハッシュ同期の有効化]
-
-#### パスワード ハッシュ同期と FIPS
-
-Federal Information Processing Standard (FIPS) に従ってサーバーがロックされた場合、MD5 は無効になります。
-
-**パスワード ハッシュ同期で MD5 を有効にするには、次の手順に従います。**
-
-1. %programfiles%\Microsoft Azure AD Sync\Bin に移動します。
-2. miiserver.exe.config を開きます。
-3. ファイルの末尾にある configuration/runtime ノードに移動します。
-4. 次のノードを追加します: `<enforceFIPSPolicy enabled="false" />`
-5. 変更を保存します。
-6. 変更を有効にするために再起動してください。
-
-参考までに、このスニペットは次のようになります。
-
-```
-    <configuration>
-        <runtime>
-            <enforceFIPSPolicy enabled="false" />
-        </runtime>
-    </configuration>
-```
-
-注
-
-miiserver.exe.config ファイルを変更すると、Connect 同期バージョン 2.5.190.0 と 2.6.1.0 を使用しているときに同期エラーが発生する可能性があります。 詳細については、「 [既知の問題: miiserver.exe.config が以前に変更された場合、アップグレード後に同期が失敗する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#known-issue-synchronization-fails-after-upgrade-if-miiserverexeconfig-was-previously-modified) 」を参照してください。
-
-セキュリティと FIPS の詳細については、[Microsoft Entra のパスワード ハッシュ同期、暗号化、および FIPS コンプライアンス](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/aad-password-sync-encryption-and-fips-compliance/ba-p/243709)に関するページを参照してください。
-
-### パスワード ハッシュ同期のトラブルシューティング
-
-パスワード ハッシュ同期に問題がある場合は、[パスワード ハッシュ同期のトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-password-hash-synchronization)に関するページをご覧ください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-passwordless-authentication"} -->
-## パスワードレス認証を使用して Microsoft Entra Connect Sync にサインインする - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-passwordless-authentication
-- Service: entra-id / hybrid-connect
-- Article date: 2026-06-15
-- Summary: FIDO2 セキュリティ キーやパスキーなどのパスワードレス認証方法を使用して、Microsoft Entra Connect Sync にサインインする方法について説明します。
-
-Microsoft Entra Connect Sync のパスワードレス認証を使用すると、管理者はパスワードを入力する代わりに、セキュリティで保護された最新の資格情報 (FIDO2 セキュリティ キー、パスキー、Windows Helloなど) を使用してサインインできます。
-
-この記事では、Microsoft Entra IDでパスワードなしの認証方法を有効にする方法、資格情報を登録する方法、Microsoft Entra Connect Sync のパスワードレス サインインを有効にする方法、パスワードなしでサインインできることを確認する方法について説明します。 次のパスワードなしの方法から選択できます。
-
-- **FIDO2 セキュリティ キー**: USB キーまたは NFC キー (YubiKey など) を挿入し、PIN を入力して、キーをタップします。
-- **パスキー**: システム ブラウザーまたはデバイス プロンプトを使用して、プラットフォームに格納された資格情報 (iCloud キーチェーンや Android パスキーなど) を使用します。
-
-### 前提条件
-
-- **ハイブリッド管理者**ロールまたは**グローバル**管理者ロールを持つMicrosoft Entra アカウント。
-- YubiKey などの FIDO2 セキュリティ キー。
-- Windows Server 2022以降。
-
-### Microsoft Entra IDでパスワードレス認証方法を有効にする
-
-パスワードなしの資格情報を登録する前に、Microsoft Entra IDでアカウントのパスキーまたは FIDO2 認証方法を有効にします。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**認証メソッド**&gt;**ポリシー** に移動します。
-3. **Passkey (FIDO2) を**選択します。
-4. このメソッドを **[有効]** に設定し、すべての **ユーザー** または管理者アカウントを含む特定のグループをターゲットにします。
-
-    [Image: すべてのユーザーに対して Passkey (FIDO2) が有効になっているMicrosoft Entra 管理センターの [認証方法ポリシー] ページのスクリーンショット。]
-
-### パスワードなしの資格情報を登録する
-
-認証方法が有効になった後、サインインに使用する資格情報を登録します。 パスキー、セキュリティ キー、またはその両方を登録できます。
-
-#### パスキーを登録する
-
-デバイスまたはパスワード マネージャーに格納されているパスキーを登録します。
-
-1. [\[セキュリティ情報](https://mysignins.microsoft.com/security-info)] に移動し、管理者アカウントでサインインします。
-2. [ **サインイン方法の追加]** を選択します。
-3. **[パスキー]** を選択します。
-4. プロンプトに従って、Windows Hello、Face ID、Touch ID、同期されたパスワード マネージャーなど、デバイスでパスキーを作成します。
-
-登録が完了すると、登録されたサインイン 方法の下に新しいパスキーが表示されます。
-
-#### セキュリティ キーを登録する
-
-YubiKey などの FIDO2 セキュリティ キーを登録します。
-
-1. [\[セキュリティ情報](https://mysignins.microsoft.com/security-info)] に移動し、管理者アカウントでサインインします。
-2. [ **サインイン方法の追加]** を選択します。
-3. **[セキュリティ キー]** を選択します。
-4. **USB デバイス**を選択します。
-5. YubiKey を挿入し、点滅したときにタッチします。
-6. メッセージが表示されたら PIN を設定し、もう一度キーをタッチして登録を完了します。
-
-### Microsoft Entra Connect Sync のパスワードレス認証を有効にする
-
-インストール ウィザードでパスワードなしのサインインを使用できるようにするには、Microsoft Entra Connect Sync をインストールし、レジストリ キーを設定します。
-
-1. Microsoft Entra Connect Sync をインストールします。インストール手順については、「[高速設定を使用して Microsoft Entra Connect Sync の使用を開始する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-express)」を参照してください。
-2. サーバーで PowerShell を開き、次のコマンドを実行してパスワードレス認証を有効にします。
-
-    ```powershell
-    # Enable passwordless authentication
-    New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Azure AD Connect" -Name "EnablePasswordlessAuth" -Value 1 -PropertyType DWORD -Force
-    ```
-
-### パスワードなしで Microsoft Entra Connect Sync にサインインする
-
-パスワードレス認証が有効になったら、インストーラーの実行時にパスキーまたはセキュリティ キーを使用してサインインします。
-
-1. Microsoft Entra Connect Sync インストーラーを実行します。 Microsoft Entra IDにサインインするように求められたら、[**サインイン オプション**] を選択します。
-
-    [Image: サインイン ダイアログの下にあるサインイン オプションが表示された [Microsoft サインイン] ウィンドウのスクリーンショット。]
-2. **Face、フィンガープリント、PIN、またはセキュリティ キー**を選択し、登録したパスキーまたはセキュリティ キーでプロンプトを完了します。
-
-    [Image: [Face]、[指紋]、[PIN]、[セキュリティ キー] が選択されている [サインイン オプション] 画面のスクリーンショット。]
-
-サインインが成功すると、パスワードを入力せずに Microsoft Entra Connect Sync にサインインします。 パスキーとセキュリティ キーのどちらを使用してサインインする場合も、同じ手順が適用されます。
-
-### パスワードレス認証を無効にする
-
-パスワードレス認証を無効にし、ユーザー名とパスワードでサインインに戻すには、レジストリ値を `0` に設定します。
-
-1. サーバーで PowerShell を開き、次のコマンドを実行してパスワードレス認証を無効にします。
-
-    ```powershell
-    # Disable passwordless authentication
-    Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Azure AD Connect" -Name "EnablePasswordlessAuth" -Value 0
-    ```
-2. Microsoft Entra Connect Sync インストーラーをもう一度実行します。 パスワードなしのサインイン オプションは使用できなくなり、ユーザー名とパスワードを使用してサインインできます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-post-installation"} -->
-## Microsoft Entra Connect: 次のステップと Microsoft Entra Connect の管理方法 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-post-installation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: Microsoft Entra Connect の既定の構成タスクと運用タスクを拡張する方法について説明します。
-
-この記事の運用手順を使用し、組織のニーズと要件を満たすように Microsoft Entra Connect をカスタマイズします。
-
-### その他の同期管理者の追加
-
-既定では、インストールを行ったユーザーとローカルの管理者のみが、インストールされている同期エンジンを管理できます。 同期エンジンにアクセスして管理できるその他のユーザーを追加するには、ローカル サーバーで ADSyncAdmins というグループを見つけ、そのグループにユーザーを追加します。
-
-### Microsoft Entra ID P1 または P2 および Enterprise Mobility Suite ユーザーにライセンスを割り当てる
-
-これでユーザーがクラウドに同期されたため、Microsoft 365 などのクラウド アプリを利用できるよう、ユーザーにライセンスを割り当てる必要があります。
-
-#### Microsoft Entra ID P1 または P2 または Enterprise Mobility Suite ライセンスを割り当てるには
-
-1. [ハイブリッド ID 管理者](https://entra.microsoft.com)以上の権限で [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) にサインインします。
-2. 左側で、**Active Directory**を選択します。
-3. **[Active Directory]** ページで、設定するユーザーが含まれているディレクトリをダブルクリックします。
-4. ディレクトリ ページの上部にある **[ライセンス]** を選択します。
-5. [**ライセンス**] ページで、[**Active Directory Premium**] または [**Enterprise Mobility Suite**] を選択し、[**割り当て**] を選択します。
-6. ダイアログ ボックスで、ライセンスを割り当てるユーザーを選択し、チェック マーク アイコンを選択して変更を保存します。
-
-### スケジュールされた同期タスクを確認する
-
-[Microsoft Entra 管理センター](https://entra.microsoft.com)を使用し、同期の状態を確認します。
-
-#### スケジュールされた同期タスクを確認するには
-
-1. [ハイブリッド ID 管理者](https://entra.microsoft.com)以上の権限で [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) にサインインします。
-2. **Entra ID**&gt;**Entra Connect**&gt;**Connect sync** に移動します。
-3. ページの上部にある最後の同期に注意してください。
-
-[Image: ディレクトリ同期時刻]
-
-### スケジュールされた同期タスクを開始する
-
-同期タスクを実行する必要がある場合、以下により実行できます。
-
-1. Microsoft Entra Connect デスクトップ ショートカットをダブルクリックしてウィザードを開始します。
-2. **を選択して**を構成します。
-3. タスク画面で、**[同期オプションのカスタマイズ]** を選択し、**[次へ]** を選択します
-4. Microsoft Entra 資格情報を入力する
-5. **[次へ]** を選択します。 次 をクリックします。 **[次へ]** を選択します。
-6. **[構成の準備完了]** 画面で、 **[構成が完了したら、同期プロセスを開始してください]** チェック ボックスがオンになっていることを確認します。
-7. **を選択して**を構成します。
-
-Microsoft Entra Connect 同期スケジューラの詳細については、[Microsoft Entra Connect スケジューラ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-feature-scheduler)に関するページを参照してください。
-
-### Microsoft Entra Connect で使用できるその他のタスク
-
-Microsoft Entra Connect の初回インストール後、Microsoft Entra Connect のスタート ページまたはデスクトップ ショートカットからいつでもウィザードを再度起動できます。 ウィザードをもう一度実行すると、追加のタスクの形式で新しいオプションがいくつか提供されます。
-
-次の表に、これらのタスクの概要と各タスクの簡単な説明を示します。
-
-[Image: 追加のタスクの一覧]
-
-| 追加のタスク | 説明 |
-| --- | --- |
-| **プライバシー設定** | Microsoft と共有している利用統計情報データを表示します。 |
-| **現在の構成を表示する** | 現在の Microsoft Entra Connect ソリューションを表示します。 これには、全般設定、同期されたディレクトリ、同期設定が含まれます。 |
-| **同期オプションをカスタマイズする** | 構成への Active Directory フォレストの追加、ユーザー、グループ、デバイス、パスワード ライトバックなどの同期オプションの有効化など、現在の構成を変更します。 |
-| **デバイス オプションの構成** | 同期に使用できるデバイス オプション |
-| **ディレクトリ スキーマの更新** | 同期のための新しいオンプレミス ディレクトリ オブジェクトを追加することができます |
-| ステージングモードを設定する | すぐに同期されず、Microsoft Entra ID またはオンプレミスの Active Directory にエクスポートされないステージ情報。 この機能では、事前に同期のプレビューを表示できます。 |
-| **ユーザー サインインの変更** | ユーザーがサインインを使用している認証方法を変更します |
-| フェデレーションの管理 | AD FS インフラストラクチャの管理、証明書の更新および AD FS サーバーの追加 |
-| **トラブルシューティング** | Microsoft Entra Connect のトラブルシューティングに関するヘルプ |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-preview"} -->
-## Microsoft Entra Connect: プレビューの機能 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-preview
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: このトピックでは、Microsoft Entra Connect でプレビュー段階にあるより詳細な機能について説明します。
-
-このトピックでは、現在プレビュー段階にある機能を使用する方法について説明します。
-
-### Microsoft Entra Connect Sync V2 エンドポイント API
-
-Microsoft Entra Connect 用の新しいエンドポイント (API) をデプロイしました。これは、Microsoft Entra ID の同期サービス操作のパフォーマンスを向上させます。 新しい V2 エンドポイントを利用すると、Microsoft Entra ID へのエクスポートとインポートでパフォーマンスが大幅に向上します。 この新しいエンドポイントでは、最大 250,000 人のメンバーとのグループの同期もサポートされています。 また、このエンドポイントを使用すると、グループ の書き戻しが有効になっている場合に、メンバーシップの上限なしで Microsoft 365 統合グループをオンプレミスの Active Directory に書き戻すこともできます。 詳細については、「[Microsoft Entra Connect Sync V2 エンドポイント API](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-endpoint-api-v2)」を参照してください。
-
-### ユーザーの書き戻し
-
-重要
-
-ユーザー ライトバック プレビュー機能は、2015 年 8 月の Microsoft Entra Connect 更新プログラムで削除されました。 有効にした場合は、この機能を無効にする必要があります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-pta"} -->
-## Microsoft Entra Connect: パススルー認証 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-pta
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: この記事では、Microsoft Entra パススルー認証とそのしくみについて説明します。この認証方法は、ユーザーのパスワードをオンプレミスの Active Directory に対して検証することで Microsoft Entra へのサインインを可能にします。
-
-### Microsoft Entra パススルー認証とは
-
-Microsoft Entra パススルー認証を使用すると、ユーザーは同じパスワードを使用して、オンプレミスとクラウドベースの両方のアプリケーションにサインインできます。 この機能を使用すると、ユーザーのエクスペリエンスが向上します。パスワードを 1 つ減らして覚えておくと、ユーザーがサインインを忘れる可能性が低くなるため、IT ヘルプデスクのコストが削減されます。 ユーザーが Microsoft Entra ID を使用してサインインすると、この機能により、オンプレミスの Active Directory に対してユーザーのパスワードが直接検証されます。
-
-この機能は、 [Microsoft Entra パスワード ハッシュ同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)の代わりに使用できます。これは、組織にクラウド認証と同じ利点を提供します。 ただし、オンプレミスの Active Directory のセキュリティポリシーとパスワード ポリシーを適用したい特定の組織では、代わりにパススルー認証を使用することを選択できます。 Microsoft Entra の各種サインイン方法の比較と、自組織に適したサインイン方法の選び方については、[こちらのガイド](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/choose-ad-authn)をご覧ください。
-
-[Image: Microsoft Entra パススルー認証]
-
-パススルー認証と[シームレス シングル サインオン](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sso)機能は組み合わせることができます。 Windows 10 以降のマシンがある場合は、[Microsoft Entra ハイブリッド参加 (AADJ)](https://learn.microsoft.com/ja-jp/entra/identity/devices/how-to-hybrid-join) を使用します。 これにより、ユーザーが企業ネットワーク内の会社のコンピューター上のアプリケーションにアクセスするときに、サインインするためにパスワードを入力する必要はありません。
-
-### Microsoft Entra パススルー認証を使用する主な利点
-
-- *優れたユーザー エクスペリエンス*
-    - ユーザーは同じパスワードを使用して、オンプレミスとクラウドベースの両方のアプリケーションにサインインします。
-    - ユーザーは、パスワード関連の問題を解決するために IT ヘルプデスクと話す時間を短縮できます。
-    - ユーザーはクラウドで[セルフ サービスによるパスワード管理](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-howitworks)ができます。
-- *デプロイと管理が容易*
-    - 複雑なオンプレミスデプロイやネットワーク構成は必要ありません。
-    - 軽量エージェントをオンプレミスにインストールするだけで済む。
-    - 管理オーバーヘッドはありません。 エージェントは、機能強化とバグ修正を自動的に受け取ります。
-- *セキュリティ保護*
-    - オンプレミスのパスワードは、どのような形式でもクラウドに保存されることはありません。
-    - 多要素認証 (MFA) を含む [Microsoft Entra 条件付きアクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)とのシームレスな連携、[レガシ認証のブロック](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-conditions)、[ブルート フォース パスワード攻撃の除去](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout)により、ユーザー アカウントを保護します。
-    - エージェントは、ネットワーク内からの送信接続のみを行います。 そのため、DMZ とも呼ばれる境界ネットワークにエージェントをインストールする必要はありません。
-    - エージェントと Microsoft Entra ID の間の通信は、証明書ベースの認証を使用してセキュリティで保護されます。 これらの証明書は、Microsoft Entra ID によって数か月ごとに自動的に更新されます。
-- *高可用性*
-    - 複数のオンプレミス サーバーに追加のエージェントをインストールして、サインイン要求の高可用性を実現できます。
-
-### 機能概要
-
-- ユーザーが[先進認証](https://aka.ms/modernauthga)を使用する、すべての Web ブラウザー ベースのアプリケーションおよび Microsoft Office クライアント アプリケーションにサインインすることがサポートされています。
-- サインイン ユーザー名には、オンプレミスの既定のユーザー名 (`userPrincipalName`) または Microsoft Entra Connect で構成された別の属性 (`Alternate ID` と呼ばれます) を指定できます。
-- この機能は、多要素認証 (MFA) など、ユーザーをセキュリティで保護するのに役立つ[条件付きアクセス](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/overview)機能とシームレスに連携します。
-- クラウド ベースの[セルフサービスのパスワード管理](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-howitworks) (オンプレミスの Active Directory へのパスワード ライトバックや、よく使用されているパスワードの禁止によるパスワードの保護を含む) と統合されています。
-- ご使用の AD フォレスト間にフォレストの信頼があり、名前サフィックス ルーティングが正しく構成されていれば、複数フォレスト環境がサポートされます。
-- これは無料の機能であり、使用するために Microsoft Entra ID の有料エディションは必要ありません。
-- この機能は、[Microsoft Entra Connect](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/whatis-hybrid-identity) を使用して有効にできます。
-- パスワード検証要求をリッスンして応答する軽量のオンプレミス エージェントを使用します。
-- 複数のエージェントをインストールすると、サインイン要求の高可用性が提供されます。
-- これにより、オンプレミス アカウントがクラウドへのブルート フォース パスワード攻撃から[保護](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout)されます。
-
-### プライバシーに関する考慮事項
-
-テナント A (Contoso など) からテナント B (Fabrikam など) へのパススルー サインイン試行が失敗した場合、Microsoft Entra IDは両方のテナントにサインイン ログを発行します。 試行が失敗した場合、テナント A のユーザーがテナント B と ID を共有することに同意しなかったため、Microsoft Entra IDは個人を特定できる情報 (PII) をテナント B に公開しません。このような場合、ユーザー プリンシパル名 (UPN) などの属性は未解決の GUID に置き換えられます。
-
-サインインが成功し、ユーザーがリソース アクセス権を持つゲストとしてテナント B に入ると、B2B ゲスト ユーザーになります。 Microsoft Entra ID はその後、そのユーザーの ID 情報を Tenant B に提供します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-pta-current-limitations"} -->
-## Microsoft Entra Connect: パススルー認証 ‐ 現在の制限事項 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-pta-current-limitations
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: この記事では、Microsoft Entra パススルー認証の現在の制限事項について説明します
-
-### サポートされているシナリオ
-
-次のシナリオがサポートされています。
-
-- Web ブラウザー ベースのアプリケーションへのユーザー サインイン。
-- [先進認証](https://www.microsoft.com/en-us/microsoft-365/blog/2015/11/19/updated-office-365-modern-authentication-public-preview)をサポートする旧 Office クライアント アプリケーションと Office アプリケーションへのユーザー サインイン: Office 2013 および 2016 バージョン。
-- PowerShell バージョン 1.0 など、旧プロトコル アプリケーションへのユーザー サインイン。
-- Microsoft Entra に Windows 10 以降のデバイスが参加します。
-- Windows 10 以降のデバイスのハイブリッド Microsoft Entra 参加。
-
-### サポートされていないシナリオ
-
-次のシナリオ *はサポートされていません* 。
-
-- [資格情報が漏洩した](https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection)ユーザーの検出。
-- Microsoft Entra Domain Services を使用するには、パスワード ハッシュの同期をテナントで有効にする必要があります。 そのため、パススルー認証 *のみ* を使用するテナントは、Microsoft Entra Domain Services を必要とするシナリオに対応していません。
-- パススルー認証は [、Microsoft Entra Connect Health](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect) と統合されていません。
-- パスワードが一時的または期限切れである Microsoft Entra 参加済み (AADJ) デバイスへのサインインは、パススルー認証ユーザーではサポートされていません。 「使用しようとしているサインイン方法は許可されていません」というエラーが表示されます。 これらのユーザーは、ブラウザーにサインインして、自分の一時パスワードを更新する必要があります。
-
-重要
-
-サポートされていないシナリオ *のみ* の対処法として (Microsoft Entra Connect Health 統合を除く)、Microsoft Entra Connect ウィザードの [\[オプション機能\]](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-install-custom#optional-features) ページでパスワード ハッシュ同期を有効にします。
-
-注
-
-パスワード ハッシュ同期を有効にすると、オンプレミスのインフラストラクチャが中断された場合に認証をフェールオーバーするオプションが提供されます。 パススルー認証からパスワード ハッシュ同期へのこのフェールオーバーは自動ではありません。 Microsoft Entra Connect を使用して手動でサインイン方法を切り替える必要があります。 Microsoft Entra Connect を実行しているサーバーで障害が発生した場合、パススルー認証をオフにするには、Microsoft サポートに対処方法をお問い合わせください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/how-to-connect-pta-disable-do-not-configure"} -->
-## Microsoft Entra Connect または PowerShell を使用してパススルー認証を無効にする - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-pta-disable-do-not-configure
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: この記事では、Microsoft Entra Connect Do Not Configure 機能を使用するか、PowerShell を使用してパススルー認証を無効にする方法について説明します。
-
-この記事では、Microsoft Entra Connect または PowerShell を使用してパススルー認証を無効にする方法について説明します。
-
-### 前提 条件
-
-開始する前に、次の前提条件があることを確認してください。
-
-- パススルー認証エージェント バージョン 1.5.1742.0 以降がインストールされている Windows マシン。 以前のバージョンには、この操作を完了するための必要なコマンドレットがない可能性があります。
-
-    エージェントをまだお持ちでない場合は、インストールできます。
-
-    1. 少なくとも [ハイブリッド ID 管理者](https://entra.microsoft.com)として、[Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) にサインインします。
-    2. 最新の認証エージェントをダウンロードします。
-    3. 次のいずれかのコマンドを実行して、この機能をインストールします。
-        - `.\AADConnectAuthAgentSetup.exe`
-        - `.\AADConnectAuthAgentSetup.exe ENVIRONMENTNAME=<identifier>`
-            重要
-
-            Azure Government クラウドを使用している場合は、ENVIRONMENTNAME パラメーターを次の値で渡します。
-
-            | 環境名 | 雲 |
-            | --- | --- |
-            | AzureUSGovernment (英語) | 米国政府 |
-- PowerShell コマンドレットを実行するための Azure ハイブリッド ID 管理者アカウント。
-
-### Microsoft Entra Connect を使用する
-
-Microsoft Entra Connect でパススルー認証を使用していて、**[**を構成しない] に設定されている場合は、設定を無効にすることができます。
-
-手記
-
-パスワード ハッシュ同期が既に有効になっている場合、パススルー認証を無効にすると、パスワード ハッシュ同期へのテナント フォールバックが発生します。
-
-### PowerShell を使用する
-
-PowerShell セッションで、次のコマンドレットを実行します。
-
-1. PS C:\Program Files\Microsoft Azure AD Connect 認証エージェント&gt;`Import-Module .\Modules\PassthroughAuthPSModule`
-2. `Get-PassthroughAuthenticationEnablementStatus`
-3. `Disable-PassthroughAuthentication`
 <!-- /MSL-PAGE -->

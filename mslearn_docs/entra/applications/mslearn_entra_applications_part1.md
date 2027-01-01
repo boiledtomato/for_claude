@@ -9,8 +9,6 @@ Pages in this file: 50
 ## アプリケーション プロビジョニングに関するドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2025-02-28
 - Summary: Microsoft Entraアプリ プロビジョニングを使用すると、クラウド (SaaS) アプリでユーザー ID を自動的に作成および管理できます。 Microsoft Entra IDでは、クラウドベースの人事 (HR) アプリケーションを使用したプロビジョニングも提供されます。 クイック スタート、チュートリアル、ガイダンスを使用して、クラウド アプリと HR プロビジョニングを管理およびデプロイする方法について説明します。
 
 Microsoft Entraアプリ プロビジョニングを使用すると、クラウド (SaaS) アプリでユーザー ID を自動的に作成および管理できます。 Microsoft Entra IDでは、クラウドベースの人事 (HR) アプリケーションを使用したプロビジョニングも提供されます。 クイック スタート、チュートリアル、ガイダンスを使用して、クラウド アプリと HR プロビジョニングを管理およびデプロイする方法について説明します。
@@ -63,8 +61,6 @@ Microsoft Entraアプリ プロビジョニングを使用すると、クラウ�
 ## Microsoft Entra プロビジョニング サービス で誤削除防止機能を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/accidental-deletions
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: アプリケーション向けの Microsoft Entra プロビジョニング サービスと、テナント間同期で、誤削除防止機能を有効にします。
 
 ::: zone pivot="app-provisioning"
@@ -166,8 +162,6 @@ Microsoft Entra プロビジョニング サービスには、誤削除を防ぐ
 ## Microsoft Entra ID のユーザーと一致しなかったアプリケーションのマッピングとユーザーを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-application-unmatched-users
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra プロビジョニング サービスは、Microsoft Entra ID のユーザーと、アプリケーションに既に存在するユーザーを照合します。 場合によっては、アプリケーションに Microsoft Entra ID と一致しないユーザーが含まれる場合があります。
 
 プロビジョニングまたはシングル サインオン (SSO) のために、既存のアプリケーションを Microsoft Entra ID と統合する場合、アプリケーションのデータ ストアに、Microsoft Entra ID のユーザーに対応していないユーザー、または Microsoft Entra ID のどのユーザーとも一致しないユーザーがいると判断される場合があります。
@@ -401,8 +395,6 @@ Microsoft Entra ユーザー、アプリケーション内のユーザー、ま�
 ## 使用しているアプリケーションでユーザーがプロビジョニングされていない - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-config-problem-no-users-provisioned
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-15
 - Summary: ユーザーが Microsoft Entra ID を使用してユーザー プロビジョニング用に構成された Microsoft Entra ギャラリー アプリケーションに表示されない場合に発生する一般的な問題のトラブルシューティングを行います。
 
 アプリケーションの自動プロビジョニングが構成された後 (アプリに接続するために Microsoft Entra ID に指定されたアプリ資格情報が有効であることを確認するなど)、ユーザーやグループがアプリにプロビジョニングされます。 プロビジョニングは、次のものによって決定されます。
@@ -445,8 +437,6 @@ Microsoft Entra 管理センターでプロビジョニング ログにアクセ
 ## System for Cross-Domain Identity Management (SCIM) 2.0 プロトコル準拠に関する既知の問題 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility
-- Service: entra-id / app-provisioning
-- Article date: 2025-08-25
 - Summary: SCIM 2.0 をサポートするギャラリー以外のアプリケーションを Microsoft Entra ID に追加するときに発生する、一般的なプロトコル互換性の問題を解決する方法
 
 Microsoft Entra ID は、 [システム for Cross-Domain Identity Management (SCIM) 2.0 プロトコル仕様](https://tools.ietf.org/html/draft-ietf-scim-api-19)で定義されているインターフェイスを使用して、Web サービスによって前面に出される任意のアプリケーションまたはシステムにユーザーとグループを自動的にプロビジョニングできます。
@@ -734,8 +724,6 @@ SCIM 2.0 プロトコルに対する Microsoft Entra のサポートについて
 ## Microsoft Graph API を使用してプロビジョニングを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-configuration-api
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Graph API を使用して自動プロビジョニングの構成を自動化し、時間を節約する方法について説明します。
 
 Microsoft Entra 管理センターは、個々のアプリのプロビジョニングを一度に 1 つずつ構成する便利な方法です。 しかし、アプリケーションのインスタンスを複数作成する場合 (または作成するインスタンスの数が数百にも及ぶ場合、アプリケーション構成をある環境から別の環境に移行する場合) は、Microsoft Graph API を使用してアプリの作成と構成を自動化すると、より簡単です。 この記事では、API を使用してプロビジョニングの構成を自動化する方法について説明します。 この方法は、[アマゾン ウェブ サービス](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/amazon-web-service-tutorial#configure-azure-ad-sso)などのアプリケーションで一般的に使用されています。
@@ -1115,8 +1103,6 @@ Content-type: application/json
 ## プロビジョニング ログと Azure Monitor の統合方法について説明します - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-log-analytics
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra Provisioning ログを Azure Monitor ログと統合し、関連するブックを使用する方法について説明します。
 
 プロビジョニングは、Azure Monitor ログおよび Log Analytics と統合されています。 Azure Monitoring を使用すると、ブック (ダッシュボードとも呼ばれます) の作成、プロビジョニング ログの 30 日以上の保存、カスタム クエリとアラートの作成などを行うことができます。 この記事では、プロビジョニング ログを Azure Monitor ログと統合する方法について説明します。 プロビジョニング ログの一般的な動作の詳細については、 [プロビジョニング ログを](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/concept-provisioning-logs)参照してください。
@@ -1289,8 +1275,6 @@ Microsoft では、アプリケーションのプロビジョニングのクエ�
 ## Microsoft Entra アプリケーション プロビジョニングの検疫の状態 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-quarantine-status
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: 自動ユーザー プロビジョニング用にアプリケーションを構成したら、検疫のプロビジョニング状態とクリアする方法について説明します。
 
 Microsoft Entra プロビジョニング サービスは、構成の正常性を監視します。 また、異常なアプリを "検疫" 状態にします。 ターゲット システムに対する呼び出しのほとんどまたはすべてが常に失敗する場合、プロビジョニング ジョブは検疫状態になります。 失敗の例としては、無効な管理者資格情報が原因で受け取るエラーがあります。
@@ -1386,8 +1370,6 @@ Microsoft Entra プロビジョニング サービスは、構成の正常性を
 ## Microsoft Entra アプリケーションのプロビジョニングで、特定のユーザーがいつアプリケーションにアクセスできるようになるかを確認する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: 非常に重要なユーザーが、Microsoft Entra ID でユーザー プロビジョニング向けに構成したアプリケーションにいつアクセスできるようになるかを確認する方法。
 
 Microsoft Entra プロビジョニング サービスは、ソース システムとターゲット システムに対して初回プロビジョニング サイクルを実行した後、増分サイクルを定期的に行います。 アプリのプロビジョニングを構成するときに、現在のプロビジョニング サービスの状態をチェックすることで、ユーザーがいつ頃アプリにアクセスできるようになるかを予想できます。
@@ -1477,8 +1459,6 @@ Microsoft Entra 管理センターでプロビジョニング ログを読み取
 ## Microsoft Entra ID からサービスとしてのソフトウェア (SaaS) アプリケーションに自動ユーザー アカウント プロビジョニングを報告する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/check-status-user-account-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: 自動ユーザー アカウント プロビジョニング ジョブの状態を確認する方法と、個々のユーザーのプロビジョニングをトラブルシューティングする方法について説明します。
 
 Microsoft Entra ID には、 [ユーザー アカウント プロビジョニング サービスが](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)含まれています。 このサービスは、SaaS アプリやその他のシステムでのユーザー アカウントのプロビジョニングとプロビジョニング解除を自動化するのに役立ちます。 自動化は、エンド ツー エンドの ID ライフサイクル管理に役立ちます。 Microsoft Entra ID では、多くのアプリケーションとシステム用に、事前に統合されたユーザー プロビジョニング コネクタがサポートされています。 ユーザー プロビジョニング チュートリアルの詳細については、「プロビジョニング チュートリアル」 [を](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)参照してください。
@@ -1545,8 +1525,6 @@ Microsoft Graph を使用して、アプリケーションへのプロビジョ�
 ## 属性値のクリア - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/clear-attribute-values
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-20
 - Summary: Microsoft Entraプロビジョニングでソース属性に null または空の値がある場合にターゲット属性値をクリアする方法について説明します。
 
 Microsoft Entraプロビジョニングでは、対応するソース属性が null または空の場合に、既存のターゲット属性値をクリアできます。 "null 値のプロビジョニング" とも呼ばれるこの機能は、レコードのシステムから値が削除され、対応する値もターゲット システムから削除する必要がある場合に便利です。
@@ -1744,8 +1722,6 @@ null 値または空の値が、値をクリアする代わりにフォールバ
 ## Microsoft Entra ID でのエンタープライズ アプリのユーザー プロビジョニング管理 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/configure-automatic-user-provisioning-portal
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID を使用してエンタープライズ アプリのユーザー アカウント プロビジョニングを管理する方法について説明します。
 
 この記事では、サポートされているアプリケーションの自動ユーザー アカウントのプロビジョニングとプロビジョニング解除を管理する一般的な手順について説明します。 "*ユーザー アカウントのプロビジョニング*" とは、アプリケーションのローカル ユーザー プロファイル ストアのユーザー アカウント レコードを作成、更新、無効化することです。 多くのオンプレミス アプリケーションに加えてほとんどのクラウドおよび SaaS アプリケーションでは、アプリケーション独自のローカル ユーザー プロファイル ストアにロールとアクセス許可が保存されます。 シングル サインオンとアクセスが機能するためには、アプリケーションのローカル ストア内にこのようなユーザー レコードが存在する "必要" があります。 自動ユーザー アカウント プロビジョニングの詳細については、[「Microsoft Entra ID による SaaS アプリへのユーザー プロビジョニングとプロビジョニング解除の自動化」](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning) を参照してください。
@@ -1823,8 +1799,6 @@ Microsoft Entra ユーザー オブジェクトと各 SaaS アプリのユーザ
 ## SAP SuccessFactors API ユーザーの構成 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/configure-successfactors-api-user
-- Service: entra-id / app-provisioning
-- Article date: 2026-05-26
 - Summary: 統合のプロビジョニングに使用できる API ユーザーを SAP SuccessFactors で構成する方法について説明します。
 
 すべての SuccessFactors プロビジョニング コネクタの一般的な要件は、SuccessFactors OData API を呼び出すために適切なアクセス許可を持つ SuccessFactors アカウントの資格情報を必要とすることです。 このセクションでは、SuccessFactors でサービス アカウントを作成し、適切なアクセス許可を付与する手順を説明します。
@@ -1886,8 +1860,6 @@ SuccessFactors 管理チームまたは実装パートナーと協力して、OD
 ## Workday 終了先読みを設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/configure-workday-termination-lookahead
-- Service: entra-id / app-provisioning
-- Article date: 2026-04-23
 - Summary: Workday-to-AD/Microsoft Entra ID プロビジョニング ジョブの終了先読みクエリを有効にします。
 
 Microsoft Entra Workday プロビジョニング コネクタは、 `Get_Workers` SOAP API を使用して、Workday Integration System User (ISU) アカウントを使用してワーカー データを取得します。 ただし、Workday ISU アカウントは常に太平洋タイム ゾーン (PT) で動作し、PT より前のタイム ゾーンのワーカーの終了イベントの処理に遅延が発生します。
@@ -1933,9 +1905,9 @@ Microsoft Entra Workday プロビジョニング コネクタは、 `Get_Workers
 - Workday プロビジョニング ジョブ ターゲットが **Entra ID** の場合は、属性マッピング セクションで、 `accountEnabled` フラグに関連付けられているロジックを更新して、 **作業の最終日の**チェックを含めます。
 
 ```python
-Switch([StatusTerminationLastDayOfWork],   
+Switch([StatusTerminationLastDayOfWork],   
   Switch([Active], "True",  
-"0", "False",   
+"0", "False",   
 "1", IIF(DateDiff("n", DateAdd("h","-7",Now()),CDate(  
     Switch([StatusTerminationLastDayOfWork],Mid([StatusTerminationLastDayOfWork],1,10),  
 "","9999-12-31")  
@@ -1973,9 +1945,9 @@ Switch([StatusTerminationLastDayOfWork],
 - Workday プロビジョニング ジョブ ターゲットが **Active Directory** の場合は、[属性マッピング] セクションで、 `accountDisabled` フラグに関連付けられているロジックを更新して、 **作業の最終日の**チェックを含めます。
 
 ```python
-Switch([StatusTerminationLastDayOfWork],   
+Switch([StatusTerminationLastDayOfWork],   
   Switch([Active], "False",  
-"0", "True",   
+"0", "True",   
 "1", IIF(DateDiff("n", DateAdd("h","-7",Now()),CDate(  
     Switch([StatusTerminationLastDayOfWork],Mid([StatusTerminationLastDayOfWork],1,10),  
 "","9999-12-31")  
@@ -2038,8 +2010,6 @@ Workday で、ユーザーを終了し、太平洋タイム ゾーンを参照�
 ## SAP SuccessFactors プロビジョニングのワークロード ID を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/configure-workload-identity-sap-successfactors-provisioning
-- Service: entra-id / app-provisioning
-- Article date: 2026-10-01
 - Summary: SAP SuccessFactors へのMicrosoft Entraプロビジョニングのために、基本認証を有効期間の短いフェデレーション OpenID Connect トークンに置き換える方法について説明します。
 
 この記事は、SAP SuccessFactors とのMicrosoft Entraプロビジョニング統合を構成する管理者向けです。 プロビジョニング サービスの有効期間が長い基本認証資格情報を、Microsoft Entra テナントによって発行された有効期間の短い OpenID Connect (OIDC) トークンに置き換える方法について説明します。 SAP Cloud Identity Services (SAP IAS) はこれらのトークンを検証し、SAP SuccessFactors API の呼び出しに使用されるアクセス トークンと交換します。 開始する前に、構成済みの SAP SuccessFactors プロビジョニング アプリと、Microsoft Entra、SAP IAS、および SAP SuccessFactors 管理へのアクセスがあることを確認します。
@@ -2284,8 +2254,6 @@ SAP が基本認証をサポートしている間にロールバックする必�
 ## チュートリアル - Application Provisioning でMicrosoft Entra属性マッピングをカスタマイズする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-06
 - Summary: Microsoft Entra アプリケーション プロビジョニングでのサービスとしてのソフトウェア (SaaS) アプリの属性マッピングについて説明します。 属性とは何か、およびビジネス ニーズに対応するためにそれらを変更する方法を学習します。
 
 Microsoft Entra IDでは、Salesforce、G Suite などのMicrosoft以外の SaaS アプリケーションへのユーザー プロビジョニングがサポートされます。 Microsoft以外の SaaS アプリケーションに対してユーザー プロビジョニングを有効にした場合、Microsoft Entra 管理センターは属性値を属性マッピングによって制御します。
@@ -2761,8 +2729,6 @@ phoneNumbers や emails などの特定の属性は、さまざまな電話番�
 ## Microsoft Entra ID でスコープ フィルターを使用してプロビジョニングするユーザーまたはグループのスコープを設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-06
 - Summary: スコープ フィルターを使用して、Microsoft Entra ID にプロビジョニングするユーザーまたはグループを決定する属性ベースのルールを定義する方法について説明します。
 
 Microsoft Entra プロビジョニング サービスでスコープ フィルターを使用して属性ベースのルールを定義する方法について説明します。 ルールは、プロビジョニングされるユーザーまたはグループを決定するために使用されます。
@@ -2909,8 +2875,6 @@ Microsoft Entra プロビジョニング サービスによって処理される
 ## Microsoft Entra ID で SCIM プロビジョニング API を無効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/disable-scim-api
-- Service: entra-id / app-provisioning
-- Article date: 2026-03-31
 - Summary: Microsoft Entra 管理センターで SCIM プロビジョニング API 機能を無効にして、すべての API アクセスと課金を停止する方法について説明します。
 
 プログラムによる SCIM アクセスが不要になった場合は、SCIM プロビジョニング API をオフにして、すべての API アクセスと課金を停止できます。
@@ -2950,8 +2914,6 @@ No 'scimapiconsumptions' resource found for TenantId: {tenantId}. Please ensure 
 ## Microsoft Entra ID で SCIM プロビジョニング API を有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/enable-scim-api
-- Service: entra-id / app-provisioning
-- Article date: 2026-09-04
 - Summary: Microsoft Entra 管理センターで SCIM プロビジョニング API 機能を有効にし、課金のために Azure サブスクリプションをリンクする方法について説明します。
 
 この記事では、Microsoft Entra 管理センターで SCIM プロビジョニング API 機能を有効にする方法について説明します。 有効にすると、SCIM 2.0 プロトコルを使用して、Microsoft Entra ID テナント内のユーザーとグループの管理を自動化できます。
@@ -3145,8 +3107,6 @@ SCIM API の使用状況は、この機能を有効にしたときにリンク�
 ## Microsoft Entra ID の SCIM API - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/entra-id-scim-api-reference
-- Service: entra-id / app-provisioning
-- Article date: 2026-09-04
 - Summary: カスタム統合を構築して、クロスドメインID管理 (SCIM) v2.0 プロトコルを使用し、ユーザーとグループを Microsoft Entra ID にプロビジョニングします。
 
 このリファレンス ガイドを使用して、クロスドメイン ID 管理 (SCIM) v2.0 プロトコルを使用してユーザーとグループをMicrosoft Entra IDにプロビジョニング (同期) します。
@@ -4709,8 +4669,6 @@ Authorization: Bearer {token}
 ## Microsoft Entra ID SCIM API スキーマのドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/entra-id-scim-api-schema-documentation
-- Service: entra-id / app-provisioning
-- Article date: 2026-09-04
 - Summary: この記事では、コア ユーザー属性とグループ属性、エンタープライズ拡張機能、Microsoft Entra 固有の拡張機能など、SCIM スキーマ属性のリファレンスと、Microsoft Entra ID プロパティへのマッピングについて説明します。
 
 Microsoft Entra ID SCIM API では、標準の SCIM スキーマ要素と Microsoft Entra ID 固有の拡張機能がサポートされています。 SCIM スキーマはエンドポイントで公開 https://graph.microsoft.com/rp/scim/schemas この記事では、SCIM スキーマ属性が Microsoft Entra ID [のユーザー プロパティ](https://learn.microsoft.com/ja-jp/graph/api/resources/user#properties) と [グループ プロパティ](https://learn.microsoft.com/ja-jp/graph/api/resources/group#properties)にどのようにマップされるかについて説明します。
@@ -4851,8 +4809,6 @@ Microsoft Entra ID テナントでカスタム セキュリティ属性が定義
 ## ディザスター リカバリーのために Microsoft Entra ID でアプリケーション プロビジョニング構成をエクスポートし、既知の良好な状態にロールバックする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/export-import-provisioning-configuration
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: ディザスター リカバリーのために Microsoft Entra ID でアプリケーション プロビジョニング構成をエクスポートし、既知の良好な状態にロールバックする方法について説明します。
 
 この記事では、次のことについて説明します。
@@ -4950,8 +4906,6 @@ Microsoft Graph Explorer で、[servicePrincipalId] と [ProvisioningJobId] を�
 ## Microsoft Entra ID のアプリケーション プロビジョニングで式ビルダーが機能するしくみを理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/expression-builder
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-06
 - Summary: Microsoft Entra ID のアプリケーション プロビジョニングで式ビルダーが機能するしくみを理解します。
 
 [式](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data)を使用して[属性をマッピングする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/customize-application-attributes)ことができます。 以前は、これらの式を手動で作成して、式の入力欄に入力する必要がありました。 式ビルダーは、式の作成に役立つツールです。
@@ -4984,8 +4938,6 @@ Microsoft Graph Explorer で、[servicePrincipalId] と [ProvisioningJobId] を�
 ## LCW 拡張性ワークフローを使用してカスタム コールアウトを使用して属性マッピングを拡張するためのリファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/extend-application-attributes
-- Service: entra-id / app-provisioning
-- Article date: 2026-07-31
 - Summary: LCW 拡張性ワークフローを使用して、カスタム ビジネス ロジックを使用してターゲット属性の値を生成するAzure ロジック アプリを呼び出す方法について説明します
 
 プロビジョニングを構成するときに指定できる属性マッピングの種類の 1 つは、ライフサイクル ワークフロー (LCW) 機能拡張ワークフロー マッピングの種類です。 このマッピング型を使用すると、式マッピングの種類でサポートされる基本的な変換を超えて属性 [マッピング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data)を拡張できるため、カスタム ビジネス ロジックが必要になる可能性があるシナリオを実現できます。
@@ -5061,7 +5013,25 @@ Azure Logic Appsを初めて使用する場合は、[こちらを参照してく
 POST /identityGovernance/lifecycleWorkflows/customTaskExtensions
 Content-Type: application/json
 
-{"displayName": "test1","description": "test1","endpointConfiguration": {	"@odata.type": "#microsoft.graph.logicAppTriggerEndpointConfiguration",	"subscriptionId": "00000000-0000-0000-0000-000000000000",	"resourceGroupName": "lcw-synthetics",	"logicAppWorkflowName": "testReply"},"callbackConfiguration": null,"authenticationConfiguration": {	"@odata.type": "#microsoft.graph.azureAdPopTokenAuthentication"},"id": "","clientConfiguration": {	"timeoutInMilliseconds": 1000,	"maximumRetries": 1},"replyMode": "response"
+{
+	"displayName": "test1",
+	"description": "test1",
+	"endpointConfiguration": {
+		"@odata.type": "#microsoft.graph.logicAppTriggerEndpointConfiguration",
+		"subscriptionId": "00000000-0000-0000-0000-000000000000",
+		"resourceGroupName": "lcw-synthetics",
+		"logicAppWorkflowName": "testReply"
+	},
+	"callbackConfiguration": null,
+	"authenticationConfiguration": {
+		"@odata.type": "#microsoft.graph.azureAdPopTokenAuthentication"
+	},
+	"id": "",
+	"clientConfiguration": {
+		"timeoutInMilliseconds": 1000,
+		"maximumRetries": 1
+	},
+	"replyMode": "response"
 }
 ```
 
@@ -5080,8 +5050,20 @@ Content-Type: application/json
   "lastModifiedDateTime": "2026-04-20T19:56:27.0723657Z",
   "replyMode": "response",
   "callbackConfiguration": null,
-  "endpointConfiguration": {	"@odata.type": "#microsoft.graph.logicAppTriggerEndpointConfiguration",	"subscriptionId": "00000000-0000-0000-0000-000000000000",	"resourceGroupName": "lcw-synthetics",	"logicAppWorkflowName": "testReply",	"url": "https://prod-05.southcentralus.logic.azure.com:443/workflows/c070dc95455e4e5a98da954feeb7e756/triggers/manual/paths/invoke?api-version=2016-10-01"
-  },"authenticationConfiguration": {	"@odata.type": "#microsoft.graph.azureAdPopTokenAuthentication"},"clientConfiguration": {	"maximumRetries": 1,	"timeoutInMilliseconds": 1000}
+  "endpointConfiguration": {
+		"@odata.type": "#microsoft.graph.logicAppTriggerEndpointConfiguration",
+		"subscriptionId": "00000000-0000-0000-0000-000000000000",
+		"resourceGroupName": "lcw-synthetics",
+		"logicAppWorkflowName": "testReply",
+		"url": "https://prod-05.southcentralus.logic.azure.com:443/workflows/c070dc95455e4e5a98da954feeb7e756/triggers/manual/paths/invoke?api-version=2016-10-01"
+  },
+	"authenticationConfiguration": {
+		"@odata.type": "#microsoft.graph.azureAdPopTokenAuthentication"
+	},
+	"clientConfiguration": {
+		"maximumRetries": 1,
+		"timeoutInMilliseconds": 1000
+	}
 }
 ```
 
@@ -5122,11 +5104,33 @@ Content-Type: application/json
 POST /identityGovernance/lifecycleWorkflows/workflows
 Content-Type: application/json
 
-{"category": "extensibility","displayName": "Real-time Provisioning extensibility (Preview)","description": "Execute real-time extensibility tasks for performing attribute mapping extensions","tasks": [	{
+{
+	"category": "extensibility",
+	"displayName": "Real-time Provisioning extensibility (Preview)",
+	"description": "Execute real-time extensibility tasks for performing attribute mapping extensions",
+	"tasks": [
+		{
       "arguments": [
         {
-          "name": "customTaskExtensionID",				"value": "f740553f-a6a2-4dc8-82df-148336dcd920"			}		],		"description": "Run a Custom Task Extension and pass data from the workflow as input",		"displayName": "Run a Data driven Custom Task Extension (Preview)",		"isEnabled": true,		"id": "77bb973f-3150-4a0f-b49b-24d1baa677f6",		"continueOnError": false,		"taskDefinitionId": "09303719-609e-4348-8bbc-d3ee45a2657e",		"category": "extensibility"	}],"executionConditions": {	"@odata.type": "#microsoft.graph.identityGovernance.provisioningAttributeMapping"
- 	},"isEnabled": true,"isSchedulingEnabled": false,"targetSubjectType": "provisioningObject"
+          "name": "customTaskExtensionID",
+					"value": "f740553f-a6a2-4dc8-82df-148336dcd920"
+				}
+			],
+			"description": "Run a Custom Task Extension and pass data from the workflow as input",
+			"displayName": "Run a Data driven Custom Task Extension (Preview)",
+			"isEnabled": true,
+			"id": "77bb973f-3150-4a0f-b49b-24d1baa677f6",
+			"continueOnError": false,
+			"taskDefinitionId": "09303719-609e-4348-8bbc-d3ee45a2657e",
+			"category": "extensibility"
+		}
+	],
+	"executionConditions": {
+		"@odata.type": "#microsoft.graph.identityGovernance.provisioningAttributeMapping"
+ 	},
+	"isEnabled": true,
+	"isSchedulingEnabled": false,
+	"targetSubjectType": "provisioningObject"
 }
 ```
 
@@ -5136,7 +5140,34 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 Content-Type: application/json
 
-{"@odata.context": "https://graph.microsoft.com/beta/$metadata#identityGovernance/lifecycleWorkflows/workflows/$entity","category": "extensibility","description": "Execute real-time extensibility tasks for performing attribute mapping extensions","displayName": "Real-time Provisioning extensibility (Preview)","isEnabled": true,"isSchedulingEnabled": false,"lastModifiedDateTime": "2026-04-20T19:58:42.4447369Z","targetSubjectType": "provisioningObject","createdDateTime": "2026-04-20T19:58:42.444727Z","deletedDateTime": null,"id": "e41388b5-446e-4cf1-9bce-92cd09f828e5","nextScheduleRunDateTime": null,"version": 1,"executionConditions": {	"@odata.type": "#microsoft.graph.identityGovernance.provisioningAttributeMapping"},"quarantineDetails": {	"quarantinedDateTime": null,	"quarantineType": "notQuarantined",	"quarantineReason": null},"settings": {	"quarantineConfiguration": {		"matchMode": "any",		"conditions": []	}}
+{
+	"@odata.context": "https://graph.microsoft.com/beta/$metadata#identityGovernance/lifecycleWorkflows/workflows/$entity",
+	"category": "extensibility",
+	"description": "Execute real-time extensibility tasks for performing attribute mapping extensions",
+	"displayName": "Real-time Provisioning extensibility (Preview)",
+	"isEnabled": true,
+	"isSchedulingEnabled": false,
+	"lastModifiedDateTime": "2026-04-20T19:58:42.4447369Z",
+	"targetSubjectType": "provisioningObject",
+	"createdDateTime": "2026-04-20T19:58:42.444727Z",
+	"deletedDateTime": null,
+	"id": "e41388b5-446e-4cf1-9bce-92cd09f828e5",
+	"nextScheduleRunDateTime": null,
+	"version": 1,
+	"executionConditions": {
+		"@odata.type": "#microsoft.graph.identityGovernance.provisioningAttributeMapping"
+	},
+	"quarantineDetails": {
+		"quarantinedDateTime": null,
+		"quarantineType": "notQuarantined",
+		"quarantineReason": null
+	},
+	"settings": {
+		"quarantineConfiguration": {
+			"matchMode": "any",
+			"conditions": []
+		}
+	}
 }
 ```
 
@@ -5195,7 +5226,38 @@ Content-Type: application/json
     次の例では、 `userPrincipalName` ターゲット属性を更新しています。
 
     ```http
-    {"defaultValue": null,"exportMissingReferences": false,"flowBehavior": "FlowWhenChanged","flowType": "ObjectAddOnly","matchingPriority": 0,"targetAttributeName": "userPrincipalName","source": {	"expression": "2b19441a-9ff0-449d-ba74-3e4226eff132",	"name": "2b19441a-9ff0-449d-ba74-3e4226eff132",	"type": "LifecycleWorkflow",	"parameters": [		{			"key": "firstname",			"value": {				"expression": "[name.givenName]",				"name": "name.givenName",				"type": "Attribute",				"parameters": []			}		},		{			"key": "lastname",			"value": {				"expression": "[name.familyName]",				"name": "name.familyName",				"type": "Attribute",				"parameters": []			}		}	]}
+    {
+    	"defaultValue": null,
+    	"exportMissingReferences": false,
+    	"flowBehavior": "FlowWhenChanged",
+    	"flowType": "ObjectAddOnly",
+    	"matchingPriority": 0,
+    	"targetAttributeName": "userPrincipalName",
+    	"source": {
+    		"expression": "2b19441a-9ff0-449d-ba74-3e4226eff132",
+    		"name": "2b19441a-9ff0-449d-ba74-3e4226eff132",
+    		"type": "LifecycleWorkflow",
+    		"parameters": [
+    			{
+    				"key": "firstname",
+    				"value": {
+    					"expression": "[name.givenName]",
+    					"name": "name.givenName",
+    					"type": "Attribute",
+    					"parameters": []
+    				}
+    			},
+    			{
+    				"key": "lastname",
+    				"value": {
+    					"expression": "[name.familyName]",
+    					"name": "name.familyName",
+    					"type": "Attribute",
+    					"parameters": []
+    				}
+    			}
+    		]
+    	}
     }
     ```
 6. 編集した部分だけでなく、編集したスキーマ オブジェクト **全体** を保存します (別のファイルで保存することを検討してください)。 後で Microsoft Graph Explorer ツールの要求本文でスキーマ オブジェクト全体を指定する必要があります。
@@ -5238,8 +5300,6 @@ HTTP/1.1 204 No Content
 ## Microsoft Entra Application Provisioning での属性マッピングの式の記述に関するリファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data
-- Service: entra-id / app-provisioning
-- Article date: 2026-10-02
 - Summary: 式マッピングを使用して、Microsoft Entra IDでの SaaS アプリ オブジェクトの自動プロビジョニング中に属性値を許容可能な形式に変換する方法について説明します。 関数の参照一覧が含まれています。
 
 SaaS アプリケーションに対してプロビジョニングを構成するときに指定できる属性マッピングの種類の 1 つは、式マッピングです。 これらのマッピングでは、ユーザーのデータを SaaS アプリケーションが許容可能な形式に変換することができる、スクリプトのような式を記述する必要があります。
@@ -6516,8 +6576,6 @@ Split(
 ## Microsoft Entra ID での Microsoft Entra ID でのアプリケーション プロビジョニングのしくみを理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-provisioning-works
-- Service: entra-id / app-provisioning
-- Article date: 2026-11-03
 - Summary: Microsoft Entra ID での Microsoft Entra ID でのアプリケーション プロビジョニングのしくみについて説明します。
 
 自動プロビジョニングとは、ユーザーがアクセスする必要のあるクラウド アプリケーションのユーザー ID とロールを作成することです。 自動プロビジョニングには、ユーザー ID の作成に加えて、状態または役割が変化したときのユーザー ID のメンテナンスおよび削除が含まれます。 デプロイを開始する前に、この記事を参照して Microsoft Entra プロビジョニングのしくみを学習し、構成に関するレコメンデーションを確認することができます。
@@ -6728,8 +6786,6 @@ Microsoft Entra プロビジョニング サービスでは、ユーザー ア�
 ## アカウント検出を使用してターゲット アプリケーションの ID を検出する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-11
 - Summary: アカウント検出を使用して、ターゲット アプリケーション内の既存のユーザーとグループを検索して分類し、それらをMicrosoft Entra ID ID と照合し、プロビジョニング ガバナンスの準備を行う方法について説明します。
 
 組織がアプリケーション プロビジョニングにMicrosoft Entra IDを採用する場合、多くの場合、ターゲット アプリケーションには、プロビジョニングが構成される前に作成されたユーザーとグループが既に含まれています。 アカウント検出では、**Id の検出**エクスペリエンスを使用して、ターゲット アプリケーションからユーザーとグループを取得し、それらをMicrosoft Entra IDの対応するユーザーとグループと照合し、結果を分類して、管理されていない ID をガバナンス下に置くことができます。 プロビジョニングにオンボードした後、アプリケーション管理者はアプリケーションでアカウントを手動で作成できます。 検出レポートは、初期導入時および継続的なプロビジョニング処理時に、ローカル ID や孤立 ID を識別するのに役立ちます。
@@ -6766,7 +6822,7 @@ Important
 
 アカウント検出は、以下に示すコネクタを除くすべてのプロビジョニング コネクタで有効になります。 アカウント検出を機能させるには、 [RFC 7644、セクション 3.4.2.4](https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2.4) の説明に従って、ターゲット アプリケーションで SCIM 改ページ調整を実装する必要があります。 検出の結果は、ターゲット アプリケーションが SCIM API を使用したユーザーとグループの一覧表示と改ページをサポートしているかどうかによって異なります。 検出レポートの結果が 0 の場合は、属性マッピングで 1 つの直接一致属性 (式なし) を構成したことを確認します。 次に、 [RFC 7644、セクション 3.4.2.4](https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2.4) に従って、アプリケーションが改ページをサポートしていることをアプリケーション ベンダーに確認します。
 
-現時点では、次のコネクタおよびプロビジョニング シナリオでは、ユーザーまたはグループの検出はサポートされていません: Adobe Identity Management、Amazon Web Services (AWS)、クラウド同期、クロステナント同期とクロスクラウド同期、Freshservice、Active Directory へのグループ プロビジョニング、HR プロビジョニング (Workday、SAP SuccessFactors、HiBob、API 駆動型プロビジョニング)、LinkedIn Learning、LinkedIn Sales Navigator、N-able、ServiceNow、Snowflake。
+現時点では、Adobe Identity Management、Amazon Web Services (AWS)、クラウド同期、クロステナント同期とクロスクラウド同期、Freshservice、Active Directoryへのグループ プロビジョニング、HR プロビジョニング (Workday、SAP SuccessFactors、HiBob、API 駆動型プロビジョニング)、LinkedIn Learning、LinkedIn Sales Navigator、N-able、ServiceNow です。
 
 次のコネクタとプロビジョニング シナリオではユーザー検出がサポートされていますが、現時点では、ECMA、Google Cloud、Google Workspace はサポートされていません。
 
@@ -6999,8 +7055,6 @@ MCP サーバーは、サポートされている要求をMicrosoft Graphに転�
 ## HR プロビジョニングに関する属性の取得に関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-attribute-retrieval-issues
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: HR プロビジョニングに関する属性の取得に関する問題をトラブルシューティングする方法について説明します
 
 ### Workday 属性のフェッチに関する問題
@@ -7041,8 +7095,6 @@ MCP サーバーは、サポートされている要求をMicrosoft Graphに転�
 ## Microsoft Entra の HR プロビジョニング タイムアウト - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-intermittent-timeouts-slow-performance
-- Service: entra-id / app-provisioning
-- Article date: 2026-10-22
 - Summary: 一致する属性、エージェント、接続性を確認して、オンプレミスの Active Directory へのMicrosoft EntraのHRプロビジョニングの断続的なタイムアウトと遅延を診断します。
 
 Microsoft Entra のインバウンド プロビジョニングは、Workday、SAP SuccessFactors、API 主導の HR 統合からユーザーを、Microsoft Entra プロビジョニング エージェントを介してオンプレミスの Active Directory にプロビジョニングできます。
@@ -7389,8 +7441,6 @@ Active Directoryおよびネットワーク チームと協力して、チェッ
 ## HR プロビジョニングに関するマネージャーの更新に関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-manager-update-issues
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: この記事では、HR プロビジョニングに関するマネージャー更新プログラムの問題のトラブルシューティング方法を示す潜在的な問題と解決策について説明します
 
 **適用対象:**
@@ -7459,8 +7509,6 @@ Microsoft Entra プロビジョニング サービスは、Microsoft Entra ID �
 ## HR プロビジョニングに関するユーザー作成の問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-user-creation-issues
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-20
 - Summary: HR プロビジョニングに関するユーザー作成の問題をトラブルシューティングする方法について説明します
 
 ### ユーザー作成時の null 値と空文字列
@@ -7493,8 +7541,6 @@ Microsoft Entra プロビジョニング サービスは、Microsoft Entra ID �
 ## HR プロビジョニングでのユーザーの更新に関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-user-update-issues
-- Service: entra-id / app-provisioning
-- Article date: 2026-08-20
 - Summary: HR プロビジョニングでのユーザーの更新に関する問題をトラブルシューティングする方法について説明します
 
 ### Null 値と空の値が予期したとおりに処理されませんでした
@@ -7654,8 +7700,6 @@ Microsoft Entra プロビジョニング サービスは、Microsoft Entra ID �
 ## HR プロビジョニングでの書き戻しに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/hr-writeback-issues
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: この記事では、HR プロビジョニングに関する書き戻しの問題をトラブルシューティングできるように、潜在的な問題と解決策について説明します。
 
 ### Null 値と空の値が予期したとおりに処理されませんでした
@@ -7689,8 +7733,6 @@ Microsoft Entra プロビジョニング サービスは、Microsoft Entra ID �
 ## API 駆動型インバウンド プロビジョニングの概念 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts
-- Service: entra-id / app-provisioning
-- Article date: 2025-07-24
 - Summary: API 駆動型インバウンド プロビジョニングの概要。
 
 このドキュメントでは、Microsoft Entra API 駆動型のインバウンド ユーザー プロビジョニングの概念的概要についてご説明します。
@@ -7815,8 +7857,6 @@ API 駆動型のインバウンド プロビジョニングを使用すると、
 ## API 駆動型インバウンド プロビジョニング アプリを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-configure-app
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: API 駆動型インバウンド プロビジョニング アプリを構成する方法について説明します。
 
 ### 概要
@@ -7919,8 +7959,6 @@ API 駆動型のインバウンド プロビジョニングを使用すると、
 ## cURL を使用した API 主導の受信プロビジョニングのクイック スタート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-curl-tutorial
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: このチュートリアルでは、cURL を使用して API 主導の受信プロビジョニングを開始できるように、手順を追って説明します。
 
 ### 紹介
@@ -8119,8 +8157,6 @@ SCIM エンタープライズ ユーザー スキーマを使用した一括要�
 ## API 駆動型プロビジョニングを拡張してカスタム属性を同期する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-custom-attributes
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: API 駆動型インバウンド プロビジョニングを拡張してカスタム属性を同期する方法について説明します。
 
 既定では、API 駆動型プロビジョニング アプリは、標準の SCIM Core ユーザー スキーマと Enterprise ユーザー スキーマの一部である属性の処理をサポートします。 レコードのシステムには、API 駆動型プロビジョニングの一部として含めたいカスタム属性が含まれている場合があります。 この高度なチュートリアルでは、API 駆動型プロビジョニング アプリを拡張して、追加のカスタム属性を処理する方法について説明します。
@@ -8338,8 +8374,6 @@ API 駆動型プロビジョニング アプリの構成が完了しました。
 ## API 駆動インバウンド プロビジョニングに関するよくあるご質問 (FAQ) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-faqs
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: API 主導の受信プロビジョニングでサポートされる機能と統合シナリオの詳細について説明します。
 
 この記事では、API 主導の受信プロビジョニングに関してよく寄せられる質問 (FAQ) に回答します。
@@ -8522,36 +8556,37 @@ API エンドポイントによって受信されたデータを処理するプ�
 ## インバウンド プロビジョニング API へのアクセスを付与する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-grant-access
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: インバウンド プロビジョニング API へのアクセスを付与する方法について説明します。
 
-### はじめに
+### Introduction
 
 [API 駆動インバウンド プロビジョニング アプリ](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-configure-app)を構成したら、API クライアントがプロビジョニング [/bulkUpload](https://learn.microsoft.com/ja-jp/graph/api/synchronization-synchronizationjob-post-bulkupload) API に要求を送信し、[プロビジョニング ログ API](https://learn.microsoft.com/ja-jp/graph/api/resources/provisioningobjectsummary) に対してクエリを実行できるように、アクセス許可を付与する必要があります。 このチュートリアルでは、これらの権限を構成する手順について説明します。
 
 お使いの API クライアントが Microsoft Entra ID で認証を行う方法に応じて、次の 2 つの構成オプションから選択できます。
 
-- サービス プリンシパルの構成: お使いの API クライアントで [Microsoft Entra 登録済みアプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-service-principal-portal)のサービス プリンシパルを使用し、OAuth クライアント資格情報付与フローを使用して認証することを計画している場合は、こちらの手順に従ってください。
-- マネージド ID の構成: お使いの API クライアントで Microsoft Entra [マネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を使用することを計画している場合は、こちらの手順に従ってください。
+- サービス プリンシパルの構成: API クライアントが[、Microsoft Entra登録済みアプリ](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-service-principal-portal)のサービス プリンシパルを使用し、OAuth クライアント資格情報付与フローを使用して認証することを計画している場合は、次の手順に従います。
+- マネージド ID の構成: API クライアントがMicrosoft Entra[マネージド ID を](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)使用することを計画している場合は、次の手順に従います。
 
 ### サービス プリンシパルの構成
 
 この構成により、外部 API クライアントを表すアプリが Microsoft Entra ID に登録され、それにインバウンド プロビジョニング API を呼び出す権限が付与されます。 OAuth クライアント資格情報付与フローでは、サービス プリンシパルのクライアント ID とクライアント シークレットを使用できます。
 
-1. 少なくともhttps://entra.microsoft.com のログイン資格情報で Microsoft Entra 管理センター () にログインします。
+1. 少なくともhttps://entra.microsoft.comのログイン資格情報を使用して、Microsoft Entra 管理センターにログインします。
 2. **Entra ID**&gt;**アプリ登録**に移動します。
-3. オプション **[新規登録]** をクリックします。
-4. アプリ名を指定し、既定のオプションを選択して、**[登録]** をクリックします。 [Image: アプリ登録のスクリーンショット。]
+3. [ **新規登録**] オプションをクリックします。
+4. アプリ名を指定し、既定のオプションを選択して、[ **登録**] をクリックします。 [Image: アプリの登録のスクリーンショット。]
 5. [概要] ブレードから **[アプリケーション (クライアント) ID]** と **[ディレクトリ (テナント) ID]** の値をコピーし、後で API クライアントで使用できるように保存します。 [Image: アプリ クライアント ID のスクリーンショット。]
 6. アプリのコンテキスト メニューで、**[証明書とシークレット]** オプションを選択します。
-7. 新しいクライアント シークレットを作成します。 シークレットと有効期限の説明を入力します。
+7. 新しいクライアント シークレットを作成します。 シークレットの説明と有効期限を入力します。
 8. 生成されたクライアント シークレットの値をコピーし、後で API クライアントで使用するために保存します。
-9. コンテキスト メニュー **[API 権限]** から、オプション **[権限の追加]** を選択します。
+9. コンテキスト メニューの **API アクセス許可** から、[**アクセス許可の追加**] オプションを選択します。
 10. **[API 権限の要求]** で、**[Microsoft Graph]** を選択します。
 11. **[アプリケーションのアクセス許可]** を選択します。
-12. 権限 **[AuditLog.Read.All]** と **[SynchronizationData-User.Upload]** を検索して選択します。
-13. 次の画面で **[管理者の同意の付与]** をクリックして、権限の割り当てを完了します。 確認ダイアログで [はい] をクリックします。 アプリには次の権限セットがあるはずです。 [Image: アプリ権限のスクリーンショット。]
+12. **ProvisioningLog.Read.All** と **SynchronizationData-User.Upload** のアクセス許可を検索して選択します。
+    Note
+
+    テナントで API 駆動型プロビジョニング アプリをインスタンス化する HR ISV で使用するようにサービス プリンシパルを構成する場合は、 `Application.ReadWrite.OwnedBy` と `SynchronizationData-User.Upload.OwnedBy` アプリケーションのアクセス許可を付与することを検討してください。 これにより、ISV は、作成するアプリに関連付けられている `/bulkUpload` API エンドポイントにのみデータをアップロードできます。
+13. 次の画面で **[管理者の同意の付与]** をクリックして、権限の割り当てを完了します。 確認ダイアログで [はい] をクリックします。 アプリには次の権限セットがあるはずです。 [Image: アプリのアクセス許可のスクリーンショット。]
 14. これで、API クライアントでサービス プリンシパルを使用する準備ができました。
 15. 運用環境のワークロードに対しては、[クライアント証明書ベースの認証](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-authenticate-service-principal-powershell)でサービス プリンシパルまたはマネージド ID を使用することをお勧めします。
 
@@ -8559,8 +8594,8 @@ API エンドポイントによって受信されたデータを処理するプ�
 
 このセクションでは、マネージド ID に必要な権限を割り当てる方法について説明します。
 
-1. Azure リソースで使用する[マネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を構成します。
-2. Microsoft Entra 管理センターからマネージド ID の名前をコピーします。 たとえば、次のスクリーンショットは、"CSV2SCIMBulkUpload" という名前の Azure Logic Apps ワークフローに関連付けられているシステム割り当てマネージド ID の名前を示しています。
+1. Azure リソースで使用するために[マネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview)を構成します。
+2. Microsoft Entra 管理センター からマネージド ID の名前をコピーします。 たとえば、次のスクリーンショットは、"CSV2SCIMBulkUpload" という名前の Azure Logic Apps ワークフローに関連付けられているシステム割り当てマネージド ID の名前を示しています。
 
     [Image: マネージド ID 名のスクリーンショット。]
 3. 次の PowerShell スクリプトを実行して、マネージド ID に権限を割り当てます。
@@ -8577,14 +8612,14 @@ API エンドポイントによって受信されたデータを処理するプ�
     $managedID = Get-MgServicePrincipal -Filter "DisplayName eq 'CSV2SCIMBulkUpload'"
     New-MgServicePrincipalAppRoleAssignment -PrincipalId $managedID.Id -ServicePrincipalId $managedID.Id -ResourceId $graphApp.Id -AppRoleId $AppRole.Id
     
-    $PermissionName = "AuditLog.Read.All"
+    $PermissionName = "ProvisioningLog.Read.All"
     $AppRole = $graphApp.AppRoles | `
     Where-Object {$_.Value -eq $PermissionName -and $_.AllowedMemberTypes -contains "Application"}
     $managedID = Get-MgServicePrincipal -Filter "DisplayName eq 'CSV2SCIMBulkUpload'"
     New-MgServicePrincipalAppRoleAssignment -PrincipalId $managedID.Id -ServicePrincipalId $managedID.Id -ResourceId $graphApp.Id -AppRoleId $AppRole.Id
     ```
-4. 権限が適用されたことを確認するには、Microsoft Entra ID の **[エンタープライズ アプリケーション]** でマネージド ID サービス プリンシパルを見つけます。 **[アプリケーションの種類]** フィルターを削除して、すべてのサービス プリンシパルを表示します。 [Image: マネージド ID プリンシパルのスクリーンショット。]
-5. **[セキュリティ]** の **[権限]** ブレードをクリックします。 権限が設定されていることを確認します。 [Image: マネージド ID 権限のスクリーンショット。]
+4. アクセス許可が適用されたことを確認するには、Microsoft Entra IDの **[エンタープライズ アプリケーション**] でマネージド ID サービス プリンシパルを見つけます。 アプリケーションの **種類** フィルターを削除して、すべてのサービス プリンシパルを表示します。 [Image: マネージド ID プリンシパルのスクリーンショット。]
+5. [**セキュリティ**] の下の [**アクセス許可**] ブレードをクリックします。 権限が設定されていることを確認します。 [Image: マネージド ID のアクセス許可のスクリーンショット。]
 6. これで、API クライアントでマネージド ID を使用する準備ができました。
 <!-- /MSL-PAGE -->
 
@@ -8594,8 +8629,6 @@ API エンドポイントによって受信されたデータを処理するプ�
 ## Graph Explorer を使用した API 駆動型インバウンド プロビジョニングのクイックスタート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-graph-explorer
-- Service: entra-id / app-provisioning
-- Article date: 2025-07-24
 - Summary: Graph Explorer を使用した API 駆動型受信プロビジョニングを素早く開始する方法について説明します
 
 このチュートリアルでは、Microsoft Graph Explorer を使用して [API 主導の受信プロビジョニングをすばやくテストする](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts) 方法について説明します。
@@ -8809,8 +8842,6 @@ Note
 ## 受信プロビジョニング API に関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-issues
-- Service: entra-id / app-provisioning
-- Article date: 2026-07-07
 - Summary: この記事では、受信プロビジョニング API に関する問題のトラブルシューティング方法について説明する潜在的な問題と解決策について説明します。
 
 ### 概要
@@ -8967,8 +8998,6 @@ bulkUpload API エンドポイントは、次のスロットリング制限を�
 ## Azure Logic Apps を使用した API 駆動型インバウンド プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-logic-apps
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Azure Logic Apps を使用して API 駆動型インバウンド プロビジョニングを実装する方法について説明します。
 
 このチュートリアルでは、Azure Logic Apps ワークフローを使用して Microsoft Entra ID の [API 駆動型インバウンド プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts)を実装する方法について説明します。 このチュートリアルの手順を使用して、人事データを含む CSV ファイルを一括要求ペイロードに変換して、Microsoft Entra のプロビジョニング [/bulkUpload](https://learn.microsoft.com/ja-jp/graph/api/synchronization-synchronizationjob-post-bulkupload) API エンドポイントに送信できます。 この記事では、同じ統合パターンがレコードの任意のシステムでどのように使用できるかに関するガイダンスも提供します。
@@ -9121,8 +9150,6 @@ Note
 ## PowerShell スクリプトを使用した API 駆動型インバウンド プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-powershell
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: PowerShell スクリプトを使用して API 駆動型インバウンド プロビジョニングを実装する方法について説明します。
 
 このチュートリアルでは、PowerShell スクリプトを使用して Microsoft Entra ID [API ベースの受信プロビジョニングを実装する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts)方法について説明します。 このチュートリアルの手順を使用して、HR データを含む CSV ファイルを一括要求ペイロードに変換し、Microsoft Entra provisioning [/bulkUpload](https://learn.microsoft.com/ja-jp/graph/api/synchronization-synchronizationjob-post-bulkupload) API エンドポイントに送信できます。 この記事では、同じ統合パターンがレコードの任意のシステムでどのように使用できるかに関するガイダンスも提供します。
@@ -9508,8 +9535,6 @@ Note
 ## アクセス権の不足エラーのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/insufficient-access-rights-error-troubleshooting
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: オンプレミスの Active Directory にプロビジョニングするときに InsufficientAccessRights エラーのトラブルシューティングを行う方法について説明します。
 
 ### 問題点
@@ -9609,8 +9634,6 @@ Cx でオンプレミスの AD アクセス許可のトラブルシューティ�
 ## Microsoft Entra ID でマルチテナント アプリケーションの自動ユーザー プロビジョニングを有効にする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/isv-automatic-provisioning-multi-tenant-apps
-- Service: entra-id / app-provisioning
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID で自動プロビジョニングを有効にするための独立系ソフトウェア ベンダー向けのガイド
 
 自動ユーザープロビジョニングとは、SaaS アプリケーションなどのターゲット システムでユーザー ID の作成、保守、削除を自動化するプロセスのことです。
@@ -9696,8 +9719,6 @@ SAML JIT は、SAML トークン内の要求情報を使用して、アプリケ
 ## Microsoft Entra IDでのプロビジョニングに関する既知の問題 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/known-issues
-- Service: entra-id / app-provisioning
-- Article date: 2026-11-09
 - Summary: Microsoft Entra IDで自動アプリケーション プロビジョニングまたはテナント間同期を使用する場合の既知の問題について説明します。
 
 この記事では、アプリのプロビジョニングまたはテナント間同期を操作する場合に注意する必要がある既知の問題について説明します。 UserVoice でのアプリケーション プロビジョニング サービスに関するフィードバックを提供するには、[Microsoft Entra アプリケーション プロビジョニング UserVoice](https://aka.ms/appprovisioningfeaturerequest) を参照してください。 Microsoft では、サービスを改善するために UserVoice を注意深く確認しています。
@@ -9932,8 +9953,6 @@ SQL コネクタは、DSN ファイルが UTF-8 でエンコードされるこ�
 ## オブジェクト接続の管理 - Microsoft Graph - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/manage-object-connections
-- Service: entra-id / app-provisioning
-- Article date: 2026-10-16
 - Summary: Microsoft Entra プロビジョニング ジョブのソース オブジェクトとターゲット オブジェクトの間に格納されている接続を検査および削除する方法について説明します。
 
 Microsoft Entra プロビジョニング サービスは、オブジェクトをプロビジョニングするときに、ソース オブジェクトを対応するターゲット オブジェクトに関連付けるオブジェクト接続を格納します。 サービスは、後のプロビジョニング サイクル中にこの接続を使用して、適切なターゲット オブジェクトを更新します。
@@ -10161,8 +10180,6 @@ GET 要求と DELETE 要求のトラブルシューティングを行うには�
 ## オブジェクト接続 ID - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/object-connection-identifiers
-- Service: entra-id / app-provisioning
-- Article date: 2026-10-22
 - Summary: Microsoft Graphを使用してプロビジョニング オブジェクト接続を検査または削除するときに使用するソースとターゲットの識別子を見つけます。
 
 このリファレンスは、アプリケーション管理者が、プロビジョニング オブジェクト接続で使用されるソース識別子とターゲット識別子Microsoft Entra見つけるのに役立ちます。 既知の識別子を使用して、同期ジョブの接続を検査または削除します。
@@ -10212,8 +10229,6 @@ GET 応答では、 `sourceAnchor` には格納されたソース識別子が含
 ## Microsoft Entra オンプレミス アプリケーション プロビジョニングのアーキテクチャ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-application-provisioning-architecture
-- Service: entra-id / app-provisioning
-- Article date: 2026-05-05
 - Summary: オンプレミス アプリケーション プロビジョニングのアーキテクチャの概要について説明します。
 
 ### 概要
@@ -10353,7 +10368,7 @@ SCIM コネクタを使用するオンプレミス アプリの場合: アプリ
 
 #### 送信 HTTP 通信にプロキシ サーバーを使用するようにプロビジョニング エージェントを構成するにはどうすればよいですか?
 
-プロビジョニング エージェントは送信プロキシの使用をサポートしています。 エージェント ** 構成ファイルC:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config**を編集して構成できます。終了 `</configuration>` タグの直前に、ファイルの末尾に次の行を追加します。 `[proxy-server]` 変数と `[proxy-port]` 変数をお使いのプロキシ サーバー名とポート値に置き換えてください。
+プロビジョニング エージェントは送信プロキシの使用をサポートしています。 エージェント  **構成ファイルC:\Program Files\Microsoft Azure AD Connect Provisioning Agent\AADConnectProvisioningAgent.exe.config**を編集して構成できます。終了 `</configuration>` タグの直前に、ファイルの末尾に次の行を追加します。 `[proxy-server]` 変数と `[proxy-port]` 変数をお使いのプロキシ サーバー名とポート値に置き換えてください。
 
 ```
  <system.net>
@@ -10402,8 +10417,6 @@ Important
 ## カスタム コネクタを使用したアプリケーションへの Microsoft Entra プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-custom-connector
-- Service: entra-id / app-provisioning
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、REST API と SOAP API を提供する外部システムでユーザーをプロビジョニングするように Microsoft Entra ID を構成する方法について説明します。
 
 Microsoft Entra ID には、次のプロトコルとインターフェイスをサポートするアプリケーションにプロビジョニングするための接続が含まれています。

@@ -9,8 +9,6 @@ Pages in this file: 12
 ## タスク別の最小特権ロール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/delegate-by-task
-- Service: entra-id / role-based-access-control
-- Article date: 2026-06-17
 - Summary: Microsoft Entra ID のタスクに委任する最小特権ロール
 
 この記事では、Microsoft Entra ID のいくつかのタスクに使用する必要がある最小限の特権ロールについて説明します。 機能領域ごとのタスクと、各タスクを実行するために必要な最小特権ロールのほか、そのタスクを実行できる非グローバル管理者ロールも別途記載しています。
@@ -496,8 +494,6 @@ Microsoft Entra ID で [サポート](https://learn.microsoft.com/ja-jp/entra/fu
 ## Microsoft Entra グループを使用してロールの割り当てを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept
-- Service: entra-id / role-based-access-control
-- Article date: 2026-03-16
 - Summary: Microsoft Entra グループを使用して、Microsoft Entra ID でのロールの割り当て管理を簡略化します。
 
 Microsoft Entra ID P1 または P2 では、ロールを割り当て可能なグループを作成して、これらのグループに Microsoft Entra ロールを割り当てることができます。 この機能により、ロール管理の簡素化、一貫性のあるアクセスの確保、より簡単な監査アクセス許可が可能になります。 個人ではなくグループにロールを割り当てると、ロールに対してユーザーを簡単に追加または削除でき、グループのすべてのメンバーに対して一貫したアクセス許可が作成されます。 特定のアクセス許可を持つカスタム ロールを作成し、グループに割り当てることもできます。
@@ -576,8 +572,6 @@ Microsoft Entra ロールへの昇格に使われるグループの場合、資�
 ## Microsoft Entra ID でロール割り当てが可能なグループを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-create-eligible
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra ID でロール割り当て可能なグループを作成する方法について説明します。
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用してロール割り当て可能なグループを作成する方法について説明します。
@@ -686,8 +680,6 @@ POST https://graph.microsoft.com/v1.0/groups
 ## グループに割り当てられている Microsoft Entra ロールのトラブルシューティングを行う - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-faq-troubleshooting
-- Service: entra-id / role-based-access-control
-- Article date: 2026-03-16
 - Summary: Microsoft Entra ID のグループにロールを割り当てる際の一般的な質問とトラブルシューティングのヒントをいくつか紹介します。
 
 Microsoft Entra グループに Microsoft Entra ロールを割り当てる際の一般的な質問とトラブルシューティングのヒントを次に示します。
@@ -781,8 +773,6 @@ Yes. グループ所有者は、30 日間の論理的な削除ウィンドウ内
 ## Microsoft Entra ロールの割り当てを削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-remove-assignment
-- Service: entra-id / role-based-access-control
-- Article date: 2025-05-25
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra ID のロールの割り当てを削除します。
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して Microsoft Entra ロールの割り当てを削除する方法について説明します。
@@ -895,8 +885,6 @@ HTTP/1.1 400 Bad Request
 ## Microsoft サービス全体のロール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/m365-workload-docs
-- Service: entra-id / role-based-access-control
-- Article date: 2024-08-31
 - Summary: Microsoft 365 およびその他のサービスのロールベースのアクセス制御 (RBAC) に関連するコンテンツ、API リファレンス、監査および監視リファレンスを検索する
 
 Microsoft 365 のサービスは、Microsoft Entra ID の管理者ロールで管理できます。 一部のサービスでは、そのサービスに固有の追加のロールも提供されます。 この記事では、Microsoft 365 およびその他のサービスのロールベースのアクセス制御 (RBAC) に関連するコンテンツ、API リファレンス、監査と監視リファレンスを示します。
@@ -1144,8 +1132,6 @@ Fabric と Power BI が含まれます。
 ## Microsoft Entra ロールを割り当てる - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal
-- Service: entra-id / role-based-access-control
-- Article date: 2025-06-04
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、テナント、アプリケーション登録、管理単位のスコープでユーザーとグループに Microsoft Entra ロールを割り当てる方法について説明します。
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、ユーザーとグループに Microsoft Entra ロールを割り当てる方法について説明します。 また、テナント、アプリケーションの登録、管理単位のスコープなど、さまざまなスコープでロールを割り当てる方法についても説明します。
@@ -1634,8 +1620,6 @@ POST /directory/administrativeUnits/{admin-unit-id}/scopedRoleMembers
 ## マイ スタッフを使用してユーザー管理を委任する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/my-staff-configure
-- Service: entra-id / role-based-access-control
-- Article date: 2026-09-04
 - Summary: マイ スタッフと管理単位を使用して、ユーザーの管理を委任します
 
 マイ スタッフを使用すると、ストア マネージャーやチーム リーダーなどの権限のある人に、スタッフ メンバーが Microsoft Entra アカウントにアクセスできるようにするためのアクセス許可を委任することができます。 組織では、パスワードのリセットや電話番号の変更などの一般的なタスクを、中央のヘルプデスクに頼るのではなく、現場のチーム マネージャーに任せることができます。 マイ スタッフを使用すると、自分のアカウントにアクセスできないユーザーは、数回のクリックでアクセスを回復することができ、ヘルプデスクや IT スタッフは必要ありません。
@@ -1813,8 +1797,6 @@ Microsoft Entra 管理センターでは、マイ スタッフにおいて行わ
 ## 組み込みロールのMicrosoft Entra - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference
-- Service: entra-id / role-based-access-control
-- Article date: 2026-11-03
 - Summary: グローバル管理者からレポート閲覧者まで、各Microsoft Entra組み込みロールでできることについて説明します。 ロールの説明、アクセス許可、テンプレート ID を検索します。
 
 Microsoft Entra ID では、別の管理者または管理者以外の管理者が Microsoft Entra リソースを管理する必要がある場合は、必要なアクセス許可を提供する Microsoft Entra ロールを割り当てます。 たとえば、ユーザーの追加または変更、ユーザーのパスワードのリセット、ユーザーのライセンスの管理、ドメイン名の管理を行えるように、ロールを割り当てることができます。
@@ -4889,6 +4871,10 @@ Microsoft Purviewは、ロール グループを使用して、ユーザーがMi
 | microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Microsoft 365 ロールベースのアクセス制御 (RBAC) リソース アクションの条件付きアクセス認証コンテキストを更新します[Image: 特権ラベル アイコン。] |
 | microsoft.directory/servicePrincipals/policies/update | サービス プリンシパルのポリシーを更新する |
 | microsoft.directory/signInReports/allProperties/read | サインイン情報レポートのすべてのプロパティ (特権プロパティを含む) を読み取る |
+| microsoft.directory/users/disable | ユーザーを無効にする[Image: 特権ラベル アイコン。] |
+| microsoft.directory/users/enable | ユーザーを有効にする[Image: 特権ラベル アイコン。] |
+| microsoft.directory/users/invalidateAllRefreshTokens | ユーザー更新トークンを無効にして強制的にサインアウトする[Image: 特権ラベル アイコン。] |
+| microsoft.directory/users/password/update | すべてのユーザーのパスワードをリセットする[Image: 特権ラベル アイコン。] |
 | microsoft.networkAccess/allEntities/allProperties/allTasks | Microsoft Entra ネットワーク アクセスのすべての側面を管理する |
 | microsoft.office365.protectionCenter/allEntities/basic/update | セキュリティおよびコンプライアンス センターのすべてリソースの基本プロパティを読み取る |
 | microsoft.office365.protectionCenter/allEntities/standard/read | セキュリティおよびコンプライアンス センターのすべてリソースの標準プロパティを読み取る |
@@ -5742,6 +5728,8 @@ Important
 - デバイス ユーザー
 - メールで確認済みのユーザー作成者
 - メールボックス管理者
+- Modern Commerce 管理者
+- モダン コマース ユーザー
 - デバイスの社内参加
 
 ### ポータルに表示されないロール
@@ -5757,7 +5745,8 @@ PowerShellやMicrosoft Graph APIから返されるすべてのロールがMicros
 | ディレクトリ同期アカウント | 使用するべきではないため、表示されません | ディレクトリ同期アカウントのドキュメント |
 | ゲスト ユーザー | 使用できないため、表示されません | NA |
 | Microsoft 365 サポート エンジニア | 使用するべきではないため、表示されません | Microsoft 365 サポート エンジニアのドキュメント |
-| Modern Commerce 管理者 | 使用できないため、表示されません | Modern Commerce Administrator |
+| Modern Commerce 管理者 | Deprecated | Modern Commerce Administrator |
+| モダン コマース ユーザー | Deprecated | Modern Commerce ユーザー |
 | Partner Tier 1 サポート | 使用するべきではないため、表示されません | パートナー階層 1 のサポート ドキュメント |
 | Partner Tier 2 サポート | 使用するべきではないため、表示されません | パートナー層 2 のサポート ドキュメント |
 | 制限されたゲストユーザー | 使用できないため、表示されません | NA |
@@ -5810,7 +5799,9 @@ PowerShellやMicrosoft Graph APIから返されるすべてのロールがMicros
 
 テンプレート ID: d24aef57-1500-4070-84db-2666f29cf966
 
-使用しないでください。 このロールは、PowerShell または Microsoft Graph API からは返されません。 Commerce から自動的に割り当てられ、その他の用途には使用できません。
+このロールは非推奨となり、割り当てることはできません。
+
+ユーザーからこのロールの割り当てを削除しても、影響はありません。 Microsoft Entraロールの割り当ての識別と管理に関する一般的な情報については、「[Microsoft Entraロールの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)」および[「unifiedRoleAssignments の一覧表示](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments)」を参照してください。 割り当て ID で割り当てを削除するには、「 [Remove-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) 」または [「unifiedRoleAssignment の削除](https://learn.microsoft.com/en-us/graph/api/unifiedroleassignment-delete)」を参照してください。
 
 Modern Commerce 管理者ロールは、特定のユーザーに Microsoft 365 管理センターへのアクセス許可を付与し、 **ホーム**、 **課金**、 **サポート**の左側のナビゲーション エントリを表示します。 これらの領域で利用できるコンテンツは、ユーザーが自分または組織で購入した製品を管理するためにユーザーに割り当てられた [コマース固有のロール](https://learn.microsoft.com/ja-jp/azure/cost-management-billing/manage/understand-mca-roles) によって制御されます。 これには、請求書の支払いや、課金アカウントや課金プロファイルへのアクセスなどのタスクが含まれる場合があります。
 
@@ -5831,6 +5822,12 @@ Modern Commerce Administrator ロールを持つユーザーは、通常、他�
 | microsoft.commerce.volumeLicenseServiceCenter/allEntities/allTasks | ボリューム ライセンス サービス センターのすべての側面を管理する |
 | microsoft.office365.supportTickets/allEntities/allTasks | Microsoft 365 サービス要求を作成および管理する |
 | microsoft.office365.webPortal/allEntities/basic/read | Microsoft 365 管理センターですべてのリソースの基本プロパティを読み取る |
+
+#### モダン コマース ユーザー
+
+このロールはコマース チームによって非推奨とされており、割り当てることはできません。
+
+ユーザーからこのロールの割り当てを削除しても、影響はありません。 Microsoft Entraロールの割り当ての識別と管理に関する一般的な情報については、「[Microsoft Entraロールの割り当て](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal)」および[「unifiedRoleAssignments の一覧表示](https://learn.microsoft.com/ja-jp/graph/api/rbacapplication-list-roleassignments)」を参照してください。 割り当て ID で割り当てを削除するには、「 [Remove-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) 」または [「unifiedRoleAssignment の削除](https://learn.microsoft.com/ja-jp/graph/api/unifiedroleassignment-delete)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5839,8 +5836,6 @@ Modern Commerce Administrator ロールを持つユーザーは、通常、他�
 ## Microsoft Entra ロール用に PowerShell または Graph エクスプローラーを使用するための前提条件 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/prerequisites
-- Service: entra-id / role-based-access-control
-- Article date: 2025-03-30
 - Summary: Microsoft Entra ロール用に PowerShell または Graph エクスプローラーを使用するための前提条件。
 
 PowerShell または Graph エクスプローラーを使用して Microsoft Entra ロールを管理する場合は、必要な前提条件が満たされている必要があります。 この記事では、さまざまな Microsoft Entra ロール機能の PowerShell と Graph Explorer の前提条件の一覧を示します。
@@ -5877,8 +5872,6 @@ Microsoft Graph PowerShell SDK をインストールしている必要があり�
 ## Microsoft Entra ID の特権ロールとアクセス許可 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/privileged-roles-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2026-06-05
 - Summary: Microsoft Entra ID の特権ロールとアクセス許可。
 
 重要
@@ -6415,8 +6408,6 @@ Microsoft Entra ID の特権を持つロールとアクセス許可を理解す�
 ## Microsoft Entra ID 内の保護されたアクションを追加、テスト、または削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-add
-- Service: entra-id / role-based-access-control
-- Article date: 2025-03-30
 - Summary: Microsoft Entra ID 内の保護されたアクションを追加、テスト、または削除する方法について説明します。
 
 Microsoft Entra ID の[保護されたアクション](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/protected-actions-overview)は、ユーザーがアクションを実行しようとしたときに適用される条件付きアクセス ポリシーが割り当てられているアクセス許可です。 この記事では、保護されたアクションを追加、テスト、または削除する方法について説明します。

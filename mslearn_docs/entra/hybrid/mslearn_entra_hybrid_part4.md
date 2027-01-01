@@ -1,7 +1,1452 @@
 # Microsoft Learn — Microsoft Entra / ハイブリッド ID (Connect / Cloud Sync) (part 4)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 37
+Pages in this file: 33
+
+---
+
+<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/reference-connect-adsyncconfig"} -->
+## Microsoft Entra Connect: ADSyncConfig PowerShell リファレンス - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-adsyncconfig
+- Summary: このドキュメントでは、ADSyncConfig.psm1 PowerShell モジュールの参照情報を示します。
+
+次のドキュメントには、Microsoft Entra Connect に含まれる `ADSyncConfig.psm1` PowerShell モジュールの参照情報が記載されています。
+
+### Get-ADSyncADConnectorAccount
+
+#### 概要
+
+各 AD コネクタに構成されているアカウント名とドメインを取得します
+
+#### 構文
+
+```
+Get-ADSyncADConnectorAccount
+```
+
+#### 説明
+
+この関数では、Microsoft Entra コネクトにある 'Get-ADSyncConnector' コマンドレットを使用し、接続パラメーターから AD コネクタ アカウントを示すテーブル取得します。
+
+#### 例
+
+##### 例 1
+
+```
+Get-ADSyncADConnectorAccount
+```
+
+### Get-ADSyncObjectsWithInheritanceDisabled
+
+#### 概要
+
+アクセス許可の継承が無効になっている AD オブジェクトを取得します
+
+#### 構文
+
+```
+Get-ADSyncObjectsWithInheritanceDisabled [-SearchBase] <String> [[-ObjectClass] <String>] [<CommonParameters>]
+```
+
+#### 説明
+
+AD で SearchBase パラメーターから開始し検索を実行し、ACL の継承が現在無効になっていて ObjectClass パラメーターによってフィルター処理されているオブジェクトをすべて返します。
+
+#### 例
+
+##### 例 1
+
+'Contoso' ドメインで継承が無効になっているオブジェクトを検索します (既定では 'organizationalUnit' オブジェクトのみが返されます)
+
+```
+Get-ADSyncObjectsWithInheritanceDisabled -SearchBase 'Contoso'
+```
+
+##### 例 2
+
+'Contoso' ドメインで継承が無効になっている 'user' オブジェクトを検索します
+
+```
+Get-ADSyncObjectsWithInheritanceDisabled -SearchBase 'Contoso' -ObjectClass 'user'
+```
+
+##### 例 3
+
+OU 内で継承が無効になっているすべての種類のオブジェクトを検索します
+
+```
+Get-ADSyncObjectsWithInheritanceDisabled -SearchBase OU=AzureAD,DC=Contoso,DC=com -ObjectClass '*'
+```
+
+#### パラメーター
+
+##### -SearchBase
+
+AD ドメインの DistinguishedName または FQDN が可能な LDAP クエリの SearchBase
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ObjectClass
+
+'\*' (すべてのオブジェクト クラス)、'user'、group'、'container' など、検索するオブジェクトのクラス。 既定で、この関数は 'organizationalUnit' オブジェクト クラスを検索します。
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 2
+Default value: OrganizationalUnit
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncBasicReadPermissions
+
+#### 概要
+
+指定されたコネクターアカウントに対して、ご使用の Active Directory フォレストとドメインを読み取るためのアクセス権を付与します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [-SkipAdminSdHolders]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncBasicReadPermissions 関数は、必要なアクセス許可を AD 同期アカウントに付与します。これには次のものが含まれます。1.すべての子孫コンピューター オブジェクトのすべての属性に対する読み取りプロパティ アクセス 2.すべての子孫デバイス オブジェクトのすべての属性に対する読み取りプロパティ アクセス 3. すべての子孫 foreignsecurityprincipal オブジェクトのすべての属性に対する読み取りプロパティ アクセス 5. すべての子孫ユーザー オブジェクトのすべての属性に対する読み取りプロパティ アクセス 6.すべての子孫 inetorgperson オブジェクトのすべての属性に対する読み取りプロパティ アクセス 7。すべての子孫グループ オブジェクトのすべての属性に対する読み取りプロパティ アクセス 8.すべての子孫連絡先オブジェクトのすべての属性に対する読み取りプロパティ アクセス
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncBasicReadPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncExchangeHybridPermissions
+
+#### 概要
+
+指定されたコネクターアカウントに対して、ご使用の Active Directory フォレストとドメインで利用される Exchange ハイブリッド機能のためのアクセス権を付与します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>] [-SkipAdminSdHolders]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncExchangeHybridPermissions 関数は、AD 同期アカウントに必要なアクセス許可を付与します。これには、次のものが含まれます。1.すべての子孫ユーザー オブジェクトのすべての属性に対する読み取り/書き込みプロパティ アクセス 2.すべての子孫 inetorgperson オブジェクトのすべての属性に対する読み取り/書き込みプロパティ アクセス 3.すべての子孫グループ オブジェクトのすべての属性に対する読み取り/書き込みプロパティ アクセス 4.すべての子孫連絡先オブジェクトのすべての属性に対する読み取り/書き込みプロパティ アクセス
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncExchangeHybridPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncExchangeMailPublicFolderPermissions
+
+#### 概要
+
+指定されたコネクターアカウントに対して、ご使用の Active Directory フォレストとドメインで利用される Exchange メールのパブリック フォルダー機能のためのアクセス権を付与します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountName <String>
+ -ADConnectorAccountDomain <String> [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>]
+ [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncExchangeMailPublicFolderPermissions 関数は、必要なアクセス許可を AD 同期アカウントに付与します。これには以下が含まれます。1. すべての子孫 publicfolder オブジェクトのすべての属性に対する読み取りプロパティアクセス
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncExchangeMailPublicFolderPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncMsDsConsistencyGuidPermissions
+
+#### 概要
+
+指定されたコネクターアカウントに対して、ご使用の Active Directory フォレストとドメインで利用される mS-DS-ConsistencyGuid 機能のためのアクセス権を付与します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>]
+ [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncMsDsConsistencyGuidPermissions 関数は、AD 同期アカウントに必要なアクセス許可を付与します。これには、以下が含まれます。1. すべての子孫ユーザー オブジェクトの mS-DS-ConsistencyGuid 属性への読み取り/書き込みプロパティ アクセス
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncMsDsConsistencyGuidPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncPasswordHashSyncPermissions
+
+#### 概要
+
+指定されたコネクターアカウントに対して、ご使用の Active Directory フォレストとドメインで利用されるパスワード ハッシュの同期機能のためのアクセス権を付与します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountDN <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncPasswordHashSyncPermissions 関数は、必要なアクセス許可を AD 同期アカウントに付与します。これには以下が含まれます。1. ディレクトリの変更のレプリケート 2.ディレクトリの変更をすべてレプリケートする
+
+これらのアクセス許可は、フォレストのすべてのドメインに付与されます。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncPasswordHashSyncPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncPasswordWritebackPermissions
+
+#### 概要
+
+Microsoft Entra ID からパスワードの書き戻しを行うために、Active Directory フォレストとドメインを初期化します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>]
+ [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncPasswordWritebackPermissions 関数は、AD 同期アカウントに必要なアクセス許可を付与します。これには、次のものが含まれます。1.子孫ユーザー オブジェクトのパスワードのリセット 2.すべての子孫ユーザー オブジェクトの lockoutTime 属性に対する書き込みプロパティ アクセス 3.すべての子孫ユーザー オブジェクトの pwdLastSet 属性に対する書き込みプロパティ アクセス
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncPasswordWritebackPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncRestrictedPermissions
+
+#### 概要
+
+AD で保護されているいかなるセキュリティ グループにも含まれない AD オブジェクトのアクセス許可のセキュリティを強化します。 典型的な例は、自動的に Microsoft Entra Connect によって作成される AD Connect アカウント (MSOL) です。 このアカウントは、すべてのドメインへのレプリケートのアクセス許可を持ちます。しかし、保護されていないので、簡単に侵害される可能性があります。
+
+#### 構文
+
+```
+Set-ADSyncRestrictedPermissions [-ADConnectorAccountDN] <String> [-Credential] <PSCredential>
+ [-DisableCredentialValidation] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncRestrictedPermissions 関数は、提供されているアカウントのアクセス許可のセキュリティを強化します。 アクセス許可のセキュリティの強化には、次の手順が含まれます。
+
+1. 指定したオブジェクトの継承を無効にします
+2. SELF に固有の ACE を除き、特定のオブジェクトのすべての ACE を削除します。 SELF については、既定のアクセス許可を維持します。
+3. 以下の特定のアクセス許可を割り当てます。
+
+    | タイプ | 名前 | アクセス | 適用対象 |
+    | --- | --- | --- | --- |
+    | 許可する | 制 | フル コントロール | このオブジェクト |
+    | 許可する | エンタープライズ管理者 | フル コントロール | このオブジェクト |
+    | 許可する | ドメイン管理者 | フル コントロール | このオブジェクト |
+    | 許可する | 管理者 | フル コントロール | このオブジェクト |
+    | 許可する | エンタープライズ ドメイン コントローラー | コンテンツの一覧  すべてのプロパティの読み取り  読み取りのアクセス許可 | このオブジェクト |
+    | 許可する | 認証済みユーザー | コンテンツの一覧  すべてのプロパティの読み取り  読み取りのアクセス許可 | このオブジェクト |
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncRestrictedPermissions -ADConnectorAccountDN "CN=TestAccount1,CN=Users,DC=Contoso,DC=com" -Credential $(Get-Credential)
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountDN
+
+アクセス許可のセキュリティを強化する必要がある Active Directory アカウントの DistinguishedName。 これは通常は、MSOL\_nnnnnnnnnn アカウントであるか、AD コネクタに構成されているカスタム ドメイン アカウントです。
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -資格 情報
+
+ADConnectorAccountDN アカウントに対するアクセス許可を制限するために必要な権限を持つ管理者資格情報。 これは通常、企業またはドメインの管理者です。 アカウント参照の失敗を回避するには、管理者アカウントの完全修飾ドメイン名を使用します。 例:CONTOSO\admin
+
+```yaml
+Type: PSCredential
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 2
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -DisableCredentialValidation
+
+DisableCredentialValidation を使用すると、-Credential で提供されている資格情報が AD では有効であるか、また提供されたアカウントに ADConnectorAccountDN アカウントのアクセス許可を制限するのに必要なアクセス許可があるかが関数によって確認されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Set-ADSyncUnifiedGroupWritebackPermissions
+
+#### 概要
+
+Microsoft Entra ID からグループの書き戻しを行うために、Active Directory フォレストとドメインを初期化します。
+
+#### 構文
+
+##### ユーザードメイン
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountName <String> -ADConnectorAccountDomain <String>
+ [-ADobjectDN <String>] [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+##### DistinguishedName
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountDN <String> [-ADobjectDN <String>]
+ [-SkipAdminSdHolders] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+#### 説明
+
+Set-ADSyncUnifiedGroupWritebackPermissions 関数は、必要なアクセス許可を AD 同期アカウントに付与します。これには、次のものが含まれます。1.すべてのグループ オブジェクトの種類とサブオブジェクトに対する汎用の読み取り/書き込み、削除、ツリーの削除、子の作成と削除
+
+これらのアクセス許可は、フォレスト内のすべてのドメインに適用されます。 必要に応じて ADobjectDN パラメーターに DistinguishedName を指定し、これらのアクセス許可をその AD オブジェクトのみに設定できます (サブ オブジェクトへの継承を含む)。 この場合、GroupWriteback 機能とリンクしたいコンテナーの識別名は ADobjectDN になります。
+
+#### 例
+
+##### 例 1
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com'
+```
+
+##### 例 2
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com'
+```
+
+##### 例 3
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountDN 'CN=ADConnector,OU=AzureAD,DC=Contoso,DC=com' -SkipAdminSdHolders
+```
+
+##### 例 4
+
+```
+Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountName 'ADConnector' -ADConnectorAccountDomain 'Contoso.com' -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADConnectorAccountName
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの名前。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDomain
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントのドメイン。
+
+```yaml
+Type: String
+Parameter Sets: UserDomain
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADConnectorAccountDN
+
+ディレクトリ内のオブジェクトを管理するために Microsoft Entra Connect Sync によって使用される、または使用される可能性のある Active Directory アカウントの DistinguishedName。
+
+```yaml
+Type: String
+Parameter Sets: DistinguishedName
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -ADobjectDN
+
+アクセス許可を設定するターゲットの AD オブジェクトの DistinguishedName (省略可能)
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -SkipAdminSdHolders
+
+これらのアクセス許可で AdminSDHolder コンテナーを更新しないことを示す省略可能なパラメーター
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -WhatIf
+
+コマンドレットの実行時に発生する内容を示します。 このコマンドレットは実行されません。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: wi
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### -確認
+
+コマンドレットの実行前に確認を求めるメッセージが表示されます。
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases: cf
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+
+### Show-ADSyncADObjectPermissions
+
+#### 概要
+
+指定した AD オブジェクトのアクセス許可を示します。
+
+#### 構文
+
+```
+Show-ADSyncADObjectPermissions [-ADobjectDN] <String> [<CommonParameters>]
+```
+
+#### 説明
+
+この関数では、パラメーター -ADobjectDN で提供されている特定の AD オブジェクトに現在設定されている AD アクセス許可をすべて返します。 ADobjectDN は、DistinguishedName の形式で返される必要があります。
+
+#### 例
+
+##### 例 1
+
+```
+Show-ADSyncADObjectPermissions -ADobjectDN 'OU=AzureAD,DC=Contoso,DC=com'
+```
+
+#### パラメーター
+
+##### -ADobjectDN
+
+{{ADobjectDN の説明を入力}}
+
+```yaml
+Type: String
+Parameter Sets: (All)
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+##### 共通パラメーター
+
+このコマンドレットは、一般的なパラメーターをサポートしています。-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutVariable、-OutBuffer、-PipelineVariable、-Verbose、-WarningAction、-WarningVariable です。 詳細については、「\_CommonParameters について (https://go.microsoft.com/fwlink/?LinkID=113216)」を参照してください。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +1454,6 @@ Pages in this file: 37
 ## Microsoft Entra Connect: ADSyncTools PowerShell リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-adsynctools
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、ADSyncTools.psm1 PowerShell モジュールのリファレンス情報を提供します。
 
 次のドキュメントでは、Microsoft Entra Connect に含まれる `ADSyncTools.psm1` PowerShell モジュールのリファレンス情報を提供します。
@@ -2739,8 +4182,6 @@ Accept wildcard characters: False
 ## Microsoft Entra Connect に関する FAQ - - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-faq
-- Service: entra-id / hybrid-connect
-- Article date: 2024-12-27
 - Summary: この記事では、Microsoft Entra Connect についてよく寄せられる質問に回答します。
 
 ### 一般的なインストール
@@ -3058,8 +4499,6 @@ Windows Server Active Directory と Microsoft Entra Directory 間で同期を行
 ## Microsoft Entra Connect: Azure Government クラウドのハイブリッド ID に関する考慮事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-government-cloud
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect と Azure Government クラウドをデプロイするための特別な考慮事項。
 
 この記事では、ハイブリッド環境と Microsoft Azure Government クラウドの統合に関する考慮事項について説明します。 この情報は、Azure Government クラウドを使用する管理者とアーキテクト向けのリファレンスとして提供されます。
@@ -3156,8 +4595,6 @@ Mozilla Firefox は Kerberos 認証を自動的に使用しません。 各ユ�
 ## Microsoft Entra Connect Health に関する FAQ - Azure - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-health-faq
-- Service: entra-id / hybrid-connect
-- Article date: 2026-05-15
 - Summary: この FAQ は、Microsoft Entra Connect Health について寄せられる質問とその回答です。 サービスの課金モデル、機能、制限、サポートなど、その使用に関して多く寄せられる質問を取り上げています。
 
 この記事では、Microsoft Entra Connect Health に関してよく寄せられる質問 (FAQ) に回答しています。 これらの FAQ では、課金モデル、機能、制限、サポートなど、サービスの使用方法に関する質問を取り上げています。
@@ -3361,8 +4798,6 @@ CheckForMS17-010
 ## Microsoft Entra Connect Health とユーザー プライバシー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-health-user-privacy
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect Health を使ったユーザー プライバシーとデータ収集について説明します。
 
 この記事では、Microsoft Entra Connect Health とユーザー プライバシーについて説明します。 Microsoft Entra Connect とユーザー プライバシーについては、「[ユーザー プライバシーと Microsoft Entra Connect](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-user-privacy)」を参照してください。
@@ -3453,8 +4888,6 @@ Microsoft Entra Connect Health でテナントのデータ収集を再開する�
 ## Microsoft Entra Connect Health のバージョン履歴 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-health-version-history
-- Service: entra-id / hybrid-connect
-- Article date: 2026-02-25
 - Summary: このドキュメントでは、Microsoft Entra Connect Health のリリースと、それらのリリースに含まれる内容について説明します。
 
 Microsoft Entra チームは、Microsoft Entra Connect Health を定期的に更新し、新機能を提供しています。 この記事では、リリースされたバージョンと機能の一覧を示します。
@@ -3857,8 +5290,6 @@ Microsoft Entra Connect Health AD DS および ADFS Health エージェント (�
 ## Microsoft Entra Connect: サービス インスタンスを同期する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-instances
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このページでは、Microsoft Entra インスタンスに関する特別な考慮事項について説明します。
 
 Microsoft Entra Connect は、Microsoft Entra ID と Microsoft 365 の世界中のインスタンスで最もよく使用されます。 ただし、他のインスタンスもあり、URL の要件が異なり、その他の特別な考慮事項もあります。
@@ -3914,8 +5345,6 @@ Microsoft Entra Connect バージョン 1.1.647.0 以降、\*.windows.net がプ
 ## Microsoft Entra Connect: msExchUserHoldPolicies と cloudMsExchUserHoldPolicies - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-msexchuserholdpolicies
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、msExchUserHoldPolicies 属性と cloudMsExchUserHoldPolicies 属性の属性の動作について説明します
 
 次のリファレンス ドキュメントでは、Exchange で使用されるこれらの属性と、既定の同期ルールを適切に編集する方法について説明します。
@@ -3977,8 +5406,6 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 ## ハイブリッド ID に必要なポートとプロトコル - Azure - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-ports
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このページは、Microsoft Entra Connect で開く必要があるポートのテクニカル リファレンス ページです
 
 次のドキュメントは、ハイブリッド ID ソリューションを実装するために必要なポートとプロトコルに関するテクニカル リファレンスです。 次の図を使用して、対応する表を参照してください。
@@ -4087,8 +5514,6 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 ## Microsoft Entra パススルー認証: バージョンリリース履歴 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-pta-version-history
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra パススルー認証エージェントのすべてのリリースの一覧を示します
 
 パススルー認証を有効にするオンプレミスにインストールされているエージェントは、新しい機能を提供するために定期的に更新されます。 この記事では、新しい機能が導入されたときに追加されるバージョンと機能の一覧を示します。 パススルー認証エージェントは、新しいバージョンがリリースされると自動的に更新されます。
@@ -4192,8 +5617,6 @@ msExchangeUserHoldPolicies は 1 つの機関属性です。 単一の権限属�
 ## Microsoft Entra Connect によって同期される属性 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-sync-attributes-synchronized
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra ID に同期される属性を一覧表示します。
 
 このトピックでは、Microsoft Entra Connect Sync によって同期される属性の一覧を示します。属性は、関連するMicrosoft Entra アプリによってグループ化されます。
@@ -4667,8 +6090,6 @@ Windows 10 ドメインに参加しているコンピューター (デバイス)
 ## Microsoft Entra Connect Sync: 関数リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-sync-functions-reference
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect Sync での宣言型プロビジョニング式のリファレンス。
 
 Microsoft Entra Connect では、同期時の属性値を操作するために関数を使用します。 関数の構文は、次の形式を使用して表されます。`<output type> FunctionName(<input type> <position name>, ..)`
@@ -5742,8 +7163,6 @@ string に含まれる単語の数が指定より少ないか、区切り記号�
 ## Microsoft Entra Connect: Microsoft Entra Connect に対する TLS 1.2 の強制 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-tls-enforcement
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: トランスポート層セキュリティ (TLS) 1.2 のみを使用するように Microsoft Entra Connect サーバーを強制する方法について説明します。
 
 重要
@@ -5886,8 +7305,6 @@ Write-Host 'TLS 1.2 has been enabled. You must restart the Windows Server for th
 ## Microsoft Entra Connect とユーザーのプライバシー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-user-privacy
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このドキュメントでは、Microsoft Entra Connect で GDPR コンプライアンスを取得する方法について説明します。
 
 注
@@ -5957,8 +7374,6 @@ If ($File.ToUpper() -ne "$env:programdata\aadconnect\PERSISTEDSTATE.XML".toupper
 ## Microsoft Entra Connect: バージョン リリース履歴 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-23
 - Summary: この記事では、Microsoft Entra Connect と Azure AD Sync のすべてのリリースの一覧を示します。
 
 Microsoft Entra チームは、Microsoft Entra Connect を定期的に更新し、新機能を提供しています。 すべての追加がすべての対象ユーザーに適用されるわけではありません。
@@ -7021,8 +8436,6 @@ Active Directory には、EmployeeHireDate または EmployeeLeaveDateTime に�
 ## Microsoft Entra Connect: バージョン リリース履歴アーカイブ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history-archive
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect と Azure AD Sync のすべてのアーカイブされたリリースの一覧を示します
 
 Microsoft Entra チームは、Microsoft Entra Connect を定期的に更新し、新機能を提供しています。 すべての追加機能がすべてのユーザーに適用されるわけではありません。
@@ -8484,8 +9897,6 @@ Active Directory アカウントには、Active Directory からのパスワー�
 ## Microsoft Entra Connect と Microsoft Entra Connect Health の自動アップグレード プロセスに対するセキュリティの強化 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/security-updates-pks
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-17
 - Summary: この記事では、自動アップグレードを向上するためのセキュリティの強化について説明します。
 
 2023 年 9 月以降、Microsoft では、予防的なセキュリティ関連のサービス変更の一環として、Microsoft Entra Connect 同期と Microsoft Entra Connect Health のお客様を、更新されたビルドに自動アップグレードしています。 自動アップグレードされたユーザーはサービスの変更の影響を受けませんが、自動アップグレードまたは自動アップグレードを無効にした場合は、**2026 年 9 月 30 日**までに[最新バージョン](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history)にアップグレードすることを**強くお勧めします**。
@@ -8543,8 +9954,6 @@ Active Directory アカウントには、Active Directory からのパスワー�
 ## Microsoft Entra Connect: Microsoft Entra ID ユーザーの移行後、オンプレミスの属性をクリアする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-clear-on-premises-attributes
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra IDで移行されたユーザーからオンプレミスの属性をクリーンアップする方法について説明します。
 
 ユーザーとグループをMicrosoft Entra IDに移行した後、オンプレミスの Active Directoryの使用を停止して同期ツールをアンインストールする準備が整う場合があります。 ディレクトリ同期を無効にした後、Microsoft Entra IDでこれらのオブジェクトを直接管理できます。
@@ -8833,8 +10242,6 @@ Set-ADSyncToolsOnPremisesAttribute -Id '11111111-2222-3333-4444-555555555555' -B
 ## Microsoft Entra Connect で同期していない属性のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-attribute-not-syncing
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、トラブルシューティング タスクを使用して、属性同期の問題のトラブルシューティングを行う方法の手順を示します。
 
 ### **推奨される手順**
@@ -8897,8 +10304,6 @@ Set-ADSyncToolsOnPremisesAttribute -Id '11111111-2222-3333-4444-555555555555' -B
 ## Microsoft Entra Connect: Microsoft Entra の接続に関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-connectivity
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect での接続に関する問題のトラブルシューティング方法について説明します。
 
 この記事では、Microsoft Entra Connect と Microsoft Entra ID の間の接続のしくみと、接続に関する問題のトラブルシューティング方法について説明します。 このような問題は、プロキシ サーバーを使用する環境において発生する可能性が最も高くなります。
@@ -9136,8 +10541,6 @@ MFA チャレンジが取り消されました。
 ## Microsoft Entra Connect のインストールに関する問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-install-issues
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、Microsoft Entra Connect のインストールに関する問題をトラブルシューティングする方法について説明します。
 
 ### **推奨される手順**
@@ -9177,8 +10580,6 @@ Microsoft Entra Connect のインストールの種類  が適しているかど
 ## Microsoft Entra Connect - userCertificate 属性によって発生する LargeObject エラー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-largeobjecterror-usercertificate
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、userCertificate 属性によって発生する LargeObject エラーの修復手順について説明します。
 
 Microsoft Entra ID では、**userCertificate** 属性に **15** 証明書の値の上限が適用されます。 Microsoft Entra Connect が 15 を超える値を持つオブジェクトを Microsoft Entra ID にエクスポートした場合、Microsoft Entra ID は、**LargeObject** エラーと共にメッセージを返します。
@@ -9352,8 +10753,6 @@ User オブジェクトの userCertificate 属性を Microsoft Entra ID にエ�
 ## Microsoft Entra ID と同期していないオブジェクトのトラブルシューティングを行う - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-object-not-syncing
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra ID と同期していないオブジェクトのトラブルシューティングを行います。
 
 オブジェクトが Microsoft Entra ID と想定どおりに同期していない場合は、いくつかの理由が考えられます。 Microsoft Entra ID からエラーメールを受け取った場合、または Microsoft Entra Connect Health でエラーが表示された場合は、「[同期中のエラーのトラブルシューティング」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-sync-errors) 読んでください。 ただし、オブジェクトが Microsoft Entra ID にない問題のトラブルシューティングを行う場合は、この記事が役立ちます。 ここでは、オンプレミス コンポーネントの Microsoft Entra Connect 同期でエラーを見つける方法について説明します。
@@ -9556,8 +10955,6 @@ Microsoft Entra ID へのコネクタがない場合は、MV 属性 のセクシ
 ## Microsoft Entra Connect: オブジェクト同期のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-objectsync
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: トラブルシューティング タスクを使用してオブジェクト同期の問題のトラブルシューティングを行う手順について説明します。
 
 この条項では、トラブルシューティングタスクを使用し、オブジェクト同期の問題のトラブルシューティングを行う手順を示します。 Microsoft Entra Connect でどのようにトラブルシューティングが行われるか確認するには、[短いビデオ](https://aka.ms/AADCTSVideo)をご覧ください。
@@ -9664,8 +11061,6 @@ OU フィルタリング構成のために、オブジェクトは同期スコ�
 ## Microsoft Entra Connect: パススルー認証のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-pass-through-authentication
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra パススルー認証のトラブルシューティングの方法について説明します。
 
 この記事は、Microsoft Entra パススルー認証に関する一般的な問題のトラブルシューティング情報を見つける助けとなります。
@@ -9804,7 +11199,7 @@ Microsoft Entra Connect がインストールされているサーバーが、 [
 
 #### 詳細なトレース ログ
 
-ユーザーのサインイン エラーのトラブルシューティングを行うには、%ProgramData%** \Microsoft\Azure AD Connect Authentication Agent\Trace\** でトレース ログを探します。 これらのログには、パススルー認証機能を使用した特定のユーザー サインインが失敗した原因が記録されています。 これらのエラーは、前の表に示したサインインの失敗の理由にもマップされます。 次にログ エントリの例を示します。
+ユーザーのサインイン エラーのトラブルシューティングを行うには、%ProgramData% **\Microsoft\Azure AD Connect Authentication Agent\Trace\** でトレース ログを探します。 これらのログには、パススルー認証機能を使用した特定のユーザー サインインが失敗した原因が記録されています。 これらのエラーは、前の表に示したサインインの失敗の理由にもマップされます。 次にログ エントリの例を示します。
 
 ```
     AzureADConnectAuthenticationAgentService.exe Error: 0 : Passthrough Authentication request failed. RequestId: 'df63f4a4-68b9-44ae-8d81-6ad2d844d84e'. Reason: '1328'.
@@ -9847,8 +11242,6 @@ Microsoft Entra Connect がインストールされているサーバーが、 [
 ## Microsoft Entra Connect 同期を使用したパスワード ハッシュ同期のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-password-hash-synchronization
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: この記事では、パスワード ハッシュ同期の問題のトラブルシューティングを行う方法に関する情報を提供します。
 
 このトピックでは、パスワード ハッシュ同期の問題のトラブルシューティングを行う手順を示します。 パスワードが想定どおりに同期されていない場合は、ユーザーのサブセットまたはすべてのユーザーに対して同期できます。
@@ -10308,8 +11701,6 @@ Write-Host
 ## Microsoft Entra Connect: LocalDB の 10 GB の制限の問題から回復する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-recover-from-localdb-10gb-limit
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、LocalDB の 10 GB 制限の問題が発生したときに Microsoft Entra Connect Synchronization Service を回復する方法について説明します。
 
 Microsoft Entra Connect には、ID データを格納するための SQL Server データベースが必要です。 Microsoft Entra Connect と共にインストールされる既定の SQL Server 2019 Express LocalDB を使用するか、所有している完全な SQL を使用することができます。 SQL Server Express には、10 GB のサイズ制限があります。 LocalDB を使用していて、この上限に達すると、Microsoft Entra Connect Synchronization Service は正常に開始または同期できなくなります。 この記事では、回復の手順を説明します。
@@ -10393,8 +11784,6 @@ Microsoft Entra Connect 用に作成されるデータベースの名前は、**
 ## Microsoft Entra Connect: インストール時のソース アンカーの問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-source-anchor
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: このトピックでは、インストール時にソース アンカーに関する問題をトラブルシューティングする方法について説明します。
 
 この記事では、インストール中に発生する可能性があるさまざまなソース アンカー関連の問題について説明し、これらの問題を解決する方法を提供します。
@@ -10428,8 +11817,6 @@ Microsoft Entra Connect 用に作成されるデータベースの名前は、**
 ## Microsoft Entra Connect: シームレス シングル サインオンのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-sso
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-15
 - Summary: このトピックでは、Microsoft Entra のシームレス シングル サインオンのトラブルシューティング方法について説明します
 
 この記事は、Microsoft Entra のシームレス シングル サインオン (シームレス SSO) に関する一般的な問題のトラブルシューティング情報を見つけるうえで役立ちます。
@@ -10580,8 +11967,6 @@ Microsoft Entra Connect 用に作成されるデータベースの名前は、**
 ## Microsoft Entra Connect: 同期中のエラーのトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-sync-errors
-- Service: entra-id / hybrid-connect
-- Article date: 2026-07-01
 - Summary: この記事では、Microsoft Entra Connect での同期中に発生したエラーのトラブルシューティング方法について説明します。
 
 Windows Server Active Directory から Microsoft Entra ID に ID データが同期されるとき、エラーが発生する可能性があります。 この記事では、さまざまな種類の同期エラーの概要、これらのエラーの原因となる可能性がある一部のシナリオ、エラーを修正する有効な方法について説明します。 この記事では、一般的な種類のエラーを取り上げます。発生する可能性があるすべてのエラーは取り上げません。
@@ -11009,8 +12394,6 @@ Microsoft Entra Connect では、オンプレミス AD のユーザー オブジ
 ## Microsoft Entra Connect: SQL 接続の問題のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tshoot-connect-tshoot-sql-connectivity
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
 - Summary: Microsoft Entra Connect で起きる SQL 接続に関する問題のトラブルシューティング方法について説明します。
 
 この記事では、Microsoft Entra Connect と SQL Server の間の接続に関する問題のトラブルシューティング方法について説明します。
@@ -11154,8 +12537,6 @@ TcpStatus    : Enabled - port 50631 is assigned and reachable through the firewa
 ## チュートリアル: 1 つの Active Directory フォレストでハイブリッド ID にフェデレーションを使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-federation
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-29
 - Summary: フェデレーションを使用してハイブリッド ID 環境を設定し、Windows Server Active Directory フォレストを Microsoft Entra ID と統合する方法について説明します。
 
 このチュートリアルでは、フェデレーションと Windows Server Active Directory (Windows Server AD) を使用して Azure でハイブリッド ID 環境を作成する方法について説明します。 作成したハイブリッド ID 環境は、テスト目的や、ハイブリッド ID のしくみについて理解を深めるために使用できます。
@@ -11456,793 +12837,4 @@ Windows Server AD テナントのユーザーが Microsoft Entra テナントと
     ユーザー名には、`user@domain.onmicrosoft.com` という形式を使用します。 ユーザーがオンプレミスの Active Directory へのサインインに使用するのと同じパスワードを使用します。
 
 ハイブリッド ID 環境を正常に設定できました。これは、Azure の機能をテストしたり理解したりするために使用できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/tutorial-passthrough-authentication"} -->
-## チュートリアル: 1 つの Active Directory フォレストでハイブリッド ID にパススルー認証を使用する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-passthrough-authentication
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-29
-- Summary: パススルー認証を使用してハイブリッド ID 環境を設定し、Windows Server Active Directory フォレストと Microsoft Entra ID を統合する方法について学習します。
-
-このチュートリアルでは、パススルー認証と Windows Server Active Directory (Windows Server AD) を使って Azure でハイブリッド ID 環境を作成する方法について説明します。 作成したハイブリッド ID 環境は、テスト目的や、ハイブリッド ID のしくみについて理解を深めるために使用できます。
-
-[Image: パススルー認証を使って Azure でハイブリッド ID 環境を作成する方法を示す図。]
-
-このチュートリアルでは、以下の内容を学習します。
-
-- 仮想マシンを作成します。
-- Windows Server Active Directory 環境を作成する。
-- Windows Server Active Directory ユーザーを作成する。
-- Microsoft Entra テナントを作成する。
-- Azure でハイブリッド ID 管理者アカウントを作成する。
-- カスタム ドメインをディレクトリに追加する。
-- Microsoft Entra Connect を設定する。
-- ユーザーが同期されていることをテストして確認する。
-
-### 前提条件
-
-- [Hyper-V](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/hyper-v-technology-overview) がインストールされたコンピューター。 [windows 10](https://learn.microsoft.com/ja-jp/virtualization/hyper-v-on-windows/about/supported-guest-os) または [Windows Server 2025](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) コンピューターに Hyper-V をインストールすることをお勧めします。
-- Azure サブスクリプション。 Azure サブスクリプションをお持ちでない場合は、開始する前に [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) を作成してください。
-- 仮想マシンがインターネットに接続できるようにするための[外部ネットワーク アダプター](https://learn.microsoft.com/ja-jp/virtualization/hyper-v-on-windows/quick-start/connect-to-network)。
-- Windows Server 2025 または Windows Server 2022 のコピー。
-- 確認可能な[カスタム ドメイン](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)。
-
-注
-
-このチュートリアルでは、PowerShell スクリプトを使用して、チュートリアル環境をすばやく作成します。 各スクリプトでは、そのスクリプトの先頭で宣言された変数が使用されます。 変数は環境に合わせて変更してください。
-
-このチュートリアルのスクリプトでは、Microsoft Entra Connect をインストールする前に、一般的な Windows Server Active Directory (Windows Server AD) 環境を作成します。 スクリプトは、関連するチュートリアルでも使用されます。
-
-このチュートリアルで使用される PowerShell スクリプトは、[GitHub](https://github.com/billmath/tutorial-phs) で入手できます。
-
-### 仮想マシンの作成
-
-ハイブリッド ID 環境を作成するための最初のタスクは、オンプレミスのWindows Server AD サーバーとして使用する仮想マシンを作成することです。
-
-注
-
-ホスト コンピューターにおいて PowerShell でスクリプトを実行したことがない場合は、スクリプトを実行する前に、管理者として Windows PowerShell ISE 開き、`Set-ExecutionPolicy remotesigned` を実行します。 **[実行ポリシーの変更]** ダイアログで、**[はい]** を選択します。
-
-仮想マシンを作成するには:
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $VMName = 'DC1'
-    $Switch = 'External'
-    $InstallMedia = 'D:\ISO\en_windows_server_2016_updated_feb_2018_x64_dvd_11636692.iso'
-    $Path = 'D:\VM'
-    $VHDPath = 'D:\VM\DC1\DC1.vhdx'
-    $VHDSize = '64424509440'
-    
-    #Create a new virtual machine
-    New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize  -Generation 2 -Switch $Switch  
-    
-    #Set the memory to be non-dynamic
-    Set-VMMemory $VMName -DynamicMemoryEnabled $false
-    
-    #Add a DVD drive to the virtual machine
-    Add-VMDvdDrive -VMName $VMName -ControllerNumber 0 -ControllerLocation 1 -Path $InstallMedia
-    
-    #Mount installation media
-    $DVDDrive = Get-VMDvdDrive -VMName $VMName
-    
-    #Configure the virtual machine to boot from the DVD
-    Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive 
-    ```
-
-### オペレーティング システムをインストールする
-
-仮想マシンの作成を完了するには、オペレーティング システムをインストールします。
-
-1. Hyper-V マネージャーで、仮想マシンをダブルクリックします。
-2. **[スタート]** を選択します。
-3. プロンプトで、任意のキーを押して CD または DVD から起動します。
-4. Windows Server のスタート ウィンドウで、使用する言語を選択し、**[次へ]** を選択します。
-5. **[今すぐインストール]** を選択します。
-6. ライセンス キーを入力し、**[次へ]** を選択します。
-7. **[ライセンス条項に同意します]** チェック ボックスをオンにし、**[次へ]** を選択します。
-8. **[カスタム: Windows のみをインストールする (詳細設定)]** を選択します。
-9. **[次へ]** を選択します。
-10. インストールが完了したら、仮想マシンを再起動します。 サインインし、[Windows Update] をオンにします。 更新プログラムをインストールして、VM が完全に最新であることを確認します。
-
-### Windows Server AD の前提条件をインストールする
-
-Windows Server ADをインストールする前に、前提条件をインストールするスクリプトを実行します。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. `Set-ExecutionPolicy remotesigned` を実行します。 **[実行ポリシーの変更]** ダイアログで、**[すべてはい]** を選択します。
-3. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $ipaddress = "10.0.1.117" 
-    $ipprefix = "24" 
-    $ipgw = "10.0.1.1" 
-    $ipdns = "10.0.1.117"
-    $ipdns2 = "8.8.8.8" 
-    $ipif = (Get-NetAdapter).ifIndex 
-    $featureLogPath = "c:\poshlog\featurelog.txt" 
-    $newname = "DC1"
-    $addsTools = "RSAT-AD-Tools" 
-    
-    #Set a static IP address
-    New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw 
-    
-    # Set the DNS servers
-    Set-DnsClientServerAddress -InterfaceIndex $ipif -ServerAddresses ($ipdns, $ipdns2)
-    
-    #Rename the computer 
-    Rename-Computer -NewName $newname -force 
-    
-    #Install features 
-    New-Item $featureLogPath -ItemType file -Force 
-    Add-WindowsFeature $addsTools 
-    Get-WindowsFeature | Where installed >>$featureLogPath 
-    
-    #Restart the computer 
-    Restart-Computer
-    ```
-
-### Windows Server AD 環境を作成する
-
-次に、環境を作成するために Active Directory Domain Services をインストールして構成します。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $DatabasePath = "c:\windows\NTDS"
-    $DomainMode = "WinThreshold"
-    $DomainName = "contoso.com"
-    $DomainNetBIOSName = "CONTOSO"
-    $ForestMode = "WinThreshold"
-    $LogPath = "c:\windows\NTDS"
-    $SysVolPath = "c:\windows\SYSVOL"
-    $featureLogPath = "c:\poshlog\featurelog.txt" 
-    $Password = ConvertTo-SecureString "Passw0rd" -AsPlainText -Force
-    
-    #Install Active Directory Domain Services, DNS, and Group Policy Management Console 
-    start-job -Name addFeature -ScriptBlock { 
-    Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools 
-    Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools 
-    Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools } 
-    Wait-Job -Name addFeature 
-    Get-WindowsFeature | Where installed >>$featureLogPath
-    
-    #Create a new Windows Server AD forest
-    Install-ADDSForest -CreateDnsDelegation:$false -DatabasePath $DatabasePath -DomainMode $DomainMode -DomainName $DomainName -SafeModeAdministratorPassword $Password -DomainNetbiosName $DomainNetBIOSName -ForestMode $ForestMode -InstallDns:$true -LogPath $LogPath -NoRebootOnCompletion:$false -SysvolPath $SysVolPath -Force:$true
-    ```
-
-### Windows Server AD ユーザーを作成する
-
-次に、テスト用のユーザー アカウントを作成します。 オンプレミスの Active Directory 環境でこのアカウントを作成します。 その後、アカウントは Microsoft Entra ID に同期されます。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $Givenname = "Allie"
-    $Surname = "McCray"
-    $Displayname = "Allie McCray"
-    $Name = "amccray"
-    $Password = "Pass1w0rd"
-    $Identity = "CN=ammccray,CN=Users,DC=contoso,DC=com"
-    $SecureString = ConvertTo-SecureString $Password -AsPlainText -Force
-    
-    #Create the user
-    New-ADUser -Name $Name -GivenName $Givenname -Surname $Surname -DisplayName $Displayname -AccountPassword $SecureString
-    
-    #Set the password to never expire
-    Set-ADUser -Identity $Identity -PasswordNeverExpires $true -ChangePasswordAtLogon $false -Enabled $true
-    ```
-
-### Microsoft Entra テナントを作成する
-
-アカウントをお持ちではない場合は、「[Microsoft Entra ID で新しいテナントを作成する](https://learn.microsoft.com/ja-jp/entra/fundamentals/create-new-tenant)」の記事の手順に従って、新しいテナントを作成してください。
-
-### Microsoft Entra ID でハイブリッド ID 管理者を作成する
-
-次のタスクは、ハイブリッド ID 管理者アカウントを作成することです。 このアカウントは、Microsoft Entra Connect のインストール中に Microsoft Entra Connector アカウントを作成するために使用されます。 Microsoft Entra Connector アカウントは、Microsoft Entra ID に情報を書き込むために使用されます。
-
-ハイブリッド ID 管理者アカウントを作成するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**Users** に移動する
-3. **[新しいユーザー]**&gt;**[新しいユーザーの作成]** を選択します。
-4. **[新しいユーザーの作成]** ペインで、新しいユーザーの **[表示名]** と**[ユーザー プリンシパル名]**を入力します。 テナントのハイブリッド ID 管理者アカウントを作成しているところです。 一時パスワードを表示およびコピーできます。
-    1. **[割り当て]** で **[ロールの追加]** を選択し、**[ハイブリッド ID の管理者]** を選びます。
-5. 次に、**[確認と作成]**&gt;**[作成]** の順に選択します。
-6. 新しい Web ブラウザー ウィンドウで、新しいハイブリッド ID 管理者アカウントと一時パスワードを使用して `myapps.microsoft.com` にサインインします。
-
-### カスタム ドメイン名をディレクトリに追加する
-
-テナントとハイブリッド ID 管理者を作成したので、Azure が検証できるように、カスタム ドメインを追加します。
-
-カスタム ドメイン名をディレクトリに追加するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に移動します。
-2. **Entra ID**&gt;** ドメイン名**を参照します。
-3. **[カスタム ドメインの追加]** を選択します。
-
-    [Image: [カスタムドメインの追加] ボタンが強調表示されているスクリーンショット。]
-4. **[Custom domain names](カスタム ドメイン名)** で、カスタム ドメインの名前を入力し、**[Add domain](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/ドメインの追加)** を選択します。
-5. **[カスタム ドメイン名]** に、TXT または MX の情報が表示されます。 この情報は、ドメインのドメイン レジストラーの DNS 情報に追加する必要があります。 ドメイン レジストラーに移動して、ドメインの DNS 設定で TXT または MX 情報を入力します。
-
-    [Image: TXT または MX 情報を取得する場所を示すスクリーンショット。]この情報をドメイン レジストラーに追加すると、Azure がドメインを検証できるようになります。 ドメインの検証には最大 24 時間かかる場合があります。
-
-    詳細については、[カスタム ドメインの追加](https://learn.microsoft.com/ja-jp/entra/fundamentals/add-custom-domain)に関するドキュメントを参照してください。
-6. ドメインが検証されていることを確認するには、**[確認する]** を選択します。
-
-    [Image: [確認する] を選択した後の成功メッセージが表示されているスクリーンショット。]
-
-#### Microsoft Entra Connect をダウンロードしてインストールする
-
-ここで、Microsoft Entra Connect をダウンロードしてインストールします。 インストール後、高速インストールを使用します。
-
-1. [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) をダウンロードします。
-2. *AzureADConnect.msi* に移動し、ダブルクリックしてインストール ファイルを開きます。
-3. **[開始]** で、ライセンス条項に同意するチェック ボックスをオンにし、**[続行]** を選択します。
-4. **[Express settings](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/簡単設定)** で、**[カスタマイズする]** を選択 します。
-5. **[必要なコンポーネントのインストール]** で、**[インストール]** を選択します。
-6. **[ユーザー サインイン]** で、**[パススルー認証]** と **[シングル サインオンを有効にする]** を選んでから、**[次へ]** を選びます。
-7. **[Connect to Microsoft Entra ID] (Microsoft Entra ID に接続)** で、先ほど作成したハイブリッド ID の管理者アカウントのユーザー名とパスワードを入力し、**[次へ]** を選択します。
-8. **[Connect your directories](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/ディレクトリの接続)** で、**[ディレクトリの追加]** を選択します。 次に **[新しい AD アカウントを作成]** を選択し、contoso\Administrator のユーザー名とパスワードを入力します。 **[OK]** を選択します。
-9. **[次へ]** を選択します。
-10. **[Microsoft Entra sign-in configuration] (Microsoft Entra サインインの構成)** で、**[一部の UPN サフィックスが確認済みドメインに一致していなくても続行する]** を選択します。 **[次へ]** を選択します。
-11. **[ドメインと OU のフィルタリング]** で、**[次へ]** を選択します。
-12. **[一意のユーザー識別]** で、**[次へ]** を選択します。
-13. **[ユーザーおよびデバイスのフィルタリング]** で、**[次へ]** を選択します。
-14. **[Optional features](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/オプション機能)** で、**[次へ]** を選択します。
-15. **[Enable single sign-on credentials] (シングル サインオン資格情報を有効にする)** で、ユーザー名とパスワードに contoso\Administrator と入力して、**[次へ]** を選びます。
-16. **[構成の準備完了]** で、**[インストール]** を選択します。
-17. インストールが完了したら、**[終了]** をクリックします。
-18. 次に、Synchronization Service Manager または同期規則エディターを使用する前に、サインアウトしてから、もう一度サインインします。
-
-### ポータルでユーザーを確認する
-
-次に、オンプレミスの Active Directory テナント内のユーザーが同期され、Microsoft Entra テナントに存在することを確認します。 このセクションが完了するまでに数時間かかることがあります。
-
-ユーザーが同期されていることを確認するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**Users** に移動する
-3. テナントに新しいユーザーが表示されていることを確認します。
-
-    [Image: Microsoft Entra ID でユーザーが同期されたことを確認している様子を示すスクリーンショット。]
-
-### ユーザー アカウントでサインインして同期をテスト
-
-Windows Server AD テナントのユーザーが Microsoft Entra テナントと同期されていることをテストするには、次のいずれかのユーザーとしてサインインします。
-
-1. 「 https://myapps.microsoft.com 」を参照してください。
-2. 新しいテナントで作成されたユーザー アカウントを使用してサインインします。
-
-    ユーザー名には、`user@domain.onmicrosoft.com` という形式を使用します。 ユーザーがオンプレミスの Active Directory へのサインインに使用するのと同じパスワードを使用します。
-
-ハイブリッド ID 環境を正常に設定できました。これは、Azure の機能をテストしたり理解したりするために使用できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/tutorial-password-hash-sync"} -->
-## チュートリアル: 1 つの Active Directory フォレストでハイブリッド ID のためにパスワード ハッシュの同期を使用する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-password-hash-sync
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: パスワード ハッシュの同期を使用して Windows Server Active Directory フォレストを Microsoft Entra ID と統合することで、ハイブリッド ID 環境を設定する方法について学習します。
-
-このチュートリアルでは、パスワード ハッシュの同期と Windows Server Active Directory (Windows Server AD) を使用して Azure でハイブリッド ID 環境を作成する方法について説明します。 作成したハイブリッド ID 環境は、テスト目的や、ハイブリッド ID のしくみについて理解を深めるために使用できます。
-
-[Image: パスワード ハッシュ同期を使用して Azure でハイブリッド ID 環境を作成する方法を示す図。]
-
-このチュートリアルでは、以下の内容を学習します。
-
-- 仮想マシンを作成します。
-- Windows Server Active Directory 環境を作成する。
-- Windows Server Active Directory ユーザーを作成する。
-- Microsoft Entra テナントを作成する。
-- Azure でハイブリッド ID 管理者アカウントを作成する。
-- Microsoft Entra Connect を設定する。
-- ユーザーが同期されていることをテストして確認する。
-
-### 前提条件
-
-- [Hyper-V](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/hyper-v-technology-overview) がインストールされているコンピューター。 [windows 10 または Windows Server 2016](https://learn.microsoft.com/ja-jp/virtualization/hyper-v-on-windows/about/supported-guest-os) コンピューターに Hyper-V をインストールすることをお勧めします。
-- Azure サブスクリプション。 Azure サブスクリプションをお持ちでない場合は、開始する前に [無料アカウント](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) を作成してください。
-- [外部ネットワーク アダプター](https://learn.microsoft.com/ja-jp/virtualization/hyper-v-on-windows/quick-start/connect-to-network)。仮想マシンがインターネットに接続できるようにします。
-- Windows Server 2016 のコピー。
-
-注
-
-このチュートリアルでは、PowerShell スクリプトを使用して、チュートリアル環境をすばやく作成します。 各スクリプトでは、そのスクリプトの先頭で宣言された変数が使用されます。 変数は環境に合わせて変更してください。
-
-このチュートリアルのスクリプトでは、Microsoft Entra Connect をインストールする前に、一般的な Windows Server Active Directory (Windows Server AD) 環境を作成します。 スクリプトは、関連するチュートリアルでも使用されます。
-
-このチュートリアルで使用する PowerShell スクリプトは、 [GitHub](https://github.com/billmath/tutorial-phs) で入手できます。
-
-### 仮想マシンの作成
-
-ハイブリッド ID 環境を作成するための最初のタスクは、オンプレミスのWindows Server AD サーバーとして使用する仮想マシンを作成することです。
-
-注
-
-ホスト コンピューターにおいて PowerShell でスクリプトを実行したことがない場合は、スクリプトを実行する前に、管理者として Windows PowerShell ISE 開き、`Set-ExecutionPolicy remotesigned` を実行します。 [ **実行ポリシーの変更** ] ダイアログで、[ **はい**] を選択します。
-
-仮想マシンを作成するには:
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $VMName = 'DC1'
-    $Switch = 'External'
-    $InstallMedia = 'D:\ISO\en_windows_server_2016_updated_feb_2018_x64_dvd_11636692.iso'
-    $Path = 'D:\VM'
-    $VHDPath = 'D:\VM\DC1\DC1.vhdx'
-    $VHDSize = '64424509440'
-    
-    #Create a new virtual machine
-    New-VM -Name $VMName -MemoryStartupBytes 16GB -BootDevice VHD -Path $Path -NewVHDPath $VHDPath -NewVHDSizeBytes $VHDSize  -Generation 2 -Switch $Switch  
-    
-    #Set the memory to be non-dynamic
-    Set-VMMemory $VMName -DynamicMemoryEnabled $false
-    
-    #Add a DVD drive to the virtual machine
-    Add-VMDvdDrive -VMName $VMName -ControllerNumber 0 -ControllerLocation 1 -Path $InstallMedia
-    
-    #Mount installation media
-    $DVDDrive = Get-VMDvdDrive -VMName $VMName
-    
-    #Configure the virtual machine to boot from the DVD
-    Set-VMFirmware -VMName $VMName -FirstBootDevice $DVDDrive 
-    ```
-
-### オペレーティング システムをインストールする
-
-仮想マシンの作成を完了するには、オペレーティング システムをインストールします。
-
-1. Hyper-V マネージャーで、仮想マシンをダブルクリックします。
-2. **[スタート] を選択します**。
-3. プロンプトで、任意のキーを押して CD または DVD から起動します。
-4. Windows Server のスタート ウィンドウで、言語を選択し、[ **次へ**] を選択します。
-5. [ **今すぐインストール]** を選択します。
-6. ライセンス キーを入力し、[ **次へ**] を選択します。
-7. [ **ライセンス条項に同意する** ] チェック ボックスをオンにし、[ **次へ**] を選択します。
-8. [ **カスタム: Windows のみをインストールする (詳細)]**を選択します。
-9. [ **次へ**] を選択します。
-10. インストールが完了したら、仮想マシンを再起動します。 サインインし、[Windows Update] をオンにします。 更新プログラムをインストールして、VM が完全に最新であることを確認します。
-
-### Windows Server AD の前提条件をインストールする
-
-Windows Server ADをインストールする前に、前提条件をインストールするスクリプトを実行します。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. `Set-ExecutionPolicy remotesigned` を実行します。 **[実行ポリシーの変更**] ダイアログで、[**はい] を [すべて] に**選択します。
-3. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $ipaddress = "10.0.1.117" 
-    $ipprefix = "24" 
-    $ipgw = "10.0.1.1" 
-    $ipdns = "10.0.1.117"
-    $ipdns2 = "4.2.2.2" 
-    $ipif = (Get-NetAdapter).ifIndex 
-    $featureLogPath = "c:\poshlog\featurelog.txt" 
-    $newname = "DC1"
-    $addsTools = "RSAT-AD-Tools" 
-    
-    #Set a static IP address
-    New-NetIPAddress -IPAddress $ipaddress -PrefixLength $ipprefix -InterfaceIndex $ipif -DefaultGateway $ipgw 
-    
-    # Set the DNS servers
-    Set-DnsClientServerAddress -InterfaceIndex $ipif -ServerAddresses ($ipdns, $ipdns2)
-    
-    #Rename the computer 
-    Rename-Computer -NewName $newname -force 
-    
-    #Install features 
-    New-Item $featureLogPath -ItemType file -Force 
-    Add-WindowsFeature $addsTools 
-    Get-WindowsFeature | Where installed >>$featureLogPath 
-    
-    #Restart the computer 
-    Restart-Computer
-    ```
-
-### Windows Server AD 環境を作成する
-
-次に、環境を作成するために Active Directory Domain Services をインストールして構成します。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $DatabasePath = "c:\windows\NTDS"
-    $DomainMode = "WinThreshold"
-    $DomainName = "contoso.com"
-    $DomainNetBIOSName = "CONTOSO"
-    $ForestMode = "WinThreshold"
-    $LogPath = "c:\windows\NTDS"
-    $SysVolPath = "c:\windows\SYSVOL"
-    $featureLogPath = "c:\poshlog\featurelog.txt" 
-    $Password = "Pass1w0rd"
-    $SecureString = ConvertTo-SecureString $Password -AsPlainText -Force
-    
-    #Install Active Directory Domain Services, DNS, and Group Policy Management Console 
-    start-job -Name addFeature -ScriptBlock { 
-    Add-WindowsFeature -Name "ad-domain-services" -IncludeAllSubFeature -IncludeManagementTools 
-    Add-WindowsFeature -Name "dns" -IncludeAllSubFeature -IncludeManagementTools 
-    Add-WindowsFeature -Name "gpmc" -IncludeAllSubFeature -IncludeManagementTools } 
-    Wait-Job -Name addFeature 
-    Get-WindowsFeature | Where installed >>$featureLogPath
-    
-    #Create a new Windows Server AD forest
-    Install-ADDSForest -CreateDnsDelegation:$false -DatabasePath $DatabasePath -DomainMode $DomainMode -DomainName $DomainName -SafeModeAdministratorPassword $SecureString -DomainNetbiosName $DomainNetBIOSName -ForestMode $ForestMode -InstallDns:$true -LogPath $LogPath -NoRebootOnCompletion:$false -SysvolPath $SysVolPath -Force:$true
-    ```
-
-### Windows Server AD ユーザーを作成する
-
-次に、テスト用のユーザー アカウントを作成します。 オンプレミスの Active Directory 環境でこのアカウントを作成します。 その後、アカウントは Microsoft Entra ID に同期されます。
-
-1. Windows PowerShell ISE を管理者として開きます。
-2. 次のスクリプトを実行します。
-
-    ```powershell
-    #Declare variables
-    $Givenname = "Allie"
-    $Surname = "McCray"
-    $Displayname = "Allie McCray"
-    $Name = "amccray"
-    $Password = "Pass1w0rd"
-    $Identity = "CN=ammccray,CN=Users,DC=contoso,DC=com"
-    $SecureString = ConvertTo-SecureString $Password -AsPlainText -Force
-    
-    #Create the user
-    New-ADUser -Name $Name -GivenName $Givenname -Surname $Surname -DisplayName $Displayname -AccountPassword $SecureString
-    
-    #Set the password to never expire
-    Set-ADUser -Identity $Identity -PasswordNeverExpires $true -ChangePasswordAtLogon $false -Enabled $true
-    ```
-
-### Microsoft Entra テナントを作成する
-
-お持ちでない場合は、「 [Microsoft Entra ID で新しいテナントを作成](https://learn.microsoft.com/ja-jp/entra/fundamentals/create-new-tenant) する」の記事の手順に従って、新しいテナントを作成します。
-
-### Microsoft Entra ID でハイブリッド ID 管理者を作成する
-
-次のタスクは、ハイブリッド ID 管理者アカウントを作成することです。 このアカウントは、Microsoft Entra Connect のインストール中に Microsoft Entra Connector アカウントを作成するために使用されます。 Microsoft Entra Connector アカウントは、Microsoft Entra ID に情報を書き込むために使用されます。
-
-ハイブリッド ID 管理者アカウントを作成するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Entra ID**&gt;**Users** にアクセスする
-3. [**新しいユーザー**] を選択&gt;**新しいユーザーを作成します**。
-4. [ **新しいユーザーの作成** ] ウィンドウで、新しいユーザーの **表示名** と **ユーザー プリンシパル名**を入力します。 テナントのハイブリッド ID 管理者アカウントを作成しているところです。 一時パスワードを表示およびコピーできます。
-    1. [ **割り当て]** で [ **ロールの追加]** を選択し、[ **ハイブリッド ID 管理者] を選択します**。
-5. 次に、[ **確認と作成**&gt;**作成**] を選択します。
-6. 新しい Web ブラウザー ウィンドウで、新しいハイブリッド ID 管理者アカウントと一時パスワードを使用して `myapps.microsoft.com` にサインインします。
-
-### Microsoft Entra Connect をダウンロードしてインストールする
-
-ここで、Microsoft Entra Connect をダウンロードしてインストールします。 インストール後、高速インストールを使用します。
-
-1. [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) をダウンロードします。
-2. *AzureADConnect.msi* に移動し、ダブルクリックしてインストール ファイルを開きます。
-3. [ **ようこそ**] で、チェックボックスをオンにしてライセンス条項に同意し、[続行] を選択 **します**。
-4. **[高速設定]** で、[**高速設定を使用**] を選択します。
-5. [ **Microsoft Entra ID への接続] で、Microsoft Entra ID** のハイブリッド ID 管理者アカウントのユーザー名とパスワードを入力します。 [ **次へ**] を選択します。
-6. [ **AD DS への接続**] で、エンタープライズ管理者アカウントのユーザー名とパスワードを入力します。 [ **次へ**] を選択します。
-7. [ **構成の準備完了]** で、[インストール] を選択 **します**。
-8. インストールが完了したら、[終了] を選択 **します**。
-9. 次に、Synchronization Service Manager または同期規則エディターを使用する前に、サインアウトしてから、もう一度サインインします。
-
-### ポータルでユーザーを確認する
-
-次に、オンプレミスの Active Directory テナント内のユーザーが同期され、Microsoft Entra テナントに存在することを確認します。 このセクションが完了するまでに数時間かかることがあります。
-
-ユーザーが同期されていることを確認するには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)としてサインインします。
-2. **Entra ID**&gt;**Users** にアクセスする
-3. テナントに新しいユーザーが表示されていることを確認します。
-
-    [Image: ユーザーが Microsoft Entra ID で同期されたことを確認するスクリーンショット。]
-
-### ユーザー アカウントでサインインして同期をテスト
-
-Windows Server AD テナントのユーザーが Microsoft Entra テナントと同期されていることをテストするには、次のいずれかのユーザーとしてサインインします。
-
-1. 「 https://myapps.microsoft.com 」を参照してください。
-2. 新しいテナントで作成されたユーザー アカウントを使用してサインインします。
-
-    ユーザー名には、`user@domain.onmicrosoft.com` という形式を使用します。 ユーザーがオンプレミスの Active Directory へのサインインに使用するのと同じパスワードを使用します。
-
-ハイブリッド ID 環境を正常に設定できました。これは、Azure の機能をテストしたり理解したりするために使用できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/tutorial-phs-backup"} -->
-## チュートリアル: Microsoft Entra Connect で AD FS のバックアップとしてパスワード ハッシュ同期を設定する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-phs-backup
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: Microsoft Entra Connect で Azure Directory フェデレーション サービス (AD FS) のバックアップとして、パスワード ハッシュ同期をオンにする方法について学習します。
-
-このチュートリアルでは、Microsoft Entra Connect で Azure Directory フェデレーション サービス (AD FS) のバックアップおよびフェールオーバーとして、パスワード ハッシュ同期を設定する手順について説明します。 このチュートリアルでは、AD FS で障害が発生した場合や使用できなくなった場合に、パスワード ハッシュ同期をプライマリ認証方法として設定する方法についても説明します。
-
-注記
-
-通常、これらの手順は緊急または障害の状況時に実行されますが、障害が発生する前に、これらの手順をテストして、手順を確認しておくことをお勧めします。
-
-### 前提条件
-
-このチュートリアルは、「[チュートリアル: 1 つの Active Directory フォレストでハイブリッド ID にフェデレーションを使用する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-federation)」に基づいています。 そのチュートリアルを完了することは、このチュートリアルの手順を完了するための前提条件です。
-
-注記
-
-Microsoft Entra Connect サーバーにアクセスできない場合、またはそのサーバーがインターネットにアクセスできない場合は、[Microsoft サポート](https://support.microsoft.com/contactus/)に連絡して、Microsoft Entra ID の変更を支援してもらうことができます。
-
-### Microsoft Entra ID Connect でパスワード ハッシュ同期を有効にする
-
-「[チュートリアル: 1 つの Active Directory フォレストでハイブリッド ID にフェデレーションを使用する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-federation)」では、フェデレーションを使用する Microsoft Entra Connect 環境を作成しました。
-
-フェデレーションのバックアップを設定する最初の手順は、以下のように、パスワード ハッシュ同期をオンにし、Microsoft Entra Connect を設定してハッシュを同期することです。
-
-1. インストール中にデスクトップに作成された Microsoft Entra Connect アイコンをダブルクリックします。
-2. **[構成]** をクリックします。
-3. **[追加のタスク]** で **[同期オプションのカスタマイズ]** を選んで、**[次へ]** を選びます。
-
-    [Image: [同期オプションのカスタマイズ] が選択されている [追加のタスク] ペインを示すスクリーンショット。]
-4. フェデレーションを設定するためにチュートリアルで[作成したハイブリッド ID 管理者アカウント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-federation#create-a-hybrid-identity-administrator-account-in-azure-ad) のユーザー名とパスワードを入力します。
-5. **[ディレクトリの接続]** で、**[次へ]** を選択します。
-6. **[ドメインと OU のフィルタリング]** で、**[次へ]** を選択します。
-7. **[オプション機能]** で **[パスワード ハッシュ同期]** を選択し、**[次へ]** を選択します。
-
-    [Image: [パスワード ハッシュ同期] が選択されている [オプション機能] ペインのスクリーンショット。]
-8. **[構成の準備完了]** で、 **[構成]** を選択します。
-9. 構成が完了したら、**[終了]** を選択します。
-
-これで完了です。 以上で完了です。 パスワード ハッシュの同期が行われるようになり、AD FS が使用できなくなった場合のバックアップとして使用できます。
-
-### パスワード ハッシュ同期への切り替え
-
-重要
-
-- パスワード ハッシュ同期に切り替える前に、AD FS 環境のバックアップを作成します。 [AD FS の迅速な復元ツール](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-fs/operations/ad-fs-rapid-restore-tool#how-to-use-the-tool)を使用して、バックアップを作成できます。
-- パスワード ハッシュが Microsoft Entra ID に同期されるまでしばらく時間がかかります。 同期が完了するまでに最大 3 時間かかる場合があります。パスワード ハッシュを使用して認証を開始できます。
-
-次に、パスワード ハッシュ同期に切り替えます。 開始する前に、どのような状況で切り替えるべきかを検討してください。 ネットワークの機能停止、軽微な AD FS の問題、ユーザーの一部に影響する問題など、一時的な理由で切り替えることは避けてください。
-
-問題の解消に時間がかかりすぎることから切り替えに踏み切る場合は、以下の手順を完了します。
-
-1. Microsoft Entra Connect で **[構成]** を選択します。
-2. **[ユーザー サインインの変更]** を選択し、 **[次へ]** を選択します。
-3. フェデレーションを設定するためにチュートリアルで[作成したハイブリッド ID 管理者アカウント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/tutorial-federation#create-a-hybrid-identity-administrator-account-in-azure-ad) のユーザー名とパスワードを入力します。
-4. **[ユーザー サインイン]** で **[パスワード ハッシュ同期]** を選択し、**[ユーザー アカウントを変換しない]** チェック ボックスを選択します。
-5. **[シングル サインオンを有効にする]** を選択状態 (既定) のままにし、**[次へ]** を選択します。
-6. **[シングル サインオンを有効にする]** で、**[次へ]** を選択します。
-7. **[構成の準備完了]** で、 **[構成]** を選択します。
-8. 構成が完了したら、**[終了]** を選択します。
-
-これで、ユーザーが自分のパスワードを使用して Azure および Azure サービスにサインインできるようになりました。
-
-### ユーザー アカウントでサインインして同期をテスト
-
-1. 新しい Web ブラウザー ウィンドウで https://myapps.microsoft.com に移動します。
-2. 新しいテナントで作成されたユーザー アカウントを使用してサインインします。
-
-    ユーザー名には、`user@domain.onmicrosoft.com` という形式を使用します。 ユーザーがオンプレミスの Active Directory へのサインインに使用するのと同じパスワードを使用します。
-
-    [Image: サインイン テスト時の成功メッセージを示すスクリーンショット。]
-
-### フェデレーションに切り替える
-
-次に、フェデレーションに切り替えます。
-
-1. Microsoft Entra Connect で **[構成]** を選択します。
-2. **[ユーザー サインインの変更]** を選択し、 **[次へ]** を選択します。
-3. ハイブリッド ID の管理者アカウントのユーザー名とパスワードを入力します。
-4. **[ユーザー サインイン]** で **[AD FS とのフェデレーション]** を選択してから、**[次へ]** を選択します。
-5. **[ドメイン管理者の資格情報]** で contoso\Administrator のユーザー名とパスワードを入力してから、**[次へ]** をクリックします。
-6. **AD FS ファーム**で、**[次へ]** を選択します。
-7. **[Microsoft Entra ドメイン]** で、ドメインを選び、**[次へ]** を選択します。
-8. **[構成の準備完了]** で、 **[構成]** を選択します。
-9. 構成が完了したら、**[次へ]** を選択します。
-
-    [Image: [構成が完了しました] ペインを示すスクリーンショット。]
-10. **[フェデレーションの接続性の検証]** で **[確認]** を選択します。 正常に完了するには、DNS レコードを構成 (A および AAAA レコードを追加) する必要がある場合があります。
-
-    [Image: [フェデレーションの接続性の検証] ダイアログと [検証] ボタンを示すスクリーンショット。]
-11. **[終了]** を選択します。
-
-### AD FS と Azure の信頼をリセットする
-
-最後のタスクは、AD FS と Azure の間の信頼のリセットです。
-
-1. Microsoft Entra Connect で **[構成]** を選択します。
-2. **[フェデレーションの管理]** を選択してから、**[次へ]** を選択します。
-3. **[Microsoft Entra ID 信頼のリセット]** を選んでから、**[次へ]** を選択します。
-
-    [Image: Microsoft Entra ID のリセットが選択されている、[フェデレーションの管理] ペインを示すスクリーンショット。]
-4. **[Microsoft Entra ID に接続]** で、ハイブリッド ID 管理者アカウントのユーザー名とパスワードを入力します。
-5. **[AD FS に接続]** で contoso\Administrator のユーザー名とパスワードを入力してから、**[次へ]** を選択します。
-6. **[証明書]** で **[次へ]** を選択します。
-7. 「ユーザー アカウントでサインインして同期をテスト」の手順を繰り返します。
-
-ハイブリッド ID 環境を正常に設定できました。これは、Azure で提供されるものをテストしたり習熟したりするために使用できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/whatis-aadc-admin-agent"} -->
-## Microsoft Entra Connect 管理エージェントとは - Microsoft Entra Connect - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-aadc-admin-agent
-- Service: entra-id / hybrid-connect
-- Article date: 2025-04-09
-- Summary: Microsoft Entra ID を使用してオンプレミス環境を同期および監視するために使用されるツールについて説明します。
-
-Microsoft Entra Connect 管理エージェントは、Microsoft Entra Connect サーバーにインストールできる Microsoft Entra Connect のコンポーネントです。 エージェントは、ハイブリッド Active Directory 環境から特定のデータを収集するために使用されます。 収集されたデータは、Microsoft サポート エンジニアがサポート ケースを開くときに問題のトラブルシューティングを行う際に役立ちます。
-
-手記
-
-Microsoft Entra Connect 管理エージェントは Microsoft Entra Connect インストールの一部ではなくなり、Microsoft Entra Connect バージョン 2.1.12.0 以降では使用できません。
-
-Microsoft Entra Connect 管理エージェントは、Microsoft Entra ID からのデータに対する特定の要求を待機します。 エージェントは、要求されたデータを同期環境から取得し、Microsoft Entra ID に送信します。この ID は、Microsoft サポート エンジニアに提示されます。
-
-Microsoft Entra Connect 管理エージェントが環境から取得する情報は保存されません。 この情報は、Microsoft Entra Connect 関連のサポート ケースの調査とトラブルシューティングを支援するために、Microsoft サポート エンジニアにのみ表示されます。
-
-既定では、Microsoft Entra Connect 管理エージェントは Microsoft Entra Connect サーバーにはインストールされません。 サポート ケースを支援するには、エージェントをインストールしてデータを収集する必要があります。
-
-### Microsoft Entra Connect 管理エージェントをインストールする
-
-Microsoft Entra Connect 管理エージェントを Microsoft Entra Connect サーバーにインストールするには、まずいくつかの前提条件を満たしていることを確認してから、エージェントをインストールします。
-
-前提 条件：
-
-- Microsoft Entra Connect がサーバーにインストールされています。
-- Microsoft Entra Connect Health がサーバーにインストールされています。
-
-[Image: サーバー上の管理エージェントを示すスクリーンショット。]
-
-Microsoft Entra Connect 管理エージェント のバイナリは、Microsoft Entra Connect サーバーに配置されます。
-
-エージェントをインストールするには:
-
-1. 管理者として PowerShell を開きます。
-2. アプリケーションが配置されているディレクトリに移動します:`cd "C:\Program Files\Microsoft Azure Active Directory Connect\Tools"`。
-3. `ConfigureAdminAgent.ps1`を実行します。
-
-メッセージが表示されたら、Microsoft Entra ハイブリッド ID 管理者の資格情報を入力します。 これらの資格情報は、Microsoft Entra Connect のインストール時に入力した資格情報と同じである必要があります。
-
-手記
-
-`ConfigureAdminAgent.ps1` スクリプトは、Microsoft Entra Connect バージョン 2.1.12.0 以降には含まれません。 Microsoft Entra Connect 管理エージェント自体は非推奨であり、これらのバージョンにはインストールできません。
-
-エージェントがインストールされると、サーバーのコントロール パネルの [プログラムの追加と削除] **に、次の 2 つの新しいプログラム** 表示されます。
-
-[Image: 追加した新しいプログラムを含む [プログラムの追加と削除] の一覧を示すスクリーンショット。]
-
-### Microsoft サポート エンジニアに表示される同期サービス内のデータは何ですか?
-
-サポート ケースを開くと、Microsoft サポート エンジニアは、特定のユーザーに関するこの情報を確認できます。
-
-- Windows Server Active Directory (Windows Server AD) の関連データ。
-- Microsoft Entra Connect サーバー上の Windows Server AD コネクタ スペース。
-- Microsoft Entra Connect サーバー上の Microsoft Entra コネクタ スペース。
-- Microsoft Entra Connect サーバーのメタバース。
-
-Microsoft サポート エンジニアは、システム内のデータを変更することはできません。また、パスワードを表示することもできません。
-
-### Microsoft サポート エンジニアが自分のデータにアクセスしたくない場合はどうすればよいですか?
-
-エージェントをインストールした後、Microsoft サポート エンジニアがサポート呼び出しのデータにアクセスできないようにする場合は、サービス構成ファイルを変更して機能を無効にすることができます。
-
-1. メモ帳で、*C:\Program Files\Microsoft Azure AD Connect Administration Agent\AzureADConnectAdministrationAgentService.exe.config*を開きます。
-2. 次の例に示すように、**UserDataEnabled** 設定を無効にします。 **UserDataEnabled** 設定が存在し、**true**に設定されている場合は、**false**に設定してください。 設定が存在しない場合は、設定を追加します。
-
-    ```xml
-    <appSettings>
-      <add key="TraceFilename" value="ADAdministrationAgent.log" />
-      <add key="UserDataEnabled" value="false" />
-    </appSettings>
-    ```
-3. 構成ファイルを保存します。
-4. 次の図に示すように、Microsoft Entra Connect 管理エージェント サービスを再起動します。
-
-    [Image: Microsoft Entra Connect Administrator Agent サービスを再起動する方法を示すスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/whatis-azure-ad-connect"} -->
-## Microsoft Entra Connect と Connect Health とは - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect
-- Service: entra-id / hybrid-connect
-- Article date: 2026-09-10
-- Summary: Microsoft Entra ID を使用してオンプレミス環境を同期および監視するために使用されるツールについて説明します。
-
-Microsoft Entra Connect は、ハイブリッド ID の目標を達成するために設計されたオンプレミスの Microsoft アプリケーションです。 目標を最も適切に満たす方法を評価する場合は、Microsoft Entra Cloud Syncクラウドマネージド ソリューションも検討する必要があります。
-
-重要
-
-Azure AD Connect V1 は 2022 年 8 月 31 日の時点で廃止され、サポートされなくなりました。 Azure AD Connect V1 のインストールは、**予期せず動作しなくなる**可能性があります。 まだ Azure AD Connect V1 を使用している場合は、すぐに Microsoft Entra Connect V2 にアップグレードする必要があります。
-
-### Microsoft Entra Cloud Sync への移行を検討する
-
-Microsoft Entra Cloud Sync は、Microsoft の同期の未来です。 Microsoft Entra Connect が置き換えられます。
-
-Microsoft Entra Connect V2.0 に移行する前に、クラウド同期への移行を検討する必要があります。クラウド同期が適切かどうかを確認するために、ポータルから [同期の確認ツール](https://aka.ms/M365Wizard) にアクセスするか、提供されたリンクを使用します。
-
-詳細については、「[クラウド同期とは」を参照してください。](https://learn.microsoft.com/ja-jp/azure/active-directory/cloud-sync/what-is-cloud-sync)
-
-### Microsoft Entra Connect の機能
-
-- [パスワード ハッシュ同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-phs) - オンプレミス AD パスワードのユーザーのハッシュを Microsoft Entra ID と同期するサインイン方法。
-- [パススルー認証](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-pta) - ユーザーがオンプレミスとクラウドで同じパスワードを使用できるが、フェデレーション環境の追加のインフラストラクチャは必要としないサインイン方法。
-- [フェデレーション統合](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-whatis) - フェデレーションは Microsoft Entra Connect のオプションの部分であり、オンプレミスの AD FS インフラストラクチャを使用してハイブリッド環境を構成するために使用できます。 また、証明書の更新や追加の AD FS サーバーの展開などの AD FS 管理機能も提供します。
-- [同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-sync-whatis) - ユーザー、グループ、およびその他のオブジェクトの作成を担当します。 また、オンプレミスのユーザーとグループの ID 情報がクラウドと一致していることを確認します。 この同期には、パスワード ハッシュも含まれます。
-- [稼働状況の監視](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/whatis-azure-ad-connect#what-is-azure-ad-connect-health) - Microsoft Entra Connect Health は、堅牢な監視を提供し、[Microsoft Entra 管理センター](https://entra.microsoft.com)でこのアクティビティを表示するための一元的な場所を提供します。
-
-[Image: Microsoft Entra Connect] とは
-
-重要
-
-Microsoft Entra Connect Health for Sync には、Microsoft Entra Connect Sync V2 が必要です。 Azure AD Connect V1 をまだ使用している場合は、最新バージョンにアップグレードする必要があります。 Azure AD Connect V1 は、2022 年 8 月 31 日に廃止されます。 Microsoft Entra Connect Health for Sync は、2022 年 12 月に Azure AD Connect V1 と連携しなくなります。
-
-### Microsoft Entra Connect Health とは
-
-Microsoft Entra Connect Health は、オンプレミスの ID インフラストラクチャの監視を提供します。 これにより、主要な ID コンポーネントの正常性データを 1 か所で使用できるようになるため、Microsoft 365および Microsoft Online Services への信頼性の高い接続を維持できます。
-
-[Microsoft Entra 管理センターで Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth) を開き、アラート、パフォーマンス監視、使用状況分析、同期エラー、サービス情報を表示します。 左側のメニューを使用して、Microsoft Entra Connect Sync、AD FS、AD DS 監視エクスペリエンス間を移動します。
-
-[Image: Microsoft Entra Connect Health] とは
-
-### Microsoft Entra Connect を使用する理由
-
-オンプレミスのディレクトリを Microsoft Entra ID と統合すると、クラウドとオンプレミスの両方のリソースにアクセスするための共通 ID を提供することで、ユーザーの生産性が向上します。 ユーザーと組織は、次の利点を活用できます。
-
-- ユーザーは、1 つの ID を使用して、オンプレミスのアプリケーションや Microsoft 365 などのクラウド サービスにアクセスできます。
-- 同期とサインインのための簡単な展開エクスペリエンスを提供する 1 つのツール。
-- シナリオの最新の機能を提供します。 Microsoft Entra Connect は、DirSync や Azure AD Sync などの以前のバージョンの ID 統合ツールを置き換えます。詳細については、「ハイブリッド ID ディレクトリ統合ツールの比較を参照してください。
-
-### Microsoft Entra Connect Health を使用する理由
-
-Microsoft Entra ID を使用して認証する場合、クラウドとオンプレミスの両方のリソースにアクセスするための共通 ID があるため、ユーザーの生産性が向上します。 ユーザーがこれらのリソースにアクセスできるように、環境の信頼性を確保することは困難になります。 Microsoft Entra Connect Health は、オンプレミスの ID インフラストラクチャの監視と分析情報の取得に役立ち、この環境の信頼性を確保します。 オンプレミスの各 ID サーバーにエージェントをインストールするのと同じくらい簡単です。
-
-Microsoft Entra Connect Health for AD FS は、Windows Server 2012 R2、Windows Server 2016、Windows Server 2019、Windows Server 2022、および Windows Server 2025 の AD FS をサポートしています。 また、エクストラネット アクセスの認証サポートを提供する Web アプリケーション プロキシ サーバーの監視もサポートしています。 Microsoft Entra Connect Health for AD FS では、ヘルス エージェントを簡単かつ迅速にインストールすることで、一連の主要な機能を利用できます。
-
-主な利点とベスト プラクティス:
-
-| 主な利点 | ベスト プラクティス |
-| --- | --- |
-| セキュリティの強化 | [エクストラネット ロックアウトのトレンド](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs#usage-analytics-for-ad-fs)[失敗したサインインのレポート](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs-risky-ip)[プライバシー準拠](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-health-user-privacy) |
-| [すべての重大な ADFS システムの問題](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-alert-catalog#alerts-for-active-directory-federation-services)に関するアラートを受信する | サーバーの構成と可用性[パフォーマンスと接続](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs#performance-monitoring-for-ad-fs)定期的なメンテナンス |
-| デプロイと管理が簡単 | [クイック エージェントインストール](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-agent-install#install-the-agent-for-ad-fs)エージェントがポータルで使用可能な最新のデータに数分で自動アップグレードされます |
-| 豊富な[使用状況メトリック](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs#usage-analytics-for-ad-fs) | ネットワークの場所と TCP 接続サーバーごとのトークン要求アプリケーションの使用率の上位 |
-| 優れたユーザー エクスペリエンス | Microsoft Entra 管理センター [のダッシュボードデザイン](https://entra.microsoft.com)[アラートは電子メールを通じて提供されます](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-health-adfs#alerts-for-ad-fs) |
-
-### Microsoft Entra Connect を使用するためのライセンス要件
-
-この機能の使用は無料で、Azure サブスクリプションに含まれています。
-
-### Microsoft Entra Connect Health を使用するためのライセンス要件
-
-この機能を使用するには、Microsoft Entra ID P1 ライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)の一般公開機能を比較する」を参照してください。
 <!-- /MSL-PAGE -->

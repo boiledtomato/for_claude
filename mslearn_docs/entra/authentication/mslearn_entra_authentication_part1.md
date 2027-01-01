@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / 認証 (MFA・パスワードレス・SSPR) (part 1)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 62
+Pages in this file: 58
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 62
 ## Microsoft Entra 認証ドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication
-- Service: entra-id / authentication
-- Article date: 2026-11-03
 - Summary: Microsoft Entra セルフサービス パスワード リセット、多要素認証、カスタム禁止パスワード リスト、スマート ロックアウトを管理および展開する方法について説明します。
 
 Microsoft Entra セルフサービス パスワード リセット、多要素認証、カスタム禁止パスワード リスト、スマート ロックアウトを管理および展開する方法について説明します。
@@ -84,8 +82,6 @@ Microsoft Entra セルフサービス パスワード リセット、多要素�
 ## Microsoft Entra ID で多要素認証を使用してアクセシビリティを強化する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/accessibility/authentication-methods-accessibility
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: 認証方法のアクセシビリティについて説明します
 
 サイバーセキュリティの脅威が進化するにつれて、多要素認証 (MFA) は安全なデジタル ID の基礎となっています。 Microsoft Entra ID には、堅牢なセキュリティと、アクセシビリティの制約を持つユーザーのニーズなど、多様なユーザー ニーズ向けに設計されたさまざまな MFA メソッドが用意されています。 これらの MFA オプションによってアクセシビリティと包括性が向上するしくみについて詳しく説明します。
@@ -135,12 +131,281 @@ Microsoft Entra ID のさまざまな MFA オプションにより、多様な�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/authentication/bring-your-own-telephony-set-up"} -->
+## API (BYOT) を使用してお客様独自のテレフォニー プロバイダーで SMS と音声を設定する - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/bring-your-own-telephony-set-up
+- Summary: プロバイダーの公開された BYOT 統合をデプロイし、Microsoft Graph API を使用して SMS と音声認証を構成します。
+
+**対象ユーザー:** テレフォニー プロバイダーの公開された Bring Your Own Telephony (BYOT) 統合を独自の Azure サブスクリプションにデプロイするお客様。
+
+>
+> **あなたは統合を構築しているテレフォニー プロバイダーですか?** 代わりに [「テレフォニー プロバイダー ガイド: Bring Your Own Telephony (BYOT)」](https://github.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/blob/main/docs/Telephony%20provider%20guide-%20Bring%20Your%20Own%20Telephony%20%28BYOT%29.md) を使用してください。
+
+SMS および音声認証に推奨されるオプションは、独自のテレフォニー プロバイダー (CYOT) を選択することです。 組織のニーズを満たす場合は、サポートされている CYOT プロバイダーを使用します。 セットアップ手順については、[CYOT プロバイダーを使用した SMS と音声の設定](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-set-up)を参照してください。 Bring Your Own テレフォニー (BYOT) を使用するのは、規制、コンプライアンス、またはその他の特定の要件が、サポートされている CYOT オファリング外のプロバイダーを要求する場合のみです。 BYOT を使用すると、プロバイダーと直接アカウントを設定し、プロバイダーの公開された統合を Azure サブスクリプションにデプロイし、プロバイダー経由で SMS または音声認証をルーティングするようにMicrosoft Entraを構成します。
+
+Important
+
+このガイドに従う前に、テレフォニー プロバイダー用のアダプターとそのセットアップ手順を含む、すぐにデプロイできる統合パッケージを入手してください。 お使いのプロバイダーは、統合を準備するために [「Telephony provider guide: Bring Your Own Telephony (BYOT)」](https://github.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/blob/main/docs/Telephony%20provider%20guide-%20Bring%20Your%20Own%20Telephony%20%28BYOT%29.md) を使用できます。
+
+この記事では、プロバイダー アカウントの設定、統合の展開、認証方法ポリシーの構成、運用環境に移行する前のエクスペリエンスのテストなど、エンド ツー エンドのセットアップについて説明します。
+
+### 統合のしくみ
+
+BYOT では、Azure サブスクリプションの Azure 関数を使用して、Microsoft Entra とテレフォニー プロバイダーを接続します。 Azure関数は、Microsoft Entraからの SMS または音声要求を処理し、配信のためにお客様のプロバイダーに送信します。
+
+リクエスト フロー: Microsoft Entra → Azure サブスクリプション内の Azure 関数 → お客様のテレフォニー プロバイダー → 受信者。
+
+### Prerequisites
+
+始める前に、以下の準備をしてください:
+
+- テレフォニー プロバイダーのアダプターとそのセットアップ手順を含む、すぐにデプロイできる統合パッケージ。 セットアップを開始する前に、プロバイダーからこれらを取得します。
+- Microsoft Entraワークフォース テナント。
+- 統合をホストするための有効な支払い方法を持つAzure サブスクリプション。 手順 1 でテレフォニー プロバイダー アカウントを設定します。
+- PowerShell モードの [Azure Cloud Shell](https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview) (推奨)、または統合デプロイ用に Azure CLI 2.61 以降を搭載した PowerShell 7.0 以降。
+- SMS または音声認証に登録されている電話番号を持つテスト ユーザー。
+
+### 必要なアクセス許可
+
+以下の権限を持つアカウントを使用してください:
+
+| **タスク** | **必要なアクセス** | **必要な理由** |
+| --- | --- | --- |
+| アプリケーションを作成する | テナントにアプリケーションを登録するためのアクセス許可 | 統合を Microsoft Entra に安全に接続するアプリケーションをセットアップして作成しましょう。 |
+| Azure リソースを展開する | サブスクリプション所有者、または共同作成者 + ロールベースのアクセス制御管理者 (必要なスコープ) | サブスクリプションに統合をセットアップしてデプロイしましょう。 |
+| デプロイ時にディレクトリ アクセスを許可する | 特権ロール管理者 | Microsoft Entra が要求を統合にルート指定するために必要なディレクトリのアクセス許可を付与するよう設定しましょう。 |
+| 認証方法ポリシーの読み取り | 委任された `Policy.Read.AuthenticationMethod` アクセス許可とサポートされているロール (認証ポリシー管理者など) | セットアップで既存の SMS または音声認証方法の構成を読み取ることができます。 |
+| 認証方法ポリシーを更新する | 認証ポリシー管理者および委任された `Policy.ReadWrite.AuthenticationMethod` 権限 | セットアップを許可して、統合で使用する SMS または音声による認証方式を構成します。 |
+
+Important
+
+開始する前に、Microsoft Entra ポリシーで、必要なアプリケーションと資格情報の作成をセットアップ スクリプトで許可していることを確認します。 資格情報、マルチテナント アプリ、またはカスタム アプリケーション ID URI にアプリ管理ポリシーを使用する場合は、Microsoft Entra 管理者と確認してください。
+
+### 手順 1: テレフォニー プロバイダー アカウントを設定する
+
+1. テレフォニー プロバイダーを使用してアカウントを直接作成またはサインインし、使用する予定の SMS または音声サービスを有効にします。
+2. セットアップ コマンド、GitHub リポジトリ、テスト済みのソース バージョン、プロバイダー ID、サポートされているランタイム、関数パッケージのダウンロード URL についてプロバイダーに問い合わせてください。
+3. プロバイダーが目的のチャネルと国をサポートしていることを確認し、デプロイに必要なアカウント設定を取得します。
+4. 手順 2 に進み、統合をデプロイします。
+
+Important
+
+プロバイダーの発行済み統合パッケージと、それに付属するセットアップ値を使用します。 アダプターをビルドする必要はありません。 お使いのプロバイダーは、「[テレフォニー プロバイダー ガイド: Bring Your Own Telephony (BYOT)](https://github.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/blob/main/docs/Telephony%20provider%20guide-%20Bring%20Your%20Own%20Telephony%20%28BYOT%29.md)」に従って、統合を構築して公開します。
+
+### 手順 2: 統合をデプロイする
+
+PowerShell モードでAzure Cloud Shellを使用して、テレフォニー プロバイダーのGitHub リポジトリからセットアップ スクリプトを実行します。
+
+#### セットアップ スクリプトの機能
+
+セットアップ スクリプトは、プロバイダーの統合と、テレフォニー プロバイダーにMicrosoft Entra ID接続するために必要なAzure リソースをデプロイします。 いくつかの選択肢を順に案内し、完全なデプロイ計画を示します。 リソースの作成は、プランを承認した後に開始されます。
+
+承認すると、スクリプトはMicrosoft Entra アプリケーションを作成または使用し、Azure リソースをデプロイしてセキュリティで保護し、プロバイダーの構成を適用します。 通常、デプロイには数分かかります。
+
+手順 4 で認証方法ポリシーを構成します。
+
+#### Costs
+
+Important
+
+統合は、構成と使用状況に基づいて課金される、サブスクリプション内のAzure リソースで実行されます。 予算を計画するには、デプロイする前に[通信プロバイダーと Azure ホスティングのコスト見積もり](https://github.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/blob/main/docs/COST-CALCULATOR.md)を参照してください。
+
+#### 設定スクリプトを実行する
+
+1. Azure ポータルにサインインし、上部のツール バーのCloud Shell アイコン (&gt;\_) を選択します。 また、https://shell.azure.com に直接移動することもできます。
+2. [PowerShell] を選択します。 Bash でCloud Shell開いた場合は、ツール バーの [PowerShell に切り替える] を選択します。
+3. 初めての場合は、[ストレージ アカウントは必要ありません] を選択し、サブスクリプションを選択して、[適用] を選択します。
+4. セットアップ スクリプトをダウンロードして確認します。 リポジトリとソース バージョンのプレースホルダーを、手順 1 でプロバイダーから提供された値で置き換えます。
+
+    ```powershell
+    $repository = '<provider-organization>/<provider-repository>'
+    $revision = '<provider-tested-commit-id>'
+    Invoke-WebRequest `
+        -Uri "https://raw.githubusercontent.com/$repository/$revision/setup/Setup-Epp.ps1" -OutFile .\Setup-Epp.ps1
+    ```
+5. スクリプトを実行します。 プロバイダー ID、ランタイム、パッケージのダウンロード URL を、使用するプロバイダーの値に置き換えます。 プロバイダーの発行済み関数 ZIP パッケージの HTTPS ダウンロード URL を使用します。
+
+    ```powershell
+    .\Setup-Epp.ps1 -SourceRepository $repository -SourceRef $revision `
+        -Provider '<provider-id>' -Language '<runtime>' `
+        -PackagePath '<package-download-url>'
+    ```
+6. プロンプトに従って、テナント、ホスティング サブスクリプション、アプリケーション、Azure リージョン、ホスティング プランを選択します。 プロバイダーから要求された追加のアカウント設定を指定し、展開計画を承認します。
+
+    Tip
+
+    **リージョンを選択し、パフォーマンス向けのプランを選択します。** テナントのMicrosoft Entra リージョンに最も近いAzure リージョンに Function App をデプロイします。 低遅延にするには、コールド スタートを回避するために、1 つの常時対応インスタンスで Flex 従量課金プランを使用します。
+7. テナント ID、エンドポイント URL、アプリケーション (クライアント) ID、プロバイダー値など、デプロイの概要を保存します。 プロバイダーの承認を完了し、認証方法ポリシーを構成するには、これらの値が必要です。
+
+Important
+
+Cloud Shell ウィンドウから移動する前に、これらの値のコピーを保存して、残りのセットアップ手順で使用できるようにします。
+
+### 手順 3: テレフォニー プロバイダーの承認を完了する
+
+デプロイが完了したら、テレフォニー プロバイダーの指示に従って、お使いのアカウントで統合を承認します。
+
+1. Microsoft Entra OAuth を使用するプロバイダーの場合は、デプロイの概要から、テナント ID、アプリケーション (クライアント) ID、目的のチャネル、プロバイダー値をプロバイダーに送信します。 プロバイダーがアプリケーションを承認し、アカウントにリンクします。
+2. API キーを使用するプロバイダーの場合は、Azure ポータルで Key Vault &gt; シークレットを開き、プロバイダーによって名前付けされた各シークレットを選択します。 [新しいバージョン] を選択し、実際の資格情報を入力して、新しいバージョンが有効になっていることを確認します。 これらのKey Vaultシークレットに資格情報を格納します。
+3. 送信者の登録やサポートされている国など、追加のプロバイダー要件を完了し、アカウントが目的のチャネルに対応していることを確認します。
+
+Important
+
+プロバイダーを介して認証トラフィックを送信するようにMicrosoft Entraを構成する前に、プロバイダーの承認と資格情報のセットアップを完了します。
+
+### 手順 4: 認証方法ポリシーを更新する
+
+デプロイの概要から、エンドポイント URL とアプリケーション クライアント ID を使用して各チャネルを構成します。 評価モードで開始し、統合を検証してから、テレフォニー プロバイダーに配信を段階的に移行します。
+
+Important
+
+BYOT は既存の SMS または音声認証方法ポリシーを更新するため、変更は現在の SMS および音声ユーザーにも適用されます。 ポリシーを更新する前に、[現在のポリシーを読み取る] から完全な JSON 応答を保存してください。 運用環境では、既存の includeTargets を保持し、評価モードと migrationPercentage を使用して段階的にロールアウトしてください。 テスト テナントでの変更のターゲット設定をテストします。
+
+#### 現在のポリシーを読む
+
+[Microsoft Graph エクスプローラー](https://developer.microsoft.com/graph/graph-explorer)を使用して、ポリシーの読み取りと更新を行います。 デプロイ概要の Tenant ID と一致する ID を持つテナントにサインインしていることを確認してください。
+
+対応するチャネル用に、次の要求 URL を使用します。
+
+| **Channel** | **要求 URL** |
+| --- | --- |
+| SMS | https://graph.microsoft.com/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/Sms |
+| Voice | https://graph.microsoft.com/beta/policies/authenticationMethodsPolicy/authenticationMethodConfigurations/Voice |
+
+1. 要求メソッドを GET に設定し、対応するチャネルの要求 URL を入力します。
+2. [アクセス許可の変更] を開き、`Policy.Read.AuthenticationMethod` に同意します。
+3. [クエリの実行] を選択し、完全な JSON 応答を既存のポリシーのレコードとして保存します。
+4. SMS と音声の両方を構成している場合は、もう一方のチャネルに対して繰り返します。
+
+Important
+
+更新されたポリシーを準備するときは、保存された応答を使用して、既存の `includeTargets` およびその他の意図した認証方法の設定を保持します。
+
+#### BYOT 設定を構成する
+
+次のプロパティを設定します。
+
+| **プロパティ** | **Value** |
+| --- | --- |
+| `telecomProviderSettings.url` | デプロイの概要からのエンドポイント URL。 |
+| `telecomProviderSettings.appId` | 統合アプリケーション クライアント ID。 |
+| `telecomProviderSettings.isEvaluationModeEnabled` | 評価モードの場合は`false`、テレフォニー プロバイダー配信を有効にするには`true`に設定します。 |
+| `telecomProviderSettings.migrationPercentage` | 評価中にサンプリングされた、または評価モードが無効になっているときにテレフォニー プロバイダーにルーティングされた、対象となる認証要求の割合。 |
+| `includeTargets` | 既存の本番構成を保持します。 これらのターゲットは、既存の SMS または音声による認証方法ポリシーと共有されます。 |
+
+#### 評価モードで開始する
+
+評価モードで開始し、テレフォニー プロバイダーに認証配信を移行する前に統合を検証します。 評価では、エンドポイント認証とリクエストの復号化を検証します。 手順 5 のプロバイダー配信テストでは、資格情報と実際の SMS または音声配信が検証されます。
+
+`migrationPercentage`を使用して、評価サンプリング率を設定します。
+
+1. 要求本文で以下に示すテスト済みの SMS または音声 JSON の例を使用します。
+2. エンドポイント URL とアプリケーション クライアント ID をお使いのデプロイ用の値に置き換えます。
+3. `isEvaluationModeEnabled` を `true` に設定します。
+4. 運用テナントの場合は、保存したポリシー構成の既存の includeTargets を保持してください。 テスト テナントを使用して、さまざまなターゲットで BYOT を検証します。
+5. [アクセス許可の変更] を開き、 `Policy.ReadWrite.AuthenticationMethod`に同意し、対応するチャネルの URL に PATCH 要求を送信します。
+6. GET でポリシーをもう一度読み取り、エンドポイント URL、アプリケーション クライアント ID、評価モード設定、移行率、および既存のターゲットを確認します。
+7. 手順 5 で 評価モードのテスト を完了します。
+
+Important
+
+次の JSON の例には、テスト済みの構成値が含まれています。 例を使用する前に、エンドポイント URL とアプリケーション クライアント ID を、ご利用のデプロイ用の値に置き換えます。
+
+評価モードでは、isEvaluationModeEnabled を true に設定します。 運用テナントでは、既存の SMS または音声ポリシーの includeTargets を保持してください。 別のターゲット ユーザーまたはグループで BYOT を検証する場合は、テスト テナントを使用します。
+
+SMS の場合:
+
+```json
+{
+  "@odata.type": "#microsoft.graph.smsAuthenticationMethodConfiguration",
+  "state": "enabled",
+  "telecomProviderSettings": {
+    "url": "<YOUR-ENDPOINT-URL>",
+    "appId": "<YOUR-APPLICATION-CLIENT-ID>",
+    "isEvaluationModeEnabled": false,
+    "migrationPercentage": 100
+  }
+}
+```
+
+音声の場合:
+
+```json
+{
+  "@odata.type": "#microsoft.graph.voiceAuthenticationMethodConfiguration",
+  "state": "enabled",
+  "includeTargets": [
+    {
+      "verificationMode": "voiceOneTimePasscode"
+    }
+  ],
+  "telecomProviderSettings": {
+    "url": "<YOUR-ENDPOINT-URL>",
+    "appId": "<YOUR-APPLICATION-CLIENT-ID>",
+    "isEvaluationModeEnabled": false,
+    "migrationPercentage": 100
+  }
+}
+```
+
+#### 運用モードに移行する
+
+評価が成功した後:
+
+1. `telecomProviderSettings.isEvaluationModeEnabled` を `false` に設定します。
+2. 初期トラフィックの割合を`telecomProviderSettings.migrationPercentage`に設定します。
+3. 既存の本番環境`includeTargets`を変更しないでください。
+4. ポリシーの更新を送信します。
+5. 構成をもう一度読み取り、エンドポイント URL、アプリケーション クライアント ID、評価モード、移行率、ターゲットを確認します。
+6. トラフィックを増やす前に、テレフォニー プロバイダーのルうシン状況をテストしてください。
+
+#### トラフィックを徐々に増やす
+
+1. `isEvaluationModeEnabled``false`に設定したままにしておきます。
+2. `migrationPercentage`に達するまで、`100`を段階的に増やします。
+3. 移行の割合を変更しながら、エンドポイントの URL、アプリケーション クライアント ID、既存の `includeTargets` は変更しないようにします。
+4. 各変更の後で認証とテレフォニー プロバイダーの配信を検証します。
+5. 各ステージが正常に検証された後、割合を増やします。 問題を調査するには、現在の割合のままにして、[「監視とトラブルシューティング」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)を参照してください。
+
+Important
+
+各ステージが正常に検証されたら、遅延なく 100% まで進めてください。 ロールアウトを早期に完了すると、ユーザーの認証が中断されないようにすることができます。 日付は、[既定でのパスキーと、Microsoft が提供する SMS および音声認証の廃止](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)に関するページを参照してください。
+
+### 手順 5: 統合をテストする
+
+SMS または音声用に登録された電話番号を持つテスト ユーザーを使用します。
+
+#### 評価でのテスト
+
+1. InPrivate ブラウザー セッションで、テスト ユーザーとしてサインインし、SMS または音声認証を完了します。
+2. Azure ポータルで、Function App → Functions → SendOtp → 呼び出しに移動し、最新のトランザクションを開きます。 [呼び出しの詳細] で、「Evaluation request completed with HTTP `200`」と表示されることを確認します。
+3. Microsoft Entra 管理センターで、Monitoring & health &gt; Audit logs に移動し、Service: Azure MFA でフィルター処理します。 最新のエントリを開き、DeliveryMethod が `CyotEvaluation` であることを確認します。
+
+#### プロバイダー配信のテスト
+
+評価が成功したら、 `isEvaluationModeEnabled` を `false` に設定し、初期 `migrationPercentage`を構成します。
+
+1. 新しい InPrivate ブラウザー セッションで、テスト ユーザーとしてサインインします。 SMS または音声コードが届き、認証が完了することを確認します。
+2. Azure ポータルで、Function App → Functions → SendOtp → 呼び出しに移動し、最新のトランザクションを開きます。 [呼び出しの詳細] で、HTTP `200`で要求が完了したことを確認します。
+3. Microsoft Entra 管理センターで、[監査ログ] に移動し、サービス: Azure MFA でフィルターします。 最新のエントリを開き、配信方法が `Cyot` であることを確認します。
+4. プロバイダーのポータルで、メッセージが配信されたことを確認します。
+
+割合を一部に設定した場合、一部の要求のみがプロバイダーを経由するため、数回試してください。 正しく表示されない場合は、「[独自のテレフォニー プロバイダーの監視とトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)」を参照してください。
+
+### Troubleshooting
+
+統合の問題を診断するには、トラブルシューティング ガイドを使用して、問題がMicrosoft Entra構成、Azure関数、テレフォニー プロバイダー、または認証フローのいずれにあるかを特定します。
+
+診断手順、ログ、一般的な問題、修復ガイダンスについては、 [独自のテレフォニー プロバイダーの監視とトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) に関するページを参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/authentication/certificate-based-authentication-faq"} -->
 ## Microsoft Entra CBA FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/certificate-based-authentication-faq
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 証明書ベースの認証 (CBA) についてよく寄せられる質問と回答。
 
 この記事では、Microsoft Entra 証明書ベースの認証 (CBA) のしくみについてよく寄せられる質問について説明します。 更新されたコンテンツを確認します。
@@ -242,8 +507,6 @@ GET  https://graph.microsoft.com/v1.0/users?$filter=certificateUserIds/any(x:x e
 ## フェデレーションを使用した Android 証明書ベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/certificate-based-authentication-federation-android
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Android デバイスでソリューションに証明書ベースの認証を構成するための対応シナリオや要件について説明する
 
 Android デバイスは、次に接続する場合、証明書ベースの認証 (CBA) を使用して、そのデバイス上のクライアント証明書で Microsoft Entra ID に対して認証できます。
@@ -305,8 +568,6 @@ Android 5.0 (Lollipop) 以降の特定の Exchange ActiveSync アプリケーシ
 ## フェデレーションを使用した証明書ベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/certificate-based-authentication-federation-get-started
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: 環境内でフェデレーションを使用して証明書ベースの認証を構成する方法について説明します
 
 フェデレーションを使用した証明書ベースの認証 (CBA) を使用すると、Microsoft Entra ID は、Exchange オンライン アカウントを次に接続するときに、Windows、Android、または iOS デバイス上のクライアント証明書を使用してユーザーを認証できます。
@@ -498,8 +759,6 @@ EAS プロファイルは、Microsoft Intune などのモバイル デバイス�
 ## iOS でのフェデレーションを使用した証明書ベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/certificate-based-authentication-federation-ios
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: サポートされているシナリオと、iOS デバイスを使用するソリューションで Microsoft Entra ID の証明書ベースの認証を構成するための要件について説明します
 
 セキュリティを向上させるために、iOS デバイスでは、証明書ベースの認証 (CBA) を使用して、次のアプリケーションまたはサービスに接続するときに、デバイス上のクライアント証明書を使用して Microsoft Entra ID に対する認証を行うことができます。
@@ -569,12 +828,10 @@ iOS 9 以降では、ネイティブの iOS メール クライアントがサ�
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/identity/authentication/choose-your-own-telephony-fraud-costs"} -->
+<!-- MSL-PAGE {"url":"entra/identity/authentication/choose-your-own-telephony-fraud-protection"} -->
 ## 独自のテレフォニー プロバイダーを使用してテレフォニー詐欺から保護する - Microsoft Entra ID
 
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-fraud-costs
-- Service: entra-id / authentication
-- Article date: 2026-11-23
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-fraud-protection
 - Summary: プロバイダーの不正アクセス防止、宛先と支出の制御を構成し、CYOT または BYOT 統合をセキュリティで保護し、異常なアクティビティを監視し、疑わしい不正行為に対応します。
 
 [Choose Your Own テレフォニー プロバイダー (CYOT)] または [Bring Your Own テレフォニー (BYOT)] を使用すると、SMS および音声トラフィックは独自のテレフォニー プロバイダー アカウントを介して実行されます。 組織のトラフィックとリスク プロファイルに一致する不正行為の保護、許可された宛先、支出上限を制御します。 この記事のガイダンスは、両方のオプションに適用されます。使用可能なコントロールは、プロバイダーによって異なります。
@@ -636,8 +893,6 @@ Note
 ## 回復性と高可用性を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-reliability
-- Service: entra-id / authentication
-- Article date: 2026-11-23
 - Summary: 複数リージョンのAzure Functions、Azure Front Door、セカンダリ テレフォニー プロバイダー、フェールオーバーと復旧のテストを使用して、CYOT と BYOT の回復性を計画します。
 
 SMS と音声による認証は、アプリケーションへのクリティカル パス上にあります。 ユーザーが多要素認証 (MFA) またはセルフサービス パスワード リセット (SSPR) のために電話コードに依存している場合、そのコードの可用性によってサインインできるかどうかが決まります。
@@ -715,8 +970,6 @@ Note
 ## Microsoft Entra 管理センター (CYOT) で独自のテレフォニー プロバイダーで SMS と音声を設定する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-set-up
-- Service: entra-id / authentication
-- Article date: 2026-10-30
 - Summary: Microsoft Entra 管理センターを使用してテレフォニー統合を設定し、評価モードを検証し、SMS と音声配信を段階的にロールアウトします。
 
 組織のテレフォニー プロバイダーを介して SMS と音声認証を配信するには、Choose Your Own Telephony Provider (CYOT) を使用します。 CYOT では、[Microsoft Security ストア](https://securitystore.microsoft.com/)を通じてサポートされているプロバイダー オファーを購入し、Azure サブスクリプションに統合をデプロイし、プロバイダー経由で SMS または音声認証をルーティングするようにMicrosoft Entraを構成します。
@@ -850,6 +1103,10 @@ Warning
 
 #### 評価モードで開始する
 
+**評価**から始めて、統合がMicrosoft Entraからの認証要求を処理できることを確認します。 **評価サンプリング率**は、検証のために統合で処理される対象リクエストの割合を決定します。 Microsoftは引き続き SMS メッセージと音声通話を配信するため、このモードではプロバイダー経由の配信はテストされません。
+
+評価が成功したら、ライブ SMS または音声配信をプロバイダー経由でテストする準備ができたら、**Production** に切り替えます。 **プロバイダ経由でルーティングされるトラフィックの割合**を低い値に設定します。 ユーザーが自分のコードを受け取り、検証を完了できることを確認してから、徐々に割合を増やします。
+
 1. **[プロファイル プラン]** で、**[評価]** を選択します。 **評価サンプリング率**を確認し、[**次へ**] を選択します。
 
     [Image: 評価計画、Microsoft によって管理される配信の説明、評価サンプリング制御の編集済みスクリーンショット。]
@@ -907,10 +1164,11 @@ SMS または音声用に登録された電話番号を持つテスト ユーザ
 
 評価が成功したら、**運用** に切り替えて、初期トラフィックの割合を設定してください。
 
-1. 新しい InPrivate ブラウザー セッションで、テスト ユーザーとしてサインインします。 SMS または音声コードが届き、認証が完了することを確認します。
-2. Azure ポータルで、**Function App** → **Functions** → **SendOtp** →**呼び出し**に移動し、最新のトランザクションを開きます。 **[呼び出しの詳細]** で、HTTP `200` を使用して要求が完了したことを確認します。
-3. Microsoft Entra 管理センターで、[**監査ログ**] に移動し、**Service: Azure MFA** でフィルター処理します。 最新のエントリを開き、**[配信方法]** が `Cyot` であることを確認します。
-4. プロバイダーのポータルで、メッセージが配信されたことを確認します。
+1. SMS の場合は、テキスト メッセージが届き、コードを入力するとサインインが完了することを確認します。
+2. 音声の場合は、プロバイダー経由でルーティングされた Production 環境のサインインをテストします。 通話に応答し、サインイン プロンプトで読み上げられるコードを入力し、サインインが完了したことを確認します。
+3. Azure ポータルで、**Function App** → **Functions** → **SendOtp** →**呼び出し**に移動し、最新のトランザクションを開きます。 **[呼び出しの詳細]** で、HTTP `200` を使用して要求が完了したことを確認します。
+4. Microsoft Entra 管理センターで、[**監査ログ**] に移動し、**Service: Azure MFA** でフィルター処理します。 最新のエントリを開き、**[配信方法]** が `Cyot` であることを確認します。
+5. プロバイダーのポータルで、SMS メッセージまたは音声通話が配信されたことを確認します。
 
 100% でない場合は、一部の要求のみがお使いのプロバイダーを経由するため、数回試します。 正しく表示されない場合は、「[独自のテレフォニー プロバイダーの監視とトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)」を参照してください。
 
@@ -927,8 +1185,6 @@ SMS または音声用に登録された電話番号を持つテスト ユーザ
 ## 独自のテレフォニー プロバイダーで SMS と音声のトラブルシューティングを行う - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot
-- Service: entra-id / authentication
-- Article date: 2026-11-23
 - Summary: CYOT と BYOT の SMS 要求と音声要求を監査ログ、サインイン ログ、Function App ログと共にトレースして問題を特定し、適切なサポート チームにお問い合わせください。
 
 この記事を使用して、SMS および音声要求を[Choose Your Own テレフォニー プロバイダー (CYOT)] または [Bring Your Own テレフォニー (BYOT)] で最後まで追跡し、要求が停止した場所を見つけて、適切なチームに連絡して解決します(Microsoftサポート、Azure チーム、またはテレフォニー プロバイダー)。
@@ -1035,8 +1291,6 @@ Tip
 ## Microsoft Entra IDのアカウント回復の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-account-recovery-overview
-- Service: entra-id / authentication
-- Article date: 2026-11-13
 - Summary: Microsoft Entra IDでのアカウントの回復により、すべての認証方法が失われた場合に、ユーザーは ID 検証を通じてアクセスを回復できます。 しくみについて説明します。
 
 アカウントの回復は、プライマリ デバイスの紛失、盗難、侵害など、登録されているすべての認証方法を失ったときに、ユーザーが組織のアカウントへのアクセスを回復できるようにするMicrosoft Entra ID機能です。 ユーザーが少なくとも 1 つの認証方法を保持する必要があるセルフサービス パスワード リセット (SSPR) とは異なり、アカウントの回復では、アクセスを復元する前に、サード パーティの ID 検証を通じてユーザーの ID の信頼を再確立します。
@@ -1216,8 +1470,6 @@ Note
 ## Microsoft Authenticator の認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-authenticator-app
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: サインインのセキュリティを守るために Microsoft Entra ID で Microsoft Authenticator を使用する方法について説明します
 
 Microsoft Authenticator は、Microsoft Entra の職場または学校アカウントまたは Microsoft アカウントにもう 1 つのセキュリティ レベルを提供します。 [Android](https://go.microsoft.com/fwlink/?linkid=866594) と [iOS](https://go.microsoft.com/fwlink/?linkid=866594) でご利用可能です。 Microsoft Authenticator アプリを使うと、ユーザーはサインイン時にパスワードレスで認証を行うことができます。 さらに、セルフサービス パスワード リセット (SSPR) または多要素認証 (MFA) イベントの間の認証オプションとして使用することもできます。
@@ -1342,8 +1594,6 @@ Microsoft では、高いレベルのセキュリティを維持するため、A
 ## Microsoft Entra ID での認証方法の保護 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-default-enablement
-- Service: entra-id / authentication
-- Article date: 2026-05-04
 - Summary: Microsoft Entra ID が、既定の保護と登録キャンペーン向けの Microsoft 管理設定を使用して認証方法をどのように保護するかについて説明します。
 
 Microsoft Entra IDは、増加する攻撃から顧客を保護するためのセキュリティ機能を追加および改善します。 新しい攻撃ベクトルが出現すると、Microsoft Entra IDは既定で保護を有効にして対応し、お客様が新たなセキュリティの脅威に先んじるのに役立ちます。
@@ -1425,8 +1675,6 @@ Microsoft管理設定が組織のニーズを満たしていない場合は、�
 ## Microsoft Entra 外部 MFA メソッド プロバイダー リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-external-method-provider
-- Service: entra-id / authentication
-- Article date: 2026-02-23
 - Summary: Microsoft Entra 多要素認証用に外部 MFA メソッド プロバイダーを構成する方法について説明します。
 
 この記事では、外部多要素認証 (MFA) プロバイダーが Microsoft Entra MFA に接続する方法について説明します。
@@ -1947,8 +2195,6 @@ Microsoft Entra ID と外部 MFA メソッドの統合を構築するときに�
 ## 認証方法を管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-methods-manage
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: 認証方法のポリシーと、認証方法を管理するさまざまな方法について説明します。
 
 Microsoft Entra ID では、多岐にわたるサインイン シナリオをサポートできるよう、さまざまな認証方法を使用できます。 使用可能なオプションの概要については、「 [Microsoft Entra ID の認証方法」を](https://learn.microsoft.com/ja-jp/entra/identity/authentication/overview-authentication)参照してください。 管理者は、ユーザー エクスペリエンスとセキュリティの目標に合わせて、各手法を具体的に構成できます。 このトピックでは、Microsoft Entra ID の認証方法を管理する方法と、構成オプションがユーザーのサインインおよびパスワードのリセットのシナリオにどのように影響するかについて説明します。
@@ -2068,8 +2314,6 @@ SSPR の **携帯電話** に対して有効になっているユーザーの場
 ## OATH トークンの認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-oath-tokens
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra ID で OATH トークンを使用して、サインイン イベントの改善と安全性の確保に役立てる方法について説明します。
 
 OATH 時間ベースのワンタイム パスワード (TOTP) は、1 回限りのパスワード (OTP) のコードの生成方法を指定するオープン標準です。 OATH TOTP は、コードを生成するために、ソフトウェアまたはハードウェアを使用して実装できます。 Microsoft Entra ID は、別のコード生成標準である OATH HOTP をサポートしていません。
@@ -2147,8 +2391,6 @@ Microsoft Entra ID P1 または P2 ライセンスを持つテナントは、元
 ## Microsoft Entra IDでのパスキー (FIDO2) 認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2
-- Service: entra-id / authentication
-- Article date: 2026-11-10
 - Summary: Microsoft Entra IDでパスキー (FIDO2) 認証を使用してサインイン イベントを改善し、セキュリティで保護する方法について説明します
 
 リモート フィッシング攻撃が増加しています。 これらの攻撃は、ユーザーのデバイスに物理的にアクセスすることなく、ID 証明 (パスワード、SMS コード、電子メール ワンタイム パスコードなど) を盗んだり中継したりすることを目的とします。 攻撃者は多くの場合、ソーシャル エンジニアリング、資格情報の収集、またはダウングレードの手法を使用して、パスキーやセキュリティ キーなどの強力な保護をバイパスします。 AI 主導の攻撃ツールキットにより、これらの脅威はより高度でスケーラブルになっています。
@@ -2284,8 +2526,6 @@ ID 検証で既存のパスキーを使用すると、 **中程度** の保証�
 ## 音声呼び出し認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-phone-options
-- Service: entra-id / authentication
-- Article date: 2025-10-26
 - Summary: Microsoft Entra ID で音声呼び出し認証方法を使用して、サインイン イベントの改善とセキュリティ保護を支援する方法について説明します
 
 Microsoft では、ユーザーが多要素認証にテキスト メッセージまたは音声通話を使用しないことをお勧めします。 別の方法として、[Microsoft Authenticator](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-authenticator-app) などの最新の認証方法を使用することをお勧めします。 詳細については、「[認証のための電話転送から脱却する時がきました](https://aka.ms/hangup)」を参照してください。 引き続きユーザーは、多要素認証またはセルフサービス パスワード リセット (SSPR) で使用される認証のセカンダリ形式として、携帯電話または会社電話を使用して自身を確認できます。
@@ -2393,8 +2633,6 @@ Microsoft Entra ID の電話認証で問題が発生した場合は、次のト�
 ## Microsoft Entra ID での macOS 認証方法のプラットフォーム資格情報 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-platform-credential-for-macos
-- Service: entra-id / authentication
-- Article date: 2025-10-25
 - Summary: Microsoft Entra ID で macOS 認証にプラットフォーム資格情報を使用して、サインイン イベントの改善とセキュリティ保護を支援する方法について説明します
 
 macOS プラットフォーム資格情報は、Microsoft Enterprise シングル サインオン拡張機能 (SSOe) を使用して有効になっている macOS の新機能です。 この機能は、認証に Microsoft Entra ID を使用するアプリ間での SSO に使用される、セキュア エンクレーブでサポートされたハードウェア バインド暗号化キーをプロビジョニングします。 ユーザーのローカル アカウント パスワードは影響を受けず、Mac にログオンするために必要になります。
@@ -2438,8 +2676,6 @@ macOS プラットフォーム シングル サインオン (PSSO) を使用す�
 ## Microsoft Entra ID の QR コード認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-qr-code
-- Service: entra-id / authentication
-- Article date: 2026-06-26
 - Summary: Microsoft Entra ID で QR コード認証方法を使用して、現場担当者のサインイン イベントを改善し、セキュリティで保護する方法について説明します。
 
 QR コード認証方法を使用すると、現場担当者は共有デバイス上のアプリに効率的にサインインできます。 ユーザーは、提供された一意の QR コードを使用して PIN を入力してサインインできるため、複雑なユーザー名とパスワードを入力する必要がありません。 現在、QR コード認証は、iOS/iPadOS または Android を実行するモバイル デバイスでのみサポートされています。
@@ -2571,8 +2807,6 @@ Microsoft Authentication Library (MSAL) を使用してアプリのサインイ�
 ## セキュリティ質問認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-security-questions
-- Service: entra-id / authentication
-- Article date: 2026-02-18
 - Summary: Microsoft Entra ID でセキュリティの質問を使用してサインイン イベントの改善とセキュリティ保護を行う方法について説明します
 
 セキュリティの質問は、サインイン イベント中に認証方法として使用されません。 代わりに、セルフサービス パスワード リセット (SSPR) プロセス中にセキュリティの質問を使用して、ユーザーを確認できます。 管理者アカウントでは、SSPR の検証方法としてセキュリティの質問を使用することはできません。
@@ -2659,8 +2893,6 @@ Warnung
 ## カスタム条件付きアクセス認証の強度を作成および管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strength-advanced-options
-- Service: entra-id / authentication
-- Article date: 2026-06-26
 - Summary: 管理者がパスキー (FIDO2) セキュリティ キーと証明書ベースの認証の高度なオプションを使用してカスタム認証の強度を作成する方法について説明します。
 
 認証強度は、リソースにアクセスするための認証方法の組み合わせを指定する Microsoft Entra 条件付きアクセス制御です。 管理者は、要件に正確に合わせて最大 15 個のカスタム認証強度を作成できます。
@@ -2832,8 +3064,6 @@ POST beta/identity/conditionalAccess/authenticationStrength/policies/{authentica
 ## 外部ユーザーの条件付きアクセス認証の強度のしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strength-external-users
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: 管理者が Microsoft Entra ID で外部ユーザーの認証強度要件を使用する方法について説明します。
 
 認証の強度は、組織内の機密性の高いアプリへの外部アクセスを制限する場合に特に便利です。 外部ユーザーに対して、フィッシングに強い方法などの特定の認証方法を適用できます。
@@ -2876,8 +3106,6 @@ MFA 信頼の有効化は、企業間 (B2B) コラボレーションでは省略
 ## 条件付きアクセス ポリシーでの認証の強度のしくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strength-how-it-works
-- Service: entra-id / authentication
-- Article date: 2025-03-17
 - Summary: 管理者が条件付きアクセス ポリシーを使用して、リソースにアクセスするために特定の認証の組み合わせを要求する方法について説明します。
 
 この記事では、Microsoft Entra 条件付きアクセスの認証強度によって、サインインとリソースへのアクセスに使用できる認証方法の組み合わせを制限する方法について説明します。
@@ -2970,8 +3198,6 @@ MFA 信頼の有効化は、企業間 (B2B) コラボレーションでは省略
 ## 条件付きアクセス認証の長所の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: 管理者が Microsoft Entra 条件付きアクセスを使用して、関連するセキュリティ要因に基づいてユーザーが使用できる認証方法を区別する方法について説明します。
 
 認証強度は、ユーザーがリソースへのアクセスに使用できる認証方法の組み合わせを指定する Microsoft Entra 条件付きアクセス制御です。 ユーザーは、許可されている組み合わせのいずれかを使って認証を行うことで、強度要件を満たすことができます。
@@ -3082,8 +3308,6 @@ Contoso の最も機密性の高いリソースの場合、管理者はアクセ
 ## Microsoft Entra IDの検証済みIDの身元確認概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-verified-id
-- Service: entra-id / authentication
-- Article date: 2026-11-03
 - Summary: 一元化された ID 検証プロファイル、プロファイルの目的、モードで、Microsoft Entra IDでのオンボード、回復、アクセスの検証がどのようにサポートされるかについて説明します。
 
 検証済み ID は、Microsoft Entra IDの ID 検証機能であり、ユーザーの検証済み ID の暗号化証明を提供しますが、サインイン、MFA、SSPR などの認証要件を満たすために使用することはできません。 代わりに、検証済み ID は、すべての認証方法が失われた場合のアカウントの回復など、ユーザーの ID を再確立する必要があるシナリオの ID 証明レイヤーとして機能します。
@@ -3093,6 +3317,8 @@ ID 検証プロファイルは、これらのフローに参加可能なユー�
 ### Prerequisites
 
 プレビュー期間中、ID 検証プロファイルとその統合された体験は、国内クラウドまたはソブリン クラウドではなく、Microsoft パブリック クラウドでのみ使用できます。
+
+統合されたオンボード、回復、アクセス検証の体験では、招待されたゲスト ユーザーや外部ゲスト ユーザー (B2B コラボレーション ゲストを含む)、またはフェデレーションを通じて認証するユーザーはサポートされません。 プロファイルのユーザーを選択する前に、[高保証ユーザーの対象条件](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance#user-eligibility)を確認します。 グループに割り当てた場合でも、これらの制限は引き続き適用されます。
 
 ユーザーの ID 検証の状態と履歴を表示するには、&gt; を、**認証方法**&gt;**Verified ID**&gt;**Configure** **データ収集** の [認証方法] ポリシーでテナント全体に対して有効にします。
 
@@ -3207,7 +3433,7 @@ ID 検証プロファイルの変更は、適用に 5 分から 10 分かかる�
 
 このメッセージは、テナントにプロファイルがないことを必ずしも意味するとは限りません。 影響を受けるユーザーとシナリオで有効なプロファイルが使用可能かどうかを確認します。
 
-- 目的のプロファイルが存在し、シナリオと資格情報の種類をサポートしていることを確認します。 詳細は、シナリオ別の資格証明書のサポートを参照してください。
+- 目的のプロファイルが存在し、シナリオと資格情報の種類をサポートしていることを確認します。 シナリオ別の資格情報のサポートを参照してください。
 - プロファイルと Verified ID 認証方法ポリシーで、ユーザーのグループ割り当てと該当する除外を確認します。
 - 対象のユーザーに対してVerified IDが有効になっていることを確認し、保存されたプロファイル構成を確認します。
 
@@ -3232,7 +3458,7 @@ ID 検証プロバイダーは、Microsoft Security ストアを通じて利用�
 | Scenario | Purpose | 開始する場所 |
 | --- | --- | --- |
 | 統合オンボーディング | ライフサイクル ワークフロー オーケストレーションを使用して、アクセスとパスキー ブートストラップの前に必要な ID 検証を完了します。 | [ID 検証を使用してユーザーをオンボードする](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification) |
-| アクセスのための本人確認 | 保護されたリソースまたはアクションの初期認証後に ID 検証を要求する。 | [高保証の概要](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance)。 |
+| アクセスの確認 | 保護されたリソースまたはアクションの初期認証後に ID 検証を要求する。 | [高保証の概要](https://learn.microsoft.com/ja-jp/entra/verified-id/high-assurance)。 |
 
 Important
 
@@ -3271,8 +3497,6 @@ Face Check には、[Face Check ライセンス](https://learn.microsoft.com/ja-
 ## Microsoft Entra認証で使用される Web ブラウザー Cookie - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-web-browser-cookies
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra認証で使用される Web ブラウザー Cookie について説明します。
 
 Web ブラウザーを介したMicrosoft Entra IDに対する認証では、複数の Cookie がプロセスに関与します。 一部の Cookie は、すべての要求で共通です。 その他の Cookie は、特定の認証フローまたは特定のクライアント側の条件に使用されます。
@@ -3341,8 +3565,6 @@ cookie がEntra IDに正しく提供されない場合、ユーザーは次の 1
 ## Microsoft Entra ID での Windows Hello for Business 認証方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-windows-hello
-- Service: entra-id / authentication
-- Article date: 2025-11-01
 - Summary: Microsoft Entra ID で Windows Hello for Business 認証を使用してサインイン イベントを改善およびセキュリティで保護する方法について説明します
 
 Windows Hello for Business は、指定された自分用の Windows PC を持っているインフォメーション ワーカーに最適です。 生体認証と PIN 資格情報はユーザーの PC に直接関連付けられており、所有者以外のユーザーからのアクセスを禁止します。 公開キー 基盤 (PKI) 統合とシングル サインオン (SSO) の組み込みサポートにより、Windows Hello for Business は、オンプレミスおよびクラウド内の企業リソースにシームレスにアクセスするための便利な方法を提供します。
@@ -3372,8 +3594,6 @@ Windows Hello for Business の[計画ガイド](https://learn.microsoft.com/ja-j
 ## Microsoft Entra CBA の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: フェデレーションなしの Microsoft Entra 証明書ベースの認証 (CBA) について説明します。
 
 組織では、Microsoft Entra 証明書ベースの認証 (CBA) を使用して、アプリケーションとブラウザーのサインインに Microsoft Entra ID で認証された X.509 証明書を使用して、ユーザーに直接認証を許可または要求できます。
@@ -3449,8 +3669,6 @@ Windows Hello for Business 証明書は、Microsoft Edge および Chrome ブラ
 ## Microsoft Entra の証明書ベース認証の証明書失効リストを理解する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-certificate-revocation-list
-- Service: entra-id / authentication
-- Article date: 2025-08-26
 - Summary: Microsoft Entra での証明書ベース認証における証明書失効リストのしくみを学びましょう。
 
 証明書失効リスト (CRL) は、発行証明機関 (CA) によってスケジュールされた有効期限日より前に失効した証明書の一覧です。 CRL は、認証の整合性を維持するために不可欠です。 証明書が失効すると、有効期限が切れていない場合でも信頼されていないとマークされます。 証明書ベースの認証に CRL を組み込むことで、有効で失効していない証明書のみが受け入れられ、Microsoft Entra IDは失効した証明書を使用する試行をブロックします。
@@ -3696,8 +3914,6 @@ CRL をダウンロードし、CA 証明書と CRL 情報を比較して、 `crl
 ## Microsoft Entra ID の certificateUserIds 属性へのマッピング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-certificateuserids
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: フェデレーションなしの Microsoft Entra 証明書ベースの認証に使用する証明書ユーザー ID について
 
 Microsoft Entra ID のユーザー オブジェクトには、certificateUserIds という名前の属性があります。
@@ -4166,8 +4382,6 @@ IIF(IsPresent([alternativeSecurityId]),
 ## フェデレーションなしの Microsoft Entra 証明書ベースの認証に関する制限事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-limitations
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 証明書ベースの認証でサポートされているシナリオとサポートされていないシナリオについて説明します
 
 この記事では、Microsoft Entra 証明書ベースの認証でサポートされているシナリオとサポートされていないシナリオについて説明します。
@@ -4234,8 +4448,6 @@ iOS および Android モバイルでは、Microsoft Edge ブラウザー ユー
 ## フェデレーションから Microsoft Entra CBA に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-migration
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: フェデレーション サーバーから Microsoft Entra ID に移行する方法についての説明
 
 この記事では、オンプレミスの Active Directory フェデレーション サービス (AD FS) などのフェデレーション サーバーの実行から、Microsoft Entra 証明書ベースの認証 (CBA) を使用したクラウド認証に移行する方法について説明します。
@@ -4316,8 +4528,6 @@ Windows サインインでは、デバイスがハイブリッドであるか Mi
 ## Android デバイスでの Microsoft Entra 証明書ベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-mobile-android
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Android デバイスでの Microsoft Entra 証明書ベースの認証について説明します
 
 Microsoft Entra 証明書ベースの認証は、デバイスにプロビジョニングされた証明書と、YubiKeys などの外部セキュリティ キーを使用してサポートされます。
@@ -4470,8 +4680,6 @@ Microsoft Entra CBA では、USB と NFC での YubiKey の使用がサポート
 ## Microsoft Entraを使用したAppleデバイスでの証明書ベースの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-mobile-ios
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: macOS または iOS を実行する Apple デバイスでの証明書ベースの認証のMicrosoft Entraについて説明します
 
 このトピックでは、macOS および iOS デバイスMicrosoft Entra証明書ベースの認証 (CBA) のサポートについて説明します。
@@ -4635,8 +4843,6 @@ YubiKey の CBA サポートは、最新の Microsoft Authentication Library (MS
 ## Microsoft Entra 証明書ベースの認証を使用した Windows スマート カードのサインイン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-smartcard
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 証明書ベースの認証を使用して Windows スマート カードサインインを有効にする方法について説明します
 
 Microsoft Entra ユーザーは、Windows サインイン時に Microsoft Entra ID に対して、スマート カード上の X.509 証明書を使用して直接認証できます。 スマート カード認証を受け入れるために、Windows クライアントに特別な構成は必要ありません。
@@ -4718,8 +4924,6 @@ Windows OOBE では、ユーザーが外部スマート カード リーダー�
 ## Microsoft Entra CBA の技術的概念 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra証明書ベース認証 (CBA) のしくみと、CBA の設定と管理に必要な技術的概念について説明します。
 
 この記事では、Microsoft Entra の証明書ベースの認証 (CBA) の仕組みを説明するための技術的な概念について説明します。 技術的背景を理解し、テナントで CBA Microsoft Entra設定および管理する方法について理解を深めましょう。
@@ -5321,8 +5525,6 @@ MRU 認証方法はユーザー レベルで設定されます。 ユーザー�
 ## Microsoft Entra IDを使用したパスキー (FIDO2) 認証マトリックス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-fido2-compatibility
-- Service: entra-id / authentication
-- Article date: 2026-04-16
 - Summary: Microsoft Entra IDを使用した FIDO2 パスワードレス認証に対する Web ブラウザーとネイティブ アプリのサポート。
 
 この記事では、Microsoft Entra IDでのパスキー (FIDO2) 認証サポートの包括的な概要について説明します。 Web ブラウザー、ネイティブ アプリ、オペレーティング システム間の互換性について概説し、パスワードレス多要素認証を有効にします。 また、プラットフォーム固有の考慮事項、既知の問題、およびサード パーティのアプリと ID プロバイダー (IdP) のサポートに関するガイダンスも確認できます。 この情報を使用して、環境内のパスキーとのシームレスな統合と最適なユーザー エクスペリエンスを確保します。
@@ -5476,8 +5678,6 @@ MDM で管理されるデバイス上の Apple の拡張可能な SSO フレー�
 ## FIDO2 セキュリティ キー ベンダー向けMicrosoft Entra IDの認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-fido2-hardware-vendor
-- Service: entra-id / authentication
-- Article date: 2026-11-18
 - Summary: Microsoft Entra IDを使用して構成証明用に FIDO2 ハードウェアを準備するための要件について説明します。
 
 パスキー (FIDO2) を使用すると、フィッシングに対する耐性のある認証が有効になります。 脆弱な資格情報を、サービス間で再利用、再生、共有できない強力なフィッシング耐性の公開/秘密キー資格情報に置き換えることができます。 これらは、デバイスに安全に保存することも、暗号化されたクラウド サービスを介して信頼されたデバイス間で同期することもできます。
@@ -5499,7 +5699,7 @@ FIDO2 標準 (WebAuthn および CTAP) では、プロバイダーが有効な�
 | Attestation | 説明 |
 | --- | --- |
 | 施行 | ベンダーは、Microsoftがキーのメタデータを検証できるように、有効な *packed* 構成証明ステートメントと、FIDO Alliance MDS から抽出された構成証明ルートにチェーンバックする完全な証明書を提供する必要があります。 |
-| 適用されない | ベンダーは、次のいずれかの有効な証明書を提供する必要があります。なし- "tpm"- "packed" (AttCA)- カスタム構成証明形式 &lt;= 32 文字 |
+| 適用されない | ベンダーは、次のいずれかの有効な証明書を提供する必要があります。なし- "TPM（トラステッド・プラットフォーム・モジュール）"- "パックされた" (AttCA)- カスタム構成証明形式 &lt;= 32 文字 |
 
 注
 
@@ -5520,7 +5720,7 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 
 ### Microsoft Entra ID での認証の対象となる FIDO2 セキュリティ キー
 
-次の表には、MICROSOFT ENTRA IDでの構成証明の対象となる MDS バージョン 297 に記載されている各 FIDO2 セキュリティ キー モデルが含まれています。 以下のテーブルに、各モデルの Authenticator Attestation Globally Unique Identifier (AAGUID) と機能を示します。
+次の表には、MDS バージョン 302 に記載されている、Microsoft Entra IDでの構成証明の対象となる各 FIDO2 セキュリティ キー モデルが含まれています。 以下のテーブルに、各モデルの Authenticator Attestation Globally Unique Identifier (AAGUID) と機能を示します。
 
 | 説明 | AAGUID | 経歴 | USB | NFC | BLE |
 | --- | --- | --- | --- | --- | --- |
@@ -5554,7 +5754,7 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | Deepnet SafeKey/Classic (NFC) | 357f2718-434f-4124-8a58-7e28c5e4a2fc | ❌ | ✅ | ✅ | ❌ |
 | Deepnet SafeKey/Classic (USB) | b9f6b7b6-f929-4189-bca9-dd951240c132 | ❌ | ❌ | ❌ | ❌ |
 | Android 用 Egomet FIDO2 Authenticator | 1105e4ed-af1d-02ff-ffff-ffffffffffff | ✅ | ❌ | ❌ | ❌ |
-| Ensurity AUTH BioPro | 454e5346-4944-4ffd-6c93-8e9267193e9b | ✅ | ✅ | ❌ | ❌ |
+| 保証 AUTH BioPro | 454e5346-4944-4ffd-6c93-8e9267193e9b | ✅ | ✅ | ❌ | ❌ |
 | 保証 AUTH TouchPro | 50cbf15a-238c-4457-8f16-812c43bf3c49 | ❌ | ✅ | ❌ | ❌ |
 | 保証 ThinC | 454e5346-4944-4ffd-6c93-8e9267193e9a | ✅ | ✅ | ❌ | ❌ |
 | NFC を使用したエンタープライズ セキュリティ キー シリーズ (コンシューマー プロファイル) | 24083bcb-3034-4867-99de-a3b52e1d426a | ❌ | ✅ | ✅ | ❌ |
@@ -5632,8 +5832,9 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | ID-One キー | f2145e86-211e-4931-b874-e22bba7d01cc | ❌ | ✅ | ✅ | ❌ |
 | IDCore 3121 Fido | e86addcd-7711-47e5-b42a-c18257b0bf61 | ❌ | ❌ | ✅ | ❌ |
 | IDEMIA Access FIDO スマート カード | 6169eb16-f87a-42d8-978d-e1ac0c3f319f | ❌ | ❌ | ✅ | ❌ |
+| IDEMIA コスモ FIDO R2 USB-C FIPS E | 23485084-2d0d-49e1-9b7d-b1a63cd8c891 | ❌ | ✅ | ✅ | ❌ |
 | IDEMIA ID-ONE カード | 8d1b1fcb-3c76-49a9-9129-5515b346aa02 | ❌ | ✅ | ✅ | ❌ |
-| IDEMIA SOLVO Fly 80 R3 FIDO Card c | dda9aa35-aaf1-4d3c-b6db-7902fd7dbbbf | ❌ | ❌ | ✅ | ❌ |
+| IDEMIAソルボフライ80 R3 FIDOカードc | dda9aa35-aaf1-4d3c-b6db-7902fd7dbbbf | ❌ | ❌ | ✅ | ❌ |
 | IDEMIA SOLVO Fly 80 R3 FIDO カード e | def8ab1a-9f91-44f1-a103-088d8dc7d681 | ❌ | ❌ | ✅ | ❌ |
 | IDEMIA SOLVO Fly 80 R3 FIDO Card for j | b68c4b8d-65cb-42ae-b4f6-8606dfba3c22 | ❌ | ❌ | ✅ | ❌ |
 | IDEX CTAP2.1 生体認証 | 49a15c1c-3f63-3f51-23a7-b9e00096edd1 | ✅ | ✅ | ✅ | ❌ |
@@ -5643,7 +5844,7 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | IDPrime 3940 FIDO | b50d5e0a-7f81-4959-9b12-f45407407503 | ❌ | ❌ | ✅ | ❌ |
 | IDPrime 931 Fido | 2194b428-9397-4046-8f39-007a1605a482 | ❌ | ❌ | ✅ | ❌ |
 | IDPrime 941 Fido | 2ffd6452-01da-471f-821b-ea4bf6c8676a | ❌ | ❌ | ✅ | ❌ |
-| IIST FIDO2 Authenticator | 4b89f401-464e-4745-a520-486ddfc5d80e | ❌ | ✅ | ❌ | ❌ |
+| IIST FIDO2 認証デバイス (Authenticator) | 4b89f401-464e-4745-a520-486ddfc5d80e | ❌ | ✅ | ❌ | ❌ |
 | ImproveID 認証アプリ | 4c50ff10-1057-4fc6-b8ed-43a529530c3c | ❌ | ✅ | ✅ | ❌ |
 | KEY-ID FIDO2 認証器 | d91c5288-0ef0-49b7-b8ae-21ca0aa6b3f3 | ❌ | ✅ | ❌ | ❌ |
 | KeyXentic FIDO2 Secp256R1 FIDO2 CTAP2 認証器 | 4b3f8944-d4f2-4d21-bb19-764a986ec160 | ✅ | ✅ | ❌ | ❌ |
@@ -5672,7 +5873,8 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | OneSpan FIDO Touch | 30b5035e-d297-4fc1-b00b-addc96ba6a97 | ❌ | ✅ | ❌ | ✅ |
 | OnlyKey Secp256R1 FIDO2 CTAP2 認証装置 | 998f358b-2dd2-4cbe-a43a-e8107438dfb3 | ❌ | ❌ | ❌ | ❌ |
 | OpenSK Authenticator | 664d9f67-84a2-412a-9ff7-b4f7d8ee6d05 | ❌ | ✅ | ❌ | ❌ |
-| Pone Biometrics OFFPAD Authenticator | 69700f79-d1fb-472e-bd9b-a3a3b9a9eda0 | ✅ | ❌ | ❌ | ✅ |
+| PalmFaith Scout FIDO2 Authenticator | efa165bc-fa36-4b4d-90e8-f8caeb88602c | ✅ | ✅ | ❌ | ❌ |
+| Pone 生体認証 OFFPAD Authenticator | 69700f79-d1fb-472e-bd9b-a3a3b9a9eda0 | ✅ | ❌ | ❌ | ✅ |
 | Precision InnaIT Key FIDO 2 レベル 2 認定 | 88bbd2f0-342a-42e7-9729-dd158be5407a | ✅ | ✅ | ❌ | ❌ |
 | Android 用 RSA Authenticator 4 | 59f85fe7-faa5-4c92-9f52-697b9d4d5473 | ✅ | ❌ | ❌ | ❌ |
 | iOS 用 RSA Authenticator 4 | 8681a073-5f50-4d52-bce4-e21658d207b3 | ✅ | ❌ | ❌ | ❌ |
@@ -5681,12 +5883,13 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | SafeNet eToken Fusion | 74820b05-a6c9-40f9-8fb0-9f86aca93998 | ❌ | ✅ | ❌ | ❌ |
 | SafeNet eToken Fusion CC | 23786452-f02d-4344-87ed-aaf703726881 | ❌ | ✅ | ❌ | ❌ |
 | SafeNet eToken Fusion NFC 930C FIDO2.1 | 9152406a-de8e-46dd-8685-3875c067e486 | ❌ | ✅ | ✅ | ❌ |
+| SafeNet IDPrime CL FIDO2.1 - Desfire EV3C Enterprise Extended | 0b4f3699-4016-4fa5-8e32-9948e0dce59c | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID Key S USB by インフィニオン コンシューマーエディション | 9a272558-5cfa-4424-be37-65509677b77d | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID Key S USB by インフィニオン Enterprise Edition | 18852056-063b-4042-9814-7d0d383081f9 | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID V2 by インフィニオン コンシューマー エディション | 55fd881f-40ba-4eaf-8435-42c5fed08b76 | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID V2 by インフィニオン Enterprise Edition | 8108bdcd-8483-46b3-b3ce-359f8190325e | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID V2 by インフィニオンペイエディション | 3e9db280-256a-4e17-b08e-19d79e9be166 | ❌ | ❌ | ✅ | ❌ |
-| SECORA ID V2 by Infineon Pay Edition M | 005b20e1-f146-4b87-8f3a-36848ff60ea6 | ❌ | ❌ | ✅ | ❌ |
+| SECORA ID V2 by インフィニオン Pay Edition M | 005b20e1-f146-4b87-8f3a-36848ff60ea6 | ❌ | ❌ | ✅ | ❌ |
 | SECORA ID V2 FIDO2.1 L1 | 4e2ddbc2-2687-4709-8551-cb66c9776bfe | ❌ | ❌ | ✅ | ❌ |
 | Securitag Assembly Group FIDO認証機 NFC | 5df66f62-5b47-43d3-aa1d-a6e31c8dbeb5 | ❌ | ✅ | ✅ | ❌ |
 | Yubico のセキュリティ キー | b92c3f9a-c014-4056-887f-140a2501163b | ❌ | ✅ | ❌ | ❌ |
@@ -5707,13 +5910,13 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | SI0X FIDO CL WRIST バージョン1.0 | 912435d9-4a88-42f3-972d-1244b0d51420 | ❌ | ❌ | ✅ | ❌ |
 | SmartDisplayer BobeePass FIDO2 認証器 | 516d3969-5a57-5651-5958-4e7a49434167 | ❌ | ✅ | ✅ | ✅ |
 | Solo Secp256R1 FIDO2 CTAP2 認証器 | 8876631b-d4a0-427f-5773-0ec71c9e0279 | ❌ | ❌ | ❌ | ❌ |
-| Solo Tap Secp256R1 FIDO2 CTAP2 Authenticator | 8976631b-d4a0-427f-5773-0ec71c9e0279 | ❌ | ❌ | ✅ | ❌ |
+| Solo Tap Secp256R1 FIDO2 CTAP2 認証器 | 8976631b-d4a0-427f-5773-0ec71c9e0279 | ❌ | ❌ | ✅ | ❌ |
 | Somu Secp256R1 FIDO2 CTAP2 認証器 | 9876631b-d4a0-427f-5773-0ec71c9e0279 | ❌ | ❌ | ❌ | ❌ |
 | StarSign FIDO カード | c89674e3-a765-4b07-888a-7c086fbdf04b | ❌ | ❌ | ✅ | ❌ |
 | スターサインキーフォブ | f8d5c4e9-e539-4c06-8662-ec2a4155a555 | ✅ | ✅ | ✅ | ✅ |
 | Swissbit iShield Key 2 | 7787a482-13e8-4784-8a06-c7ed49a7aaf4 | ❌ | ✅ | ✅ | ❌ |
 | Swissbit iShield Key 2 Enterprise | e400ef8c-711d-4692-af46-7f2cf7da23ad | ❌ | ✅ | ✅ | ❌ |
-| Swissbit iShield Key 2 FIPS | 817cdab8-0d51-4de1-a821-e25b88519cf3 | ❌ | ✅ | ✅ | ❌ |
+| Swissbit iShield Key 2 FIPS（FIPSは、連邦情報処理規格を意味します） | 817cdab8-0d51-4de1-a821-e25b88519cf3 | ❌ | ✅ | ✅ | ❌ |
 | スイスビット iShield Key 2 FIPS エンタープライズ | 5eaff75a-dd43-451f-af9f-87c9eeae293e | ❌ | ✅ | ✅ | ❌ |
 | Swissbit iShield Key FIDO2 | 931327dd-c89b-406c-a81e-ed7058ef36c6 | ❌ | ✅ | ❌ | ❌ |
 | Swissbit iShield Key Pro | 5d629218-d3a5-11ed-afa1-0242ac120002 | ❌ | ✅ | ✅ | ❌ |
@@ -5727,7 +5930,7 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | Thales PAY GFCX19 Authenticator | 0fbb74b5-f1ac-4f14-a0f1-ec39b5edfdae | ❌ | ❌ | ✅ | ❌ |
 | Thales PAY GFCX20.1 認証器 | 11544c3c-3693-40ba-9dbb-3b8d2b977988 | ❌ | ❌ | ✅ | ❌ |
 | Thetis Pro FIDO2 キー | 1f8e43df-71ff-e11d-bea3-c4ee7003b232 | ❌ | ✅ | ✅ | ❌ |
-| Token Ring 3 FIDO2 Authenticator | c62100de-759b-4bf8-b22b-63b3e3a80401 | ✅ | ❌ | ✅ | ❌ |
+| トークン リング 3 FIDO2 Authenticator | c62100de-759b-4bf8-b22b-63b3e3a80401 | ✅ | ❌ | ✅ | ❌ |
 | トークンリング FIDO2 認証デバイス | 91ad6b93-264b-4987-8737-3a690cad6917 | ✅ | ❌ | ✅ | ❌ |
 | TOKEN2 FIDO2 セキュリティ キー | ab32f0c6-2239-afbb-c470-d2ef4e254db7 | ❌ | ❌ | ❌ | ❌ |
 | TOKEN2 PIN Plus セキュリティ キー シリーズ | eabb46cc-e241-80bf-ae9e-96fa6d2975cf | ❌ | ✅ | ✅ | ❌ |
@@ -5741,7 +5944,7 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | VeriMark NFC+ USB-A セキュリティ キー | 76692dc1-c56a-48d9-8e7d-31b5ced430ac | ❌ | ✅ | ✅ | ❌ |
 | VeriMark NFC+ USB-C セキュリティ キー | ee7fa1e0-9539-432f-bd43-9c2fc6d4f311 | ❌ | ✅ | ✅ | ❌ |
 | VeriMark(TM) Guard 2.1 フィンガープリント セキュリティ キー | 09619fbf-d75e-4a62-be1d-fe4d240864ae | ✅ | ✅ | ❌ | ❌ |
-| VeroCard FIDO2 Authenticator | 99ed6c29-4573-4847-816d-78ad8f1c75ef | ❌ | ❌ | ❌ | ✅ |
+| Keyek FIDO2 Authenticator | 99ed6c29-4573-4847-816d-78ad8f1c75ef | ❌ | ❌ | ❌ | ✅ |
 | VinCSS FIDO2 Authenticator | 5fdb81b8-53f0-4967-a881-f5ec26fe4d18 | ❌ | ❌ | ❌ | ❌ |
 | VinCSS FIDO2 フィンガープリント | 9012593f-43e4-4461-a97a-d92777b55d74 | ✅ | ✅ | ✅ | ✅ |
 | WebComm OETHenticator | 6e34341a-88c7-483d-b777-a425c355be93 | ❌ | ✅ | ❌ | ❌ |
@@ -5797,9 +6000,9 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 | YubiKey Bio シリーズ - FIDO Edition | 7409272d-1ff9-4e10-9fc9-ac0019c124fd | ✅ | ✅ | ❌ | ❌ |
 | YubiKey Bio シリーズ - FIDO Edition | d8522d9f-575b-4866-88a9-ba99fa02f35b | ✅ | ✅ | ❌ | ❌ |
 | YubiKey Bio シリーズ - FIDO Edition | dd86a2da-86a0-4cbe-b462-4bd31f57bc6f | ✅ | ✅ | ❌ | ❌ |
-| YubiKey Bio Series - FIDO Edition (Enterprise Profile) | 83c47309-aabb-4108-8470-8be838b573cb | ✅ | ✅ | ❌ | ❌ |
-| YubiKey Bio Series - FIDO Edition (Enterprise Profile) | 8c39ee86-7f9a-4a95-9ba3-f6b097e5c2ee | ✅ | ✅ | ❌ | ❌ |
-| YubiKey Bio Series - FIDO Edition (Enterprise Profile) | ad08c78a-4e41-49b9-86a2-ac15b06899e2 | ✅ | ✅ | ❌ | ❌ |
+| YubiKey Bio Series - FIDO Edition（エンタープライズプロファイル） | 83c47309-aabb-4108-8470-8be838b573cb | ✅ | ✅ | ❌ | ❌ |
+| YubiKey Bio Series - FIDO Edition（エンタープライズプロファイル） | 8c39ee86-7f9a-4a95-9ba3-f6b097e5c2ee | ✅ | ✅ | ❌ | ❌ |
+| YubiKey Bio Series - FIDO Edition（エンタープライズプロファイル） | ad08c78a-4e41-49b9-86a2-ac15b06899e2 | ✅ | ✅ | ❌ | ❌ |
 | YubiKey Bio シリーズマルチプロトコル エディション | 34744913-4f57-4e6e-a527-e9ec3c4b94e6 | ✅ | ✅ | ❌ | ❌ |
 | YubiKey Bio シリーズマルチプロトコル エディション | 7d1351a6-e097-4852-b8bf-c9ac5c9ce4a3 | ✅ | ✅ | ❌ | ❌ |
 | YubiKey Bio シリーズマルチプロトコル エディション | 90636e1f-ef82-43bf-bdcf-5255f139d12f | ✅ | ✅ | ❌ | ❌ |
@@ -5815,8 +6018,6 @@ Microsoftは、毎月最新バージョンの FIDO Alliance MDS を取り込み�
 ## 必須の Microsoft Entra 多要素認証 (MFA) を計画する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mandatory-multifactor-authentication
-- Service: entra-id / authentication
-- Article date: 2026-04-03
 - Summary: Azure、Microsoft 365、およびその他の管理ポータルに対する必須の多要素認証 (MFA) の適用と、テナントを準備する方法について説明します。
 
 Microsoft では、お客様に最高レベルのセキュリティを提供することに取り組んでいます。 利用できる最も効果的なセキュリティ対策の 1 つは、多要素認証 (MFA) です。 [Microsoft の調査によると](https://www.microsoft.com/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks) 、MFA は 99.2% を超えるアカウント侵害攻撃をブロックできます。
@@ -6118,8 +6319,6 @@ Answer: はい。MFA の手動セットアッププロセスを通じて、MFA �
 ## Microsoft Entra 多要素認証プロバイダー - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-authprovider
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: どのような場合に Microsoft Entra 多要素認証 (MFA) を備えた認証プロバイダーを使用する必要がありますか?
 
 重要
@@ -6185,8 +6384,6 @@ Note
 ## Microsoft Entra 多要素認証データの保存場所 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-data-residency
-- Service: entra-id / authentication
-- Article date: 2025-06-06
 - Summary: Microsoft Entra 多要素認証で保存される、お客様とユーザーに関する個人データと組織データ、および配信元の国/地域内に残っているデータについて説明します。
 
 Microsoft Entra ID は、Microsoft 365 や Azure などの Microsoft オンライン サービスをサブスクライブするときに組織が提供する住所に基づいて、地理的な場所に顧客データを格納します。 顧客データの格納場所については、Microsoft セキュリティ センターの [データの場所](https://www.microsoft.com/trust-center/privacy/data-location) を参照してください。
@@ -6247,8 +6444,6 @@ Microsoft Azure Government、21Vianet、Azure AD B2C 認証、NPS 拡張機能�
 ## Microsoft Entra 多要素認証の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-howitworks
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 多要素認証を使用して、シンプルなサインイン プロセスを好むユーザーの要望に応えながら、データやアプリケーションへのアクセスを保護する方法について学習します。
 
 多要素認証は、サインイン プロセスでユーザーに別の形式の ID (携帯電話に示されるコードや指紋スキャンなど) を求めるプロセスです。
@@ -6308,8 +6503,6 @@ Microsoft Authenticator をすべてのユーザーに対してすぐに有効�
 ## Microsoft Entra 多要素認証のバージョンと従量課金プラン - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-licensing
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 多要素認証クライアントと、使用可能なさまざまな方法およびバージョンについて説明します。
 
 組織内のユーザー アカウントを保護するには、多要素認証を使用する必要があります。 リソースへの特権アクセスが認められているアカウントでは、この機能が特に重要となります。 基本的な多要素認証機能は、追加料金なしで Microsoft 365 と Microsoft Entra のユーザーとグローバル管理者が利用できます。 管理者の機能アップグレードや、他のユーザーへの多要素認証の拡張、より多くの認証方法とより高度な制御を希望する場合は、条件付きアクセスを使用して Microsoft Entra の多要素認証を有効にすることができます。 詳細については、「[一般的な条件付きアクセス ポリシー: すべてのユーザーに対して MFA を必須にする](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/howto-conditional-access-policy-all-users-mfa)」を参照してください。
@@ -6397,8 +6590,6 @@ Microsoft Entra ID Free テナントのすべてのユーザーは、セキュ�
 ## テレフォニー不正防止とスロットル - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-regional-opt-in
-- Service: entra-id / authentication
-- Article date: 2025-07-28
 - Summary: Microsoft Entra ID では、ヒューリスティックと機械学習を使用して、MFA 中の疑わしいテレフォニー アクティビティを検出して調整します。 一部のリージョンでは、不正行為のリスクが高いため、サポート チケットによるオプトインが必要です。
 
 **適用対象**: [Image: 次の内容が従業員テナントに適用されることを示す白いチェック マーク記号が付いた緑の円。] ワークフォース テナント ([詳細](https://learn.microsoft.com/ja-jp/entra/external-id/tenant-configurations))
@@ -6681,8 +6872,6 @@ Note
 ## Microsoft Entra 多要素認証のテレフォニー詐欺リスクについて - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-telephony-fraud
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra 多要素認証テレフォニー検証の予防措置を実装するために、国際収益共有詐欺 (IRSF) について理解することが重要です。
 
 今日のデジタル環境では、通信サービスが私たちの日常生活にシームレスに統合されています。 しかし、技術的な進歩は、財務上の結果やサービスの中断をもたらす国際収益シェア詐欺(IRSF)のような不正行為のリスクをもたらします。 IRSF には、未承認のアクターによる通信課金システムの悪用が含まれます。 テレフォニー トラフィックを流用し、 *トラフィック ポンプ*と呼ばれる手法によって利益を生み出します。 トラフィック ポンプは多要素認証システムを対象としており、料金の増大、サービスの信頼性の低下、システム エラーの原因となります。
@@ -6715,8 +6904,6 @@ Microsoft Entra 外部 ID の場合、外部テナントの既定の SMS 検証�
 ## Microsoft Entra IDでの外部 ID プロバイダーのブラウザー認証 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-passkey-browser-authentication-federated-identity-provider
-- Service: entra-id / authentication
-- Article date: 2026-08-21
 - Summary: 外部 ID プロバイダーのブラウザー認証が、埋め込み WebView からシステム ブラウザーにフェデレーション サインインを移動する方法について説明します。
 
 外部 ID プロバイダー (IdP) のブラウザー認証は、外部フェデレーション ID プロバイダーの認証手順を埋め込み WebView からシステム ブラウザーに移動します。 この変更により、FIDO2 セキュリティ キー、パスキー、WebAuthn、既存のブラウザー シングル サインオンなど、ブラウザーの機能に依存する認証エクスペリエンスが可能になります。
@@ -6926,8 +7113,6 @@ Update-MgDomainFederationConfiguration -DomainId 'contoso.com' -InternalDomainFe
 ## Microsoft Entra ID のパスワード保護 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra パスワード保護を使用して環境から脆弱なパスワードを動的に禁止する方法についての概要
 
 一般的な規則として、セキュリティ ガイダンスでは、複数の場所で同じパスワードを使用しないことをお勧めします。複雑にしたり、*Password123*などの単純なパスワードを回避したりすることをお勧めします。 [パスワードの選択方法に関するガイダンス](https://www.microsoft.com/research/publication/password-guidance)をユーザーに提供できますが、それでも脆弱なパスワードやセキュリティで保護されていないパスワードが使用されることがよくあります。 Microsoft Entra パスワード保護は、既知の脆弱なパスワードとそのバリアントを検出し、ブロックします。また、組織に固有のその他の脆弱な用語をブロックすることもできます。
@@ -7148,8 +7333,6 @@ Microsoft Entra ID に同期されていないオンプレミスの AD DS ユー
 ## パスワード ポリシーの組み合わせと、Microsoft Entra ID での脆弱なパスワードのチェック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad-combined-policy
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: パスワード ポリシーの組み合わせと、Microsoft Entra ID での脆弱なパスワードのチェックについての概要
 
 2021 年 10 月から、パスワード ポリシーに準拠するための Microsoft Entra 検証には、[既知の脆弱なパスワード](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad) とそのバリアントのチェックも含まれます。 この記事では、Microsoft Entra ID によってチェックされるパスワード ポリシー条件の詳細について説明します。
@@ -7195,8 +7378,6 @@ Microsoft Entra パスワード ポリシーは、CloudPasswordPolicyForPassword
 ## Microsoft Entraパスワード保護 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad-on-premises
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra Password Protection を使用して、オンプレミスの Active Directory Domain Services 環境で脆弱なパスワードを禁止する
 
 Microsoft Entra Password Protection は、既知の脆弱なパスワードとそのバリエーションを検出してブロックし、組織に固有の弱い用語を追加でブロックすることもできます。 Microsoft Entra Password Protection のオンプレミス展開では、Microsoft Entra ID に格納されている同じグローバルおよびカスタムの禁止パスワード リストが使用され、Microsoft Entra ID がクラウドベースの変更に対して行うのと同じチェックをオンプレミスのパスワード変更に対して行います。 これらのチェックは、パスワードの変更時とパスワードのリセット イベント発生時にオンプレミスの Active Directory Domain Services (AD DS) ドメイン コントローラーに対して実行されます。
@@ -7274,134 +7455,10 @@ Microsoft Entra Password Protection に必要な 2 つのエージェント イ�
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-phone-providers"} -->
-## SMS および音声認証用に独自のテレフォニー プロバイダーを選択する - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-phone-providers
-- Service: entra-id / authentication
-- Article date: 2026-10-30
-- Summary: CYOT と BYOT のしくみ、テレフォニー プロバイダーを選択する方法、セットアップ、不正行為の防止、回復性、コストを計画する方法について説明します。
-
-独自のテレフォニー プロバイダー (CYOT) を選択すると、組織はサポートされているテレフォニー プロバイダーを使用して、Microsoft Entra IDの SMS および音声認証を配信できます。 CYOT は、サポートされているオファリングが対象範囲、契約、およびコンプライアンスの要件を満たす場合に推奨されるオプションです。
-
-この概要では、CYOT と Bring Your Own テレフォニー プロバイダー (BYOT) について説明します。 どちらのオプションも、Azure サブスクリプション内の統合を通じて Microsoft Entra をテレフォニー プロバイダーに接続します。購入とデプロイは異なります。
-
-CYOT は、地理的な範囲と不正行為の保護機能についてMicrosoftによって評価されたプロバイダーと、Microsoft Security Store の購入、Azureサブスクリプションの課金、一元化されたサブスクリプション管理、およびMicrosoft Entra 管理センターでのガイド付きデプロイを組み合わせています。
-
-Microsoft Entraは、ワンタイム パスコード (OTP) の生成や検証など、認証エクスペリエンスを引き続き管理します。 組織は、対象範囲、価格、その他の要件に基づいてプロバイダーを選択して構成しますが、プロバイダーは SMS メッセージと音声通話を配信します。
-
-開始するには、 [管理センター (CYOT) で統合を設定](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-set-up)します。
-
-**BYOT を使用する場合:** サポートされている CYOT オファリングを通じて既存のプロバイダー契約または特定の要件に対応できない場合は、Bring Your Own テレフォニー プロバイダー (BYOT) を検討してください。 [API (BYOT) を使用して独自のテレフォニー プロバイダーで SMS と音声を設定する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/bring-your-own-telephony-set-up)を参照してください。
-
-Important
-
-Microsoftでは、SMS や音声ではなく、[パスキー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)などのフィッシングに強い認証方法をお勧めします。 テレフォニー プロバイダーは、テレフォニー ベースの認証にビジネス、規制、または技術的な要件があるユーザー集団にのみ使用します。
-
-### CYOT と BYOT のしくみ
-
-SMS または音声認証が必要な場合:
-
-1. Microsoft Entraは認証要求を開始します。
-2. Microsoft Entraは、Azure サブスクリプションにデプロイされた CYOT または BYOT 統合に要求を送信します。
-3. 統合によって、構成済みのテレフォニー プロバイダーに要求が送信されます。
-4. テレフォニー プロバイダーは、SMS メッセージまたは音声通話をユーザーに配信します。
-5. Microsoft Entra が認証フローを完了します。
-
-ご利用のサブスクリプションにデプロイされた Azure Function は、Microsoft Entra とご利用のテレフォニー プロバイダーを連携させます。
-
-[Image: Azure サブスクリプション内の Azure 関数を介して Microsoft Entra がテレフォニー プロバイダーに接続されることを示す簡略化された CYOT アーキテクチャ図。]
-
-### 使用可能なテレフォニー プロバイダー
-
-CYOT の場合は、組織のカバレッジ、価格、およびその他の要件に基づいて、サポートされているテレフォニー プロバイダーを選択します。
-
-利用可能なプロバイダー オファーの価格とその他の商用の詳細を確認します。
-
-- Soprano: [ユーザーごとのオファー](https://securitystore.microsoft.com/solutions/sopranodesignlimited1620113206416.soprano_entraid_per_user)または[トランザクションごとのオファー](https://securitystore.microsoft.com/solutions/sopranodesignlimited1620113206416.soprano_entraid_per_transaction) ([Microsoft Security Store](https://securitystore.microsoft.com/) 内)。
-- Telesign: [Microsoft Entra 向け Telesign Verify](https://securitystore.microsoft.com/) の [Microsoft Security Store](https://securitystore.microsoft.com/solutions/telesigncorporation1779799505747.telesign-verify-cyot-azure)。
-- Infobip: [Microsoft Security ストア](https://securitystore.microsoft.com/) の [Infobip オファー](https://securitystore.microsoft.com/solutions/infobipdoo.infobip_microsoft_entra)
-
-Note
-
-CYOT プロバイダーの可用性、カバレッジ、価格、および契約条件は異なる場合があります。 購入する前に、プロバイダーの [Microsoft Security Store](https://securitystore.microsoft.com/) 掲載情報で最新情報を確認してください。 Marketplace での購入の可用性は、テレフォニーカバレッジとは別です。
-
-BYOT の場合は、プロバイダーのすぐにデプロイできる統合パッケージとセットアップ手順を取得し、チャネルのサポート、カバレッジ、商用用語をプロバイダーと直接確認します。 [API (BYOT) を使用して独自のテレフォニー プロバイダーで SMS と音声を設定する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/bring-your-own-telephony-set-up)を参照してください。
-
-### 自分の責任を理解する
-
-CYOT または BYOT では、組織はサブスクリプションとテレフォニー プロバイダー アカウントにデプロイされたAzure リソースを所有しているため、実行方法を完全に制御できます。 CYOT は管理センターでガイド付きデプロイを使用します。BYOT では、プロバイダーが公開している統合パッケージと API のセットアップ手順を使用します。 チームはそこからAzure関数とプロバイダー アカウントを管理します。
-
-| Owner | Responsibilities |
-| --- | --- |
-| Microsoft | Microsoft Entra の認証とエンドポイントへのハンドオフ。 |
-| Customer | 統合の展開と運用、テレフォニー プロバイダー アカウントの管理、不正対策の構成。 |
-| テレフォニー プロバイダー | SMS と音声配信、および不正行為の制御を提供します。 |
-
-### CYOT を使い始める
-
-大まかに言うと、CYOT の設定には次の作業が含まれます。
-
-1. **通信プロバイダーと契約します。**[Microsoft Security ストア](https://securitystore.microsoft.com/)で利用可能なプロバイダー オファーを確認し、組織の要件を満たすオファーを購入してください。
-2. **プロバイダー統合を設定します。** Azure サブスクリプションに統合をデプロイし、それをプロバイダーに接続します。
-3. **SMS または音声プロファイルを作成します。** プロバイダー経由で SMS または音声認証をルーティングします。
-4. **評価する。** ユーザーが影響を受けないように、Microsoftが引き続きメッセージを配信している間に統合を検証します。
-5. **ロールアウトします。** 各段階で検証して、トラフィックをプロバイダーに徐々に移動します。
-
-詳細な手順については、[Microsoft Entra 管理センターで独自のテレフォニー プロバイダーを使用して SMS と音声を設定する方法に関する記事を参照してください](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-set-up)。
-
-### BYOT の概要
-
-プロバイダーのすぐにデプロイできる統合パッケージを取得し、プロバイダーと直接アカウントを設定します。 Azure サブスクリプションに統合をデプロイし、プロバイダーの承認を完了し、API を使用して認証方法ポリシーを構成します。 プロバイダーへのトラフィックの切り替えを段階的に進める前に、統合を評価します。 評価とロールアウトを通じて、既存の本番環境の SMS と音声の接続先を維持します。
-
-詳細な手順については、「 [API (BYOT) を使用して独自のテレフォニー プロバイダーで SMS と音声を設定する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/bring-your-own-telephony-set-up)」を参照してください。
-
-### デプロイを計画する
-
-本番環境の認証トラフィックを CYOT または BYOT に移行する前に、組織の要件に基づいて不正利用対策、回復性、コストを考慮してください。
-
-#### 電話詐欺を防ぐ
-
-テレフォニー プロバイダーと協力して、組織のトラフィックとリスクの要件に適した不正行為の防止、宛先、使用状況、支出の制御を構成します。
-
-[「独自のテレフォニー プロバイダーを使用する場合のテレフォニー詐欺の防止」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-fraud-protection)を参照してください。
-
-#### 回復性の計画
-
-CYOT または BYOT 統合で使用されるAzure リソースとテレフォニー プロバイダーの可用性と復旧を計画します。
-
-追加の可用性要件を持つ組織は、リージョン間の回復性を実装し、必要に応じてプロバイダーの冗長性を構成できます。
-
-[独自のテレフォニー プロバイダーを使用する場合の回復性を計画する方法](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-reliability)を参照してください。
-
-#### コストを理解する
-
-CYOT と BYOT には、次の 2 つの異なるカテゴリのコストが含まれる場合があります。
-
-- 選択したプロバイダーを介した SMS と音声配信のテレフォニー プロバイダーのコスト。
-- Azure関数とサブスクリプションにデプロイされたサポート リソースの Azure のコスト。
-
-本番環境での認証トラフィックを CYOT または BYOT を使用するように切り替える前に、両方を確認します。
-
-CYOT の場合、プロバイダーの料金は、Microsoft Security ストアで購入したオファーに従います。 BYOT の場合、料金はプロバイダーと直接合意した条件に従います。
-
-[「テレフォニー プロバイダーとAzure のホスティング コストの見積もり」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/telephony-providers-faq#how-much-does-choose-your-own-telephony-provider-cost)を参照してください。
-
-### CYOT のトラブルシューティング
-
-SMS または音声の問題を診断するには、問題が認証と構成Microsoft Entra、CYOT または BYOT の統合、テレフォニー プロバイダーの配信のいずれにあるかを特定します。
-
-診断ガイダンスとサポートを受ける場所については、[独自のテレフォニー プロバイダーを使用した SMS と音声のトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider)を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"entra/identity/authentication/concept-registration-mfa-sspr-combined"} -->
 ## SSPR と Microsoft Entra 多要素認証のための統合された登録 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-registration-mfa-sspr-combined
-- Service: entra-id / authentication
-- Article date: 2026-09-11
 - Summary: Microsoft Entra 多要素認証とセルフサービス パスワード リセットの両方でユーザーの登録を実現する、Microsoft Entra ID の統合された登録エクスペリエンスについて説明します。
 
 統合された登録の前、ユーザーは Microsoft Entra 多要素認証とセルフサービス パスワード リセット (SSPR) の認証方法を別々に登録しました。 ユーザーは 多要素認証 と セルフサービス パスワード リセット に同様の方法が使用されることに困惑しましたが、どちらのフィーチャーも登録する必要がありました。 現在では、統合された登録を使用することで、ユーザーは 1 回登録して 多要素認証 と セルフサービス パスワード リセット の両方のベネフィットを得ることができます。 「[Microsoft Entra ID で SSPR を有効にして構成する方法](https://www.youtube.com/watch?v=rA8TvhNcCvQ)」の動画をぜひご覧ください。
@@ -7594,8 +7651,6 @@ IE11 は、アプリケーションで Web ビューまたはブラウザーを�
 ## 回復性があるアクセス制御管理戦略を作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-resilient-controls
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: このドキュメントでは、予期されていない中断の間のロックアウトのリスクを軽減する回復性を提供するために、組織で採用する必要がある戦略に関するガイダンスを示します
 
 Note
@@ -7885,13 +7940,15 @@ Microsoft Entra 多要素認証用の[信頼された IP](https://learn.microsof
 ## 既定でのパスキーと、Microsoftが提供する SMS および音声認証の廃止 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement
-- Service: entra-id / authentication
-- Article date: 2026-09-23
 - Summary: Microsoft Entra IDで提供Microsoft SMS および音声認証の廃止に備え、ユーザーをパスキーに移行する方法について説明します。
 
 企業が大規模に AI を導入できるようにするには、ユーザーがセキュリティで保護された認証を使用し、フィッシング対応の認証方法から [パスキー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)などのフィッシングに強い認証方法に移行することが不可欠です。 そのため、Microsoft Entra IDはパスキーを既定のサインイン エクスペリエンスにしているため、すべての組織が既定でフィッシングに強いセキュリティを取得します。 SMS と音声はセキュリティで保護された認証方法として配置されなくなり、Entra IDではネイティブに提供されなくなります。
 
-2026 年 9 月 1 日から、パスキーが既定の認証エクスペリエンスになり、SMS または音声が有効になっているユーザーに対して自動的に有効になります。 2027 年 2 月 1 日から、SMS と音声のMicrosoft提供されたテレフォニー配信は、グローバル管理者と外部ユーザーを除くすべてのユーザーに対して廃止されます。 グローバル管理者と外部ユーザーの場合、Microsoft提供の SMS および音声認証は、2027 年 7 月 1 日に廃止されます。 これらの方法を引き続き必要とするお客様は、Microsoft Security ストアを通じてテレフォニー プロバイダーを構成する必要があります。 Soprano と Telesign はプライベート プレビュー期間中に利用可能な初期プロバイダーであり、一般提供により、より多くのプロバイダーが利用できるようになります。 プロバイダーとオファーの情報については、「 [SMS および音声認証用のテレフォニー プロバイダーの選択](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers)」を参照してください。
+2026 年 9 月 1 日から、パスキーが既定の認証エクスペリエンスになり、SMS または音声が有効になっているユーザーに対して自動的に有効になります。 2027 年 2 月 1 日から、SMS と音声のMicrosoft提供されたテレフォニー配信は、グローバル管理者と外部ユーザーを除くすべてのユーザーに対して廃止されます。 グローバル管理者と外部ユーザーの場合、Microsoft提供の SMS および音声認証は、2027 年 7 月 1 日に廃止されます。 これらの方法を引き続き必要とするお客様は、Microsoft Security ストアを通じてテレフォニー プロバイダーを構成する必要があります。 [独自のテレフォニー プロバイダーを選択する (CYOT)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers#available-telephony-providers) は一般公開されており、プロバイダーには Soprano や Telesign が含まれます。 プロバイダーとオファーの情報については、「 [SMS および音声認証用のテレフォニー プロバイダーの選択](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers#available-telephony-providers)」を参照してください。
+
+組織で、ユーザーがパスワードの代わりに SMS コードを使用してサインインする SMS ベースの単一要素認証 (SMS 1F) を採用している場合は、それらのユーザーをパス キーへ移行する計画を立ててください。 パス キーが適さない場合は、組織のセキュリティとサインイン要件を満たす、サポートされている別の認証方法を選択します。
+
+代替手段としてパスワードレスの電話サインインを選択する組織については、「[SMS と音声ユーザーを Microsoft Authenticator のパスワードレス電話サインインに移行する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-migrate-sms-voice-passwordless-phone-sign-in)」を参照してください。
 
 既にパスキー、Windows Hello for Business、またはその他のフィッシング詐欺に強い方法でサインインしているユーザーは、これらの方法を引き続き使用できます。 ただし、SMS または音声を有効にしたままのユーザーには、対象となるデバイスにパスキーを登録するためのプロンプトが引き続き表示される場合があります。 2027 年 7 月 1 日の提供終了日は、グローバル管理者と外部ユーザーに適用されます。 内部ゲスト ユーザーはその 7 月 1 日のグループに含まれていないので、引き続き 2027 年 2 月 1 日の提供終了日に従います。 引き続き SMS または音声を使用しているテナントのユーザーを確認するには、「 テナントでアクティブな SMS または音声ユーザーを検索する」を参照してください。
 
@@ -7928,9 +7985,9 @@ Entra IDがサポートするパスワードレス認証方法の完全な一覧
 
 Important
 
-2026 年 9 月 1 日、Entra 認証方法ポリシー (AMP) または従来の MFA 設定で SMS または音声が有効になっているユーザーは、AMP のパスキーに対して自動有効になります。 対象ユーザーは、すべての種類のパスキーが許可されるパスキー プロファイルに追加されます。 登録キャンペーンの設定は、パスキーを対象とした Microsoft 管理状態に設定され、これらのユーザーは自動的に対象に含まれます。
+2026 年 9 月 1 日から、Microsoft Entra認証方法ポリシー (AMP) または従来の MFA 設定で SMS または音声が有効になっているユーザーは、AMP のパスキーに対して自動的に有効になります。 これらのユーザーは、すべての種類のパスキーを許可するパスキー プロファイルの対象です。 1 回限りの変更として、登録キャンペーンの設定は、パスキーを対象とし、これらのユーザーをスコープに含めるように**Microsoft 管理**に設定されます。
 
-これらのユーザーが次にサインインして MFA を完了すると、登録キャンペーンによってパスキーが登録されます。 既定では、ユーザーはナッジプロンプトを無制限にスヌーズできます。 これを行わない場合は、9 月 1 日より前に AMP の SMS または音声からユーザーを移動します。
+これらのユーザーが次にサインインして MFA を完了すると、登録キャンペーンによってパスキーの登録が促されます。 既定では、ユーザーにはナッジ プロンプトのスヌーズが無制限です。 自動パスキーの有効化が不要な場合は、一時的なオプトアウトを使用します。登録キャンペーンが既に**Microsoft 管理**に変更されている場合は、個別に無効にしてキャンペーンのナッジを停止します。
 
 ##### 登録キャンペーンで積極的に導入を推進する
 
@@ -7946,10 +8003,14 @@ Important
 
 #### 3. 運用上のニーズに合わせてMicrosoft Security ストアのテレフォニー プロバイダーを評価する
 
+Important
+
+「Choose Your Own テレフォニー プロバイダー (CYOT)」では、SMS ベースの単一要素認証 (SMS 1F) はサポートされません。 SMS 1F を使用している組織では、ユーザーをパスキーまたはサポートされている別の認証方法に移行する必要があります。 CYOT プロバイダーを構成しても、提供終了後にユーザーが SMS 1F を引き続き使用できるようにはなりません。
+
 Microsoftでは、可能な限り、すべてのユーザーのプライマリ移行パスとしてパスキーを使用することをお勧めします。 規制対象の業界で運用している場合、またはテレフォニー チャネルの運用上のニーズがある場合 (たとえば、帯域外 SMS を必要とする特定のコンプライアンス体制や、他の方法が機能しないシナリオなど) は、それらのユーザー セグメントに対して Microsoft Security Store を通じて利用できるテレフォニー プロバイダーを使用できます。
 
 1. テレフォニー チャネルに対して本物の規制または運用上のニーズがある特定のユーザー セグメントを特定します。 該当する規制やシナリオなどの要件を文書化します。
-2. 初期プライベート プレビュー プロバイダーである Soprano および Telesign とそのオファーについては、「 [SMS および音声認証用のテレフォニー プロバイダーの選択](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers)」を参照してください。 一般提供により、より多くのプロバイダーが利用できるようになります。
+2. Soprano や Telesign などの使用可能なプロバイダーと、[SMS および音声認証用のテレフォニー プロバイダーの選択](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers#available-telephony-providers)でその提供内容を確認します。
 3. 2026 年 10 月 30 日以降、SMS または音声の使用を継続する必要があるお客様は、Microsoft Security ストアからテレフォニー プロバイダーを選択して構成できます。
 4. 広範なロールアウトの前に、マーケットプレース フローを通じて運送業者契約を立ち上げ、パイロット グループでテストします。
 5. テナント内の他のすべてのユーザー セグメントに対して、既定では passkeys が使用されます。
@@ -7986,7 +8047,7 @@ Microsoftでは、提供終了のタイムラインに合わせた段階的な�
 
 ### 自動パスキー有効化を一時的にオプトアウトする
 
-一時的なオプトアウトは、2026 年 9 月 1 日から 2027 年 2 月 1 日までの変更で利用できます。 これにより、テレフォニー プロバイダーの構成や他の認証方法への移行などの移行アクティビティの完了中に、パスキーと登録キャンペーンの有効化を遅らせることができる。
+一時的なオプトアウトは、2026 年 9 月 1 日から 2027 年 2 月 1 日までの変更で利用できます。 これにより、テレフォニー プロバイダーの構成や他の認証方法への移行などの移行アクティビティを完了している間に、パスキーの自動有効化を停止できます。
 
 オプトアウトするには、Microsoft Graph `Policy.ReadWrite.AuthenticationMethod`アクセス許可が必要です。 Microsoft Graphを使用して認証方法ポリシーを更新し、`passkeyDynamicMigration` プロパティを `true` に設定します。
 
@@ -8003,7 +8064,9 @@ Content-Type: application/json
 }
 ```
 
-この設定を適用すると、オプトアウト期間中にテナントが自動パスキー有効化と登録キャンペーンのロールアウトから除外されます。 2027 年 2 月 1 日以降、2 月 1 日の提供終了のスコープ内のユーザーには、この設定に関係なく、標準のパスキーの移行と適用のタイムラインが適用されます。 代わりに、グローバル管理者と外部ユーザーは、2027 年 7 月 1 日の提供終了日に従います。 内部ゲスト ユーザーの廃止日は、2027 年 2 月 1 日のままです。
+この設定を適用すると、オプトアウト期間中にテナントが自動パスキー有効化から除外され、パスキー設定を編集できます。 オプトアウトでは、1 回限りの登録キャンペーンの **Microsoft managed** への変更を元に戻すことはできません。 キャンペーンのナッジを停止するには、**Entra ID**&gt;**認証方法**&gt;**登録キャンペーン**に移動し、[**編集]** を選択し、[**状態**] を **[無効]** に設定して、**[保存]** を選択します。 詳細については、「[登録キャンペーン ポリシーの構成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-mfa-registration-campaign#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center)」を参照してください。
+
+2027 年 2 月 1 日以降、2 月 1 日の提供終了のスコープ内のユーザーには、この設定に関係なく、標準のパスキーの移行と適用のタイムラインが適用されます。 代わりに、グローバル管理者と外部ユーザーは、2027 年 7 月 1 日の提供終了日に従います。 内部ゲスト ユーザーの廃止日は、2027 年 2 月 1 日のままです。
 
 テナントで、該当する提供終了日にMicrosoftマネージド SMS または音声のユーザーがまだ有効になっていて、Microsoft Security ストアを通じてテレフォニー プロバイダーを構成していない場合、それらのユーザーは SMS または音声を使用して MFA 要件を満たし、サインインを続行できなくなります。
 
@@ -8024,12 +8087,468 @@ SMS と音声の提供終了、テレフォニー プロバイダー、オプト
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-sms-voice-retirement-experience"} -->
+## Microsoft が提供する SMS と音声が廃止されるとどうなりますか - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement-experience
+- Summary: サインイン、パスワード リセット、NPS、パスキーをサポートしていないアプリなど、ユーザーと管理者の SMS と音声の提供終了エクスペリエンスについて説明します。
+
+Microsoft 提供の SMS および音声認証の廃止は、**2027 年 2 月 1 日**にロールアウトを開始します。 ユーザーに表示される内容は、登録されている方法、使用するアプリ、組織がテレフォニー プロバイダーに移行したかどうかによって異なります。
+
+この記事では、提供終了がテナントに適用された際のユーザーと管理者のエクスペリエンスについて説明します。 準備手順と完全なタイムラインについては、[既定でのパスキーと、Microsoft が提供する SMS および音声認証の廃止](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)に関するページを参照してください。
+
+### 概要
+
+主な違いは、ユーザーが SMS または音声以外の代替認証方法を既に登録 **していて、現在のサインインに使用できるかどうか**です。 別のデバイス上のデバイス バインド パスキーでは、そのパスキーが使用できないセッションの代替手段は提供されません。
+
+| ユーザーまたはシナリオ | 何が起きるか | 退職前にすべきこと |
+| --- | --- | --- |
+| ユーザーは以前に SMS または音声以外の認証方法を登録しており、現在のサインインに使用できます。 | ユーザーは、Microsoft が提供する SMS または音声ではなく、以前に登録した方法でサインインします。 廃止しても、引き続き利用するためにパスキーを登録する必要はありません。 | ユーザーのデバイス、アプリ、ポリシーを使用して、置換方法をテストします。 |
+| SMS または音声は、ユーザーが登録した唯一のサインイン方法です。 | **ユーザーは、パスキーを登録するまでサインインの完了をブロックされます。** SMS や音声による認証は、パスキー登録の際に本人確認を行うための手段に過ぎず、この要件を免除するものではありません。 | ロールアウトがテナントに到達する前に、パスキーまたはサポートされている別の方法を登録してテストします。 |
+| SMS または音声の代わりにユーザーが登録した唯一の代替手段は、現在のサインインでは使用できないデバイス バインドパスキーです。 | ユーザーは SMS または音声で ID を確認した後、このサインインに使用できるパスキーを登録するためのブロック プロンプトを受け取ります。 | 既存のパスキーを保持しているデバイスだけでなく、ユーザーが必要とするすべてのデバイスからのアクセスをテストします。 |
+| ユーザーには SMS または音声のみが登録されており、割り当てられたパスキー プロファイルでは、現在のデバイスに登録できるパスキーは許可されません。 | ユーザーには、完了できるパスキー登録の手順ではなく、退職に関するガイダンスが表示されます。 シナリオ 6 を参照してください。 | 割り当てられたプロファイルが、ユーザーが必要とするすべてのデバイスでの登録を許可することをテストします。 |
+| 当該ユーザーは、Microsoft Security Store を通じてテレフォニー プロバイダーへ移行されました。 | ユーザーは、ポリシーでサポートされているシナリオで SMS または音声を引き続き使用できます。 移行済みのユーザーについては、廃止時にパスキーの登録をブロックする必要はありません。 | プロバイダーを構成し、影響を受けるユーザーを移行し、完全なエクスペリエンスをテストします。 |
+| ユーザーは、セルフサービス パスワード リセット (SSPR) のために SMS または音声に依存します。 | SSPR は、サインインとは別個の移行をたどります。 機能するサインイン方法があっても、機能するパスワード リセット方法があるとは限りません。 | ユーザーごとに、利用可能な復旧方法を個別に確認してください。 |
+| ユーザーは、ネットワーク ポリシー サーバー (NPS) 拡張機能と RADIUS を介して接続します。 | Microsoft が提供する SMS および音声では、多要素認証 (MFA) を完了できなくなりました。 NPS では、パスキーはサポートされておらず、ユーザーにパスキーの登録を求めることもありません。 | 接続でサポートされているメソッドを登録してテストするか、サポートされているカスタマー マネージド テレフォニー オプションを構成してテストします。 |
+| 条件付きアクセス ポリシーには、SMS、音声通話、またはその両方のみを許可するカスタム認証強度が必要とされます。 | ポリシーは、サポートされているテレフォニー プロバイダーへの移行を完了していない限り、**廃止の適用が適用されたときに、スコープ内のユーザーの保護されたリソースへのサインインを直ちにブロック**します。 パスキーを登録しても、ポリシー ブロックは解決されません。 | 提供終了の前に、サポートされている交換方法を許可するように強度を更新するか、サポートされているテレフォニー プロバイダーの移行を完了してテストします。 |
+| 必要なカスタム認証強度により、SMS または音声は許可されますが、パスキー (FIDO2) は許可されません。 | パスキーを登録しても、その認証強度の要件は満たされません。 利用可能で許可された別の方法がない場合、ユーザーはブロックされたままになります。 | 強度を使用し、パスキー (FIDO2) を許可し、セキュリティ要件に基づくアクセスをテストするポリシーを確認します。 |
+| ブラウザー、デバイス セッション、アプリ、またはプロトコルは、パスキーをサポートしていません。 | ユーザーは、サポートされていないセッションでパスキーの登録を完了できません。 パスキーを他の場所に登録しても、そのセッションにサポートは追加されません。 | 互換性のある代替方法を登録してテストするか、サポートされているサインインパスを使用するか、サポートされている顧客管理型テレフォニーシステムを構成します。 |
+
+Note
+
+以前に登録した代替手段は、組織のポリシーと、ユーザーが必要とするアプリまたはプロトコルで使用できる必要があります。 メソッドがこれらの要件を満たさない場合、登録するだけでは不十分です。
+
+### 変更が適用される時期
+
+2 月 1 日はロールアウトの開始であり、すべてのテナントに変更が適用される 1 つの瞬間ではありません。
+
+| オーディエンス | サインイン廃止のロールアウト開始 |
+| --- | --- |
+| グローバル管理者と外部ユーザー以外のユーザー (社内のゲストユーザーを含む)。 | 2027 年 2 月 1 日。 |
+| グローバル管理者と外部ユーザー。 | 2027 年 7 月 1 日。 |
+
+この廃止は、パブリック クラウドと Government Community Cloud (GCC) 環境にのみ適用されます。 その他のクラウド環境は対象外です。 Azure AD B2C と Microsoft Entra 外部 ID テナントのタイムラインは、この記事の範囲外です。 [提供終了](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement-faq)に関する FAQ を参照してください。
+
+Microsoft は、各テナントにおいてサポート終了の措置が適用される具体的な日付については明示できません。 テナント固有の日付を待つのではなく、2027 年 2 月 1 日より前に組織を準備してください。 グローバル管理者と外部ユーザーの個別のロールアウトは、2027 年 7 月 1 日から開始されます。
+
+一時的なオプトアウトは、**[2026 年 9 月 1 日に開始された既定の passkeys ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)**に適用されます。これには、自動パスキー有効化やMicrosoftマネージド登録キャンペーンが含まれます。 テナントは、Microsoft が提供する SMS と音声の提供終了から除外されません。 該当するロールアウトがテナントに適用された場合でも、廃止の強制適用は引き続き行われます。
+
+### サインイン時にユーザーに表示される内容
+
+シナリオ 3 を除き、次のシナリオでは、テレフォニー プロバイダーに移行されていないユーザーについて説明します。 ブロック登録エクスペリエンスは、SMS または音声がユーザーの唯一の登録サインイン方法である場合に適用されます。 また、登録されている唯一の代替手段が、現在のサインインで使用できないデバイス バインドパスキーである場合にも適用されます。 電話番号を登録しても、単独ではブロック プロンプトはトリガーされません。
+
+#### シナリオ 1: ユーザーは、SMS または音声以外の以前に登録された方法を使用できます
+
+このシナリオは、ユーザーが SMS または音声以外の代替認証方法を既に登録 **しており、このサインインに使用できる場合に**適用されます。 SMS と音声の両方を登録しても、この条件は満たされません。 また、現在のセッションで使用できないデバイス バインド パスキーもこの条件を満たしません。シナリオ 5 を参照してください。
+
+テナントの廃止が適用されると、Microsoft が提供する SMS と音声による通常のサインインは利用できなくなります。 ユーザーは、そのサインインでサポートされ、ポリシーで許可されている場合に、以前に登録した代替手段でサインインを完了します。
+
+たとえば、認証子検証コードを既に登録してテストしているユーザーは、サポートされている場合にそのメソッドを使用できます。 ユーザーは、このサインインを続行する条件としてパスキーを登録する必要はありません。
+
+次の 5 つの画面は、左から右へ順に示した例です。 ユーザーは電子メール アドレスとパスワードを入力し、Microsoft Authenticatorからコードを入力するように求めるプロンプトを受け取ります。 [**その他のサインイン方法**] を選択した場合は、最初に [**確認コードを使用**] と [**その他のオプションを表示する**] リンクが表示されます。 **その他のオプションの表示**を選択することで、廃止された SMS や音声通話のオプションが表示できます。 両方とも無効になり、表示 **されます。このオプションはサポートされなくなりました。サポートについては、ヘルプ デスクにお問い合わせください。** ユーザーは、以前に登録した認証子検証コードを使用してサインインを完了できます。
+
+画像を選択して、5 画面のシーケンスを拡大します。
+
+[!\[認証コード プロンプトを示す 5 つのサインイン画面のスクリーンショット。\\[その他のオプションを表示する\\] の下に廃止された SMS と音声のオプションが表示されています。\](media/concept-sms-voice-retirement-experience/scenario-1-authenticator-code-flow.png)
+ 画面は左から右に、電子メール アドレス、パスワード、Microsoft Authenticator コード プロンプト、その他のサインイン方法、展開されたオプションの順に並んでいます。 コード プロンプトには、サインインするその他の方法が含まれています。 次の画面には、\[確認コードを使用する\] と \[その他のオプションを表示する\] が表示されます。 オプションを展開すると、無効になっているテキストと通話のエントリが表示され、各エントリはオプションがサポートされなくなったことを示し、ヘルプ デスクに連絡してサポートを受けることができます。 認証コードの使用は引き続き可能です。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-1-authenticator-code-flow.png#lightbox)
+
+#### シナリオ 2: SMS または音声通話がユーザーにとって唯一の手段である場合
+
+**ユーザーは、パスキーを登録するまでサインインの完了をブロックされます。** フローは次のように動作します。
+
+1. ユーザーがサインインを開始します。
+2. ユーザーは SMS または音声を使用して本人確認を行います。 この認証は、登録のための確認手順であり、通常のサインインによる SMS や音声への継続的なアクセスとは異なります。
+3. ユーザーには、パスキーの登録を求めるブロック画面が表示されます。
+4. ユーザーは、サポートされているデバイスとブラウザーでパスキーの登録を完了します。
+5. ユーザーはサインインを続行し、今後サポートされるサインインにパスキーを使用します。
+
+**テレフォニー廃止プロファイル**では、最初に、ユーザーのデバイスとブラウザーでサポートされているすべてのパスキーの種類が許可されます。 管理者は、このプロファイルを編集したり、廃止後にユーザーのプロファイルの割り当てを変更したりできます。 登録処理では、ブロック解除の確認プロンプトを含め、**常にユーザーに割り当てられたパスキープロファイルが尊重されます**。 たとえば、デバイス限定プロファイルのみにスコープが設定されているユーザーは、デバイス限定のパスキーのみを登録できます。 管理者エクスペリエンスとポリシー構成の詳細については、パスキーの設定と提供終了プロファイルを参照してください。
+
+ブロック プロンプトでは、別の認証方法を登録するオプションはありません。 ユーザーはそれをスキップしてアプリに進むことはできません。
+
+ページを閉じたり、サインインをやり直したりしても、ブロックは削除されません。 ユーザーは SMS または音声を使用して自分の ID をもう一度確認できますが、 **パスキーの登録が完了するまでサインインはブロックされたまま**です。
+
+次の画面は、SMS のみの例を示しています。 ユーザーはユーザー名とパスワードを入力し、[ **コードの送信**] を選択して、電話に送信されたコードを入力します。 これにより、パスキー登録のための本人確認が行われます。SMS を利用してアプリに進むことはできません。 **[テキスト メッセージはサポートされなくなりました**] 画面で、[**パスキーの作成**] を選択するように求められます。 選択したセットアップ画面には、**パスキーに名前を付けましょう**と、**[完了]**ボタン付きの**パスキーが作成されました**確認画面が表示されます。
+
+8 つの画面は、左から右に **1-8** のラベルが付けられます。 画面 **5** は SMS 提供終了プロンプトです。 画面 **5** と **6** の間で、ユーザーはパスキーを登録します。画面 **6** には **パスキーに名前を付けましょう** と表示されます。 画面 **7** と **8** の両方に、登録完了の確認画面が表示されます。 画像を選択すると、一連の画像が拡大表示されます。
+
+[!\[SMS による本人確認、解約の案内、パスキーの命名、登録確認の各画面をまとめた 8 つの画面のスクリーンショット。\](media/concept-sms-voice-retirement-experience/scenario-2-sms-only-passkey-flow.png)
+ 左から右に、画面 1 にユーザー名の入力が表示され、2 にパスワード エントリが表示され、3 には［Send code］が表示され、4 は SMS 確認コードを受け入れます。 画面 5 には「テキスト メッセージはサポートされなくなりました」と表示され、「パスキーを作成する」というオプションが表示されます。 画面 5 と 6 の間の「パスキーを登録」吹き出しは、表示されないセットアップ画面を表しています。 画面 6 には、「パスキーに名前を付けましょう」という文言、\[名前\] フィールド、\[次へ\] ボタンが表示されます。 画面 7 と 8 には、それぞれ「パスキーが作成されました」と表示され、\[完了\] ボタンがあります。 SMS は登録のためにユーザーの本人確認を行いますが、サインインはパスキーの登録が完了するまでブロックされたままです。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-2-sms-only-passkey-flow.png#lightbox)
+
+Important
+
+組織で別の認証方法を使用する予定がある場合は、このプロンプトを待たないでください。 該当する廃止のロールアウトが開始される前に、その移行を完了させてください。
+
+この検証手順は、パスワード リセット、NPS/RADIUS、またはパスキー登録エクスペリエンスを表示できないアプリの一般的な例外ではありません。
+
+#### シナリオ 3: ユーザーがテレフォニー プロバイダーに移行されている
+
+組織で SMS または音声を保持する必要がある場合は、Choose Your Own テレフォニー プロバイダー (CYOT) または Bring Your Own テレフォニー プロバイダー (BYOT) を使用して、サポートされているテレフォニー プロバイダーを構成します。 これらの方法を必要とするユーザーの移行を完了します。
+
+提供終了日より前に移行されたユーザーは、ポリシーでサポートされているシナリオで SMS または音声を引き続き使用できます。 そのプロバイダーを使っているという理由だけで、提供終了に伴うブロックのプロンプトを受け取りません。
+
+ユーザーの移行を完了せずにプロバイダーを構成するだけでは不十分です。 ロールアウトの前に、対象ユーザーを対象に配信テストとサインインの確認を行ってください。
+
+セットアップ ガイダンスについては、「 [SMS および音声認証用のテレフォニー プロバイダーの選択](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers)」を参照してください。
+
+テレフォニー プロバイダー (CYOT) に移行されたユーザーの場合、通常の SMS 検証フローは変更されません。 次の画面は、ユーザーがユーザー名とパスワードを入力し、[**本人確認**] で [**テキスト**] を選択し、テキスト メッセージ コードを入力してサインインを完了する画面を示しています。 **通話** は、別の確認オプションとして引き続き使用できます。 このフローでは、提供終了のためにユーザーがパスキーを登録する必要はありません。
+
+画像を選択して、4 画面シーケンスを拡大します。
+
+[!\[テレフォニー プロバイダーに移行されたユーザーの変更されていない SMS 検証フローを示す 4 つの画面のスクリーンショット。\](media/concept-sms-voice-retirement-experience/scenario-3-telephony-provider-sms-verification-flow.png)
+ ユーザーは左から右へ、ユーザー名とパスワードを入力します。 本人確認には、SMS と電話による方法があります。 ユーザーが \[テキスト\] を選択し、電話に送信されたコードを入力して、\[サインイン\] を選択します。 コード入力画面では、コードを使用した通話も利用できます。 テレフォニー プロバイダーに移行したユーザーの場合、SMS によるサインインは引き続き利用可能であり、「パスキー登録」のブロックや廃止を示すメッセージは表示されません。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-3-telephony-provider-sms-verification-flow.png#lightbox)
+
+#### シナリオ 4: ユーザーがパスキーを登録または使用できない
+
+一部のブラウザーおよびデバイス セッションでは、パスキーがサポートされていません。 Microsoft Entra IDは、現在のセッションがパスキー登録をサポートしていないことを検出します。 登録されている MFA メソッドが SMS または音声のみのユーザーの場合、[**本人確認**] 画面に無効な [**テキスト**] オプションと [**通話**] オプションが表示されます。 どちらにも **このオプションはサポートされなくなりました。aka.ms/addpasskey で別のデバイスにパスキーを追加してみるか、サポートについてはヘルプ デスクにお問い合わせください。** と表示されます。
+
+**別の認証方法を登録するために [マイ サインイン](https://aka.ms/mysignins) にアクセスする場合、SMS と音声は引き続きサポートされます。** ユーザーは、パスキーの登録を完了できない場合でも、既存の SMS または音声登録で ID を確認できます。 この登録パスは、ユーザーが認証方法の登録からロックアウトされないようにします。通常のアプリケーション サインイン用の SMS または音声は復元されません。
+
+ガイダンス画面では、ユーザーが登録をスキップしてアプリケーションへのサインインを続行することはできません。 ユーザーには、影響を受けるセッションで動作し、組織のポリシーを満たす登録済みの代替手段、またはサポートされているカスタマー マネージド テレフォニー オプションが必要です。
+
+以下の画面では、ユーザーがユーザー名とパスワードを入力し、その後、この退職に関するガイダンスを受け取る様子が示されています。 画面は、別のデバイスでパスキーを設定するには https://aka.ms/addpasskey を参照するよう示しています。 このシナリオで説明されている [My Sign-Ins](https://aka.ms/mysignins) の別の復旧パスを使用すると、ユーザーは別の認証方法を登録できます。
+
+画像を選択して、3 画面シーケンスを拡大します。
+
+[!\[SMS と音声オプションが無効な 3 つのサインイン画面のスクリーンショット。別のデバイスにパスキーを追加するためのガイダンス。\](media/concept-sms-voice-retirement-experience/scenario-4-retirement-guidance-flow.png)
+ ユーザーは左から右にユーザー名とパスワードを入力し、次に \[本人確認\] が表示されます。 テキストと通話は無効です。 各オプションは、サポートされなくなったことを示し、aka.ms/addpasskey で別のデバイスにパスキーを追加するか、ヘルプ デスクに連絡してサポートを受けるようお勧めします。 この画面では、SMS または音声でアプリケーションに進む方法は提供されていません。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-4-retirement-guidance-flow.png#lightbox)
+
+別のブラウザーまたはデバイスでパスキーを登録しても、元のセッションではパスキーがサポートされません。 ユーザーは、ある環境でパスキーを使用できますが、別の環境で別のメソッドが必要な場合があります。
+
+提供終了の前に、 [パスキー互換性マトリックス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-fido2-compatibility)を使用して、影響を受けるすべてのブラウザーとデバイスの組み合わせを確認してください。 登録を行い、これらのセッションでサポートされている代替手段をテストします:
+
+- Microsoft Authenticator のプッシュ通知。
+- [Microsoft Authenticatorを使用したパスワードなしの電話によるサインイン](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-phone)。
+- Microsoft Authenticatorからの確認コードなど、時間ベースのワンタイム パスワード (TOTP)。
+
+この方法は、影響を受けるセッションでサポートされ、ユーザーに対して有効にされ、適用可能な条件付きアクセス ポリシーと認証強度によって許可されている必要があります。 Microsoft Authenticatorのインストールだけでは不十分です。ユーザーは、関連する登録とセットアップを完了する必要があります。
+
+SMS または音声が引き続き必要な場合は、サポートされている [カスタマー マネージド テレフォニー プロバイダー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers) を構成し、影響を受けるユーザーの移行を完了します。 提供終了の前に、ユーザーが必要とする同じブラウザーとデバイスの組み合わせをテストします。 カスタマー マネージド テレフォニーは、個別の SMS または音声パスを提供します。パスキーのサポートは追加されません。
+
+ユーザーがこの画面に到達した場合は、自分の [サインイン](https://aka.ms/mysignins) に誘導し、既存の SMS または音声登録を使用して ID を確認し、別の方法を登録してもらいます。 登録を完了できない場合、またはサインインできない場合は、サポート チームにお問い合わせください。 登録をスキップするように指示したり、別の SMS コードを使用すればアプリケーションに進めると思い込んだりしないでください。 置き換え方法が、プライマリ ブラウザーだけでなく、実際のセッションとアクセス ポリシーで動作することを確認します。
+
+#### シナリオ 5: ユーザーの唯一の代替手段は、別のデバイス上のデバイス バインド パスキーです
+
+ユーザーには SMS または音声が登録されていますが、登録されている他の認証方法はデバイス バインドパスキーのみです。 現在のサインインでそのパスキーが利用できない場合、そのパスキーが登録されているだけでは、パスキー入力の要求が表示されるのを防ぐことはできません。
+
+たとえば、ユーザーがWindowsデバイスでWindows Hello for Businessを使用しており、SMSが登録されている場合などです。 退職の通知がテナントに届くと、そのテナントは、Windows Hello for Business の資格情報が利用できない iPhone でサインインします。 そのサインインに使用できる他の登録済みメソッドはありません。
+
+ユーザーは SMS または音声を使用して ID を確認し、このサインインに使用できる **パスキーを登録するためのブロック プロンプト** を受け取ります。 続行する前に、パスキーの登録を完了する必要があります。 SMS または音声では、この ID 検証手順がサポートされます。通常の SMS または音声サインインが再び有効になるわけではありません。
+
+これは、サポートされていない登録セッションとは異なります。iPhone の例には、ユーザーの割り当てられたプロファイルで許可されているパスキー登録パスがありますが、ユーザーの既存のデバイスバインド資格情報は使用できません。 現在のセッションでパスキーの登録がサポートされていない場合、ユーザーには シナリオ 4 で説明されている提供終了ガイダンスが表示されます。 割り当てられたプロファイルで、ユーザーがそのデバイスに登録できるパスキーが許可されていない場合は、 シナリオ 6 を参照してください。
+
+次の選択した画面は、ユーザーがユーザー名とパスワードを入力し、[**Text**] を選択し、SMS コードを入力して ID を確認する画面を示しています。 **テキスト メッセージはサポートされなくなった**画面で、[**パスキーの作成**] を選択するように求められます。 選択したセットアップ画面には、**パスキーに名前を付けましょう**、その後に **パスキーが作成されました** と **[完了]** ボタンが表示されます。 SMS は、アプリへの継続的なサインインではなく、ID 検証手順をサポートします。
+
+7 つの画面は、左から右に **1 から 7** のラベルが付けられます。 画面 **5** は SMS 提供終了プロンプトです。 画面 **5** と **6** の間で、ユーザーはパスキーを登録します。画面 **6** には **パスキーに名前を付けましょう** と表示されます。 画面 **7** に、登録完了の確認が表示されます。 画像を選択すると、一連の画像が拡大表示されます。
+
+[!\[既存のパスキーが使用できない場合の SMS 検証と必要なパスキーの登録を示す 7 つの画面のスクリーンショット。\](media/concept-sms-voice-retirement-experience/scenario-5-sms-passkey-registration-flow.png)
+ 画面 1 はユーザー名の入力を示し、2 はパスワード 入力を示しています。 画面 3 では「テキスト」と「通話」の選択肢が表示され、画面 4 では本人確認用の SMS コードを入力します。 画面 5 には「テキスト メッセージはサポートされなくなりました」と表示され、「パスキーを作成する」というオプションが表示されます。 画面 5 と 6 の間の「パスキーを登録」吹き出しは、表示されないセットアップ画面を表しています。 画面 6 には、「パスキーに名前を付けましょう」という文言、\[名前\] フィールド、\[次へ\] ボタンが表示されます。 画面 7 では、パスキーが作成されたことの確認と、\[完了\] ボタンが表示されます。 ユーザーは、サインインを続行する前にパスキーの登録を完了する必要があります。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-5-sms-passkey-registration-flow.png#lightbox)
+
+### カスタム認証の強度を設定すると、パスキーによるサインインが利用できなくなる場合があります
+
+Warning
+
+**ユーザーが廃止の強制適用の対象となると、SMS、音声、またはその両方のみを許可する条件付きアクセス ポリシーは、直ちにそのユーザーに対するブロック ポリシーになります。** これは、サポート対象のテレフォニー プロバイダーへの移行を完了していない、ポリシーの対象ユーザーに適用されます。 通常のMicrosoftで提供されるサインインでは、許可されているメソッドが使用できないため、ポリシーは保護するリソースへのアクセスをブロックします。 パスキーを登録しても、必要な認証強度によってパスキー (FIDO2) が除外される場合、このブロックは削除されません。
+
+パスキー登録は、条件付きアクセスをオーバーライドしません。 SMS または音声を許可するがパスキー (FIDO2) を除外するカスタム認証強度がポリシーに必要な場合、パスキーを登録してもそのポリシーは満たされません。 強度を満たす別の使用可能な方法がないユーザーはブロックされたままであり、管理者の支援が必要です。
+
+| 必要なカスタム認証の強度 | passkey サインインに対する影響 |
+| --- | --- |
+| SMS、音声、またはその両方のみを許可します。 | サポートされているテレフォニー プロバイダーへの移行を完了していない限り、提供終了の強制適用の対象となる対象範囲内のユーザーのサインインは直ちにブロックされます。 登録されたパスキーは、この強度を満たすことはできません。 |
+| パスキー (FIDO2) を許可します。 | パスキーの使用は、その強度に応じて許可されますが、その他の適用されるすべてのポリシーと要件に従うものとします。 |
+| パスキー (FIDO2) は許可されません。 | パスキーは、登録が成功した後でも、強度要件を満たしません。 ポリシーを更新するには、ユーザーが別の利用可能な許可された方法を利用するか、管理者のにしよる操作が必要です。 |
+
+運用終了前に、SMS や音声認証は許可するが、パスキー (FIDO2) は許可しないカスタム認証の強度設定を確認してください。 各強度を必要とする条件付きアクセス ポリシーと、対象となるユーザーとリソースを特定します。 影響を受ける強度を見つけると、組織内のすべてのユーザーが影響を受けるわけではありません。
+
+Microsoft Entra 管理センターでは、影響を受ける認証強度については、**Entra ID**&gt;**認証方法**&gt;**認証強度**の下に表示されます。 セキュリティとコンプライアンスの要件を確認した後、許可されたメソッドとしてパスキー (FIDO2) を追加し、変更を保存します。 構成ガイダンスについては、「 [条件付きアクセス認証の強度の概要](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths)」を参照してください。
+
+影響を受けるポリシーの下で、代表的なユーザーを対象にテストします。 パスキーの登録と保護されたリソースへのアクセスの両方を確認します。 登録に成功してもサインインがブロックされたままの場合は、影響を受けるユーザーとヘルプデスクに何をすべきかを伝えます。
+
+### My Sign-Ins の変更点
+
+テナントでサインインの有効期限が到来すると、Microsoft が提供する SMS と音声による登録については、以下の変更が適用されます。
+
+- 既存の SMS と音声の登録は無効または灰色で表示されます。
+- ユーザーは、これらの登録の電話番号を編集したり置き換えたりすることはできません。
+- ユーザーは、新しい認証方法として SMS または音声を追加できません。
+- **ログイン方法の追加**では、SMS と音声通話は削除または無効化されています。
+
+これらの制限により、電話の登録を追加または編集できなくなります。 ユーザーが既存の SMS または音声登録を使用して [マイ サインイン](https://aka.ms/mysignins) にアクセスし、パスキー登録がサポートされていない場合に別の方法を登録することを防ぐことはありません。 「シナリオ 4: ユーザーがパスキーを登録または使用できない」を参照してください。
+
+既存の電話登録は、SSPR の動作 で説明されている個別の猶予期間中も、SSPR で引き続き使用できます。 [My Sign-Ins](https://aka.ms/mysignins) の無効な登録を、SSPR の猶予期間が終了したことを示す証拠と解釈しないでください。
+
+### 管理者に表示される内容
+
+管理者エクスペリエンスは、組織が移行を完了するまでの間、ID 検証とパスキー登録パスを保護します。 廃止後に有効な SMS または音声設定は、その方法が Microsoft 提供の通常のサインインで引き続き利用できるままであることを意味するわけではありません。
+
+#### SMS と音声ポリシーの設定
+
+テレフォニー プロバイダーが構成されていないテナントでリ廃止が発生した場合:
+
+- SMS と音声は、ID 検証とブロック パスキー登録フローをサポートするために、既に有効になっている場所で有効なままです。
+- **Enable と Target** グループ ターゲット コントロールは読み取り専用になります。 このロックが適用されている間、含まれているグループまたは除外されたグループを追加または削除することはできません。
+- メソッドのオンとオフを切り替えることができます。
+- 提供終了バナーでは、制限について説明し、移行ガイダンスへのリンクを提供します。
+
+Warning
+
+SMS や音声通話を無効にする前に、影響を受けるユーザーが代替手段を確実に利用できるようにしてください。 パスワード リセットの対応状況も確認してください。 メソッドをオフにすることは、そのメソッドのユーザーの移行に代わるものではありません。
+
+[!\[廃止バナー、使用可能な有効化スイッチ、および読み取り専用グループ ターゲット コントロールを含む SMS 設定のスクリーンショット。\](media/concept-sms-voice-retirement-experience/sms-settings-read-only-targeting.png)
+ SMS 設定ページには、Microsoft 提供の SMS および音声認証が廃止予定であることを示すバナーが表示されます。 バナーには、管理者はメソッドのオンとオフを切り替えることができるが、ターゲット設定は読み取り専用であり、グループを追加できないというメッセージが表示されます。 廃止に関するガイダンス、パスキーの登録、顧客所有の通信機器の設定へのリンクが掲載されています。 Enable スイッチがオンで使用可能です。 ロック メッセージは、グループを追加または削除できないことを示します。 \[グループの追加\] コントロールと既存のグループ設定は無効になっています。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/sms-settings-read-only-targeting.png#lightbox)
+
+*ターゲット設定は読み取り専用ですが、管理者はメソッドをオフにできます。*
+
+#### パスキーの設定と廃止プロファイル
+
+廃止の適用時に、1 回限りの移行でパスキーがオンになり、Microsoft 提供の SMS と音声の対象となるグループから**Telephony Retirement Profile**が作成されます。 これにより、これらのメソッドのみに依存していたユーザーは、次回のサインイン時にパスキーを登録できます。
+
+廃止時期が到来する前に CYOT または BYOT への移行を完了したテナントは、これらの提供終了に基づく変更の対象になりません。 CYOT と BYOT の移行に関する FAQ を参照してください。
+
+プロファイル:
+
+- SMS または音声を対象とするグループが含まれており、最初はすべてのパスキーの種類を許可します。
+- 意図的な既存のパスキー のターゲット設定を削除せずに、ソースの除外を考慮します。
+- 管理者が作成したパスキー プロファイルを置き換えるのではなく、共存します。
+- 管理者が編集、再割り当て、または削除できます。 パスキーをオフにすることもできます。
+
+プロファイル名は、新しいMicrosoft Entra グループの名前ではありません。 これは、影響を受けるすべての個々のユーザーの一覧ではなく、ポリシーのターゲット設定を表します。
+
+ターゲットの設定は、廃止がテナントに到達した時点で一度取得されます。移行処理によって再度更新されることはありません。 SMS と音声をオフにしたり、プロバイダーを構成したりしても、プロファイルが自動的に削除されたり、そのターゲット設定が再計算されたりすることはありません。
+
+**ユーザーに割り当てられたパスキー プロファイルは、ユーザーが登録できる内容の信頼できるソースです。** これらの割り当てを変更しても、登録されているメソッドが SMS または音声のみのユーザーに対するブロック終了プロンプトは削除されません。 プロンプトには引き続きパスキー登録が必要ですが、登録は現在そのユーザーに割り当てられているプロファイルに従います。必ずしも元 **のテレフォニー提供終了プロファイル**とは限りません。
+
+パスキーは、Web 認証 API (WebAuthn) と FIDO2 標準に基づく最新のフィッシング耐性認証方法を提供します。 Web 登録中、ブラウザーは [WebAuthn](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API) を使用してユーザーのデバイスまたは認証子と連携してパスキーを作成します。 廃止の通知により登録が開始されますが、これはブラウザーやデバイスでの処理に取って代わるものではなく、またユーザーに割り当てられたパスキー プロファイルをバイパスするものでもありません。
+
+制限の厳しいプロファイルでは、ユーザーが登録できるパスキーが狭くなるため、登録が複雑になる可能性があります。 パスキーは、ユーザーに割り当てられたプロファイルの要件を満たし、ユーザーのデバイスとブラウザーでサポートされている必要があります。 影響を受けるユーザーの割り当てを変更する前に、対象のプロファイル、デバイス、ブラウザーでの登録をテストします。
+
+Warning
+
+管理者は、自分の責任でこれらの設定を編集できます。 パスキーをオフにしたり、**Telephony Retirement Profile** を削除したりすると、影響を受ける一部のユーザーが自分のアカウントからロックアウトされる可能性があります。 プロファイルまたはその割り当てを変更する前に、それらのユーザーが引き続き機能するサインインおよび登録の手段を持っていることを確認します。
+
+次の例では、前に示した SMS ポリシーに **Sales** と **Field operations** が含まれていました。 この移行により、両グループでパスキーが利用可能になり、両グループが**テレフォニー廃止プロファイル**に割り当てられます。 既存の **Chickens** グループは、引き続き独自の **デバイス バインド** プロファイルを保持します。
+
+提供終了プロファイルの割り当ては、別のパスキー プロファイルに既に割り当てられているグループの場合でも、追加的です。 たとえば、 **販売** または **フィールド操作** が提供終了前に **デバイス バインド** プロファイルに割り当てられた場合、移行では、そのグループも **テレフォニー提供終了プロファイル**に追加されます。 グループは、廃止後も両方のプロファイルに引き続き適用されます。既存の割り当ては置き換えられません。
+
+[!\[テレフォニー提供終了プロファイルに割り当てられている有効なパスキー、編集可能なコントロール、および販売およびフィールド操作のスクリーンショット。\](media/concept-sms-voice-retirement-experience/passkey-retirement-profile-group-targeting-preview.png)
+ パスキー (FIDO2) 設定ページには、\[有効\] が \[オン\] に設定されています。 この対象では、「Sales」と「Field operations」が「テレフォニーの提供終了プロファイル」に割り当てられています。 Chickens はデバイスに紐付けられたプロファイルを保持します。 ターゲット、プロファイル セレクター、削除コントロール、［保存］を利用できます。 廃止バナーは、1 回限りの移行について説明し、管理者はプロファイルを編集、再割り当て、または削除したり、パスキーをオフにしたりすることができ、パスキーをオフにしたり、プロファイルを削除したりすると、一部のユーザーがロックアウトされる可能性があることを警告します。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/passkey-retirement-profile-group-targeting.png#lightbox)
+
+*この提供終了プロファイルにより、以前は SMS の対象となっていた営業部門とフィールド業務部門の従業員は、引き続きパスキー登録の対象となります。*
+
+**構成** タブには、移行によって作成されたプロファイルと既存のプロファイルが表示されます。 その設定と削除コントロールは、管理者が使用できます。
+
+[!\[パスキーが無効になっている場合、またはプロファイルが削除された場合の編集可能なテレフォニー提供終了プロファイルとロックアウト警告のスクリーンショット。\](media/concept-sms-voice-retirement-experience/passkey-retirement-profile-configuration-preview.png)
+ \[構成\] タブには、「デフォルトのパスキープロファイル」、「テレフォニー提供終了プロファイル」、「デバイスのバインド」が一覧表示されます。 説明には、テレフォニー提供終了プロファイルが、SMS と音声を対象とするグループからの 1 回限りの移行によって作成されたことが示されています。 これにより、デバイス バインドパスキーと同期パスキーが許可され、構成証明とキー制限の両方が \[いいえ\] に設定されます。 その設定と削除コントロールを使用できます。 提供終了バナーは、パスキーをオフにするかプロファイルを削除すると、一部のユーザーが自分のアカウントからロックアウトされるという警告を繰り返します。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/passkey-retirement-profile-configuration.png#lightbox)
+
+*管理者は提供終了プロファイルを編集または削除できますが、削除すると、影響を受けるユーザーがアカウントロックアウトのリスクにさらされる可能性があります。*
+
+##### シナリオ 6: パスキー プロファイルで現在のデバイスでの登録が許可されない
+
+退職後、管理者はユーザーのパスキー プロファイルの割り当てを変更します。 たとえば、ユーザーのスコープは、aAGUID 許可リストが iPhone に登録できないWindowsで Microsoft Entra パスキーを許可するプロファイルのみに限定されます。 管理者は、より広範な **テレフォニー提供終了プロファイル**へのユーザーの割り当てを削除します。そのため、プロファイルでは、このユーザーの他のパスキーの種類が許可されなくなります。
+
+ユーザーはSMSしか登録しておらず、その後iPhoneでサインインします。 iPhone は他のパスキーにも対応していますが、割り当てられたプロファイルでは、ユーザーがそこにパスキーを登録することはできません。 **リタイアメント フローは、プロファイルの制限を尊重します。ユーザーが別の許可されていないパスキーを登録できないようになっています。**
+
+ユーザーには、シナリオ 4 と同じ廃止ガイダンスの手順が表示されます。具体的には、ユーザー名の入力、パスワードの入力、そして**テキスト**と**通話**のオプションが無効化された状態で**本人確認**を行う手順です。 このガイダンスでは、別のデバイスでのパスキーの設定やヘルプデスクへの問い合わせについて説明しています。 SMS では、ユーザーは制限を回避してアプリに進むことはできません。
+
+シナリオ 4 で使用したのと同じ 3 画面シーケンスを拡大するには、イメージを選択します。
+
+[!\[無効になっている SMS と音声サインイン オプションのスクリーンショット。別のデバイスにパスキーを追加したり、ヘルプ デスクに問い合わせるガイダンスを示しています。\](media/concept-sms-voice-retirement-experience/scenario-4-retirement-guidance-flow.png)
+ ユーザーは左から右にユーザー名とパスワードを入力し、次に \[本人確認\] が表示されます。 テキストと通話は無効です。 各オプションでは、aka.ms/addpasskey で別のデバイスにパスキーを追加するか、ヘルプ デスクに連絡することをお勧めします。 これは、割り当てられたパスキー プロファイルが現在のデバイスでの登録を許可しない場合にここで使用されるシナリオ 4 で示されているのと同じガイダンスです。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/media/concept-sms-voice-retirement-experience/scenario-4-retirement-guidance-flow.png#lightbox)
+
+シナリオ 5 とは異なり、このユーザーは iPhone で許可されているパスキー登録パスを持っていません。 割り当てられたプロファイルを確認し、ユーザーの実際のデバイス上で、要件を満たす登録およびサインインのフローをテストしてください。 代替方法の復旧ガイダンスについては、 シナリオ 4 を参照してください。
+
+#### 設定が再び編集可能になったとき
+
+以下の表は、提供終了がテナントに到達した後の管理者の操作手順をまとめたものです。 両方の方法をオフにした場合でも、廃止ロックされた SMS と音声グループ ターゲティングは、テレフォニー プロバイダー (CYOT) を構成するまで読み取り専用のままになります。 パスキーの設定と提供終了プロファイルは編集可能なままです。
+
+| テナントの状態 | SMS と音声の設定 | パスキーの設定 |
+| --- | --- | --- |
+| プロバイダーなし。SMS または音声は引き続き有効です。 | グループのターゲット設定は読み取り専用です。 メソッド スイッチは、メソッドのオンとオフを切り替えるために引き続き使用できます。 | パスキーの設定と提供終了プロファイルは編集可能です。 変更すると、ユーザーがアカウントロックアウトのリスクにさらされる可能性があります。 |
+| SMS も通話もオフになっており、プロバイダーが設定されていません。 | グループのターゲット設定は読み取り専用のままです。 メソッド スイッチは、メソッドのオンとオフを切り替えるために引き続き使用できます。 | パスキーの設定は編集可能なままです。 SMS と音声通話をオフにしても、提供終了プロファイルは自動的に削除されません。 |
+| テレフォニー プロバイダーが構成されている。 | メソッド スイッチとグループ ターゲティングは編集可能です。 ユーザーの移行を完了し、テスト環境の提供を行います。 | パスキーの設定は編集可能なままです。 プロバイダーを構成しても、提供終了プロファイルは自動的に削除されません。 |
+
+提供終了に達したときに SMS または音声が有効になっていないテナントは、これらの提供終了ターゲティング ロックまたは新しい提供終了プロファイルを受け取りません。
+
+#### 登録キャンペーンと廃止適用の比較
+
+登録キャンペーンでは [、早期パスキー登録が推奨されます](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)。 廃止適用とは区別されます。
+
+Note
+
+**廃止の適用には、登録キャンペーンとはまったく別のナッジが用いられています。 登録キャンペーンの設定では、この有効期限切れの通知を制御したり無効にしたりすることはできません。** このキャンペーンでは、別の登録済みサインイン方法を持つユーザーに対しても、スヌーズ可能なリマインダーを表示できます。 SMS または音声通話のみを利用するユーザーの場合、個別の退職確認画面が表示されると、**パスキーの登録が完了するまでログインができなくなります**。 また、ユーザーの唯一の代替手段が、現在のサインインでは利用できないデバイス バインド パスキーである場合にも適用されます。 このプロンプトによる登録では、ユーザーの割り当てられたパスキー プロファイルが引き続き考慮されます。
+
+キャンペーン設定を変更したり、一時的なオプトアウトを利用したりしても、廃止の適用は解除されません。
+
+### SSPR はどうなりますか
+
+サインインとセルフサービスパスワードリセットは別々です。 ユーザーはサインイン アクセスを保持でき、忘れたパスワードをリセットする機能を失うことがあります。
+
+**サインイン時にパスキーを登録しても、ユーザーは自動的に SSPR の対象にはなりません。** 回復方法とポリシーを個別に確認します。
+
+#### SSPR には個別の猶予期間があります
+
+SSPR には、**テナント固有の 50 日間の猶予期間があります**：
+
+| 段階 | Sign-in | SSPR |
+| --- | --- | --- |
+| 該当するサインイン機能の提供がテナントに展開される前。 | 既存の動作が適用されます。 | 既存の有効な復旧ポリシーが適用されます。 |
+| サインインの廃止がテナントに適用されます。 | 通常のMicrosoftで提供される SMS と音声サインインは終了となります。 前述のブロック シナリオのユーザーは、本人確認を行い、サインインを続行する前にパスキーを登録します。 | 該当する 50 日間の猶予期間が開始されます。 既存の SMS と音声の復旧作業は、効果的なポリシーのもとで引き続き行われます。 |
+| 適用される SSPR 猶予期間は、50 日後に終了します。 | サインインの廃止は引き続き有効です。 | Microsoft が提供する SMS と音声通話は、、回復方法として使用できません。 ユーザーには、十分な適格な代替手段またはサポートされているプロバイダーベースの回復パスが必要です。 |
+
+グローバル管理者と外部ユーザーには、2027 年 7 月 1 日に開始されるロールアウトに関連付けられた個別の猶予期間があります。 SSPR タイマーは、一般ユーザー向けの展開時には開始されません。
+
+2 月 1 日時点の SSPR の基準日を、一律に算出しないでください。 開始は、該当するロールアウトがテナントに到達するタイミングによって異なります。
+
+#### 登録と更新のプロンプトは猶予期間が終了する前に変更されます
+
+テナントにサインインの期限が到来した場合:
+
+- SSPR では、ユーザーに SMS または音声の登録または更新を求めるためにサインインを中断することはなくなりました。
+- SMS と音声は、SSPR 登録割り込みを表示するかどうかを決定する際には考慮されません。
+- SMS および音声の更新を促す通知は停止します。
+- 登録と更新のプロンプトは、他の対象となる方法についても引き続き表示されます。
+- SMS または音声がユーザーが登録できる唯一の方法である場合、その SSPR 登録割り込みは表示されません。
+
+これらの変更は、50 日間の猶予期間の終了時ではなく、サインインの廃止から始まります。 電話登録プロンプトを待つのではなく、事前に代替復旧登録を準備します。
+
+#### 猶予期間が終了したときにユーザーに表示される内容
+
+https://aka.ms/ssprでは、Microsoft提供された SMS と音声は、使用可能な回復オプションから削除されます。
+
+| 残りの復旧範囲 | ユーザー エクスペリエンス |
+| --- | --- |
+| ユーザーには、ポリシーに準拠する十分なメソッドがあります。 | ユーザーは、残りの対象となる方法を確認し、既存のリセット フローを続行します。 |
+| ユーザーには、条件を満たすメソッドが十分ではありません。 | ユーザーには、登録されたメソッドが不十分である旨の既存のエラーが表示され、管理者に連絡するよう指示されます。 |
+| ユーザーには、サポート対象のプロバイダーが提供する SMS または音声による復旧手段が用意されています。 | プロバイダーに基づく個別の復旧パスは、有効な構成で引き続き使用できます。 |
+
+1 方式ポリシーの場合、ユーザーは、Microsoft 提供の SMS と音声が削除された後に、少なくとも 1 つの適格な方法が必要です。 2 方式ポリシーの場合、ユーザーには 2 つの有効な方法が必要です。
+
+すべての登録を独立した回復方法としてカウントしないでください。 たとえば、Microsoft Authenticatorメソッドと OATH メソッドは、必ずしも 2 つのメソッドの要件に対して個別にカウントされるとは限りません。 [Microsoft Entra のセルフサービスによるパスワードリセットの仕組み](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-howitworks)に記載されているルールを確認してください。
+
+#### セキュリティで保護されたサインイン後のパスワードの変更は別のオプションです
+
+この廃止措置によって、[セキュアなサインイン後のパスワード変更](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-howitworks?tabs=secure-sign-in)が自動的に有効になるわけでも、復旧ポリシーが書き換えられるわけでもありません。 管理者は、テナント内のユーザーに対してこのオプションを有効にする必要があります。
+
+この機能を使用すると、対象ユーザーは、パスキーなどのサポートされているパスワードなしの方法でサインインした後、現在のパスワードを入力せずに、[セキュリティ情報](https://aka.ms/mysignins)の**マイ サインイン**からクラウド パスワードを変更できます。 SSPR とは別であり、SSPR の登録は必要ありません。
+
+この機能が有効になっているテナントの SSPR のエントリ ポイントにバナーが表示されます。 **パスワードを忘れた**は、[My Sign-Ins](https://aka.ms/mysignins) に自動的にリダイレクトされません。
+
+### NPS と RADIUS はどうなりますか
+
+該当する廃止のロールアウトがテナントに到達すると、Microsoft が提供する SMS と音声を使用して、NPS で保護された接続の MFA を完了できなくなります。 これには、Azure VPN Gatewayポイント対サイト RADIUS 接続、リモート デスクトップ Gateway、および Microsoft Entra MFA で NPS を使用するその他の VPN 展開が含まれます。
+
+**NPS では、パスキー認証をサポートしておらず、パスキー登録プロンプトは表示されません。** パスキーを他の場所に登録しても、NPS で保護された接続へのアクセスは復元されません。 ユーザーは、パスキーを使用してブラウザーで正常にサインインできても、VPN 接続では依然として SMS または音声に頼ることがあります。
+
+別の使用可能な、サポートされている MFA メソッドまたは構成されたカスタマー マネージド テレフォニー オプションがないユーザーは、接続を完了できないため、管理者の支援が必要です。
+
+#### 別の方法は接続によって異なります
+
+クライアント、認証プロトコル、NPS 拡張機能の構成でサポートされている方法を選択します。 TOTP は、すべてのデプロイに代わる手段ではありません。
+
+| Connection | サポート対象の代替ガイダンス |
+| --- | --- |
+| Azure VPN Gateway の NPS を使用したポイント対サイト接続の RADIUS 認証 | Microsoft Authenticatorプッシュ通知など、サポートされている方法を使用します。 文書化された統合では、TOTP を含む VPN クライアントでのコード入力を必要とするメソッドはサポートされていません。 [MFA Azure VPN Gateway NPS を使用した RADIUS 認証を参照](https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-radius-mfa-nsp)してください。 |
+| NPS を使用した リモート デスクトップ Gateway。 | Microsoft Authenticator承認/拒否プッシュ通知を使用します。 ゲートウェイでは検証コード エントリ エクスペリエンスが提供されないため、このフローでは TOTP はサポートされていません。 [NPS 拡張機能を使用した リモート デスクトップ Gateway](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-nps-extension-rdg)を参照してください。 |
+| NPS を使用したその他の VPN 展開。 | Microsoft Authenticatorプッシュ通知を使用するか、クライアントと認証プロトコルでサポートされている場合にのみ TOTP を使用します。 [VPN 認証については、NPS 拡張機能を](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-nps-extension-vpn)参照してください。 |
+
+NPS では、Authenticator の番号の照合はサポートされていません。 プッシュ通知の承認/拒否を必要とする展開の場合は、 [NPS 構成ガイダンス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-nps-extension#determine-which-authentication-methods-your-users-can-use) を確認して、ユーザーがサポートされていない TOTP チャレンジに誘導されないようにします。
+
+NPS 接続フローの外部で代替方法の登録を完了します。 VPN やリモート デスクトップサインインに依存してユーザーを登録しないでください。 各接続タイプについて、代表的なユーザーを用いて実際にテストを行ってください。ブラウザーでのサインインが成功しただけでは、NPS へのアクセスの正常性を確認したことにはなりません。
+
+#### NPS のカスタマー マネージド テレフォニー
+
+SMS または音声が引き続き必要な場合は、テナントで使用可能な場合は、影響を受けるユーザーに対してサポートされている [カスタマー マネージド テレフォニー プロバイダー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers) を構成します。 テナントでの運用終了が迫る前に、NPS で保護された接続の移行を完了し、テストを行ってください。
+
+カスタマー マネージド テレフォニーでは、クライアントでサポートされている方法は変更されません。 すべてのテレフォニー オプションがすべての NPS フローで機能すると想定するのではなく、プロバイダー、デプロイ、接続を一緒に検証します。
+
+### パスキーをサポートしていないアプリとプロトコル
+
+Passkey のサポートは、テナントだけでなく、完全なサインイン パスのプロパティです。 アプリ、プロトコル、ブラウザーまたはブローカー、デバイス、テナント ポリシーをまとめて確認します。
+
+ユーザーがサポートされているブラウザーでパスキーを使用してMicrosoft Entra IDにサインインできる場合でも、アプリでパスキーのサポートが不足している可能性があります。 同様に、登録エクスペリエンスを表示できないクライアントは、既存のフロー内でそのエクスペリエンスを完了できません。
+
+| 状況 | 準備 |
+| --- | --- |
+| サポートされているパスキー サインイン パスは存在しますが、現在のクライアントはそれを使用していません。 | サポートされているパスを使用するようにアプリまたはクライアントを更新または再構成してから、テストします。 |
+| アプリまたはプロトコルは、別の非電話メソッドをサポートしています。 | 廃止前に、そのメソッドを登録してテストします。 また、組織のポリシーを満たす必要もあります。 |
+| サポートされるシナリオでは、SMS または音声が必要です。 | サポートされているカスタマー マネージド テレフォニー プロバイダーを構成し、ユーザーを移行して、実際の接続をテストします。 NPS 固有の制限については、「NPS と RADIUS で何が起こるか」を参照してください。 |
+| 互換性のある方法やサポートされているサインイン パスはありません。 | 提供終了前にアクセス ソリューションを変更してください。 テストしない場合、廃止されたメソッドに依存しているユーザーは、正常に動作する手段を失います。 |
+
+別のデバイスにパスキーを登録すると、サポートされているパスキー サインイン用にユーザーを準備できます。互換性のないプロトコルを修復したり、元のアプリへのアクセスを保証したりすることはありません。
+
+条件付きアクセスを弱めたり、廃止対応の回避策として MFA をオフにしたりしないでください。 セキュリティ要件を満たす代替パスをテストします。
+
+### 組織を準備する
+
+該当する廃止手続きの開始前に、以下の事項を完了してください:
+
+1. **影響を受けるユーザーとアプリケーションを特定します。** SMS/音声のみのユーザーと、唯一の代替手段が、必要な別のデバイスでは利用できないデバイス バインド パスキーであるユーザーを特定します。 登録された代替手段が、必要なサインイン環境ごとに機能するかどうかを確認します。 NPS/RADIUS と、パスキーをサポートしていないアプリを含めます。
+2. **シナリオごとにサインイン方法を選択してください。** サポートされているパスキーを優先します。 必要に応じて、サポート対象の別の方法を登録するか、該当するシナリオをテレフォニー プロバイダーに移行してください。
+3. **カスタム認証の強度を確認します。** SMS または音声を許可するが、パスキー (FIDO2) を除外するポリシーを特定します。 影響を受ける認証強度を更新し、置換方法がセキュリティ要件を満たしていることをテストします。
+4. **復旧状況については別途確認してください。** Microsoftが提供する電話による確認方法が対象外となった後、SSPR の要件を満たさなくなるユーザーを特定します。 パスキーの移行によって復旧が解決されるとは限りません。
+5. **登録とテストを完了します。** ユーザーの実際のデバイス、アプリケーション、ポリシー、回復パスをテストします。
+6. **管理者の変更を確認します。** 適用時にロックされる設定と、SMS または音声をオフにした場合の動作について説明します。
+7. **ヘルプデスクの準備を整えてください。** 失敗したパスキーのセットアップ、サポートされていないクライアント、NPS 検証の問題、および不十分な SSPR メソッドに関する手順を提供します。
+8. **日付とアクションを伝えます。** 2 月と 7 月の対象グループ、および各テナントの個別の SSPR 移行を区別します。
+
+移行手順については[廃止の概要](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)を、準備状況の確認には[認証方法のアクティビティ レポート](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-methods-activity)を活用してください。
+
+### よく寄せられる質問
+
+次の回答では、一般的な退職に関するケースと、考慮する必要のあるポリシーの変更について説明します。
+
+| Question | 説明と次の手順 |
+| --- | --- |
+| 別のメソッドを持つユーザーにパスキーの登録を求められるのはなぜですか? | メソッドがそのサインインに対して登録、使用可能、および許可されているかどうかを確認します。 唯一の代替方法が、現在のセッションで使用できないデバイス バインド パスキーの場合、ユーザーは引き続き利用終了を促すブロッキング プロンプトを受け取ります。 そのプロンプトを、スヌーズ可能な登録キャンペーンと区別します。 |
+| 管理センターで SMS と音声が引き続き有効になっているのはなぜですか? | 既存の設定では、登録ページを閉じた後にユーザーが再起動した場合など、パスキー登録の ID 検証がサポートされます。 通常のMicrosoftが提供する SMS と音声サインインは保持されません。 |
+| SMS または音声のターゲット設定を変更できないのはなぜですか? | テレフォニー プロバイダー (CYOT) を構成するまで、ターゲット設定はロックされたままになります。 両方の方法をオフにしても、ターゲット設定のロックは解除されません。 管理者設定の表を確認します。 |
+| 移行されたユーザーが引き続きパスキー プロファイルに表示されるのはなぜですか? | SMS と音声をオフにしたり、プロバイダーを構成したりしても、テレフォニー提供終了プロファイルが自動的に削除されたり、ターゲット設定が更新されたりすることはありません。 管理者はこれを編集または削除できますが、その前に、影響を受けるユーザーが引き続き正常にサインインおよび登録を行えることを確認する必要があります。 |
+| ユーザーがサインインできるが、パスワードをリセットできないのはなぜですか? | サインインと SSPR の対象は独立しています。 残りの適格な復旧方法と、ポリシーの方法の要件を確認します。 |
+| パスキーを登録した後もユーザーがブロックされているのはなぜですか? | 必要なカスタム認証強度でパスキー (FIDO2) が除外されているかどうか、および元のブラウザーまたはデバイス セッションでパスキーがサポートされているかどうかを確認します。 登録によってポリシーがオーバーライドされたり、互換性が追加されたりすることはありません。 |
+| 登録済みのパスキーで VPN 接続が復旧しないのはなぜですか？ | NPS では、パスキーまたはパスキーの登録はサポートされていません。 NPS フローの外部でサポートされている代替手段を登録してテストするか、サポートされているカスタマー マネージド テレフォニーを構成してテストします。 |
+
+#### CYOT または BYOT に完全に移行した後、提供終了は組織に影響しますか?
+
+**No. 完全に移行された CYOT または BYOT ユーザーは、Microsoft によって提供される SMS と音声の提供終了の影響を受けません。** 提供終了がテナントに適用される前に移行を完了してください。 移行されたユーザーは、組織のポリシーでサポートされているシナリオで、プロバイダーを通じて SMS または音声を引き続き使用できます。
+
+完全に移行されたテナントの場合、SMS と音声の提供終了のため、Microsoftは次の変更を行いません。
+
+- パスキーを自動的に有効にするか、 **テレフォニー提供終了プロファイル**を作成します。
+- 移行されたユーザーに対して、ユーザーをブロックする提供終了プロンプトを通じてパスキーを登録する必要があります。
+
+廃止を阻止するプロンプトは、登録キャンペーンとは別のものです。 登録キャンペーンの設定では、このプロンプトは制御されません。
+
+**移行が完了している必要があります。** プロバイダー オファーの購入、統合のデプロイ、またはプロバイダーの評価では不十分です。 影響を受けるすべてのユーザーに対してプロバイダーを通じて運用 SMS と音声認証をルーティングし、配信とサインインをテストします。 引き続き Microsoft が提供する SMS または音声に依存しているユーザーは、提供終了の対象となります。
+
+移行では、既に適用されているパスキー設定またはプロファイルの割り当てが自動的に元に戻されることはありません。 組織独自のパスキー要件と条件付きアクセス ポリシーは引き続き適用されます。
+
+CYOT オプションと BYOT オプションとセットアップ ガイダンスについては、「 [独自のテレフォニー プロバイダーを選択する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers)」を参照してください。
+
+#### ユーザーに特定の種類のパスキーのみを登録させる場合はどうなりますか?
+
+**パスキーのプロファイルを使用して、ユーザーが登録できるタイプを制御します。 ブロックに関する廃止のプロンプトは、常にユーザーに割り当てられたプロファイルを常に考慮します。** **テレフォニー提供終了プロファイル**では、最初はすべてのパスキーの種類を許可しますが、管理者はそれを編集したり、提供終了後にユーザーのプロファイル割り当てを変更したりできます。
+
+たとえば、提供終了後、ユーザーのスコープをデバイスバインド専用プロファイルのみに設定し、 **テレフォニー提供終了プロファイル**への割り当てを削除できます。 そのユーザーがまだ SMS または音声しか登録されておらず、現在のデバイスがそのプロファイルでの登録をサポートしている場合でも、ブロック終了プロンプトが表示されますが、 **デバイス バインド パスキーのみを**登録できます。 プロンプトは、割り当てられたプロファイルをオーバーライドして他の種類を許可しません。
+
+**Telephony Retirement Profile** を含め、影響を受けるユーザーに割り当てられているすべてのパスキー プロファイルを確認します。 プロファイルの割り当ては追加的です。選択した種類に制限されたプロファイルは、他のパスキー型を許可する別の割り当て済みプロファイルをオーバーライドしません。 割り当てを削除または変更する前に、ユーザーが正常にサインインおよび登録できる経路が確保されていることを確認してください。
+
+制限が多いほど、登録が複雑になる可能性があります。 許可されたパスキーの種類をサポートし、ブラウザーでセットアップを完了できるデバイスまたは認証器がユーザーにあることを確認します。 廃止のプロンプトは、これらの要件を免除するものではありません。 現在のデバイスで許可されたパスキーを登録できない場合、ユーザーには シナリオ 6 に示されている提供終了ガイダンスが表示されます。
+
+影響を受けるユーザーが登録を完了できず、すぐにサインインを回復する措置が必要な場合は、サポートされている [テレフォニー プロバイダー (CYOT)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-providers) を構成し、そのユーザーの移行を完了します。 これにより、サポートされているシナリオで移行されたユーザーの SMS または音声サインインが復元されます。
+
+#### 別の登録キャンペーンまたは条件付きアクセス プロンプトが適用された場合はどうなりますか?
+
+SMS/音声のみの提供終了フロー内では、**ブロックする提供終了プロンプトは、Microsoft Authenticator の登録キャンペーンや条件付きアクセス ポリシーからのプロンプトなど、他のプロンプトよりも優先されます。** 別のプロンプトが表示されても、廃止用パスキーの登録要件が免除されるわけではなく、ユーザーが登録をスキップすることもできません。
+
+この優先順位は、ポリシー バイパスではなく、ユーザーに表示されるプロンプトに関する優先順位です。 パスキーの登録では、ユーザーの割り当てられたプロファイルが引き続き考慮されます。登録を完了しても、アプリケーションへのアクセスに関する条件付きアクセスの要件はオーバーライドされません。 パスキー サインインを妨げる可能性があるカスタム認証強度を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/authentication/concept-sms-voice-retirement-faq"} -->
 ## Microsoftが提供する SMS と音声の提供終了に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement-faq
-- Service: entra-id / authentication
-- Article date: 2026-11-02
 - Summary: Microsoft Entra IDでのMicrosoft提供された SMS および音声認証の廃止と、パスキーへの移行に関してよく寄せられる質問。
 
 この記事では、Microsoft Entra IDでのMicrosoftが提供する SMS および音声認証の廃止に関してよく寄せられる質問に回答します。 完全なタイムラインと移行のガイダンスについては、[既定でのパスキーと、Microsoft提供される SMS および音声認証の廃止](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement)に関するページを参照してください。
@@ -8062,9 +8581,27 @@ Yes. 料金は、テレフォニー プロバイダーとリージョンによ�
 
 ### ユーザーは自動移行されますか、それとも行う必要がありますか?
 
-2026 年 9 月 1 日、Entra 認証方法ポリシー (AMP) で SMS または音声が有効になっているユーザーは、AMP のパスキーに対して自動的に有効になります。 登録キャンペーンの設定も Microsoft 管理状態に更新され、これらのユーザーは自動的に対象に含まれるようになります。
+2026 年 9 月 1 日から、Microsoft Entra認証方法ポリシー (AMP) または従来の MFA 設定で SMS または音声が有効になっているユーザーは、AMP のパスキーに対して自動的に有効になります。 これらのユーザーには、すべての種類のパスキーを許可するパスキー プロファイルが適用されます。 1 回限りの変更として、登録キャンペーンの設定が、パスキーをターゲットに**Microsoft 管理**に更新され、これらのユーザーをスコープに取り込みます。
 
-これらのユーザーが次にサインインして MFA を完了すると、登録キャンペーンによってパスキーが登録されます。 既定では、ユーザーはナッジプロンプトを無制限にスヌーズできます。 これを行わない場合は、9 月 1 日より前に SMS または音声 AMP からユーザーを移動します。
+これらのユーザーが次にサインインして MFA を完了すると、登録キャンペーンによってパスキーの登録が促されます。 既定では、ユーザーにはナッジ プロンプトのスヌーズが無制限です。 パスキーの自動有効化を停止するには、[一時的なオプトアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement#temporarily-opt-out-of-the-automatic-passkey-enablement)を使用します。登録キャンペーンが既に**Microsoft 管理**に変更されている場合は、個別に無効にしてキャンペーンのナッジを停止します。
+
+### パスキーをオフにできない理由と、パスキー プロファイルに SMS/音声ターゲットが表示される理由
+
+**SMS/音声** **ユーザー Passkeys** プロファイルをスコープとする SMS/音声ターゲットは、SMS および音声ユーザーの自動パスキー有効化の一部です。 この動的有効化により、ユーザーが AMP または従来の MFA 設定で SMS または音声に対して有効になっている場合、Microsoft Entra認証方法ポリシー (AMP) のパスキーが自動的に有効になります。 これらのユーザーには、すべての種類のパスキーを許可するパスキー プロファイルが適用されます。
+
+自動有効化が適用されますが、パスキー設定を使用してこれらのユーザーのパスキーをオフにすることはできません。 この構成が不要な場合は、 [一時的なオプトアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sms-voice-retirement#temporarily-opt-out-of-the-automatic-passkey-enablement)を使用します。オプトアウトすると、パスキーの自動有効化が適用されなくなり、パスキーの設定を編集できます。
+
+### オプトアウトしました。パスキーを登録するために一部のユーザーがまだナッジされているのはなぜですか?
+
+登録キャンペーンを**Microsoft 管理**に変更するのは、1 回限りの変更でした。 パスキーの自動有効化を無効にしても、既に発生した登録キャンペーンの変更は元に戻されないため、ユーザーは引き続きパスキー登録ナッジを受け取ることができます。
+
+登録キャンペーンのナッジを停止するには、Microsoft Entra 管理センター で、**Entra ID**&gt;**認証方法**&gt;**登録キャンペーン** に移動し、[**編集**] を選択し、[**状態**] を **[無効]** に設定して、[**保存**] を選択します。 詳細については、「[登録キャンペーン ポリシーの構成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-mfa-registration-campaign#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center)」を参照してください。
+
+登録キャンペーンを無効にしても、該当する SMS と音声の提供終了日に適用される、パスキー登録を必須化するブロック要件からユーザーがオプトアウトされることはありません。
+
+### SMS による一次認証のみを利用しているユーザーには、パスキー登録キャンペーンの案内が表示されますか？
+
+No. SMS サインインのみをプライマリ認証方法として使用するユーザーは、ユーザーが多要素認証を完了した後にのみ登録エクスペリエンスがトリガーされるため、既定ではパスキー登録キャンペーンによって微調整されません。 組織は、SMS サインインが廃止される前に、これらのユーザーを事前に特定し、より強力でサポートされているサインイン方法への移行を計画する必要があります。
 
 ### SSPR (セルフサービス パスワード リセット) についてはどうですか?
 
@@ -8106,7 +8643,9 @@ Azure AD B2C は範囲外であり、影響を受けません。 Microsoft Entra
 
 ### B2B ユーザーがパスキーのサポートを利用できるようになるのはいつですか?
 
-B2B ユーザーと内部ゲスト ユーザーに対するパスキーのサポートは、2026 年の年末までに利用できるようになる予定です。 これらのユーザーは、Microsoft提供された SMS および音声認証の廃止のスコープに含まれています。
+パスキー (FIDO2) の登録と認証は、内部ゲスト ユーザー向けに一般提供されています。 B2B 外部ユーザー (ゲストとメンバー) のパスキーサポートは、2027 年第 1 四半期に提供される予定です。
+
+これらのユーザーは、Microsoft提供された SMS および音声認証の廃止のスコープに含まれています。
 
 外部ユーザーは、2027 年 7 月 1 日の提供終了日に従います。 内部ゲスト ユーザーは、引き続き 2027 年 2 月 1 日の提供終了日に従います。
 
@@ -8118,7 +8657,7 @@ B2B ユーザーと内部ゲスト ユーザーに対するパスキーのサポ
 
 ### SMS/音声ユーザー向けにパスキーを有効にする以外の予定（たとえば、テレフォニー プロバイダーを構成する、またはユーザーを別の認証方法に移行するなど）がテナントにある場合は、どうすればよいですか?
 
-一時的なオプトアウトは、2026 年 9 月 1 日から 2027 年 2 月 1 日までの変更で利用できるようになります。 これにより、テレフォニー プロバイダーの構成や他の認証方法への移行などの移行アクティビティの完了中に、パスキーと登録キャンペーンの有効化を遅らせることができます。
+一時的なオプトアウトは、2026 年 9 月 1 日から 2027 年 2 月 1 日までの変更で利用できます。 これにより、テレフォニー プロバイダーの構成や他の認証方法への移行などの移行アクティビティを完了している間に、パスキーの自動有効化を停止できます。
 
 オプトアウトするには、Microsoft Graphを使用して認証方法ポリシーを更新し、`passkeyDynamicMigration` プロパティを `true` に設定します。
 
@@ -8135,7 +8674,9 @@ Content-Type: application/json
 }
 ```
 
-この設定を適用すると、オプトアウト期間中にテナントが自動パスキー有効化と登録キャンペーンのロールアウトから除外されます。 2027 年 2 月 1 日以降、2 月 1 日の提供終了のスコープ内のユーザーに対しては、この設定に関係なく、標準のパスキーの移行と適用のタイムラインが適用されます。 代わりに、グローバル管理者と外部ユーザーは、2027 年 7 月 1 日の提供終了日に従います。 内部ゲスト ユーザーの廃止日は、2027 年 2 月 1 日のままです。
+この設定を適用すると、オプトアウト期間中にテナントが自動パスキー有効化から除外され、パスキー設定を編集できます。 オプトアウトでは、**Microsoft managed** への 1 回限りの登録キャンペーンの変更は元に戻りません。 キャンペーンのナッジを停止するには、登録キャンペーンの **[状態]** を **[無効]** に設定します。
+
+2027 年 2 月 1 日以降、2 月 1 日の提供終了のスコープ内のユーザーには、この設定に関係なく、標準のパスキーの移行と適用のタイムラインが適用されます。 代わりに、グローバル管理者と外部ユーザーは、2027 年 7 月 1 日の提供終了日に従います。 内部ゲスト ユーザーの廃止日は、2027 年 2 月 1 日のままです。
 
 ただし、テナントで該当する提供終了日にMicrosoftマネージド SMS または音声のユーザーがまだ有効になっていて、Microsoft Security ストアを通じてテレフォニー プロバイダーを構成していない場合、それらのユーザーは MFA 要件を満たすために SMS または音声を使用してサインインを続行できなくなります。
 
@@ -8160,8 +8701,6 @@ No. 該当する提供終了日までにテレフォニー プロバイダーを
 ## Microsoft Entra セルフサービス パスワード リセットの展開に関する考慮事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-deploy
-- Service: entra-id / authentication
-- Article date: 2025-03-04
 - Summary: Microsoft Entra のセルフサービス パスワード リセットの実装を成功させるためのデプロイに関する考慮事項と戦略について説明します
 
 重要
@@ -8476,8 +9015,6 @@ Microsoft Entra 管理センター で事前構築済みのレポートを使用
 ## セルフサービス パスワード リセットの詳細解説 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-howitworks
-- Service: entra-id / authentication
-- Article date: 2026-10-05
 - Summary: セルフサービス パスワード リセットのしくみ
 
 Microsoft Entra セルフサービス パスワード リセット (SSPR) により、ユーザーは、管理者やヘルプ デスクが関与することなく、自分のパスワードを変更またはリセットできるようになります。 ユーザーのアカウントがロックされている場合、またはパスワードを忘れた場合は、プロンプトに従ってブロックを解除し、作業に戻ることができます。 この機能により、ユーザーが自分のデバイスまたはアプリケーションにサインインできない場合のヘルプ デスクの呼び出しと生産性の低下が軽減されます。 [Microsoft Entra ID で SSPR を有効にして構成する方法については、](https://www.youtube.com/watch?v=rA8TvhNcCvQ)このビデオをお勧めします。
@@ -8500,7 +9037,7 @@ Von Bedeutung
 
 - 既定では、ブラウザーのロケールは、適切な言語で SSPR を表示するために使用されます。 パスワード リセット エクスペリエンスは、 [Microsoft 365 でサポート](https://support.microsoft.com/office/what-languages-is-office-available-in-26d30382-9fba-45dd-bf55-02ab03e2a7ec)されているのと同じ言語にローカライズされています。
 - 特定のローカライズされた言語で SSPR にリンクする場合は、パスワード リセット URL の末尾に必要なロケールと共に `?mkt=`を追加します。
-    - たとえば、スペイン語 * のes-us* ロケールを指定するには、 `?mkt=es-us` - https://passwordreset.microsoftonline.com/?mkt=es-usを使用します。
+    - たとえば、スペイン語  *のes-us* ロケールを指定するには、 `?mkt=es-us` - https://passwordreset.microsoftonline.com/?mkt=es-usを使用します。
 
 SSPR ポータルが必要な言語で表示されると、ユーザーはユーザー ID を入力して captcha を渡すように求められます。 Microsoft Entra ID は、次のチェックを実行して、ユーザーが SSPR を使用できることを確認するようになりました。
 
@@ -8527,17 +9064,14 @@ SMTP リレー サービスは、電子メール本文を受信して処理し�
 SSPR の使用を開始するには、次のチュートリアルを完了します。
 
 ## [セキュリティで保護されたサインイン後にパスワードの変更を許可します。](#tab/secure-sign-in)
-Von Bedeutung
+**安全なサインイン後のパスワード変更を有効にすると**、組織は、引き続きパスワードを必要とするレガシ アプリケーションをサポートしながら、ユーザーをパスワードレス認証に移行できます。 ユーザーは、パスワードを変更するために現在のパスワードを覚えておく必要なく、毎日のサインインにパスワードレス認証を使用できます。
 
-この機能は、2026 年 10 月下旬からすべてのクラウドにロールアウトされ、ロールアウトは 2026 年 11 月末までに完了する予定です。 テナントに設定が表示されない場合は、ロールアウトがまだテナントに反映されていない可能性があります。
-
-パスワードなしのユーザーは、現在のパスワードを知らなくても、入力しなくても、**セキュリティ情報** からクラウド パスワードを変更できます。 新しいパスワードを作成する前に、次のいずれかのパスワードなしの方法でサインインします。
+パスワードレス ユーザーは、従来の SSPR フローを完了する代わりに、クラウド パスワードを **セキュリティ情報**から直接変更できます。 これにより、よりシームレスなパスワード変更エクスペリエンスが提供されます。ユーザーは次のいずれかのパスワードなしの方法でサインインし、現在のパスワードを入力せずに新しいパスワードを作成します。
 
 - Microsoft Entra 証明書ベース認証 (CBA)
 - パスキー (FIDO2)。
 - Microsoft Authenticator によるパスワードレスのスマートフォンでのサインインに関する通知。
-
-このエクスペリエンスは、主にパスワードなしでサインインするが、従来のアプリケーションにはパスワードが必要なユーザーに役立ちます。
+- [一時的なアクセス パス (TAP)。](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-temporary-access-pass)
 
 このパスワード変更エクスペリエンスは、SSPR とは別です。 ユーザーは SSPR に登録されている必要はありません。また、SSPR ポリシーで必要な認証方法の数は適用されません。
 
@@ -8560,7 +9094,7 @@ Von Bedeutung
 パスワードを変更するには、対象となるユーザーが以下の手順を実行します:
 
 1. [セキュリティ情報](https://aka.ms/mysecurityinfo) に移動します。
-2. Microsoft Entra CBA、パスキー (FIDO2)、または Microsoft Authenticator によるパスワード不要の携帯電話サインイン通知のいずれかを使用してサインインします。
+2. Microsoft Entra CBA、パスキー (FIDO2)、Microsoft Authenticatorパスワードレス電話サインイン通知、または TAP を使用してサインインします。
 3. **パスワード** の横にある **変更** を選択します。
 4. 新しいパスワードを入力して確認し、**送信** を選択します。
 
@@ -8571,6 +9105,38 @@ Von Bedeutung
 - **クラウド専用テナント:**パスワードはMicrosoft Entra IDで更新されます。
 - **パスワード ライトバックが有効なハイブリッド テナント:**パスワードはMicrosoft Entra IDで更新され、Active Directoryに書き戻されます。
 - **オンプレミスのみの環境:** My Sign-Ins は、Microsoft Entra ID に存在しない ID を管理できません。
+
+#### 例: パスキーを使用したパスワードの変更
+
+この例では、フィッシング詐欺に強い資格情報でサインインしたユーザーは、現在の資格情報を入力せずにパスワードを変更できます。 ユーザーは、まだ機能しているフィッシング耐性のある方法を持っています。 これは、セルフサービス パスワード リセット (SSPR) フローまたはアカウント回復フローではありません。
+
+##### Scenario
+
+Contoso は、 **セキュリティで保護されたサインイン後にパスワードの変更を許可します** 。条件付きアクセスを通じて、組み込みの **フィッシングに強い MFA** 認証強度が必要です。 ユーザーにはパスキーとパスワードがあります。
+
+##### ケース 1: ユーザーはパスワードを忘れたが、パスキーを持っている
+
+1. ユーザーはパス キーを使用してサインインし、これにより条件付きアクセスのポリシーが満たされます。
+2. ユーザーは**マイ サインイン**の[セキュリティ情報](https://aka.ms/mysecurityinfo)に移動し、**パスワード**の横にある**変更**を選択します。
+3. ユーザーはフィッシングに強い資格情報で認証されているため、現在のパスワードの入力を求められません。 新しいパスワードを設定し、作業を続けます。
+
+管理者の操作、SSPR、またはアカウントの回復は必要ありません。 ユーザーは、フィッシングに対する耐性のある認証要件を引き続き満たします。
+
+##### ケース 2: ユーザーがパスキーを失う
+
+これは、パスワード変更のシナリオではなくなりました。 ユーザーは、Contoso の条件付きアクセス ポリシーを満たすことができる唯一の資格情報を失いました。また、 **アカウントの回復** を実行して ID を再確立し、新しいパスキーを登録する必要があります。 パスワードだけでは、このポリシーを満たすことはできません。
+
+- 組織でアカウントの回復を構成している場合、ユーザーはサインイン ページから回復を開始し、ID 検証を完了し、TAP を受信して、新しいパスキーを登録します。
+- アカウントの回復が構成されていない場合、管理者はユーザーのパスワードをリセットし、TAP を発行して、ユーザーが新しいパスキーを登録できるようにします。
+
+どちらのパスでも、TAP は一時的なブートストラップ資格情報です。 フィッシングに強い認証強度を満たしていないため、条件付きアクセスと回復の設計を計画して、ユーザーがパスキーの登録を完了できるようにします。 推奨される回復アーキテクチャについては、[アカウント回復の概要](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-account-recovery-overview)を参照してください。
+
+##### Summary
+
+| 状況 | ユーザーがまだ持っているもの | Path |
+| --- | --- | --- |
+| **パスワードを忘れた場合** | パスキー | パスワードの変更 (この機能) |
+| **パスキーを紛失した** | パスワードのみ | アカウントの回復 |
 
 ---
 
@@ -8737,757 +9303,4 @@ SSPR は、Active Directory で管理者が開始したパスワード リセッ
 注
 
 Hotmail.com、Outlook.com、その他の個人用メール アドレスなど、Microsoft Entra テナントへのゲスト アクセスが許可されている Microsoft アカウントは、Microsoft Entra SSPR を使用できません。 詳細については、「 [Microsoft アカウントにサインインできない場合」を参照してください](https://support.microsoft.com/help/12429/microsoft-account-sign-in-cant)。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-sspr-licensing"} -->
-## ライセンスセルフサービスパスワードリセット - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-licensing
-- Service: entra-id / authentication
-- Article date: 2025-03-04
-- Summary: Microsoft Entra のセルフサービス パスワード リセット ライセンス要件の違いについて説明します
-
-ユーザーがデバイスまたはアプリケーションにサインインできない場合のヘルプ デスクの呼び出しと生産性の低下を減らすために、Microsoft Entra ID のユーザー アカウントでセルフサービス パスワード リセット (SSPR) を有効にすることができます。 SSPR を構成する機能には、パスワードの変更、リセット、ロック解除、オンプレミス ディレクトリへの書き戻しが含まれます。 基本的な SSPR 機能は、Microsoft 365 Business Standard 以降およびすべての Microsoft Entra ID P1 または P2 SKU で無償で利用できます。
-
-この記事では、セルフサービス パスワード リセットのライセンス付与と使用に関するさまざまな方法について詳しく説明します。 価格と課金の詳細については、Microsoft Entra の価格ページを参照してください。
-
-一部のライセンスのないユーザーは技術的には SSPR にアクセスできる場合がありますが、サービスの恩恵を受ける予定のユーザーにはライセンスが必要です。
-
-手記
-
-一部のテナント サービスでは、現在、特定のユーザーに特典を制限することはできません。 サービス特典をライセンスを持つユーザーに制限する作業を行う必要があります。 これにより、ターゲット機能を利用できるようになると、組織のサービス中断の可能性を回避できます。
-
-### エディションと機能を比較する
-
-次の表は、パスワードの変更、リセット、またはオンプレミスのライトバックに関するさまざまな SSPR シナリオと、この機能を提供する SKU の概要を示しています。
-
-| 特徴 | Microsoft Entra ID Free（無料） | Microsoft 365 Business Standard | Microsoft 365 Business Premium | Microsoft Entra ID P1 または P2 |
-| --- | --- | --- | --- | --- |
-| **クラウド専用のユーザー パスワード変更**Microsoft Entra ID のユーザーが自分のパスワードを知っていて、新しいものに変更する場合。 | ● | ● | ● | ● |
-| **クラウドオンリー ユーザーのパスワード リセット**Microsoft Entra ID のユーザーがパスワードを忘れ、リセットする必要がある場合。 |  | ● | ● | ● |
-| **オンプレミスの書き戻しを含む、ハイブリッド ユーザーのパスワードの変更またはリセット**Microsoft Entra Connect を使用してオンプレミスのディレクトリから同期された Microsoft Entra のユーザーが、パスワードを変更またはリセットし、新しいパスワードをオンプレミスに書き戻す必要がある場合。 |  |  | ● | ● |
-
-警告
-
-スタンドアロンの Microsoft 365 Basic および Standard ライセンス プランでは、オンプレミスのライトバックを使用した SSPR はサポートされていません。 オンプレミスの書き戻し機能には、Microsoft Entra ID P1、Premium P2、または Microsoft 365 Business Premium が必要です。
-
-コストなどの追加のライセンス情報については、次のページを参照してください。
-
-- [セキュリティ & コンプライアンスのための Microsoft 365 ライセンス ガイダンス](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
-- [Microsoft Entra の価格](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)
-- [Microsoft Entra の機能と能力](https://www.microsoft.com/cloud-platform/azure-active-directory-features)
-- [エンタープライズ モビリティ + セキュリティ](https://www.microsoft.com/cloud-platform/enterprise-mobility-security)
-- [Microsoft 365 Enterprise](https://www.microsoft.com/microsoft-365/enterprise)
-- [Microsoft 365 Business](https://learn.microsoft.com/ja-jp/office365/servicedescriptions/office-365-service-descriptions-technet-library)
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-sspr-policy"} -->
-## セルフサービス パスワード リセット ポリシー - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-policy
-- Service: entra-id / authentication
-- Article date: 2026-05-26
-- Summary: パスワードの複雑さの要件、管理者のリセット ポリシー、パスワードの有効期限の設定など、Microsoft Entraセルフサービス パスワード リセット (SSPR) ポリシー オプションについて説明します。
-
-Microsoft Entra ID には、パスワードの複雑さ、長さ、有効期間などの設定を定義するパスワード ポリシーがあります。 また、ユーザー名に使用できる文字と長さを定義するポリシーもあります。
-
-セルフサービス パスワード リセット (SSPR) を使用して Microsoft Entra ID 内のパスワードを変更またはリセットする場合は、パスワード ポリシーが確認されます。 パスワードがポリシーの要件を満たしていない場合、ユーザーは再試行するように求められます。 Microsoft Entra管理者には、通常のユーザー アカウントとは異なる SSPR の使用に関するいくつかの制限があり、Microsoft Entra IDの試用版と無料版には軽微な例外があります。
-
-この記事では、ユーザー アカウントに関連付けられたパスワード ポリシー設定と複雑さの要件について説明します。 また、PowerShell を使用してパスワードの有効期限設定を確認または設定する方法についても説明します。
-
-### ユーザー名ポリシー
-
-Microsoft Entra ID にサインインする必要があるユーザー アカウントはいずれも、一意のユーザー プリンシパル名 (UPN) 属性値がそのアカウントに関連付けられている必要があります。 Microsoft Entra Connect を使用して Microsoft Entra ID に同期されたオンプレミスの Active Directory ドメイン サービス環境を持つハイブリッド環境では、既定で Microsoft Entra ID UPN はオンプレミスの UPN に設定されます。
-
-次の表は、Microsoft Entra ID に同期されているオンプレミスの Microsoft Entra ID アカウントと、Microsoft Entra ID で直接作成されたクラウド専用のユーザー アカウントの両方に適用されるユーザー名ポリシーの概要を示しています。
-
-| プロパティ | UserPrincipalName の要件 |
-| --- | --- |
-| 使用できる文字 | A-Za - z0-9'。 - \_ ! #^~ |
-| 使用できない文字 | ユーザー名とドメインの間以外にある '@' 文字。ピリオド文字 '.' を '@' 記号の直前に含めることはできません |
-| 長さの制限 | 全体の長さは 113 文字以内にする必要があります'@' 記号の前に最大 64 文字まで可能'@' 記号の後に最大 48 文字まで可能 |
-
-### Microsoft Entra のパスワード ポリシー
-
-パスワード ポリシーは、Microsoft Entra ID で直接作成および管理されるすべてのユーザーおよび管理者のアカウントに適用されます。 これらのパスワード ポリシー設定の一部は変更できませんが、[Microsoft Entra のパスワード保護用のカスタム禁止パスワード](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-configure-custom-password-protection)またはアカウント ロックアウト パラメーターを構成することができます。
-
-既定では、間違ったパスワードを使用して 10 回サインインに失敗すると、アカウントはロックアウトされます。 ユーザーは 1 分間ロックされます。 さらに不正なサインインを試行すると、ロックアウト期間が長くなります。 [スマート ロックアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout)では、直近 3 つの無効なパスワード ハッシュを追跡して、同じパスワードに対するロックアウト カウンターの増分を回避します。 同じ無効なパスワードが複数回入力されても、ロックアウトされることはありません。スマート ロックアウトのしきい値と期間を定義できます。
-
-次の Microsoft Entra パスワード ポリシー オプションが定義されています。 特に明記されていない場合、これらの設定を変更することはできません。
-
-| プロパティ | 要件 |
-| --- | --- |
-| 使用できる文字 | A-Za - z0-9@ # $ % ^ & \* - \_ ! + = [ ] { } |\ : ' , . ? / ` ~ " ( ) ; &lt;&gt;空白 |
-| 使用できない文字 | Unicode 文字 |
-| パスワードの制限 | 8 文字以上 256 文字以下。次の 4 種類の文字のうち 3 つが必要です。- 小文字- 大文字- 数値 (0 から 9)- 記号 (上述のパスワードの制限を参照してください) |
-| パスワードの有効期間 (パスワードの最大有効期間) | 既定値: **有効期限なし**。 テナントが 2021 より前に作成された場合、既定では **90** 日間の有効期限の値が設定されます。 現在のポリシーは [Get-MgDomain](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomain) を使用して確認できます。この値は、PowerShell 用の Microsoft Graph PowerShell モジュールの [Update-MgDomain](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdomain) コマンドレットを使って構成できます。 |
-| パスワードの有効期限 (パスワードを無期限にします) | 既定値: **false** (パスワードの有効期限が指定されていることを示します)。各ユーザー アカウントの値を構成するには、[Update-MgUser](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.users/update-mguser) コマンドレットを使用します。 |
-| パスワード変更履歴 | ユーザーがパスワードを変更する場合、前回のパスワードを再度使用することは*できません*。 |
-| パスワード リセット履歴 | ユーザーが忘れたパスワードをリセットする場合、前回のパスワードを再度使用することが ''*できます*''。 |
-
-Von Bedeutung
-
-パスワード変更履歴は、パスワード ライトバックに適用されます。 クラウド内のユーザーの場合のみ、Microsoft Entra IDのパスワードのリセットにはユーザーの古いパスワードがないため、パスワードの再利用を確認したり防止したりすることはできません。
-
-*EnforceCloudPasswordPolicyForPasswordSyncedUsers* を有効にすると、Microsoft Entra のパスワード ポリシーは、Microsoft Entra Connect を使用してオンプレミスから同期されたユーザー アカウントに対して適用されます。 さらに、ユーザーがオンプレミスでパスワードを変更して Unicode 文字を含めると、オンプレミスではパスワードの変更が成功しても、Microsoft Entra ID では成功しない可能性があります。 Microsoft Entra Connect でパスワード ハッシュ同期が有効になっている場合でも、ユーザーはクラウド リソースのアクセス トークンを受け取ることができます。 ただし、テナントが[ユーザー リスクベースのパスワード変更](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-risk-based-user)を有効にした場合、パスワードの変更は高リスクとして報告されます。
-
-ユーザーは、パスワードをもう一度変更するように求められます。 ただし、変更に Unicode 文字が含まれている場合は、[スマート ロックアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-password-smart-lockout)も有効になっていると、ロックアウトされる可能性があります。
-
-### リスクベースのパスワード リセット ポリシーの制限事項
-
-[EnforceCloudPasswordPolicyForPasswordSyncedUsers](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-risk-based-user) を有効にすると、リスクが高い場合にクラウド パスワードを変更する必要があります。 ユーザーは、Microsoft Entra ID にサインインするときにパスワードを変更するように求められます。 新しいパスワードは、クラウドとオンプレミスの両方のパスワード ポリシーに準拠している必要があります。
-
-パスワードの変更がオンプレミスの要件を満たしているがクラウドの要件を満たしていない場合、パスワード ハッシュ同期が有効になっていればパスワードの変更は成功します。 たとえば、新しいパスワードに Unicode 文字が含まれている場合、パスワードの変更はオンプレミスでは更新できますが、クラウドでは更新できません。
-
-パスワードがクラウド パスワード要件に準拠していない場合、クラウドで更新されず、アカウントのリスクは減少しません。 ユーザーは引き続きクラウド リソースのアクセス トークンを受け取りますが、次回クラウド リソースにアクセスするときに再度パスワードを変更するように求められます。 選択したパスワードがクラウドの要件を満たしていないことを示すエラーや通知はユーザーには表示されません。
-
-### 管理者リセット ポリシーの相違点
-
-既定で、管理者アカウントはセルフサービスのパスワード リセットが有効になっており、強力な既定の *2 ゲート* パスワード リセット ポリシーが適用されます。 このポリシーは、ユーザーに対して定義したポリシーとは異なる場合があり、このポリシーを変更することはできません。 パスワード リセット機能は、Microsoft Entra管理者ロールが割り当てられていなくても、常にユーザーとしてテストする必要があります。
-
-2 ゲート ポリシーでは、電子メール アドレス、認証アプリ、電話番号などの 2 つの認証データが必要となり、セキュリティの質問は禁止されます。 Office とモバイルの音声通話は、Microsoft Entra ID の試用版または無料版でも禁止されています。
-
-SSPR 管理者ポリシーは、認証方法ポリシーに依存しません。 たとえば、認証方法ポリシーでサード パーティ製ソフトウェア トークンを無効にした場合でも、管理者アカウントはサード パーティのソフトウェア トークン アプリケーションを登録して使用できますが、SSPR の場合のみ使用できます。
-
-2 ゲート ポリシーは次のような状況で適用されます。
-
-- 次の管理者ロールが影響を受ける。
-
-    | ロール A ~ D | ロール D ~ N | ロール O ~ Y |
-    | --- | --- | --- |
-    | アドホック ライセンス管理者 | Dynamics 365 管理者 | Office アプリ管理者 |
-    | アプリケーション管理者 | Dynamics 365 Business Central 管理者 | 組織ブランド管理者 |
-    | アプリケーション プロキシ サービス管理者 | Edge 管理者 | パートナー レベル 1 のサポート |
-    | 攻撃のシミュレーションの管理者 | メールで確認済みのユーザー作成者 | パートナー レベル 2 のサポート |
-    | 属性割り当て管理者 | Exchange 管理者 | パスワード管理者 |
-    | 属性定義管理者 | Exchange 受信者管理者 | アクセス許可管理管理者 |
-    | 属性ログ管理者 | 外部IDユーザーフロー管理者 | Power BI サービス管理者 |
-    | 認証管理者 | 外部 ID ユーザー フロー属性管理者 | Power Platform 管理者 |
-    | 認証機能拡張管理者 | 外部 ID プロバイダー管理者 | プリンター管理者 |
-    | 認証ポリシー管理者 | グローバル管理者 | 特権認証管理者 |
-    | Azure DevOps 管理者 | グローバルセキュリティで保護されたアクセス管理者 | 特権ロール管理者 |
-    | Azure Information Protection 管理者 | グループ管理者 | 検索管理者 |
-    | B2C IEF キーセット管理者 | ヘルプデスク管理者 | セキュリティ管理者 |
-    | B2C IEF ポリシー管理者 | ハイブリッド ID の管理者 | サービス サポート管理者 |
-    | 課金管理者 | アイデンティティガバナンス管理者 | SharePoint 管理者 |
-    | Cloud App Security 管理者 | Insights 管理者 | Skype for Business 管理者 |
-    | クラウド デバイス管理者 | Intune 管理者 | Teams 管理者 |
-    | コンプライアンス管理者 | ナレッジ管理者 | Teams 通信管理者 |
-    | コンプライアンス データ管理者 | ライセンス管理者 | Teams デバイス管理者 |
-    | 条件付きアクセス管理者 | ライフサイクル ワークフロー管理者 | ユーザー管理者 |
-    | カスタマーロックボックス アクセス承認者 | メールボックス管理者 | 仮想訪問管理者 |
-    | デスクトップアナリティクス管理者 | Microsoft Entra 参加済みデバイスのローカル管理者 | Viva Goals 管理者 |
-    | デバイス管理者 | Microsoft ハードウェア保証管理者 | ビバパルス管理者 |
-    | ディレクトリ同期アカウント | Microsoft 365 移行管理者 | Windows365 管理者 |
-    | ディレクトリ ライター | Modern Commerce 管理者 | ウィンドウズ アップデート デプロイ管理者 |
-    | ドメイン名管理者 | ネットワーク管理者 | Yammer 管理者 |
-- 評価版サブスクリプションで 30 日間が経過した
-
-    -または-
-- Microsoft Entra テナント用に、*contoso.com* のようなカスタム ドメインが構成されている
-
-    -または-
-- Microsoft Entra Connect がオンプレミスのディレクトリからの ID を同期している
-
-テナント承認ポリシーの `AllowedToUseSspr` プロパティの値を `false` に設定することで、管理者アカウントに対する SSPR の使用を無効にすることができます。 管理者アカウントの SSPR を有効または無効にするポリシーの変更では、反映に最大で 60 分かかることがあります。
-
-Von Bedeutung
-
-管理者のパスワード リセット ポリシーが無効になっている場合、ユーザーのパスワード リセット ポリシーのスコープ内にある場合でも、管理者は SSPR を使用してパスワードをリセットできません。 SSPR 登録が有効になっていて、管理者がユーザーのパスワード リセット ポリシーに含まれている場合、登録を求められますが、メソッドを登録できないことを示すメッセージが表示されます。 このエクスペリエンスを回避するには、管理者のパスワード リセット ポリシーが無効になっている場合に、ユーザーのパスワード リセット ポリシーから管理者を明示的に除外します。
-
-## [PowerShell](#tab/ms-powershell)
-[Update-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy)
-
-```powershell
-Connect-MgGraph -Scopes Policy.ReadWrite.Authorization
-Update-MgPolicyAuthorizationPolicy -AllowedToUseSspr:$false
-```
-
-## [Microsoft Graph](#tab/ms-graph)
-[承認ポリシーの更新](https://learn.microsoft.com/ja-jp/graph/api/authorizationpolicy-update)
-
-```http
-PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy
-{
-  "allowedToUseSSPR":false
-}
-```
-
----
-
-#### 例外
-
-1 ゲート ポリシーには、1 つの認証データが必要です。電子メール アドレスまたは電話番号などです。 1 ゲート ポリシーは次のような状況で適用されます。
-
-- 試用版サブスクリプションの最初の 30 日以内である
-
-    -または-
-- カスタム ドメインが構成されておらず (テナントで既定の \**.onmicrosoft.com* を使用している。これは運用環境での使用はお勧めしません)、Microsoft Entra Connect で ID を同期していない。
-
-### パスワードの有効期限のポリシー
-
-[ユーザー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)は、[Microsoft Graph](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/) を使用して、ユーザーのパスワードを有効期限が切れないように設定できます。
-
-また、PowerShell コマンドレットを使用すると、期限が切れない構成を削除したり、期限が切れないように設定されているユーザー パスワードを確認したりすることもできます。
-
-このガイダンスは、Intune や Microsoft 365 などの他のプロバイダーに適用され、これらは ID およびディレクトリ サービスについては Microsoft Entra ID にも依存します。 パスワード有効期限が、ポリシーの変更できる唯一の部分です。
-
-注
-
-既定では、期限切れにならないように設定できるのは、Microsoft Entra Connect による同期を行っていないユーザー アカウントのパスワードのみです。 ディレクトリ同期の詳細については、「[AD と Microsoft Entra ID を接続する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization#password-expiration-policy)」を参照してください。
-
-#### PowerShell を使用したパスワード ポリシーの設定または確認
-
-操作を開始するには、[Microsoft Graph PowerShell モジュールをダウンロードしてインストール](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/installation)し、[それをお使いの Microsoft Entra テナントに接続](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#using-connect-mggraph)します。
-
-モジュールがインストールされたら、次の手順を使用して、各タスクを必要に応じて完了します。
-
-#### パスワードの有効期限ポリシーを確認する
-
-1. PowerShell プロンプトを開き、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#using-connect-mggraph)として [Microsoft Entra テナントに接続](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)します。
-2. 個々のユーザーまたはすべてのユーザーに対して、次のいずれかのコマンドを実行します。
-
-    - 1 人のユーザーのパスワードが無期限に設定されているかどうかを確認するには、次のコマンドレットを実行します。 `<user ID>` を、確認したいユーザーのユーザー ID ( など) に置き換えます。
-
-        ```powershell
-        Get-MgUser -UserId <user ID> -Property UserPrincipalName, PasswordPolicies | Select-Object @{N="PasswordNeverExpires";E={$_.PasswordPolicies -contains "DisablePasswordExpiration"}}
-        ```
-    - すべてのユーザーについて**パスワードを無期限にする**設定を表示するには、次のコマンドレットを実行します。
-
-        ```powershell
-        Get-MgUser -All -Property UserPrincipalName, PasswordPolicies | Select-Object UserPrincipalName, @{N="PasswordNeverExpires";E={$_.PasswordPolicies -contains "DisablePasswordExpiration"}}
-        ```
-
-#### パスワードを期限付きに設定する
-
-1. PowerShell プロンプトを開き、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#using-connect-mggraph)として [Microsoft Entra テナントに接続](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)します。
-2. 個々のユーザーまたはすべてのユーザーに対して、次のいずれかのコマンドを実行します。
-
-    - 1 人のユーザーのパスワードを期限付きに設定するには、次のコマンドレットを実行します。 `<user ID>` を、確認したいユーザーのユーザー ID ( など) に置き換えます。
-
-        ```powershell
-        Update-MgUser -UserId <user ID> -PasswordPolicies None
-        ```
-    - 組織内のすべてのユーザーのパスワードを期限付きに設定するには、次のコマンドを使用します。
-
-        ```powershell
-        Get-MgUser -All | foreach $_ { Update-MgUser -UserId $_.Id -PasswordPolicies None }
-        ```
-
-#### パスワードを無期限に設定する
-
-1. PowerShell プロンプトを開き、少なくとも[ユーザー管理者](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/authentication-commands#using-connect-mggraph)として [Microsoft Entra テナントに接続](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#user-administrator)します。
-2. 個々のユーザーまたはすべてのユーザーに対して、次のいずれかのコマンドを実行します。
-
-    - 1 人のユーザーのパスワードを無期限に設定するには、次のコマンドレットを実行します。 `<user ID>` を、確認したいユーザーのユーザー ID ( など) に置き換えます。
-
-        ```powershell
-        Update-MgUser -UserId <user ID> -PasswordPolicies DisablePasswordExpiration
-        ```
-    - 組織内のすべてのユーザーのパスワードを無期限に設定するには、次のコマンドレットを実行します。
-
-        ```powershell
-        Get-MgUser -All | foreach $_ { Update-MgUser -UserId $_.Id -PasswordPolicies DisablePasswordExpiration }
-        ```
-
-    警告
-
-    `-PasswordPolicies DisablePasswordExpiration` を設定したパスワードは、引き続き `LastPasswordChangeDateTime` 属性に基づいて使用時間が計測されます。 `LastPasswordChangeDateTime` 属性に基づいて、有効期限を `-PasswordPolicies None` に変更すると、90 日より古い `LastPasswordChangeDateTime` を持つすべてのパスワードは、ユーザーが次回サインインで変更する必要があります。 この変更は多数のユーザーに影響を与える可能性があります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-sspr-writeback"} -->
-## セルフサービス パスワード リセットを使用したオンプレミス パスワードの書き戻し - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-writeback
-- Service: entra-id / authentication
-- Article date: 2026-11-11
-- Summary: Microsoft Entra ID のパスワード変更またはリセット イベントをオンプレミスのディレクトリ環境に書き戻す方法について説明します
-
-Microsoft Entra セルフサービス パスワード リセット (SSPR) を使用すると、ユーザーはクラウドでパスワードをリセットできますが、ほとんどの企業にはユーザー向けのオンプレミスの Active Directory Domain Services (AD DS) 環境もあります。 パスワード ライトバックを使用すると、 [Microsoft Entra Connect](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/whatis-hybrid-identity) または [Microsoft Entra Connect クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback)を使用して、クラウド内のパスワード変更をオンプレミスのディレクトリにリアルタイムで書き戻すことができます。ユーザーがクラウドで SSPR を使用してパスワードを変更またはリセットすると、更新されたパスワードもオンプレミスの AD DS 環境に書き戻されます。
-
-Von Bedeutung
-
-この概念記事では、セルフサービス パスワード リセット ライトバックのしくみについて管理者に説明します。 既にセルフサービス パスワード リセットの登録が済んでいて、自分のアカウントに戻る必要があるエンド ユーザーは、 https://aka.ms/sspr にアクセスしてください。
-
-ユーザーが自分でパスワードをリセットする機能が IT チームによって有効にされていない場合は、ヘルプデスクに連絡して追加のサポートを依頼してください。
-
-パスワード ライトバックは、次のハイブリッド ID モデルを使用する環境でサポートされています。
-
-- [パスワード ハッシュ同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization)
-- [パススルー認証](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-pta)
-- [Active Directory フェデレーション サービス (AD FS)](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-fed-management)
-
-注
-
-パスワード ライトバックを使用した SSPR は、[Microsoft Entra Cloud Sync](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-staged-rollout#supported-scenarios) を使用する場合、[パスワード ハッシュ同期 (PHS) 段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback) 内のユーザーでサポートされます。Microsoft Entra Connect Sync によるパスワード ライトバックは、段階的ロールアウトのユーザーではサポートされていません。
-
-パスワード ライトバックには、次の機能が用意されています。
-
-- **オンプレミス Active Directory Domain Services (AD DS) パスワード ポリシーの適用**: ユーザーが自分のパスワードをリセットすると、そのディレクトリにコミットする前に、パスワードがオンプレミスの AD DS ポリシーを満たしていることを確認するチェック ボックスがオンになります。 このレビューには、履歴、複雑さ、有効期間、パスワード フィルター、AD DS で定義したその他のパスワード制限の確認が含まれます。
-- **ゼロ遅延フィードバック**: パスワード ライトバックは同期操作です。 パスワードがポリシーを満たしていない場合、または何らかの理由でリセットまたは変更できない場合、ユーザーは直ちに通知を受け取ります。
-- **アクセス パネルとMicrosoft 365からのパスワードの変更をサポート**します。フェデレーション ユーザーまたはパスワード ハッシュ同期されたユーザーが期限切れまたは期限切れでないパスワードを変更すると、それらのパスワードが AD DS に書き戻されます。
-- **管理者がMicrosoft Entra 管理センターからパスワード ライトバックをサポート**します。管理者が[Microsoft Entra 管理センター](https://entra.microsoft.com)でユーザーのパスワードをリセットすると、そのユーザーがフェデレーションまたはパスワード ハッシュ同期されている場合、パスワードはオンプレミスに書き戻されます。 この機能は現在、Office 管理ポータルではサポートされていません。
-- **受信ファイアウォール規則は必要ありません**。パスワード ライトバックでは、基になる通信チャネルとして Azure Service Bus リレーが使用されます。 すべての通信はポート 443 経由で送信されます。
-- [Microsoft Entra Connect](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-sspr-writeback) または[クラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback)を使用した**サイド バイ サイドのドメイン レベルのデプロイをサポート**し、切断されたドメイン内のユーザーを含め、ニーズに応じて異なるユーザー セットをターゲットにします。
-
-注
-
-パスワード ライトバック要求を処理するオンプレミスのサービス アカウントは、保護されたグループに属するユーザーのパスワードを変更できません。 管理者はクラウドでパスワードを変更できますが、パスワード ライトバックを使用して、オンプレミス ユーザーの忘れたパスワードをリセットすることはできません。 保護されたグループの詳細については、「 [AD DS の保護されたアカウントとグループ](https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)」を参照してください。
-
-SSPR ライトバックの使用を開始するには、次のチュートリアルのいずれかまたは両方を完了します：
-
-- [チュートリアル: セルフサービス パスワード リセット (SSPR) 書き戻しを有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-sspr-writeback)
-- [チュートリアル: Microsoft Entra Connect のクラウド同期におけるセルフサービス パスワード リセットの書き込みをオンプレミス環境に対して有効にする](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback)
-
-### Microsoft Entra Connect とクラウド同期のサイド バイ サイドデプロイ
-
-異なるドメインに Microsoft Entra Connect とクラウド同期をサイド バイ サイドで展開して、さまざまなユーザー セットをターゲットにすることができます。 これにより、会社の合併または分割のためにユーザーが切断されたドメインにいる場合にオプションを追加しながら、既存のユーザーがパスワードの変更を書き戻し続けるのに役立ちます。 Microsoft Entra Connect とクラウド同期は異なるドメインで構成できるため、あるドメインのユーザーは Microsoft Entra Connect を使用でき、別のドメインのユーザーはクラウド同期を使用できます。クラウド同期は、Microsoft Entra Connect の 1 つのインスタンスに依存しないため、可用性を高めることもできます。 2 つのデプロイ オプション間の機能の比較については、「 [Microsoft Entra Connect とクラウド同期の比較](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync)」を参照してください。
-
-注
-
-Microsoft Entra Connect Cloud Sync と Microsoft Entra Connect Sync が共存し、同じドメインに対して構成されている場合、そのドメインから同期されたユーザーのすべてのパスワード ライトバック操作は Cloud Sync エージェントによって処理されます。
-
-### パスワード ライトバックのしくみ
-
-フェデレーション、パスワード ハッシュ同期 (または Microsoft Entra Connect 展開の場合はパススルー認証) 用に構成されたユーザー アカウントが、クラウド内のパスワードのリセットまたは変更を試みると、次のアクションが実行されます。
-
-1. ユーザーが持っているパスワードの種類を確認するチェックが実行されます。 パスワードがオンプレミスで管理されている場合:
-
-    - 書き戻しサービスが稼働しているかどうかを確認するチェックが実行されます。 その場合、ユーザーは続行できます。
-    - ライトバック サービスがダウンしている場合、ユーザーは自分のパスワードを今すぐリセットできないことを通知されます。
-2. 次に、ユーザーは適切な認証ゲートを渡し、[ **パスワードのリセット** ] ページに到達します。
-3. ユーザーが新しいパスワードを選択し、確認します。
-4. ユーザーが **[送信]** を選択すると、プレーンテキスト パスワードは、書き戻しのセットアップ プロセス中に作成された公開キーで暗号化されます。
-5. 暗号化されたパスワードは、HTTPS チャネル経由でテナント固有の Service Bus Relay に送信されるペイロードに含まれます (書き戻しのセットアップ プロセス中に設定されます)。 このリレーは、オンプレミスのインストールでのみ認識されるランダムに生成されたパスワードによって保護されます。
-6. メッセージがサービス バスに到達すると、パスワード リセット エンドポイントは自動的に起動し、リセット要求が保留中であることを確認します。
-7. その後、サービスはクラウド アンカー属性を使用してユーザーを検索します。 この検索を成功させるには、次の条件を満たす必要があります。
-
-    - ユーザー オブジェクトは、AD DS コネクタ スペースに存在する必要があります。
-    - ユーザー オブジェクトは、対応するメタバース (MV) オブジェクトにリンクされている必要があります。
-    - ユーザー オブジェクトは、対応する Microsoft Entra コネクタ オブジェクトにリンクされている必要があります。
-    - AD DS コネクタ オブジェクトから MV へのリンクには、リンクに `Microsoft.InformADUserAccountEnabled.xxx` 同期規則が必要です。
-
-    呼び出しがクラウドから着信すると、同期エンジンは **cloudAnchor** 属性を使用して Microsoft Entra コネクタ スペース オブジェクトを検索します。 次に、MV オブジェクトへのリンクに戻り、AD DS オブジェクトへのリンクに戻ります。 同じユーザーに対して複数の AD DS オブジェクト (マルチフォレスト) が存在する可能性があるため、同期エンジンは `Microsoft.InformADUserAccountEnabled.xxx` リンクに依存して正しいものを選択します。
-8. ユーザー アカウントが見つかったら、適切な AD DS フォレストでパスワードを直接リセットしようとしました。
-9. パスワードの設定操作が成功すると、ユーザーは自分のパスワードが変更されたと通知されます。
-
-    注
-
-    ユーザーのパスワード ハッシュがパスワード ハッシュ同期を使用して Microsoft Entra ID に同期されている場合、オンプレミスのパスワード ポリシーがクラウド パスワード ポリシーよりも弱い可能性があります。 この場合、オンプレミス ポリシーが適用されます。 このポリシーにより、パスワード ハッシュ同期またはフェデレーションを使用してシングル サインオンを提供する場合でも、オンプレミス ポリシーがクラウドに適用されます。
-10. パスワードの設定操作が失敗した場合、エラーが発生すると、ユーザーに再試行を求められます。 次の理由により、操作が失敗する可能性があります。
-
-    - サービスが停止しました。
-    - 選択したパスワードが組織のポリシーを満たしていません。
-    - ローカル AD DS 環境でユーザーが見つかりません。
-
-    エラー メッセージは、管理者の介入なしに解決を試みることができるように、ユーザーにガイダンスを提供します。
-
-### パスワード ライトバックのセキュリティ
-
-パスワード書き戻しは、安全性の高いサービスです。 情報を確実に保護するために、次のように 4 層セキュリティ モデルが有効になります。
-
-- **テナント固有の Service Bus Relay**
-    - サービスを設定すると、Microsoft がアクセスできないランダムに生成された強力なパスワードによって保護されるテナント固有の Service Bus Relay が設定されます。
-- **ロックダウンされた、暗号学的に強力なパスワード暗号化キー**
-    - Service Bus Relay が作成されると、強力な対称キーが作成されます。このキーは、ネットワーク経由でパスワードを暗号化するために使用されます。 このキーは、ディレクトリ内の他のパスワードと同様に、クラウド内の会社のシークレット ストアにのみ存在します。これは、頻繁にロックダウンされ、監査されます。
-- **業界標準のトランスポート層セキュリティ (TLS)**
-    1. クラウドでパスワードのリセットまたは変更操作が行われると、プレーンテキスト パスワードは公開キーで暗号化されます。
-    2. 暗号化されたパスワードは、Microsoft TLS/SSL 証明書を使用して Service Bus Relay に送信される、暗号化されたチャネル経由で送信される HTTPS メッセージに配置されます。
-    3. メッセージが Service Bus に到着すると、オンプレミス のエージェントが起動し、以前に生成された強力なパスワードを使用してサービス バスに対して認証を行います。
-    4. オンプレミス エージェントは、暗号化されたメッセージを取得し、秘密キーを使用して暗号化を解除します。
-    5. オンプレミス エージェントは、AD DS SetPassword API を使用してパスワードの設定を試みます。 この手順により、クラウドで AD DS オンプレミスパスワード ポリシー (複雑さ、年齢、履歴、フィルターなど) を適用できます。
-- **メッセージの有効期限ポリシー**
-    - オンプレミスのサービスが停止しているためにメッセージが Service Bus に配置されている場合はタイムアウトになり、数分後に削除されます。 メッセージのタイムアウトと削除により、セキュリティがさらに強化されます。
-
-#### パスワード ライトバックの暗号化の詳細
-
-ユーザーがパスワード リセットを送信した後、リセット要求は、オンプレミス環境に到着する前にいくつかの暗号化手順を経ます。 これらの暗号化手順により、サービスの信頼性とセキュリティを最大限に高めることができます。 これらは次のように説明されています。
-
-1. **2048 ビット RSA キーを使用したパスワード暗号化**: ユーザーがパスワードを送信してオンプレミスに書き戻した後、送信されたパスワード自体は 2048 ビット RSA キーで暗号化されます。
-2. **256 ビット AES-GCM を使用したパッケージ レベルの暗号化**: パッケージ全体、パスワード、および必要なメタデータは、AES-GCM (キー サイズが 256 ビット) を使用して暗号化されます。 この暗号化により、基になる Service Bus チャネルに直接アクセスできるユーザーがコンテンツを表示または改ざんできなくなります。
-3. **すべての通信は TLS/SSL 経由で行われます**。Service Busとの通信はすべて SSL/TLS チャネルで行われます。 この暗号化により、承認されていない第三者からコンテンツが保護されます。
-4. **6 か月ごとに自動キー ロールオーバー**: すべてのキーは 6 か月ごと、または Microsoft Entra Connect でパスワード ライトバックが無効にされた後に再度有効になるたびにロールオーバーされます。これは、サービスのセキュリティと安全性を最大限に確保するためです。
-
-#### パスワード ライトバックの帯域幅の使用
-
-パスワード ライトバックは、次の状況で要求をオンプレミス エージェントに送り返すだけの低帯域幅サービスです。
-
-- この機能が Microsoft Entra Connect を通じて有効または無効になると、2 つのメッセージが送信されます。
-- サービスが実行されている限り、5 分ごとに 1 つのメッセージがサービス ハートビートとして送信されます。
-- 新しいパスワードが送信されるたびに、次の 2 つのメッセージが送信されます。
-    - 最初のメッセージは、操作を実行する要求です。
-    - 2 番目のメッセージには操作の結果が含まれており、次の状況で送信されます。
-        - ユーザーのセルフサービス パスワード リセット中に新しいパスワードが送信されるたびに。
-        - ユーザーのパスワード変更操作中に新しいパスワードが送信されるたびに。
-        - 管理者が開始したユーザー パスワードのリセット中に新しいパスワードが送信されるたびに (Entra 管理ポータルからのみ)。
-
-##### メッセージ のサイズと帯域幅に関する考慮事項
-
-前述の各メッセージのサイズは、通常 1 KB 未満です。 極端な負荷の下でも、パスワード ライトバック サービス自体は帯域幅の 1 秒あたり数キロビットを消費しています。 各メッセージは、パスワードの更新操作で必要な場合にのみリアルタイムで送信されるため、メッセージ サイズが非常に小さいため、書き戻し機能の帯域幅の使用が小さすぎて測定可能な影響を与える可能性があります。
-
-### サポートされている書き戻し操作
-
-パスワードは、次のすべての状況で書き戻されます。
-
-- **サポートされているエンドユーザー操作**
-
-    - エンドユーザーが自らの意思で行う自己サービス型のパスワード変更操作。
-    - エンドユーザーが行うセルフサービスによるパスワード変更操作（例: パスワードの期限切れ）。
-    - エンドユーザーにより、[パスワード リセット ポータル](https://passwordreset.microsoftonline.com)から実行されたセルフサービス パスワード リセット。
-- **サポート対象の管理者操作**
-
-    - 管理者による自発的なパスワード変更。
-    - 管理者によるセルフサービスでの強制的なパスワード変更操作（例: パスワードの有効期限切れ）。
-    - 管理者による、[パスワード リセット ポータル](https://passwordreset.microsoftonline.com)から行われたセルフサービス パスワード リセット。
-    - Microsoft Entra 管理センターから管理者が開始したエンドユーザーのパスワードのリセット。
-    - 管理者が開始したエンドユーザーのパスワードリセットを [Microsoft Graph API](https://learn.microsoft.com/ja-jp/graph/api/authenticationmethod-resetpassword) から行う。
-
-### サポートされていない書き戻し操作
-
-パスワードは、次のどの状況でも書き戻されません。
-
-- **サポートされていないエンドユーザー操作**
-
-    - PowerShell バージョン 1、バージョン 2、または Microsoft Graph API を使った、エンド ユーザーによるパスワードのリセット。
-- **サポートされていない管理者操作**
-
-    - 管理者によって開始されたエンドユーザーのパスワードリセットは、PowerShell バージョン 1 またはバージョン 2 から行います。
-    - 管理者が開始したあらゆるエンドユーザーのパスワードリセットは[Microsoft 365 管理センター](https://admin.microsoft.com)から行います。
-    - すべての管理者は、パスワード リセット ツールを使用して自身のパスワード ライトバック用パスワードをリセットすることはできません。
-
-注
-
-Active Directory (AD) で [パスワードの有効期限が切れない] オプションがユーザーに設定されている場合、Active Directory (AD) ではパスワード変更フラグが設定されないため、管理者が開始したエンドユーザーパスワードのリセット中に、次回のログオン時にパスワードの変更を強制するオプションが選択されている場合でも、ユーザーは次回のサインイン時にパスワードの変更を求められることはありません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-system-preferred-authentication"} -->
-## Microsoft Entra IDでのシステム優先認証 - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-system-preferred-authentication
-- Service: entra-id / authentication
-- Article date: 2026-10-23
-- Summary: システム優先認証で、第 1 要素認証と第 2 要素認証の両方について、最も安全なサインイン オプションをユーザーに求める方法を評価する方法について説明します。
-
-システム優先認証では、最も安全な登録済み認証方法を使用してサインインするようにユーザーに求められます。 パスキーの場合、ユーザーがサインインに使用しているデバイスとブラウザも考慮し、ローカルで使用できるパスキーを優先します。 これは、パスワードや SMS などの安全性の低い方法を使用して認証を行うユーザーにとって重要なセキュリティ強化です。
-
-たとえば、システム優先認証が第 1 要素サインインに適用される場合、現在のデバイスで使用できるパスワードとパスキーの両方を持つユーザーは、パスワードではなくパスキーを使用するように求められます。 パスキーを 1 つのデバイスに登録しても、ユーザーはすべてのデバイスでパスキーを使用するように求められるわけではありません。 ユーザーは引き続き、別の許可されたサインイン方法を選択できます。
-
-システム優先認証は、Microsoft が管理する設定です。これは、3 状態のポリシー（有効、無効、または Microsoft 管理）です。 システム優先認証を有効にしない場合は、状態を **Microsoft managed** から **Disabled** に変更するか、ポリシーからユーザーとグループを除外します。
-
-システム優先認証が有効になった後、ユーザーは既定の認証方法を設定する必要はありません。 システムは、該当する認証手順に適した方法を選択します。 パスキーの場合、初期エクスペリエンスはデバイスとブラウザーによって異なる場合があります。
-
-### サインインにシステム優先認証を適用する方法
-
-システム優先認証には、次の 3 つのモードがあります。
-
-- **無効** - サインイン ロジックに変更はありません。
-- **有効** - システム優先認証は第 2 要素にのみ適用されます。 既存のサインイン動作は、引き続き第 1 要素認証に適用されます。
-- **Microsoft マネージド** - システム優先認証は、第 1 要素認証と第 2 要素認証の両方に適用されます。 システムは、ユーザーに登録されている資格情報を評価し、各認証手順で最も高いランクの方法を選択します。
-
-**有効**モードと **Microsoft 管理**モードの両方で、管理者は特定のユーザーまたはグループを含めたり除外したりできます。
-
-Tip
-
-システム優先認証を第 1 要素認証に適用しない場合は、**Microsoft managed** から **Enabled** に切り替えます。 **Enabled** 状態は、システム優先ロジックを第 2 要素のみに適用します。
-
-Note
-
-システム優先認証は、デバイスではなく、ユーザーにスコープが設定されます。 管理者はユーザーまたはグループを含めるか除外しますが、特定のデバイスまたはデバイス グループに機能を割り当てることはできません。
-
-このポリシー スコープは、ユーザーにすべてのデバイスで同じパスキー プロンプトが表示されることを意味するわけではありません。 パスキーの選択では、サインインに使用されるデバイスとブラウザーも考慮されます。
-
-#### 既知の制限
-
-- ターゲット グループのポリシーを変更すると、ユーザーの次のサインインに変更が反映されないことがあります。 それ以降のすべてのサインインに適用されます。
-- 条件付きアクセス ポリシーは第 2 要素認証に対してのみ検証され、第 1 要素認証には適用されません。 最初に認証が行われ、次に条件付きアクセスによって承認が評価されます。 システム優先認証は、条件付きアクセス ポリシーや認証強度の要件をオーバーライドしません。
-
-#### 現在のデバイスのパスキーの選択方法
-
-パスキーが優先認証方法である場合、**システム優先認証では、使用可能な場合はローカル パスキーが優先されます**。 ローカル パスキーは、ユーザーが現在のデバイスの組み込み認証システム、またはそのデバイスまたはブラウザーで使用可能なパスキー プロバイダーを介してアクセスできるパスキーです。 ユーザーが別のデバイスに切り替えて使用する必要はありません。
-
-Important
-
-**最初のパスキー プロンプトは、制限ではなく、開始点です。** どのパスキー エクスペリエンスが最初に表示されるかに関わらず、ユーザーは、ブラウザーまたはオペレーティング システムのパスキー オプションを操作して、アクセス可能で、サポートされており、組織のポリシーで許可されている登録済みのローカル パスキーか移植可能なパスキーを使用することができます。 推奨されるパスキーを使用したり、試行が失敗するのを待つ必要はありません。 「別のパスキーまたはサインイン方法を選択する」を参照してください。
-
-たとえば、ユーザーが Windows PC で使用できるパスキーと、自分の電話で別のパスキーを使用できる場合、ローカル パスキー エクスペリエンスは、電話の使用を要求するよりも優先されます。
-
-**Local は、すべてのデバイスまたはブラウザーで同じプロバイダーを意味するわけではありません。** Chrome では、Google パスワード マネージャーに保存されたパスキーがローカル オプションになることがあります。 Windows では、Windows Hello for Business をローカル オプションに指定できます。 ブラウザーとオペレーティング システムによって表示される使用可能なローカル プロバイダーが決まるため、複数のローカル パスキーを持つユーザーが必ずしも最初にWindows Helloを求められるとは限りません。
-
-正確なエクスペリエンスは、ブラウザーとオペレーティング システムのサポートによっても異なります。 デバイスまたはブラウザーを確実に識別できない場合、ブラウザーまたはオペレーティング システムは既定のパスキー エクスペリエンスを提供します。
-
-Note
-
-登録済みのパスキーは、使用されているデバイスで必ずしもアクセスできるわけではありません。 たとえば、同期されたパスキーはユーザーのパスキー プロバイダーで使用できる必要があり、ユーザーはそのプロバイダーまたはブラウザー プロファイルにサインインする必要がある場合があります。 パスキー プロンプトでは、一致するパスキーが存在することは保証されません。
-
-##### デバイスに固定された移植可能なパスキー
-
-システム優先認証には、デバイスにバインドされた非ポータブルなプラットフォーム資格情報向けのロジックが含まれます: **Windows Hello for Business**、**Windows での Microsoft Entra パスキー**、**macOS Platform SSO**。 これらの資格情報は、作成元のデバイスに残ります。 これらは他のデバイスと同期されず、クロスデバイス QR コード サインインを介して別のデバイスから使用することはできません。
-
-システム優先認証では、オペレーティング システムを使用して、これらのプラットフォーム エクスペリエンスのいずれかを提示するかどうかを決定します。 資格情報を使用する場合も、元のデバイス上で秘密キーが必要です。
-
-| 登録済み資格情報 | プロンプトを表示可能な場所 | 資格情報が機能する場所 |
-| --- | --- | --- |
-| Windows Hello for Business | Windows。 | 資格情報が作成された Windows PC のみ。 |
-| [Windows での Microsoft Entra パスキー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-entra-passkeys-on-windows) | Windows。 | パスキーが作成されたWindows PC のみ。 |
-| macOS プラットフォーム SSO | macOS | 資格情報が作成された Mac のみ。 |
-
-**これらの資格情報は、互換性のないプラットフォームでは提供されません。**
-
-- WindowsのWindows Hello for BusinessとMicrosoft Entraパスキーは、Mac、iPhone、iPad、Android デバイス、Linux デバイスなど、Windows以外のデバイスでは提供されません。
-- macOS Platform SSO は、macOS 以外のデバイスでは提供されません。
-
-他の適用可能なパスキーが登録されていない場合、システム優先認証は、次の適用可能な登録済み認証方法で続行されます。
-
-Note
-
-Microsoft Entra ID はオペレーティング システムを特定できますが、プロンプトが表示される前に、現在のデバイスが資格情報の秘密キーを保持していることを確認することはできません。 そのため、ユーザーは、そのデバイスで資格情報を使用できない場合でも、互換性のあるオペレーティング システムでプロンプトを受け取る可能性があります。 一致する認証情報が利用できない場合、ユーザーは別の許可されたサインイン方法を選択する必要があります。
-
-これらの資格情報の種類は、認証時に適用される場所も異なります。
-
-- **Windows Hello for Businessと macOS Platform SSO:** 第 1 要素のみ。 **Microsoft マネージド**状態では、互換性のあるオペレーティング システムではパスワードの前にそれらのプラットフォーム エクスペリエンスを提供できます。 サインインを完了するには、現在のデバイスの資格情報が必要です。
-- **Windows の Microsoft Entra パスキー:** この第 1 要素のみの制限の対象ではない個別の FIDO2 パスキー型。
-
-Note
-
-この移植できない動作は、デバイス間のサインインをサポートする電話のパスキーや、ユーザーが別のサポートされているデバイスに接続できるセキュリティ キーとは異なります。 **[別の方法でサインイン]** を選択すると、ユーザーは別の許可された方法を選択できます。これを選択しても、移植できない資格情報を別のデバイスで使用できるようになるわけではありません。
-
-##### パスキーの選択の例
-
-テーブルは1つの質問に答えます。**このデバイスとブラウザーでは、どのローカル パスキー エクスペリエンスが優先されますか?** 各第一要素認証の例では、次のことを前提としています。
-
-- システムが優先する認証は **Microsoft マネージド**です。
-- ユーザーは、その行に一覧表示されているパスキーのみを持っています。
-- ローカル パスキーはアクセス可能で、ユーザーの認証ポリシーによって許可されます。
-
-他の登録済みパスキー プロバイダーは、最初に表示されるローカル エクスペリエンスを変更できます。 これらの例では、 全体的な認証方法のランク付けは変更されません。
-
-| ユーザーがサインインする場所 | アカウントに登録されているパスキー | ローカル エクスペリエンスが優先される |
-| --- | --- | --- |
-| WINDOWS PC、Microsoft Edge | この PC 上の Windows Hello for Business と、電話上の Microsoft Authenticator のパスキー | Authenticator パスキーを使用するために電話に切り替えるのではなく、**この PC の Windows Hello for Business**。 |
-| Windows PC、Google Chrome | Chrome でアクセス可能な Google パスワード マネージャーのパスキー、またはこの PC の Windows Hello for Business | **Chrome の Google パスワード マネージャー。** Windows を使用していても、Windows Helloが常に最初に表示されるわけではありません。 |
-| Mac、Google Chrome | Chrome でアクセス可能な Google パスワード マネージャーのパスキーと、Windows PC でのWindows Hello for Business | **Chrome の Google パスワード マネージャー。** Windows PC からのWindows Hello資格情報は Mac では使用されません。 |
-| Mac, Google Chrome | この Mac での macOS Platform SSO。このアカウントの Google パスワード マネージャーにパスキーは保存されていません | **この Mac の macOS プラットフォーム SSO。** Chrome では、対応する Google パスワード マネージャーのパスキーがない場合に、ローカル プラットフォーム エクスペリエンスを使用できます。 |
-| iOS 17以降を搭載したiPhone、Safari | この iPhone の Microsoft Authenticator 内のパスキー。Authenticator が iOS のパスキー プロバイダーとして有効になっており、Windows PC では Windows Hello for Business が有効になっているもの | **この iPhone の Authenticator パスキー。** ユーザーは iOS パスキー オプションを使用してそれを選択し、Face ID、Touch ID、またはデバイスの PIN で確認します。 Windows Hello 資格情報は iPhone では利用できません。 |
-
-##### その他のパスキー エクスペリエンス
-
-登録されているパスキーの種類と現在のプラットフォームがローカル パスキー エクスペリエンスに至らない場合、ユーザーは必ずしもパスワードの入力を求められるとは限りません。 その他の考えられるエクスペリエンスは次のとおりです。
-
-- **クロスデバイス サインインをサポートする電話のパスキー:** ユーザーには、その電話でスキャンするための QR コードが表示される場合があります。
-- **唯一のパスキーとしての FIDO2 セキュリティ キー:** ユーザーは、サポートされているデバイスとブラウザーでキーを挿入するか、タップするよう求められます。
-- **別のオペレーティング システム向けの非ポータブルなパスキーのみ:**たとえば、ユーザーは Windows で Windows Hello for Business または Microsoft Entra パスキーを持っていますが、iPhone、Android デバイス、または Mac でサインインしています。 これらの Windows 資格情報は提供されません。 ユーザーは、代わりに、次に適用可能な登録された認証方法を求められます。
-
-これらは個別のケースであり、フォールバック シーケンスではありません。 ユーザーが電話のパスキーとセキュリティ キーの両方を持っている場合、最初に提供されるエクスペリエンスは、デバイス、ブラウザー、パスキーの種類によって異なります。
-
-###### 例: iPhone で Authenticator パスキーを使用してWindowsにサインインする
-
-この例では、システムが優先する認証は **Microsoft マネージド**で、パスキーは推奨される方法です。 ユーザーの唯一のパスキーは、iPhone のMicrosoft Authenticatorにあります。 Windows PC と iPhone の両方にBluetoothとインターネット接続が必要です。
-
-1. ユーザーは、Windows PC で Microsoft Edge でのサインインを開始します。
-2. パスキーは電話上にあるため、PC は QR コードを使用したクロスデバイス パスキー エクスペリエンスを提供します。
-3. ユーザーは、iPhoneの **カメラ** アプリでQRコードをスキャンします。
-4. ユーザーは、iPhone で Face ID、Touch ID、またはデバイス PIN を使用して検証します。
-5. Windows PC でサインインが完了します。
-
-これは **パスキー認証**であり、Authenticator プッシュ通知ではありません。
-
-同じユーザーが iPhone で直接サインインした場合、表に示すように、別のデバイスから QR コードをスキャンすることなく、iPhone でその Authenticator パスキーを使用できます。 詳細な手順については、「 [Authenticator でパスキーを使用してサインインする」](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-sign-in-passkey-authenticator)を参照してください。
-
-##### 別のパスキーまたはサインイン方法を選択する
-
-推奨されるパスキーが使用可能な場合でも、ユーザーは別のパスキーを選択できます。 サインインをキャンセルしたり、推奨されるパスキーをまず試したりする必要はありません。 ブラウザーまたはオペレーティング システムのパスキー オプションを使用して、次の項目を選択できます。
-
-- **別のローカル パスキー:** 現在のデバイスで使用できる別のパスキー プロバイダーを使用してください。
-- **セキュリティ キー:** 登録済みパスキーを含んだサポートされているキーを接続またはタップします。
-- **別のデバイスのパスキー:** 電話で QR コードをスキャンするなど、サポートされているデバイス間エクスペリエンスを使用します。
-
-オプション名と使用可能な選択肢は、ブラウザーとオペレーティング システムによって異なります。 別のパスキーを選択しても、持ち運べない認証情報が元のデバイス以外で使用可能になるわけではありません。
-
-ユーザーがパスキー プロンプトをキャンセルした場合、または試行が失敗した場合は、サインイン メソッド ピッカーに返されます。 パスキーのサインインをもう一度選択してパスキー オプションを再度開くか、表示されたら [**別の方法でサインイン**] を選択して、別の許可された登録方法を選択できます。
-
-すべての選択肢は、組織の認証ポリシーと条件付きアクセスの要件の対象となります。
-
-### Microsoft Entra 管理センターでシステム優先認証を有効にする
-
-既定では、システム優先認証はすべてのユーザーに対してMicrosoft管理されます。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に少なくとも[認証ポリシー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)としてサインインします。
-2. **Microsoft Entra ID**&gt;**認証方法**&gt;**設定** に移動します。
-3. **System 優先認証**の場合、 **Microsoft-managed**、**Enabled**、または **Disabled** を選択し、すべてのユーザーを含めるまたは除外します。 除外されるグループは、含めるグループよりも優先されます。
-4. 変更が完了したら、[ **保存]** を選択します。
-
-### Graph API を使用してシステム優先認証を有効にする
-
-システム優先認証を事前に有効にするには、 要求 の例に示すように、スキーマ構成の 1 つのターゲット グループを選択します。
-
-#### 認証方法機能の構成プロパティ
-
-既定では、システム優先認証は [Microsoft によって管理されます](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-default-enablement#microsoft-managed-settings)。
-
-| 財産 | タイプ | Description |
-| --- | --- | --- |
-| ターゲットを除外する | featureTarget | この機能から除外される 1 つのエンティティ。 システム優先認証から除外できるグループは 1 つだけです。動的グループまたは入れ子になったグループを指定できます。 |
-| includeTarget | featureTarget | この機能に含まれる 1 つのエンティティ。 システム優先認証に含めることができるグループは 1 つだけで、動的グループまたは入れ子になったグループにすることができます。 |
-| 状態 | advancedConfigState | 値の例は次のとおりです。**[有効]** では、選択したグループに対してこの機能を明示的に有効にします。**[無効]** では、選択したグループに対してこの機能を明示的に無効にします。**default** では、選択したグループに対してこの機能を有効にするかどうかを Microsoft Entra ID で管理できます。 |
-
-#### 機能ターゲット プロパティ
-
-システム優先認証は、1 つのグループ (動的グループまたは入れ子になったグループ) に対してのみ有効にすることができます。
-
-| 財産 | タイプ | Description |
-| --- | --- | --- |
-| ID | String | ターゲットとなるエンティティの ID。 |
-| ターゲットタイプ | featureTargetType | グループ、ロール、管理ユニットなど、ターゲットとなるエンティティの種類。 使用可能な値は、'group'、'administrativeUnit'、'role'、'unknownFutureValue' です。 |
-
-**systemCredentialPreferences** を有効にし、グループを含めるか除外するには、次の API エンドポイントを使用します。
-
-```text
-https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy
-```
-
-Note
-
-Graph Explorer で、**Policy.ReadWrite.AuthenticationMethod** のアクセス許可に同意する必要があります。
-
-#### 依頼
-
-次の例では、サンプル ターゲット グループを除外し、すべてのユーザーを含めます。 詳細については、「[authenticationMethodsPolicy を更新する](https://learn.microsoft.com/ja-jp/graph/api/authenticationmethodspolicy-update)」を参照してください。
-
-```http
-PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy
-Content-Type: application/json
-
-{
-    "systemCredentialPreferences": {
-        "state": "enabled",
-        "excludeTargets": [
-            {
-                "id": "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb",
-                "targetType": "group"
-            }
-        ],
-        "includeTargets": [
-            {
-                "id": "all_users",
-                "targetType": "group"
-            }
-        ]
-    }
-}
-```
-
-### FAQ
-
-#### システム優先認証で最も安全な方法はどのように決定されますか?
-
-ユーザーがサインインすると、認証プロセスによって、登録されているメソッドが確認されます。 ユーザーは、次の順序に従って、最も安全な適用可能な方法でサインインするように求められます。 パスキーの場合、「現在のデバイスで パスキーを選択する方法」の説明に従って、システムはデバイスとブラウザーも考慮します。 メソッドの順序は動的であり、セキュリティ ランドスケープが変化すると更新されます。 ユーザーはいつでもキャンセルして、別の使用可能なサインイン方法を選択できます。 特定の認証方法を必要とする条件付きアクセス ポリシーが組織にある場合、これらのポリシーはシステム優先の認証順序よりも引き続き優先されます。
-
-**Microsoft managed** 状態の場合、システムは使用可能な資格情報を評価し、第 1 要素認証と第 2 要素認証の両方に対して最高ランクの方法を選択します。
-
-| Rank | 資格情報 | Category | の要件を満たす |
-| --- | --- | --- | --- |
-| 1 | [一時アクセス パス (TAP)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-temporary-access-pass) | 復元 | 1FA (1 要素認証) + MFA (多要素認証) |
-| 2 | [Passkey](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passkeys-fido2)^1^ | フィッシングに対する耐性 | 1FA (1 要素認証) + MFA (多要素認証) |
-| 3 | [外部多要素認証 (MFA)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/how-to-authentication-external-method-manage) | – | MFA |
-| 4 | [証明書ベースの認証 (CBA)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication) | フィッシングに対する耐性 | 1FA または 1FA + MFA |
-| 5 | [Microsoft Authenticator 通知](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-authenticator-app) | パスワードレス | 1FA (1 要素認証) + MFA (多要素認証) |
-| 6 | [時間ベースのワンタイム パスワード (TOTP)](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-oath-tokens)^2^ | — | MFA |
-| 7 | [テレフォニー](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-phone-options)^3^ | — | MFA |
-| 8 | QRコード | 現場担当者 | 1FA |
-| 9 | パスワード | — | 1FA |
-
-^1^セキュリティ キー、Authenticator アプリでのパスキー、同期されたパスキー、Windows Hello for Business、WindowsでのMicrosoft Entraパスキー、macOS Platform SSO が含まれます。 この行は、他の認証方法に対してパスキーをランク付けします。登録されているすべてのパスキーがすべてのデバイスで使用できるわけではありません。 プラットフォームの制限については、「デバイスに紐づけられた、移植できないパスキー」を参照してください。 Windows Hello for Businessと macOS Platform SSO は、第1要素のサインインにのみ適用されます。
-
-^2^Microsoft Authenticator、Authenticator Lite、またはサード パーティ製アプリケーションのハードウェアまたはソフトウェア TOTP が含まれます。
-
-^3^SMS 通話と音声通話が含まれます。
-
-Important
-
-証明書ベースの認証 (CBA) は、CBA とシステム優先認証に関する既知の問題により、システム優先認証の順序で最後に配置されていました。 これらの問題が解決されたので、2026 年 3 月 18 日以降、証明書ベースの認証は認証順序の 3 番目の位置に移動しました。
-
-現在のMicrosoftマネージド動作では、ユーザーは、システム優先 MFA の順序に基づいて、最初と 2 番目の両方の要素で使用可能な最適な認証方法に誘導されます。 これにより、既定ではパスワード ページが表示されなくなりますが、証明書のないデバイス上のユーザーは CBA の間すぐに失敗し、別の方法で続行するには、別 **の方法で手動で [サインイン** ] を選択する必要があります。
-
-#### システム優先認証が NPS 拡張機能に与える影響
-
-システム優先認証は、ネットワーク ポリシー サーバー (NPS) 拡張機能を使用してサインインするユーザーには影響しません。 これらのユーザーの、サインイン エクスペリエンスに変更はありません。
-
-#### フェデレーション ユーザーに対するシステム優先認証のしくみ
-
-フェデレーション ユーザーの場合、第 1 要素サインインは変更されません。 システム優先認証は最初の要素では適用されないため、フェデレーション ユーザーは引き続き外部 ID プロバイダーにルーティングされてサインインされます。 システム優先認証は、これらのユーザーの第 2 要素認証にのみ適用されます。
-
-#### システム優先認証は第 1 要素サインインにどのように影響しますか?
-
-**Microsoft managed** に設定すると、システムは資格情報のランク付けを第 1 要素認証と第 2 要素認証の両方に適用します。 たとえば、ユーザーが現在のデバイスで使用できるパスワードとパスキーの両方を持っている場合、パスワードではなく、第一要素でのサインイン時にパスキーを求められます。 互換性のないオペレーティング システムでは、非ポータブル プラットフォーム資格情報は提供されません。Windows の Windows Hello for Business と Microsoft Entra パスキーは Windows 以外のデバイスでは提供されず、macOS Platform SSO は macOS 以外のデバイスでは提供されません。 その他の例については、 パスキー選択の例を参照してください。 ユーザーは引き続き、許可されている他のサインイン オプションを選択できます。
-
-**[有効]** に設定すると、資格情報のランク付けは第 2 要素認証にのみ適用されます。 第 1 要素のサインイン動作は変更されません。
-
-#### ユーザーは引き続き別のサインイン方法を選択できますか?
-
-Yes. システム優先認証では、最も高いランクの資格情報を持つユーザーにプロンプトが表示されますが、ユーザーはサインイン時に他の許可される方法を選択できます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/authentication/concept-telephony-risk-based-captcha"} -->
-## テレフォニーベースのサインイン向けのリスクベースのボット対策確認 (CAPTCHA) - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-telephony-risk-based-captcha
-- Service: entra-id / authentication
-- Article date: 2026-10-14
-- Summary: Microsoft Entra ID が SMS メッセージを送信したり、テレフォニー ベースのサインインの音声通話を発信したりする前に、リスクベースのボット対策検証について確認します。
-
-Microsoft Entra IDでは、セーフガードを使用して、テレフォニー ベースのサインインの自動不正使用を軽減します。 場合によっては、Microsoft がサインインのための SMS メッセージを送信したり、音声通話を発信したりする前に、ユーザーが CAPTCHA などのリスクベースのボット対策検証手順を完了するよう求められる場合があります。 このセーフガードは、国際収益シェア詐欺 (IRSF) などのテレフォニー詐欺から保護するのに役立ちます。
-
-テレフォニー詐欺の詳細と、Microsoftが不正行為の影響を制限する方法については、「[テレフォニー詐欺リスクについて理解する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-mfa-telephony-fraud)」を参照してください。
-
-### アンチボット検証とは
-
-この CAPTCHA エクスペリエンスのプロバイダーは Arkose Labs です。 認証フロー中に、ダイアログでチャレンジが開きます。 この対話は、Microsoft が SMS メッセージを送信したり音声通話を行ったりする前に、その要求が人によって行われていることを確認するのに役立ちます。
-
-エクスペリエンスはリスクベースであり、クライアントの動作シグナルを使用するため、すべてのユーザーまたは認証の試行が影響を受けるわけではありません。 Microsoftでは、ボット対策の検証がいつ表示されるかを決定するリスク基準や実装の詳細は公開されません。
-
-### どのようなユーザー体験か
-
-アンチボット検証が必要な場合、ユーザーは Microsoft が SMS メッセージを送信するか、音声通話を発信する前に検証手順を完了する必要があります。 ユーザーが検証手順を完了できない場合は、もう一度試すか、別の使用可能な認証方法を使用する必要があります。 CAPTCHA ダイアログが読み込まれない場合は、組織で Arkose Labs ドメインを許可することが必要になる場合があります。 詳細については、「ネットワーク要件」を参照してください。
-
-ヘルプ デスク チームは、次のことを伝えるべきです。
-
-- SMS と音声認証は、このセーフガードによって削除されません。
-- ユーザーは、SMS メッセージまたは音声通話を受信する前に、ボット対策の検証手順を完了する必要がある場合があります。
-- 検証手順が読み込まれない場合、問題はネットワークまたはファイアウォールの制限に関連している可能性があります。 詳細については、「ネットワーク要件」を参照してください。
-- ユーザーは、可能であれば、別の使用可能なテレフォニー以外の認証方法を使用する必要があります。 テレフォニー以外の方法は安全性が高く、このセーフガードの対象ではなく、ユーザー エクスペリエンスが向上する可能性があります。
-
-### ネットワークの要件
-
-アンチボット検証は、認証フロー中に読み込まれるリソースに依存する場合があります。 組織で制限付きファイアウォール、プロキシ、または Web フィルターを使用している場合、必要なエンドポイントが許可されていない場合、ユーザーが検証の完了をブロックされる可能性があります。
-
-認証中に Arkose Labs 検証チャレンジの読み込みと完了を許可するには、ファイアウォール、プロキシ、セキュア Web ゲートウェイを構成して、ユーザーのデバイスから次への TCP ポート 443 経由のアウトバウンド HTTPS トラフィックを許可します。
-
-- `*.arkoselabs.com`
-- `arkoselabs.com`
-
-ルールがすべてのサブドメインを対象とするように、製品のワイルドカード ドメインまたは完全修飾ドメイン名 (FQDN) 許可リスト構文を使用します。 一部の製品は、ワイルドカード エントリではベース ドメインに一致しないため、両方のドメインを追加します。
-
-また、次の点も確認してください。
-
-- DNS フィルタリングポリシーと Web コンテンツ/カテゴリフィルタリングポリシーがこれらのドメインをブロックせず、許可ルールがカテゴリベースのブロックよりも優先されることを確認してください。
-- これらのドメインは TLS/SSL 検査 (HTTPS 復号化) から除外されるため、チャレンジの読み込みや検証が妨げられることがあります。
-
-### ユーザーとヘルプ デスク向けの準備をする
-
-リスクベースのアンチボット検証を準備するには:
-
-- 一部の SMS および音声認証の試行では、Microsoft が SMS メッセージを送信したり音声通話を発信したりする前に、ボット対策の確認が必要になる場合があることをユーザーに伝えます。
-- リスクベースのセーフガードが適用されるときに検証手順が必要であることをヘルプ デスク チームが認識していることを確認します。
-- 検証エクスペリエンスが読み込まれない場合は、ネットワーク要件を確認します。
-- パスキーなど、可能な場合はフィッシングに強い認証方法を登録して使用するようユーザーに勧めます。
 <!-- /MSL-PAGE -->

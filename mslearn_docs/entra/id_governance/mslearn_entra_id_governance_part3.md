@@ -1,7 +1,784 @@
 # Microsoft Learn — Microsoft Entra / ID ガバナンス (PIM・アクセスレビュー等) (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 68
+Pages in this file: 65
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/identity-governance-applications-prepare"} -->
+## 環境内のアプリケーションへのアクセスを制御する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare
+- Summary: Microsoft Entra ID ガバナンス を使うと、セキュリティや従業員の生産性に対する組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 これらの機能は、既存のビジネス クリティカルなサード パーティのオンプレミスおよびクラウドベースのアプリケーション向けに使用できます。
+
+Microsoft Entra ID ガバナンス を使うと、セキュリティや従業員の生産性に対する組織のニーズと、適切なプロセスや可視性とのバランスを取ることができます。 その機能により、ユーザーとエージェント ID は、適切なタイミングで組織内の適切なリソースに適切なアクセス権を持つことができます。
+
+コンプライアンス要件またはリスク管理計画がある組織には、機密性の高いアプリケーションまたはビジネス クリティカルなアプリケーションがあります。 アプリケーションの機密性は、その目的やそれに含まれるデータ (組織の顧客の財務情報や個人情報など) に基づいている場合があります。 これらのアプリケーションでは、通常、組織内のすべてのユーザー ID とエージェント ID のサブセットのみがアクセスを許可され、アクセスは文書化されたビジネス要件に基づいてのみ許可される必要があります。
+
+アクセスを管理するための組織のコントロールの一環として、Microsoft Entra の機能を使って、次のことを実行できます。
+
+- 適切なアクセス権を設定する
+- ユーザーをアプリケーションに割り当てる
+- アクセス チェックを適用する
+- コンプライアンスとリスク管理の目標を満たすためにこれらのコントロールがどのように使用されているかを示すレポートを生成する
+
+アプリケーション アクセス ガバナンス シナリオに加えて、[他の組織のユーザーの確認と削除](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-external-users)や、[条件付きアクセス ポリシーから除外されたユーザーの管理](https://learn.microsoft.com/ja-jp/entra/id-governance/conditional-access-exclusion)などのその他のシナリオでも、Microsoft Entra ID ガバナンス機能とその他の Microsoft Entra 機能を使用できます。 組織に Microsoft Entra ID または Azure の複数の管理者がいて、B2B またはセルフサービス グループ管理を使用している場合は、これらのシナリオ用の[アクセス レビューのデプロイを計画](https://learn.microsoft.com/ja-jp/entra/id-governance/deploy-access-reviews)する必要があります。
+
+### ライセンス要件
+
+この機能を使用するには、Microsoft Entra ID ガバナンス または Microsoft Entra スイートのライセンスが必要です。 要件に適したライセンスを見つけるには、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」をご覧ください。
+
+### アプリケーションへのアクセス ガバナンスの概要
+
+Microsoft Entra ID ガバナンスは、OpenID Connect、SAML、SCIM、SQL、LDAP などの[標準](https://learn.microsoft.com/ja-jp/entra/architecture/auth-sync-overview)を使用して、多くのアプリケーションと統合できます。 これらの標準を通して、Microsoft Entra ID を多くの一般的な SaaS アプリケーション、オンプレミス アプリケーション、および組織が開発したアプリケーションと共に使用できます。
+
+以下のセクションで説明するように、Microsoft Entra 環境の準備が完了したら、3 ステップの計画でアプリケーションを Microsoft Entra ID に接続する方法をカバーし、そのアプリケーションで ID ガバナンス機能を使用できるようにします。
+
+1. [アプリケーションへのアクセスを管理するための組織のポリシーを定義する](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-define)
+2. [アプリケーションを Microsoft Entra ID と統合して](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-integrate)、承認されたユーザーのみがアプリケーションにアクセスできることを確認し、ユーザーのアプリケーションへの既存のアクセスをレビューして、レビューされたすべてのユーザーのベースラインを設定します これにより、認証とユーザー プロビジョニングが可能になります
+3. [シングル](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-deploy) サインオン (SSO) を制御し、そのアプリケーションのアクセス割り当てを自動化するためのポリシーをデプロイする
+
+### ID ガバナンスのために Microsoft Entra ID と Microsoft Entra ID ガバナンスを構成する前の前提条件
+
+Microsoft Entra ID ガバナンスからのアプリケーション アクセスを管理するプロセスを開始する前に、Microsoft Entra 環境が適切に構成されていることを確認する必要があります。
+
+- **適切なテナント展開アーキテクチャを選択します。** ビジネス パートナーと従業員ユーザーにアプリケーションへのアクセスを提供する場合は、テナントを選択してアプリケーションを統合し、ID ガバナンス機能を展開します。テナントは、ビジネス パートナー シナリオのコラボレーションまたは分離の要件に合わせて構成されます。 詳細については、Microsoft Entraを使用した Microsoft Entra 外部 ID 展開アーキテクチャの に関するページを参照してください。
+- **アプリケーションを統合して適切にライセンスを取得するための[コンプライアンス要件](https://learn.microsoft.com/ja-jp/entra/standards/standards-overview)に対して、Microsoft Entra ID と Microsoft Online Services 環境の準備ができていることを確認します**。 コンプライアンスは、Microsoft、クラウド サービス プロバイダー (CSP)、および組織の間での共同責任です。 アプリケーションへのアクセスの管理に Microsoft Entra ID を使用するには、テナントに次のいずれかの[ライセンスの組み合わせ](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)が必要です。
+
+    - **Microsoft Entra ID ガバナンス**とその前提条件である Microsoft Entra ID P1
+    - **Microsoft Entra ID ガバナンス Step Up for Microsoft Entra ID P2** とその前提条件、Microsoft Entra ID P2 または Enterprise Mobility + Security (EMS) E5 のいずれか
+    - **Microsoft Entra スイート**
+
+    テナントには、アプリケーションへのアクセスを要求したり、アプリケーションへのアクセスを承認またはレビューしたりできるユーザーを含め、管理されているメンバー (ゲスト以外) ユーザーの数と同数以上のライセンスが必要です。 これらのユーザーに適切なライセンスがあれば、ユーザーごとに最大 1500 のアプリケーションへのアクセスを管理できます。 詳細については、[ライセンス シナリオ](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
+- **アプリケーションへのゲストのアクセスを管理する場合は、Microsoft Entra テナントを MAU 課金のためのサブスクリプションにリンクしてください**。 このステップは、ゲスト要求を行うか、アクセス権を確認する前に必要です。 詳細については、「[Microsoft Entra 外部 IDの課金モデル](https://learn.microsoft.com/ja-jp/entra/external-id/external-identities-pricing)」を参照してください。
+- **Microsoft Entra ID が、監査ログおよび必要に応じて他のログを Azure Monitor に既に送信していることを確認します。** Microsoft Entra では監査イベントが監査ログに保存されるのは最大 30 日間だけであるため、Azure Monitor はオプションですが、アプリへのアクセスの管理に有用です。 監査データは、既定の保持期間よりも長く保持できます。詳細については、[Microsoft Entra ID にレポート データが保存される期間](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/reference-reports-data-retention)を参照してください。また、Azure Monitor ブックとカスタム クエリとレポートを監査履歴データに対して使用できます。 Microsoft Entra 管理センターの **[Microsoft Entra ID]** で **[Workbooks]** をクリックすることで、Microsoft Entra 構成をチェックしてこれが Azure Monitor を使用しているかどうかを確認できます。 この統合が構成されておらず、Azure サブスクリプションが手元にあり、自分が `Global Administrator` または `Security Administrator` ロールに含まれている場合は、[Azure Monitor を使用するように Microsoft Entra ID を構成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logs-and-reporting)できます。
+- **オブジェクトの保持方法を選択します。** 過去 1 年間にアプリケーションにアクセスしたユーザーやエージェント ID (その後 Microsoft Entra から削除されたユーザーを含む) を一覧表示するレポートなど、過去の Microsoft Entra オブジェクトを報告できるようにする必要がある場合は、保持とレポートのために、Microsoft Entra から別のリポジトリにオブジェクトをアーカイブすることを計画する必要があります。 詳細については、「[Microsoft Entra ID のデータを使用して Azure Data Explorer (ADX) でレポートをカスタマイズする](https://learn.microsoft.com/ja-jp/entra/id-governance/custom-entitlement-report-with-adx-and-entra-id)」を参照してください。
+- **許可されているユーザーのみが Microsoft Entra テナントの高い特権を持つ管理者ロールに含まれるようにします。***グローバル管理者*、*ID ガバナンス管理者*、*ユーザー管理者*、*アプリケーション管理者*、*クラウド アプリケーション管理者*、*特権ロール管理者*に含まれる管理者は、ユーザーとそのアプリケーション ロールの割り当てを変更できます。 これらのロールのメンバーシップが最近レビューされていない場合は、[これらのディレクトリ ロールのアクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review)が確実に開始されるようにするために、*グローバル管理者*または*特権ロール管理者*のユーザーが必要です。 また、Azure Monitor、Logic Apps、Microsoft Entra の構成の操作に必要なその他のリソースを保持するサブスクリプションの Azure ロールのユーザーがレビューされていることも確認する必要があります。
+- **テナントが適切に分離されていることを確認します。** 組織がオンプレミスで Active Directory を使用していて、それらの AD ドメインが Microsoft Entra ID に接続されている場合は、クラウドでホストされるサービスに対する高度な特権を持つ管理操作が、オンプレミス アカウントから分離されていることを確認する必要があります。 [オンプレミスの侵害から Microsoft 365 のクラウド環境を保護するようにシステムを構成している](https://learn.microsoft.com/ja-jp/entra/architecture/protect-m365-from-on-premises-attacks)ことを確認します。
+
+Microsoft Entra 環境の準備ができていることを確認したら、アプリケーションの[ガバナンス ポリシーの定義](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-define)に進みます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/identity-governance-automation"} -->
+## Azure Automation を使用して Microsoft Entra ID ガバナンスのタスクを自動化する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-automation
+- Summary: Microsoft Entra のエンタイトルメント管理などの機能を操作するために、Azure Automation で PowerShell スクリプトを記述する方法について説明します。
+
+[Azure Automation](https://learn.microsoft.com/ja-jp/azure/automation/overview) は、一般的または反復的なシステム管理とプロセスを自動化できる Azure のクラウド サービスです。 Microsoft Graph は、ディレクトリ内のユーザー、グループ、アクセス パッケージ、アクセス レビューなどのリソースを管理する Microsoft Entra 機能のための Microsoft 統合 API エンドポイントです。
+
+[Microsoft Graph PowerShell SDK](https://learn.microsoft.com/ja-jp/powershell/microsoftgraph/get-started) を使用して、PowerShell のコマンド ラインで Microsoft Entra ID を大規模に管理できます。 [Azure Automation で PowerShell ベースの Runbook](https://learn.microsoft.com/ja-jp/azure/automation/automation-intro) から Microsoft Graph PowerShell のコマンドレットを取り込み、簡単なスクリプトで Microsoft Entra のタスクを自動化することもできます。
+
+Azure Automation と PowerShell Graph SDK では証明書ベースの認証とアプリケーションのアクセス許可がサポートされているため、ユーザー コンテキストを必要とせずに Azure Automation の Runbook を Microsoft Entra ID に対して認証できます。
+
+この記事では、Microsoft Graph PowerShell でエンタイトルメント管理のクエリを実行する簡単な Runbook を作成することで、Microsoft Entra ID に対して Azure Automation の使用を開始する方法を示します。
+
+### Azure Automation アカウントを作成する
+
+Azure Automation は、[Runbook を実行する](https://learn.microsoft.com/ja-jp/azure/automation/automation-runbook-execution)クラウドでホストされる環境を提供します。 これらの Runbook は、スケジュールに基づいて、 Webhook によってトリガーされて、または Logic Apps によって自動的に開始できます。
+
+この Azure Automation を使用するには、Azure サブスクリプションが必要です。
+
+**前提条件ロール**: Azure サブスクリプションまたはリソース グループ所有者
+
+1. [Azure portal](https://portal.azure.com) にサインインします。 サブスクリプション、または Azure Automation アカウントが配置されるリソース グループにアクセスができることを確認します。
+2. サブスクリプションまたはリソース グループを選択し、**[作成]** を選択します。 **「Automation」**と入力し、Microsoft から Azure サービスの **[自動化]** を選択し、**[作成]** を選択します。
+3. Azure Automation アカウントを作成後、**[アクセス制御 (IAM)]** を選択します。 次に、**[このリソースへのアクセス]** で**[表示]** を選択します。 これらのユーザーとサービス プリンシパルは、後から Azure Automation アカウント内で作成されるスクリプトを介して Microsoft サービスと対話できます。
+4. そこに表示されているユーザーとサービス プリンシパルを確認し、これらが承認されていることを確認します。 未承認のユーザーを削除します。
+
+### コンピューターで自己署名のキーの組および証明書を作成する
+
+個人の資格情報がなくても動作が可能となるように、作成した Azure Automation アカウントの Microsoft Entra ID への認証を証明書を使って行う必要があります。
+
+Microsoft Entra ID へのサービスを認証するキーの組と、認証局から発行を受けた証明書が既にある場合は、ここを飛ばして次のセクションにスキップしてください。
+
+自己署名証明書を生成する
+
+1. [自己署名証明書を作成する方法](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate)のオプション 2 の手順に従って、そのプライベート キーを使用して証明書を作成およびエクスポートします。
+2. 証明書のサムプリントを表示します。
+
+    ```powershell
+     $cert | ft Thumbprint
+    ```
+3. ファイルをエクスポートした後、ローカル ユーザー証明書ストアから証明書とキーの組を削除できます。 証明書と秘密キーが Azure Automation および Microsoft Entra サービスにアップロードされたら、以降の手順で `.pfx` および `.crt` のファイルも削除します。
+
+### Azure Automation へキーの組をアップロードする
+
+Azure Automation の Runbook は、`.pfx` ファイルから秘密キーを取得し、Microsoft Graph に対する認証のために使用します。
+
+1. Azure Automation アカウントの Azure portal で、**[証明書]**、**[証明書の追加]** の順に選択します。
+2. 先ほど作成した `.pfx` ファイルをアップロードし、ファイルの作成時に指定したパスワードを入力します。
+3. 秘密キーがアップロードされた後、証明書の有効期限を記録します。
+4. これで、ローカル コンピューターからファイル `.pfx` を削除できます。 ただし、後の手順でこのファイルが必要なので、まだ `.crt` ファイルを削除しないでください。
+
+### Microsoft Graph のモジュールを自分の Azure Automation に追加する
+
+既定では、Azure Automation には事前に読み込まれた Microsoft Graph 用の PowerShell モジュールはありません。 まずは **Microsoft.Graph.Authentication** を、その後に追加のモジュールをギャラリーから Automation アカウントへ追加する必要があります。
+
+1. Azure Automation アカウントの Azure portal で、**[モジュール]**、**[ギャラリーの参照]** の順に選択します。
+2. [検索] バーで、 **「Microsoft.Graph.Authentication」**とタイプします。 対象のモジュールを選択して、**[インポート]**、**[OK]** の順に選択し、Microsoft Entra ID でモジュールのインポートを開始します。 [OK] を選択した後、モジュールのインポートに数分かかる場合があります。 Microsoft.Graph.Authentication モジュールのインポートが完了するまで、Microsoft Graph をこれ以上追加しないようにしてください。これらの他のモジュールには Microsoft.Graph.Authentication が前提条件としての含まれています。
+3. **[モジュール]** の一覧に戻り、**[更新]** を選択します。 **Microsoft.Graph.Authentication** の状態が **[使用可能]** に変更されると、次のモジュールをインポートできます。
+4. エンタイトルメント管理などの Microsoft Entra ID ガバナンス機能にコマンドレットを使用している場合は、さらにモジュール **Microsoft.Graph.Identity.Governance** に対するインポート プロセスを繰り返します。
+5. スクリプトで必要となる可能性がある他のモジュール (**Microsoft.Graph.Users** など) をインポートします。 たとえば、Microsoft Entra ID 保護を使用している場合は、**Microsoft.Graph.Identity.SignIns** モジュールをインポートするとよいでしょう。
+
+### アプリの登録を作成してアクセス許可を割り当てる
+
+次に、Microsoft Entra ID が認証用の Azure Automation Runbook の証明書を認識できるように、Microsoft Entra ID にアプリの登録を作成します。
+
+1. [アプリケーション管理者](https://entra.microsoft.com)以上の権限で [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)にサインインします。
+2. **Entra ID**&gt;**アプリ登録**に移動します。
+3. **[新規登録]** を選択します。
+4. アプリケーションの名前を入力し、**[登録]**を選択します。
+    1. アプリケーションの登録が作成されたら、**アプリケーション (クライアント) ID** と**ディレクトリ (テナント) ID** をメモします。後でこれらの項目が必要になります。
+5. **[証明書とシークレット]**&gt;**[証明書]**&gt;**[証明書のアップロード]**の順に選択します。
+    1. 先に作成したファイル `.crt` をアップロードします。
+6. **[API のアクセス許可]**&gt;**[アクセス許可の追加]** の順に選択します。
+7. **[Microsoft Graph]**&gt;**[アプリケーションのアクセス許可]**を選択します。
+    1. Azure Automation アカウントに必要なアクセス許可をそれぞれ選択してから、**[アクセス許可の追加]** を選択します。
+
+        - Runbook がクエリまたは更新を 1 つのカタログ内でだけ実行している場合は、テナント全体のアプリケーション アクセス許可を割り当てる必要はありません。代わりに、サービス プリンシパルをカタログの**カタログ所有者**または**カタログ閲覧者**ロールに割り当てることができます。
+        - Runbook がエンタイトルメント管理のクエリのみを実行している場合は、 **EntitlementManagement.Read.All** のアクセス許可を使用できます。
+        - Runbook が (たとえば、複数のカタログにまたがる割り当てを作成するために) エンタイトルメント管理を変更している場合は、**EntitlementManagement.ReadWrite.All** のアクセス許可を使用します。
+        - その他の API については、必要なアクセス許可が追加されていることを確認します。 たとえば、Microsoft Entra ID 保護の場合、**IdentityRiskyUser.Read.All** アクセス許可が必要な場合があります。
+
+#### 管理者の同意を与える
+
+前のセクションで作成したアプリケーションには、意図したとおりに動作する前に、少なくとも特権ロール管理者ロールを持つユーザーが承認する必要があるアクセス許可があります。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上としてサインインします。
+2. **Entra ID**&gt;**アプリケーションの登録**&gt;**すべてのアプリケーション**に移動します。
+3. 前のセクションで作成したアプリを選択します。
+4. **[API のアクセス許可]** を選択し、必要なアクセス許可を確認します。
+5. 必要に応じて、**[”テナント名" に管理者の同意を与えます]** を選択して、アプリケーションにこれらのアクセス許可を付与します。
+
+### Azure Automation 変数を作成する
+
+この手順では、Runbook が Microsoft Entra ID への認証方法を決定するために使用する 3 つの変数を Azure Automation アカウントに作成します。
+
+1. Azure portal で、Azure Automation アカウントに戻ります。
+2. **[変数]**、**[変数の追加]** の順に選択します。
+3. **Thumbprint** という名前の変数を作成します。 変数の値として、前に生成された証明書のサムプリントを入力します。
+4. **ClientId** という名前の変数を作成します。 変数の値として、 Microsoft Entra ID に登録されているアプリケーションのクライアント ID を入力します。
+5. **TenantId** という名前の変数を作成します。 変数の値として、アプリケーションが登録されたディレクトリのテナント ID を入力します。
+
+### Graph を使用できる Azure Automation PowerShell Runbook を作成する
+
+この手順では、初期状態の Runbook を作成します。 この Runbook をトリガーして、以前に作成した証明書を使用して認証が成功した場合に確認できます。
+
+1. **[Runbook]** と **[Runbook の作成]** を選択します。
+2. Runbook の名前を入力し、作成する Runbook の種類として **[PowerShell]** を選択し、**[作成]** を選択します。
+3. Runbook が作成されると、Runbook の PowerShell ソース コードを入力するためのテキスト編集ペインが表示されます。
+4. テキスト エディターに次の PowerShell を入力します。
+
+```powershell
+Import-Module Microsoft.Graph.Authentication
+$ClientId = Get-AutomationVariable -Name 'ClientId'
+$TenantId = Get-AutomationVariable -Name 'TenantId'
+$Thumbprint = Get-AutomationVariable -Name 'Thumbprint'
+Connect-MgGraph -clientId $ClientId -tenantId $TenantId -certificatethumbprint $Thumbprint
+```
+
+1. **[テスト] ウィンドウ**、**[開始]** の順に選択します。 Runbook スクリプトの処理を Azure Automation が完了するまで数秒間待ちます。
+2. Runbook の実行が成功した場合は、メッセージ **「Welcome to Microsoft Graph!」** が表示されます。
+
+これで、Runbook が Microsoft Graph に対して認証可能なことを確認できました。次に、Microsoft Entra の機能を操作するためのコマンドレットを追加して、Runbook を拡張します。
+
+### エンタイトルメント管理を使用するために Runbook を拡張する
+
+Runbook のアプリ登録に **EntitlementManagement.Read.All** または **EntitlementManagement.ReadWrite.All** のアクセス許可がある場合は、エンタイトルメント管理 API を使用できます。
+
+1. たとえば、Microsoft Entra エンタイトルメント管理のアクセス パッケージの一覧を取得するには、上記で作成した Runbook を更新して、テキストを次の PowerShell に置き換えます。
+
+```powershell
+Import-Module Microsoft.Graph.Authentication
+$ClientId = Get-AutomationVariable -Name 'ClientId'
+$TenantId = Get-AutomationVariable -Name 'TenantId'
+$Thumbprint = Get-AutomationVariable -Name 'Thumbprint'
+$auth = Connect-MgGraph -clientId $ClientId -tenantid $TenantId -certificatethumbprint $Thumbprint
+Import-Module Microsoft.Graph.Identity.Governance
+$ap = @(Get-MgEntitlementManagementAccessPackage -All -ErrorAction Stop)
+if ($null -eq $ap -or $ap.Count -eq 0) {
+   ConvertTo-Json @()
+} else {
+   $ap | Select-Object -Property Id,DisplayName | ConvertTo-Json -AsArray
+}
+```
+
+1. **[テスト] ウィンドウ**、**[開始]** の順に選択します。 Runbook スクリプトの処理を Azure Automation が完了するまで数秒間待ちます。
+2. 実行が成功した場合、ウェルカム メッセージではなく出力が JSON 配列になります。 JSON 配列には、クエリから返される各アクセス パッケージの ID と表示名が含まれます。
+
+### Runbook にパラメーターを指定する (省略可能)
+
+PowerShell スクリプトの上部に `Param` セクションを追加することで、Runbook に入力パラメーターを追加することもできます。 たとえば、
+
+```powershell
+Param
+(
+    [String] $AccessPackageAssignmentId
+)
+```
+
+許可されるパラメーターの形式は、呼び出し元のサービスによって異なります。 Runbook が呼び出し元からパラメーターを受け取る場合は、Runbook に検証ロジックを追加して、指定されたパラメーター値が Runbook の開始方法に適していることを確認する必要があります。 たとえば、Runbook が [Webhook](https://learn.microsoft.com/ja-jp/azure/automation/automation-webhooks) によって開始される場合、Webhook 要求が正しい URL に対して行われている限り、Azure Automation は Webhook 要求の認証を何も実行しないため、要求を検証するための代替手段が必要となります。
+
+[Runbook 入力パラメーターを構成](https://learn.microsoft.com/ja-jp/azure/automation/runbook-input-parameters)すると、Runbook をテストするときに、[テスト] ページで値を指定できます。 後で Runbook が発行されると、PowerShell、REST API、またはロジック アプリから Runbook を開始するときにパラメーターを指定できます。
+
+### Logic Apps の Azure Automation アカウント内の出力を解析する (オプション)
+
+Runbook が発行されると、Azure Automation でスケジュールを作成し、Runbook をそのスケジュールにリンクして自動的に実行できます。 Azure Automation からの Runbook のスケジュール設定は、PowerShell インターフェイスを持たない他の Azure サービスや Office 365 サービスとやり取りする必要がない Runbook に適しています。
+
+Runbook の出力を別のサービスに送信する場合は、Logic Apps でも結果を解析できるため、[Azure Logic Apps](https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-overview) を使用して Azure Automation Runbook を開始することができます。
+
+1. [Azure Logic Apps] で、**[繰り返し]** から始まる Logic Apps Designer で Logic App を作成します。
+2. **[Azure Automation]** から **[ジョブの作成]** 操作を追加します。 Microsoft Entra ID への認証を行って、前に作成したサブスクリプション、リソース グループ、Automation アカウントを選択します。 **[ジョブの待機]** を選択します。
+3. パラメーター **Runbook 名**を追加し、開始する Runbook の名前を入力します。 Runbook に入力パラメーターがある場合は、その値を指定できます。
+4. **[新しいステップ]** を選択し、**[ジョブ出力の取得]** 操作を追加します。 前の手順と同様に、サブスクリプション、リソース グループ、Automation アカウントを選択し、前の手順の **[ジョブ ID]** の [動的] 値を選択します。
+5. Runbook の完了時に返される[コンテンツ**を使用する**](https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-perform-data-operations#parse-json-action)JSON の解析**アクション**などのロジック アプリに、さらに操作を追加できます。 (サンプル ペイロードから **JSON の解析**スキーマを自動生成する場合は、null 値を返す可能性がある PowerShell スクリプトを必ず考慮してください。スキーマ内で、`"type": ​"string"` の一部に `"type": [​"string",​ "null"​]` への変更が必要となることがあります。)
+
+Azure Automation では、一度に大量のデータを出力ストリームに書き込もうとすると、PowerShell Runbook の完了に失敗する可能性があります。 この問題を回避するには、通常、 不要なプロパティを除外する `Select-Object -Property` コマンドレットの使用など、ロジック アプリで必要な情報のみを Runbook に出力します。
+
+### 証明書を最新の状態に保つためのプラン
+
+認証のために上記の手順に従って自己署名証明書を作成した場合、証明書には期限が切れるまでの限られた有効期間しかないことに注意してください。 有効期限日より前に証明書を再生成し、その新しい証明書をアップロードする必要があります。
+
+Azure portal で有効期限は、2 つの場所で確認できます。
+
+- [Azure Automation] で、**[証明書]** の画面に証明書の有効期限が表示されます。
+- Microsoft Entra ID のアプリの登録で、**[証明書とシークレット]** 画面に、Azure Automation アカウントに使用された証明書の有効期限が表示されます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/identity-governance-organizational-roles"} -->
+## 組織のロール モデルを使用してアクセスを管理する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-organizational-roles
+- Summary: Microsoft Entra ID Governance を使用すると、アクセス パッケージを使用して組織のロールをモデル化できるため、既存のロールの定義をエンタイトルメント管理に移行できます。
+
+ロールベースのアクセス制御 (RBAC) により、ユーザーと IT リソースを分類するためのフレームワークが提供されます。 このフレームワークにより、それらの間の関係と、その分類に応じた適切なアクセス権を明示できます。 たとえば、ユーザーの役職とプロジェクトの割り当てを指定する属性をユーザーに割り当てることで、ユーザーのジョブに必要なツールと、特定のプロジェクトの作業に必要なデータへのアクセスを、ユーザーに許可することができます。 ユーザーが別のジョブとプロジェクト割り当てを担当する場合は、ユーザーの役職とプロジェクトを指定する属性を変更すると、前の役職だけに必要だったリソースへのアクセスが自動的にブロックされます。
+
+Microsoft Entra ID では、ロール モデルをいくつかの方法で使用して、ID ガバナンスを通じて大規模にアクセスを管理できます。
+
+- アクセス パッケージを使用して、"営業担当者" のような組織内のロールを表すことができます。 組織のロールを表すアクセス パッケージには、複数のリソースにわたって営業担当者が一般的に必要とする可能性があるすべてのアクセス権が含まれます。
+- アプリケーションでは[独自のロールを定義できます](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)。 たとえば、営業アプリケーションがあり、そのアプリケーションではマニフェストにアプリ ロール "salesperson" が含まれていた場合、[アプリ マニフェストのそのロールをアクセス パッケージに含める](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources)ことができます。 アプリケーションでは、ID に複数のアプリケーション固有のロールが同時に含まれる可能性があるシナリオでも、セキュリティ グループを使用できます。
+- ロールを使用して[管理アクセスを委任](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-delegate)できます。 営業に必要なすべてのアクセス パッケージのカタログがある場合、カタログ固有のロールを割り当てることによって、任意のユーザーをそのカタログの責任者に任命することができます。
+
+この記事では、エンタイトルメント管理アクセス パッケージを使用して組織のロールをモデル化し、ロールの定義を Microsoft Entra ID に移行してアクセスを強制する方法について説明します。
+
+### 組織のロール モデルの移行
+
+次の表は、他の製品でよく知られている組織のロール定義の概念が、エンタイトルメント管理の機能にどのように対応しているかを示しています。
+
+| 組織のロール モデリングの概念 | エンタイトルメント管理での表現 |
+| --- | --- |
+| 委任されたロールの管理 | [カタログ作成者への委任](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-delegate-catalog) |
+| 1 つ以上のアプリケーションにわたるアクセス許可のコレクション | [リソース ロールを使用してアクセス パッケージを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create) |
+| ロールが提供するアクセス期間を制限する | [アクセス パッケージのポリシー ライフサイクル設定に有効期限を設定する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy) |
+| ロールへの個別の割り当て | [アクセス パッケージへの直接割り当てを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) |
+| プロパティ (部署など) に基づくユーザーへのロールの割り当て | [アクセス パッケージへの自動割り当てを確立する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy) |
+| ユーザーはロールを要求して承認を受けることができる | [アクセス パッケージを要求できるユーザーのポリシー設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-request-policy) |
+| ロール メンバーのアクセスの再認定 | [アクセス パッケージ ポリシーで定期的なアクセス レビュー設定を設定する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-reviews-create) |
+| ロール間の職務の分離 | [2 つ以上のアクセス パッケージを互換性なしとして定義する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible) |
+
+たとえば、組織に次の表のような既存の組織のロール モデルがあるとします。
+
+| ロール名 | ロールが与えるアクセス許可 | ロールへの自動割り当て | 要求に基づくロールの割り当て | 職務の分離チェック |
+| --- | --- | --- | --- | --- |
+| *店員* | **Sales** チームのメンバー | はい | いいえ | なし |
+| *Sales Solution Manager* | *Salesperson* のアクセス許可、および Sales アプリケーションでの **Solution manager** アプリのロール | なし | salesperson は要求でき、その際にはマネージャーの承認が必要で、四半期ごとにレビューを受ける必要があります。 | 要求者を *Sales Account Manager* にすることはできない |
+| *営業アカウントマネージャー* | *Salesperson* のアクセス許可、および Sales アプリケーションでの **Account manager** アプリのロール | なし | salesperson は要求でき、その際にはマネージャーの承認が必要で、四半期ごとにレビューを受ける必要があります。 | 要求を *Sales Solution Manager* にすることはできない |
+| *販売サポート* | *Salesperson* と同じアクセス許可 | なし | 営業担当者以外の者が要求でき、マネージャーの承認と四半期ごとのレビューが必要です。 | 要求者は *Salesperson* になれない |
+
+これは、Microsoft Entra ID Governance では、4 つのアクセス パッケージを含むアクセス パッケージ カタログとして表すことができます。
+
+| アクセスパッケージ | リソース ロール | ポリシー | 互換性のないアクセス パッケージ |
+| --- | --- | --- | --- |
+| *店員* | **Sales** チームのメンバー | 自動割り当て |  |
+| *Sales Solution Manager* | Sales アプリケーションでの**Solution manager** アプリのロール | 要請に基づく | *営業アカウントマネージャー* |
+| *営業アカウントマネージャー* | Sales アプリケーションでの**Account manager** アプリのロール | リクエストベース | *Sales Solution Manager* |
+| *販売サポート* | **Sales** チームのメンバー | リクエストベース | *店員* |
+
+以降のセクションでは、Microsoft Entra ID および Microsoft Entra ID Governance 成果物を作成して、組織のロール モデルと同等のアクセスを実装する移行プロセスの概要を説明します。
+
+#### アクセス許可が組織のロールで参照されているアプリを Microsoft Entra ID に接続する
+
+組織のロールを使用して、Microsoft 以外の SaaS アプリ、オンプレミス アプリ、または独自のクラウド アプリへのアクセスを制御するアクセス許可を割り当てる場合は、アプリケーションを Microsoft Entra ID に接続する必要があります。
+
+複数のロールを持ち、SCIM などの最新の標準をサポートするアプリケーションの場合、組織のロールを表すアクセス パッケージがアプリケーションのロールをロールに含めるアクセス許可として参照できるようにするには、[そのアプリケーションを Microsoft Entra ID と統合](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-integrate)し、アプリケーションのロールがアプリケーション マニフェストに一覧表示されるようにする必要があります。
+
+アプリケーションに 1 つのロールしかない場合でも、[アプリケーションを Microsoft Entra ID と統合する](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-integrate)必要があります。 SCIM をサポートしていないアプリケーションの場合、Microsoft Entra ID では、アプリケーションの既存のディレクトリまたは SQL データベースにユーザーを書き込むか、AD ユーザーを AD グループに追加することができます。
+
+#### アプリや組織のロールでのユーザースコープルールに使用する Microsoft Entra スキーマを入力する
+
+ロールの定義に "これらの属性値を持つすべてのユーザーがロールに自動的に割り当てられる" または "これらの属性値を持つユーザーが要求を許可される" という形式のステートメントが含まれている場合は、それらの属性が Microsoft Entra ID に存在することを確認する必要があります。
+
+[Microsoft Entra スキーマを拡張](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning-sync-attributes-for-mapping)し、オンプレミス AD、Microsoft Entra ID Connect 経由、または Workday や SuccessFactors などの人事システムからこれらの属性を設定できます。
+
+#### 委任用のカタログを作成する
+
+ロールの継続的なメンテナンスが委任されている場合は、委任先の組織の各部分の[カタログを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-catalog-create)して、アクセス パッケージの管理を委任できます。
+
+作成するカタログが複数ある場合は、PowerShell スクリプトを使用して[各カタログを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-catalog-create#create-a-catalog-with-powershell)できます。
+
+アクセス パッケージの管理を委任する予定がない場合は、アクセス パッケージを 1 つのカタログに保持できます。
+
+#### カタログにリソースを追加する
+
+カタログを特定したら、組織のロールを表すアクセス パッケージに含まれる[アプリケーション、グループ、またはサイト](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-catalog-create#add-resources-to-a-catalog)をカタログに追加します。
+
+リソースが多い場合は、PowerShell スクリプトを使用して[各リソースをカタログに追加](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-catalog-create#add-a-resource-to-a-catalog-with-powershell)できます。 詳細については、「[PowerShell を使用して 1 つのロールを持つアプリケーションのエンタイトルメント管理でアクセス パッケージを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create-app)」を参照してください。
+
+#### 組織のロールの定義に対応するアクセス パッケージを作成する
+
+各組織のロールの定義は、そのカタログ内の[アクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create)で表すことができます。
+
+PowerShell スクリプトを使用して、[カタログにアクセス パッケージを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#create-an-access-package-by-using-microsoft-powershell)できます。
+
+アクセス パッケージを作成したら、カタログ内のリソースの 1 つ以上のロールをアクセス パッケージにリンクします。 これは、組織の役割の権限を表します。
+
+さらに、 [直接割り当てのポリシーを、](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-request-policy#none-administrator-direct-assignments-only)そのアクセス パッケージの一部として作成します。このポリシーを使用して、個々の組織のロールが既に割り当てられている ID を追跡できます。
+
+#### 既存の個々の組織ロールの割り当てに対するアクセス パッケージの割り当てを作成する
+
+一部の ID に既に組織のロール メンバーシップがあり、自動割り当てでは受け取らない場合は、対応するアクセス パッケージに対してそれらの ID の [直接割り当てを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) する必要があります。
+
+割り当てが必要な ID が多数ある場合は、PowerShell スクリプトを使用して [各ユーザーをアクセス パッケージに割り当てることができます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#assign-a-user-to-an-access-package-with-powershell)。 これにより、ユーザーが直接割り当てポリシーにリンクされます。
+
+#### 自動割り当て用にこれらのアクセス パッケージにポリシーを追加する
+
+組織のロール定義に、それらの属性に基づいて自動的にアクセスを割り当てたり削除したりするための ID 属性に基づくルールが含まれている場合は、 [自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)を使用してこれを表すことができます。 アクセス パッケージには、最大 1 つの自動割り当てポリシーを含めることができます。
+
+それぞれがロールの定義を持つロールの定義が多数ある場合は、PowerShell スクリプトを使用して、各アクセス パッケージに [それぞれの自動割り当てポリシーを作成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy#create-an-access-package-assignment-policy-through-powershell)できます。
+
+#### 職務の分離用にアクセス パッケージを互換性なしとして設定する
+
+ID が既に別の組織の役割を担うのを妨げる職務の制約を分離している場合は、 [それらのアクセス パッケージの組み合わせを互換性のないものとしてマーク](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible)することで、ID がエンタイトルメント管理でアクセスを要求できないようにすることができます。
+
+別のアクセス パッケージと互換性なしとしてマークされるアクセス パッケージごとに、PowerShell スクリプトを使用して[アクセス パッケージを互換性なしとして構成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible#configure-incompatible-access-packages-through-microsoft-powershell)できます。
+
+#### リクエストを許可するための ID がアクセスするパッケージにポリシーを追加する
+
+まだ組織のロールを持っていない ID がロールを要求して承認される場合は、ID がアクセス パッケージを要求できるようにエンタイトルメント管理を構成することもできます。 [アクセス パッケージに追加のポリシーを追加](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-request-policy#choose-between-one-or-multiple-policies)し、各ポリシーで、要求できる ID と承認する必要があるユーザーを指定できます。
+
+#### アクセス パッケージの割り当てポリシーでアクセス レビューを構成する
+
+組織のロールでメンバーシップの定期的なレビューを必要な場合は、要求ベースの直接割り当てポリシーで[定期的なアクセス レビューを構成](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-reviews-create)できます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/identity-governance-overview"} -->
+## Microsoft Entra ID ガバナンス - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview
+- Summary: Microsoft Entra ID ガバナンスを使用すると、セキュリティとエンド ユーザーの生産性に対する組織のニーズと、適切なプロセスと可視性のバランスを取ります。
+
+[Microsoft Entra ID ガバナンス](https://www.microsoft.com/security/business/identity-access/microsoft-entra-id-governance)は、組織が生産性を向上させ、セキュリティを強化し、コンプライアンスと規制の要件をより簡単に満たすことを可能にする ID ガバナンス ソリューションです。 Microsoft Entra ID ガバナンスは、AI 主導の分析情報を活用して、組織が適切なユーザーが適切なリソースに適切なアクセス権を持っていることを自動的に確保するのに役立ちます。 これは、ID とアクセス プロセスの自動化、ビジネス グループへの委任、可視性の向上によって実現されます。 Microsoft Entra ID ガバナンスおよび関連するMicrosoft製品の機能を使用すると、重要な資産へのアクセスを保護、監視、監査することで、ID とアクセスのリスクを軽減できます。
+
+具体的には、Microsoft Entra ID ガバナンスは、オンプレミスとクラウドの両方のサービスとアプリケーション間のアクセスに関して、次の 4 つの重要な質問に対処するのに役立ちます。
+
+- どの ID がどのリソースにアクセスできる必要がありますか?
+- これらの ID は、そのアクセスで何を行っていますか?
+- アクセスを管理するための適切な組織的管理は存在しているか。
+- 監査者は管理が効果的に機能していることを確認できるか。
+
+Microsoft Entra ID ガバナンスを使用すると、従業員、ビジネス パートナー、ベンダーに対して次のシナリオを実装できます。
+
+- ID ライフサイクルの管理
+- アクセスのライフサイクルの管理
+- 管理に使用される特権アクセスのセキュリティ保護
+
+さらに、AI エージェントには追加のシナリオがあります。 詳細については、「 [エージェント ID の管理」を](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)参照してください。
+
+### ID ライフサイクル
+
+Identity Governance により、組織は、*生産性* (従業員が組織に加わったときなどに、必要なリソースへのアクセスできるようになるまでの時間) と *セキュリティ* (従業員の雇用形態の変更などによって、時間の経過に伴いアクセス権をどのように変更すべきか) とのバランスを取ることができます。 ID ライフサイクル管理は ID 管理の基盤であり、大規模な効果的な管理には、アプリケーションの ID ライフサイクル管理インフラストラクチャの近代化が必要です。
+
+[Image: ID ライフサイクル]
+
+多くの組織では、従業員および他の作業者の ID ライフサイクルは、HCM (ヒューマン キャピタル マネジメント) または HR システムでのその人の表示に関連付けられています。 組織は、1 日目に従業員の生産性を高めるために、そのシステムからのシグナルに基づいて新しい従業員の ID を作成するプロセスを自動化する必要があります。 また、組織は、従業員が組織を退職するときにそれらの ID およびアクセス管理が削除されるようにする必要があります。
+
+Microsoft Entra ID ガバナンスでは、以下を使用して、アイデンティティ ライフサイクルを自動化できます。
+
+- 組織[の人事ソースからの受信プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-cloud-hr-provision) (Workday と SuccessFactors からの取得を含む) は、Active DirectoryとMicrosoft Entra IDの両方でユーザー ID を自動的に維持します。
+- [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) を使用して、組織での勤務開始前、組織での在職中にステータスが変わる際、組織を離れる際などの特定の重要なイベントで実行されるワークフロー タスクを自動化します。 たとえば、新しいユーザーのマネージャーに一時アクセス パスを記載した Email を送信したり、そのユーザーの初日にウェルカム メールを送信するようなワークフローを構成することができます。 ID 検証用のオンボーディング テンプレート (プレビュー) では、[採用前の ID 検証や新入社員の資格情報の登録](https://learn.microsoft.com/ja-jp/entra/id-governance/how-to-onboard-users-with-identity-verification)にも対応しています。
+- ユーザーの属性の変更に基づいて、ユーザーのグループ メンバーシップ、アプリケーション ロール、および SharePoint サイト ロールを追加および削除するための[エンタイトルメント管理の自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy)。
+- SCIM、LDAP、SQL を介して[数百のクラウドおよびオンプレミス アプリケーション](https://learn.microsoft.com/ja-jp/entra/id-governance/apps)へのコネクタを使用して、他のアプリケーションのユーザー アカウントを作成、更新、および削除するための[ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/id-governance/what-is-provisioning)。
+
+また、組織は、パートナー、サプライヤー、その他のゲストが共同作業を行ったり、リソースにアクセスしたりできるようにするために、追加の ID を必要とします。
+
+Microsoft Entra ID ガバナンスでは、ビジネスグループがどのゲストをどのくらいの期間アクセスさせるかを決定するために使用できます。
+
+- [エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)では、その ID を持つユーザーによる組織のリソースへのアクセス要求を許可する他の組織を指定できます。 いずれかの ID 要求が承認されると、エンタイトルメント管理によって、組織のディレクトリに [B2B](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b) ゲストとして自動的に追加されます。 その後、適切なアクセス権が割り当てられます。 エンタイトルメント管理では、アクセス権の有効期限が切れたり取り消されたりすると、B2B ゲスト ユーザーが組織のディレクトリから自動的に削除されます。
+- [アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)は、組織のディレクトリに既に存在する既存のゲストの定期的なレビューを自動化し、アクセスが不要になったときにそれらの ID を組織のディレクトリから削除します。 AI を活用した提案は、レビュー担当者がより適切な情報に基づいて意思決定を行うのに役立ちます。
+
+詳しくは、[従業員とゲストのライフサイクルの管理](https://learn.microsoft.com/ja-jp/entra/id-governance/scenarios/govern-the-employee-lifecycle)に関する記事をご覧ください。
+
+### アクセスのライフサイクル
+
+組織では、ユーザーの ID の作成時にそのユーザー用に最初にプロビジョニングしたアクセス権を上回るアクセス権を管理するプロセスが必要です。 さらに、企業組織では、アクセス ポリシーと管理を継続的に開発し適用できるように、効率的なスケールが可能でなければなりません。
+
+[Image: アクセスライフサイクル]
+
+Microsoft Entra ID ガバナンスを使用すると、IT 部門は、さまざまなリソースで必要なアクセス権 ID を確立できます。 また、職務の分離やジョブの変更に対するアクセスの削除が必要な場合など、必要な強制チェックを決定することもできます。 Microsoft Entra IDには、クラウドおよびオンプレミスのアプリケーション数百に対するコネクタがあります。 AD グループに依存する組織の他のアプリ、他のオンプレミス ディレクトリ または データベース、SOAP または REST API (SAPを含む )、または SCIM、SAML、OpenID Connect などの標準 実装するアプリを統合できます。 ユーザーがこれらのアプリケーションのいずれかにサインインしようとすると、Microsoft Entra IDは [Conditional Access](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/) ポリシーを適用します。 条件付きアクセス ポリシーには、たとえば、[使用条件](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use)を表示することと、[ユーザーがそれらの条件に確実に同意した](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/policy-all-users-require-terms-of-use)後でアプリケーションにアクセスできるようになることを含めることができます。 詳細については、環境内のアプリケーションへのアクセス 管理、アプリケーションへのアクセスを管理するための組織ポリシーの定義、アプリケーションの統合 、ポリシーの展開 方法を参照してください。
+
+アプリとグループ間のアクセス変更は、属性の変更に基づいて自動化できます。 [Microsoft Entraライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/create-lifecycle-workflow)と[Microsoft Entraエンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)により、ID がグループまたはアクセス パッケージに自動的に追加および削除されるため、アプリケーションとリソースへのアクセスが更新されます。 ID は、組織内の条件が異なるグループに変更されたときに移動することもでき、すべてのグループまたはアクセス パッケージから完全に削除することもできます。
+
+以前にオンプレミスの ID ガバナンス製品を使用していた組織は、組織のロールモデルを Microsoft Entra ID ガバナンスに移行できます。
+
+さらに、IT 部門は、ビジネスの意思決定者にアクセス管理の判断を委任できます。 たとえば、ヨーロッパの会社のマーケティング アプリケーションで機密の顧客データにアクセスする従業員は、マネージャー、部門リーダーまたはリソース所有者、およびセキュリティ リスク責任者からの承認が必要になる場合があります。 [エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)を使用すると、グループおよびチーム メンバーシップ、アプリ ロール、および SharePoint Online ロールのパッケージ間で ID がアクセスを要求する方法を定義し、アクセス要求に対する職務チェックの分離を適用できます。 アクセス パッケージでは、定期的なアクセス レビューが必要になる場合があり、グループ メンバーシップなどのその他のアクセス権は、定期的な [Microsoft Entra アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) を使用して定期的に確認できます。これには、より詳細な調査が必要になる可能性がある AI で識別されたピア外れ値など、アクセスの再認定が必要です。
+
+また、組織は、 [オンプレミス のアプリケーション](https://learn.microsoft.com/ja-jp/entra/external-id/hybrid-cloud-to-on-premises)を含め、アクセス権を持つゲスト ID を制御することもできます。
+
+### 特権アクセスのライフサイクル
+
+特に、管理者権限に関連した誤用が組織にもらたす可能性のある潜在的な問題を考慮した場合、特権アクセスの管理は最新の ID ガバナンスの重要な部分であると考えています。 管理者権限を引き受ける従業員、ベンダー、および契約社員は、自分のアカウントと特権アクセスを管理する必要があります。
+
+[Image: 特権アクセスのライフサイクル]
+
+[Microsoft Entra Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) は、Microsoft Entra、Azure、およびその他のアプリケーション全体のリソースへのアクセスをセキュリティで保護するのに役立ちます。 PIM は、Just-In-Time アクセスとロール変更アラートを、多要素認証、条件付きアクセス、およびその他の制御と組み合わせます。 これらの機能は、ディレクトリ ロール、Microsoft 365 ロール、Azure リソース ロール、グループ メンバーシップをセキュリティで保護するのに役立ちます。 組織では、アクセス レビューを使用して、特権管理者ロールを持つ ID のアクセスを定期的に再認定することもできます。
+
+PIM は [ユーザー、グループ、エージェント (プレビュー)、およびエージェント ID (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure#assign) の特権アクセスを制御します。 ユーザーは、マイ アクセス ポータルを使用して、対象となるロールをアクティブ化し、Azure仮想マシンまたはサポートされている Azure Arc 対応 Linux サーバーに接続できます。 詳細については、[「マイ アクセス (プレビュー)」の「仮想マシン接続」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-connect-virtual-machine-my-access)を参照してください。
+
+管理者の場合、セッション分析ではロールのライフサイクルとAzure Bastion接続アクティビティが表示されます。 セッション記録を使用すると、Azure Bastion記録が構成されている場合に、サポートされている記録された接続を確認できます。 セッション管理では、選択したアクティブな Bastion セッションを切断できます。 詳細については、「 [プレビューの特権アクセス機能](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure#privileged-access-capabilities-in-preview)」を参照してください。
+
+### ライセンス要件
+
+この機能を使用するには、Microsoft Entra ID ガバナンスまたはMicrosoft Entra スイートライセンスが必要です。 要件に適したライセンスを見つけるには、[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
+
+### 作業の開始
+
+Microsoft Entra ID の ID ガバナンスを構成する前に、[前提条件](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare) を確認してください。 次に、Microsoft Entra 管理センターの [Governance ダッシュボード](https://entra.microsoft.com/#view/Microsoft_Azure_IdentityGovernance/Dashboard.ReactView) にアクセスして、エンタイトルメント管理、アクセス レビュー、ライフサイクル ワークフロー、Privileged Identity Managementの使用を開始します。
+
+[エンタイトルメント管理のリソースへのアクセスを管理するためのチュートリアルもあります](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-first)、[承認プロセスを経て外部ユーザーをMicrosoft Entra IDにオンボーディングする方法](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-onboard-external-user)、[アプリケーションとその既存のユーザーへのアクセスを管理するためのガイド](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-prepare)があります。
+
+各組織には独自の要件がある場合もありますが、次の構成ガイドでは、より安全で生産性の高い従業員を確保するために従うことをお勧めMicrosoftベースライン ポリシーも提供しています。
+
+- [リソース アクセス ライフサイクルを管理するためのアクセス レビューのデプロイを計画する](https://learn.microsoft.com/ja-jp/entra/id-governance/deploy-access-reviews)
+- [ゼロトラストに基づく ID とデバイスへのアクセスの構成](https://learn.microsoft.com/ja-jp/microsoft-365/enterprise/microsoft-365-policies-configurations)
+- [特権アクセスの保護](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-planning)
+
+また、Microsoftの [サービスおよび統合パートナー](https://learn.microsoft.com/ja-jp/entra/id-governance/services-and-integration-partners)と連携して、デプロイを計画したり、環境内のアプリケーションやその他のシステムと統合したりすることもできます。
+
+Identity Governance 機能に関するフィードバックがある場合は、Microsoft Entra 管理センターで **Got feedback?** を選択してフィードバックを送信します。 お客様からのフィードバックは、チームにて定期的に検討しております。
+
+### 自動化による ID ガバナンス・タスクの簡素化
+
+これらの ID ガバナンス機能の使用を開始すると、一般的な ID ガバナンス シナリオを簡単に自動化できます。 次の表に、各シナリオの自動化を始める方法を示します。
+
+| 自動化するためのシナリオ | オートメーションガイド |
+| --- | --- |
+| 従業員の AD および Microsoft Entra ユーザー アカウントの自動作成、更新、削除 | [クラウド HR から Microsoft Entra へのユーザー プロビジョニングを計画する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/plan-cloud-hr-provision) |
+| メンバー ユーザーの属性の変更に基づくグループのメンバーシップの更新 | [動的グループを作成する](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-create-rule) |
+| ライセンスの割り当て | [グループベースのライセンス](https://learn.microsoft.com/ja-jp/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true) |
+| ユーザーの属性の変更に基づいて、ユーザーのグループ メンバーシップ、アプリケーション ロール、SharePoint サイト ロールを追加および削除する | [エンタイトルメント管理でアクセス パッケージの自動割り当てポリシーを構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy) |
+| 特定の日付にユーザーのグループ メンバーシップ、アプリケーション ロール、SharePoint サイトの役割を追加および削除する | [エンタイトルメント管理でアクセス パッケージのライフサイクル設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy) |
+| ユーザーがアクセスを要求または受信したとき、またはアクセスが削除されたときにカスタム ワークフローを実行する | [エンタイトルメント管理で Logic Apps をトリガーする](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logic-apps-integration) |
+| Microsoft グループと Teams のゲストのメンバーシップを定期的に確認し、拒否されたゲスト メンバーシップを削除する | [アクセス レビューを作成する](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review) |
+| レビュー担当者によって拒否されたゲストアカウントを削除する | [リソースアクセス権をもはや持っていない外部ユーザーを確認して削除する](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-external-users) |
+| アクセス パッケージが割り当てられていないゲスト アカウントを削除する | [外部ユーザーのライフサイクルを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#manage-the-lifecycle-of-external-users) |
+| 独自のディレクトリまたはデータベースを持つオンプレミスおよびクラウドアプリケーションへのユーザーのプロビジョニング | [ユーザー割り当て](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/user-provisioning)または[スコープ フィルター](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts)を使用して自動ユーザー プロビジョニングを構成する |
+| その他のスケジュール済みタスク | [Azure Automation](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-automation) と Microsoft Graph を使用して、[Microsoft.Graph.Identity.Governance](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) PowerShell モジュール経由で ID ガバナンス タスクを自動化します |
+| アプリケーションで孤立したアカウントまたはローカル アカウントを検出する | アプリケーション内の[既存のユーザーを検出](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)します。 |
+| エージェントのアクセス許可の割り当て | [エージェント ID へのアクセス権の割り当て](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview#assigning-access-to-agent-identities) |
+| エージェントの ID のライフサイクル | [Entra エージェント IDライフサイクル ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies) |
+| アプリケーション内で、権限が過剰に付与されたエージェント (非人間) の ID を特定する | [過剰な特権を持つエージェント ID の検出と修復 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview) |
+
+### エージェントIDのアイデンティティ ガバナンス
+
+Microsoft エージェント ID プラットフォームを追加することで、エージェントの ID とアクセスをユーザーと同じ方法で管理することは、組織のガバナンス ライフサイクルでも同様に重要になります。 Microsoft Entra エージェント IDでは、AI エージェント用の専用の ID コンストラクトである[エージェント ID](https://learn.microsoft.com/ja-jp/entra/agent-id/what-is-microsoft-entra-agent-id) と、エンタープライズ規模で動作するすべての形式のエージェントの固有の課題に対処するガバナンス 制御が導入されています。 エージェント ID は、一元化されたテンプレートとして機能する [エージェント ID ブループリント](https://learn.microsoft.com/ja-jp/entra/agent-id/identity-platform/agent-blueprint) にリンクされます。このテンプレートを使用すると、組織は条件付きアクセス規則、アクセス許可、ガバナンス制御を 1 回適用でき、現在および将来のすべてのエージェント インスタンスが自動的に継承されます。 このブループリント モデルを使用すると、管理者は、1 回の操作でエージェントのクラス全体のアクセス許可を管理、無効化、または取り消すことができます。
+
+すべてのエージェント ID には、エージェントの目的とライフサイクルの決定について責任を負う人間の [スポンサー](https://learn.microsoft.com/ja-jp/entra/agent-id/agent-owners-sponsors-managers) が必要です。 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks) はスポンサー移行通知を自動化するため、スポンサーの担当者が組織を移動または退職した場合、これらのワークフローによってスポンサーシップが自動的に転送され、継続的な人間の監視が保証されます。
+
+エージェント ID へのアクセスの割り当ては、人間の ID で使用できるのと同じ [エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) アクセス パッケージを通じて管理でき、承認ワークフローを使用して時間制限付きの監査可能なアクセスを提供します。 スポンサーは有効期限の通知を受け取り、拡張機能を要求したり、アクセスを期限切れにしたりすることができます。
+
+Microsoft Entraは、アプリケーション内で過剰な特権を持つエージェントの非人間 ID を検出することもできます。 詳細については、「[過剰な特権を持つエージェント ID の検出と修復 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/dynamic-permissions-overview)」を参照してください。
+
+詳細については、[エージェントの ID とアクセス権限の管理](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/licensing-fundamentals"} -->
+## Microsoft Entra ID ガバナンス ライセンスの基礎 - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals
+- Summary: Microsoft Entra ID ガバナンスライセンスの種類、前提条件、機能要件、試用版、および従業員、ゲスト、エージェントのライセンスについて説明します。
+
+この記事では、従業員のMicrosoft Entra ID ガバナンスライセンスについて説明します。 IT の意思決定者、IT 管理者、および組織のMicrosoft Entra ID ガバナンス サービスを検討している IT プロフェッショナルを対象としています。
+
+ゲスト ユーザーのガバナンス ライセンスについては、「ゲスト ユーザーの[Microsoft Entra ID ガバナンスライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users)」を参照してください。 エージェント ID のライセンス要件については、「[エージェント ID の管理](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-id-governance-overview#license-requirements)」を参照してください。 テナント ガバナンス管理者と機能に適用されるライセンスについては、「[Microsoft Entra テナント ガバナンスのライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/tenant-governance/licensing)」を参照してください。
+
+### ライセンスの種類
+
+次のライセンスは、商用クラウドおよび政府機関向けクラウドのMicrosoft Entra ID ガバナンスで使用できます。 テナントで必要なライセンスのラインアップは、テナントで使用している機能によって異なります。
+
+- **無料** - Microsoft Azure、Microsoft 365などのMicrosoftクラウド サブスクリプションに含まれます。
+- **Microsoft Entra ID P1** - Microsoft Entra ID P1 はスタンドアロン製品として利用できます。または、エンタープライズのお客様向けの Microsoft 365 E3、E5、E7、および中小企業向けのMicrosoft 365 Business Premiumに含まれています。
+- **Microsoft Entra ID P2** - Microsoft Entra ID P2 はスタンドアロン製品として使用できます。また、企業のお客様向けに Microsoft 365 E5 または E7 に含まれています。
+- **Microsoft Entra ID ガバナンス** - Microsoft Entra ID ガバナンスは、Microsoft Entra ID P1 および P2 のお客様が利用できる高度な ID ガバナンス機能のセットです。 Microsoft Entra ID ガバナンス は、6 つの製品として利用可能です: **Microsoft Entra ID ガバナンス**、**Microsoft Entra ID ガバナンス Step Up for Microsoft Entra ID P2**、**Entra ID ガバナンス フロントライン ワーカー**、**Microsoft Entra ID ガバナンス Step Up for Microsoft Entra ID F2**、**Microsoft Entra ID ガバナンス for Government**、および**Microsoft Entra ID ガバナンス Add-on for Microsoft Entra ID P2 for Government**。 これら 6 つの製品は、前提条件のみが異なります。エンタイトルメント管理、特権 ID 管理とアクセス レビューの両方の機能 (Microsoft Entra ID P2) と、追加の高度な ID ガバナンス機能が含まれています。 次のセクションでは、これらの製品のさまざまな前提条件について詳しく説明します。
+- **Microsoft Entra スイート** - Microsoft Entra スイートは、Microsoft Entra ID P1 および P2 のお客様が利用できる、従業員アクセスのための完全なクラウドベースのソリューションです。 Microsoft Entra スイートは、Microsoft Entra Private Access、Microsoft Entra Internet Access、Microsoft Entra ID ガバナンス、Microsoft Entra ID 保護、および Microsoft Entra Verified ID。 Microsoft Entra ID ガバナンス部分は、**Microsoft Entra ID ガバナンス** 製品と同じ ID ガバナンス機能を提供します。 違いは、前提条件が異なっていることです。
+- **Microsoft Agent 365** - Microsoft Agent 365 は、エージェント ID の ID ガバナンス機能を提供し、Entra のエンタイトルメント管理によるエージェントとサービス プリンシパルのアクセス ガバナンス、ライフサイクル ワークフローによる追加の自動化、およびスポンサーがエージェント ID とアクセス ライフサイクルを管理するためのエンド ユーザー エクスペリエンスを提供します。 次のセクションでは、前提条件と機能について詳しく説明します。 Microsoft エージェント 365 の詳細については、「[Microsoft Agent 365](https://www.microsoft.com/licensing/faqs/122)を参照してください。
+
+注
+
+一部のMicrosoft Entra ID ガバナンスシナリオは、Microsoft Entra ID ガバナンスでカバーされていない他の機能に依存するように構成できます。 これらの機能には、追加のライセンス要件がある場合があります。 他の機能を使用したガバナンス シナリオの詳細については、 [ID ガバナンスの概要](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview) ページを参照してください。
+
+Government 向けのMicrosoft Entra ID ガバナンスと、Microsoft Entra ID P2 for Government 製品のMicrosoft Entra ID ガバナンス アドオンは、米国政府機関向けコミュニティ クラウド (GCC)、GCC-High、および国防総省のクラウド環境で利用できます。
+
+#### ガバナンス製品と前提条件
+
+従業員向けのMicrosoft Entra ID ガバナンス機能は、現在、6 つのスタンドアロン製品で利用できます。 これら 6 つの製品は、同じ ID ガバナンス機能を提供します。 6 つの製品の違いは、前提条件が異なっていることです。
+
+- Microsoft Entra ID ガバナンス または Microsoft Entra ID ガバナンス for Government のサブスクリプションは、製品条項で Microsoft Entra ID ガバナンス(ユーザー SL) 製品として記載されていますが、そのテナントには  または  サービスプランを含む別の製品へのアクティブなサブスクリプションも必要です。 この前提条件を満たす製品の例としては、**Microsoft Entra ID P1**、**Microsoft 365 E3/E5/A3/G3/G5**、または **Enterprise Mobility + Security E3/E5** があります。
+- **Microsoft Entra ID ガバナンス Step Up for Microsoft Entra ID P2** または **Microsoft Entra ID ガバナンス Add-on for Microsoft Entra ID P2 for Government** は、製品条項に **Microsoft Entra ID ガバナンス P2** 製品として記載されていますが、テナントに `AAD_PREMIUM_P2` サービス プランを含む別の製品のアクティブなサブスクリプションも必要です。 この前提条件を満たす製品の例としては、**Microsoft Entra ID P2**、**Microsoft 365 E5/A5/G5**、**Enterprise Mobility + Security E5**、**Microsoft 365 E5/F5 Security** または **Microsoft 365 F5 Security + Compliance** などがあります。
+- **Entra ID Governance Frontline Worker (User SL)** 製品のサブスクリプションでは、テナントにも、`AAD_PREMIUM` または `AAD_PREMIUM_P2` サービス プランを含む別の製品へのアクティブなサブスクリプションが必要です。 この前提条件を満たす製品の例としては、Microsoft Entra ID P1、Microsoft 365 E3/E5/A3/G3/G5、Enterprise Mobility + Security E3/E5、Microsoft 365 F1/F3。
+- **Microsoft Entra ID ガバナンス Step-Up for Microsoft Entra ID F2** のサブスクリプションは、製品の用語において **Microsoft Entra ID ガバナンス F2** または **Microsoft Entra ID ガバナンス Step-Up for Microsoft Entra ID F2 for Frontline Worker (User SL)** として記載されています。テナントは、`AAD_PREMIUM_P2` サービス プランを含む別の製品へのアクティブなサブスクリプションも保持している必要があります。 この前提条件を満たす製品の例としては、**Microsoft Entra ID F2**があります。
+- **Microsoft Agent 365** のサブスクリプションでは、テナントにも、`AAD_PREMIUM` サービス プランを含む別の製品へのアクティブなサブスクリプションが必要です。 この前提条件を満たす製品の例としては、**Microsoft Entra ID P1** または **Microsoft 365 E3** があります。
+
+Microsoft Entra ID ガバナンス機能は、Microsoft Entra スイートおよび Microsoft 365 E7 にも含まれています。 使用可能なMicrosoft Entra スイート製品には、**Microsoft Entra スイート (User SL)**、**Microsoft Entra スイート アドオン for Microsoft Entra ID F2 for FLW (User SL)**、**Microsoft Entra スイート アドオン for Microsoft Entra ID P2 (User SL)**、**Microsoft Entra スイート アドオン for Microsoft Entra ID P2 EDU (User SL)**、**Microsoft Entra スイート FLW (User SL)**、および**Microsoft Entra スイート for EDU (User SL)**が含まれます。
+
+[ライセンスの製品名とサービス プラン識別子には、前提条件となるサービス プラン](https://learn.microsoft.com/ja-jp/entra/identity/users/licensing-service-plan-reference)を含む追加の製品が一覧表示されます。
+
+注
+
+Microsoft Entra ID ガバナンス製品の前提条件のサブスクリプションがテナントでアクティブになっている必要があります。 前提条件がない場合、またはサブスクリプションの有効期限が切れた場合、Microsoft Entra ID ガバナンスシナリオが想定どおりに機能しない可能性があります。
+
+Microsoft Entra ID ガバナンス製品の前提条件製品がテナントに存在するかどうかを確認するには、Microsoft Entra 管理センターまたはMicrosoft 365 管理センターを使用して製品の一覧を表示できます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com) に [License Administrator](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#license-administrator) としてサインインします。
+2. **[請求]**&gt;**[ライセンス]** に移動します。
+3. [ **管理** ] メニューで、[ **ライセンスされた機能**] を選択します。 情報バーは、現在のMicrosoft Entra IDライセンス プランを示します。
+4. テナント内の既存の製品を表示するには、[ **管理** ] メニューで [ **すべての製品**] を選択します。
+
+ゲスト ユーザーのガバナンスでは、ゲスト課金用に Azure サブスクリプションを選択する必要があります。 詳細については、「ゲスト ユーザーの[Microsoft Entra ID ガバナンスライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users)を参照してください。
+
+### 試用版の開始
+
+Microsoft Entra ID P1 など、適切な前提条件製品を既に購入しており、Microsoft Entra ID ガバナンスをまだ使用していない、または以前に試用していない商用テナントのグローバル管理者は、テナント内でMicrosoft Entra ID ガバナンスの試用版を要求できます。
+
+1. [Microsoft 365 管理センター](https://admin.microsoft.com/AdminPortal/Home)に[グローバル管理者としてサインインします](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator)
+2. [ **課金** ] メニューで、[ **サービスの購入**] を選択します。
+3. [**すべての製品カテゴリを検索** ボックスに「`"Microsoft Entra ID ガバナンス"`」と入力します。
+4. **Details** **Microsoft Entra ID ガバナンス** を選択して、製品の試用版と購入情報を表示します。 テナントが Microsoft Entra ID P2 を利用している場合は、以下の **Microsoft Entra ID P2 用 Microsoft Entra ID ガバナンスの強化**の下にある **詳細** を選択してください。
+5. 製品の詳細ページで、[ **無料試用版の開始**] を選択します。
+
+### Microsoft Entra ID ガバナンス 機能
+
+次の表に、メンバー ユーザーのMicrosoft Entra ID ガバナンス機能のライセンス要件を示します。 Microsoft Entra スイートには、Microsoft Entra ID ガバナンスのすべての機能が含まれています。 Microsoft 365 E7 には、Entra スイートおよび Agent 365 を通じてのすべての ID ガバナンス機能も含まれています。 エンタイトルメント管理、アクセス レビュー、ライフサイクル ワークフローのライセンス情報は、表の後に記載されています。
+
+#### ライセンス別の機能
+
+次の表に、各ライセンスで使用できる ID ガバナンスに関連付けられている機能を示します。 その他の機能の詳細については、「[Microsoft Entra プランと価格](https://www.microsoft.com/security/business/microsoft-entra-pricing)を参照してください。 すべての機能がすべてのクラウドで利用できるわけではありません。Azure Governmentについては、[Microsoft Entra機能の可用性](https://learn.microsoft.com/ja-jp/entra/identity/authentication/feature-availability)に関する記事を参照してください。
+
+| 特徴 | Free | Microsoft Entra ID P1 | Microsoft Entra ID P2 | Microsoft Entra ID ガバナンス | Microsoft Entra スイート | Microsoft エージェント 365 | Microsoft 365 E7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **プロビジョニング** |  |  |  |  |  |  |  |
+| [API 駆動型のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/inbound-provisioning-api-concepts) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [人事主導のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/what-is-hr-driven-provisioning) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [アカウントの検出](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery) |  |  |  | ✅ | ✅ |  | ✅ |
+| [SaaS アプリへの自動ユーザー プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list) | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [SaaS アプリへの自動グループ プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [オンプレミス アプリへの自動プロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/on-premises-application-provisioning-architecture) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [ユーザーのテナント間同期 (同じクラウド)](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [グループのテナント間同期 (同じクラウド)](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
+| [クラウド間同期](https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
+| **ライフサイクル ワークフロー (LCW)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) |  |  |  | ✅ | ✅ |  | ✅ |
+| [LCW + カスタム拡張機能 (Logic Apps)](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility) |  |  |  | ✅ | ✅ |  | ✅ |
+| [LCW + エージェント ID スポンサーシップ タスク](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-sponsor-tasks) |  |  |  |  |  | ✅ | ✅ |
+| **アクセスレビュー (AR)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [AR - 以前は Microsoft Entra ID P2 で一般公開されていた機能](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - グループの PIM (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review-pim-for-groups) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - レビューでアクティブなユーザーがいない非アクティブなユーザーを対象にしたレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review#scope) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - レビュー担当者の非アクティブユーザーのレビュー意思決定ヘルパーを使用して、アクティブユーザーと非アクティブユーザーを対象にしたレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#inactive-user-recommendations) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - Machine Learning 支援アクセス認定とレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews#user-to-group-affiliation) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - カタログ アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/catalog-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - カスタム データを提供するリソース](https://learn.microsoft.com/ja-jp/entra/id-governance/custom-data-resource-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
+| **エンタイトルメント管理 (EM)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [EM - Microsoft Entra ID P2 で従来から一般提供されていた機能](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージに割り当てられたユーザー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージに割り当てられたエージェント ID とサービス プリンシパル](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  |  |  |  | ✅ | ✅ |
+| [EM - ユーザーが自分でアクセスを要求する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 管理者がユーザー (ゲストを含む) に割り当てを直接割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 管理者は、エージェント ID とサービス プリンシパルを直接割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  |  |  | ✅ | ✅ |
+| [EM - 管理者は任意のユーザーを直接割り当てることができます。まだディレクトリに登録されていないユーザーについては、メールアドレスを使用します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 従業員に代わって要求を行う管理者](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 所有者やスポンサーは、自身のエージェント ID またはサービス プリンシパルを代表してアクセス権を要求します](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-request-behalf#scenarios-for-requesting-on-behalf-of-agent-identities) |  |  |  |  |  | ✅ | ✅ |
+| **EM - サポートされているリソース** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft Agent 365** | **Microsoft 365 E7** |
+| [EM - アクセス パッケージに含まれるグループとチーム](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-group-or-team-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージにおけるグループ所有権およびメンバーシップの適格性 (グループ用 PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-eligible) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージ内のアプリケーション](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-application-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージ内の SharePoint サイト](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-a-sharepoint-site-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra ロール (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-roles) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - SAP Identity Access Governance (IAG) ビジネス ロール (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-sap-integration) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - アクセス パッケージの API アクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-resources#add-an-api-permission) |  |  |  |  |  | ✅ | ✅ |
+| **EM - 承認オプション** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [EM - アクションが実行されない場合は、代替承認者による複数段階の承認](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - 特定の承認者](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - 承認者としてのマネージャー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 承認者として内部スポンサー (担当者の所属組織)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 承認者としての外部スポンサー (担当者の接続された組織から)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - 承認者としてのスポンサー (担当者のユーザー プロファイルから)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 承認者としての Agent ID スポンサー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy) |  |  |  |  |  | ✅ | ✅ |
+| [EM - カスタム拡張機能を使用して承認要件を外部で決定する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-dynamic-approval) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 承認のために追加の要求者情報を収集する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-approval-policy#collect-additional-requestor-information-for-approval) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| **EM - ライフサイクル** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft Agent 365** | **Microsoft 365 E7** |
+| [EM - アクセス パッケージの割り当ての有効期限](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-lifecycle-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - 外部ユーザーのライフサイクルを管理する](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#manage-the-lifecycle-of-external-users) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - ゲストを管理対象としてマークする](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-manage-lifecycle) |  |  |  | ✅ | ✅ |  | ✅ |
+| **EM - その他の機能** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [EM - 職務の分離](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-incompatible) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - カスタム拡張機能 (Logic Apps)](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-logic-apps-integration) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 自動割り当てポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-package-auto-assignment-policy) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 検証済み ID の統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-verified-id-settings) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra ID 保護統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-configure-id-protection-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Purview インサイダー リスク管理統合](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-configure-insider-risk-management-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 条件付きアクセススコープ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-external-users#review-your-conditional-access-policies) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| **マイ アクセス** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - マイ アクセス検索](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - マイ アクセスで推奨されるアクセス パッケージ](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-suggested-access-packages) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - 申請者が、マイ アクセス (プレビュー) で承認者の詳細を確認できるようにするかどうかを構成します](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-approver-details) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - マイ アクセスで承認を委任する (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) |  |  |  | ✅ | ✅ |  | ✅ |
+| **Privileged Identity Management (PIM)** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [グループの PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [PIM 条件付きアクセス制御](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-microsoft-entra-conditional-access-authentication-context) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [PIM - ロールアクティブ化のカスタム拡張機能 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions) |  |  |  | ✅ | ✅ |  | ✅ |
+| **その他** | **無料** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID ガバナンス** | **Microsoft Entra スイート** | **Microsoft エージェント 365** | **Microsoft 365 E7** |
+| [ID ガバナンス ダッシュボード](https://learn.microsoft.com/ja-jp/entra/id-governance/governance-dashboard) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [分析情報とレポート - 非アクティブなゲスト アカウント](https://learn.microsoft.com/ja-jp/entra/identity/users/clean-up-stale-guest-accounts) |  |  |  | ✅ | ✅ |  | ✅ |
+| [条件付きアクセス - 利用規約への同意確認](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/terms-of-use) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [エージェント ID の既定の非アクティブ ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-default-inactivity-policy) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [エージェント ID ライフサイクル ポリシー (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/agent-lifecycle-policies) |  |  |  |  |  | ✅ | ✅ |
+
+#### エンタイトルメント管理
+
+この機能を使用するには、組織のメンバー ユーザーのMicrosoft Entra ID ガバナンス サブスクリプションが必要です。 この機能内の一部の機能は、Microsoft Entra ID P2 サブスクリプションで動作できます。 この機能内の一部の機能には、ゲスト課金が必要です。
+
+#### アクセス レビュー
+
+この機能を使用するには、組織のメンバー ユーザーのMicrosoft Entra ID ガバナンス サブスクリプションが必要です。これには、アクセス権を確認している従業員やアクセス権をレビューしているすべての従業員が含まれます。 この機能内の一部の機能は、Microsoft Entra ID P2 サブスクリプションで動作する場合があります。 この機能内の一部の機能には、ゲスト課金が必要です。
+
+#### ライフサイクル ワークフロー
+
+ライフサイクル ワークフローのMicrosoft Entra ID ガバナンス ライセンスを使用すると、次のことができます。
+
+- 合計 50 ワークフローまで作成、管理、削除できます。
+- オンデマンドおよびスケジュールされたワークフロー実行をトリガーします。
+- 既存のタスクを管理および構成して、ニーズに固有のワークフローを作成します。
+- ワークフローで使用するカスタム タスク拡張機能を最大 100 個作成します。
+
+エージェント ID スポンサーの再割り当て以外のタスクでこの機能を使用するには、組織のメンバー ユーザーにMicrosoft Entra ID ガバナンス サブスクリプションが必要です。 この機能内の一部の機能には、ゲスト課金が必要です。
+
+### Privileged Identity Management
+
+Microsoft Entra Privileged Identity Managementを使用するには、テナントに有効なライセンスが必要です。 この記事では、Privileged Identity Managementを使用するためのライセンス要件について説明します。 Privileged Identity Managementを使用するには、次のいずれかのライセンスが必要です。
+
+#### PIM の有効なライセンス
+
+PIM とそのすべての設定を使用するには、Microsoft Entra ID ガバナンス ライセンスまたは Microsoft Entra ID P2 ライセンスが必要です。 現在、アクセス レビューは、Microsoft Entra ID を持つサービス プリンシパル、Microsoft Entra ID P2 に関連付けられたリソース ロール、またはテナント内で Microsoft Entra ID ガバナンス エディションがアクティブなユーザーに対して範囲を設定することができます。
+
+#### PIM に必要なライセンス
+
+ディレクトリに、次のカテゴリのユーザーに対して Microsoft Entra ID P2 または Microsoft Entra ID ガバナンス ライセンスがあることを確認します。
+
+- PIM を使用して管理されるMicrosoft Entra IDロールまたはAzure ロールに対する有資格割り当てまたは期限付き割り当てがあるユーザー
+- グループの PIM のメンバーまたは所有者として、資格のある割り当てまたは期限付きの割り当てを持つユーザー
+- PIM でアクティブ化要求を承認または却下できるユーザー
+- アクセス レビューに割り当てられたユーザー
+- アクセス レビューを実行するユーザー
+
+#### PIM のライセンスの有効期限が切れた場合
+
+Microsoft Entra ID P2、Microsoft Entra ID ガバナンス、または試用版ライセンスの有効期限が切れると、Privileged Identity Management機能はディレクトリで使用できなくなります。
+
+- Microsoft Entra ロールへの永続的なロールの割り当ては影響を受けません。
+- Microsoft Entra 管理センターのPrivileged Identity Management サービス、および Privileged Identity Management のGraph API コマンドレットと PowerShell インターフェイスは、ユーザーが特権ロールをアクティブ化したり、特権アクセスを管理したり、特権ロールのアクセス レビューを実行したりできなくなります。
+- ユーザーは特権ロールをアクティブ化できなくなるので、Microsoft Entra ロールの有資格ロールの割り当ては削除されます。
+- Microsoft Entraロールに対する進行中のアクセス レビューはすべて終了し、Privileged Identity Managementの構成設定が削除されます。
+- Privileged Identity Managementは、ロールの割り当ての変更に関する電子メールを送信しなくなりました。
+
+### API 駆動型のプロビジョニング
+
+この機能は、Microsoft Entra ID P1、P2、および Microsoft Entra ID ガバナンス サブスクリプションで使用できます。 サブスクリプション ライセンスには、[/bulkUpload](https://learn.microsoft.com/ja-jp/graph/api/synchronization-synchronizationjob-post-bulkupload) API を使用して取得され、オンプレミスの Active DirectoryまたはMicrosoft Entra IDにプロビジョニングされるすべてのIDに対して十分なライセンス数が必要です。
+
+#### ライセンス シナリオ
+
+| カスタマー ライセンス | API 駆動型のプロビジョニングのテナント レベルで適用される使用制限 |
+| --- | --- |
+| Microsoft Entra ID P1 または P2 | 1 日の使用量クォータ (24 時間にわたってアップロードできるユーザー レコードの数): **100,000 個のユーザー レコード (最大 50 レコードを含む各要求で 2000 /bulkUpload API 呼び出し**)。各フローの API 駆動型プロビジョニング ジョブの最大数: 2o オンプレミスの Active Directoryへの API 駆動型プロビジョニング用の最大 2 つのアプリ。o Microsoft Entra IDへの API 駆動型プロビジョニング用の最大 2 つのアプリ。 |
+| Microsoft Entra ID ガバナンス と Microsoft Entra ID P1 または P2 | 1 日の使用量クォータ (24 時間にわたってアップロードできるユーザー レコードの数): **300,000 ユーザー レコード (最大 50 レコードを含む各要求で 6000 /bulkUpload API 呼び出し**)。各フローの API 駆動型プロビジョニング ジョブの最大数: 20o オンプレミスの Active Directoryへの API 駆動型プロビジョニング用の最大 20 個のアプリ。o Microsoft Entra IDへの API 駆動型プロビジョニング用の最大 20 個のアプリ。 |
+
+### アカウントの検出
+
+アカウントの検出には、Microsoft Entra ID ガバナンス アドオンまたはMicrosoft Entra スイートが必要です。 この機能を使用すると、管理者はターゲット アプリケーション内の既存のユーザー アカウントを検出し、一致する Entra アカウントを持っているユーザーまたは孤立したアカウントを特定できます。 詳細については、「 [アカウント検出を使用してターゲット アプリケーションの ID を検出する」を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)参照してください。
+
+### ライセンスに関する FAQ
+
+#### ID ガバナンス機能を使用するには、ライセンスをユーザーに割り当てる必要がありますか?
+
+ユーザーに Microsoft Entra ID ガバナンス ライセンスを割り当てる必要はありませんが、ID ガバナンス機能のスコープまたは構成者にすべてのメンバー ユーザーを含めるには、ライセンスの数が必要です。 さらに、次の回答で説明するように、管理するゲスト ユーザーがある場合は、ゲスト課金モデルを有効にする必要があります。
+
+#### ビジネスゲスト向けのMicrosoft Entra ID ガバナンス機能の使用ライセンスを取得するにはどうすればよいですか?
+
+Microsoft Entra ID ガバナンスでは、従業員のライセンスとは異なり、Azure サブスクリプションが必要なゲスト ユーザーの月間アクティブ ユーザー (MAU) ライセンスを利用します。
+
+ゲスト課金モデルでは、ユーザーの認証場所に関係なく、ゲストは *userType* of Guest によって識別されます。 *userType* of Guest は、すべての B2B 招待メソッドの既定の userType であり、ID 管理者が設定することもできます。 毎月の請求には、その月に 1 つ以上のガバナンス アクションを持つ各ゲスト ユーザーのレコードが含まれます。 価格の詳細については、Azure価格のページを参照してください。
+
+詳細については、「ゲスト ユーザーの[Microsoft Entra ID ガバナンスライセンス](https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users)を参照してください。
+
+#### ライセンスの有効期限が切れたら PIM はどうなりますか?
+
+Microsoft Entra ID P2 または Microsoft Entra ID ガバナンス ライセンスの有効期限が切れたり、試用が終了したりすると、Privileged Identity Management機能はディレクトリで使用できなくなります。 次に示す変更は、Microsoft Entra ロールの PIM、Azure リソースの PIM、グループの PIM に適用されます。
+
+- 有効な永続割り当てには影響がありません。
+- 期限付きのアクティブな割り当ては、永続的なアクティブ状態へと変更されます。つまり、指定された時間に有効期限が切れることがなくなります。
+- ユーザーが今後特権ロールをアクティブ化できなくなるため、候補ロールの割り当ては削除されます。
+- Microsoft Entra 管理センターや Azure ポータルの Privileged Identity Management ブレード、API、PowerShell インターフェイスでは、ユーザーはロールのアクティベーションや割り当て管理、特権ロールのアクセスレビューを行うことができなくなります。
+- 進行中のMicrosoft Entraロールのアクセス レビューは終了し、Privileged Identity Management（PIM）の構成設定は削除されます。
+- Privileged Identity Managementは、ロールの割り当ての変更と PIM アラートに関する電子メールを送信しなくなります。
+
+#### Microsoft Entra ID P2 ライセンスに IGA の機能は追加されますか?
+
+Microsoft Entra ID P2 で現在一般公開されているすべての機能は残りますが、新しい ID ガバナンスと管理 (IGA) の機能は Microsoft Entra ID P2 SKU に追加されません。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/lifecycle-workflow-audits"} -->
+## ライフサイクル ワークフローの監査 - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-audits
+- Summary: ライフサイクル ワークフローを含む監査ログに関する情報
+
+ライフサイクル ワークフローを使用して作成されたワークフローを使用すると、組織内の ID ライフサイクルの Joiner-Mover-Leaver (JML) モデルに分類される場所に関係なく、ユーザーのライフサイクル タスクを自動化できます。 ワークフローが正しく処理されるようにすることは、組織のライフサイクル管理プロセスの重要な部分です。 ワークフローが正しく処理されないと、セキュリティとコンプライアンスに関する多くの問題が発生するおそれがあります。 監査ログを使用すると、ライフサイクル ワークフローが最大 30 日以内に完了するすべてのアクションが記録されます。
+
+### 監査ログ
+
+ワークフローが処理されるたびに、イベントがログに記録されます。 これらのイベントは **監査ログ** セクションに格納され、履歴および監査の目的でワークフローに関する情報を取得するために使用できます。 監査ログ サービス、カテゴリ、およびアクティビティは頻繁に変更される可能性があります。
+
+[Image: ワークフロー監査ログのスクリーンショット。]
+
+[ **監査ログ** ] ページには、ライフサイクル ワークフローが実行したすべてのアクションの順次一覧が日付別に表示されます。 この情報から、次のパラメーターに基づいてフィルター処理できます。
+
+| フィルター | 説明 |
+| --- | --- |
+| 日付 | 監査ログの特定の範囲を 24 時間から 30 日間までフィルター処理できます。 |
+| 日付オプション | テナントの現地時刻または UTC でフィルター処理できます。 |
+| Service | ライフサイクル ワークフロー サービス。 |
+| カテゴリ | ログに記録されるイベントのカテゴリ。 次の内容に分かれています。 **その他**- カスタム タスクに関連するイベント。**TaskManagement** - ライフサイクル ワークフローによってログに記録されるタスク関連のイベント。 **WorkflowManagement** - ワークフロー自体を処理するイベント。 |
+| 活動 | カテゴリに基づく特定のアクティビティに基づいてフィルター処理できます。 |
+
+この情報をフィルター処理すると、次のような他の情報をログに表示することもできます。
+
+- **状態**: ログに記録されたイベントが成功したかどうか。
+- **状態の理由**: イベントが失敗した場合は、理由が示されます。
+- **ターゲット**: ログに記録されたイベントが実行された相手。 Microsoft Entra オブジェクト ID として指定された情報。
+- **開始者 (アクター):** ログに記録されるイベントの実行者。 ユーザー名として指定された情報。
+<!-- /MSL-PAGE -->
 
 ---
 
@@ -9,8 +786,6 @@ Pages in this file: 68
 ## ライフサイクル ワークフローの実行条件とスケジュール設定 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-conditions
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-10
 - Summary: ライフサイクル ワークフローの実行条件に関する概念記事。
 
 ライフサイクル ワークフローを使用して作成されたワークフローを使用すると、組織内のユーザーのライフサイクルの結合者、ムーバー、および脱退者モデルのどこに分類されているかに基づいて、ユーザーの一般的なタスクを自動化できます。 これらのワークフローは、特定のユーザーに対して手動で (オンデマンドで) 実行することも、ユーザーがワークフローの定義された実行条件を満たしている場合はスケジュールに基づいて実行することもできます。 これらの実行条件は、トリガーとスコープの 2 つの部分で定義されます。 この記事では、実行条件、ワークフロー トリガーとスコープの違い、およびスケジュールされたワークフローがユーザーに対して実行される条件について説明します。
@@ -223,8 +998,6 @@ Important
 ## ライフサイクル ワークフローの実行制限を構成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-limits
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-06-23
 - Summary: テナント全体およびワークフロー固有の実行制限を設定し、ライフサイクル ワークフローで検疫されたワークフローを管理して大規模な影響を防ぐ方法について説明します。
 
 ライフサイクル ワークフローを使用すると、組み込みのガードレールを使用して、自信を持ってワークフローを実行できます。 テナント全体またはワークフローごとの実行制限を設定でき、制限に達した後に実行を再開するには管理者の承認が必要です。 これらの制限により、構成ミスによる大規模な影響から組織が保護されます。
@@ -332,8 +1105,6 @@ No. 検疫は自動であり、実行制限を超えた場合にのみトリガ�
 ## ワークフローの拡張性 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-extensibility
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローを使用したワークフローの拡張性について説明する概念記事
 
 ライフサイクル ワークフローを使うと、就職者、異動者、または退職者のシナリオに基づいてトリガーできるワークフローを作成できます。 ライフサイクル ワークフローには、ユーザーのライフサイクル全体の一般的なシナリオを自動化する組み込みタスクがいくつか用意されていますが、最終的にはこれらの組み込みタスクの制限に達する可能性があります。 機能拡張機能を使用すると、カスタム タスク拡張機能の概念を利用して、ワークフローの一部として外部システムを呼び出すことができるようになります。 たとえば、ユーザーが組織に参加するときに、Teams 番号を割り当てるカスタム タスク拡張機能を含むワークフローを作成したり、ユーザーが退職したときにマネージャーの電子メール アカウントへのアクセスを許可する別のワークフローを作成したりできます。 機能拡張機能により、ライフサイクル ワークフローでは現在、 [Azure Logic Apps](https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-overview) を呼び出すカスタム タスク拡張機能の作成がサポートされています。
@@ -402,8 +1173,6 @@ Microsoft Entra 管理センターを使用してカスタム タスク拡張機
 ## ライフサイクル ワークフローの履歴 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-history
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローのレポートおよび履歴の機能の概念に関する記事
 
 ライフサイクル ワークフローを使用して作成されたワークフローを使用すると、組織内の ID ライフサイクルの Joiner-Mover-Leaver (JML) モデルに分類される場所に関係なく、ユーザーのライフサイクル タスクを自動化できます。 ワークフローが正しく処理されるようにすることは、組織のライフサイクル管理プロセスの重要な部分です。 ワークフローが正しく処理されないと、セキュリティとコンプライアンスに関する多くの問題が発生するおそれがあります。 ライフサイクル ワークフローの履歴機能を使用すると、ユーザー、実行、またはタスクの概要に基づいて、履歴を表示するワークフロー イベントを指定できます。 このレポート機能を使用すると、どのユーザーに対して何が実行されたか、そしてそれが正常に成功したかどうかをすばやく確認できます。 これらの特定の領域の概要と共に、記録された各特定イベントに関する詳細情報をそれぞれのセクションで表示することもできます。 また、[これらのレポートを CSV ファイルとしてダウンロードする](https://learn.microsoft.com/ja-jp/entra/id-governance/download-workflow-history)こともできます。 この記事では、組織内のユーザーにワークフローがどのように利用されたかについての詳細を取得する際、どのようなときにこれらの各機能を使うかについて説明します。 テナント全体の集約ワークフローについては、[ライフサイクル ワークフロー分析情報](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-insights)に関する記事をご覧ください。 ライフサイクル ワークフローで実行するすべてのアクションの詳細については、「[ライフサイクル ワークフローの監査](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-audits)」を参照してください。
@@ -543,8 +1312,6 @@ Microsoft Entra 管理センターを使用してカスタム タスク拡張機
 ## ライフサイクル ワークフローを使用して非アクティブなユーザーを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-inactive-users
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ライフサイクル ワークフローを使用して非アクティブなユーザーを管理する手順について説明します。
 
 ライフサイクル ワークフローでは、組織内のライフサイクルの Joiner-Mover-Leaver (JML) モデルのどこにあってもユーザーをサポートする一環として、ユーザーが一定の期間非アクティブになると、ユーザーの無効化と削除の自動化がサポートされます。 この [サインイン非アクティブ](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-execution-conditions#sign-in-inactivity-trigger) では、ユーザーが一定の日数非アクティブな場合に実行するワークフローを設定できます。 この機能を使用すると、組織に設定した条件に基づいて非アクティブなユーザーの削除を自動化することで、セキュリティで保護された環境をシームレスに維持できます。
@@ -583,8 +1350,6 @@ Microsoft Entra 管理センターを使用してカスタム タスク拡張機
 ## ライフサイクル ワークフローの分析情報 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-insights
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローのレポートと履歴の機能の概念に関する記事。
 
 ライフサイクル ワークフローを使用して作成されたワークフローを使用すると、組織内の ID ライフサイクルの Joiner-Mover-Leaver (JML) モデルに分類される場所に関係なく、ユーザーのライフサイクル タスクを自動化できます。 ワークフローが正しく処理されるようにすることは、組織のライフサイクル管理プロセスの重要な部分です。 ライフサイクル ワークフロー ワークフロー分析情報機能を使用すると、テナント全体のすべてのワークフローに関する集計情報を表示できます。
@@ -670,8 +1435,6 @@ Workflow Insights を使うと、テナント全体について集計された�
 ## ライフサイクル ワークフローを使用して Active Directory Domain Services から Microsoft Entra ID に同期されたユーザーの管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-on-premises
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローを使用して、Active Directory Domain Services (AD DS) から Microsoft Entra に同期されるユーザーの管理について説明する概念的な記事。
 
 ライフサイクル ワークフローは、Active Directory Domain Services (AD-DS) から Microsoft Entra ID に同期されるユーザー アカウントの ID ライフサイクルの管理を支援します。 ライフサイクル ワークフローでは、Microsoft Entra ID にユーザー アカウントが存在することが不可欠ですが、ユーザー アカウントのワークフローと関連タスクの処理に関しては、アカウントがどのように作成されたか、またはライフサイクルに関連する変更がアカウントに対してどのように行われたかは重要ではありません。 [人事主導のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/what-is-hr-driven-provisioning)、Microsoft Graph API、Microsoft Entra 管理ポータルなどのオプションを介して行われたアカウントや変更、および Microsoft Entra Connect や Microsoft Cloud Sync で同期された変更がサポートされます。
@@ -742,8 +1505,6 @@ Active Directory Domain Services から同期されたユーザーに対して�
 ## ライフサイクル ワークフローのタスクと定義 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-09
 - Summary: ライフサイクル ワークフロー タスクの定義、前提条件、Microsoft Graph パラメーター (プレビュー中の ID 検証オンボーディング タスクを含む) を確認します。
 
 ライフサイクル ワークフローには、一般的なライフサイクル管理シナリオを自動化するように設計された多くの事前構成済みタスクが付属しています。 これらの組み込みタスクは、組織のニーズに合わせてカスタマイズされたワークフローを作成するために利用できます。 これらのタスクを数秒で構成して、新しいワークフローを作成できます。 これらのタスクには、就職者 - 異動者 - 退職者モデルに基づくカテゴリもあり、ニーズに基づいてワークフローに簡単に配置できます。 この記事では、タスクの完全な一覧、各タスクに共通するパラメーターの情報、特定のタスクごとに必要な固有のパラメーターの一覧を示します。
@@ -2386,8 +3147,6 @@ Microsoft Graphの場合、**応答していないゲストの削除 (プレビ�
 ## ライフサイクル ワークフローのテンプレートとカテゴリ - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-templates
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-11-03
 - Summary: 入社、異動、退職に対応したライフサイクルワークフローのテンプレートを確認してみましょう。これには、本人確認を含むオンボーディング用テンプレート、トリガー、および既定のタスクが含まれます。
 
 ライフサイクル ワークフローを使って、組み込みタスクとカスタム タスクの拡張機能の両方を含むワークフローを作成することで、組織のライフサイクル管理プロセスを自動化することができます。 これらのワークフローとその中のタスクは、いずれもライフサイクル管理のジョイナー (就職者) - ムーバー (異動者) - リーバー (退職者) (JML) モデルに基づくカテゴリに分類されます。 このプロセスをさらに効率化するために、ライフサイクル ワークフローにはテンプレートが用意されており、これを使って一般的なライフサイクル管理プロセスの設定、作成、構成を迅速に行うことができます。 これらのテンプレートに基づいて、変更を加えずにワークフローを作成することや、組織内のユーザーの要件に合わせてさらにカスタマイズすることができます。 この記事では、ワークフロー テンプレートの詳細な一覧、一般的なテンプレート パラメーター、特定のテンプレート向けの既定のテンプレート パラメーター、各テンプレートに対応したタスクの一覧を紹介します。 詳細なタスク定義については、[ライフサイクル ワークフローのタスクと定義](https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-tasks)に関する記事を参照してください。
@@ -2729,8 +3488,6 @@ Microsoft Graphの場合、**応答していないゲストの削除 (プレビ�
 ## ワークフローのバージョン管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflow-versioning
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローのバージョン管理と履歴について説明する記事
 
 ライフサイクル ワークフローを使用して作成されたワークフローは、組織内のユーザーのライフサイクルを監査するという観点から、組織の要件を満たすために必要に応じて更新できます。 ワークフローの更新を管理するために、ライフサイクル ワークフローではワークフローのバージョン管理の概念が導入されています。 ワークフロー バージョンは、実行条件またはそのタスクを更新することによってトリガーされる、既存のワークフローの新しいバージョンです。 ワークフローのバージョンでは、既存のワークフローのアクションやスコープを変更できます。 ワークフローの更新プロセス中にワークフローのバージョン管理がどのように処理されるかを理解すると、ワークフロータスクと条件がワークフローによって処理されるユーザーに常に関連するようにワークフローを戦略的に設定できます。
@@ -2798,8 +3555,6 @@ Microsoft Entra 管理センターに示されているように、バージョ�
 ## ライフサイクル ワークフローのデプロイを計画する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/lifecycle-workflows-deployment
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローのデプロイを成功させるための計画ガイド。
 
 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows)は、自動化を増やすことにより、組織が Microsoft Entra ユーザーを管理するのに役立ちます。 ライフサイクル ワークフローを使うと、次のことができます。
@@ -3077,8 +3832,6 @@ Microsoft Entra 管理センターに示されているように、バージョ�
 ## アクセス権の管理にレビューを用いる - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-access-review
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra のアクセス レビューを使用して、グループのメンバーシップやアプリケーションへの割り当てとしてのユーザーとゲストのアクセスを管理する方法について説明します。
 
 アクセス レビューを使うと、簡単かつ確実にユーザーまたはゲストに適切なアクセス権を付与できます。 ユーザー自身または意思決定者に対し、アクセス レビューに参加してユーザーのアクセス権を再確認 (証明) するよう求めることができます。 レビュー担当者は、Microsoft Entra ID からの提案に基づいて、各ユーザーの継続的なアクセスのニーズを評価できます。 アクセス レビューが完了したら、変更を加え、不要になったアクセス権をユーザーから削除できます。
@@ -3189,8 +3942,6 @@ Microsoft 365 グループへのゲスト ユーザー アクセスを確認す�
 ## 委任されたワークフロー管理 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-delegate-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ライフサイクル ワークフローを使用してワークフローの管理を委任する方法についてユーザーに通知します。
 
 ワークフローは、作成時に指定されていない限り、既定でライフサイクル ワークフローまたはグローバル管理者ロールを持つユーザーによって管理されます。 ワークフローが成長し、組織のメンバーのニーズを満たすように変化するにつれて、それらを管理できるユーザーを制限する必要もあります。 委任されたワークフロー管理を使用すると、 [管理単位](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/administrative-units)を使用してワークフローの管理のスコープを設定できます。 スコープが設定されている場合、特定の管理者には、特定のワークフローを管理するためのアクセス権のみが付与されます。 スコープを使用すると、Microsoft の最小限の特権アクセス ガイドラインに従って、特に必要なものにのみアクセスを許可することで、環境内のセキュリティを強化できます。
@@ -3327,8 +4078,6 @@ Microsoft Graph を使用して API を使用してワークフローの管理�
 ## アクセス レビューを使用してゲスト アクセスを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-guest-access-with-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra アクセス レビューを使用し、ゲスト ユーザーをグループのメンバーとして、またはアプリケーションに割り当てられたユーザーとして管理します。
 
 アクセス レビューを利用すると、[Microsoft Entra B2B 機能](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)を使用して、組織の境界を越えたコラボレーションを簡単に実現できます。 [管理者](https://learn.microsoft.com/ja-jp/entra/external-id/add-users-administrator)または[それ以外のユーザー](https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b)が他のテナントからゲスト ユーザーを招待できます。 Microsoft アカウントなどのソーシャル ID も、この機能の対象となります。
@@ -3434,8 +4183,6 @@ Microsoft Entra グループのメンバーであるゲスト ユーザーは、
 ## My Accountでスポンサードゲストを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-sponsored-guests-my-access
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-09-30
 - Summary: スポンサーがマイ アカウントでMicrosoft Entraゲスト ユーザーのスポンサーシップを確認、延長、終了、確立する方法について説明します。
 
 スポンサーは、Microsoft Entraゲスト ユーザーのライフサイクルと組織リソースへの継続的なアクセスを管理するのに役立ちます。 スポンサーは通常、ゲストが組織と連携している理由と、そのアクセスがまだ必要かどうかについてよく理解しています。
@@ -3544,8 +4291,6 @@ My Accountはスポンサー向けのエクスペリエンスです。 管理者
 ## アクセス レビューを使用してユーザー アクセスを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-user-access-with-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra のアクセス レビューを使用して、グループのメンバーシップやアプリケーションへの割り当てとしてのユーザーのアクセスを管理する方法について説明します
 
 Microsoft Entra を使うと、簡単かつ確実にユーザーに適切なアクセス権を付与できます。 ユーザー自身または意思決定者にアクセス レビューへの参加を依頼し、ユーザーのアクセスを再認定または証明することができます。 レビュー担当者は、Microsoft Entra からの提案に基づいて、各ユーザーの継続的なアクセスのニーズを評価できます。 アクセス レビューが完了したら、変更を加え、不要になったアクセス権をユーザーから削除できます。
@@ -3581,8 +4326,6 @@ Microsoft Entra を使うと、簡単かつ確実にユーザーに適切なア�
 ## カスタム セキュリティ属性を使用してワークフローを範囲設定する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-custom-security-attribute
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: カスタム セキュリティ属性を使用して、ライフサイクル ワークフローを使用してワークフローのスコープを構成する方法について説明します。
 
 ライフサイクル ワークフローを使用して作成されたワークフローは、ユーザー用に構成されたカスタム セキュリティ属性を含む属性に基づいて範囲設定できます。 ユーザーの機密データを含むテナント用に構成された既存のカスタム セキュリティ属性を使用して、ワークフローを実行するユーザーのセットをさらに制御できます。 カスタム セキュリティ属性とそのユース ケースの詳細については、「[Microsoft Entra ID のカスタム セキュリティ属性とは](https://learn.microsoft.com/ja-jp/entra/fundamentals/custom-security-attributes-overview)」を参照してください。
@@ -3643,8 +4386,6 @@ Microsoft Entra を使うと、簡単かつ確実にユーザーに適切なア�
 ## Workflow Insights を確認する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-insights
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: Microsoft Entra テナント内の Workflow Insights を確認する方法について説明します。
 
 Workflow Insights を使うと、環境内のワークフローの実行をすばやく表示できます。 Workflow Insights を使うと、次のような情報を表示できます。
@@ -3682,8 +4423,6 @@ Workflow Insights を使うと、環境内のワークフローの実行をす�
 ## ワークフローを使用して Active Directory Domain Services から同期されたユーザーを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-on-premises
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: ライフサイクル ワークフローを使用して Active Directory Domain Services (AD DS) から同期されたユーザーに対して実行されるユーザー アカウント関連のタスクを編集する方法についてのハウツー記事。
 
 ライフサイクル ワークフローによって作成されたワークフローを使用して、Active Directory Domain Services (AD DS) から同期されたユーザーのライフサイクルを管理できます。 同期された AD DS のサポートにより、ワークフロー タスクを使用して、同期されたユーザーを有効化、無効化、削除することができます。 この記事では、AD DS から同期されたユーザーに対してユーザー アカウント タスクを実行できるようにする手順について説明します。
@@ -3717,8 +4456,6 @@ Microsoft Graph を使用して API 経由で Active Directory Domain Services �
 ## ワークフローのプロパティを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-properties
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ライフサイクル ワークフローを使用してワークフローのプロパティを編集する方法について説明します。
 
 ワークフローの管理は、次の 2 つの方法のいずれかで実行できます。
@@ -3771,8 +4508,6 @@ Microsoft Graph を使用して API を使用してワークフローを更新�
 ## ワークフローのバージョンを管理する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-tasks
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ライフサイクル ワークフローを使用してワークフロー バージョンを管理する方法について説明します。
 
 ライフサイクル ワークフローで作成されたワークフローは、組織のニーズに合わせて拡張および変更できます。 ワークフローは、作成からのバージョンとして存在します。 基本情報以外に変更を加えた場合は、ワークフローの新しいバージョンを作成します。 詳細については、「 [ワークフローのプロパティを管理する」を](https://learn.microsoft.com/ja-jp/entra/id-governance/manage-workflow-properties)参照してください。
@@ -3832,8 +4567,6 @@ Microsoft Graph を使用して API を使用してワークフローのバー�
 ## ゲスト ユーザーのMicrosoft Entra ID ガバナンス ライセンス - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/microsoft-entra-id-governance-licensing-for-guest-users
-- Service: entra-id-governance / entitlement-management
-- Article date: 2026-09-23
 - Summary: ゲスト ユーザー Microsoft Entra IDライセンスを取得する方法について説明します。
 
 この記事では、ゲスト アドオンのMicrosoft Entra ID ガバナンスの価格構造の概要と、テナントをAzure サブスクリプションにリンクして、正しい課金と機能へのアクセスを確保する方法について説明します。
@@ -4004,8 +4737,6 @@ EIG ゲスト使用状況監視ブックを使用して、テナント内のゲ�
 ## 申請者に対する承認者詳細の表示設定 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-approver-details
-- Service: entra-id-governance
-- Article date: 2026-06-17
 - Summary: 要求者が、マイ アクセス ポータルの保留中のアクセス パッケージ要求の承認者の詳細をテナントレベルまたはパッケージ レベルで表示できるかどうかを構成する方法について説明します。
 
 注
@@ -4038,8 +4769,6 @@ EIG ゲスト使用状況監視ブックを使用して、テナント内のゲ�
 ## マイ Access ポータルとは - Microsoft Entra - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview
-- Service: entra-id-governance
-- Article date: 2026-11-17
 - Summary: マイ アクセス ポータルを使用して、アクセスの要求と確認、対象となるロールのアクティブ化、Microsoft Entraでサポートされているリソースへの接続を行う方法について説明します。
 
 マイ アクセスは、ユーザーがMicrosoft Entra内のリソースへのアクセスを確認または要求するために使用し、管理者がこのアクセスを構成するために使用する Web ベースのポータルです。 マイ Access ポータルを使用しているユーザーに応じて、異なる一連のアクションを実行できます。
@@ -4131,8 +4860,6 @@ Microsoft Entra IDは、レビューの開始直後に手順を記載した電�
 ## オンデマンドでワークフローを実行する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/on-demand-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
 - Summary: この記事では、ユーザーがライフサイクル ワークフローを使用してワークフローをオンデマンドで実行するようにガイドします。
 
 スケジュールされたワークフローは、既定では 3 時間ごとに実行されますが、必要に応じて実行して、必要に応じて特定のユーザーに適用することもできます。 ワークフローは任意のユーザーに対してオンデマンドで実行でき、ユーザーがワークフローの実行条件を満たしているかどうかは考慮されません。 ワークフローをオンデマンドで実行すると、スケジュールされた実行前にワークフローをテストできます。 このテストでは、一度に最大 10 人のユーザーのセットで、より大きなユーザー セットを処理する前にワークフローがどのように実行されるかを確認できます。 スケジュールされた実行前にワークフローをテストすると、潜在的なライフサイクルの問題をより迅速に事前に解決できます。
@@ -4171,8 +4898,6 @@ Microsoft Graph 経由で API を使用してワークフローをオンデマ�
 ## アクセス レビューでグループおよびアプリケーションに対するアクセスを確認する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
 - Summary: Microsoft Entra アクセス レビューでグループ メンバーまたはアプリケーション アクセスのアクセスを確認する方法について説明します。
 
 Microsoft Entra IDでは、企業がアクセス レビューと呼ばれる機能を使用して、Microsoft Entra IDやその他のMicrosoft Web サービス内のグループやアプリケーションへのアクセスを管理する方法が簡略化されます。 この記事では、指定されたレビュー担当者が、アプリケーションへのアクセス権を持つグループのメンバーやユーザーに対してアクセス レビューを実行する方法について説明します。 アクセス パッケージへのアクセスをレビューする場合は、「[エンタイトルメント管理でのアクセス パッケージのアクセスをレビューする](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-access-reviews-review-access)」を参照してください。
@@ -4307,8 +5032,6 @@ B2B 直接接続ユーザーのアクセスをレビューするには、次の�
 ## Privileged Identity Management のドキュメント - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2025-04-30
 - Summary: 継続的な管理者アクセスを特権ロールに限定したり、アクセス許可を持つユーザーを検出したり、特権アクセスの状況を確認したりできる Microsoft Entra Privileged Identity Management (PIM) について学習します。
 
 Microsoft Entra ID で Privileged Identity Management (PIM) を使用すると、常時の管理者アクセスを特権ロールに限定できるほか、だれがアクセス権を持っているかを確認したり、特権アクセスの状況を確認したりできます。
@@ -4370,12 +5093,540 @@ Microsoft Entra ID で Privileged Identity Management (PIM) を使用すると�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/app-roles-activate"} -->
+## PIM でアプリ ロールをアクティブ化する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate
+- Summary: Microsoft Entra Privileged Identity Management で、アプリ ロールをアクティブ化および非アクティブ化し、要求の状態を確認し、保留中の要求を取り消す方法について説明します。
+
+Microsoft Entra Privileged Identity Management (PIM) のアプリ ロール向け機能はプレビュー段階にあります。 この記事の手順に従って、対象となるアプリ ロールのアクティブ化、保留中の要求の表示または取り消し、作業の完了時にロールの非アクティブ化を行います。
+
+### Prerequisites
+
+- Microsoft Entra ID ガバナンス ライセンス。
+- 対象となるアプリ ロールの割り当て (直接またはグループを通じて割り当てられます)。 割り当ての詳細については、「 [PIM でのアプリ ロールの割り当て](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign)」を参照してください。
+
+### ロールを有効化する
+
+アプリ ロールを引き受ける必要がある場合は、PIM の **[自分のロール]** ナビゲーション オプションを使用してアクティブ化を要求できます。 [アプリ ロールの設定によって](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-settings)、アクティブ化の要件が決まります。
+
+資格がグループの対象となるアプリ ロールの割り当てから取得される場合は、自分でロールをアクティブ化します。 アクティブ化では、グループ全体またはその他のメンバーのロールはアクティブ化されません。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (Preview)** に移動し、アプリケーションを選択します。
+3. [ **自分のロール**&gt;**適格な割り当て**] を選択し、アクティブ化する資格があるアプリ ロールの一覧を確認します。
+4. 有効にしたい対象の割り当てで、**アクティブ化**を選択してください。
+5. アプリケーションのロール設定によっては、多要素認証または別の形式の資格情報の提供を求められる場合があります。 指示に従って、必要な検証を完了します。
+6. アクティブ化をスケジュールする必要がある場合は、[ **アクティブ化** ] タブで [ **カスタム アクティブ化の開始時刻** ] を選択します。 **開始時刻**を入力し、タイム ゾーンを選択します。
+7. スライダーまたは数値フィールドを使用して、ロールに対して構成された最大値内で **期間 (時間)** を設定します。
+8. アプリケーションのロール設定によっては、アクティブ化の正当な理由が必要になる場合があります。 必要に応じて、 **理由 (最大 500 文字)** の理由を指定します。
+9. **[アクティブ化]** を選択して要求を送信します。
+10. 要求のステータスを確認します。
+
+    **状態** タブには、要求処理、検証、完了の進行状況が表示されます。 ステージが完了するまで待ちます。 状態パネルは、完了後に PIM ページが自動的に更新されることを示します。
+
+ロールでアクティブ化に [承認が必要な](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-approval-workflow) 場合は、**保留中のリクエスト** を使用して、レビュー待ちの間、リクエストの状態を確認できます。 要求の一覧には、決定を待っている要求の **承認待ち** が表示されます。
+
+アクティブ化した後、 **自分のロール**&gt;**アクティブな割り当てを** 選択して、アクティブなアプリ ロールを確認します。 アクティブ化された割り当てでは、**[状態]** 列に **[アクティブ化済み]** と表示され、その **[終了時刻]** も示されます。
+
+アプリケーションでアクティブ化されたロールを使用する前に、アプリケーションが新しいトークンを取得する必要があります。 別のサインインが必要な場合は、アプリケーションのサインイン手順に従い、ロールを必要とするタスクを実行します。 PIM ページの自動更新は、アプリケーションによるトークンの取得に代わるものではありません。
+
+### 要求の状態を表示する
+
+保留中のアクティブ化要求の状態を表示できます。 要求に別のユーザーの承認が必要な場合は、状態を確認します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (Preview)** に移動し、アプリケーションを選択します。
+3. **保留中の要求** を選択します。
+4. 各要求の理由と状態など、要求の一覧を確認します。
+
+保留中の要求ではなく割り当てを確認するには、[自分の **ロール**] を選択します。 [ **対象の割り当て]**、[ **アクティブな割り当て**]、および [ **期限切れの割り当て** ] タブを使用して、アプリケーションの対応する割り当てを表示します。
+
+### 保留中の要求をキャンセルする
+
+承認が必要なロールをアクティブ化する必要がなくなった場合は、保留中の要求を取り消すことができます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (Preview)** に移動し、アプリケーションを選択します。
+3. **[保留中の要求]** を選択します。
+4. 取り消す要求については、[キャンセル] を選択 **します**。
+
+保留中の要求を取り消した後でロールをアクティブ化するには、新しいアクティブ化要求を送信してください。
+
+### ロールを非アクティブ化する
+
+アクティブ化されたアプリ ロールの割り当てが不要になった場合は、アクティブ化の有効期限が切れる前に非アクティブ化できます。
+
+Important
+
+無効化または有効期限切れでは、既に発行されているトークンまたは既存のアプリケーション セッションは自動的に無効になりません。 アプリケーション アクセスは、トークンの有効期間と、アプリケーションのセッションおよび承認の動作に応じて、継続する可能性があります。 PIM でアクティブ化を終了しても、アプリケーションでのアクセスがすぐに削除されるとは限りません。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (Preview)** に移動し、アプリケーションを選択します。
+3. **自分のロール**&gt;**アクティブな割り当て** を選択します。
+4. 非アクティブ化する **状態** が **アクティブ化済み** に設定されている割り当てを見つけて、**非アクティブ化** を選択します。
+5. [ **非アクティブ化** ] パネルで、**リソース名**、**ロール**、**スコープ**、**メンバー**、**開始時刻**、**終了時刻** を確認して、非アクティブ化を確認します。
+6. [**非アクティブ化**] を選択して要求を送信するか、[**キャンセル**] を選択して送信せずにパネルを閉じます。
+
+    Note
+
+    アクティブな期間が短すぎて必要な最小時間が 5 分であるために PIM で **ロールの非アクティブ化に失敗しました** と表示される場合は、アクティブ化が少なくとも 5 分間アクティブになるまで待ってから再試行してください。 非アクティブ化に失敗しても、アクティブ化は終了しません。
+7. 結果を確認し、 **アクティブな割り当てを** 確認して、アクティブ化が終了したことを確認します。 PIM によって失敗が報告された場合、その要求を非アクティブ化の完了として扱わないでください。
+
+非アクティブ化によって終了するのはアクティブ化であり、資格のある割り当てではありません。 対象の割り当てが有効な間は、再びアクティブ化を要求できます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/app-roles-approval-workflow"} -->
+## PIM でアプリ ロール要求を承認または拒否する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-approval-workflow
+- Summary: Microsoft Entra Privileged Identity Managementでアプリ ロールのアクティブ化と割り当ての更新または延長の要求を表示、承認、拒否する方法について説明します。
+
+アプリ ロールのMicrosoft Entra Privileged Identity Management (PIM) はプレビュー段階です。 この記事の手順に従って、アプリ ロールのアクティブ化と割り当ての更新または拡張機能の要求を承認または拒否します。
+
+### Overview
+
+Microsoft Entra Privileged Identity Management (PIM) を使用すると、アクティブ化の承認が必要になるようにアプリ ロールを構成し、委任された承認者としてMicrosoft Entra組織のユーザーまたはグループを選択できます。 アプリケーションの[ロール設定](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-settings)で委任された承認者を構成します。
+
+アクティブ化要求の場合、アプリ ロールの設定で承認者として指定されていれば、要求を承認または拒否できます。 追加の管理ロールは必要ありません。
+
+割り当ての延長要求と更新要求の場合は、要求を承認または拒否するには、ターゲット サービス プリンシパルを所有しているか、[アプリ ロール割り当てのアクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign#permissions) に記載されている管理ロールのいずれかを持っている必要があります。
+
+要求者のワークフローについては、「 [PIM でアプリ ロールをアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate) する」および「PIM で [アプリ ロールの割り当てを延長または更新する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-renew-extend)」を参照してください。
+
+### 保留中の要求を表示する
+
+Privileged Identity Management では、承認待ちの要求を確認できます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (Preview)** に移動し、アプリケーションを選択します。
+3. [ **要求の承認] を選択します**。
+
+    [ **ロールのアクティブ化の要求**] に、承認待ちのアクティブ化要求が表示されます。 **ロール割り当ての更新または延長の要求** には、割り当ての延長要求と更新要求が一覧表示されます。
+4. 要求セクションで**更新**を選択すると、そのリストが更新されます。
+
+要求が見つからない場合は、適切なアプリケーションが選択されていることを確認し、両方の要求セクションを再読み込みします。
+
+### 要求の承認
+
+保留中のアクティブ化要求を承認するには、次の手順に従います。
+
+1. [ **ロールのアクティブ化の要求**] で、承認する要求のチェック ボックスを見つけて選択します。 [**承認**] を選択して、承認パネルを開きます。
+
+    ロール、リクエスタ、リソース、理由、開始時刻と終了時刻など、**要求の詳細**を確認します。
+2. **理由を入力**と表示された必須ボックスに、業務上の正当な理由を入力します。
+
+    ボックスが空の場合、パネルに **必須項目が不足しているか無効です** と表示され、**送信** は使用できません。
+3. **送信** を選択して要求を承認します。
+
+    PIM には、決定の処理中は **Approving** が表示され、承認が成功すると **Request(s) approved successfully.** が表示されます。
+4. 決定を送信した後、[**更新**] を [**ロールのアクティブ化の要求**] で選択して、承認された要求が一覧に表示されなくなったことを確認します。
+5. 結果の PIM 割り当て状態を確認するには、[**割り当て**&gt;][**アクティブな割り当て**] を開き、ユーザーのアプリ ロールの **状態** 列で **アクティブ化済み** を確認します。
+
+承認の決定は、アプリケーションがアクセス権の付与を開始したことを確認するわけではありません。 アクティブ化の状態とアプリケーション アクセスに関する考慮事項については、[PIM でアプリ ロールをアクティブ化する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate)を参照してください。
+
+### 要求を拒否する
+
+要求が組織のアクセス要件を満たしていない場合は、それを拒否し、業務上の正当な理由を提供します。
+
+**ロールのアクティブ化の要求**では、以下の手順でアクティブ化の要求について説明しています。
+
+1. アプリケーションの**要求の承認**ページで、**ロールのアクティブ化の要求**にある該当する要求のチェックボックスを選択し、**拒否**を選択します。
+2. **[要求の拒否]** で、要求を確認するために **[要求の詳細]** を確認します。
+3. **理由を入力**と表示されている必須ボックスに、業務上の正当な理由を入力します。
+4. 要求を拒否するには、**送信**を選択します。
+5. 決定後に一覧を確認するには、要求セクションで **更新** を選択します。
+
+### ワークフロー通知
+
+ワークフロー通知に関するいくつかの情報を次に示します。
+
+- 役割に関する要求のレビューが保留中の場合、承認者にはメールで通知が送られます。 電子メール通知には、承認者が承認または拒否できる、要求への直接リンクが含まれています。
+- 要求は、承認または拒否した最初の承認者によって解決されます。
+- 承認者が要求に応答すると、すべての承認者にその動作が通知されます。
+- リソース管理者には、承認されたユーザーがそのロール内でアクティブになると通知されます。
+
+Note
+
+承認されたユーザーをアクティブにしてはならないと考えるリソース管理者は、Privileged Identity Management でアクティブなロールの割り当てを削除できます。 リソース管理者は、承認者でない限り保留中の要求の通知を受け取りませんが、Privileged Identity Management で保留中の要求を表示することで、すべてのユーザーの保留中の要求を表示および取り消すことができます。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/app-roles-assign"} -->
+## PIM でアプリ ロールを割り当てる (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign
+- Summary: 対象およびアクティブなアプリ ロールを割り当て、Microsoft Entra Privileged Identity Management で割り当てを更新または削除する方法について説明します。
+
+Microsoft Entra Privileged Identity Management (PIM) を使用すると、条件を満たし、有効なアプリロールの割り当てを作成できます。 アプリロール向けの PIM はプレビュー段階です。 この記事では、アプリ ロールの割り当てを作成、更新、削除する方法について説明します。
+
+### ロールの割り当て条件
+
+Microsoft Entra PIM では、割り当てを受けたユーザーは、対象となるアプリロールの割り当てをアクティブ化してからでないと、そのロールを使用できません。 アプリ ロールの設定は、アクティブ化の要件と割り当ての期間を制御します。
+
+アプリのロールの割り当てでは、以下の割り当て先がサポートされています:
+
+- **対象となる**割り当てでは、ユーザー、グループ、エージェント、エージェントの ID がサポートされています。
+- **アクティブな**割り当ての対象は、ユーザー、グループ、およびワークロード ID です。
+
+アプリ ロールの設定に従って、永続的または期限付きの割り当てを作成できます。
+
+Note
+
+アプリ ロール向けの PIM (プレビュー) をプレビューするには、**Microsoft 365 E7** のライセンス プランが必要です。 エージェントとエージェント ID は、プレビュー段階で対象となるアプリ ロールの割り当てを受け取ることができます。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。 既存の割り当て管理のアクセス許可は変更されません。
+
+MICROSOFT ENTRA PIM でアプリ ロールの割り当てを作成、更新、または削除するには、ターゲット サービス プリンシパルの所有者であるか、次のいずれかのロールを持っている必要があります。
+
+- **ディレクトリ ライター**。
+- **ハイブリッド ID 管理者**。
+- **ID ガバナンス管理者**。
+- **特権ロール管理者**。
+- **ユーザー管理者**。
+- **アプリケーション管理者**。
+- **クラウド アプリケーション管理者**。
+- **CSP パートナー管理エージェント**。
+
+### ロールを割り当てる
+
+資格のあるアプリ ロールまたはアクティブなアプリ ロールの割り当てを作成するには、次の手順に従います。 割り当てを追加する前に、ロールの [アクティブ化と割り当ての設定](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-settings)を確認します。
+
+アプリケーションでは、割り当てるアプリ ロールが既に定義されている必要があります。 Microsoftやサード パーティ製アプリケーションなど、アプリ ロールを使用して任意のエンタープライズ アプリケーションを管理できます。 アプリケーションの登録は、お客様のテナントによって所有されている必要はありません。 背景については、 [アプリ ロール (プレビュー) の PIM を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles)参照してください。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (プレビュー)** に移動します。
+3. 管理するアプリケーションを選択します。 アプリケーション一覧のアプリケーション ID とオブジェクト ID を使用して、目的のアプリケーションを識別します。
+4. [ **管理**] で [ **ロール** ] を選択すると、アプリ ロールとそのアクティブな割り当て数と有効な割り当て数の一覧が表示されます。
+5. **[割り当ての追加]** を選択します。
+
+    アプリケーションの **[割り当て]** ページから開始することもできます。
+6. **メンバーシップ** タブで、**リソース**を確認し、アプリケーションを確認します。 [ **ロールの選択**] で、割り当てるアプリ ロールを選択します。
+
+    **リソースの種類** は、アプリケーションをサービス プリンシパルとして識別します。 割り当て先の種類は識別されません。
+7. [**メンバーの選択**] で [**メンバーが選択されていません**] を選択して、[**メンバーまたはグループの選択**] を開きます。
+8. **検索**を使用して、対象の ID を検索します。 ID のチェックボックスをオンにしてから、**選択**をクリックします。
+9. [ **次へ** ] を選択して、[ **設定** ] タブに進みます。[ **割り当ての種類** ] で、[ **適格** ] または [ **アクティブ** ] を選択します。 Privileged Identity Management には、割り当ての種類が 2 つあります。
+
+    - *対象となる*割り当てでは、割り当てを受けたユーザーがロールを使用する前に、そのロールをアクティブ化する必要があります。 ロールの設定によっては、多要素認証 (MFA)、業務上の正当な理由、指定された承認者からの承認など、追加のアクションがアクティブ化に必要になる場合があります。
+    - *Active* 割り当てでは、割り当て対象者がロールを使用する前にアクティブ化する必要はありません。
+10. 割り当て期間を設定します:
+
+    - 恒久的な適格の割り当ての場合は、**恒久的に適格**を選択してください。
+    - 恒久的な割り当ての場合は、**恒久的な割り当て**を選択してください。
+    - 期限付き割り当ての場合は、対応する永続的なオプションをオフにし、**割り当ての開始** と **割り当ての終了** を設定します。
+11. アクティブな課題を作成する際、ロールの設定で理由の入力が必要な場合は、**理由を入力する**にその理由を入力してください。
+12. ロール、割り当て先、割り当ての種類、スケジュールを確認し、[ **割り当て**] を選択します。
+13. ロールの **[有資格割り当て]** タブまたは **[アクティブな割り当て]** タブに戻り、新しい割り当てを確認します。
+
+適格な割り当てのアクティブ化の詳細については、「 [PIM でのアプリ ロールのアクティブ化 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate)を参照してください。
+
+### 既存のロールの割り当てを更新または削除する
+
+既存のロールの割り当てを更新または削除するには、次の手順に従います。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (プレビュー)** に移動します。
+3. 管理するアプリケーションを選択します。
+4. **[管理]** で、 **[割り当て]** を選択します。
+5. **対象となる割り当て**と**アクティブな割り当て**を使用して、選択したアプリケーションの既存の割り当てを確認します。 **期限切れの割り当てを**使用して、期限切れの割り当てを確認します。
+
+    代わりに 1 つのロールの割り当てを確認するには、[ **ロール**] を選択し、ロールを選択します。
+6. 更新または削除する適格な直接ユーザー割り当てを見つけます。
+7. 課題に対するアクションを選択します。
+
+    - 割り当てを変更するには、[ **更新** ] を選択して **メンバーシップ設定**を開きます。 **割り当ての詳細**を確認して、アプリケーション、ロール、およびメンバーを確認します。 **永続的に対象** または **割り当ての終了** を必要に応じて更新し、**保存** を選択します。
+
+        パネルには、[ **割り当ての種類]** ドロップダウンも表示されます。
+
+        PIM では、更新の処理中に **ロール付与を更新しています** 通知が表示され、その後に **ロール割り当て更新要求がキューに登録されました**。 キューに登録された通知は要求を受け付けたことを示します。割り当ての更新が完了したことを確認するものではありません。
+    - 割り当てを削除するには、**[削除]** を選択します。 **削除**の確認で、メンバーとロールを確認し、[**はい**] を選択して続行するか、[**いいえ**] を選択してキャンセルします。
+8. 割り当て一覧に戻り、変更の結果を確認します。 更新プログラムの場合は、キューに置かれた通知のみに依存するのではなく、要求された値が割り当てに反映されていることを確認します。
+
+対象となる直接ユーザー割り当ての一覧には、**延長**アクションも用意されています。 割り当てを延長または更新する方法について詳しくは、[「PIM でのアプリ ロールの割り当ての延長または更新 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-renew-extend)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/app-roles-renew-extend"} -->
+## PIM でアプリ ロールの割り当てを延長または更新する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-renew-extend
+- Summary: プレビュー期間中に、Microsoft Entra Privileged Identity Management (PIM) で期限付きアプリ ロールの割り当てを延長または更新する方法について説明します。
+
+アプリ ロールのMicrosoft Entra Privileged Identity Management (PIM) はプレビュー段階です。 この記事では、期限付きアプリ ロールの割り当ての延長または更新を要求、承認、または管理する方法について説明します。
+
+### Prerequisites
+
+アプリ ロール (プレビュー) の PIM には、Microsoft Entra ID ガバナンス ライセンスが必要です。
+
+### 目的のアプリケーションの PIM セクションに移動します
+
+この記事の手順には、次のエントリ ポイントを使用します。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;&gt;**App Roles (プレビュー)** に移動します。
+3. ロールの割り当てを延長または更新するアプリケーションを選択します。
+
+### 誰が延長および更新できますか？
+
+担当者は、有効期限が近づいているロールの割り当てを延長し、既に期限切れになっているロールの割り当ての更新を要求できます。 これらの割り当てを管理するアクセス許可を持つユーザーのみが、担当者に代わって拡張機能または更新を完了できます。
+
+担当者に代わって延長または更新を開始するには、[アプリ ロールの割り当てのアクセス許可](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign#permissions)に記載されている管理ロールのいずれかが必要です。または、ターゲット サービス プリンシパルを所有している必要があります。
+
+### 通知はいつ送信されますか?
+
+一般的な PIM ワークフローでは、電子メール通知は、割り当ての有効期限が近づくにつれて、影響を受けるユーザーと管理者が適切なアクセスを維持するのに役立ちます。 管理者は、割り当て先が期限切れ間近または期限切れのロールの延長または更新を要求すると、通知を受け取ります。 管理者が要求を処理すると、通知によって承認または拒否が報告されます。
+
+アプリ ロール通知の受信者、スケジュール、メッセージの内容が検証されていません。 メール通知に頼るのではなく、**保留中の要求**で要求の状態を確認するか、**要求の承認**で要求を確認してください。
+
+### ロールの割り当てを延長する
+
+期限切れになる前に割り当てを延長します。 次の手順では、ロール割り当ての延長を要求、解決、または管理するプロセスについて説明します。
+
+対象となる割り当てを延長すると、割り当て期間が変更されます。これは [ロールのアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate)に置き換わるものではありません。 対象となるアプリ ロールとアクティブなアプリ ロールの割り当ての背景については、 [アプリ ロールの PIM (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles) を参照してください。
+
+#### 有効期限が切れた割り当ての自動延長
+
+期限付きの対象となるアプリ ロールの割り当てを持つユーザーは、**延長**が利用可能な場合、**自分のロール**&gt;**対象となる割り当て** から延長を要求できます。 次の手順では、適格な割り当てワークフローについて説明します。
+
+1. アプリケーションの [**自分のロール**] ページで、[**対象となる割り当て**] を選択します。
+2. 拡張するロールの割り当てを見つけます。
+3. ［**拡張**］を選択して、［**ロール割り当ての延長**］を開きます。
+4. アプリケーション、ロール、担当者の種類、メンバー、開始時刻と終了時刻など、 **割り当ての詳細**を確認します。
+5. 必要な **理由** ボックスに業務上の理由を入力します。
+6. **延長**を選択して要求を送信します。
+
+送信後、PIM には **ロール割り当ての延長要求が送信されました** と表示されます。 この通知は、提出が確認されたことを示すものであり、承認や課題の提出期限の変更を示すものではありません。
+
+**保留中のリクエスト** に移動して、リクエストのステータスを表示するか、キャンセルします。 保留中の要求を取り消すには、要求を見つけて **[キャンセル**] を選択します。
+
+#### 拡張機能の承認
+
+管理者は、Privileged Identity Management 管理エクスペリエンスに移動し、**[要求の承認]** を選択することで、要求を承認または拒否できます。 アプリ ロールの場合、このページでは、**ロールの割り当てを更新または拡張する要求**と**ロールのアクティブ化の要求**を分離します。
+
+延長要求を承認すると、承認者は割り当ての開始日時、終了日時、割り当ての種類を変更できます。
+
+1. アプリケーションの**要求の承認**ページで、**ロールの割り当てを更新または延長する要求**を探してください。
+2. 拡張機能の要求を探してください。 **再読み込み** を選択して、必要に応じて一覧を更新します。
+3. 要求に対して**承認**または**拒否**を選択します。
+4. 元の割り当てと要求の理由を確認します。 承認する場合は、必要に応じて開始日と終了日の日付と時刻、割り当ての種類を調整します。
+5. 判定に必要なフィールドに入力し、承認または拒否を送信します。
+
+関連する承認ワークフローについては、 [PIM でのアプリ ロール要求の承認または拒否 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-approval-workflow) に関する記事を参照してください。
+
+#### 管理者が開始した拡張機能
+
+ロールに割り当てられたユーザーがロールの割り当ての拡張機能を要求しない場合、必要なアプリ ロールのアクセス許可を持つ管理者は、ユーザーに代わって割り当てを延長できます。
+
+ロールの割り当てを拡張するには、Privileged Identity Managementでアプリケーションの割り当てビューを参照します。 期限の延長が必要な割り当てを見つけ、アクション列の**延長**を選択します。
+
+次の手順では、期限付きの適格な割り当てを拡張する方法について説明します。
+
+1. アプリの**割り当て**ページで、**対象となる割り当て**を選択します。
+2. 期限の延長が必要な割り当てを見つけ、**延長**を選択します。
+3. **メンバーシップ設定**で、**割り当ての詳細**を確認し、申請内容、ロール、メンバーに誤りがないか確認してください。
+4. **割り当ての終了日**を新しい終了日時を設定します。 ロール設定で許可され、永続的な資格が適切な場合は、代わりに **[永続的に適格]** を選択します。
+5. **保存** を選択します。
+6. 通知を確認します。 PIM には、**ロールの付与を拡張中**と表示され、その後に**ロール割り当ての拡張要求がキューに入れられました**と表示されます。
+7. **割り当て**に戻り、**終了時刻**を確認して結果を確認してください。 キューに登録された通知では、拡張機能の処理が完了したことが確認されません。
+
+### ロールの割り当てを更新する
+
+期限が切れた後に割り当てを更新します。 次の手順では、セルフサービスによる更新、承認、管理者が開始した更新について説明します。
+
+#### 自己更新
+
+**マイ ロール**&gt;**期限切れの割り当て**を使用して、期限切れとなったロールの割り当てを確認し、更新を要求します。
+
+1. アプリの**マイ ロール**ページで、**期限切れの割り当て**を選択します。
+2. **割り当ての種類**フィルターを確認して、一覧に表示される割り当てを確認します。
+3. 更新する期限切れの割り当てを見つけます。
+4. **更新** を選択して申請フォームを開きます。
+5. そのロールに更新理由の入力が必要な場合は、要求の理由を入力してください。 それ以外の場合、この手順はスキップしてください。
+6. [ **更新** ] を選択して、承認のために更新要求を送信します。
+
+理由が必要な場合は、承認者が要求を承認または拒否するかどうかを決定するのに役立つコンテキストを含めます。
+
+要求を送信した後、**保留中の要求**を開いて状態を確認します。 保留中の要求をキャンセルするには、その要求を探して**キャンセル**を選択してください。
+
+#### 管理者が承認する
+
+管理者は、アプリケーションの**要求の承認**を開き、**ロールの割り当ての更新または延長を要求する**を選択して、更新リクエストにアクセスできます。
+
+更新要求を承認すると、承認者は割り当ての開始日時、終了日時、割り当ての種類を変更できます。
+
+1. アプリケーションの **要求を承認** ページで、**ロールの割り当てを更新または延長する要求** を見つけます。
+2. 更新の要求を見つけます。 必要に応じて一覧を更新するには、**Refresh** を選択します。
+3. 要求で**承認**または**拒否**を選択します。
+4. 元の割り当てと要求の理由を確認します。 承認する場合は、必要に応じて開始日と終了日の日付と時刻、割り当ての種類を調整します。
+5. 必要な決定フィールドをすべて入力し、承認または却下を送信します。
+
+#### 管理者による更新
+
+管理者は、アプリケーションの **割り当て**&gt;**期限切れの割り当て** ビューを使用して、期限切れのロールの割り当てを見つけることができます。 必要なアクセス許可を持つ管理者は、担当者に代わって割り当てを更新できます。 以下の手順では、有効期限が切れた適格な割り当てについて説明します。
+
+1. アプリケーションの **[割り当て]** ページで、**[期限切れの割り当て]** を選択します。
+2. **[割り当ての種類]** フィルターを確認して、一覧にどの割り当てが表示されるかを確認します。
+3. 更新する期限切れの割り当てを見つけます。
+4. **更新** を選択して **メンバーシップ設定**を開きます。
+5. **割り当ての詳細**を確認して、アプリケーション、ロール、およびメンバーを確認します。
+6. **割り当ての開始**を新しい開始日と時刻に設定します。 期限付きの割り当てについては**割り当ての終了**を設定するか、ロール設定で許可されており、かつ恒久的な適格性が適切である場合は**恒久的に適格**を選択します。
+7. **保存** を選択します。
+8. 通知を確認します。 PIM には、**ロールの付与を更新中**と表示され、その後に**ロール割り当ての更新がキューに入れられました**と表示されます。
+9. **割り当て**に戻り、割り当てが更新を反映していることを確認します。 キューに登録された通知は、要求を受領したことを通知します。更新の処理が完了したことを確認するものではありません。
+<!-- /MSL-PAGE -->
+
+---
+
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/app-roles-settings"} -->
+## PIM でアプリ ロール設定を構成する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-settings
+- Summary: Microsoft Entra Privileged Identity Managementでアプリ ロールのアクティブ化、割り当て、承認、通知の設定を構成する方法について説明します。
+
+Microsoft Entra の一部である Microsoft Entra ID の Privileged Identity Management (PIM) では、ロール設定によりロールの割り当てプロパティが定義されます。 これらのプロパティには、多要素認証とアクティブ化の承認要件、割り当ての最大期間、通知設定が含まれます。 この記事では、ロール設定を構成し、承認ワークフローを設定して、特権を昇格させる要求を承認または拒否できるユーザーを指定する方法を説明します。
+
+### Prerequisites
+
+アプリ ロールの設定を変更するには、PIM AdminReadWrite アクセス許可が必要です。 `microsoft.directory/servicePrincipals/appRoleAssignedTo/update` のアクセス許可により、このアクセスが許可されます。 [ロールの割り当て条件](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign#permissions)に記載されている各管理ロールには、必要なアクセス許可が付与されています。
+
+PIM ロールの設定は、PIM ポリシーとも呼ばれます。
+
+### ロールの設定を開く
+
+アプリ ロールの設定を開くには:
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**アプリのロール (プレビュー)** に移動します。
+3. ロール設定を構成する対象のアプリケーションを選択します。 アプリケーション一覧のアプリケーション ID とオブジェクト ID を使用して、目的のアプリケーションを識別します。
+4. **管理**の**設定**を選択します。 ロールの一覧と、**更新済み**、**最終更新**、**最終更新者** の各列を表示します。
+5. ロール **設定の詳細**を開くために構成するロールを選択します。
+6. 現在のロール設定を確認します。
+7. **[編集]** を選んでロール設定を更新します。
+8. ロールの設定で説明されているように、**アクティブ化**、**割り当て**、および **通知** タブを設定します。 タブ名または**[次へ: 割り当て]**、**[次へ: 通知]**、**[前へ: アクティブ化]**、**[前へ: 割り当て]**ボタンを使用して、セクション間を移動します。
+9. **[更新]** を選択して変更を保存します。
+10. 通知を確認してください。 PIM は、変更の処理中に **ロール設定を更新しています** と表示し、成功すると **ロール設定の更新が成功しました** と表示します。
+11. **[設定]** に戻り、ロールをもう一度開いて、**ロール設定の詳細**に変更が反映されていることを確認します。 **設定**のリストには、 **変更日時**、**最終更新日**、**最終更新者**も表示されます。
+
+### ロールの設定
+
+対象となるアプリ ロールとアクティブなアプリ ロールの割り当ての背景については、 [アプリ ロールの PIM (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles) を参照してください。
+
+#### アクティブ化の最大期間
+
+[ **アクティブ化** ] タブで、[ **アクティブ化の最大期間 (時間)** ] スライダーまたは数値フィールドを使用して、最大アクティブ化期間を設定します。 この期間は、対象となる割り当て自体の有効期間ではなく、適格な割り当てのアクティブ化に関します。
+
+#### アクティブ化の際に多要素認証を要求する
+
+アクティブ化する前に、ロールの対象となるユーザーに多要素認証 (MFA) を使用して自分が誰であるかを証明するよう要求できます。 [**アクティブ化**] タブの **[アクティブ化時に必須]** では、**None**、**Azure MFA**、**Microsoft Entra 条件付きアクセス 認証コンテキスト** を選択できます。
+
+**Azure MFA** を選択して MFA 要件を構成します。 認証コンテキスト オプションも存在しますが、追加の構成は、指定されたエディター ビューには表示されません。
+
+#### アクティブ化の正当な理由を要求する
+
+[ **アクティブ化** ] タブで、[**アクティブ化時に正当な理由を要求**] を選択して、ユーザーが有資格の割り当てをアクティブ化するときに業務上の正当な理由を入力するように要求します。
+
+#### アクティブ化時にチケット情報を要求する
+
+[ **アクティブ化** ] タブで、[ **アクティブ化に関するチケット情報を要求** する] を選択して、ユーザーが対象の割り当てをアクティブ化するときにチケット情報の入力を要求します。
+
+#### アクティブ化の承認を必須にする
+
+適格な割り当てのアクティブ化には承認を要求できます。 **アクション** タブで:
+
+1. [ **承認を要求してアクティブ化する**] を選択します。
+2. **承認者の選択**を開きます。
+3. [ **メンバーの選択**] で、[ **検索** ] タブまたは [ **すべて**]、[ **ユーザー**]、[ **グループ]** タブを使用して、目的の承認者を検索します。
+4. 目的のエントリのチェック ボックスをオンにし、次に**選択**を選択します。
+5. **選択した承認者**を確認します。 **[削除]** を使用して、不要なエントリを削除します。
+
+**アクティブ化**タブには、**アクティブ化に事前承認を必要とするカスタム拡張機能 (プレビュー)**および**アクティブ化に事後承認を必要とするカスタム拡張機能 (プレビュー)** も含まれています。
+
+承認の詳細については、 [PIM でのアプリ ロール要求の承認または拒否 (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-approval-workflow) に関するページを参照してください。
+
+#### 割り当て期間
+
+ロールの設定を構成するときに、割り当ての種類 ( *有資格* と *アクティブ*) ごとに割り当て期間オプションを選択できます。
+
+[ **割り当て** ] タブで、永続的な割り当て用のチェック ボックスと、対応する有効期限のドロップダウンを設定します。 提供された設定では、有効期限のドロップダウン メニューは無効化されていますが、恒久的な割り当ては許可されています。
+
+これらの適格な割り当て期間の設定から選択できます。
+
+| Setting | Description |
+| --- | --- |
+| **永続的に適格な割り当てを許可** | 終了日なしで適格な割り当てを許可します。 |
+| **対象となる割り当てを次の期間後に期限切れにする** | 対象となる割り当ての有効期限を設定します。 |
+
+これらのアクティブな割り当て期間の設定から選択することもできます。
+
+| Setting | Description |
+| --- | --- |
+| **永続するアクティブな割り当てを許可する** | 終了日なしでアクティブな割り当てを許可します。 |
+| **アクティブな割り当てを次の期間後に期限切れにする** | アクティブな割り当ての有効期限を設定します。 |
+
+永続的な資格でも、使用する前にロールをアクティブ化する必要がなくなるわけではありません。 アクティブ化設定は、割り当て期間設定とは別に確認してください。
+
+割り当ての作成の詳細については、「 [PIM でのアプリ ロールの割り当て (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign)を参照してください。 割り当ての終了日を変更する方法については、「 [PIM でのアプリ ロールの割り当ての延長または更新 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-renew-extend)を参照してください。
+
+#### アクティブな割り当てに多要素認証を要求する
+
+ロールの資格を持つユーザーに対して、アクティブにする前に Microsoft Entra ID の多要素認証機能を使うことで、自分が誰であるかを証明するように要求することができます。 多要素認証は、データやアプリケーションへのアクセスを保護するのに役立ちます。 第 2 の形式の認証を使用して、別のセキュリティのレイヤーが提供されます。
+
+ユーザーは、強力な資格情報で認証を行った場合、またはこのセッションで以前に多要素認証を提供した場合には、多要素認証を求められないことがあります。
+
+アクティブ化の際にユーザーが認証を提供することを必須にすることが目的である場合は、[\[On activation, require Microsoft Entra 条件付きアクセス authentication context\] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) を [\[認証強度\]](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths) と一緒に使用できます。 これらのオプションでは、ユーザーはアクティブ化の際に、マシンへのサインインに使用した方法とは異なる方法を使用して認証する必要があります。
+
+たとえば、ユーザーが Windows Hello for Business を使ってマシンにサインインする場合は、**[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** と **[認証強度]** を使って、ロールのアクティブ化時に Microsoft Authenticator を使ってパスワードレス サインインを行うように、ユーザーに要求できます。
+
+この例では、ユーザーは Microsoft Authenticator によるパスワードレス サインインを 1 回提供した後は、このセッションでの次のアクティブ化は別の認証なしで行うことができます。 Microsoft Authenticator でのパスワードレス サインインは、既にトークンの一部になっています。
+
+すべてのユーザーに対して Microsoft Entra ID の多要素認証機能を有効にします。 詳細については、「[Microsoft Entra 多要素認証の展開を計画する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-getstarted)」を参照してください。
+
+#### 現在の割り当ての正当化を求める
+
+(有資格ではなく) アクティブな割り当てを作成しているユーザーに、業務上の正当な理由を入力するように要求できます。
+
+理由が必要な場合、割り当ての作成者は、割り当てウィザードの **[設定**] タブの **[理由の入力**] に入力します。理由が見つからない場合は、フォームに必須フィールドの検証が表示されます。
+
+**割り当て** タブで、**アクティブな割り当てで正当性を必須にする**を使用して、この要件を構成します。
+
+#### Notifications
+
+Privileged Identity Managementにより、通知を受け取るユーザーと受け取る通知をきめ細かく制御できます。 アプリ ロール通知の概要には、対象となる割り当て、アクティブな割り当て、アクティブ化の行が含まれており、既定の受信者、追加の受信者、および重要な電子メール専用オプションが含まれます。
+
+**通知**タブで、各通知の**既定の受信者**、**追加の受信者**、**重要メールのみ**の各設定を構成します。 通知は、「対象となる割り当て」、「アクティブな割り当て」、「対象メンバーのアクティブ化」グループ化されます。
+
+追加の受信者を受け入れる行の場合は、セミコロンで区切ってメール アドレスを入力します。
+
+エディターには、以下の受信者カテゴリが表示されます:
+
+| 通知グループ | 通知 | 表示される受信者カテゴリ |
+| --- | --- | --- |
+| 対象となる、または進行中の割り当て | ロールの割り当てアラート | 管理者。 |
+| 対象の割り当てまたはアクティブな割り当て | 割り当てられたユーザー (担当者) への通知 | 担当者。 |
+| 対象となる割り当てまたはアクティブな割り当て | ロールの割り当ての更新/延長の承認要求 | 承認者。 |
+| 適格なメンバーのアクティブ化 | ロールのアクティブ化アラート | 管理者。 |
+| 適格なメンバーのアクティブ化 | アクティブ化されたユーザー (リクエスタ) への通知 | リクエスタ。 |
+| 対象メンバーのアクティブ化 | アクティブ化の承認を要求する | 承認者。 |
+
+次のようにコントロールを使用します。
+
+- **メールをオフにする**: 既定の受信者のチェックボックスをオフにし、編集可能な追加の受信者を削除します。
+- **指定したメール アドレスにメールを制限する**: 追加の受信者を受け入れる行の場合は、既定の受信者のチェック ボックスをオフにして、目的のアドレスを入力します。
+- **既定の受信者と追加の受信者の両方にメールを送信する**: 既定の受信者のチェックボックスをオンのままにして、目的のアドレスを追加します。
+- **重要なメールのみ**: このチェック ボックスをオンにすると、通知が重要なメールに制限されます。
+
+**アクティベーション承認のリクエスト**の場合、追加の受信者フィールドは無効になり、**指定された承認者のみがこの電子メールを受信できます**と表示されます。 受信者は、**承認者の選択**から構成してください。**アクティブ化**タブにある「承認者の選択」を使用して、任意のメールアドレスを追加しないでください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/azure-pim-resource-rbac"} -->
 ## Privileged Identity Management (PIM) で Azure リソース ロールの監査レポートを表示する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-25
 - Summary: Privileged Identity Management (PIM) で Azure リソース ロールのアクティビティと監査履歴を表示します。
 
 ### 概要
@@ -4633,12 +5884,81 @@ Session Analytics を表示するには、次の両方が必要です。
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/concept-pim-for-app-roles"} -->
+## アプリ ロールのPrivileged Identity Management (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-app-roles
+- Summary: アプリ ロールの Microsoft Entra Privileged Identity Management (PIM) が、適格な割り当てと Just-In-Time アクティブ化を提供する方法について説明します。
+
+アプリ ロールのMicrosoft Entra Privileged Identity Management (PIM) を使用すると、アプリケーション定義ロールへの適格な割り当てとアクティブな割り当てを管理できます。 アプリ ロールの PIM はプレビュー段階です。
+
+### Overview
+
+アプリ ロールを使用すると、アプリケーション所有者は、認可の決定を行うためにアプリケーションが使用するロールを定義することができます。 アプリ ロールの PIM を使用すると、管理者はアクティブな割り当てではなく、適格なアプリ ロールの割り当てを作成できます。 割り当て担当者は、ロールを使用する必要がある場合に適格な割り当てをアクティブ化し、完了したら非アクティブ化します。
+
+アプリ ロール用 PIM では、Microsoft Entra ロール用 PIM や Azure リソース用 PIM と同様のポリシーを使用できます。 アプリ ロールのアクティブ化の承認を要求したり、多要素認証 (MFA) を適用したり、正当な理由を要求したり、最大アクティブ化時間を制限したりできます。
+
+Note
+
+アプリ ロールの PIM (プレビュー) をプレビューするには、**Microsoft 365 E7** ライセンス プランが必要です。 エージェントとエージェント ID は、プレビュー段階で対象となるアプリ ロールの割り当てを受け取ることができます。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。 既存の割り当て管理のアクセス許可は変更されません。
+
+### アプリ ロールの PIM とは
+
+アプリ ロールの PIM は、Microsoft Entra ロールの PIM、Azure リソースの PIM、グループの PIM と共に、Microsoft Entra Privileged Identity Managementの一部です。 PIM の割り当てポリシーとアクティブ化ポリシーは、アプリケーションによって定義されたロールに適用されます。
+
+アプリ ロールに PIM を使用すると、他の PIM プロバイダーで使用するポリシーと同様のポリシーを使用できます。アクティブ化の承認を要求し、認証を要求し、正当な理由を要求し、最大アクティブ化時間を制限します。 また、各アプリ ロールの割り当て期間と通知を構成することもできます。
+
+PIM は、既存のアプリ ロールへのアクセスを管理します。 アプリケーションは、各ロールが割り当てられた人に許可する操作を引き続き定義します。
+
+ロールの定義の詳細については、[「アプリケーションにアプリ ロールを追加し、トークンで受け取る」](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)を参照してください。
+
+### 適格なアプリ ロールとアクティブなアプリ ロールの割り当て
+
+割り当ての種類は、割り当て先がアプリ ロールを使用する前にアクティブ化する必要があるかどうかを決定します。
+
+- **適格**: ロールを割り当てられたユーザーが、ロールを使用するために、1 つまたは複数のアクションを実行する必要があるロールの割り当て。 割り当て先にロールの利用資格がある場合は、必要なときにロールをアクティブ化できます。
+- **アクティブ**: ロールを使用する前に、担当者が PIM を通じてロールをアクティブ化する必要がないロールの割り当て。
+
+資格のある担当者は、ロールの設定に従って、限られた期間、アプリ ロールをアクティブ化します。 これらの設定に応じて、ライセンス認証には、認証、業務上の正当な理由、チケット情報、または指定された承認者からの承認が必要な場合があります。
+
+割り当て設定では、適格な割り当てとアクティブな割り当てを永続的にするか、期限切れにする必要があるかを制御します。 割り当てを延長または更新すると、割り当ての期間が変更されます。ロールをアクティブにすると、適格な割り当て先がそれを使用できます。
+
+プレビュー中、ユーザー、グループ、エージェント、およびエージェント ID は、適格なアプリ ロールの割り当てを受けることができます。
+
+ユーザー、グループ、およびワークロード ID は、PIM を介してアクティブなアプリ ロールの割り当てを受け取ることができます。
+
+グループに対象となるアプリ ロールの割り当てがある場合、対象となる各グループ メンバーは自分でアプリ ロールをアクティブ化します。 アクティブ化は、グループ全体またはその他のメンバーではなく、要求するユーザーに適用されます。
+
+### アプリ ロールとロール クレーム
+
+アプリ ロールは、サービス、アプリ、または API を表すアプリケーションの登録で定義します。 アプリケーションでは、トークン内の `roles` クレームを使用して、認可の決定を行うことができます。
+
+シナリオに応じて、アプリ ロールは、アプリケーションに対して発行されたさまざまなトークンに表示されます。 ユーザーをサインインさせるアプリケーションの場合、ロール クレームは ID トークンに含まれます。 アプリケーションが API を呼び出すと、その API のアクセス トークンにロール クレームが含まれます。
+
+PIM は、割り当てとアクティブ化のライフサイクルを提供します。 アプリケーションはロール クレームを使用して、その機能へのアクセスを認可します。
+
+アクティブ化が完了した後、アプリケーションで、アクティブ化されたアプリ ロールを反映した新しいトークンを取得する必要があります。 もう一度サインインする必要があるかどうかは、アプリケーションによって異なります。
+
+非アクティブ化または期限切れの場合、既に発行されているトークンまたは既存のアプリケーション セッションが自動的に無効化されません。 アプリケーション アクセスは、トークンの有効期間とアプリケーションのセッションと承認の動作に応じて継続する可能性があります。
+
+### アプリ ロールのライフサイクルを管理する
+
+アプリ ロール タスク ガイドを使用して、ライフサイクルの各部分を管理します。
+
+- [PIM (プレビュー) でアプリ ロールを割り当てます](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-assign)。
+- [PIM (プレビュー) でアプリ ロールをアクティブ化および非アクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-activate)します。
+- [PIM (プレビュー) でアプリ ロール要求を承認または拒否](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-approval-workflow)します。
+- [PIM (プレビュー) でアプリ ロールの割り当てを延長または更新します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-renew-extend)。
+- [PIM (プレビュー) でアプリ ロール設定を構成します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-settings)。
+- [PIM (プレビュー) でアプリ ロールの監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/app-roles-audit)します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/concept-pim-for-groups"} -->
 ## グループ向けの特権アイデンティティ管理 (PIM) - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: グループ向けの Microsoft Entra Privileged Identity Management (PIM) を管理する方法。
 
 ### 概要
@@ -4737,8 +6057,6 @@ PIM でグループ メンバーシップがアクティブ化された直後に
 ## Privileged Identity Management でグループのメンバーシップまたは所有権をアクティブにする - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-activate-roles
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
 - Summary: Microsoft Entra Privileged Identity Management (PIM) を使用して、対象となるグループのメンバーシップまたは所有権をアクティブ化する方法について説明します。
 
 Microsoft Entra ID で Privileged Identity Management (PIM) を使用して、グループの Just-In-Time メンバーシップまたは Just-In-Time 所有権を持つことができます。
@@ -4843,8 +6161,6 @@ PIM は、ユーザー B の所有権を最大 30 日間非アクティブ化し
 ## グループのメンバーと所有者のアクティブ化要求を承認する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-approval-workflow
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Microsoft Entra Privileged Identity Management (PIM) で、グループ メンバーと所有者のアクティブ化要求を承認する方法について説明します。
 
 ### 概要
@@ -4915,8 +6231,6 @@ Privileged Identity Management でロールをアクティブ化しても、ア�
 ## Privileged Identity Management でグループの資格を割り当てる - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-assign-member-owner
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
 - Summary: Privileged Identity Management でグループの資格を割り当てる方法について説明します。
 
 ### 概要
@@ -5028,8 +6342,6 @@ Privileged Identity Managementは、制限付き管理管理単位 (RMAU) のグ
 ## Privileged Identity Management でのグループ割り当ての監査アクティビティ履歴 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-audit
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-25
 - Summary: Privileged Identity Management (PIM) でグループ割り当てのアクティビティと監査アクティビティ履歴を表示します。
 
 ### 概要
@@ -5122,51 +6434,99 @@ AuditLogs
 ---
 
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/groups-discover-groups"} -->
-## グループを Privileged Identity Management に取り込む - Microsoft Entra ID Governance
+## グループ向けの特権アイデンティティ管理 (PIM) - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: グループを Privileged Identity Management に取り込む方法について説明します。
+- Summary: グループ向けの Microsoft Entra Privileged Identity Management (PIM) を管理する方法。
 
 ### 概要
 
-Microsoft Entra ID では、Privileged Identity Management (PIM) を使って、グループ内の Just-In-Time メンバーシップまたはグループの Just-In-Time 所有権を管理できます。 グループを使用して、Microsoft Entra ロール、Azure ロール、およびその他のさまざまなシナリオにアクセスできるようにします。 PIM で Microsoft Entra グループを管理するには、そのグループを PIM の管理下に置く必要があります。
+Microsoft Entra ID では、グループ向けの Privileged Identity Management (PIM) を使用して、グループの Just-In-Time メンバーシップと所有権をユーザーに付与できます。 グループを使用すると、Microsoft Entra ロール、Azure ロール、Azure SQL、Azure Key Vault、Intune、その他のアプリケーション ロール、サードパーティ アプリケーションなど、さまざまなシナリオへのアクセスを制御できます。
 
-### 管理するグループを識別する
+### グループ向けの PIM とは
 
-開始する前に、Microsoft Entra セキュリティ グループまたは Microsoft 365 グループが必要です。 Microsoft Entra ID でのグループ管理の詳細については、「[Microsoft Entra グループとグループ メンバーシップを管理する](https://learn.microsoft.com/ja-jp/entra/fundamentals/how-to-manage-groups)」を参照してください。
+PIM for Groups は Microsoft Entra Privileged Identity Management の一部であり、Microsoft Entra ロール用の PIM と Azure リソース用の PIM と共に、PIM for Groups を使用すると、ユーザーは Microsoft Entra セキュリティ グループまたは Microsoft 365 グループの所有権またはメンバーシップをアクティブ化できます。 グループを使用して、Microsoft Entra ロール、Azure ロール、Azure SQL、Azure Key Vault、Intune、その他のアプリケーション ロール、サードパーティアプリケーションなどのさまざまなシナリオへのアクセスを管理できます。
 
-オンプレミス環境から同期された動的グループとグループは、グループの PIM では管理できません。
-
-グループを Microsoft Entra PIM に追加するには、適切なアクセス許可が必要です。 ロール割り当て可能なグループの場合は、特権ロール管理者やグローバル管理者など、`microsoft.directory/groupsAssignableToRoles/owners/update`と`microsoft.directory/groupsAssignableToRoles/members/update`のアクセス許可を持つMicrosoft Entra ロールが必要です。または、グループのアクティブな所有者である必要があります。 ロールを割り当てできないグループの場合は、グループ管理者や ID ガバナンス管理者などの`microsoft.directory/groups/owners/update`と`microsoft.directory/groups/members/update`のアクセス許可を持つMicrosoft Entra ロールが必要です。または、グループのアクティブな所有者である必要があります。 管理者のロールの割り当ては、ディレクトリ レベルまたは管理単位レベルでスコープを設定できます。 組み込みロールとカスタム Microsoft Entra ロールがサポートされています。
-
-Privileged Identity Managementでは、`microsoft.directory/groups.security/`または`microsoft.directory/groups.unified/`で始まるアクセス許可はサポートされていません。 代わりに、 `microsoft.directory/groups/` で始まるアクセス許可を使用してください。
-
-Privileged Identity Managementは、制限付き管理管理単位 (RMAU) のグループをサポートしていません。
+グループ用の PIM では、Microsoft Entra ロール用の PIM や Azure リソース用の PIM で使うものと同様のポリシーを使用できます。メンバーシップまたは所有権のアクティブ化に対する承認の要求、多要素認証 (MFA) の適用、正当な理由の要求、最大アクティブ化時間の制限などを行うことができます。 グループ向けの PIM の各グループには、メンバーシップのアクティブ化用とグループ内の所有権のアクティブ化用の 2 つのポリシーがあります。 2023 年 1 月まで、グループの PIM 機能は "特権アクセス グループ" と呼ばれていました。
 
 注
 
-管理者とグループ所有者は、グループ エクスペリエンスやその他のインターフェイスを使用してグループを管理し、MICROSOFT ENTRA PIM で行われた変更をオーバーライドできます。
+Microsoft Entra ロールへの昇格に使われるグループの場合、資格のあるメンバーの割り当てに対して承認プロセスを要求することをお勧めします。 承認なしでアクティブ化できる割り当ては、ユーザーの資格情報をリセットし、そのユーザーに代わって割り当てをアクティブ化できる可能性がある、特権の低い管理者からのセキュリティ リスクに対して脆弱になる可能性があります。
 
-1. 前のセクションで説明したように、グループを管理するためのアクセス許可を持つ Microsoft Entra ロールで [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Groups** を参照します。
-3. グループに対して PIM が既に有効になっているグループを表示します。
+ロールの昇格に使用されるグループが [ロール割り当て可能](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept)として作成されていることを確認します。 ロールを割り当て可能なグループのメンバーと所有者の資格情報を変更するには、少なくとも特権認証管理者ロールを割り当てる必要があります。
 
-    [Image: 既に PIM for Groups が有効になっているグループを表示する場所のスクリーンショット。]
-4. **[グループを検出する]** を選択し、PIM で管理下に置くグループを選択します。
+### グループと所有権無効化のためのPIM
 
-    [Image: PIM で管理下に置くグループを選択する場所のスクリーンショット。]
-5. **[グループの管理]** を選択し、**[OK]** を選択します。
-6. **[グループ]** を選択して、グループの PIM で有効になっているグループの一覧に戻ります。
+Microsoft Entra ID では、グループの最後の (アクティブな) 所有者を削除することはできません。 たとえば、アクティブな所有者 A と資格のある所有者 B を持つグループがあるとします。ユーザー B が PIM で所有権をアクティブ化した後、後でユーザー A がグループまたはテナントから削除された場合、ユーザー B の所有権の非アクティブ化は成功しません。
 
-または、[グループ] ウィンドウを使用して、[Privileged Identity Management] の下にグループを表示することもできます。
+PIM は、ユーザー B の所有権を最大 30 日間非アクティブ化しようとします。 別のアクティブな所有者 C がグループに追加されると、非アクティブ化は成功します。 非アクティブ化が 30 日後に失敗した場合、PIM はユーザー B の所有権の非アクティブ化の試行を停止し、ユーザー B は引き続きアクティブな所有者になります。
 
-[Image: PIM で管理下に置くグループを選択できる [グループ] ペインのスクリーンショット。]
+### Microsoft Entra のロール割り当て可能なグループとは
+
+Microsoft Entra ID を使用すると、Microsoft Entra セキュリティ グループまたは Microsoft 365 グループを Microsoft Entra ロールに割り当てることができます。 これは、ロール割り当て可能として作成されたグループでのみ可能です。
+
+Microsoft Entra ロール割り当て可能グループの詳細については、「[Microsoft Entra ID でロールを割り当て可能なグループを作成する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-create-eligible)」を参照してください。
+
+ロール割り当て可能なグループは、ロール割り当て不可能なグループと比較して、追加の保護の恩恵を受けます。
+
+- **ロール割り当て可能なグループ** - このグループは、全体管理者、特権ロール管理者、またはグループ所有者のみが管理できます。 また、他のユーザーは、資格のあるメンバーやアクティブ化していない所有者を含め、グループのメンバーと所有者の資格情報を変更することはできません。 この機能を利用することで、管理者が要求と承認の手順を行わずに高い特権ロールに昇格するのを防ぎます。
+- 役割**を割り当てできないグループ** (さまざまな Microsoft Entra ロール) は、Exchange 管理者、グループ管理者、ユーザー管理者など、これらのグループを管理できます。 また、さまざまな Microsoft Entra ロールによって、認証管理者、ヘルプデスク管理者、ユーザー管理者など、グループの (アクティブな) メンバーであるユーザーの資格情報を変更できます。
+
+Microsoft Entra の組み込みロールとそのアクセス許可の詳細については、「[Microsoft Entra の組み込みロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)」を参照してください。
+
+Microsoft Entra ロール割り当て可能なグループ機能は、Microsoft Entra Privileged Identity Management (Microsoft Entra PIM) の一部ではありません。 ライセンスの詳細については、「 [Microsoft Entra ID ガバナンス licensing fundamentals」を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
+
+### ロール割り当て可能なグループとグループ向けの PIM の関係
+
+Microsoft Entra ID のグループは、ロール割り当て可能またはロール割り当て不可として分類できます。 さらに、グループ向けの Microsoft Entra Privileged Identity Management (PIM) で使用するために、どのグループも有効または無効にすることができます。 これらは、グループの独立したプロパティです。 グループの PIM では、任意の Microsoft Entra セキュリティ グループと任意の Microsoft 365 グループ (動的メンバーシップ グループとオンプレミス環境から同期されたグループを除く) を有効にすることができます。 グループは、グループ向けの PIM で有効にするためにロール割り当て可能なグループである必要はありません。
+
+グループに Microsoft Entra のロールを割り当てるには、そのグループがロール割り当て可能である必要があります。 Microsoft Entra ロールをグループに割り当てるつもりはなく、グループが機密性の高いリソースにアクセスできる場合でも、グループをロール割り当て可能として作成することを検討することをお勧めします。 ロール割り当て可能なグループにすると、保護が強化されるためです。上記のセクション「Microsoft Entra ロール割り当て可能グループとは」を参照してください。
 
 重要
 
-グループは、いったん管理されると、管理から除外することはできません。 これにより、別のリソース管理者が PIM 設定を削除することを防ぎます。 Microsoft Entra ID からグループが削除された場合、グループが **PIM for Groups** オプションから削除されるまでに最大 24 時間かかる場合があります。
+2023 年 1 月までは、すべての特権アクセス グループ (このグループ向け PIM 機能の旧称) をロール割り当て可能なグループにする必要がありました。 この制限は現在削除されています。 そのため、PIM でテナントごとに 500 を超えるグループを有効にできるようになりましたが、ロール割り当て可能なグループは最大 500 個までです。
+
+### ユーザーのグループを Microsoft Entra ロールの対象にする
+
+ユーザーのグループを Microsoft Entra ロールの対象にするには、次の 2 つの方法があります。
+
+1. グループに対してユーザーのアクティブな割り当てを行ってから、そのグループをアクティブ化の対象としてロールに割り当てます。
+2. グループに対してロールのアクティブな割り当てを行い、グループ メンバーシップの対象となるユーザーを割り当てます。
+
+SharePoint、Exchange、または Microsoft Purview ポータルのアクセス許可を持つ Microsoft Entra ロールへの Just-In-Time アクセス権を持つユーザーのグループ (Exchange 管理者ロールなど) を提供するには、グループに対するユーザーのアクティブな割り当てを行い、アクティブ化の対象としてグループをロールに割り当てる必要があります (上記のオプション 1)。 ロールへのグループのアクティブな割り当てを行い、代わりにグループ メンバーシップの対象となるユーザーを割り当てる場合は、ロールのすべてのアクセス許可がアクティブ化され、使用できる状態になるまでにかなりの時間がかかる場合があります。
+
+言い換えると、アクティブ化の遅延を回避するには、PIM for Groups ではなく [Microsoft Entra ロールに PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) を使用して、SharePoint、Exchange、または Microsoft Purview ポータルへの Just-In-Time アクセスを提供します。 詳細については、「 [PIM でのロールのアクティブ化後に SharePoint または OneDrive にアクセスするときのエラー」](https://learn.microsoft.com/ja-jp/sharepoint/troubleshoot/administration/access-denied-to-pim-user-accounts)を参照してください。
+
+### 特権的なアイデンティティ管理とグループのネスト
+
+Microsoft Entra ID では、役割が割り当てられるグループの中に他のグループを入れ子にすることはできません。 詳細については、「[Microsoft Entra グループを使用してロールの割り当てを管理する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/groups-concept)」をご覧ください。 これはアクティブなメンバーシップに適用されます。1 つのグループを、ロール割り当て可能な別のグループのアクティブなメンバーにすることはできません。
+
+いずれかのグループがロール割り当て可能な場合でも、1 つのグループを別のグループの適格なメンバーにすることができます。
+
+ユーザーがグループ A のアクティブなメンバーであり、グループ A がグループ B の対象メンバーである場合、このユーザーはグループ B のメンバーシップをアクティブにできます。このアクティブ化は、アクティブ化を要求したユーザーに対してのみ行われます。グループ A 全体がグループ B のアクティブ メンバーになるという意味ではありません。
+
+### Privileged Identity Management とアプリのプロビジョニング
+
+グループが [アプリ のプロビジョニング](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/)用に構成されている場合、グループ メンバーシップのアクティブ化により、SCIM プロトコルを使用してアプリケーションへのグループ メンバーシップ (および以前にプロビジョニングされていない場合はユーザー アカウント自体) のプロビジョニングがトリガーされます。
+
+PIM でグループ メンバーシップがアクティブ化された直後にプロビジョニングをトリガーする機能があります。 プロビジョニングの構成は、アプリケーションによって異なります。 一般に、少なくとも 2 つのグループをアプリケーションに割り当てることをお勧めします。 アプリケーション内のロールの数に応じて、追加の "特権グループ" を定義することを選択できます。
+
+| グループ | 目的 | メンバー | グループのメンバーシップ | アプリケーションで割り当てられたロール |
+| --- | --- | --- | --- | --- |
+| 全ユーザーグループ | アプリケーションへのアクセスを必要とするすべてのユーザーが、常にアプリケーションにプロビジョニングされるようにします。 | アプリケーションにアクセスする必要があるすべてのユーザー。 | アクティブ | 権限なし、または権限の低いロール |
+| 特権グループ | アプリケーションの特権役割へのジャストインタイムアクセスを提供します。 | アプリケーション内の特権ロールに、ジャスト イン タイム アクセスする必要があるユーザー。 | 適格 | 特権ロール |
+
+**重要な考慮事項**
+
+- ユーザーがアプリケーションにプロビジョニングされるまでにかかる時間
+    - Microsoft Entra ID において、Privileged Identity Management (PIM) を使用してグループ メンバーシップをアクティブ化することなく、ユーザーをグループに追加する場合:
+        - グループ メンバーシップは、次の同期サイクルの間に、アプリケーションでプロビジョニングされます。 同期サイクルは 40 分ごとに実行されます。
+    - ユーザーが Microsoft Entra PIM でグループ メンバーシップをアクティブにするとき:
+        - グループ メンバーシップは 2 から 10 分で設定されます。 一度に行われる要求の数が多い場合、10 秒あたり 5 要求に調整されます。
+        - 特定のアプリケーションのグループ メンバーシップをアクティブにしようとするユーザーのうち、10 秒の期間内の最初の 5 人については、2 から 10 分以内にアプリケーションでグループ メンバーシップがプロビジョニングされます。
+        - 特定のアプリケーションのグループ メンバーシップをアクティブにしようとするユーザーのうち、10 秒の期間内の 6 人目以降については、次の同期サイクルの間にアプリケーションでグループ メンバーシップがプロビジョニングされます。 同期サイクルは 40 分ごとに実行されます。 エンタープライズアプリケーションごとにスロットリングの制限が設けられています。
+- ユーザーがターゲット アプリケーションで必要なグループにアクセスできない場合は、PIM ログとプロビジョニング ログを確認して、グループ メンバーシップが正常に更新されたことを確認します。 ターゲット アプリケーションの設計方法によっては、グループ メンバーシップがアプリケーションで有効になるには、追加の時間がかかる場合があります。
+- [Azure Monitor を](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/application-provisioning-log-analytics)使用すると、エラーのアラートを作成できます。
 <!-- /MSL-PAGE -->
 
 ---
@@ -5175,8 +6535,6 @@ Privileged Identity Managementは、制限付き管理管理単位 (RMAU) のグ
 ## グループ割り当ての PIM を延長または更新する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-renew-extend
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: グループ割り当ての PIM を延長または更新する方法について説明します。
 
 ### 概要
@@ -5287,8 +6645,6 @@ Privileged Identity Management から、期限切れになるグループの PIM
 ## グループの PIM 設定を構成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: グループの PIM の設定を構成する方法について説明します 。
 
 ### 概要
@@ -5459,8 +6815,6 @@ Microsoft Graph の PIM API を使用してロール設定を管理する方法�
 ## Privileged Identity Management の API の概念 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Microsoft Entra Privileged Identity Management (PIM) の API について理解するための情報。
 
 ### 概要
@@ -5581,8 +6935,6 @@ PIM 固有のプロパティ (終了時刻など) は、**\*AssignmentScheduleIn
 ## PIM での Microsoft Entra ロールの要求を承認または拒否する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-approval-workflow
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management (PIM) で Microsoft Entra ロールに対する要求を承認または拒否する方法について説明します。
 
 ### 概要
@@ -5767,8 +7119,6 @@ PATCH の呼び出しに成功すると、空の応答が生成されます。
 ## PIM で Azure リソースと Microsoft Entra ロールのアクセス レビューを完了する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management で Azure リソースと Microsoft Entra ロールのアクセス レビューを完了する方法について説明します。
 
 ### 概要
@@ -5843,8 +7193,6 @@ PATCH の呼び出しに成功すると、空の応答が生成されます。
 ## Privileged Identity Management とは? - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
 - Summary: Microsoft Entra Privileged Identity Management (PIM) の概要について説明します。
 
 ### 概要
@@ -6027,12 +7375,117 @@ Privileged Identity Management は、次の Microsoft Graph API を使用して�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-connect-virtual-machine-my-access"} -->
+## マイ アクセス ポータルから Azure 仮想マシンに接続する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-connect-virtual-machine-my-access
+- Summary: マイ アクセス ポータルを使用して Azure 仮想マシンのアクセスを表示し、対象となるロールをアクティブ化して、Microsoft Entra ID 認証で接続します。
+
+マイ アクセス ポータルを使用して、Azure仮想マシンへのアクセスを表示し、必要に応じて資格のあるロールの割り当てをアクティブ化し、Microsoft Entra ID認証を使用して仮想マシンに接続します。 対象となるロールの割り当てにより、サインインしている ID に対する一時的なロールへのアクセスを要求できます。
+
+### Prerequisites
+
+開始する前に、アクセス権を確認し、リソース管理者に接続のセットアップの確認を依頼します。
+
+#### アクセス権
+
+- **リソース接続**にはMicrosoft Entra ID ガバナンスライセンスが必要です。 [Microsoft Entra ID ガバナンスライセンスの基礎を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)参照してください。
+- 仮想マシンに Microsoft Entra サインインするには、アクティブまたは適格な**仮想マシン管理者ログイン**または**仮想マシン ユーザー ログイン**ロールの割り当てが必要があります。 所有者または共同作成者の**ロールの割り当て**だけでは、ユーザーはサインインできません。
+- Azure Bastionの場合は、仮想マシン、そのネットワーク インターフェイス、Bastion リソースへの読み取りアクセス権が必要です。 また、Bastion がピアリングされた仮想ネットワークにデプロイされている場合は、ターゲット仮想マシンの仮想ネットワークへの読み取りアクセスも必要です。 既存のアクティブなロールの割り当てでは、スコープ内でこのアクセスの一部を提供できます。 必要なアクセス権が不足している場合は、それを付与するよう管理者に依頼してください。たとえば**閲覧者**ロールを割り当ててもらいます。 このアクセスがまだアクティブでない場合は、必要なリソースとアクセス許可をカバーする既存の有資格ロールの割り当てが必要です。
+- [Windows](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-windows)または [Linux](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-linux) のサインイン要件を満たすクライアントを使用します。 Windows仮想マシンの接続では、ゲスト アカウントはサポートされません。
+
+#### 管理者が管理する設定
+
+- Azure仮想マシンは、Microsoft Entraサインイン用に構成する必要があります。 リソース管理者は、[Windows](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-windows)または [Linux](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-linux) 仮想マシンのセットアップ手順に従うことができます。 Azure Arc対応サーバーの場合、このプレビューでは Linux のみがサポートされます。
+- Azure Bastion接続の場合、Bastion ホストは仮想マシンへのネットワーク接続を持っている必要があります。 デプロイについては [Azure Bastion のデプロイ](https://learn.microsoft.com/ja-jp/azure/bastion/quickstart-host-portal)に関する記事を、認証のセットアップと必要なリソース アクセスについては [Azure Bastion での Microsoft Entra ID 認証](https://learn.microsoft.com/ja-jp/azure/bastion/bastion-entra-id-authentication)に関する記事を参照してください。
+- 管理者は、アクティブまたは適格なロールの割り当てを管理します。 ロールの割り当ての設定については、「[PIM で Azure リソース ロールを割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)」を参照してください。
+
+### Azure仮想マシンを見つける
+
+[マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)で、接続する仮想マシンを見つけて、そのロールの割り当てを表示します。 対象となるロールの割り当ては、アクセス許可を使用する前にアクティブ化する必要があります。 必要なロールの割り当てが既にアクティブになっている場合は、再度アクティブにする必要はありません。
+
+1. アクセス権があるテナントの [マイ アクセス ポータル](https://myaccess.microsoft.com) にサインインします。
+2. [ **マイ アクセス**] で、[ [**リソース接続**](https://aka.ms/pim/resource-connections)] を選択します。
+3. **仮想マシン** を選択して Azure 仮想マシン を表示するか、サポートされている Azure Arc 対応 Linux サーバーについては **Azure Arc VM** を選択します。
+4. リソースを見つけて、アクティブなロールと資格のあるロールの割り当てを表示します。 リソース名を選択して詳細を表示します。 Azure ポータルで表示するには、リソースの詳細から **[Azureで開く]** を選択します。
+
+[Image: 有効なロールの割り当てと仮想マシンのアクティブ化アクションを示す [マイ アクセス リソース接続] のスクリーンショット。]
+
+### 必要なアクセス権をアクティブ化する
+
+既にアクティブなアクセス権があり、**Connect** が使用可能な場合は、Azure仮想マシンへの接続に進んでください。 それ以外の場合は、必要なロールのアクティブ化を要求します。
+
+依存リソースは、Azure Bastion ホストや仮想マシンのネットワーク インターフェイスなど、接続に使用されるリソースです。 既存の適格なロールの割り当てにより、それらのリソースを含むスコープで必要なアクセス許可が付与されている場合は、依存リソースにも対応できます。 すべての依存関係に対して個別の有資格ロールの割り当てが必要なわけではありません。 必要に応じて、対象となるロールのポリシーで許可されている場合は、低い特権のロールを選択できます。
+
+たとえば、仮想マシン、ネットワーク インターフェイス、Bastion ホスト、および関連する仮想ネットワークが同じリソース グループ内にある場合、次の有効なロールの割り当てによって、アクティブ化後に必要なアクセスを提供できます。
+
+| 既存の有資格ロールの割り当て | ロールの割り当てスコープ | アクティブ化後のアクセス |
+| --- | --- | --- |
+| **Reader** | リソースを含むリソース グループ。 | そのリソース グループ内の仮想マシン、ネットワーク インターフェイス、Bastion ホスト、および仮想ネットワークへのリーダー アクセス。 |
+| **仮想マシン ユーザー ログイン** | 仮想マシン。 | Microsoft Entraで通常のユーザーとして仮想マシンにサインインします。 |
+
+接続のロールのアクティブ化ダイアログで提供されるロールとスコープを確認します。
+
+1. アクセスが必要なAzureサブスクリプション、リソース グループ、またはリソース スコープで **[アクティブ化] を**選択します。 選択するスコープはアクティブ化スコープです。
+2. ロールの選択ダイアログで、必要な適格ロール割り当ての **[アクティブ化]** を選択します。
+
+    [Image: 使用可能な仮想マシンのサインイン ロールの割り当てとそのアクティブ化アクションのスクリーンショット。]
+3. **[接続パスの選択]** で、**[Azure Bastion]** などの使用可能なパスを選択します。 Azure Bastion ホストやネットワーク インターフェイスなどの依存リソースへのアクセスを含め、**アクティブ化するロールの割り当てを**確認します。
+
+    表示されるロールは、既存の適格資格によって異なります。 要求を送信する前に、一覧表示されているロールとリソースを確認します。
+
+    [Image: 接続パス、依存リソース ロールの割り当て、およびアクティブ化アクセス アクションのスクリーンショット。]
+4. **期間**を確認し、タスクの**理由**を入力します。
+5. 省略可能: 対象のロールのポリシーで **[最小特権ロールのアクティブ化を許可** する] が有効になっている場合は、アクティブ化ダイアログの **[設定の変更** ] を使用して、使用可能な低い特権ロールを選択します。 適格ロールのポリシーで、承認、認証、妥当性、アクティブ化の最大期間を管理します。
+6. 表示されたロールのアクティブ化要件を完了し、[ **アクセスのアクティブ化**] を選択します。 要件は、対象となる各ロールのポリシーに依存し、承認または条件付きアクセスを含めることができます。
+7. **[更新]** を選択して要求の状態を確認します。 要求が承認待ちの場合は、承認を待ちます。 アクセスが **アクティブ** で **Connect** が使用可能な場合は続行します。
+
+[Image: アクティブなロールの割り当てと使用可能な接続アクションを持つ仮想マシンのスクリーンショット。]
+
+### Azure仮想マシンに接続する
+
+選択したリソースに対して提供される接続方法を使用します。 使用可能なオプションは、リソース構成によって異なります。
+
+組織で記録が必要な場合は、方法を選択する前に[Azure Bastion の記録のサポートと制限事項](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac#azure-bastion-recording-support)を確認してください。 Azure ポータルでの Microsoft Entra ID RDP とネイティブ クライアント接続では、Bastion グラフィカル セッションの記録はサポートされていません。
+
+1. Azure 仮想マシンまたはサポートされている Azure Arc 対応 Linux サーバーの **[接続]** を選択します。
+2. 接続ダイアログで、使用可能な方法を選択します。
+
+    - Azure Bastion を使用してブラウザー内でアクセスする場合は、**[接続パスの選択]** で **[Azure Bastion]** を選択します。 [接続の選択] オプション **で [ブラウザー]**を選択し、**[接続]** を選択します。
+    - Azure Cloud Shellの場合は、提供されているCloud Shell接続オプションを選択します。
+    - ネイティブ RDP または SSH 接続の場合は、接続ダイアログの指示に従います。 クライアント要件については、該当する[Windows](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-windows)または [Linux](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-linux) ガイドを使用してください。
+3. 接続手順を完了し、Microsoft Entra ID資格情報でサインインします。
+
+[Image: Azure Bastion接続パス、ブラウザー接続オプション、接続アクションのスクリーンショット。]
+
+### アクセスと接続のトラブルシューティング
+
+接続できない場合は、次の項目を確認してください。 管理者は、ロールの割り当てまたはアクティブ化の問題を処理します。 リソース管理者が仮想マシンと Bastion のセットアップを処理します。
+
+| 現象 | 次のアクション |
+| --- | --- |
+| 仮想マシンが一覧に表示されません。 | アクセス権があるテナントにサインインしていることを確認します。 ロールの割り当てとそのスコープを確認するように管理者に依頼し、リソース管理者に接続のセットアップを確認してもらいます。 |
+| 必要なロール割り当てが、アクティブ化対象として一覧に表示されません。 | 必要なアクセス許可とスコープを持つ資格のあるロールの割り当てがあるかどうかを管理者に確認してもらいます。 My Access のアクティブ化では、適格性は作成されません。 |
+| アクティブ化は承認待ちです。 | ロールを使用する前に、承認を待ちます。 要求が不要になった場合は、[マイ アクセスでキャンセル](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#view-and-cancel-a-pending-request-in-my-access)します。 |
+| アクティブ化後は、**[接続]** は使用できなくなります。 | **[更新]** を選択し、[**\[リソース接続\]**](https://aka.ms/pim/resource-connections) でアクティブ化のステータスを確認します。 要求が承認待ちの場合は、承認を待ちます。 状態が **[アクティブ]** であっても **Connect** がまだ使用できない場合は、管理者に 前提条件 でアクセス要件とセットアップ要件を確認するよう依頼してください。 |
+| 接続を開始した後、サインインに失敗します。 | リソース管理者の支援を受けて構成を確認しながら、[Windows サインインのトラブルシューティング ガイド](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-windows#troubleshoot-sign-in-problems)または[Linux サインインのトラブルシューティング ガイド](https://learn.microsoft.com/ja-jp/entra/identity/devices/howto-vm-sign-in-azure-ad-linux#troubleshoot-sign-in-issues)を参照してください。 |
+
+### 作業を終了する
+
+完了したら、Azure 仮想マシンまたは Azure Arc 対応サーバーのセッションを終了し、不要になった一時的なアクセスを無効にします。
+
+1. Azure仮想マシンまたはAzure Arcが有効なサーバー セッションからサインアウトします。
+2. [\[マイ アクセス ポータル\]](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview) で、アクティブなロールの割り当てを確認し、使用可能な場合は **[非アクティブ化]** を選択します。
+
+ロールの非アクティブ化により、アクティブなロールの割り当てが削除されます。 これは、既存のAzure仮想マシンまたはAzure Arcが有効なサーバー セッションを切断するための手順ではありません。 PIM での管理者セッション管理については、「[Azure Bastion セッションの監視と切断](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-manage-bastion-sessions)」を参照してください。 Azure Bastion リソースのセッション管理については、[アクティブなセッションの監視](https://learn.microsoft.com/ja-jp/azure/bastion/session-monitoring)を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review"} -->
 ## PIM で Azure リソース ロールと Microsoft Entra ロールのアクセス レビューを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management (PIM) で Azure リソースと Microsoft Entra ロールのアクセス レビューを作成する方法を説明します。
 
 ### 概要
@@ -6175,13 +7628,11 @@ Azure プランの AOBO (代理管理者) を使用した Azure リソースの�
 ## Privileged Identity Management のデプロイを計画する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-deployment-plan
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Microsoft Entra 組織に Privileged Identity Management (PIM) をデプロイする方法について説明します。
 
 ### 概要
 
-**Privileged Identity Management (PIM)** によって、時間ベースおよび承認ベースのロールのアクティブ化が提供され、重要なリソースに対する過剰、不要、または誤用であるアクセス許可のリスクが軽減されます。 これらのリソースには、Microsoft Entra ID、Azure、および Microsoft 365 や Microsoft Intune などのその他の Microsoft Online Services 内のリソースが含まれます。
+**Privileged Identity Management (PIM)** は、時間ベースおよび承認ベースのロールのアクティブ化を提供し、重要なリソースへの過剰なアクセス許可、不要なアクセス許可、または誤用されるアクセス許可のリスクを軽減します。 これらのリソースには、Microsoft Entra ID、Azure、および Microsoft 365 や Microsoft Intune などのその他の Microsoft Online Services 内のリソースが含まれます。
 
 PIM を使用すると、特定のスコープで特定のアクション セットを許可することができます。 組み込まれている主な機能は次のとおりです。
 
@@ -6206,14 +7657,14 @@ PIM を使用すると、特定のスコープで特定のアクション セッ
 
 現在、PIM を使用できる対象は次のとおりです。
 
-- **Microsoft Entra ロール** – ディレクトリ ロールと呼ばれることもあります。Microsoft Entra ロールには、Microsoft Entra ID やその他の Microsoft 365 オンライン サービスを管理するための組み込みロールとカスタム ロールが含まれます。
-- **Azure ロール** – 管理グループ、サブスクリプション、リソース グループ、およびリソースへのアクセスを許可する Azure のロールベースのアクセス制御 (RBAC) ロール。
-- **グループの PIM** – Microsoft Entra セキュリティ グループのメンバーおよび所有者ロールに対して、ジャストインタイム アクセスを設定することを目的としています。 グループの PIM を使用すると、Microsoft Entra ロールと Azure ロール用に PIM を設定する別の手段が得られるだけでなく、Intune、Azure Key Vault、Azure Information Protection などの Microsoft オンライン サービス全体で、他のアクセス許可用に PIM を設定することもできます。 グループがアプリのプロビジョニング用に構成されている場合、グループ メンバーシップをアクティブ化すると、クロスドメイン ID 管理システム (SCIM) プロトコルを使って、アプリケーションへのグループ メンバーシップ (プロビジョニングされていない場合はユーザー アカウントも) のプロビジョニングがトリガーされます。
+- **Microsoft Entra ロール** – ディレクトリ ロールと呼ばれることもあります。Microsoft Entra ロールには、組み込みロールや、Microsoft Entra IDやその他のMicrosoft 365 オンライン サービスを管理するためのカスタム ロールが含まれます。
+- **Azure ロール** – 管理グループ、サブスクリプション、リソース グループ、およびリソースへのアクセスを許可する、Azureのロールベースのアクセス制御 (RBAC) ロール。
+- **グループの PIM** - Microsoft Entra セキュリティ グループのメンバーロールと所有者ロールへの Just-In-Time アクセスを設定します。 グループの PIM を使用すると、Microsoft Entra ロールと Azure ロール用に PIM を設定する別の手段が得られるだけでなく、Intune、Azure Key Vault、Azure Information Protection などの Microsoft オンライン サービス全体で、他のアクセス許可用に PIM を設定することもできます。 グループがアプリのプロビジョニング用に構成されている場合、グループ メンバーシップをアクティブ化すると、クロスドメイン ID 管理システム (SCIM) プロトコルを使って、アプリケーションへのグループ メンバーシップ (プロビジョニングされていない場合はユーザー アカウントも) のプロビジョニングがトリガーされます。
 
 これらのロールまたはグループには、以下を割り当てることができます。
 
-- **ユーザー** - Microsoft Entra ロール、Azure ロール、およびグループの特権 ID 管理（PIM）に対するジャストインタイム アクセス権を取得します。
-- **グループ** - グループ内の全員が、Microsoft Entra ロールと Azure ロールに対する Just-In-Time アクセス権を取得します。 Microsoft Entra ロールの場合、グループは、ロールに割り当て可能であると示されている、新しく作成されたクラウド グループでなければなりません。それに対し、Azure ロールの場合、グループは、任意の Microsoft Entra セキュリティ グループにすることができます。 グループの PIM にグループを割り当てたり入れ子にしたりすることは推奨されません。
+- **ユーザー**- Microsoft Entra ロール、Azure ロール、グループの PIM にジャスト イン タイム アクセスを取得するため。
+- **グループ** - グループ内のユーザーが、Microsoft EntraロールとAzureロールへの Just-In-Time アクセスを取得する。 Microsoft Entra ロールの場合、グループは、ロールに割り当て可能であると示されている、新しく作成されたクラウド グループでなければなりません。それに対し、Azure ロールの場合、グループは、任意の Microsoft Entra セキュリティ グループにすることができます。 グループの PIM にグループを割り当てたり入れ子にしたりすることは推奨されません。
 
 注
 
@@ -6312,7 +7763,7 @@ Privileged ラベルを使うと、PIM で管理可能な高い特権を持つ�
 
 #### Microsoft Entra ロールの PIM 設定を構成する
 
-組織で使用される特権付きの Microsoft Entra ロールごとに、[PIM 設定を作成して構成](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)します。
+ 組織が使用するすべての特権Microsoft Entraロールの [PIM 設定を下書きして構成](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)します。
 
 次の表は、設定の例を示しています。
 
@@ -6328,8 +7779,8 @@ PIM での Microsoft Entra ロールの場合、他の管理者の割り当て�
 
 次の各手順の手順に従います。
 
-1. [資格対象の課題を与える](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user)。
-2. [対象ユーザーが Microsoft Entra ロールの Just-In-Time をアクティブ化できるようにします](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-activate-role)。
+1. [適格な割り当てを付与する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user)。
+2. [資格のあるユーザーが自分のMicrosoft Entra ロールを Just-In-Time でアクティブ化できるようにします](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-activate-role)。
 
 ロールが有効期限に近づいたら、[PIM を使用してロールを延長または更新します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)。 ユーザーが開始するどちらのアクションにも、グローバル管理者または特権ロール管理者からの承認が必要です。
 
@@ -6345,13 +7796,13 @@ PIM での Microsoft Entra ロールの場合、他の管理者の割り当て�
 
 #### Microsoft Entra ロールの監査履歴を表示する
 
-Microsoft Entra ロールに対する過去 30 日間における[すべてのロール割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log)します。 グローバル管理者または特権ロール管理者の場合は、監査ログにアクセスできます。
+ Microsoft Entra ロールの過去 30 日以内[のすべてのロールの割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log)します。 グローバル管理者または特権ロール管理者の場合は、監査ログにアクセスできます。
 
 少なくとも 1 人の管理者がすべての監査イベントを週単位で精査し、監査イベントを毎月手動でエクスポートします。
 
 #### Microsoft Entra ロールのセキュリティ アラート
 
-[疑わしいアクティビティや安全でないアクティビティが発生した場合にアラートをトリガーするように、Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts) のセキュリティ アラートを構成します。
+ 不審で安全でないアクティビティが発生した場合にアラートをトリガーするように、[Microsoft Entra ロールのセキュリティ アラート](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts)を構成します。
 
 ### Azure リソース ロール用の PIM を計画して実装する
 
@@ -6379,7 +7830,7 @@ PIM を使用して、すべてのサブスクリプション所有者ロール�
 
 #### Azure リソース ロールの PIM 設定を構成する
 
-PIM で保護しようとしている Azure リソース ロールの[設定を作成して構成](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings)します。
+ PIM で保護する予定のAzure リソース ロールの[設定を下書きして構成](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings)します。
 
 次の表は、設定の例を示しています。
 
@@ -6394,8 +7845,8 @@ PIM での Azure リソース ロールの場合、所有者またはユーザ�
 
 以下のリンクの指示に従います。
 
-1. [資格対象の課題を与える](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)。
-2. [対象ユーザーが Azure ロールを Just-In-Time でアクティブ化できるようにします](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles)。
+1. [適格な割り当てを付与する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)。
+2. [対象となるユーザーに対して、Azureロールのジャストインタイムのアクティブ化を許可](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles)します。
 
 特権ロールの割り当てが有効期限に近づいたら、[PIM を使用してロールを延長または更新します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)。 どちらのユーザー開始アクションにも、リソース所有者またはユーザー アクセス管理者からの承認が必要です。
 
@@ -6407,15 +7858,15 @@ Azure リソース ロールでこれらの重要なイベントが発生する�
 
 #### PIM アクティブ化要求を承認または拒否する
 
-[Microsoft Entra ロールのアクティブ化要求を承認または拒否する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-approval-workflow) - 代理承認者は、承認の要求が保留されると、メール通知を受け取ります。
+[Microsoft Entraロールのアクティブ化要求を承認または拒否](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-approval-workflow)する- 委任された承認者は、要求が承認待ちのときに電子メール通知を受け取ります。
 
 #### Azure リソース ロールの監査履歴を表示する
 
-Azure リソース ロールに対する過去 30 日間における[すべての割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac)します。
+ Azure リソース ロールの過去 30 日以内[のすべての割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/azure-pim-resource-rbac)します。
 
 #### Azure リソース ロールに対するセキュリティ アラート
 
-疑わしいアクティビティと安全でないアクティビティがある場合にアラートをトリガーする [Azure リソース ロールのセキュリティ](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts) アラートを構成します。
+ 不審で安全でないアクティビティがある場合にアラートをトリガーする、[Azure リソース ロール用のセキュリティ アラート](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts)を構成します。
 
 ### グループ用の PIM の計画と実装
 
@@ -6427,11 +7878,9 @@ Azure リソース ロールに対する過去 30 日間における[すべて�
 
 この場合は、グループの PIM を使用する必要があります。 グループの PIM を作成し、複数のロールに対して永続的にアクティブにアクセスできるようにします。 「[グループ向けの Privileged Identity Management (PIM) (プレビュー)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups)」を参照してください。
 
-Microsoft Entra のロールの割り当て可能なグループをグループの PIM として管理するには、[これを PIM で管理下に置く](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)必要があります。
-
 #### グループ用の PIM の設定を構成する
 
-[下書きを作成し、PIM で保護するグループの PIM の設定](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings) を構成します。
+ PIM で保護する予定のグループの PIM の[設定を下書きして構成](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-role-settings)します。
 
 次の表は、設定の例を示しています。
 
@@ -6448,7 +7897,7 @@ Microsoft Entra のロールの割り当て可能なグループをグループ�
 
 ユーザーにロールを割り当てるのと同じ方法で、1 つまたは複数の Microsoft Entra および Azure リソースのロールにグループを割り当てることができます。 1 つの Microsoft Entra 組織 (テナント) には、最大 500 個のロール割り当て可能なグループを作成できます。
 
-[Image: グループの PIM への適格性割り当ての図。]
+[Image: グループの PIM の適格性を割り当てる図。]
 
 グループの割り当てが有効期限に近づいたら、[PIM を使用してグループの割り当てを延長または更新します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-renew-extend)。 この操作には、グループ所有者の承認が必要です。
 
@@ -6456,11 +7905,11 @@ Microsoft Entra のロールの割り当て可能なグループをグループ�
 
 アクティブ化の承認を必要とするようにグループの PIM のメンバーと所有者を構成し、Microsoft Entra 組織からユーザーまたはグループを代理承認者として選択します。 特権ロール管理者の作業負荷を減らすには、グループごとに 2 人以上の承認者を選択することをお勧めします。
 
-[グループの PIM のロール アクティブ化要求を承認または拒否します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-approval-workflow)。 委任された承認者は、要求が承認を待っているときに電子メール通知を受け取ります。
+[グループの PIM のロールアクティブ化要求を承認または拒否します](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-approval-workflow)。 委任された承認者は、要求が承認を待っているときに電子メール通知を受け取ります。
 
 #### グループの PIM の監査履歴を表示する
 
-グループの PIM に対する過去 30 日間における[すべての割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-audit)します。
+ グループの PIM について、[過去 30 日以内のすべての割り当てとアクティブ化の監査履歴を表示](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-audit)します。
 <!-- /MSL-PAGE -->
 
 ---
@@ -6469,8 +7918,6 @@ Microsoft Entra のロールの割り当て可能なグループをグループ�
 ## Privileged Identity Management (PIM) のメール通知 - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-email-notifications
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Microsoft Entra Privileged Identity Management (PIM) でのメール通知について説明します。
 
 ### 概要
@@ -6601,8 +8048,6 @@ Privileged Identity Management は、Azure リソース ロールに関して次
 ## PIM の使用を開始する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-getting-started
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-10-26
 - Summary: Microsoft Entra 管理センターで Privileged Identity Management (PIM) を有効にして使用を開始する方法を説明します。
 
 ### 概要
@@ -6651,10 +8096,9 @@ Microsoft Entra ロールを管理するために Privileged Identity Management
 
 サブスクリプションの Azure ロールを管理するために Privileged Identity Management を準備するために推奨されるタスクを次に示します。
 
-1. [Azure リソースを検出する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources)
-2. [Azureロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings)
-3. [対象となる割り当てを付与する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)
-4. [資格のあるユーザーが just-in-time で自分のAzure ロールをアクティブ化できるようにする](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles)
+1. [Azureロールの設定を構成する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings)
+2. [資格に応じて割り当てる](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles)
+3. [資格のあるユーザーが just-in-time で自分のAzure ロールをアクティブ化できるようにする](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles)
 
 ### アプリ ロール用に PIM を準備する (プレビュー)
 
@@ -6683,7 +8127,7 @@ Privileged Identity Management の設定が済んだら、使用してみるこ�
 | **申請の承認** | 承認できるディレクトリ内のユーザーが対象ロールをアクティブ化するための要求の一覧を表示します。 |
 | **アクセスのレビュー** | 自分または他のユーザーのアクセスをレビューしているかどうかに関係なく、完了するように割り当てられているアクティブなアクセス レビューを一覧表示します。 |
 | **Microsoft Entra のロール** | Microsoft Entra ロールの割り当てを管理するための特権ロール管理者のダッシュボードと設定を表示します。 このダッシュボードは、特権ロール管理者ではないすべてのユーザーに対して無効になります。 これらのユーザーは、[ **マイ ビュー**] というタイトルの特別なダッシュボードにアクセスできます。 **マイ ビュー** ダッシュボードには、組織全体ではなく、ダッシュボードにアクセスしているユーザーに関する情報のみが表示されます。 |
-| **グループ** | グループの Just-In-Time メンバーシップまたはグループの Just-In-Time 所有権を管理します。 グループでは、Microsoft Entra ロール、Azure ロール、およびその他のさまざまなシナリオにアクセスできます。 PIM で Microsoft Entra グループを管理するには、そのグループを PIM の管理下に置く必要があります。 |
+| **グループ** | グループの Just-In-Time メンバーシップまたはグループの Just-In-Time 所有権を管理します。 グループでは、Microsoft Entra ロール、Azure ロール、およびその他のさまざまなシナリオにアクセスできます。 |
 | **Azure リソース** | Azure リソース ロールの割り当てを管理するための特権ロール管理者のダッシュボードと設定を表示します。 このダッシュボードは、特権ロール管理者ではないすべてのユーザーに対して無効になります。 これらのユーザーは、[ **マイ ビュー**] というタイトルの特別なダッシュボードにアクセスできます。 **マイ ビュー** ダッシュボードには、組織全体ではなく、ダッシュボードにアクセスしているユーザーに関する情報のみが表示されます。 |
 | **アプリ ロール (プレビュー)** | アプリケーションの一覧を表示します。 アプリ ロールを操作するアプリケーションを選択します。 使用可能な管理タスクとセルフサービス タスクは、アクセス許可と割り当てによって異なります。 |
 | **自分の監査履歴** | すべてのロールのアクティブ化と割り当てを含め、PIM 監査履歴を表示します。 |
@@ -6693,300 +8137,10 @@ Privileged Identity Management の設定が済んだら、使用してみるこ�
 
 ---
 
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-how-to-activate-role"} -->
-## Activate Microsoft Entra roles in PIM - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-activate-role
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
-- Summary: Learn how to activate eligible Microsoft Entra roles with Privileged Identity Management (PIM) to perform administrative tasks when needed.
-
-Microsoft Entra Privileged Identity Management (PIM) simplifies how enterprises manage privileged access to resources in Microsoft Entra ID and other Microsoft online services like Microsoft 365 or Microsoft Intune.
-
-If you have an *eligible* administrative role assignment, *activate* it when you need to perform privileged actions. For example, a user who manages Exchange Online might be eligible for Exchange Online Administrator rather than have permanent Global Administrator access.
-
-Choose the method you will use to activate your Microsoft Entra role assignment.
-
-Important
-
-When a role is activated, Microsoft Entra PIM temporarily adds active assignment for the role. Microsoft Entra PIM creates active assignment (assigns user to a role) within seconds. When deactivation (manual or through activation time expiration) happens, Microsoft Entra PIM removes the active assignment within seconds as well.
-
-Application may provide access based on the role the user has. In some situations, application access may not immediately reflect the fact that user got role assigned or removed. If application previously cached the fact that user does not have a role – when user tries to access application again, access may not be provided. Similarly, if application previously cached the fact that user has a role – when role is deactivated, user may still get access. Specific situation depends on the application’s architecture. For some applications, signing out and signing back in may help get access added or removed.
-
-Important
-
-If you activate an administrative role while signed in to Microsoft Teams on a mobile device, Teams sends a notification saying "Open Teams to continue receiving notifications for *&lt;email address&gt;*", or "*&lt;email address&gt;* needs to sign in to see notifications". Open Teams to continue receiving notifications.
-
-::: zone pivot="entra-admin-center"
-
-### Activate a role in the Microsoft Entra admin center
-
-When you need to assume a Microsoft Entra role, you can request activation by opening **My roles** in Privileged Identity Management.
-
-Note
-
-You can use the Azure mobile app on iOS or Android to activate eligible Microsoft Entra and Azure resource role assignments, request renewals, and check pending requests. See [Activate PIM roles using the Azure mobile app](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app).
-
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who has an eligible role assignment.
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My roles**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-getting-started).
-3. Select **Microsoft Entra roles** to see a list of your eligible Microsoft Entra roles.
-
-    [Image: Screenshot of the My roles page showing roles you can activate.]
-4. In the **Microsoft Entra roles** list, find the role you want to activate.
-
-    [Image: Screenshot of the Microsoft Entra roles list showing eligible roles.]
-5. Select **Activate** to open the Activate pane.
-
-    [Image: Screenshot of Microsoft Entra role activation details showing duration and scope.]
-6. Select **Additional verification required** and follow the instructions to provide security verification. You are required to authenticate only once per session.
-
-    [Image: Screenshot of the security verification screen for role activation.]
-7. After multifactor authentication, select **Activate before proceeding**.
-
-    [Image: Screenshot of the identity verification prompt before role activation.]
-8. If you want to specify a reduced scope, select **Scope** to open the filter pane. On the filter pane, you can specify the Microsoft Entra resources that you need access to. It's a best practice to request access to the fewest resources that you need.
-9. If necessary, specify a custom activation start time. The Microsoft Entra role would be activated after the selected time.
-10. In the **Reason** box, enter the reason for the activation request.
-11. Select **Activate**.
-
-    If the [role requires approval](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow) to activate, a notification appears in the upper right corner of your browser informing you the request is pending approval.
-
-    [Image: Screenshot of the notification that a role activation request is pending approval.]
-
-### View the status of activation requests
-
-You can view the status of your pending requests to activate.
-
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests**.
-3. When you select **My requests** you see a list of your Microsoft Entra role and Azure resource role requests.
-
-    [Image: Screenshot of My requests - Microsoft Entra ID page showing your pending requests]
-4. Scroll to the right to view the **Request Status** column.
-
-### Cancel a pending request in the Microsoft Entra admin center
-
-If you don't require activation of a role that requires approval, you can cancel a pending request at any time.
-
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests**.
-3. For the role that you want to cancel, select the **Cancel** link.
-
-    When you select Cancel, the request is canceled. To activate the role again, you have to submit a new request for activation.
-
-    [Image: Screenshot of the My requests list with the Cancel action highlighted.]
-
-::: zone-end
-
-::: zone pivot="my-access"
-
-### Activate a Microsoft Entra role in My Access portal (Preview)
-
-Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](https://learn.microsoft.com/en-us/entra/id-governance/my-access-portal-overview) to activate an eligible Microsoft Entra role assignment.
-
-Microsoft Entra role assignment activation through the My Access portal is in preview. You activate an existing eligible role assignment to obtain temporary role access for your signed-in identity.
-
-1. Sign in to the [My Access portal](https://myaccess.microsoft.com) in the tenant where you have an eligible role assignment.
-2. Under **My Access**, select [**Roles**](https://aka.ms/pim/roles), and then select **Entra roles**.
-3. Find and select the eligible Microsoft Entra role assignment that you need for your task.
-
-    [Image: Screenshot of My Access Microsoft Entra roles showing an eligible role assignment and its Activate action.]
-4. Review the activation details and complete the activation requirements shown for your role assignment.
-5. Select **Activate** to submit your activation request. If approval is required, wait for approval before using the role.
-
-### View and cancel a pending request in My Access
-
-If you no longer need a pending role assignment activation, cancel the request in the My Access portal.
-
-1. Under **My Access**, select [**Roles**](https://aka.ms/pim/roles), and then select **Entra roles**.
-2. In the **Assignment status** dropdown, select **Pending**.
-3. Find the request you no longer need, and select **Cancel**.
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Activate a role using Microsoft Graph API
-
-Use Microsoft Graph to list your eligible role assignments and submit a role activation request. The examples show a request that lists eligibility and an activation request with justification, schedule, and ticket information. For API permissions and resource details, see [Overview of role management through the privileged identity management (PIM) API](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview).
-
-#### Get all eligible roles that you can activate
-
-The following request lists your eligible role assignments. It doesn't return eligible role assignments obtained through group membership.
-
-##### HTTP request
-
-```HTTP
-GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilityScheduleRequests/filterByCurrentUser(on='principal')  
-```
-
-##### HTTP response
-
-The sample response shows one role assignment. The response can include multiple eligible role assignments.
-
-```HTTP
-{
-    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(unifiedRoleEligibilityScheduleRequest)",
-    "value": [
-        {
-            "@odata.type": "#microsoft.graph.unifiedRoleEligibilityScheduleRequest",
-            "id": "50d34326-f243-4540-8bb5-2af6692aafd0",
-            "status": "Provisioned",
-            "createdDateTime": "2022-04-12T18:26:08.843Z",
-            "completedDateTime": "2022-04-12T18:26:08.89Z",
-            "approvalId": null,
-            "customData": null,
-            "action": "adminAssign",
-            "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-            "roleDefinitionId": "8424c6f0-a189-499e-bbd0-26c1753c96d4",
-            "directoryScopeId": "/",
-            "appScopeId": null,
-            "isValidationOnly": false,
-            "targetScheduleId": "50d34326-f243-4540-8bb5-2af6692aafd0",
-            "justification": "Assign Attribute Assignment Admin eligibility to myself",
-            "createdBy": {
-                "application": null,
-                "device": null,
-                "user": {
-                    "displayName": null,
-                    "id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee"
-                }
-            },
-            "scheduleInfo": {
-                "startDateTime": "2022-04-12T18:26:08.8911834Z",
-                "recurrence": null,
-                "expiration": {
-                    "type": "afterDateTime",
-                    "endDateTime": "2024-04-10T00:00:00Z",
-                    "duration": null
-                }
-            },
-            "ticketInfo": {
-                "ticketNumber": null,
-                "ticketSystem": null
-            }
-        }
-    ]
-}
-```
-
-#### Self-activate a role eligibility with justification
-
-Submit a role activation request for an existing eligible role assignment. The sample includes a justification, activation schedule, and ticket information.
-
-##### HTTP request
-
-```HTTP
-POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests 
-
-{
-    "action": "selfActivate",
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-    "roleDefinitionId": "8424c6f0-a189-499e-bbd0-26c1753c96d4",
-    "directoryScopeId": "/",
-    "justification": "I need access to the Attribute Administrator role to manage attributes to be assigned to restricted AUs",
-    "scheduleInfo": {
-        "startDateTime": "2022-04-14T00:00:00.000Z",
-        "expiration": {
-            "type": "AfterDuration",
-            "duration": "PT5H"
-        }
-    },
-    "ticketInfo": {
-        "ticketNumber": "CONTOSO:Normal-67890",
-        "ticketSystem": "MS Project"
-    }
-}
-```
-
-##### HTTP response
-
-```HTTP
-HTTP/1.1 201 Created
-Content-Type: application/json
-
-{
-    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignmentScheduleRequests/$entity",
-    "id": "911bab8a-6912-4de2-9dc0-2648ede7dd6d",
-    "status": "Granted",
-    "createdDateTime": "2022-04-13T08:52:32.6485851Z",
-    "completedDateTime": "2022-04-14T00:00:00Z",
-    "approvalId": null,
-    "customData": null,
-    "action": "selfActivate",
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-    "roleDefinitionId": "8424c6f0-a189-499e-bbd0-26c1753c96d4",
-    "directoryScopeId": "/",
-    "appScopeId": null,
-    "isValidationOnly": false,
-    "targetScheduleId": "911bab8a-6912-4de2-9dc0-2648ede7dd6d",
-    "justification": "I need access to the Attribute Administrator role to manage attributes to be assigned to restricted AUs",
-    "createdBy": {
-        "application": null,
-        "device": null,
-        "user": {
-            "displayName": null,
-            "id": "071cc716-8147-4397-a5ba-b2105951cc0b"
-        }
-    },
-    "scheduleInfo": {
-        "startDateTime": "2022-04-14T00:00:00Z",
-        "recurrence": null,
-        "expiration": {
-            "type": "afterDuration",
-            "endDateTime": null,
-            "duration": "PT5H"
-        }
-    },
-    "ticketInfo": {
-        "ticketNumber": "CONTOSO:Normal-67890",
-        "ticketSystem": "MS Project"
-    }
-}
-```
-
-::: zone-end
-
-::: zone pivot="azure-mobile-app"
-
-### Activate PIM roles using the Azure mobile app
-
-Use the Azure mobile app on iOS or Android to activate eligible Microsoft Entra role assignments and view their status.
-
-Note
-
-The signed-in user needs an active Premium P2 or EMS E5 license to use PIM in the Azure mobile app.
-
-1. Download the Azure mobile app for [iOS](https://apps.apple.com/us/app/microsoft-azure/id1219013620) or [Android](https://play.google.com/store/apps/details?id=com.microsoft.azure). You can also select **Open in mobile** from **Privileged Identity Management** &gt; **My roles** &gt; **Microsoft Entra roles** to download it.
-
-    [Image: Screenshot shows how to download the mobile app.]
-2. Open the Azure mobile app and sign in. Select the **Privileged Identity Management** card and select **My Microsoft Entra roles** to view your eligible and active role assignments.
-
-    [Image: Screenshots of the mobile app showing how a user would view available roles.]
-3. Select the role assignment, and then select **Action &gt; Activate** in its details. Complete the activation requirements, enter any required details, and select **Activate** at the bottom.
-
-    [Image: Screenshot of the mobile app showing a user how to fill out the required information.]
-4. View the status of your activation requests and your role assignments under **My Microsoft Entra roles**.
-
-    [Image: Screenshot of the mobile app showing the user's role status.]
-
-::: zone-end
-
-### Deactivate a role assignment
-
-When a role assignment is activated, you see a **Deactivate** option in the portal for the role assignment. Also, you can't deactivate a role assignment within five minutes after activation.
-
-To deactivate your active role assignment by using Microsoft Graph, create a role assignment schedule request with `action` set to `selfDeactivate`. For the request format and permissions, see [Create roleAssignmentScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
-<!-- /MSL-PAGE -->
-
----
-
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user"} -->
 ## PIM で Microsoft Entra ロールを割り当てる - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
 - Summary: Privileged Identity Management (PIM) で Microsoft Entra ロールを割り当てる方法について説明します。
 
 ### 概要
@@ -7327,8 +8481,6 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleEligibilitySc
 ## PIM で Microsoft Entra ロール設定を構成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management (PIM) で Microsoft Entra ロール設定を構成する方法について説明します。
 
 ### 概要
@@ -7505,8 +8657,6 @@ Microsoft Graph の PIM API を使用してロール設定を管理する方法�
 ## PIM の Microsoft Entra ロールのセキュリティ アラート - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management で Microsoft Entra ロールのセキュリティ アラートを構成します。
 
 ### 概要
@@ -7638,12 +8788,121 @@ PIMは、アラート設定からアラートが有効にされた場合、**PIM
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-how-to-enable-pim-only-mode"} -->
+## Azure用に PIM 専用モードを構成する (プレビュー) - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-enable-pim-only-mode
+- Summary: PIM ロールの割り当て設定を適用するために、Azure サブスクリプションの PIM 専用モードを構成します。 監査イベントを確認し、適用前に例外を構成します。
+
+Azure (プレビュー) の PIM 専用モードは、Azureロールの割り当てを管理するときに、組織の Microsoft Entra Privileged Identity Management (PIM) ロールの割り当て設定が確実に適用されるようにするのに役立ちます。 **Privileged Identity Management** と **アクセス制御 (IAM)** の両方のロール割り当てを管理できます。
+
+このガイドを使用して、Azure サブスクリプションの PIM 専用モードを構成します。 **監査**モードで開始して、ブロックされるロールの割り当て操作を確認し、必要な例外を構成してから、**拒否**モードに切り替えます。
+
+既存のロールの割り当ては引き続き機能します。
+
+### Prerequisites
+
+- Azure Policyを読み取って割り当て、ポリシーの除外を管理するには、サブスクリプション スコープで**リソース ポリシー共同作成者**ロールまたは**所有者**ロールAzure必要があります。
+- Azure サブスクリプションの PIM ロール設定を管理するには、Azure サブスクリプション スコープで **所有者** または **ユーザー アクセス管理者** ロールが必要があります。
+
+### 監査モードでポリシーを割り当てる
+
+**監査**モードで開始し、**拒否**モードでブロックされるロールの割り当て操作を識別します。 これらの操作を確認して、PIM ロールの割り当て設定に従うことができるか、例外が必要かを判断します。 ポリシーの既定の効果は **Audit** です。 制限を適用する前に、最初のロールアウトで操作を確認するには、この設定を保持します。
+
+**Privileged Identity Management**と**アクセス制御 (IAM)** の両方で、ロールの割り当て管理がサポートされます。 次の表は、**拒否**モードによって Azure サブスクリプション スコープでの特定の操作を制限する方法を示しています。 各アクションには適切なアクセス許可が必要です。
+
+| 管理インターフェイスでのアクション | PIM 専用モードなしの場合 | PIM 専用モードの場合 (拒否) |
+| --- | --- | --- |
+| **Privileged Identity Management**で有資格またはアクティブな割り当てを管理します。 | 使用可能。 | 使用可能。 |
+| **アクセス制御 (IAM)** で適格な割り当てを管理します。 | 使用可能。 | 使用可能。 |
+| **アクセス制御 (IAM)** でアクティブな割り当てを管理します。 | 使用可能。 | ブロック。例外は適用されません。 |
+
+Warning
+
+PIM 専用モードを適用する前に、通常の管理アクセスが使用できなくなった場合は、緊急回復オプションがあることを確認してください。 Microsoft Entra IDでの緊急アクセス アカウントの管理の説明に従って、Microsoft Entra IDで**永続的にアクティブなグローバル管理者ロールの割り当てを**使用して[緊急アクセス アカウント](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)を構成します。
+
+Microsoft Entra全体管理者は[、Elevate access](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/elevate-access-global-admin)を使用して、Azure リソースへのアクセスを管理するためのアクセス許可を取得できます。 緊急時には、必要なアクセス許可を持つ管理者は、[Azure Policyを使用してポリシーの割り当てを削除](https://learn.microsoft.com/ja-jp/azure/governance/policy/assign-policy-portal#clean-up-resources)することもできます。
+
+1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
+2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。 [**サブスクリプション**] ドロップダウンから、PIM 専用モードを構成するAzure サブスクリプションを選択します。
+
+    [Image: Privileged Identity Managementで検出されたAzure リソースの一覧を示すスクリーンショット。]
+3. [ **割り当てポリシー]** を選択し、[ **+ ポリシーの割り当て]** を選択します。
+4. [ **基本** ] タブで、**スコープ** と **除外** を確認します。 **ポリシー定義**が**Azure のロール割り当て管理は Microsoft Entra Privileged Identity Management に制限する必要があります**であることを確認します。 **[ポリシーの適用]** を **[有効]** に設定したままにします。
+
+    [Image: 左側のナビゲーションで [割り当てポリシー] が選択されている [ポリシーの割り当ての基本] タブのスクリーンショット。]
+5. **[パラメーター]** タブで、**[入力またはレビューが必要なパラメーターのみを表示する]** をオフにし、**[効果]** が **[監査]** になっていることを確認します。
+
+    [Image: 効果が [監査] に設定され、例外パラメーターが表示されている [ポリシー パラメーターの割り当て] タブのスクリーンショット。]
+6. PIM 専用モードの例外を必要とする特定のシナリオがない限り、例外パラメーターは既定の空のリストのままにします。
+
+    - **除外されたロール定義 ID:** PIM 専用モードの制限から、一覧表示されているロール定義 ID の割り当てを除外します。
+    - **除外要求元の種類:** PIM 専用モード制限なしで割り当てを行うことが許可されている ID のドロップダウンからプリンシパルの種類を選択します。
+    - **適用除外の被割り当て対象の種類:** PIM のみのモード制限なしでロールの割り当てを受け取れる ID のドロップダウンからプリンシパルの種類を選択します。
+    - **除外された要求元:** 一覧表示されている要求元オブジェクト ID に、PIM 専用モードの制限なしでアクティブな割り当ての作成を許可します。 たとえば、アプリケーションでこれらの割り当てを作成できるようにするには、そのオブジェクト ID をこのリストに追加します。
+
+    これらのパラメーターでは、関係するロールまたは ID に基づいて例外が許可されます。 代わりにスコープを除外するには、「アクティビティ ログの確認と除外の構成」の説明に従って、Azure Policy除外を使用します。 パラメーターベースの例外では、**アクセス制御 (IAM)** を通じた有効な割り当ての作成は許可されません。
+7. [ **確認と作成**] で設定を確認し、[ **作成**] を選択します。
+
+ポリシーの割り当てが [ **割り当てポリシー]** ページに表示されます。 **監査**モードでは、非準拠の割り当ての作成または更新の試行が許可され、Azure アクティビティ ログに監査イベントとして記録されます。
+
+[Image: 作成されたポリシーの割り当てとその [アクティビティ ログの表示] リンクを示す [割り当てポリシー] ページのスクリーンショット。]
+
+ポリシー割り当てオプションの詳細については、「[Azure ポータルでのポリシー割り当ての作成](https://learn.microsoft.com/ja-jp/azure/governance/policy/assign-policy-portal)」を参照してください。
+
+### アクティビティ ログを確認し、除外を構成する
+
+Azure アクティビティ ログを使用して、**拒否**に切り替える前にロールの割り当て操作を確認する。 PIM の **[割り当てポリシー]** ページから開始し、ポリシー割り当てのアクティビティ ログを開きます。
+
+1. **[割り当てポリシー]** で、ポリシーの割り当ての横にある [**アクティビティ ログの表示**] を選択して、そのアクティビティ ログを開きます。
+2. ロールの割り当てを作成または更新しようとする非準拠の試行の監査イベントを確認します。 各操作について、PIM ロールの割り当て設定に従うことができるか、例外が必要かを判断します。
+3. スコープで Azure Policy の除外が必要な場合は、ポリシーの割り当てを選択し、[**除外の作成**] を選択します。
+4. **スコープ**、**除外名**、**除外カテゴリ**、**有効期限**、**説明**を指定します。 説明に、業務上の正当な理由と担当者を記録します。
+
+    [Image: スコープ、除外名、カテゴリ、有効期限、説明フィールドを示す [除外の作成] ページのスクリーンショット。]
+5. **[確認と作成]** を選択し、詳細を確認して、除外を作成します。
+
+Azure Policy除外では、有効期限と除外カテゴリがサポートされます。 少なくとも四半期ごとに除外を確認し、ニーズを満たす最も狭いスコープと最短の有効期限を使用します。
+
+除外スコープ、カテゴリ、有効期限の詳細については、「[Azure Policy 適用除外の構造](https://learn.microsoft.com/ja-jp/azure/governance/policy/concepts/exemption-structure)」を参照してください。
+
+### 拒否モードに切り替える
+
+監査イベントを確認し、必要な例外を構成したら、 **拒否** 効果を使用して、例外が適用されない限り PIM ロールの割り当て設定を適用します。 影響を受けるスコープで作業する管理者に、**Deny** モードの制限に従って、**Privileged Identity Management** と **アクセス制御 (IAM)** の両方で割り当てを管理できることを伝えます。
+
+1. **Privileged Identity Management**&gt;**Azure resources** に戻り、スコープを選択します。
+2. [**管理**] で [**割り当てポリシー**] を選択し、ポリシーの割り当てを選択します。
+3. [ **割り当ての表示]** を選択し、割り当てを編集します。
+4. **[パラメーター]** タブで、**[入力またはレビューが必要なパラメーターのみを表示する]** をオフにし、**[効果]** を **[監査]** から **[拒否]** に変更します。
+5. 割り当てを保存します。
+
+**アクセス制御 (IAM)** によるアクティブな割り当ての作成は**拒否**モードでブロックされ、除外することはできません。 各ポリシー割り当ては独立しているため、あるスコープで **Deny** を使用しながら、別のスコープを監査し続けることができます。
+
+### API とオートメーションの動作
+
+Azure CLI、PowerShell、スクリプト、またはアプリケーションを使用して割り当てを管理する場合、それらの動作は、呼び出す API と適用可能なポリシー例外によって異なります。 これらのツールは一律にブロックされるわけではありません。
+
+PIM 専用モードでは、Azure Policy を使用して、PIM API 以外の API を使用したロールの割り当て管理を監査またはブロックします。 **Privileged Identity Management**と**アクセス制御 (IAM) の**両方でロールの割り当て管理がサポートされます。制限は、インターフェイスだけでなく、操作に使用される API によって異なります。 **Privileged Identity Management** と **アクセス制御 (IAM)** を使用した適格な割り当ての作成では、PIM API が使用されます。 **アクセス制御 (IAM)** によるアクティブな割り当ての作成では、PIM API は使用されません。
+
+| 割り当ての管理に使用される API | PIM 専用モードなしの場合 | PIM 専用モードの場合 (拒否) |
+| --- | --- | --- |
+| PIM APIs. | 適切なアクセス許可で使用できます。 | 適切なアクセス許可で使用できます。 |
+| PIM 以外の API。 | 適切なアクセス許可で使用できます。 | 構成された例外がクライアントに適用される限り、ブロックされます。 |
+
+### スコープとプレビューの制限事項
+
+Azure の PIM 専用モードでは、Microsoft Entra ディレクトリ ロールまたは Groups リソース プロバイダーは制御されません。 アクティビティ ログを確認し、例外を計画するときは、次の制限事項を考慮してください。
+
+- **サポートされるスコープ:** PIM 専用モードは、Azure サブスクリプション スコープで構成できます。 プレビューでは、管理グループのスコープはサポートされていません。
+- **アクティビティ ログ:**Azure アクティビティ ログの監査イベントと拒否イベントを使用して、ロールの割り当てを作成または更新する非準拠の試行を特定します。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-how-to-renew-extend"} -->
 ## PIM で Microsoft Entra ロールの割り当てを更新する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-renew-extend
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Microsoft Entra Privileged Identity Management (PIM) 内で、Microsoft Entra ロール割り当てを延長または更新する方法について説明します
 
 ### 概要
@@ -7829,8 +9088,6 @@ Microsoft Entra 管理者は、メール通知内のリンクから更新要求�
 ## Microsoft Entra PIM で Microsoft Entra ロールの監査ログ レポートを表示する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-use-audit-log
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-08-03
 - Summary: Microsoft Entra Privileged Identity Management (PIM) で Microsoft Entra ロールの監査ログ履歴を表示する方法について説明します。
 
 ### 概要
@@ -7916,12 +9173,48 @@ AuditLogs
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-manage-bastion-sessions"} -->
+## PIM でAzure Bastion セッションを監視および切断する - Microsoft Entra ID Governance
+
+- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-manage-bastion-sessions
+- Summary: Microsoft Entra Privileged Identity ManagementでアクティブなAzure Bastion セッションを検索し、選択したセッションを切断する方法について説明します。
+
+Microsoft Entra Privileged Identity Management (PIM) を使用して、Azure サブスクリプションまたはリソース グループ内でアクティブな Azure Bastion セッションを見つけて、選択したセッションを切断します。
+
+PIM でのセッション管理はプレビュー段階であり、RDP セッションと SSH セッションをサポートしています。
+
+### Prerequisites
+
+- セッション管理にはMicrosoft Entra ID ガバナンスライセンスが必要です。 [Microsoft Entra ID ガバナンス licensing fundamentals](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)を参照してください。
+- デプロイされたAzure Bastion ホストと、管理するスコープ内のアクティブなセッション。 デプロイについては、「[Azure Bastionのデプロイ」](https://learn.microsoft.com/ja-jp/azure/bastion/quickstart-host-portal)を参照してください。
+- セッションを表示および切断するための、Azure Bastion ホストを含むリソース グループに対する**ネットワーク共同作成者**ロール。
+
+### セッションを検索して切断する
+
+セッションを切断する前にそのセッションを見つけて、意図したユーザーと Azure 仮想マシンに対して操作が行われることを確認してください。
+
+1. [Azure portal](https://portal.azure.com) にサインインする
+2. **Privileged Identity Management**を開き、**Azure リソース**を選択し、管理するAzureサブスクリプションまたはリソース グループを選択します。
+3. [ **アクティビティ**] で、[ **セッション管理 (プレビュー)**] を選択します。
+4. ユーザー、Azure仮想マシン、Bastion ホスト、プロトコル、または IP アドレスを検索します。
+
+    [Image: アクティブな SSH セッションが選択され、[切断] アクションが使用可能な [セッション管理] のスクリーンショット。]
+5. セッションを選択し、[ **切断**] を選択します。
+
+    確認ダイアログで、[**切断**] を選択して確認するか、[**キャンセル**] を選択してセッションを接続したままにします。
+
+    切断が成功すると、セッションは自動的に一覧から消えます。
+6. 任意: [ **最新の情報に更新** ] を選択してセッション一覧を再読み込みします。 追加のホストをスキャンするには、[ **さらに読み込む** ] を使用します。
+
+[**切断**] を選択すると、選択した Azure Bastion 接続が終了し、ユーザーのロールの割り当ては非アクティブ化されません。 接続要件を満たしている場合、ユーザーは再接続できます。 詳細については、「[Azure Bastion セッションの監視と管理](https://learn.microsoft.com/ja-jp/azure/bastion/session-monitoring)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review"} -->
 ## PIM で Azure リソース ロールと Microsoft Entra ロールのアクセス レビューを作成する - Microsoft Entra ID Governance
 
 - Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
 - Summary: Privileged Identity Management (PIM) で Azure リソースのアクセスおよび Microsoft Entra ロールをレビューする方法を説明します。
 
 ### 概要
@@ -7951,2180 +9244,4 @@ Privileged Identity Management (PIM) を使用すると、企業が Microsoft En
 5. **[承認]** または **[拒否]** を選択します。 **[理由の指定] ボックス**に、必要であれば、業務上の正当な理由を入力します。
 
     [Image: Microsoft Entra ロールのアクセス レビューが選択されている Privileged Identity Management アプリケーションのスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-powershell-migration"} -->
-## Azure リソースの PIM PowerShell 移行ガイダンス - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-powershell-migration
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: 次のドキュメントでは、Privileged Identity Management (PIM) PowerShell の移行に関するガイダンスを提供します。
-
-### 概要
-
-次の表では、新しい Azure PowerShell モジュールで新しい PowerShell コマンドレットを使用する方法に関するガイダンスを示します。
-
-### Azure PowerShell モジュールの新しいコマンドレット
-
-| 古い AzureADPreview cmd | 新しい Az cmd と同等 | 説明 |
-| --- | --- | --- |
-| Get-AzureADMSPrivilegedResource | [Get-AzResource](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azresource) | リソースを取得する |
-| Get-AzureADMSPrivilegedRoleDefinition | [Get-AzRoleDefinition](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azroledefinition) | ロール定義を取得する |
-| Get-AzureADMSPrivilegedRoleSetting | [Get-AzRoleManagementPolicy](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/get-azrolemanagementpolicy) | リソース スコープの指定されたロール管理ポリシーを取得する |
-| Set-AzureADMSPrivilegedRoleSetting | [Update-AzRoleManagementPolicy](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/update-azrolemanagementpolicy) | ロール管理ポリシーに対して定義されたルールを更新する |
-| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleAssignmentScheduleRequest](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azroleassignmentschedulerequest) | 割り当て要求に使用されますロールの割り当てスケジュール要求を作成する |
-| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleEligibilityScheduleRequest](https://learn.microsoft.com/ja-jp/powershell/module/az.resources/new-azroleeligibilityschedulerequest) | 適格性要求に使用されますロール資格スケジュールのリクエストを作成する |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles"} -->
-## PIM で Azure リソース ロールをアクティブ化する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-16
-- Summary: Microsoft Entra Privileged Identity Management (PIM) を使用して対象のAzure リソース ロールをアクティブ化し、Azureリソースを管理する方法について説明します。
-
-Microsoft Entra Privileged Identity Management (PIM) を使用して、Azure リソースの有資格ロール メンバーが将来の日付と時刻のアクティブ化をスケジュールできるようにします。 また、管理者が設定した最大値の範囲内で、特定のアクティブ化の期間を選択することもできます。
-
-この記事の対象者は、Privileged Identity Management で自分の Azure リソース ロールをアクティブ化する必要のあるメンバーです。
-
-Note
-
-エージェントとエージェント ID は、プレビュー段階で、対象となるAzureリソース ロールの割り当てを受け取ってアクティブ化できます。 このプレビュー機能を利用するには、**Microsoft 365 E7** のライセンス プランが必要です。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。 [エージェント プレビューの要件](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles#eligible-assignments-for-agents-preview)を参照してください。 アクティブ化については、[「エージェント ID API のアクティブ化 (プレビュー)」](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=api#activate-an-agent-identity-with-azure-resource-manager-api-preview)を参照してください。
-
-Azure ロール割り当てをアクティブ化するために使用する方法を選択します。
-
-Important
-
-ロールがアクティブ化されると、そのロールのアクティブな割り当てが Microsoft Entra によって一時的に追加されます。 Microsoft Entra PIM は、アクティブな割り当てを数秒以内に作成します (ユーザーをロールに割り当てます)。 無効化 (手動またはアクティブ化時間の有効期限による) が発生した場合、Microsoft Entra PIM はアクティブな割り当てを同様に数秒以内に削除します。
-
-アプリケーションは、ユーザーが持つロールに基づいてアクセスを提供する場合があります。 状況によっては、ロールがユーザーに割り当てられたり削除されたりしたことがアプリケーション アクセスにすぐに反映されない場合があります。 ユーザーがロールを持っていないという事実をアプリケーションが以前にキャッシュした場合、ユーザーがアプリケーションに再度アクセスしようとすると、アクセスが提供されない可能性があります。 同様に、ユーザーがロールを持っているという事実をアプリケーションが以前にキャッシュした場合、ロールが非アクティブ化されても、ユーザーは引き続きアクセスできます。 特定の状況は、アプリケーションのアーキテクチャによって異なります。 一部のアプリケーションでは、サインアウトして再度サインインすると、アクセスの追加または削除に役立つ場合があります。
-
-::: zone pivot="entra-admin-center"
-
-### Microsoft Entra 管理センターでロールをアクティブ化する
-
-Azure リソース ロールをアクティブ化する必要がある場合は、Privileged Identity Management の **[自分のロール]** ナビゲーション オプションを使用してアクティブ化を要求できます。
-
-Note
-
-PIM は、Microsoft Entra ID および Azure リソース ロール向けに、Azure モバイル アプリ (iOS | Android) で利用可能になりました。 適格な割り当てを簡単にアクティブ化したり、有効期限が近づいている割り当ての更新を要求したり、保留中の要求の状態を確認したりできます。 [Azure モバイル アプリを使用してロールをアクティブ化する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app)
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **ID ガバナンス**&gt;&gt;**マイ ロール**を参照します。
-
-    [Image: アクティブ化できるロールを示す [自分のロール] ページのスクリーンショット。]
-3. **Azureリソース**を選択すると、対象となるAzure リソース ロールの一覧が表示されます。
-
-    [Image: [自分のロール] - Azure リソース ロール ページのスクリーンショット。]
-4. **Azure リソース ロール**の一覧で、アクティブ化するロールを見つけます。
-
-    [Image: Azure リソース ロール - マイ eligible roles の一覧のスクリーンショット。]
-5. **[アクティブ化] を**選択して [アクティブ化] ページを開きます。
-
-    [Image: スコープ、開始時刻、期間、理由を含む、開いている [アクティブ化] ウィンドウのスクリーンショット。]
-6. お使いのロールで多要素認証が必要な場合は、 **[続行する前に ID を確認してください]** をクリックします。 認証する必要があるのは、セッションごとに 1 回だけです。
-7. **[ID を確認]** を選択し、指示に従って追加のセキュリティ確認を提供します。
-
-    [Image: PIN コードなどのセキュリティ確認を行う画面のスクリーンショット。]
-8. 必要なリソースへのアクセスのみを要求することをお勧めします。 スコープを縮小して指定する場合。
-
-    1. **[範囲]** タブに移動します。
-    2. [ **スコープの選択** ] をクリックしてスコープを選択します。
-
-        [Image: [アクティブ化 - 課金閲覧者] ウィンドウの [スコープ] タブのスクリーンショット。[スコープの選択] ボタンと、[選択したリソース] の下に一覧表示されている管理グループが表示されています。これは、ユーザーがクリックしてアクティブ化要求のスコープを開始する場所を識別するのに役立ちます。]
-    3. 指定されたドロップダウンを使用して、検索の範囲を特定のリソースに設定します。
-    4. より狭いスコープのリソースは、アクティブ化前に **[選択したリソース]** に表示され、指定されたグリッドから選択する必要があります。 ドロップダウン選択では、縮小されたスコープは定義されません。
-
-        [Image: グリッドで管理グループが選択された状態で、アクティブ化のスコープを設定するプロセスを示すスクリーンショット。この画像は、アクティブ化に進む前に正しいリソースが選択されていることを確認する方法を示しています。]
-
-        Note
-
-        利用資格が管理グループ レベルの場合、ドロップダウンには直接のすべての子リソース (管理グループとサブスクリプション) が表示されます。 表示されたグリッドから管理グループまたはサブスクリプションを選択するか、適切な管理グループまたはサブスクリプションを選択して検索をさらに絞り込むことができます。
-
-        [Image: スコープを指定する [アクティブ化 - リソース フィルター] ウィンドウのスクリーンショット。]
-9. 必要に応じて、カスタムのアクティブ化開始時刻を指定します。 メンバーは、選択した時刻より後にアクティブになります。
-10. **[理由]** ボックスに、アクティブ化要求の理由を入力します。
-11. 省略可能: 管理者が対象 [ロールのポリシーで \[最小限の特権ロールのアクティブ化を許可](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) ] を有効にしている場合は、[ **ロール** ] タブを選択します。[ **ロール** ] ドロップダウンで、タスクに十分なアクセス許可を持つ、使用可能な低い特権ロールを選択します。
-
-    的確なロールのポリシーでは、ユーザーがより権限の低いロールを選択した場合を含め、承認、認証、正当性確認、アクティブ化の最大期間が規定されています。
-
-    [Image: [Microsoft Entra 管理センターアクティブ化] ウィンドウの [ロール] タブのスクリーンショット。ロールを手動で選択するための [ロール] ドロップダウンが表示されています。]
-12. 省略可能: Microsoft Security Copilotの推奨事項を要求するには、[**アクティブ化**] タブを選択し、[**理由**] ボックスでタスクの説明を確認します。 **Copilot はより低い特権のロールを推奨できます**を選択します。
-
-    このオプションでは、**最小特権ロールのアクティブ化を許可**を有効にし、テナント内のMicrosoft Security Copilotにアクセスできるようにする必要があります。 既定のSecurity Copilot ワークスペースは、Microsoft Entra統合で利用可能であり、それにアクセスできる必要があります。 推奨事項では、セキュリティ コンピューティング ユニット (SCU) が使用されます。 **[最小特権ロールのアクティブ化を許可する]** が有効になっている場合は、Copilotを使わずに手動でロールを選択できます。
-
-    [Image: [理由] ボックスが表示された [アクティブ化] タブのスクリーンショット。Copilotは、低い特権のロール ボタンを推奨できます。]
-
-    推奨されるロールと、実行するタスクへの適合性を確認します。 これを使用するには、[ **推奨されるロールに切り替える**] を選択します。 Copilotは、適格なロールの割り当てを作成したり、ユーザーに代わってロールをアクティブ化したりすることはありません。 対象となるロールのポリシー要件は引き続き適用されます。
-
-    [Image: [推奨されるロールに切り替える] ボタンと別の [アクティブ化] ボタンを使用したCopilotロールの推奨事項のスクリーンショット。]
-13. **アクティブ化**を選択します。
-
-    Note
-
-    アクティブ化するために [ロールに承認が必要](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow) な場合は、要求が承認待ちであることを通知する通知がブラウザーの右上隅に表示されます。
-
-::: zone-end
-
-::: zone pivot="azure-portal"
-
-### Azure ポータルでロールをアクティブ化する
-
-Privileged Identity Managementロールのアクティブ化は、Azure ポータル内の課金およびAccess Control (AD) 拡張機能に統合されます。 サブスクリプション (課金) と Access Control (AD) へのショートカットを使用すると、これらのブレードから直接 PIM ロールをアクティブ化できます。
-
-[サブスクリプション] ブレードで、水平方向のコマンド メニューの [対象となるサブスクリプションの表示] を選択して、対象、アクティブ、期限切れの割り当てを確認します。 そこから、同じウィンドウで適格な割り当てをアクティブ化できます。
-
-[Image: [サブスクリプション] ページの対象となるサブスクリプションの表示のスクリーンショット。]
-
-[Image: [Cost Management: Integration Service] ページの対象となるサブスクリプションの表示のスクリーンショット。]
-
-リソースのアクセス制御 (IAM) で、[アクセスの表示] を選択して、現在アクティブなロールと対象となるロールの割り当てを表示し、直接アクティブ化できるようになりました。
-
-[Image: [測定] ページの現在のロールの割り当てのスクリーンショット。]
-
-PIM 機能を異なるAzure ポータル ブレードに統合することで、この新機能を使用すると、サブスクリプションとリソースをより簡単に表示または編集するための一時的なアクセスを取得できます。
-
-::: zone-end
-
-::: zone pivot="entra-admin-center"
-
-### 要求の状態を表示する
-
-保留中のアクティブ化要求の状態を表示することができます。
-
-1. Microsoft Entra Privileged Identity Managementを開きます。
-2. **[個人の要求]** を選択して、Microsoft Entra ロールおよび Azure リソース ロール要求の一覧を表示します。
-
-    [Image: 保留中の要求が表示された Azure リソース ページの [自分の要求] のスクリーンショット。]
-3. 右にスクロールして [ **要求の状態]** 列を表示します。
-
-### 保留中の要求をキャンセルする
-
-承認が必要なロールのアクティブ化を必要としない場合は、いつでも保留中の要求を取り消すことができます。
-
-1. Microsoft Entra Privileged Identity Managementを開きます。
-2. **[My requests](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/個人の要求)** を選択します。
-3. キャンセルするロールについては、**キャンセル** リンクを選択します。
-
-    [キャンセル] を選択すると、要求は取り消されます。 ロールをもう一度アクティブ化するには、アクティブ化の新しい要求を送信する必要があります。
-
-    [Image: [キャンセル] アクションが強調表示されている [要求] リストのスクリーンショット。]
-
-::: zone-end
-
-::: zone pivot="my-access"
-
-### マイ アクセス ポータルで Azure リソース ロールの割り当てをアクティブ化する (プレビュー)
-
-[マイ アクセス ポータル](https://aka.ms/pim/roles)の **[マイ アクセス]** にある [**[ロール](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)**] を使用して、対象となるAzureリソース ロールの割り当てをアクティブ化します。
-
-My Access ポータルでの Azure リソース ロール割り当てのアクティブ化はプレビュー段階です。 アクティブ化では、既存の適格なロール割り当てを使用して、サインインしている ID に一時的なアクセス権を付与します。
-
-1. 対象となるロールの割り当てがあるテナントの [マイ アクセス ポータル](https://myaccess.microsoft.com) にサインインします。
-2. [**マイ アクセス**] で、[[**ロール**](https://aka.ms/pim/roles)] を選択し、[**Azure ロール**] を選択します。
-3. ロールの割り当てを見つけて、[ **アクティブ化**] を選択します。
-
-    [Image: 対象となるロールの割り当てとそのアクティブ化アクションを示す [マイ アクセス Azure ロール] のスクリーンショット。]
-4. ロールの割り当て、開始時刻、期間を確認します。 完了する必要があるタスクの説明を **[理由]** に入力します。
-
-    [Image: ロールの詳細、理由、カスタマイズ アクションを示す [ロールのアクティブ化] ダイアログのスクリーンショット。]
-5. 省略可能: 管理者が、対象となるロールのポリシーで [\[最小限の特権のロールのアクティブ化を許可\]](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) を有効にしている場合は、**[カスタマイズ]** を選択します。 [ **ロール** ] ドロップダウンから、タスクに対して十分なアクセス許可を持つ、使用可能な低い特権ロールを選択します。
-
-    的確なロールのポリシーでは、ユーザーがより権限の低いロールを選択した場合を含め、承認、認証、正当性確認、アクティブ化の最大期間が規定されています。
-
-    [Image: カスタマイズされた [ロールのアクティブ化] ダイアログのスクリーンショット。[ロール] ドロップダウンが開き、使用可能な代替ロールが表示されています。]
-6. 省略可能: Microsoft Security Copilot の推奨事項を要求するには、「ロールの推奨事項を取得する」の手順を実行してから、最後のアクティブ化手順に戻ってください。
-7. 選択したロール割り当てとロールのアクティブ化の詳細を確認し、対象ロールのポリシーで要求される要件を満たして、**アクティブ化** を選択し、ロール割り当てのアクティブ化要求を送信します。
-
-    承認が必要な場合は、ロールを使用する前に承認されるまで待機してください。
-
-### Microsoft Security Copilot でロールの推奨を取得する
-
-Microsoft Security Copilot は、アクティブ化の正当化理由に基づいて、利用可能な、より低い特権レベルの Azure リソース ロールを推奨できます。 対象となるロールの割り当てが作成されたり、ユーザーに代わってロールがアクティブ化されたりすることはありません。
-
-この手順には、**最小特権のロールのアクティブ化を許可する** が有効になっていることと、テナントで Microsoft Security Copilot にアクセスできることが必要です。 既定のSecurity Copilot ワークスペースは、Microsoft Entra統合で利用可能であり、それにアクセスできる必要があります。 推奨事項では、セキュリティ コンピューティング ユニット (SCU) が使用されます。 これらのワークスペースの要件が満たされていない場合、推奨事項コントロールは表示されません。 [ **最小特権ロールのアクティブ化を許可する** ] が有効になっている場合でも、ロールを手動で選択できます。
-
-1. [マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)で Azure リソース ロールのアクティブ化ダイアログを開き、タスクを説明する**理由**を入力します。
-2. **[最小特権ロールの提案]** で、**[提案]** を選択します。
-3. 推奨されるロールを確認します。 **[提案の適用]** を選択して使用するか、現在の選択を維持するには **[無視]** を選択します。
-
-    [Image: [提案の適用] アクションと [無視] アクションを含む仮想マシン ユーザー ログインを示すCopilot ロールの推奨事項のスクリーンショット。]
-
-    [Image: アクティブ化要求を送信する前に仮想マシン ユーザー ログインが選択されている [ロールのアクティブ化] ダイアログのスクリーンショット。]
-
-[マイ アクセス ポータルで Azure リソース ロールをアクティブ化する] の最後の手順に戻り、ロール割り当てのアクティブ化要求を送信します。
-
-### マイ アクセスで保留中の要求を表示および取り消す
-
-保留中のロールの割り当てのアクティブ化要求が不要になった場合は、マイ アクセス ポータルでキャンセルします。
-
-1. [**マイ アクセス**] で、[[**ロール**](https://aka.ms/pim/roles)] を選択し、[**Azure ロール**] を選択します。
-2. [ **割り当ての状態** ] ドロップダウンで、[ **保留中**] を選択します。
-3. 不要になった要求を見つけて、**[キャンセル]** を選択します。
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Azure Resource Manager API を使用してロールをアクティブ化する
-
-Privileged Identity Management では、[PIM ARM API リファレンス](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-eligibility-schedule-requests)に記載されているように、Azure リソース ロールを管理するための Azure Resource Manager API コマンドがサポートされています。 PIM API を使用するために必要なアクセス許可については、「 [Privileged Identity Management API について」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis)参照してください。
-
-対象となるAzureロールの割り当てをアクティブ化し、アクティブ化されたアクセス権を取得するには、[ロールの割り当てスケジュール要求 - REST API を使用](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create?tabs=HTTP)して新しい要求を作成し、セキュリティ プリンシパル、ロール定義、requestType = SelfActivate、スコープを指定します。 この API を呼び出すには、スコープに対する資格のあるロールの割り当てが必要です。
-
-GUID ツールを使用して、ロール割り当て ID 用の一意の識別子を生成します。 識別子の形式は 00000000-0000-0000-0000-000000000000 です。
-
-PUT 要求内の {roleAssignmentScheduleRequestName} を、ロール割り当ての GUID 識別子に置き換えます。
-
-Azure リソース管理の対象となるロールの詳細については、[PIM ARM API のチュートリアル](https://learn.microsoft.com/ja-jp/rest/api/authorization/privileged-role-assignment-rest-sample?source=docs#activate-an-eligible-role-assignment)を参照してください。
-
-これは、Azure ロールの適格な割り当てをアクティブ化するためのサンプル HTTP 要求です。
-
-#### Request
-
-```HTTP
-PUT https://management.azure.com/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{roleAssignmentScheduleRequestName}?api-version=2020-10-01
-```
-
-#### リクエスト本文
-
-```JSON
-{ 
-"properties": { 
-  "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222", 
-  "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
-  "requestType": "SelfActivate", 
-  "linkedRoleEligibilityScheduleId": "b1477448-2cc6-4ceb-93b4-54a202a89413", 
-  "scheduleInfo": { 
-      "startDateTime": "2020-09-09T21:35:27.91Z", 
-      "expiration": { 
-          "type": "AfterDuration", 
-          "endDateTime": null, 
-          "duration": "PT8H" 
-      } 
-  }, 
-  "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'", 
-  "conditionVersion": "1.0" 
-} 
-} 
-```
-
-#### Response
-
-状態コード: 201
-
-```HTTP
-{ 
-  "properties": { 
-    "targetRoleAssignmentScheduleId": "c9e264ff-3133-4776-a81a-ebc7c33c8ec6", 
-    "targetRoleAssignmentScheduleInstanceId": null, 
-    "scope": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e", 
-    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222", 
-    "principalType": "User", 
-    "requestType": "SelfActivate", 
-    "status": "Provisioned", 
-    "approvalId": null, 
-    "scheduleInfo": { 
-      "startDateTime": "2020-09-09T21:35:27.91Z", 
-      "expiration": { 
-        "type": "AfterDuration", 
-        "endDateTime": null, 
-        "duration": "PT8H" 
-      } 
-    }, 
-    "ticketInfo": { 
-      "ticketNumber": null, 
-      "ticketSystem": null 
-    }, 
-    "justification": null, 
-    "requestorId": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea", 
-    "createdOn": "2020-09-09T21:35:27.91Z", 
-    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'", 
-    "conditionVersion": "1.0", 
-    "expandedProperties": { 
-      "scope": { 
-        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e", 
-        "displayName": "Pay-As-You-Go", 
-        "type": "subscription" 
-      }, 
-      "roleDefinition": { 
-        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608", 
-        "displayName": "Contributor", 
-        "type": "BuiltInRole" 
-      }, 
-      "principal": { 
-        "id": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea", 
-        "displayName": "User Account", 
-        "email": "user@my-tenant.com", 
-        "type": "User" 
-      } 
-    } 
-  }, 
-  "name": "fea7a502-9a96-4806-a26f-eee560e52045", 
-  "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/RoleAssignmentScheduleRequests/fea7a502-9a96-4806-a26f-eee560e52045", 
-  "type": "Microsoft.Authorization/RoleAssignmentScheduleRequests" 
-} 
-```
-
-### Azure Resource Manager API でエージェント ID をアクティブ化する (プレビュー)
-
-Azure Resource Manager API を使用して、エージェント ID の適格な Azure リソース ロールの割り当てをアクティブ化します。 エージェント ID には、E7 ライセンスと既存の適格な割り当てが必要です。
-
-次の例では、アクセス トークンが既に `$TOKEN` で利用可能であることを前提としています。
-
-1. 対象となる割り当ての次の値を収集します。
-
-    - 割り当てスコープ。
-    - エージェント識別オブジェクト ID。
-    - ロール定義 ID。
-    - 適格性スケジュール ID。
-2. `{new-guid}`の一意の GUID を生成します。 Bash で `uuidgen` を使用するか、 `[guid]::NewGuid()`を使用して PowerShell で GUID を生成します。
-3. 例の中かっこで挟まれたプレースホルダーを自分の割り当て値に置き換えます。 Bash で curl コマンドを実行して、割り当てスコープで `PUT` 要求を `roleAssignmentScheduleRequests` に送信します。 この例に示すように、すべてのプロパティ名に camelCase を使用します。
-
-    要求では、 `SelfActivate`を使用し、既存の適格性スケジュールへのリンクを使用し、 `PT10M`を使用して 10 分間のアクティブ化を要求します。 この例の期間は、製品の既定値または最大値ではありません。
-
-    ```bash
-    curl --request PUT \
-      --url "https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{new-guid}?api-version=2020-10-01" \
-      --header "Authorization: Bearer $TOKEN" \
-      --header "Content-Type: application/json" \
-      --data '{
-        "properties": {
-          "principalId": "{sp-object-id}",
-          "roleDefinitionId": "{scope}/providers/Microsoft.Authorization/roleDefinitions/{role-definition-id}",
-          "requestType": "SelfActivate",
-          "linkedRoleEligibilityScheduleId": "{eligibility-schedule-guid}",
-          "justification": "Testing PIM SP activation",
-          "scheduleInfo": {
-            "startDateTime": null,
-            "expiration": { "duration": "PT10M", "type": "AfterDuration" }
-          },
-          "ticketInfo": { "ticketNumber": "", "ticketSystem": "" }
-        }
-      }'
-    ```
-4. 応答を確認します。 `Provisioned` の `status` 値により、アクティブ化を確認できます。 申請を送信しただけで、有効化の完了として扱わないでください。
-
-::: zone-end
-
-::: zone pivot="azure-mobile-app"
-
-### Azure モバイル アプリを使用して PIM ロールをアクティブ化する
-
-PIM は、iOS と Android の両方で、Microsoft Entra ID および Azure リソース ロールのモバイル アプリで利用できるようになりました。
-
-1. 対象となるMicrosoft Entraロールの割り当てをアクティブにするには、まず Azure モバイル アプリ ([iOS](https://apps.apple.com/us/app/microsoft-azure/id1219013620) | [Android](https://play.google.com/store/apps/details?id=com.microsoft.azure)) をダウンロードします。 Privileged Identity Management の &gt;[自分のロール]&gt; [Microsoft Entra ロール] から **[モバイルで開く]** を選択して、アプリをダウンロードすることもできます。
-
-    [Image: モバイル アプリをダウンロードする方法を示すスクリーンショット。]
-2. Azure mobile app を開いてサインインします。 [Privileged Identity Management] カードをクリックし、[**マイ Azure リソース ロール**] を選択して、対象となるロールとアクティブなロールの割り当てを表示します。
-
-    [Image: Privileged Identity Management とユーザーのロールを示すモバイル アプリのスクリーンショット。]
-3. ロールの割り当てを選択し、ロールの割り当ての詳細で [ **アクション] &gt; [アクティブ化** ] をクリックします。 アクティブ化の手順を完了し、必要な詳細情報を入力してから、下部にある**アクティブ化**をクリックします。
-
-    [Image: 検証プロセスが完了したことを示すモバイル アプリのスクリーンショット。画像には[アクティブ化]ボタンが表示されます。]
-4. [マイ Azure リソース ロール] で、アクティブ化要求とロールの割り当ての状態を表示します。
-
-    [Image: アクティブ化が進行中のメッセージを示すモバイル アプリのスクリーンショット。]
-
-::: zone-end
-
-### ロールの割り当てを非アクティブ化する
-
-ロールの割り当てが有効化されると、PIM ポータルで、ロールの割り当てに対する **Deactivate** オプションが表示されます。 また、アクティブ化後 5 分以内にロールの割り当てを非アクティブ化することはできません。
-
-Azure Resource Manager API を使用してアクティブなロールの割り当てを非アクティブにするには、`properties.requestType`が `SelfDeactivate` に設定されたロールの割り当てスケジュール要求を作成します。 要求の形式と認可の詳細については、「[ロールの割り当てスケジュール要求 - 作成](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create)」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow"} -->
-## PIM で Azure リソース ロールの要求を承認する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-approval-workflow
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Privileged Identity Management (PIM) で Azure リソース ロールに対する要求を承認または拒否する方法について説明します。
-
-### 概要
-
-Microsoft Entra Privileged Identity Management (PIM) を使用すると、アクティブ化の承認が必要となるようにロールを構成し、委任された承認者として Microsoft Entra 組織からユーザーまたはグループを選択することができます。 特権ロール管理者のワークロードを削減するには、ロールごとに 2 人以上の承認者を選択します。 代理承認者は、要求を承認するまでに 24 時間あります。 要求が 24 時間以内に承認されない場合、対象ユーザーは新しい要求を再送信する必要があります。 24 時間の承認時間枠は構成できません。
-
-Azure リソース ロールの要求を承認または拒否するには、この記事の手順に従ってください。
-
-### 保留中の要求を表示する
-
-Azure リソース ロール要求が、代理承認者であるあなたの承認を待っている状態になると、あなたに電子メール通知が届きます。 これらの保留中の要求は、Privileged Identity Management で表示できます。
-
-::: zone pivot="portal"
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上としてサインインします。
-2. **ID ガバナンス**&gt;**特権 ID 管理**&gt;**要求を承認する**。
-
-    **[ロールのアクティブ化に関する要求]** セクションに、承認が保留中の要求の一覧が表示されます。
-
-### 要求の承認
-
-1. 承認する要求を見つけて選択します。 承認または拒否のページが表示されます。
-2. **[理由]** ボックスに、業務上の正当な理由を入力します。
-3. **[承認]** を選択します。 承認の Azure 通知を受け取ります。
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Microsoft Azure Resource Manager API を使用して保留中の要求を承認する
-
-注
-
-**延長要求と更新**要求の承認は、現在、Microsoft ARM API ではサポートされていません。
-
-#### 承認が必要なステップの ID を取得する
-
-ロールの割り当てを承認するすべてのステージの詳細を取得するには、[Role Assignment Approval Step - Get By ID](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-approval-step/get-by-id?tabs=HTTP) REST API を使用できます。
-
-##### HTTP 要求
-
-```HTTP
-GET https://management.azure.com/providers/Microsoft.Authorization/roleAssignmentApprovals/{approvalId}/stages/{stageId}?api-version=2021-01-01-preview
-```
-
-#### アクティブ化要求の手順を承認する
-
-アクティブ化要求ステップを承認するには、次の API 呼び出しを行います。
-
-##### HTTP 要求
-
-```HTTP
-PATCH https://management.azure.com/providers/Microsoft.Authorization/roleAssignmentApprovals/{approvalId}/stages/{stageId}?api-version=2021-01-01-preview
-{ 
-    "reviewResult": "Approve", // or "Deny"
-    "justification": "Trusted User" 
-} 
-```
-
-##### HTTP 応答
-
-PATCH の呼び出しに成功すると、空の応答が生成されます。
-
-詳細については、「 [ロールの割り当ての承認を使用して REST API を使用して PIM ロールのアクティブ化要求を承認する](https://learn.microsoft.com/ja-jp/rest/api/authorization/privileged-approval-sample)」を参照してください。
-
-::: zone-end
-
-::: zone pivot="portal"
-
-### 要求を拒否する
-
-1. 拒否する要求を見つけて選択します。 承認または拒否のページが表示されます。
-2. **[理由]** ボックスに、業務上の正当な理由を入力します。
-3. **[拒否]** を選択します。 拒否すると同時に通知が表示されます。
-
-::: zone-end
-
-### ワークフロー通知
-
-ワークフロー通知に関するいくつかの情報を次に示します。
-
-- 役割に関する要求のレビューが保留中の場合、承認者にはメールで通知が送られます。 電子メール通知には、承認者が承認または拒否できる、要求への直接リンクが含まれています。
-- 要求は、承認または拒否した最初の承認者によって解決されます。
-- 承認者が要求に応答すると、すべての承認者にその動作が通知されます。
-- リソース管理者には、承認されたユーザーがそのロール内でアクティブになると通知されます。
-
-注
-
-承認されたユーザーをアクティブにしてはならないと考えるリソース管理者は、Privileged Identity Management でアクティブなロールの割り当てを削除できます。 リソース管理者は、承認者でない限り保留中の要求の通知を受け取りませんが、Privileged Identity Management で保留中の要求を表示することで、すべてのユーザーの保留中の要求を表示および取り消すことができます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles"} -->
-## Privileged Identity Management で Azure リソース ロールを割り当てる - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-16
-- Summary: Privileged Identity Management (PIM) で Azure リソース ロールを割り当てる方法について説明します。
-
-### 概要
-
-Microsoft Entra Privileged Identity Management (PIM) を使用すると、組み込みの Azure リソース ロールと次のような (ただし、これらに限定されない) カスタム ロール を管理できます:
-
-- オーナー
-- ユーザーアクセス管理者
-- 投稿者
-- セキュリティ管理者
-- セキュリティマネージャー
-
-注
-
-所有者またはユーザー アクセス管理者のサブスクリプション ロールに割り当てられているグループのユーザーまたはメンバー、および Microsoft Entra ID でサブスクリプション管理を有効にする Microsoft Entra グローバル管理者には、既定でリソース管理者のアクセス許可があります。 これらの管理者は、ロールの割り当て、ロール設定の構成、Azure リソース用 Privileged Identity Management を使用したアクセスの確認ができます。 リソース管理者のアクセス許可がないユーザーは、リソース用 Privileged Identity Management を管理できません。 [Azure 組み込みロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)の一覧を表示します。
-
-Privileged Identity Management では、組み込み Azure ロールとカスタム Azure ロールの両方がサポートされます。 Azure カスタム ロールの詳細については、Azure カスタム [ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/custom-roles)に関するページを参照してください。
-
-注
-
-エージェントとエージェント ID は、プレビュー段階で、対象となるAzureリソース ロールの割り当てを受け取ってアクティブ化できます。 これには、プレビューを利用するための **Microsoft 365 E7** ライセンス プランが必要です。 機能は変更される可能性があり、ライセンス要件はまだ発表されていません。
-
-### ロールの割り当て条件
-
-Azure 属性ベースのアクセス制御 (Azure ABAC) 条件を使用して、対象となる Azure リソース ロールの割り当てでアクセス許可を制限します。 担当者は、アクセス許可を使用する前に、適格な割り当てをアクティブにする必要があります。 PIM では、きめ細かいリソース条件と、期限付きの割り当て、承認ワークフロー、監査証跡が組み合わせられます。
-
-注
-
-ロールが割り当てられている場合、割り当ては次のようになります。
-
-- 5 分未満の期間は割り当てることができません。
-- 割り当てられてから 5 分以内に削除することはできません。
-
-現時点では、次の組み込みロールに条件を追加できます。
-
-- [Storage Blob データ共同作成者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-contributor)
-- [ストレージ BLOB データ所有者](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-owner)
-- [ストレージブロブデータリーダー](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#storage-blob-data-reader)
-
-詳細については、「 [Azure 属性ベースのアクセス制御 (Azure ABAC)とは](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/conditions-overview)」を参照してください。
-
-::: zone pivot="portal"
-
-### ロールを割り当てる
-
-ユーザー、グループ、エージェント、またはエージェント ID に Azure リソース ロールを割り当てるには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくともユーザー アクセス管理者としてサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。
-3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
-
-    [Image: Azure リソースを選択する方法を示すスクリーンショット。]
-4. [ **管理**] で [ **ロール** ] を選択すると、Azure リソースのロールの一覧が表示されます。
-5. [ **割り当ての追加]** を選択して、[ **割り当ての追加] ウィンドウを** 開きます。
-
-    [Image: Azure リソース ロールのスクリーンショット。]
-6. 割り当てる **ロール** を選択します。
-7. [ **メンバーが選択されていない** ] リンクを選択して、[ **メンバーまたはグループの選択** ] ウィンドウを開きます。
-
-    [Image: 新しい割り当てウィンドウのスクリーンショット。]
-8. ロールに割り当てるユーザー、グループ、エージェント、またはエージェント ID を選択し、**選択** を選択します。
-
-    [Image: メンバーまたはグループ ペインを選択する方法を示すスクリーンショット。]
-9. [ **設定** ] タブの [ **割り当ての種類** ] の一覧で、[ **対象]** または [ **アクティブ**] を選択します。
-
-    [Image: [割り当ての追加] 設定ウィンドウのスクリーンショット。]
-
-    Azure リソース向けの Microsoft Entra PIM には、以下の 2 つの異なる割り当ての種類があります。
-
-    - **[対象]** 割り当ての場合、ロールを使用する前にメンバーがロールをアクティブにする必要があります。 ロールの設定によっては、アクティブ化に多要素認証 (MFA)、業務上の正当な理由、または指定された承認者からの承認が必要になる場合があります。
-    - **アクティブな** 割り当てでは、メンバーが使用前にロールをアクティブ化する必要はありません。 アクティブに指定されたメンバーは、使用可能な特権を持っています。 この種類の割り当ては、Microsoft Entra PIM を使用していないお客様にも利用できます。
-10. 特定の割り当て期間を指定するには、開始日時と終了日時を変更します。
-11. ロールが条件を持つそのロールへの割り当てを許可するアクションで定義されている場合は、[ **条件の追加]** を選択して、割り当ての一部であるプリンシパル ユーザーとリソース属性に基づいて条件を追加できます。
-
-    [Image: 新しい割り当て条件ペインのスクリーンショット。]
-
-    条件は式ビルダーで入力できます。
-
-    [Image: 式から作成された新しい割り当て条件のスクリーンショット。]
-12. 完了したら、[ **割り当て**] を選択します。
-13. 新しいロールの割り当てが作成されると、状態通知が表示されます。
-
-    [Image: 新しい割り当て通知のスクリーンショット。]
-
-### アクティブなロールの割り当てを有資格ロールの割り当てに変換する (プレビュー)
-
-[割り当て (プレビュー)] ブレードを使用して、選択したアクティブな Azure リソース ロールの割り当てを、対象となるロールの割り当てに変更します。
-
-拡張Azureロールの割り当ての変換はプレビュー段階です。 永続的なアクティブおよび期限付きのアクティブなAzure リソース ロールの割り当てを、対象となるロールの割り当てに変換できます。
-
-Azure リソースの既存の PIM ライセンスは、ユーザーとグループに変更されずに適用されます。 エージェントとエージェント ID の適格な割り当てには、E7 ライセンスが必要です。 [PIM のライセンス要件を](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals#privileged-identity-management)参照してください。
-
-ロールの割り当てを管理するための既存のアクセス許可が適用されます。管理するスコープで **所有者** または **ユーザー アクセス管理者** ロールが必要です。
-
-ロールの割り当ての変換が有効になると、有効なロールの割り当てがアクティブなロールの割り当てを置き換えます。 ユーザーは、適格なロール割り当てをアクティブ化する必要があります。 対象となるロールの割り当ての **開始時刻** と **終了時刻** は、各ロールのアクティブ化の期間ではなく、ユーザーがアクティブ化を要求できるタイミングを定義します。 ロールのアクティブ化期間は、 [ロールのアクティブ化設定に](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#activation-maximum-duration)従います。
-
-1. [Azure portal](https://portal.azure.com) にサインインする
-2. **Privileged Identity Management** を開き、**Azure リソース** を選択し、管理する Azure スコープを選択します。
-3. **割り当て (プレビュー)**、**アクティブな割り当て** の順に選択します。
-4. 変更するロールの割り当てを選択し、**[割り当ての管理]** を選択します。
-
-    [Image: ロールの割り当てが選択され、[割り当ての管理] アクションが使用可能な [アクティブな割り当て] のスクリーンショット。]
-5. [ **割り当ての更新]** の [ **ターゲット割り当ての種類**] で、[ **適格 (推奨)]** を選択します。
-6. **割り当て期間** で **期限付き** を選択し、**開始時刻** と **終了時刻** を指定します。
-
-    [Image: [有資格] と [期限付き] が選択され、資格の開始時刻と終了時刻が表示されている [割り当ての更新] のスクリーンショット。]
-7. **保存** を選択します。
-8. **資格のある割り当てを**確認して、ロールの割り当ての種類と期間を確認します。
-
-セットアップ後、ユーザーは[マイ アクセスで対象の Azure リソース ロールの割り当てをアクティブ化](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access)できます。
-
-::: zone-end
-
-::: zone pivot="api"
-
-### Azure Resource Manager API を使用してロールを割り当てる
-
-Privileged Identity Management では、PIM Azure Resource Manager API リファレンスに記載されているように、Azure リソース ロールを管理するための [Azure Resource Manager](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-eligibility-schedule-requests) (ARM) API コマンドがサポートされています。 PIM API を使用するために必要なアクセス許可については、「 [Privileged Identity Management API について」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-apis)参照してください。
-
-次の例は、Azure のロールに資格のある割り当てを作成するためのサンプルの HTTP 要求です。
-
-#### 依頼
-
-```HTTP
-PUT https://management.azure.com/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleEligibilityScheduleRequests/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e?api-version=2020-10-01-preview
-```
-
-#### 要求本文
-
-```JSON
-{
-  "properties": {
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
-    "requestType": "AdminAssign",
-    "scheduleInfo": {
-      "startDateTime": "2022-07-05T21:00:00.91Z",
-      "expiration": {
-        "type": "AfterDuration",
-        "endDateTime": null,
-        "duration": "P365D"
-      }
-    },
-    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
-    "conditionVersion": "1.0"
-  }
-}
-```
-
-注
-
-`duration` フィールド (この例では`P365D`値) は、365 日後に有効な割り当ての有効期限を設定します。 永続的な適格性を設定するには、ターゲット スコープのロール管理ポリシーを、それを許可するように構成します。
-
-#### [応答]
-
-状態コード: 201
-
-```HTTP
-{
-  "properties": {
-    "targetRoleEligibilityScheduleId": "b1477448-2cc6-4ceb-93b4-54a202a89413",
-    "targetRoleEligibilityScheduleInstanceId": null,
-    "scope": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
-    "roleDefinitionId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-    "principalType": "User",
-    "requestType": "AdminAssign",
-    "status": "Provisioned",
-    "approvalId": null,
-    "scheduleInfo": {
-      "startDateTime": "2022-07-05T21:00:00.91Z",
-      "expiration": {
-        "type": "AfterDuration",
-        "endDateTime": null,
-        "duration": "P365D"
-      }
-    },
-    "ticketInfo": {
-      "ticketNumber": null,
-      "ticketSystem": null
-    },
-    "justification": null,
-    "requestorId": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
-    "createdOn": "2022-07-05T21:00:45.91Z",
-    "condition": "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'",
-    "conditionVersion": "1.0",
-    "expandedProperties": {
-      "scope": {
-        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
-        "displayName": "Pay-As-You-Go",
-        "type": "subscription"
-      },
-      "roleDefinition": {
-        "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/roleDefinitions/c8d4ff99-41c3-41a8-9f60-21dfdad59608",
-        "displayName": "Contributor",
-        "type": "BuiltInRole"
-      },
-      "principal": {
-        "id": "a3bb8764-cb92-4276-9d2a-ca1e895e55ea",
-        "displayName": "User Account",
-        "email": "user@my-tenant.com",
-        "type": "User"
-      }
-    }
-  },
-  "name": "64caffb6-55c0-4deb-a585-68e948ea1ad6",
-  "id": "/providers/Microsoft.Subscription/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/providers/Microsoft.Authorization/RoleEligibilityScheduleRequests64caffb6-55c0-4deb-a585-68e948ea1ad6",
-  "type": "Microsoft.Authorization/RoleEligibilityScheduleRequests"
-}
-```
-
-::: zone-end
-
-::: zone pivot="portal"
-
-### 既存のロールの割り当てを更新または削除する
-
-既存のロールの割り当てを更新または削除するには、次の手順に従います。
-
-1. **Microsoft Entra Privileged Identity Management を**開きます。
-2. **Azure リソース**を選択します。
-3. 管理する **リソースの種類** を選択します。 **[管理グループ**] ドロップダウンまたは [**サブスクリプション**] ドロップダウンから開始し、必要に応じて [**リソース グループ**] または [**リソース**] をさらに選択します。 管理するリソースの **[選択** ] を選択して、その概要ページを開きます。
-
-    [Image: 更新する Azure リソースを選択する方法を示すスクリーンショット。]
-4. [ **管理**] で、[ **ロール** ] を選択して Azure リソースのロールを一覧表示します。 次のスクリーンショットは、Azure Storage アカウントのロールの一覧です。 更新または削除するロールを選択します。
-
-    [Image: Azure Storage アカウントのロールを示すスクリーンショット。]
-5. [対象ロール] タブまたは [**アクティブな**ロール] タブで**ロール**の割り当てを見つけます。
-
-    [Image: スクリーンショットは、ロールの割り当てを更新または削除する方法を示しています。]
-6. 条件を追加または更新して Azure リソース のアクセスを絞り込むには、ロールの割り当ての **[条件**] 列で **[追加**] または [**表示/編集]** を選択します。
-7. **[式の追加]** または **[削除] を選択**して式を更新します。 [ **条件の追加]** を選択して、新しい条件をロールに追加することもできます。
-
-    [Image: ロールの割り当ての属性を更新または削除する方法を示すスクリーンショット。]
-
-    ロールの割り当ての拡張については、「 [Privileged Identity Management」の「Azure リソース ロールの拡張または更新」を](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)参照してください。
-
-::: zone-end
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts"} -->
-## Privileged Identity Management で Azure ロールに対するセキュリティ アラートを構成する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-alerts
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Privileged Identity Management (PIM) で Azure リソース ロールに対するセキュリティの警告を構成する方法を説明します。
-
-### 概要
-
-Microsoft Entra ID の組織内で疑わしいアクティビティや危険なアクティビティが行われると、Privileged Identity Management (PIM) によりアラートが生成されます。 アラートがトリガーされると、[アラート] ページに表示されます。
-
-注
-
-Privileged Identity Management の 1 つのイベントで、複数の受信者 (担当者、承認者、管理者) 宛の電子メール通知を生成できます。 1 つのイベントごとに送信される通知の最大数は 1,000 です。 受信者の数が 1,000 人を超える場合は、最初の 1,000 人の受信者のみが電子メール通知を受信します。 この制限により、他の担当者、管理者、または承認者が Microsoft Entra ID と Privileged Identity Management でアクセス許可を使用できなくなります。
-
-[Image: アラート、リスク レベル、および数を一覧表示するページのスクリーンショット。]
-
-### アラートを確認する
-
-アラートを選択して、アラートをトリガーしたユーザーまたはロールの他に解決策のガイダンスを示すレポートを表示します。
-
-[Image: 最終スキャン時刻、説明、軽減手順、タイプ、重大度、セキュリティへの影響、および次回の防止方法を示すアラート レポートのスクリーンショット。]
-
-### 警告
-
-| アラート: | 重大度 | トリガー | 推奨 |
-| --- | --- | --- | --- |
-| **リソースに割り当てられている所有者が多すぎます** | ミディアム | 所有者ロールを持っているユーザーが多すぎます。 | リストに表示されているユーザーを見直して、数人のユーザーに低い特権ロールを再割り当てします。 |
-| **リソースに割り当てられている永続的な所有者が多すぎます** | ミディアム | ロールに永続的に割り当てられているユーザーが多すぎます。 | リストに表示されているユーザーを見直して、数人のユーザーにロールを使用するにはアクティブ化が必要であるように再割り当てします。 |
-| **重複したロールが作成されました** | ミディアム | 複数のロールが同じ条件を持っています。 | これらのロールのいずれかのみを使用します。 |
-| **ロールが Privileged Identity Management の外部に割り当てられている** | 高い | ロールが、Azure IAM リソースまたは Azure Resource Manager API を使用して直接管理されています。 | リスト内のユーザーを確認し、Privileged Identity Management の外部で割り当てられた特権ロールから、これらのユーザーを削除します。 |
-
-注
-
-**Privileged Identity Management アラートの外部でロールが割り当てられている**場合は、重複する通知が発生する可能性があります。 これらの重複は、主に、通知が再び送信される潜在的なライブ サイト インシデントに関連している可能性があります。
-
-#### 重大度
-
-- **高**: ポリシー違反のため直ちに対処が必要です。
-- **中**: 早急の対処は必要ありませんが、ポリシー違反の可能性が通知されています。
-- **低**: 早急な対処は必要ありませんが、望ましいポリシー変更が提案されています。
-
-### セキュリティ アラート設定の構成
-
-次の手順に従って、Privileged Identity Management で Azure ロールに対するセキュリティ アラートを構成します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)以上としてサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。 サブスクリプション &gt;**Alerts**&gt;**Setting** を選択します。 ダッシュボードに [Privileged Identity Management] タイルを追加する方法については、「[Privileged Identity Management の使用開始](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-getting-started)」を参照してください。
-
-    [Image: [設定] が強調表示されている [アラート] ページのスクリーンショット。]
-3. さまざまなアラートの設定を環境に合わせてカスタマイズし、自社のセキュリティ目標に合致させます。
-
-    [Image: アラートの設定のスクリーンショット。]
-
-注
-
-"ロールは Privileged Identity Management の外部で割り当てられています" アラートは、Azure サブスクリプション用に作成されたロールの割り当てに対してトリガーされ、管理グループ、リソース グループ、またはリソース スコープでのロールの割り当てにはトリガーされません。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings"} -->
-## PIM で Azure リソース ロールの設定を構成する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-11-17
-- Summary: アクティブ化とロール割り当ての要件を管理するために、Microsoft Entra Privileged Identity Management (PIM) で Azure リソース ロールの設定を構成する方法について説明します。
-
-### 概要
-
-Microsoft Entra の一部である Microsoft Entra ID の Privileged Identity Management (PIM) では、ロール設定によりロールの割り当てプロパティが定義されます。 これらのプロパティには、多要素認証とアクティブ化の承認要件、割り当ての最大期間、通知設定が含まれます。 この記事では、ロール設定を構成し、承認ワークフローを設定して、特権を昇格させる要求を承認または拒否できるユーザーを指定する方法を説明します。
-
-リソースの PIM ロール設定を管理するには、所有者またはユーザー アクセス管理者ロールが必要です。 ロールの設定は、ロールごとおよびリソースごとに定義されます。 同じロールに対するすべての割り当ては、同じロール設定に従います。 あるロールのロール設定は、別のロールのロール設定とは独立しています。 あるリソースのロール設定は、別のリソースのロール設定とは独立しています。 たとえば、**サブスクリプション**など、上位レベルで構成されたロール設定は、**リソース グループ**などの下位レベルには継承されません。
-
-PIM ロールの設定は、PIM ポリシーとも呼ばれます。
-
-### ロールの設定を開く
-
-Azure リソース ロールの設定を開くには:
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。 管理するリソースの種類を選択できます。 [管理グループ] ドロップダウンまたは [サブスクリプション] ドロップダウンから開始し、**[リソース グループ]** または **[リソース]** を必要に応じて選択します。
-
-    [Image: Privileged Identity Management で検出されたAzureリソースの一覧を示すスクリーンショット。]
-3. PIM ロール設定を構成する必要があるリソースを選択します。
-4. **[設定]** を選択します。 選択したリソースの PIM ポリシーの一覧を表示します。
-
-    [Image: 選択したリソースの PIM ポリシーの一覧を示すスクリーンショット。]
-5. 構成するロールまたはポリシーを選択します。
-6. **[編集]** を選んでロール設定を更新します。
-7. **[更新]** を選択します。
-
-### ロールの設定
-
-このセクションでは、ロール設定のオプションについて説明します。
-
-#### アクティブ化の最大期間
-
-**[アクティブ化の最大期間]** スライダーを使用して、ロールの割り当てのアクティブ化要求が、有効期限が切れるまでアクティブなままである最大時間 (時間単位) を設定します。 1 から 24 時間の範囲の値を指定できます。
-
-#### 最小特権ロールのアクティブ化を許可する (プレビュー)
-
-**最小特権ロールのアクティブ化を許可**すると、資格のあるユーザーは、使用可能な低い特権Azureリソース ロールを選択できます。 低い特権ロールのアクセス許可は、ユーザーが対象とするロールのアクセス許可のサブセットである必要があります。 ユーザーが対象となるロールのポリシーでこの設定を構成します。
-
-的確なロールのポリシーは、ユーザーがより権限の低いロールを選択した場合であっても、承認、認証、正当性確認、アクティブ化の最大期間を規定します。 選択したロールのポリシーは、このアクティブ化のこれらのコントロールを置き換えません。
-
-たとえば、リソース グループの **共同作成者** の資格を持つユーザーは、そのスコープで **閲覧者** を選択できます。 共同作成者ポリシーで承認、認証、正当な理由が必要であり、アクティブ化が 2 時間に制限されている場合でも、これらのコントロールは閲覧者のアクティブ化に適用されます。
-
-1. ユーザーが対象となる Azure リソース ロールの ロール設定を開き、[**編集**] を選択します。
-2. [ **アクティブ化** ] タブで、[ **最小特権ロールのアクティブ化を許可する**] を選択します。
-3. 残りのアクティブ化コントロールを確認し、[ **更新** ] を選択してポリシーを保存します。
-
-[Image: [最小特権ロールのアクティブ化を許可する] が有効になっているAzure リソース ロールの [アクティブ化] タブのスクリーンショット。]
-
-[マイ アクセス ポータル](https://learn.microsoft.com/ja-jp/entra/id-governance/my-access-portal-overview)では、ユーザーは[低い特権ロールを選択](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access)できます。 手動選択では、Microsoft Security Copilotは必要ありません。 ユーザー Security Copilot使用できる場合は、アクティブ化要求を送信する前に、必要に応じてロールの推奨事項を要求できます。
-
-#### アクティブ化の際に多要素認証を要求する
-
-ロールの資格を持つユーザーに対して、アクティブにする前に Microsoft Entra ID の多要素認証機能を使うことで、自分が誰であるかを証明するように要求することができます。 多要素認証は、データやアプリケーションへのアクセスを保護するのに役立ちます。 第 2 の形式の認証を使用して、別のセキュリティのレイヤーが提供されます。
-
-ユーザーは、強力な資格情報で認証を行った場合、またはこのセッションで以前に多要素認証を提供した場合には、多要素認証を求められないことがあります。
-
-アクティブ化の際にユーザーが認証を提供することを必須にすることが目的である場合は、[\[On activation, require Microsoft Entra 条件付きアクセス authentication context\] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) を [\[認証強度\]](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-strengths) と一緒に使用できます。 これらのオプションでは、ユーザーはアクティブ化の際に、マシンへのサインインに使用した方法とは異なる方法を使用して認証する必要があります。
-
-たとえば、ユーザーが Windows Hello for Business を使ってマシンにサインインする場合は、**[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** と **[認証強度]** を使って、ロールのアクティブ化時に Microsoft Authenticator を使ってパスワードレス サインインを行うように、ユーザーに要求できます。
-
-この例では、ユーザーは Microsoft Authenticator によるパスワードレス サインインを 1 回提供した後は、このセッションでの次のアクティブ化は別の認証なしで行うことができます。 Microsoft Authenticator でのパスワードレス サインインは、既にトークンの一部になっています。
-
-すべてのユーザーに対して Microsoft Entra ID の多要素認証機能を有効にします。 詳細については、「[Microsoft Entra 多要素認証の展開を計画する](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-mfa-getstarted)」を参照してください。
-
-#### アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する
-
-ロールの資格を持つユーザーに条件付きアクセス ポリシーの要件を満たすことを要求できます。 たとえば、認証強度を通じて適用される特定の認証方法を使用すること、Intune 準拠デバイスからロールを昇格させること、使用条件に準拠することなどをユーザーに要求できます。
-
-この要件を適用するには、条件付きアクセス認証コンテキストを作成します。
-
-1. この認証コンテキストの要件を適用する条件付きアクセス ポリシーを構成します。
-2. ロールの PIM 設定で認証コンテキストを構成します。
-
-    [Image: [ロール設定 Attestation Reader の編集] ページを示すスクリーンショット。]
-
-PIM 設定で **[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** が構成されている場合、条件付きアクセス ポリシーは、ユーザーがアクセス要件を満たすために満たす必要がある条件を定義します。
-
-つまり、条件付きアクセス管理者やセキュリティ管理者など、条件付きアクセス ポリシーを管理するアクセス許可を持つセキュリティ プリンシパルは、要件の変更や削除を行ったり、資格を持つユーザーがロールをアクティブ化するのをブロックしたりすることができます。 条件付きアクセス ポリシーを管理できるセキュリティ プリンシパルは、高度な特権を持つと見なし、それに応じて保護する必要があります。
-
-PIM 設定で認証コンテキストを構成する前に、認証コンテキストの条件付きアクセス ポリシーを作成して有効にすることをお勧めします。 PIM 設定で構成された認証コンテキストを対象とする条件付きアクセス ポリシーがテナント内に存在しない場合、[\[On activation, require multifactor authentication\] (アクティブ化の際に、多要素認証を要求する)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings#on-activation-require-multifactor-authentication) 設定が設定されるため、PIM ロールのアクティブ化時に、バックアップ保護メカニズムとして Microsoft Entra ID の多要素認証機能が必要になります。
-
-このバックアップ保護メカニズムは、構成ミスによって、条件付きアクセス ポリシーの作成前に PIM 設定が更新された場合にのみ、保護するように設計されています。 条件付きアクセス ポリシーがオフになっている、レポート専用モードになっている、または資格を持つユーザーがポリシーから除外されている場合、このバックアップ保護メカニズムはトリガーされません。
-
-すべてのロールのアクティブ化に再認証を適用するには、**セッション制御**の下でサインイン頻度を **[毎回**] に設定して、認証コンテキストを対象とする条件付きアクセス ポリシーを構成します。 これにより、ユーザーは、アクティブなセッションを持っていても、特権ロールをアクティブ化するたびに再認証する必要があります。
-
-[Image: Microsoft Entra 条件付きアクセス認証コンテキスト オプションが選択されている [ロール設定の編集] ページを示すスクリーンショット。]
-
-ユーザーが 1 つのロールのアクティブ化を再認証すると、10 分のウィンドウが適用されます。 ユーザーがこのウィンドウ内で別の有資格ロールをアクティブ化した場合、再認証を求めるメッセージは表示されません。 10 分間の期間は、Microsoft Entra ロール、Azure リソース ロール、グループの PIM に適用されます。
-
-ユーザーが認証コンテキストで構成された有資格ロールをアクティブ化すると、"条件付きアクセス ポリシーが有効になっており、追加の検証が必要になる場合があります。 クリックして続行します。"その後、ユーザーは、条件付きアクセス ポリシーで定義されている再認証を完了するようにリダイレクトされます。
-
-[Image: 追加の検証を必要とする条件付きアクセス ポリシー バナーが表示された [ロールのアクティブ化] ページを示すスクリーンショット。]
-
-**[On activation, require Microsoft Entra 条件付きアクセス authentication context] (アクティブ化の際に、Microsoft Entra 条件付きアクセス認証コンテキストを要求する)** 設定では、ユーザーがロールをアクティブにするときに満たす必要がある認証コンテキスト要件を定義します。 ロールがアクティブ化された後、ユーザーはアクセス許可を使用するために別のブラウズ セッション、デバイス、または場所を使用できます。
-
-たとえば、ユーザーは Intune 準拠デバイスを使用してロールをアクティブ化できます。 ロールがアクティブ化された後、Intune 非準拠の別のデバイスから同じユーザー アカウントにサインインし、そこから以前にアクティブ化されたロールを使用できます。
-
-このような状況を防ぐために、条件付きアクセス ポリシーのスコープを設定して、資格を持つユーザーに特定の要件を直接適用できます。 たとえば、特定のロールの資格を持つユーザーに対して、常に Intune 準拠のデバイスを使用するように要求できます。
-
-条件付きアクセス認証コンテキストの詳細については、「[条件付きアクセス: クラウド アプリ、アクション、認証コンテキスト](https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context)」を参照してください。
-
-#### アクティブ化の正当な理由を要求する
-
-ユーザーが資格のある割り当てをアクティブにするときに、業務上の正当な理由を入力するように要求できます。
-
-#### アクティブ化時にチケット情報を要求する
-
-ユーザーが資格のある割り当てをアクティブにするときに、サポート チケット番号を入力するように要求できます。 このオプションは情報のみのフィールドです。 チケット システムの情報との相関関係は適用されません。
-
-#### アクティブ化の承認を必須にする
-
-適格な割り当てのアクティブ化には承認を要求できます。 承認者はロールを持っている必要はありません。 このオプションを使用する場合は、1 人以上の承認者を選択する必要があります。 少なくとも 2 人の承認者を選択することをお勧めします。 既定の承認者はいません。
-
-承認の詳細については、「[Privileged Identity Management で Microsoft Entra ロールに対する要求を承認または拒否する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-approval-workflow)」を参照してください。
-
-#### 割り当て期間
-
-ロールの設定を構成するときに、割り当ての種類 ("対象" と "アクティブ") ごとに 2 つの割り当て期間オプションから選択できます。 これらのオプションは、Privileged Identity Management でユーザーがロールに割り当てられるときの既定の最大期間になります。
-
-これらの資格のある割り当て期間オプションからいずれかを選択できます。
-
-| 設定 | 説明 |
-| --- | --- |
-| 永続的な有資格割り当てを許可する | リソース管理者は、永続的に有効な割り当てを指定することができます。 |
-| 資格のある割り当てが次の期間後に期限切れになる | リソース管理者は、すべての資格のある割り当てに、開始日と終了日の指定を必須にすることができます。 |
-
-また、これらのアクティブな割り当て期間オプションからいずれかを選択できます。
-
-| 設定 | 説明 |
-| --- | --- |
-| 永続的なアクティブ割り当てを許可する | リソース管理者は、永続的にアクティブな割り当てを行うことができます。 |
-| アクティブな割り当てが次の期間後に期限切れになる | リソース管理者は、すべてのアクティブな割り当てに、開始日と終了日の指定を必須にすることができます。 |
-
-グローバル管理者と特権ロール管理者は、指定された終了日を持つすべての割り当てを更新できます。 これに対し､ユーザーは[ロールの割り当てを延長または更新する](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend)セルフサービス要求を開始することができます｡
-
-#### アクティブな割り当てに多要素認証を要求する
-
-管理者が (資格のある割り当てではなく) アクティブな割り当てを作成するときに、多要素認証を行うように要求できます。 ユーザーがロールの割り当てを使うときは、ロールが割り当てられた時点からロール内で既にアクティブになっているため、Privileged Identity Management で多要素認証を強制することはできません。
-
-管理者は、強力な資格情報で認証を行った場合、またはこのセッションで以前に多要素認証を提供した場合には、多要素認証を求められないことがあります。
-
-#### 現在の割り当ての正当化を求める
-
-ユーザーが (資格のある割り当てではなく) アクティブな割り当てを作成するときに、業務上の正当な理由を入力するように要求できます。
-
-**[ロールの設定]** ページの **[通知]** タブで、Privileged Identity Management によって、通知を受信するユーザーとユーザーが受信する通知をきめ細かく制御できます。
-
-- **メールをオフにする**: 既定の受信者チェックボックスをオフにして他の受信者を削除することで、特定のメールをオフにすることができます。
-- **指定したメール アドレスにメールを制限する**: 既定の受信者に送信されるメールをオフにするには、既定の受信者のチェック ボックスをオフにします。 その後で、受信者として他のメール アドレスを追加できます。 複数のメール アドレスを追加する場合は、セミコロン (;) で区切ります。
-- **既定の受信者と他の受信者の両方にメールを送信する**: 既定の受信者と別の受信者の両方にメールを送信できます。 既定の受信者のチェック ボックスをオンにし、他の受信者のメール アドレスを追加します。
-- **重要なメールのみ**: メールの種類ごとに、重要なメールのみを受信するチェック ボックスをオンにできます。 メールで即時のアクションが求められている場合にのみ、指定された受信者に、Privileged Identity Management によって引き続きメールが送信されます。 たとえば、ユーザーにロールの割り当てを延長するよう求めるメールはトリガーされません。 管理者に延長要求の承認を要求するメールはトリガーされます。
-
-注
-
-Privileged Identity Management の 1 つのイベントで、複数の受信者 (担当者、承認者、管理者) 宛の電子メール通知を生成できます。 1 つのイベントごとに送信できる通知の最大数は 1000 です。 受信者の数が 1000 を超える場合は、最初の 1000 人の受信者のみが電子メール通知を受け取ります。 これにより、他の担当者、管理者、または承認者が Microsoft Entra ID と Privileged Identity Management でアクセス許可を使用できなくなります。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources"} -->
-## PIM で管理する Azure リソースを検出する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-discover-resources
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Privileged Identity Management (PIM) で管理する Azure リソースを検出する方法を説明します。
-
-### 概要
-
-Microsoft Entra ID の Privileged Identity Management (PIM) を使用して、Azure リソースの保護を向上させることができます。 これは以下に対して役立ちます。
-
-- 既に Privileged Identity Management を使用して Microsoft Entra ロールを保護している組織
-- 運用リソースをセキュリティで保護しようとしている管理グループとサブスクリプションの所有者
-
-Privileged Identity Management を Azure リソース用に初めて設定するときは、Privileged Identity Management を使用して保護するリソースを検出して選択する必要があります。 Privileged Identity Management でリソースを検出する場合、PIM は、リソースのユーザー アクセス管理者として割り当てられた PIM サービス プリンシパル (MS-PIM) を作成します。 Privileged Identity Management を使用して管理できるリソースの数に制限はありません。 ただし、最も重要な運用リソースから始めます。
-
-注
-
-PIM では、オンボードを必要とせず、テナント内の Azure リソースを自動的に管理できるようになりました。 更新されたユーザー エクスペリエンスでは、最新の PIM ARM API が使用されるため、管理する適切なスコープを選択する際のパフォーマンスと細分性が向上します。 PIM で **Azure リソース** に移動する場合、新しいエクスペリエンスが既定です。 この記事の手順では、従来のエクスペリエンスについて説明します。 新しいエクスペリエンスとレガシ エクスペリエンスを切り替えるには、Azure リソース ページの上部にあるバナー リンクを使用します。
-
-### 必要なアクセス許可
-
-ユーザー アクセス管理者や所有者ロールなど、Microsoft.Authorization/roleAssignments/write 権限がある管理グループまたはサブスクリプションを表示し、管理できます。 サブスクリプションの所有者ではなく、グローバル管理者であり、管理する Azure サブスクリプションまたは管理グループが表示されない場合は、アクセス権を [昇格してリソースを管理](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/elevate-access-global-admin)できます。
-
-### リソースを探索する
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
-2. **ID ガバナンス**&gt;**Privileged Identity Management**&gt;**Azure リソース**を参照します。
-
-    Azure リソースの Privileged Identity Management を初めて使用する場合は、[ **リソースの検出** ] ページが表示されます。
-
-    [Image: [リソースの検出] ウィンドウのスクリーンショット。初めてのエクスペリエンスでリソースが一覧表示されていません。]
-
-    組織内の別の管理者が Privileged Identity Management で既に Azure リソースを管理している場合は、現在管理されているリソースの一覧が表示されます。
-
-    [Image: 現在管理されているリソースが一覧表示されている [リソースの検出] ペインのスクリーンショット。]
-3. [ **リソースの検出** ] を選択して検出エクスペリエンスを起動します。
-
-    [Image: [検出] ウィンドウに、サブスクリプションや管理グループなど、管理できるリソースの一覧を示すスクリーンショット]
-4. [ **検出** ] ページで、[ **リソース状態フィルター** ] と **[リソースの種類の選択]** を使用して、書き込みアクセス許可がある管理グループまたはサブスクリプションをフィルター処理します。 最初は **All** から始めるのが最も簡単です。
-
-    管理グループまたはサブスクリプション リソースを検索して選択し、Privileged Identity Management で管理できます。 Privileged Identity Management で管理グループまたはサブスクリプションを管理する場合は、その子リソースも管理できます。
-
-    注
-
-    PIM で管理されている管理グループに新しい子 Azure リソースを追加すると、PIM で子リソースを検索することにより、それを管理対象にすることができます。
-5. 管理するアンマネージド リソースを選択します。
-6. [リソース  管理] を選択して、選択したリソースの管理を開始します。 PIM サービス プリンシパル (MS-PIM) は、リソースのユーザー アクセス管理者として割り当てられます。
-
-    注
-
-    管理グループまたはサブスクリプションは、いったん管理対象となったら、管理対象外にすることはできません。 これにより、別のリソース管理者が Privileged Identity Management 設定を削除できなくなります。
-
-    [Image: リソースが選択され、[リソースの管理] オプションが強調表示された [探索] ウィンドウ]
-7. 選択したリソースの管理のオンボードを確認するメッセージが表示された場合は、[ **はい**] を選択します。 その後、PIM は、リソースの下にあるすべての新規および既存の子オブジェクトを管理するように構成されます。
-
-    [Image: 選択したリソースを管理用にオンボードすることを確認するメッセージを示すスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards"} -->
-## PIM でのアクセス レビュー用のリソース ダッシュボード - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Microsoft Entra Privileged Identity Management (PIM) でアクセス レビューを実行するためにリソース ダッシュボードを使用する方法を説明します。
-
-### 概要
-
-Privileged Identity Management (PIM) でアクセス レビューを実行するためにリソース ダッシュボードを使用できます。 Microsoft Entra の一部である Microsoft Entra ID の [管理者ビュー] ダッシュボードには、次の 3 つの主要なコンポーネントがあります。
-
-- リソース ロールのアクティブ化のグラフィカル表現。
-- 割り当ての種類別のロールの割り当ての分布を表示するグラフ。
-- 新しいロールの割り当てに関する情報を含むデータ領域。
-
-[Image: グラフが表示された [管理者ビュー] のスクリーンショット。]
-
-[Image: データの一覧が表示された [管理者ビュー] ダッシュボードのスクリーンショット。]
-
-過去 7 日間のリソース ロールのアクティブ化がグラフィカルに表示されています。 このデータは、選択したリソースが対象となっていて、特に一般的なロール (所有者、共同作成者、ユーザー アクセス管理者) と、組み合わせられたすべてのロールのアクティブ化を表示しています。
-
-アクティブ化のグラフの片側には 2 つのグラフがあり、ユーザーとグループの両方のロール割り当ての分布が割り当ての種類ごとに表示されています。 グラフのスライスを選択すると、値が割合 (またはその逆) に変更されます。
-
-グラフの下には、過去 30 日間の新しいロール割り当てが行われたユーザーとグループの数と、合計の割り当て数の降順で並べ替えられたロールが一覧表示されます。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend"} -->
-## PIM で Azure リソース ロールの割り当てを更新する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-resource-roles-renew-extend
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Privileged Identity Management (PIM) で Azure リソース ロールの割り当てを延長または更新する方法について説明します。
-
-### 概要
-
-Microsoft Entra Privileged Identity Management (PIM) は、Azure リソースのアクセスと割り当てのライフサイクルを管理するための制御を提供します。 管理者は、開始時刻と終了日時のプロパティを使用してロールを割り当てることができます。 割り当てが終了すると、Privileged Identity Management は、影響を受けるユーザーまたはグループに電子メール通知を送信します。 また、リソースの管理者に電子メール通知を送信して、適切なアクセスが維持されるようにします。 アクセスが延長されていない場合でも、割り当てが更新され、有効期限が切れた状態で最大 30 日間表示される場合があります。
-
-### 誰が延長および更新できますか？
-
-ロールの割り当てを延長または更新できるのは、リソースの管理者だけです。 影響を受けるユーザーまたはグループは、有効期限が近づいているロールの拡張と、既に期限切れのロールの更新を要求できます。
-
-### 通知はいつ送信されますか?
-
-Privileged Identity Management は、有効期限が切れる 14 日以内および 1 日前に期限切れになる管理者および影響を受けるロールのユーザーまたはグループに電子メール通知を送信します。 割り当てが正式に期限切れになると、追加の電子メールが送信されます。
-
-管理者は、ロールの期限が近づいているか、既に期限切れのユーザーまたはグループが延長または更新を要求したときに通知を受け取ります。 特定の管理者が要求を解決すると、他のすべての管理者に解決の決定 (承認または拒否) が通知されます。 その後、要求しているユーザーまたはグループに決定が通知されます。
-
-### ロールの割り当てを拡張する
-
-次の手順では、ロールの割り当ての延長または更新を要求、解決、または管理するプロセスについて説明します。
-
-#### 自分で期限切れの割り当てを延長する
-
-ロールに割り当てられたユーザーは、期限切れのロールの割り当てを、リソースの [自分のロール ] ページの [有資格] タブまたは [アクティブな] タブ、および Privileged Identity Management ポータルの最上位レベルの [自分のロール] ページから直接延長できます。 ポータルでは、ユーザーは、今後 14 日以内に期限切れになる対象ロールまたはアクティブ (割り当て済み) ロールの延長を要求できます。
-
-[Image: [アクション] 列を持つ対象ロールが一覧表示されている [自分のロール] ページのスクリーンショット。]
-
-割り当ての終了日時が 14 日以内になると、Microsoft Entra 管理センターで **[延長** ] へのリンクがアクティブになります。 次の例では、現在の日付が 3 月 27 日であるとします。
-
-手記
-
-ロールに割り当てられたグループの場合は、割り当てを継承している 1 人のユーザーがグループの割り当てを延長できないように、**[延長]** リンクが利用できなくなっています。
-
-[Image: アクティブ化または拡張へのリンクを含むアクション列のスクリーンショット。]
-
-このロールの割り当ての延長を要求するには、[ **延長** ] を選択して要求フォームを開きます。
-
-[Image: [ロールの割り当ての延長] ウィンドウの [理由] ボックスのスクリーンショット。]
-
-元の割り当てに関する情報を表示するには、**割り当ての詳細**を展開します。 延長要求の理由を入力し、**[延長]** を選択します。
-
-手記
-
-拡張機能が必要な理由と、拡張機能を付与する必要がある期間 (この情報がある場合) の詳細を含めます。
-
-[Image: [割り当ての詳細] が展開されている [ロールの割り当ての延長] ペインのスクリーンショット。]
-
-リソース管理者は、しばらくすると、拡張機能の要求を確認することを要求する電子メール通知を受け取ります。 延長要求が既に送信されている場合は、ポータルに Azure 通知が表示されます。
-
-[Image: 保留中のロールの割り当て拡張機能が既に存在することを説明する通知のスクリーンショット。]
-
-**保留中の要求** ページに移動して、要求の状態を表示するか、キャンセルします。
-
-[Image: Azure リソースのスクリーンショット - 保留中の要求とキャンセルへのリンクが一覧表示された [保留中の要求] ページ。]
-
-#### 管理者が承認した拡張機能
-
-ユーザーまたはグループがロールの割り当てを延長する要求を送信すると、リソース管理者は、元の割り当ての詳細と要求の理由を含む電子メール通知を受け取ります。 通知には、管理者が承認または拒否するための要求への直接リンクが含まれています。
-
-管理者は、電子メールからのリンクに従うだけでなく、Privileged Identity Management 管理ポータルに移動し、左側のウィンドウで [要求の承認] を選択することで **、要求を承認** または拒否できます。
-
-[Image: Azure リソースのスクリーンショット - 承認または拒否する要求とリンクを一覧表示する [要求の承認] ページ。]
-
-管理者が **[承認** ] または **[拒否**] を選択すると、要求の詳細と、監査ログの業務上の正当な理由を提供するフィールドが表示されます。
-
-[Image: 要求者の理由、割り当ての種類、開始時刻、終了時刻、理由を含むロールの割り当て要求の承認のスクリーンショット。]
-
-ロールの割り当てを延長する要求を承認する場合、リソース管理者は新しい開始日、終了日、割り当ての種類を選択できます。 管理者が特定のタスクを完了するために制限付きアクセスを提供する場合は、割り当ての種類を変更することが必要になる場合があります (たとえば、1 日)。 この例では、管理者は割り当てを **Eligible** から **Active**に変更できます。 つまり、アクティブ化を要求することなく、要求者へのアクセスを提供できます。
-
-#### 管理者が開始した拡張機能
-
-ロールに割り当てられたユーザーがロールの割り当ての拡張機能を要求しない場合、管理者はユーザーに代わって割り当てを延長できます。 ロールの割り当ての管理拡張機能では承認は必要ありませんが、通知はロールの延長後に他のすべての管理者に送信されます。
-
-ロールの割り当てを拡張するには、Privileged Identity Management のリソース ロールまたは割り当てビューを参照します。 拡張機能を必要とする割り当てを見つけます。 次に、[アクション] 列の **[延長]** を選択します。
-
-[Image: Azure リソースの [割り当て] ページに、対象となるロールと拡張するリンクが一覧表示されているスクリーンショット。]
-
-### ロールの割り当てを更新する
-
-概念的には拡張機能を要求するプロセスと似ていますが、期限切れのロールの割り当てを更新するプロセスは異なります。 次の手順を使用すると、割り当てと管理者は、必要に応じて期限切れのロールへのアクセスを更新できます。
-
-#### 自己更新
-
-リソースにアクセスできなくなったユーザーは、最大 30 日間の期限切れの割り当て履歴にアクセスできます。 これを行うには、左側のウィンドウで **[マイ ロール** ] を参照し、[Azure リソース ロール] セクションの [ **期限切れのロール** ] タブを選択します。
-
-[Image: [自分のロール] ページの [期限切れのロール] タブのスクリーンショット。]
-
-表示されるロールの一覧は、既定で **対象ロール**です。 ドロップダウン メニューを使用して、割り当てられた有資格ロールとアクティブ割り当てロールを切り替えます。
-
-一覧のロールの割り当ての更新を要求するには、**更新** アクションを選択します。 次に、要求の理由を指定します。 リソース管理者が承認または拒否を決定するのに役立つ他のコンテキストや業務上の正当な理由に加えて、期間を提供すると便利です。
-
-[Image: [理由] ボックスが表示されている [ロールの割り当ての更新] ウィンドウのスクリーンショット。]
-
-要求が送信されると、リソース管理者にロールの割り当てを更新する保留中の要求が通知されます。
-
-#### 管理者が承認する
-
-リソース管理者は、電子メール通知のリンクから更新要求にアクセスするか、Microsoft Entra 管理センターから Privileged Identity Management にアクセスし、左側のウィンドウから **[要求の承認** ] を選択することでアクセスできます。
-
-[Image: Azure リソースのスクリーンショット - 承認または拒否する要求とリンクを一覧表示する [要求の承認] ページ。]
-
-管理者が **[承認]** または **[拒否]** を選択すると、要求の詳細が、監査ログ用の業務上の正当な理由を入力するフィールドと共に表示されます。
-
-[Image: 要求者の理由、割り当ての種類、開始時刻、終了時刻、理由を含むロールの割り当て要求の承認のスクリーンショット。]
-
-ロールの割り当てを更新する要求を承認する場合、リソース管理者は新しい開始日、終了日、割り当ての種類を入力する必要があります。
-
-#### 管理者による更新
-
-リソース管理者は、リソースの左側のナビゲーション メニューの **メンバー** タブから、期限切れのロールの割り当てを更新できます。 リソース管理者は、リソース ロールの [期限切れのロール] タブから **、期限切れの** ロールの割り当てを更新することもできます。
-
-期限切れになったすべてのロールの割り当ての一覧を表示するには、[メンバー] 画面で、[期限切れのロール]選択します。
-
-[Image: Azure リソースのスクリーンショット - 更新するリンクを含む期限切れのロールを一覧表示する [メンバー] ページ。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-roles"} -->
-## Privileged Identity Management で管理できないロール - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-roles
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Microsoft Entra Privileged Identity Management (PIM) で管理できないロールについて説明します。
-
-### 概要
-
-Microsoft Entra ID の Privileged Identity Management (PIM) を使って、すべての [Microsoft Entra ロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference)とすべての [Azure ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles)に対する Just-In-Time 割り当てを管理できます。 Azure ロールには、管理グループ、サブスクリプション、リソース グループ、リソースに関連付けられている組み込みロールとカスタム ロールが含まれます。 ただし、管理できないロールがいくつかあります。 この記事では、Privileged Identity Management で管理できないロールについて説明します。
-
-### 従来のサブスクリプション管理者ロール
-
-Privileged Identity Management では、次のクラシック サブスクリプション管理者ロールを管理することはできません。
-
-- アカウント管理者
-- サービス管理者
-- 共同管理者
-
-従来のサブスクリプション管理者ロールについて詳しくは、[Azure ロール、Microsoft Entra ロール、従来のサブスクリプション管理者ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles)に関する記事を参照してください。
-
-### Microsoft 365 管理者ロールについて
-
-PIM では、Exchange 管理者や SharePoint 管理者など、Microsoft Entra ロールと管理者ポータル エクスペリエンスのすべての Microsoft 365 ロールがサポートされますが、PIM は Exchange RBAC または SharePoint RBAC 内の特定のロールをサポートしていません。 これらの Microsoft 365 サービスの詳細については、[Microsoft 365 の管理者ロール](https://learn.microsoft.com/ja-jp/microsoft-365/admin/add-users/about-admin-roles)に関するページをご覧ください。
-
-注意
-
-Microsoft Entra 参加済みデバイスローカル管理者ロールのアクティブ化の遅延については、「[Microsoft Entra 参加済みデバイスでローカル管理者グループを管理する方法](https://learn.microsoft.com/ja-jp/entra/identity/devices/assign-local-admin#manage-the-microsoft-entra-joined-device-local-administrator-role)」を参照してください。
-
-注意
-
-PIM for Groups ではなく [Microsoft Entra ロールに PIM](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) を使用して、SharePoint、Exchange、または Microsoft Purview ポータルへの Just-In-Time アクセスを提供します。 詳細については、[グループの Privileged Identity Management (PIM)](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/concept-pim-for-groups#make-a-group-of-users-eligible-for-a-microsoft-entra-role)を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-security-wizard"} -->
-## Privileged Identity Management での Microsoft Entra ロールの検出と分析情報 (プレビュー) (以前のセキュリティ ウィザード) - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-security-wizard
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: 検出と分析情報 (以前のセキュリティ ウィザード) を使用すると、永続的な Microsoft Entra ロールの割り当てを Privileged Identity Management を使用した Just-In-Time 割り当てに変換できます。
-
-### 概要
-
-Microsoft Entra ID で Privileged Identity Management (PIM) を使用して組織内のロールの割り当てを管理する場合は、[ **検出と分析情報 (プレビュー)]** ページを使用して作業を開始できます。 この機能によって、組織内の特権ロールに割り当てられているユーザーと、PIM を使用して永続的なロールの割り当てを Just-In-Time 割り当てにすばやく変更する方法が示されます。 **探索と分析情報 (プレビュー)** では、永続的な特権ロールの割り当てを表示または変更できます。 これは分析ツールであり、アクション ツールです。
-
-### 検出と洞察 (プレビュー)
-
-組織で Privileged Identity Management の使用を開始する前に、すべてのロールの割り当てが永続になります。 ユーザーは特権を必要としない場合でも、常に割り当てられたロールに含まれます。 以前のセキュリティウィザードに代わる [Discovery and insights (preview)](検出と分析情報 (プレビュー)) には、特権ロールの一覧と、それらのロールに現在存在しているユーザーの数が表示されます。 1 人または複数のロールの割り当てに不慣れな場合、割り当てられたユーザーについて詳しく知るために、ロールの割り当てリストを表示できます。
-
-✔️ Microsoft では、グローバル [管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#global-administrator) ロールが永続的に割り当てられている 2 つのクラウド専用緊急アクセス アカウントを組織に付与することをお勧めします。 このようなアカウントは高い特権を持っており、特定のユーザーには割り当てられません。 アカウントは、通常のアカウントを使用できない緊急時、または他のすべての管理者が誤ってロックアウトされてしまう"ブレークグラス"シナリオに限定されます。これらのアカウントは、[緊急アクセスアカウントの推奨事項](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-emergency-access)に従って作成する必要があります。
-
-また、ユーザーに Microsoft アカウント (つまり、Skype、Outlook.com などの Microsoft サービスへのサインインに使用するアカウント) がある場合は、ロールの割り当ても永続的に維持してください。 ロールの割り当てをアクティブ化するために Microsoft アカウントを持つユーザーに多要素認証が必要な場合、ユーザーはロックアウトされます。
-
-### [Discovery and insights (preview)](検出と分析情報 (プレビュー)) を開く
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
-2. **ID ガバナンス**&gt;**特権 ID 管理**&gt;**Microsoft Entra ロール**&gt;**ディスカバリーと分析情報 (プレビュー)** にアクセスします。
-3. ページを開くと、検出プロセスが開始され、関連するロールの割り当てが検索されます。
-
-    [Image: Microsoft Entra ロールの検出と分析情報ページを示すスクリーンショット。]
-4. [ **グローバル管理者の削減**] を選択します。
-
-    [Image: [全体管理者の削減] アクションが選択された [検出と分析情報 (プレビュー)] を示すスクリーンショット。]
-5. グローバル管理者ロールの割り当ての一覧を確認します。
-
-    [Image: すべてのグローバル管理者を示す [ロール] ウィンドウを示すスクリーンショット。]
-6. [ **次へ** ] を選択して、対象にするユーザーまたはグループ **を選択し** 、[対象にする] または **[割り当ての削除**] を選択します。
-
-    [Image: ロールの対象にするメンバーを選択するオプションを含む、メンバーを対象ページに変換する方法を示すスクリーンショット。]
-7. 必要に応じて、すべてのグローバル管理者が自分のアクセス権を確認する必要があります。
-
-    [Image: [アクセス レビュー] セクションを示す [全体管理者] ページを示すスクリーンショット。]
-8. これらの変更のいずれかを選択すると、Azure の通知が表示されます。
-9. 他の特権ロールと**サービス プリンシパル ロールの**割り当てに対して上記の手順を繰り返すには、[**永続的なアクセスを排除**する] または [サービス プリンシパルの確認] を選択します。 サービス プリンシパルのロールの割り当てでは、ロールの割り当てのみを削除できます。
-
-    [Image: 永続的なアクセスを排除し、サービス プリンシパルを確認するための追加の洞察オプションを示すスクリーンショット。]
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/pim-troubleshoot"} -->
-## Privileged Identity Management で拒否されたリソース アクセスのトラブルシューティング - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-troubleshoot
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-04-23
-- Summary: Microsoft Entra Privileged Identity Management (PIM) でロールに関するシステム エラーのトラブルシューティング方法を説明します。
-
-### 概要
-
-Microsoft Entra ID の Privileged Identity Management (PIM) で問題が発生している場合は、この記事に記載されている情報がこれらの問題の解決に役立ちます。
-
-### Azure リソースへのアクセスが拒否されました
-
-#### 問題
-
-Azure リソースのアクティブな所有者またはユーザー アクセス管理者は、Privileged Identity Management 内で自分のリソースを見ることはできますが、資格のある割り当てを行ったり、リソース概要ページからロールの割り当ての一覧を表示したりするといったアクションを実行することはできません。 これらのアクションを実行すると、承認エラーが発生します。
-
-#### 原因
-
-この問題は、PIM サービス プリンシパルのユーザー アクセス管理者ロールが、誤ってサブスクリプションから削除された場合に発生する可能性があります。 Privileged Identity Management サービスが Azure リソースにアクセスするには、MS-PIM サービス プリンシパルに常に [ユーザー アクセス管理者ロール](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles#user-access-administrator) が割り当てられている必要があります。
-
-#### 解決方法
-
-サブスクリプション レベルで Privileged Identity Management サービス プリンシパル名 (MS-PIM) にユーザー アクセス管理者ロールを割り当てます。 この割り当てにより、Privileged Identity Management サービスは Azure リソースにアクセスできます。 要件に応じて、管理グループ レベルまたはサブスクリプション レベルでロールを割り当てます。 サービス プリンシパルの詳細については、「 [アプリケーションをロールに割り当てる」を](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-service-principal-portal#assign-a-role-to-the-application)参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions"} -->
-## PIM ロールのアクティブ化用にカスタム拡張機能を構成する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions
-- Service: entra-id-governance / privileged-identity-management
-- Article date: 2026-10-12
-- Summary: カスタム ビジネス ロジックをロールアクティブ化ワークフローに統合するために、Microsoft Entra Privileged Identity Management (PIM) でカスタム拡張機能を構成する方法について説明します。
-
-Microsoft Entra Privileged Identity Management (PIM) のカスタム拡張機能を使用すると、組織はカスタム ビジネス ロジックをロールのアクティブ化プロセスに統合できます。 これらの拡張機能は、PIM がポリシー評価中に呼び出す REST API として実装されます。 カスタム拡張機能はアクティブ化要求を評価し、アクティブ化を許可するか拒否するかを示す決定を PIM に返します。
-
-カスタム拡張機能を使用して以下を行います。
-
-- 内部システムに対してチケット番号を検証します。
-- 雇用状態やロールの適格性など、HR ベースのアクセス規則を適用します。
-- コンプライアンス ワークフローまたは監査システムを統合します。
-- ビジネス コンテキストに基づいて動的承認ロジックを適用します。
-- 手動承認後、PIM が割り当てをプロビジョニングする前に、非同期検証を実行します。
-- アクティブ化中に、コスト センターやプロジェクト コードなどの追加のビジネス コンテキストを収集します。
-
-カスタム拡張機能では、グループの PIM、Microsoft Entra ロールの PIM、Azure リソースの PIM がサポートされます。
-
-[Image: アクティブ化要求からポリシー評価、カスタム拡張機能 API、および外部サービスまでの PIM カスタム拡張機能アーキテクチャ フローを示す図。]
-
-### ライセンス要件
-
-PIM でカスタム拡張機能を使用するには、アクティブなMicrosoft Entra ID ガバナンスまたはMicrosoft Entra スイート ライセンスが必要です。 Microsoft Entra ID P2 だけでは、PIM カスタム拡張機能は含まれません。 詳細については、「[Microsoft Entra ID ガバナンス ライセンスの基礎](https://learn.microsoft.com/ja-jp/entra/id-governance/licensing-fundamentals)」を参照してください。
-
-### 前提条件
-
-- 少なくとも **特権ロール管理者** ロールが割り当てられていること。
-- HTTP POST 要求を受け入れ、PIM が想定する形式で評価応答を返す REST API エンドポイント。 API は任意の言語で構築でき、任意のプラットフォームでホストできます。
-- PIM とカスタム拡張機能エンドポイント間の通信をセキュリティで保護するためのMicrosoft Entra ID アプリケーション登録。
-- 操作に応じて必要な、次の委任された Microsoft Graph のアクセス許可:
-
-    | Operation | 権限（最小特権） |
-    | --- | --- |
-    | カスタム拡張機能を作成または更新する | `PrivilegedAccess-CustomExt.ReadWrite.All` |
-    | カスタム拡張機能を取得または一覧表示する | `PrivilegedAccess-CustomExt.Read.All` |
-
-### カスタム拡張機能のしくみ
-
-ユーザーがロールのアクティブ化要求を送信すると、PIM:
-
-1. 要求に適用されるロール管理ポリシーを評価します。
-2. カスタム拡張機能が該当するポリシー ステージ用に構成されている場合に、顧客がホストする REST エンドポイントを呼び出します。
-3. 拡張機能がアクティブ化を評価するために必要な要求情報を送信します。
-4. 拡張機能が顧客定義のビジネス ロジックを適用し、結果を返すのを待ちます。
-5. 監査と追跡可能性のために操作を記録します。
-6. 拡張機能の種類と返された結果に基づいて、要求を続行し、拒否し、自動承認し、または延期します。
-
-### 手順 1 - カスタム拡張機能エンドポイントを構築する
-
-PIM からの HTTP POST 要求を受け入れる REST API を構築します。 ロールのアクティブ化中、PIM は、アクティブ化を評価するために必要な情報を含む要求ペイロードをエンドポイントに送信します。 API は要求を評価し、アクティブ化を承認、自動承認、または拒否するかどうかを示す応答を返します。
-
-PIM が送信する要求モデルは、リソースの種類 (Microsoft Entra グループ、Microsoft Entra ロール、またはリソースAzureによって異なります。 次のセクションでは、使用されているリソースの種類に基づく例を示します。
-
-#### グループの PIM の要求モデル
-
-グループの PIM の要求モデルでは、PIM は `privilegedAccessGroupAssignmentScheduleRequest` オブジェクトを送信します。 完全なスキーマについては、「 [assignmentScheduleRequest の作成](https://learn.microsoft.com/ja-jp/graph/api/privilegedaccessgroup-post-assignmentschedulerequests)」を参照してください。
-
-```json
-{
-  "@odata.type": "#microsoft.graph.privilegedAccessGroupAssignmentScheduleRequest",
-  "id": "String (identifier)",
-  "status": "String",
-  "action": "String",
-  "justification": "String",
-  "principalId": "String",
-  "accessId": "String",
-  "groupId": "String",
-  "scheduleInfo": {
-    "@odata.type": "microsoft.graph.requestSchedule"
-  },
-  "ticketInfo": {
-    "@odata.type": "microsoft.graph.ticketInfo"
-  }
-}
-```
-
-#### Microsoft Entra ロール向け PIM の申請モデル
-
-Microsoft Entra ロールの PIM の要求モデルでは、PIM は `unifiedRoleAssignmentScheduleRequest` オブジェクトを送信します。 完全なスキーマについては、「 [roleAssignmentScheduleRequests の作成](https://learn.microsoft.com/ja-jp/graph/api/rbacapplication-post-roleassignmentschedulerequests)」を参照してください。
-
-```json
-{
-  "@odata.type": "#microsoft.graph.unifiedRoleAssignmentScheduleRequest",
-  "id": "String (identifier)",
-  "status": "String",
-  "action": "String",
-  "principalId": "String",
-  "roleDefinitionId": "String",
-  "directoryScopeId": "String",
-  "justification": "String",
-  "scheduleInfo": {
-    "@odata.type": "microsoft.graph.requestSchedule"
-  },
-  "ticketInfo": {
-    "@odata.type": "microsoft.graph.ticketInfo"
-  }
-}
-```
-
-#### Azure リソースの PIM の要求モデル
-
-AZURE リソースの PIM の要求モデルでは、PIM はロール割り当てスケジュール要求オブジェクトを送信します。 完全なスキーマについては、「 [ロールの割り当てスケジュール要求 - 作成」](https://learn.microsoft.com/ja-jp/rest/api/authorization/role-assignment-schedule-requests/create)を参照してください。
-
-```json
-{
-  "properties": {
-    "principalId": "aaaaaaaa-bbbb-cccc-1111-222222222222",
-    "principalType": "User",
-    "requestType": "SelfActivate",
-    "roleDefinitionId": "/subscriptions/{subscriptionId}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}",
-    "scope": "/subscriptions/{subscriptionId}",
-    "justification": "String",
-    "scheduleInfo": {
-      "startDateTime": "2020-09-09T21:35:27.91Z",
-      "expiration": {
-        "type": "AfterDuration",
-        "duration": "PT8H"
-      }
-    },
-    "ticketInfo": {
-      "ticketNumber": "String",
-      "ticketSystem": "String"
-    }
-  }
-}
-```
-
-#### 応答モデル
-
-カスタム拡張機能は、アクティブ化要求を評価した後、評価結果とサポートの詳細を含む PIM への応答を返す必要があります。
-
-| フィールド | タイプ | Description |
-| --- | --- | --- |
-| `evaluationId` | String | 評価用のカスタム拡張機能によって生成される一意の識別子。 この値は、追跡可能性のために PIM 監査に記録されます。 |
-| `evaluationOutcome` | String | 評価の結果。 事前承認延長機能では、`Approved`、`AutoApproved`、および`Denied` がサポートされます。 承認後拡張機能では、`approved`、`denied`、および`deferred`がサポートされます。 |
-| `reason` | List&lt;String&gt; | 評価結果を説明するメッセージ。 これらのメッセージは、要求が拒否されたときに UI に表示されます。 |
-
-次の例は、各結果の有効な応答ペイロードを示しています。
-
-**承認済み**: すべての検証チェックに合格し、通常の PIM ワークフローに従ってアクティベーションが進められます:
-
-```json
-{
-  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
-  "evaluationOutcome": "Approved",
-  "reason": ["Valid request"]
-}
-```
-
-**AutoApproved**: 要求は自動承認の条件を満たし、アクティブ化は手動の PIM 承認を必要とせずに続行されます。
-
-```json
-{
-  "evaluationId": "bbbb1111-cc22-3333-44dd-555555eeeeee",
-  "evaluationOutcome": "AutoApproved",
-  "reason": ["High severity incident for on-call engineer, bypass manual approval"]
-}
-```
-
-**拒否**: 1 つ以上の検証チェックが失敗し、PIM によってアクティブ化がブロックされます。
-
-```json
-{
-  "evaluationId": "cccc2222-dd33-4444-55ee-666666ffffff",
-  "evaluationOutcome": "Denied",
-  "reason": ["Requestor has not cleared Cloud Screening"]
-}
-```
-
-**遅延**: 承認後の延長には、決定を下すためにより多くの時間が必要です。 PIM は、拡張機能が `/updateRequest`を呼び出すまで要求を一時停止します。
-
-```json
-{
-  "evaluationId": "dddd3333-ee44-5555-66ff-777777aaaaaa",
-  "evaluationOutcome": "deferred",
-  "reason": ["Waiting for the change advisory board decision"]
-}
-```
-
-### 手順 2 - Microsoft Entra IDを使用してカスタム拡張機能サービスをセキュリティで保護する
-
-Microsoft Entra ID アプリケーションを登録し、トークン検証を構成することで、PIM とカスタム拡張機能 REST API 間の通信をセキュリティで保護します。
-
-#### 手順 2.A - カスタム拡張機能サービスのMicrosoft Entra ID アプリケーションを登録する
-
-カスタム拡張機能サービスは、Microsoft Entra ID アプリケーションによってサポートされている必要があります。 PIM では、このアプリ登録を使用してカスタム拡張機能エンドポイントに対する認証を行い、API のアクセス トークンを要求します。 Microsoft Entra ID アプリケーションを登録するには、次の手順に従います。
-
-1. [アプリケーション開発者](https://entra.microsoft.com)以上として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-developer)にサインインします。
-2. **Identity**&gt;**アプリケーション**&gt;**アプリの登録** に移動します。
-3. **新規登録**を選択します。
-4. わかりやすいアプリケーション名 (例: `Contoso PIM Custom Extension API`) を入力します。
-5. **[サポートされているアカウントの種類]** で、 **[この組織のディレクトリ内のアカウントのみ]** を選択します。
-6. このサービス間の登録には、リダイレクト URI は必要ありません。
-7. **登録**を選択します。
-
-##### アプリケーション ID URI を構成する
-
-アプリが作成されたら、アプリケーション ID URI を構成します。 アプリケーション ID URI のホスト名は、カスタム拡張機能エンドポイント URL のホスト名と一致する必要があります。
-
-1. アプリの登録を開き、[ **API の公開]** に移動します。
-2. [**アプリケーション ID URI**] の横にある **[設定**] を選択します。
-3. API を表す値を入力します。 URI は、アプリ登録のアプリケーション (クライアント) ID で終わる必要があります。 たとえば、カスタム拡張機能エンドポイントが `https://api.contoso.com/webhooks/entra-role-assignments` で、アプリケーション (クライアント) ID が `00001111-aaaa-2222-bbbb-3333cccc4444` の場合、アプリケーション ID URI を次のように設定します: `api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444`
-4. **保存**を選びます。 [Image: PIM カスタム拡張機能 API を保護するアプリ登録のスクリーンショット。]
-
-アプリケーション ID URI を保存します。 PIM でカスタム拡張機能を構成するときに、この値を `resourceId` として指定します。
-
-#### 手順 2.B - カスタム拡張機能への要求が PIM から送信されていることを確認する
-
-PIM は、カスタム拡張機能 REST API を呼び出すと、Microsoft Entra IDによって発行されたベアラー トークンを含む HTTP Authorization ヘッダーを送信します。 API に次のトークン検証チェックを実装します。
-
-- **アプリケーション要求の呼び出し** - `appid` 要求 (V1 トークンの場合) または `azp` 要求 (V2 トークンの場合) に `00001111-aaaa-2222-bbbb-3333cccc4444`値が含まれていることを検証します。 この値は、呼び出し元としてMicrosoft Entra Privileged Identity Managementを識別します。
-- **audience クレーム** - `aud` クレームに、アプリ登録用に構成したアプリケーション ID URI が含まれていることを検証します。
-- **発行者のクレーム** - `iss` のクレームに、ご利用のテナント用の Microsoft Entra 発行者 URL (`https://login.microsoftonline.com/{tenantId}/v2.0`) が含まれていることを確認してください
-
-### 手順 3 - PIM にカスタム拡張機能をオンボードする
-
-PIM がロールのアクティブ化要求中にエンドポイントを呼び出すことができるように、テナントにカスタム拡張機能を作成します。 拡張機能を作成するときは、エンドポイント PIM 呼び出し、そのエンドポイントのセキュリティ保護に使用されるMicrosoft Entra ID リソース、および拡張機能が適用される PIM リソースの種類を定義します。
-
-#### 委任されたMicrosoft Graphアクセス許可が必要です
-
-`PrivilegedAccess-CustomExt.ReadWrite.All`を使用して、カスタム拡張機能を作成または更新します。 `PrivilegedAccess-CustomExt.Read.All`を使用して、カスタム拡張機能の読み取りまたは一覧表示を行います。
-
-#### Microsoft Graphを使用してカスタム拡張機能を作成する
-
-カスタム拡張機能を作成するために、MICROSOFT Graph API `beta` エンドポイントに POST 要求を送信します。
-
-```http
-POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/customExtensions
-Content-Type: application/json
-```
-
-次の例では、グループの PIM 用のカスタム拡張機能を作成します。
-
-```json
-{
-  "@odata.type": "#microsoft.graph.roleManagementCustomCalloutExtension",
-  "displayName": "Role Assignment Ticket Validation",
-  "description": "Validates ticket info provided by requestor against ServiceNow",
-  "type": "postApproval",
-  "endpointConfiguration": {
-    "@odata.type": "#microsoft.graph.httpRequestEndpoint",
-    "targetUrl": "https://api.contoso.com/webhooks/entra-role-assignments"
-  },
-  "clientConfiguration": {
-    "@odata.type": "#microsoft.graph.customExtensionClientConfiguration",
-    "timeoutInMilliseconds": 10000,
-    "maximumRetries": 3
-  },
-  "authenticationConfiguration": {
-    "@odata.type": "#microsoft.graph.azureAdTokenAuthentication",
-    "resourceId": "api://api.contoso.com/a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1"
-  },
-  "resourceType": "entraGroups",
-  "customAttributes": [
-    "costCenter",
-    "projectCode"
-  ]
-}
-```
-
-Note
-
-そのコード スニペットのリソース ID には、使用する独自の ID を入力します。
-
-次の表では、カスタム拡張 API モデルのキー フィールドについて説明します。
-
-| フィールド | タイプ | Description |
-| --- | --- | --- |
-| `id` | String | カスタム拡張機能に割り当てられた一意の識別子。 |
-| `displayName` | String | 管理エクスペリエンスに表示されるカスタム拡張機能のフレンドリ名。 |
-| `description` | String | カスタム拡張機能の機能の説明。 |
-| `type` | String | PIM が拡張機能を呼び出す段階。 有効値は `preApproval` または `postApproval` です。 |
-| `endpointConfiguration` | Object | PIM が呼び出す HTTP エンドポイントの構成。 |
-| `endpointConfiguration.@odata.type` | String | エンドポイント構成の種類。 `#microsoft.graph.httpRequestEndpoint` を使用してください。 |
-| `endpointConfiguration.targetUrl` | String | カスタム拡張機能呼び出しを受信する HTTPS エンドポイント。 |
-| `clientConfiguration` | Object | エンドポイントへの呼び出しのタイムアウトと再試行の構成。 |
-| `clientConfiguration.@odata.type` | String | クライアント構成の種類。 `#microsoft.graph.customExtensionClientConfiguration` を使用してください。 |
-| `clientConfiguration.timeoutInMilliseconds` | Integer | PIM がエンドポイントの応答を待機する最大時間。 |
-| `clientConfiguration.maximumRetries` | Integer | 呼び出しが失敗した場合の再試行の最大数。 |
-| `authenticationConfiguration` | Object | エンドポイントの Microsoft Entra 認証構成。 |
-| `authenticationConfiguration.@odata.type` | String | 認証構成の種類。 `#microsoft.graph.azureAdTokenAuthentication` を使用してください。 |
-| `authenticationConfiguration.resourceId` | String | エンドポイントをセキュリティで保護するMicrosoft Entra アプリのアプリケーション ID URI。 |
-| `resourceType` | String | 拡張機能が適用される PIM プロバイダーを識別します。 |
-| `customAttributes` | 文字列コレクション | ロールのアクティブ化中に追加情報を収集し、拡張機能要求に含めるオプションの属性名。 |
-
-応答が成功すると、作成されたカスタム拡張オブジェクトを含む HTTP `201 Created` 状態コードが返されます。
-
-#### UI のウォークスルー
-
-Microsoft Entra 管理センターを使用してカスタム拡張機能を作成することもできます。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[特権ロール管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)としてサインインします。
-2. **Identity governance**&gt;**Privileged Identity Management**&gt;**Custom Extensions** に移動します。
-3. [ **カスタム拡張機能の作成] を選択します**。
-4. [ **基本** ] タブで、名前と説明を入力し、リソースの種類を選択します。
-5. カスタム拡張機能の種類として、**事前承認** または **承認後** を選択します。 postapproval 拡張機能は、手動承認の後、PIM が割り当てをプロビジョニングする直前に実行されます。
-
-    [Image: 新しい PIM カスタム拡張機能の [基本] タブのスクリーンショット。事前承認拡張機能と事後承認拡張機能の種類が含まれます。]
-6. [ **エンドポイントの構成** ] タブで、カスタム拡張機能エンドポイントのターゲット URL、タイムアウト、および最大再試行回数を入力します。
-
-    [Image: PIM カスタム拡張機能のエンドポイント構成のスクリーンショット。]
-7. [ **API 認証** ] タブで、カスタム拡張機能エンドポイントをセキュリティで保護するアプリケーション登録を選択します。
-
-    [Image: PIM カスタム拡張機能の API 認証構成のスクリーンショット。]
-8. [ **カスタム属性** ] タブで、アクティブ化時にユーザーが入力する必要がある追加の属性の名前を追加します。 詳細については、「 カスタム属性」を参照してください。
-
-    [Image: PIM カスタム拡張機能のカスタム属性構成のスクリーンショット。]
-9. [ **確認と作成** ] タブで、構成を確認し、[ **作成**] を選択します。
-
-    [Image: 新しい PIM カスタム拡張機能のレビュー ページのスクリーンショット。]
-
-カスタム拡張機能が作成されると、 **カスタム拡張機能** の一覧に表示されます。
-
-[Image: 作成後にPrivileged Identity Managementで使用できるカスタム拡張機能の一覧。]
-
-### 手順 4 - カスタム拡張機能を PIM ロール設定にリンクする
-
-カスタム拡張機能を導入したら、アクティブ化時に PIM がその拡張機能を呼び出す必要がある各ロールのロール設定に関連付けます。 グループのロール設定を更新するには、そのグループの所有者ロールが必要です。
-
-#### グループロール設定の PIM へのリンク
-
-カスタム拡張機能をグループ ロールにリンクするには、次の手順に従います。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)にサインインします。
-2. **Identity governance**&gt;**Privileged Identity Management** に移動します。
-3. **[グループ] を選択します**。
-4. ターゲット グループを選択し、ロール管理エクスペリエンスを開きます。
-5. [ **設定] を** 選択して、グループで使用可能なロールを表示します。
-
-    [Image: グループ ロールの設定のスクリーンショット。]
-6. **所有者**や**メンバー**など、構成するロールを選択し、ロールの設定を開きます。
-7. **[編集]** を選択します。
-8. **有効化するには事前承認済みのカスタム拡張機能を要求**または**有効化するには事後承認済みのカスタム拡張機能を要求**を選択します。
-9. このロールにリンクするカスタム拡張機能を選択します。
-10. 拡張機能を呼び出し、拒否または呼び出しの失敗を強制せずに結果を記録するには、 **監査モード**を有効にします。
-
-    [Image: 事前承認のカスタム拡張機能が選択されているグループ ロール設定のスクリーンショット。]
-11. [ **保存] を** 選択して、更新されたロール設定を適用します。
-
-保存すると、ロール設定の詳細ページで、カスタム拡張機能がリンクされていることを確認します。
-
-[Image: カスタム拡張機能のロール設定の詳細のスクリーンショット。]
-
-同様のプロセスに従って、カスタム拡張機能をAzureリソース ロールとMicrosoft Entra ディレクトリ ロールにリンクできます。
-
-### 手順 5 - ロールのアクティブ化フローを確認する
-
-構成が完了したら、ロールをアクティブ化し、PIM が API に要求を送信し、決定を強制することを確認することで、カスタム拡張機能が期待どおりに動作することを確認します。
-
-1. ロールの対象となるユーザーとして [Microsoft Entra 管理センター](https://entra.microsoft.com) にサインインします。
-2. **Privileged Identity Management** に移動し、カスタム拡張機能が構成されているロールをアクティブにします。
-3. 必要な根拠、チケット情報、およびカスタム属性を指定します。
-
-    [Image: チケット情報とカスタム属性を使用してロールをアクティブ化するスクリーンショット。]
-4. アクティブ化要求を送信します。
-5. API エンドポイントが PIM から POST 要求を受信することを確認します。
-6. PIM がカスタム拡張機能によって返される決定を強制していることを確認します。
-
-    - **承認済み**: アクティブ化は、他の承認手順を含め、通常の PIM ワークフローを通じて続行されます。
-    - **AutoApproved**: アクティブ化は、手動の PIM 承認を必要とせずに続行されます。
-    - **拒否**: アクティブ化はブロックされ、API 応答に含まれる理由メッセージが PIM UI に表示されます。
-
-    次の例は、チケット情報を検証したカスタム拡張機能によって拒否されたアクティブ化を示しています。
-
-    [Image: カスタム拡張機能がチケット番号を拒否したため、PIM のアクティブ化が拒否されたことを示すスクリーンショット。]
-
-### 承認前および承認後の延長
-
-承認前および承認後の拡張機能はブロッキングゲートですが、アクティブ化ワークフローの異なるポイントで実行されます。
-
-| 能力 | `preApproval` | `postApproval` |
-| --- | --- | --- |
-| 実行箇所 | 手動承認前 | 手動承認後、割り当てのプロビジョニングの直前 |
-| サポート対象の結果 | `Approved`、`Denied`、`AutoApproved` | `approved`、`denied`、`deferred` |
-| 手動承認をスキップする | はい、`AutoApproved` を使用します | いいえ、手動承認は既に完了しています |
-| 遅延評価 | No | はい、`/updateRequest`を通じて可能です。 |
-| ブロック | 手動による承認とプロビジョニング | 割り当てのプロビジョニング |
-| 一般的なシナリオ | コンプライアンスの事前審査、リスク評価、早期拒否、条件付き自動承認 | IT サービス管理の検証、セキュリティ スキャン、外部承認、非同期処理 |
-
-PIM 承認者が申請を確認する前に、事前承認延長機能を使用して申請を評価します。 組み込みの PIM 承認ステージの後、PIM が割り当てをプロビジョニングする前にカスタム ロジックを実行する必要がある場合は、postapproval 拡張機能を使用します。
-
-Note
-
-承認後の延長機能は、ロールのアクティブ化後に実行されません。 手動承認後、ロールの割り当てがプロビジョニングされる前に実行されます。
-
-#### 各拡張機能タイプの使い分け
-
-事前承認延長機能を使用して、次の操作を行います:
-
-- 人間の承認者が要求を確認する前に、コンプライアンスまたはリスク チェックを実行します。
-- 定義された条件を満たすリスクの低い要求を自動承認します。
-- 外部データに基づいて要求を早期に拒否します。
-- 明確に有効または無効な要求をフィルター処理することで、承認者のワークロードを減らします。
-
-承認後延長機能を使用して、次の処理を行います。
-
-- PIM 承認後に別のカスタム承認ワークフローを実行します。
-- アクセスを付与する前に、IT サービス管理チケットを確認してください。
-- セキュリティ スキャンまたはその他の実行時間の長いプロセスを実行します。
-- 決定を延期し、最終的な結果で後で PIM を実行します。
-
-#### 承認後の遅延評価を完了する
-
-事後承認延長機能は、決定に時間が必要な場合に `deferred` を返すことができます。 PIM は要求を `PostApprovalExtensionPendingEvaluation` 状態にし、ロールの割り当てをプロビジョニングしません。 非同期プロセスが完了すると、拡張機能は元のアクティブ化要求に対して `/updateRequest` を呼び出し、最終的な `approved` または `denied` の決定を渡します。
-
-拡張機能は、拡張機能用に構成されたのと同じMicrosoft Entraアプリ登録を使用して、コールバック API に対して認証する必要があります。 PIM は、呼び出し元のアプリケーション ID が登録済みアプリケーションと一致することを確認します。 コールバックは再び `deferred` を返すことはできません。
-
-遅延フローは次のように動作します。
-
-1. PIM は、手動承認後に承認後延長機能を呼び出します。
-2. 拡張機能は、より多くの時間を必要とするため、 `deferred` を返します。
-3. PIM は要求を `PostApprovalExtensionPendingEvaluation` に送信します。
-4. 拡張機能は、非同期で行われる検証または承認のプロセスを完了します。
-5. 拡張機能は、プロバイダー固有の `/updateRequest` エンドポイントを `approved` または `denied`で呼び出します。
-6. PIM はコールバックを検証し、割り当てをプロビジョニングまたは拒否します。
-
-##### Microsoft Entra ロール
-
-以下を使用してください。
-
-```http
-POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/{requestId}/updateRequest
-Content-Type: application/json
-```
-
-```json
-{
-  "evaluationOutcome": "approved",
-  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
-  "reason": "The external compliance system approved the request."
-}
-```
-
-##### グループ向け PIM
-
-以下を使用してください。
-
-```http
-POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{requestId}/updateRequest
-Content-Type: application/json
-```
-
-```json
-{
-  "evaluationOutcome": "denied",
-  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
-  "reason": "The external compliance system denied the request."
-}
-```
-
-##### Azureのリソース
-
-以下を使用してください。
-
-```http
-POST https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{requestId}/updateRequest?api-version=2020-10-01
-Content-Type: application/json
-```
-
-```json
-{
-  "evaluationOutcome": "denied",
-  "evaluationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
-  "reason": [
-    "The change advisory board rejected ticket CHANGE-9921."
-  ]
-}
-```
-
-##### コールバック エンドポイントの概要
-
-| Provider | エンドポイント |
-| --- | --- |
-| Microsoft Entra ロール | `POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignmentScheduleRequests/{requestId}/updateRequest` |
-| グループ向け PIM | `POST https://graph.microsoft.com/beta/identityGovernance/privilegedAccess/group/assignmentScheduleRequests/{requestId}/updateRequest` |
-| Azureのリソース | `POST https://management.azure.com/{scope}/providers/Microsoft.Authorization/roleAssignmentScheduleRequests/{requestId}/updateRequest?api-version=2020-10-01` |
-
-コールバック要求本文では、次のプロパティがサポートされています。
-
-| Property | Required | Description |
-| --- | --- | --- |
-| `evaluationOutcome` | Yes | 最終的な結果。 `approved`または`denied`を使用します；コールバックは`deferred`を返すことはできません。 |
-| `evaluationId` | Yes | 元の拡張機能の応答の相関 ID |
-| `reason` | No | 決定の理由（人が読める形式） Azure Resource Managerは文字列コレクションを受け入れます。Microsoft Graphは文字列を受け入れます。 |
-| `scheduleInfo` | No | Microsoft Graph のみ。 承認済みリクエストのオプションの更新済みアクティブ化スケジュール。 |
-
-返された HTTP 状態に基づいてコールバックの失敗を処理します。
-
-| HTTP 状態 | 原因 |
-| --- | --- |
-| `400 Bad Request` | 要求がコールバックを待機していないか、コールバックの結果が `approved` または `denied`ではありません。 |
-| `401 Unauthorized` | 呼び出し元のアプリケーションが、カスタム拡張機能に登録されているアプリと一致しません。 |
-| `404 Not Found` | 要求 ID が存在しません。 |
-
-### カスタム属性
-
-カスタム属性は、アクティブ化中に追加のキーと値のコンテキストを収集し、拡張要求に含めます。 コスト センター、プロジェクト コード、業務上の正当な理由カテゴリ、外部システムの識別子など、標準要求の一部ではない情報が拡張機能に必要な場合は、カスタム属性を使用します。
-
-拡張機能を作成するときに属性名を追加します。 アクティブ化中に、ユーザーは対応する値を入力します。 PIM は、プロバイダー固有の形式で値を送信します。
-
-#### Azureのリソース
-
-Azure リソース ロールの場合、PIM は`customAttributes`配列を送信します。
-
-```json
-{
-  "customAttributes": [
-    {
-      "attributeName": "costCenter",
-      "attributeValue": "CC-4521"
-    },
-    {
-      "attributeName": "projectCode",
-      "attributeValue": "PROJ-ALPHA"
-    }
-  ]
-}
-```
-
-#### Microsoft Entra ロール
-
-Microsoft Entra ロールの場合、PIM は JSON でエンコードされた`customData`文字列を送信します。
-
-```json
-{
-  "customData": "{\"costCenter\":\"CC-4521\",\"projectCode\":\"PROJ-ALPHA\"}"
-}
-```
-
-#### グループ向け PIM
-
-グループの PIM の場合、PIM は JSON でエンコードされた `customData` 文字列も送信します。
-
-```json
-{
-  "customData": "{\"costCenter\":\"CC-4521\",\"approverGroup\":\"finance-approvers\"}"
-}
-```
-
-| Provider | フィールド | Format |
-| --- | --- | --- |
-| Azureのリソース | `customAttributes` | `attributeName`オブジェクトと`attributeValue` オブジェクトの配列。 |
-| Microsoft Entra ロール | `customData` | JSON でエンコードされた文字列。 |
-| グループ向け PIM | `customData` | JSON でエンコードされた文字列。 |
-
-クエリ、ワークフロー、またはアクセス判定で使用する前に、API のカスタム属性の名前と値を検証します。
-
-### クイック リファレンス
-
-#### 拡張型の意思決定マトリックス
-
-| Scenario | `preApproval` | `postApproval` |
-| --- | --- | --- |
-| 承認者による承認前のコンプライアンス チェック | 最適 | 適用なし |
-| リスクの低いリクエストを自動承認する | 最適 | サポートしていません |
-| 外部データに基づいてブロックする | Supported | Supported |
-| PIM 承認後のカスタム承認 | 適用なし | 最適 |
-| コールバックを使用した非同期処理 | サポートしていません | 最適 |
-| プロビジョニング前のセキュリティ スキャン | 適用なし | 最適 |
-
-#### 評価結果のクイック リファレンス
-
-| 結果 | `preApproval`効果 | `postApproval`効果 | コールバック効果 |
-| --- | --- | --- | --- |
-| `Approved` / `approved` | 手動承認に進みます。 | プロビジョニングを続行します。 | 保留中の要求を解決し、ロールをプロビジョニングします。 |
-| `Denied` / `denied` | 要求を拒否します。 | 要求を拒否します。 | 保留中の要求を解決し、拒否します。 |
-| `deferred` | サポートされていません。 | 一時停止して `/updateRequest` を待機します。 | サポートされていません。コールバックは再度遅延実行することはできません。 |
-| `AutoApproved` | 手動承認をスキップします。 | サポートされていません。 | サポートされていません。 |
-
-#### Postapproval 要求の状態遷移
-
-次の表は、承認後の評価結果とコールバックの決定に基づいて要求の状態がどのように遷移するかを示しています。
-
-| 段階 | 結果 | 新しいステータス | 次のステップ |
-| --- | --- | --- | --- |
-| 承認後延長 | `approved` | 許可済み | PIM は割り当てを設定します。 |
-| 承認後延長 | `denied` | 拒否する | 要求は終了します。 |
-| 承認後延長 | `deferred` | `PostApprovalExtensionPendingEvaluation` | PIM は `/updateRequest`を待っています。 |
-| コールバック | `approved` | `PostApprovalExtensionAdminApproved` | PIM は割り当てを設定します。 |
-| コールバック | `denied` | `PostApprovalExtensionAdminDenied` | 要求は終了します。 |
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/reconciliation-overview"} -->
-## 調整の概要 - Microsoft Entra ID ガバナンス - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/reconciliation-overview
-- Service: entra-id-governance / entitlement-management
-- Article date: 2026-08-31
-- Summary: Microsoft Entra ID ガバナンスの調整によって、アクセスドリフトの可視性、適用、および修復がどのように提供されるかについて説明します。
-
-調整は、アプリケーション、グループ、およびディレクトリへのアクセスをガバナンス ポリシーに合わせて維持するのに役立つ ID ガバナンス機能です。
-
-Microsoft Entra ID ガバナンスでは、[アクセス ポリシー](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-applications-define)は、アクセス パッケージとエンタイトルメント管理の割り当てを通じてリソースにアクセスする必要があるユーザーを定義します。 管理者がユーザーをグループに直接割り当てたり、アプリケーション所有者がローカル アカウントを作成したり、スクリプトでディレクトリのアクセス許可を変更したりすると、これらのポリシーの外部で変更が発生する可能性があります。 照合により、管理者はアクセスの整合性が取れていない箇所を把握し、強制適用が可能な場合はドリフトを防止し、アクセスを再びガバナンス下に置く方法を判断できます。
-
-### アクセスのドリフト
-
-アクセス ドリフトは、管理されたアクセス ポリシーと実際のリソース割り当ての間の相違です。 時間の経過と同時に、管理されていない変更によって、ユーザーが不要になったアクセス権を保持したり、ポリシー承認なしでアクセス許可を持ったりするギャップが生じる可能性があります。
-
-通常、アクセス ドリフトは次のパターンによって発生します。
-
-- **アンマネージド リソースの割り当て**: ユーザーは、関連付けられたアクセス パッケージの割り当てまたは承認プロセスなしで、グループまたはエンタープライズ アプリケーションに直接追加されます。
-- **リソースの割り当てがない**: ユーザーはアクティブなアクセス パッケージの割り当てを持っていますが、対応するグループ メンバーシップまたはアプリケーションの割り当てが削除されたか、適用に失敗しました。
-- **孤立アカウントとローカル アカウント**: ターゲット アプリケーションまたはディレクトリにアカウントが存在し、Microsoft Entra IDに対応する ID または割り当てがありません。
-
-未対応の誤差により、ガバナンス制御が損なわれ、コンプライアンス監査が複雑になり、組織のリソース全体のセキュリティ リスクが高まる可能性があります。
-
-### 調整機能
-
-調整機能を使用すると、2 つの質問に答えるのに役立ちます。アクセスが調整外である場所と、アクセスをアラインメントに戻す方法です。
-
-- **可視性** 機能は、ガバナンス ポリシーと一致しないアクセスを検出して監視するのに役立ちます。
-- **強制と修復** の機能は、未承認の変更を防いだり、発生後の誤差を修正したりして、アクセスを調整し続けるのに役立ちます。
-
-これらのカテゴリは常にシーケンシャルとは限りません。適切なアプローチは、組織やリソースによって異なる場合があります。 組織では、可視性を使用して、多くのリソース間の既存のドリフトを把握し、適用を使用して機密性の高いリソースのドリフトを防ぎ、ソースでドリフトを防ぐことができない場合は修復を使用できます。
-
-### 可視化機能
-
-可視性機能は、実際のアクセスが管理されたアクセスと一致しない場所を示します。 可視性機能を使用して、アンマネージド アクセス、不足している割り当て、ガバナンス ポリシーとリソースの状態間の誤差を見つけます。
-
-#### ターゲット アプリケーションでのアカウント検出
-
-アカウント検出では、ターゲット アプリケーションが評価され、Microsoft Entra IDプロビジョニングの前または外部で作成された既存のユーザー アカウントが検索されます。 検出プロセスはターゲット システムをスキャンし、アカウントを次の 3 つのカテゴリに分類します。
-
-- **ローカル アカウント**: Microsoft Entra IDで一致する ID を持たないターゲット アプリケーション内のアカウント。
-- **未割り当てユーザー**: 現在アプリケーションに割り当てられていないMicrosoft Entra ID ユーザーと一致するアカウント。
-- **割り当てられたユーザー**: プロビジョニング サービスによって割り当てられ、管理されているMicrosoft Entra ID ユーザーと一致するアカウント。
-
-検出されたアカウントを分類すると、管理者は管理されていないアカウントをガバナンス ワークフローにオンボードしたり、古いアクセスを削除したりできます。 アカウント検出の構成の詳細については、アカウント検出を使用 [したターゲット アプリケーションでの ID の検出に関する](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/how-to-account-discovery)ページを参照してください。
-
-#### アクセス パッケージのドリフトの検出
-
-アクセス パッケージの誤差検出では、ディレクトリ オブジェクトの現在の状態に対してエンタイトルメント管理ポリシーが評価されます。 このレポートでは、次のようなグループとエンタープライズ アプリケーション間の不一致が示されます。
-
-- 対応するアクセス パッケージの割り当てがないメンバーを含む Microsoft Entra グループ
-- 対応するアクセス パッケージの割り当てがないアプリケーション ロールが割り当てられているアプリケーション。
-- 想定されるグループ メンバーシップまたはアプリケーションの割り当てが見つからないアクティブなアクセス パッケージの割り当て。
-
-管理者は、Microsoft Entra 管理センターの誤差の概要を確認したり、テナント全体の分析のために詳細なレポートをエクスポートしたりできます。 誤差レポートを確認する方法については、「 [エンタイトルメント管理でレポートとログを表示](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-reports#view-access-package-drift)する」を参照してください。
-
-### 強制と修復の機能
-
-適用と修復の機能は、実際のアクセスをガバナンス ポリシーに合わせて維持するのに役立ちます。 これらの機能は、次の 2 つの方法で機能します。
-
-- ドリフトが発生する前に、**予防的な実施**によって未承認の変更がブロックまたは監査されます。
-- **修正修復** は、直接防止が利用できないシステムでドリフトが検出された後に、管理されたアクセスを復元するのに役立ちます。
-
-#### Active Directory グループの強制適用
-
-Active Directory グループの適用により、Microsoft Entra Cloud Sync を介して同期されたオンプレミス グループの予防的調整が提供されます。変更が発生した後にドリフトを検出する代わりに、グループの強制によって、ドメイン コントローラー レベルでの書き込み操作が制限されます。
-
-グループの強制適用が設定されている場合:
-
-- Active Directory ドメイン コントローラーは、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) の書き込み操作をポリシー セキュリティ識別子 (SID) に対して検証します。
-- マークされたグループに対する未承認の変更は、強制モードでブロックされるか、監査モードでログに記録されます。
-- 指定されたグループへの変更は、Microsoft Entra プロビジョニング サービスから行う必要があります。
-
-直接変更を防止することで、保護されたオンプレミス グループのずれを防止できます。 構成要件については、「[Microsoft Entra Cloud Sync でActive Directoryグループの適用を構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-ad-group-enforcement)する」を参照してください。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/reprocess-workflow"} -->
-## ライフサイクル ワークフローを使用してワークフロー実行を再処理する - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/reprocess-workflow
-- Service: entra-id-governance / lifecycle-workflows
-- Article date: 2026-03-12
-- Summary: この記事では、ライフサイクル ワークフローを使用してワークフロー実行を再処理する方法について説明します
-
-ワークフローの再処理は、ライフサイクル ワークフローを使用して作成されたワークフローを再度実行して、ワークフローが意図したとおりに動作することを保証する機能です。 これは、何らかの理由で失敗した実行を処理する場合に便利です。 この記事では、Microsoft Entra 管理センターを使用してワークフローを再処理する手順について説明します。これにより、ユーザーまたは特定の実行のワークフロー実行をすばやく効率的に管理できます。
-
-### Microsoft Entra 管理センターを使用してワークフローを再処理する
-
-Microsoft Entra 管理センターを使用してワークフローを再処理するには、次の手順を実行します。
-
-1. [Microsoft Entra 管理センター](https://entra.microsoft.com)に、少なくとも[ライフサイクル ワークフロー管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)としてサインインします。
-2. **ID ガバナンス**&gt;**ライフサイクル ワークフロー**&gt;**のワークフローを参照してください**。
-3. ワークフロー一覧画面で、再処理するワークフローを選択します。
-4. ワークフローの概要ページで、[ **ワークフロー履歴**] を選択します。
-5. ワークフロー履歴画面で、[ **ユーザー** ] タブが自動的に開き、ワークフローによって処理されたユーザーの一覧が表示されます。
-6. ユーザーのワークフローを再処理するには、ワークフローを再処理するユーザーを選択し、[ **再処理**] を選択します。 [Image: ワークフローの再処理のスクリーンショット。]
-
-    注
-
-    一度に最大 10 人のユーザーを再処理できます。
-7. 実行に基づいてワークフローを再処理する場合は、[ **実行** ] タブを選択します。
-8. [ **実行** ] タブには、ワークフロー実行の完全な一覧が表示されます。 再処理する実行を選択し、[ **再処理**] を選択します。
-
-    注
-
-    一度に再処理できる実行は 1 つだけです。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/review-recommendations-access-reviews"} -->
-## アクセス レビューのためのレビューの推奨事項 - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/review-recommendations-access-reviews
-- Service: entra-id-governance / access-reviews
-- Article date: 2026-03-12
-- Summary: Microsoft Entra アクセス レビューで、レビューの推奨事項を使ってグループ メンバーのアクセスをレビューする方法について説明します。
-
-ユーザーのアクセスをレビューし、アクセス レビューを実行する意思決定者は、システム ベースの推奨事項を使用して、それらのアクセスを続行するか、またはそのリソースへのアクセスを拒否するかどうかの決定に役立てることができます。 レビューの推奨事項を使用する方法の詳細については、[意思決定ヘルパーの有効化](https://learn.microsoft.com/ja-jp/entra/id-governance/create-access-review#next-settings)に関するページを参照してください。
-
-### 前提条件
-
-ユーザーからグループへの所属に関する推奨事項を使用してレビューを作成するには、Microsoft Entra ID ガバナンス ライセンスが必要です。
-
-詳細については、「[License requirements ライセンスの要件](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview#license-requirements)」を参照してください。
-
-### 非アクティブなユーザーに関する推奨事項
-
-ユーザーが過去 30 日以内にテナントにサインインしていない場合、そのユーザーは "非アクティブ" と見なされます。 この動作は、アプリケーションの割り当てのレビュー用に調整されます。これにより、テナント全体ではなく、アプリ内の各ユーザーの最後のアクティビティが確認されます。 アクセス レビューで非アクティブなユーザーの推奨事項が有効になっている場合、レビューが開始されると各ユーザーの最後のサインイン日が評価され、30 日以内にサインインしていないユーザーには拒否の推奨アクションが与えられます。 さらに、これらの意思決定ヘルパーが有効になっている場合、レビュー担当者は、レビュー対象のすべてのユーザーの最後のサインイン日付を確認できます。 このサインイン日付と結果として得られるレコメンデーションはレビューが開始されたときに決定され、レビューの進行中は更新されません。
-
-### ユーザー対グループの所属
-
-より簡単で正確なレビュー エクスペリエンスにより、IT 管理者とレビュー担当者は情報に基づいてより多くの意思決定を行うことができます。 この Machine Learning ベースのレコメンデーションを利用すると、アクセス レビューを自動化するための扉が開き、インテリジェントな自動化を実現でき、アクセス権の構成証明の労力が軽減されます。
-
-ユーザーからグループへの所属は、組織のレポート構造で同様の特性を共有する 2 人以上のユーザーとして定義されます。
-
-この推奨では、組織の報告構造の類似性に基づき、グループ内の他のユーザーとのユーザーの関係を検出します。 推奨事項は、グループ内の残りのユーザーからのユーザーの平均距離を計算することによって計算されるスコアリング メカニズムに依存します。 その組織図に基づいて、他のすべてのグループ メンバーから離れているユーザーは、グループ内で "所属度が低い" と見なされます。
-
-アクセス レビューの作成者がこの意思決定ヘルパーを有効にしている場合、レビュー担当者はグループ アクセス レビューのユーザー対グループの所属に関するレコメンデーションを受信できます。
-
-注
-
-この機能はディレクトリ内のユーザーに対してのみ使用できます。 ユーザーにはマネージャー属性が必要であり、ユーザーからグループへの所属が機能するための組織階層の一部である必要があります。
-
-ユーザー数が 600 を超えるグループはサポートされていません。
-
-次の図には、化粧品会社における組織のレポート構造の例が含まれています。
-
-[Image: アクセス レビューの組織例グラフのスクリーンショット。]
-
-この例の画像のレポート構造に基づいて、グループ内の他のユーザーから統計的に有意な距離にあるユーザーは、グループ アクセス レビューのレビュー担当者によってユーザーからグループへの所属の推奨事項が選択された場合、システムによって "*拒否*" の推奨事項を受け取ります。
-
-たとえば、パーソナルケア部門で働いている Phil は、すべて化粧品部門で働いている Debby、Irwin、Emily と共にあるグループにいます。 このグループは*フレッシュスキン*と呼ばれます。 "フレッシュスキン" グループのアクセスレビューが実行された場合、報告構造や他のメンバーからの距離に基づいて、Phil は所属の度合いが低いとされます。 システムは、グループ アクセス レビューで **[拒否]** の推奨事項を作成します。
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/id-governance/review-your-access"} -->
-## アクセス レビューでグループおよびアプリに対する自分のアクセスをレビューする - Microsoft Entra ID Governance
-
-- Source: https://learn.microsoft.com/ja-jp/entra/id-governance/review-your-access
-- Service: entra-id-governance / access-reviews
-- Article date: 2025-06-18
-- Summary: グループまたはアプリケーションに対する自分のアクセスをアクセス レビューでレビューする方法について説明します。
-
-企業でアクセス レビューという機能を使用して、Microsoft Entra ID およびその他の Microsoft Online Services 内のグループまたはアプリケーションへのアクセスを管理する方法が、Microsoft Entra ID により簡素化されます。
-
-この記事では、グループまたはアプリケーションに対する自分のアクセスをレビューする方法を説明します。
-
-### マイ アプリを使用して自分のアクセスを確認する
-
-アクセス レビューを実行する最初の手順は、アクセス レビューを見つけて開くことです。
-
-重要
-
-メールの受信に遅延が発生する可能性があり、場合によっては最大 24 時間かかる場合があります。 すべてのメールを確実に受信するため、azure-noreply@microsoft.com を信頼できる宛先のリストに追加してください。
-
-1. アクセス レビューを実行するように求める Microsoft からのメールを見つけます。 グループに対する自分のアクセスをレビューするためのメールの例を次に示します。
-
-    [Image: グループに対する自分のアクセスをレビューするための Microsoft からのメールの例]
-2. **[アクセスのレビュー]** リンクを選択して、アクセス レビューを開きます。
-
-メールが届いていない場合は、次の手順に従って、保留中のアクセス レビューを見つけることができます。
-
-1. https://myapps.microsoft.com から、マイ アプリ ポータルにサインインします。
-
-    [Image: アクセス許可があるアプリの一覧を示すマイ アプリ ポータル]
-2. ページの右上隅で、ユーザー記号を選択すると、自分の名前と既定の組織が表示されます。 複数の組織が一覧表示されている場合は、アクセス レビューの依頼元の組織を選択してください。
-3. ページの右側で、**[アクセス レビュー]** タイルを選択して、保留中のアクセス レビューの一覧を確認します。
-
-    このタイルが表示されない場合は、その組織に対して実施するアクセス レビューがないので、現時点で必要な対応はありません。
-
-    [Image: アプリとグループについての保留中のアクセス レビューの一覧]
-4. 実行するアクセス レビューの **[レビューの開始]** リンクを選びます。
-
-#### アクセス レビューを実行する
-
-アクセス レビューを開いたら、自分のアクセスを確認できます。
-
-1. 自分のアクセスをレビューし、アクセスが引き続き必要かどうかを判断します。
-
-    他のユーザーのアクセスをレビューするように要求した場合は、ページの外観が異なります。 詳細については、[グループまたはアプリケーションに対するアクセスのレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)に関するページを参照してください。
-
-    [Image: 開いているアクセス レビューのスクリーンショット。グループへのアクセスが引き続き必要かどうか確認しています。]
-2. **[はい]** を選択してご自分のアクセスを維持するか、 **[いいえ]** を選択してご自分のアクセスを削除します。
-3. **[はい]** を選択する場合は、**[理由]** ボックスに正当性を指定する必要がある場合があります。
-
-    [Image: グループへのアクセスが引き続き必要かどうか確認するアクセス レビューの完了後のスクリーンショット。[はい] が選択されています。]
-4. **[Submit](https://learn.microsoft.com/ja-jp/entra/id-governance/送信)** をクリックします。
-
-    選択内容が送信され、マイ アプリ ポータルに戻ります。
-
-    ご自分の応答内容を変更する場合は、アクセス レビュー ページをもう一度開き、ご自分の応答内容を更新します。 応答は、アクセス レビューが終了するまではいつでも変更できます。
-
-    注
-
-    アクセスが不要になったことを指定した場合、すぐには削除されません。 レビューが終了したとき、または管理者がレビューを停止すると、削除されます。
-
-### マイ アクセスを使用して自分のアクセス権をレビューする (新機能)
-
-マイ アクセスの更新されたユーザー インターフェイスでの新しいエクスペリエンスは、以下のいくつかの方法でお試しいただけます。
-
-#### マイ アプリ ポータル
-
-1. https://myapps.microsoft.com から、マイ アプリ ポータルにサインインします。
-
-    [Image: アクセス許可があるアプリの一覧を示すマイ アプリ ポータル]
-2. **[アクセス レビュー]** タイルを選んで、保留中のアクセス レビューの一覧を表示します。
-
-    注
-
-    **[アクセス レビュー]** タイルが表示されない場合は、その組織に対して実施するアクセス レビューがないので、現時点で必要な対応はありません。
-3. ページ上部のバナーにある **[試してみる]** を選択して新しいマイ アクセス エクスペリエンスに移動します。
-
-    [Image: プレビュー期間中に表示される、新しいエクスペリエンスが利用可能であることを示すバナーと、アプリとグループに対して保留中になっているアクセス レビューの一覧]
-4. 次に「**アクセス レビューを実行する**」セクションに移ります。
-
-#### Email
-
-重要
-
-メールの受信に遅延が発生する可能性があり、場合によっては最大 24 時間かかる場合があります。 すべてのメールを確実に受信するため、azure-noreply@microsoft.com を信頼できる宛先のリストに追加してください。
-
-1. アクセス レビューを実行するように求める Microsoft からのメールを見つけます。 電子メール メッセージの例は次のとおりです。
-
-[Image: グループに対するアクセスをレビューするための Microsoft からのメールの例]
-
-1. **[アクセスのレビュー]** リンクを選択して、アクセス レビューを開きます。
-2. 次に「**アクセス レビューを実行する**」セクションに移ります。
-
-注
-
-レビューの開始をクリックすると **[マイ アプリ]** に移動する場合は、「**マイ アプリ ポータル**」というタイトルのセクションに記載されている手順のようにします。
-
-#### マイ アクセスから直接
-
-お使いのブラウザーを使用してマイ アクセスを開くと、保留中のご自分のアクセス レビューを表示することもできます。
-
-1. https://myaccess.microsoft.com/ からマイ アクセスにサインインします。
-2. 左側のバーのメニューから **[アクセス レビュー]** を選択すると、割り当てられている保留中のアクセス レビューの一覧が表示されます。
-
-    [Image: メニューの [アクセス レビュー]]
-
-#### アクセス レビューを実行する
-
-1. [グループとアプリ] の下に次が表示されます。
-
-    - **[名前]** : アクセス レビューの名前。
-    - **[期限]** : レビューの期限。 この日付を過ぎると、拒否されたユーザーはレビュー対象のグループまたはアプリから削除される可能性があります。
-    - **[リソース]** : レビュー中のリソースの名前。
-    - **[進行状況]** : このアクセス レビューに関わるユーザーの合計数に対する、レビューされたユーザー数。
-2. アクセス レビューの名前を選択して開始します。
-
-    [Image: アプリとグループについての保留中のアクセス レビューの一覧]
-3. 自分のアクセスをレビューし、アクセスが引き続き必要かどうかを判断します。
-
-    他のユーザーのアクセスをレビューするように要求した場合は、ページの外観が異なります。 詳細については、[グループまたはアプリケーションに対するアクセスのレビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/perform-access-review)に関するページを参照してください。
-
-    [Image: グループへのアクセスが引き続き必要かどうかを確認する、開かれたアクセス レビュー]
-4. **[はい]** を選択してご自分のアクセスを維持するか、 **[いいえ]** を選択してご自分のアクセスを削除します。
-5. **[はい]** を選択する場合は、**[理由]** ボックスに正当性を指定する必要がある場合があります。
-
-    [Image: グループへのアクセスが引き続き必要かどうかを確認する、完了したアクセス レビュー]
-6. **[Submit](https://learn.microsoft.com/ja-jp/entra/id-governance/送信)** をクリックします。
-
-    選択内容が送信され、マイ アクセス ページに戻ります。
-
-    ご自分の応答内容を変更する場合は、アクセス レビュー ページをもう一度開き、ご自分の応答内容を更新します。 応答は、アクセス レビューが終了するまではいつでも変更できます。
-
-    注
-
-    アクセスが不要になったことを指定した場合、すぐには削除されません。 レビューが終了したとき、または管理者がレビューを停止すると、削除されます。
 <!-- /MSL-PAGE -->

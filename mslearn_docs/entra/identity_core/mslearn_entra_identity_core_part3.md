@@ -1,7 +1,7 @@
 # Microsoft Learn — Microsoft Entra / ユーザー・デバイス・ロール・マネージド ID (part 3)
 
 Source: https://learn.microsoft.com/ja-jp/entra/
-Pages in this file: 40
+Pages in this file: 41
 
 ---
 
@@ -9,8 +9,6 @@ Pages in this file: 40
 ## 仮想マシンのマネージド ID を使用して Azure Cosmos DB にアクセスする - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/tutorial-vm-managed-identities-cosmos
-- Service: entra-id / managed-identities
-- Article date: 2023-03-31
 - Summary: Azure portal、CLI、PowerShell、Azure Resource Manager テンプレートを使用して、Windows VM でマネージド ID を使用する方法について説明します
 
 この記事では、マネージド ID を使用して Azure Cosmos DB に接続するよう仮想マシンを設定します。 [Azure Cosmos DB](https://learn.microsoft.com/ja-jp/azure/cosmos-db/introduction) は、最新のアプリ開発に対応するフル マネージドの NoSQL データベースです。 [Azure リソースのマネージド ID](https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview) を使用すると、Azure によって管理されている ID を使用して Microsoft Entra 認証をサポートするサービスにアクセスするときに、アプリケーションを認証できます。
@@ -431,8 +429,6 @@ az resource delete \
 ## チュートリアル - Windows VM/VMSS を使用して Azure リソースにアクセスする - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/tutorial-windows-managed-identities-vm-access
-- Service: entra-id / managed-identities
-- Article date: 2024-06-06
 - Summary: Windows VM/VMSS を使用して Azure リソースにアクセスする方法を示すチュートリアル。
 
 ### 前提条件
@@ -1310,7 +1306,7 @@ Note
 URL は大文字と小文字が区別されるため、前にリソース グループ名の指定で使ったものと同じ大文字と小文字の使い分けになっていること、および "resourceGroup" の "G" が大文字になっていることを確認します。
 
 ```bash
-curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
+curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
 ```
 
 特定のリソース グループの情報を含む応答が返されます。
@@ -1324,7 +1320,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 {
   "provisioningState":"Succeeded"
   }
-} 
+} 
 ```
 
 ::: zone-end
@@ -1491,8 +1487,6 @@ CanDelegate: False
 ## チュートリアル: 仮想マシン (VM) でマネージド ID を使用して Azure Resource Manager にアクセスする - Managed identities for Azure resources
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/tutorial-windows-vm-access
-- Service: entra-id / managed-identities
-- Article date: 2024-05-28
 - Summary: 仮想マシン (VM) でシステム割り当てマネージド ID を使用して Azure Resource Manager にアクセスするプロセスについて説明するチュートリアル。
 
 このクイックスタートでは、仮想マシン (VM) の ID としてシステム割り当てマネージド ID を使って Azure Resource Manager API にアクセスする方法について説明します。 Azure リソースのマネージド ID は Azure によって自動的に管理され、資格情報をコードに挿入しなくても、Microsoft Entra 認証をサポートするサービスへの認証を有効にします。
@@ -1567,7 +1561,7 @@ curl 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-
 URL は大文字と小文字が区別されるため、前にリソース グループ名の指定で使ったものと同じ大文字と小文字の使い分けになっていること、および "resourceGroup" の "G" が大文字になっていることを確認します。
 
 ```bash
-curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
+curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
 ```
 
 特定のリソース グループの情報を含む応答が返されます。
@@ -1581,7 +1575,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 {
   "provisioningState":"Succeeded"
   }
-} 
+} 
 ```
 
 ::: zone-end
@@ -1652,7 +1646,7 @@ curl 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-
 URL は大文字と小文字が区別されるため、前にリソース グループ名の指定で使ったものと同じ大文字と小文字の使い分けになっていること、および `resourceGroup` の "G" が大文字になっていることを確認します。
 
 ```bash
-curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
+curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups/<RESOURCE-GROUP>?api-version=2016-09-01 -H "Authorization: Bearer <ACCESS-TOKEN>" 
 ```
 
 特定のリソース グループの情報を含む応答が返されます。
@@ -1666,7 +1660,7 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 {
   "provisioningState":"Succeeded"
   }
-} 
+} 
 ```
 
 ::: zone-end
@@ -1678,8 +1672,6 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 ## マルチテナント組織のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations
-- Service: entra-id / multitenant-organizations
-- Article date: 2024-04-23
 - Summary: マルチテナント組織について説明します。
 
 マルチテナント組織は、Microsoft Entra ID の複数のインスタンスを持つ組織です。 ユーザーが複数のテナント間でリソースにアクセスし、共同作業を行うシームレスなエクスペリエンスを実現する方法について説明します。
@@ -1728,8 +1720,6 @@ curl https://management.azure.com/subscriptions/<SUBSCRIPTION-ID>/resourceGroups
 ## テナント間同期を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-11-23
 - Summary: Microsoft Entra 管理センターを使用して、テナント間の同期を構成します。 信頼設定、プロビジョニング スコープ、属性マッピング、テストに関するステップ バイ ステップ ガイド。
 
 ### 概要
@@ -2534,8 +2524,6 @@ $users | Select-Object DisplayName, UserPrincipalName | Export-Csv "C:\Temp\Gues
 ## PowerShell または Microsoft Graph API を使用してテナント間同期を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure-graph
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-25
 - Summary: Microsoft Graph PowerShell または Microsoft Graph API を使用してテナント間の同期を構成します。 同期の有効化、自動引き換えの設定、プロビジョニング ジョブの作成、オンデマンド プロビジョニングのテストが含まれます。
 
 ### 概要
@@ -3989,8 +3977,6 @@ message: Unable to read the company information from the directory.
 ## テナント間同期でのディレクトリ拡張機能をマップする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-directory-extensions
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-25
 - Summary: テナント間同期でカスタム ディレクトリ拡張機能属性をマップします。 拡張機能の作成、属性マッピングへの追加、および手動によるスキーマ編集について説明します。
 
 ### 概要
@@ -4095,8 +4081,6 @@ message: Unable to read the company information from the directory.
 ## ガバナンスとテナント間同期 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-governance
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: マルチテナント組織間で ID およびアクセス ライフサイクルを管理する方法について説飯います。
 
 テナント間同期は、アカウントをプロビジョニングし、組織内のテナント間のシームレスなコラボレーションを促進するための柔軟ですぐに使えるソリューションです。 テナント間同期により、テナント間のユーザー ID ライフサイクルを自動的に管理します。 同期範囲内で、ソーステナントからユーザーをプロビジョニングし、同期し、解除します。
@@ -4183,8 +4167,6 @@ B2B Collaboration ユーザーを同期している組織に関しては、Micro
 ## Microsoft Entra IDでのテナント間同期とは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-11-02
 - Summary: Microsoft Entra ID でのテナント間同期について説明します。
 
 ### 概要
@@ -4639,8 +4621,6 @@ IT 管理者は、ターゲット テナントでユーザーを手動で直接 
 ## テナント間同期のトポロジ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-topology
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: Microsoft Entra ID でのテナント間同期のトポロジについて確認してください。
 
 ### 概要
@@ -4728,8 +4708,6 @@ IT 管理者は、ターゲット テナントでユーザーを手動で直接 
 ## Microsoft Defender for Cloud XDR と Microsoft Entra ID Governance を使用して、マルチテナント組織でのセキュリティ オペレーション センター (SOC) によるアクセスをセキュリティで保護し、管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/defender-xdr-microsoft-entra-mto
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: セキュリティ オペレーション アナリストがテナント間でリソースにアクセスできるようにする方法について説明します。
 
 ### 概要
@@ -4866,8 +4844,6 @@ Microsoft Entra のユーザー インターフェイスを使用して構成さ
 ## PowerShell または Microsoft Graph API を使用してマルチテナント組織を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-graph
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-25
 - Summary: Microsoft Graph PowerShell または Microsoft Graph API を使用してマルチテナント組織を作成および管理します。 組織の作成、テナントの追加、参加、ロールの管理について説明します。
 
 ### 概要
@@ -5560,8 +5536,6 @@ Cairo テナントはマルチテナント組織を作成し、Berlin テナン�
 ## Microsoft Graph API を使用してマルチテナント組織ポリシー テンプレートを構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-templates
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-25
 - Summary: Microsoft Graph API を使用してマルチテナント組織のテナント間アクセスと ID 同期ポリシー テンプレートを構成します。 自動引き換え、受信同期、テンプレート管理について説明します。
 
 ### 概要
@@ -5727,8 +5701,6 @@ POST https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/templates
 ## マルチテナント組織の制限事項 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-known-issues
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: Microsoft Entra ID でマルチテナント組織を使用する際の制限事項について説明します。
 
 ### 概要
@@ -5836,8 +5808,6 @@ POST https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/templates
 ## Microsoft 365 向けのマルチテナント組織 ID プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-microsoft-365
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: マルチテナント組織 ID プロビジョニングと Microsoft 365 の連携方法について説明します。
 
 ### 概要
@@ -5904,8 +5874,6 @@ userType を **ゲスト** から **メンバー** (またはその逆) に変�
 ## Microsoft Entra ID でのマルチテナント組織とは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: Microsoft Entra ID と Microsoft 365 のマルチテナント組織について説明します。
 
 ### 概要
@@ -6100,8 +6068,6 @@ Microsoft 365 アプリケーションの要件が完了すると、従業員は
 ## マルチテナント組織のオプション ポリシー テンプレート - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/multi-tenant-organization-templates
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: Microsoft Entra ID でのマルチテナント組織オプション ポリシー テンプレートについてご確認ください。
 
 ### 概要
@@ -6192,8 +6158,6 @@ Microsoft 365 アプリケーションの要件が完了すると、従業員は
 ## Microsoft Entra ID のマルチテナント組織機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/overview
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-03-18
 - Summary: Microsoft Entra ID でのマルチテナント組織のシナリオと機能について説明します。
 
 ### 概要
@@ -6422,8 +6386,6 @@ Microsoft 365 管理センターを使用してマルチテナント組織を作
 ## マルチテナント組織のドキュメントの新機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/multi-tenant-organizations/whats-new
-- Service: entra-id / multitenant-organizations
-- Article date: 2026-11-02
 - Summary: Microsoft Entra ID のマルチテナント組織の新機能とドキュメントの機能強化について説明します。
 
 ### 概要
@@ -6462,8 +6424,6 @@ Microsoft 365 管理センターを使用してマルチテナント組織を作
 ## Microsoft Entra RBAC のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control
-- Service: entra-id / role-based-access-control
-- Article date: 2025-02-18
 - Summary: Microsoft Entra ロールベースのアクセス制御 (RBAC) を使用して、組織内のアクセスを管理する方法について説明します。
 
 Microsoft Entra ロールベースのアクセス制御 (RBAC) は、Microsoft Entra リソースへのアクセスを管理します。 ロールを割り当ててアクセス権を付与する、グループを使用してロールの割り当てを管理する、スコープを制限する管理単位を作成する、または特定のアクセス許可を持つカスタム ロールを作成します。
@@ -6527,8 +6487,6 @@ Microsoft Entra ロールベースのアクセス制御 (RBAC) は、Microsoft E
 ## 管理単位のトラブルシューティングと FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-faq-troubleshoot
-- Service: entra-id / role-based-access-control
-- Article date: 2024-10-29
 - Summary: Microsoft Entra ID で範囲を制限してアクセス許可を付与する管理単位を調査します。
 
 Microsoft Entra ID でよりきめ細かな管理制御を行う場合、1 つ以上の管理単位に制限されたスコープで Microsoft Entra ロールにユーザーを割り当てることができます。 一般的なタスク用の PowerShell スクリプトのサンプルについては、「[管理単位の操作](https://learn.microsoft.com/ja-jp/powershell/azure/active-directory/working-with-administrative-units)」を参照してください。
@@ -6634,8 +6592,6 @@ Microsoft Graph で [administrativeUnit リソースの種類](https://learn.mic
 ## 管理単位の作成または削除 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-manage
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: 管理単位を作成して、Microsoft Entra ID のロールアクセス許可のスコープを制限します。
 
 管理単位を使用すると、組織を任意の単位に分割し、そのユニットのメンバーのみを管理できる特定の管理者を割り当てることができます。 たとえば、管理単位を使用して、大規模な大学の各学校の管理者にアクセス許可を委任し、アクセスを制御し、ユーザーを管理し、エンジニアリングの学校でのみポリシーを設定することができます。
@@ -6781,8 +6737,6 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 ## ユーザー、グループ、またはデバイスを管理単位に追加する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-members-add
-- Service: entra-id / role-based-access-control
-- Article date: 2026-03-04
 - Summary: Microsoft Entra ID の管理単位からユーザー、グループ、またはデバイスを追加する
 
 Microsoft Entra ID で、管理単位にユーザー、グループ、またはデバイスを追加して、ロールのアクセス許可の範囲を制限できます。 管理単位にグループを追加すると、グループ自体は管理単位の管理スコープに入りますが、グループのメンバー **には含まれません** 。 スコープ管理者が実行できる操作の詳細については、「 [Microsoft Entra ID の管理単位」を](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/administrative-units)参照してください。
@@ -7012,8 +6966,6 @@ POST https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-unit-
 ## 動的なメンバーシップ グループの規則を使用して、管理単位のユーザーまたはデバイスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-members-dynamic
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra ID で動的メンバーシップ グループのルールを使用して管理単位のユーザーまたはデバイスを管理する
 
 管理単位のユーザーまたはデバイスを手動で追加または削除できます。 動的メンバーシップ グループでは、規則を使用した管理単位のユーザーまたはデバイスを動的に追加または削除できます。 この記事では、Microsoft Entra 管理センター、PowerShell、または Microsoft Graph API を使用して、動的メンバーシップ グループのルールが設定された管理単位を作成する方法について説明します。
@@ -7224,8 +7176,6 @@ PATCH https://graph.microsoft.com/v1.0/directory/administrativeUnits/{id}
 ## 管理単位内のユーザー、グループ、またはデバイスを一覧表示する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-members-list
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: 管理単位のユーザー、グループ、またはデバイスを Microsoft Entra ID で一覧表示します。
 
 Microsoft Entra ID では、管理単位のユーザー、グループ、またはデバイスを一覧表示できます。
@@ -7419,8 +7369,6 @@ GET https://graph.microsoft.com/beta/users/{user-id}
 ## 管理単位からユーザー、グループ、またはデバイスを削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-members-remove
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra ID の管理単位からユーザー、グループ、またはデバイスを削除する
 
 管理単位内のユーザー、グループ、またはデバイスにアクセスする必要がなくなったら、それらを削除できます。
@@ -7522,11 +7470,9 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/role-based-access-control/admin-units-restricted-management"} -->
-## Microsoft Entra IDの制限付き管理者用管理単位 - Microsoft Entra ID
+## Microsoft Entra IDの制限された管理ユニット - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-restricted-management
-- Service: entra-id / role-based-access-control
-- Article date: 2026-03-04
 - Summary: Microsoft Entra IDの機密性の高いリソースには、制限付き管理管理単位を使用します。
 
 組織には、CEO のユーザー アカウントなど、厳密なセキュリティを必要とするリソースがあります。 現時点では、ヘルプデスク管理者はパスワードをリセットすることで CEO のアカウントにアクセスできる可能性があり、テナント レベルのグループ管理者は、SharePointの財務データ アクセス権を持つセキュリティ グループにユーザーを追加できます。
@@ -7537,13 +7483,13 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 
 テナント内のアクセス管理に制限付き管理の管理単位を使用する理由をいくつか示します。
 
-- **エグゼクティブ アカウントとそのデバイスを保護する**
+- **経営陣のアカウントとそのデバイスを保護する**
 
     パスワードをリセットしたり、BitLocker 回復キーにアクセスしたりができるヘルプデスク管理者から、C レベルのエグゼクティブ アカウントとそのデバイスを保護する必要があります。 制限付き管理管理単位に C レベルのユーザー アカウントを追加し、パスワードをリセットし、必要に応じて BitLocker 回復キーにアクセスできる特定の信頼された管理者のセットを有効にすることができます。
-- **ローカル管理者のみにコンプライアンス制御を実装する**
+- **コンプライアンス管理をローカル管理者のみに適用する**
 
     特定のリソースを特定の国/地域の管理者のみが管理できるように、コンプライアンスコントロールを実装する必要があります。 これらのリソースを制限付き管理の管理単位に追加し、ローカル管理者を割り当ててそれらのオブジェクトを管理できます。 グローバル管理者でも、制限付き管理の管理ユニット (監査可能なイベント) をスコープとするロールに明示的に割り当てられない限り、オブジェクトを変更することはできません。
-- **機密性の高いセキュリティ グループの管理を特定の管理者に制限する**
+- **機密性の高いセキュリティ グループの管理を特定の管理者に限定する**
 
     セキュリティ グループを使用して、組織内の機密性の高いアプリケーションへのアクセスを制御していますが、グループを変更できるテナント スコープの管理者が、アプリケーションにアクセスできるユーザーを制御できるようにしたくないと考えています。 これらのセキュリティ グループを制限付き管理の管理単位に追加し、割り当てた特定の管理者のみがそれらを管理できるようにすることができます。
 
@@ -7551,7 +7497,7 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 
 次の図は、役員サポートによってのみ変更できるオブジェクトを含むエグゼクティブ制限付き管理単位 (紫色のボックスに表示) の例を示しています。 テナント レベルの管理者とローカル管理者は、Executive 管理単位のオブジェクトを変更できません。
 
-[Image: 役員サポートによってのみ変更できるオブジェクトを含む、エグゼクティブ制限付き管理管理単位の例の図。]
+[Image: 経営陣によるサポートのみが変更可能なオブジェクトを含む、経営陣限定の管理部門の例を示す図。]
 
 注
 
@@ -7587,9 +7533,13 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 | SharePointでサイト所有者としてグループを追加または削除する |  | ✅ |
 | 制限付き管理単位でライセンスを割り当て、ユーザーの使用場所を更新する |  | ✅ |
 
+Important
+
+テナント間同期サービス ( `Microsoft.Azure.SyncFabric`) は、アプリ専用フローでの制限付き管理単位のチェックから除外されます。 承認された同期操作には、保護されたユーザーの削除や、保護されたセキュリティ グループからのユーザーの削除が含まれます。 詳細については、テナント間の同期を参照してください。
+
 ### オブジェクトを変更できるユーザーは誰ですか?
 
-制限付き管理管理単位のスコープで明示的に割り当てられている管理者のみが、制限付き管理管理単位内のオブジェクトのMicrosoft Entraプロパティを変更できます。
+制限付き管理単位内のオブジェクトのMicrosoft Entraプロパティを変更するには、管理者は、制限付き管理単位のスコープで明示的な割り当てを行う必要があります。 アプリケーション アクセスについては、「プログラマビリティ」を参照してください。
 
 | 役割 | Scope | ブロックされました | 許可されます。 |
 | --- | --- | --- | --- |
@@ -7598,9 +7548,9 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 | グループ管理者、ユーザー管理者、またはその他のロール | リソース | ❌ |  |
 | 制限付き管理の管理単位に追加されたグループまたはデバイスの所有者 |  | ❌ |  |
 | 組み込みロールまたはカスタム ロール | テナント | ❌ |  |
-| [管理単位スコープで割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | 制限付き管理管理単位 |  | ✅ |
-| [管理単位スコープで割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | オブジェクトがメンバーである別の制限付き管理管理単位 |  | ✅ |
-| [管理単位スコープで割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | オブジェクトがメンバーである別の通常の管理単位 | ❌ |  |
+| [管理単位スコープを使用して割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | 制限付き管理管理単位 |  | ✅ |
+| [管理単位スコープを使用して割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | オブジェクトがメンバーである別の制限付き管理管理単位 |  | ✅ |
+| [管理単位スコープを使用して割り当てることができるロール](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | オブジェクトがメンバーである別の通常の管理単位 | ❌ |  |
 
 テナント スコープを持つ管理者が、制限付き管理管理単位内のオブジェクトを変更しようとすると、次のようなメッセージが表示されます。
 
@@ -7611,6 +7561,14 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 ユーザーとデバイスの場合、このメッセージは **[概要** ] ページに表示されます。 グループの場合、このメッセージは **[メンバー** ] ページに表示されます。
 
 [Image: ユーザーが制限付き管理単位のメンバーであり、管理権限が制限されていることを示すメッセージのスクリーンショット。]
+
+#### テナント間同期
+
+テナント間同期サービス ( `Microsoft.Azure.SyncFabric` (アプリ ID: `00000014-0000-0000-c000-000000000000`) は、サインインしているユーザーなしでアプリ専用フローで動作する場合、管理単位の制限付きチェックから除外されます。 この例外は仕様です。
+
+サービスは、制限付き管理管理単位のユーザーを削除する承認された同期操作を実行できます。 また、これらのグループからのユーザーの削除など、制限付き管理管理単位のセキュリティ グループのメンバーシップを変更することもできます。 グループ メンバーシップの変更の場合、保護は、個々のメンバーが 1 つに属しているかどうかではなく、グループが制限付き管理単位に属しているかどうかによって異なります。
+
+テナント間同期による変更を防ぐために、制限付き管理用管理単位のメンバーシップだけに依存しないでください。 クロステナント同期スコープとプロビジョニング構成を確認して、サービスが管理するユーザーを制御します。
 
 ### 制限付き管理単位を管理できるのは誰ですか？
 
@@ -7630,13 +7588,21 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 
 管理単位のスコープが制限されている管理者がジョブを変更したり、組織を離れたりした場合、アクセスを回復するために、グローバル管理者または特権ロール管理者は、制限付き管理単位に別の管理者または自分自身を割り当てることができます。
 
+#### カスタム ロールを使用してメンバーシップ管理を委任する
+
+また、`microsoft.directory/administrativeUnits/members/update` を含むカスタム ロールを通じて、メンバーシップの管理を委任することもできます。 テナント スコープでこのロールを割り当てられたユーザーは、制限付き管理管理単位にメンバーを追加したり、メンバーを削除したりすることができます。 ユーザーがグローバル管理者または特権ロール管理者である必要はありません。
+
+このアクセス許可は、管理単位自体のメンバーシップに適用されます。 単独では、メンバー オブジェクトの保護されたプロパティを変更したり、制限付き管理単位スコープでロールを割り当てたりするためのアクセス許可は付与されません。
+
+詳細については、[Microsoft Entra カスタム ロールの管理単位のアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-administrative-unit-permissions)を参照してください。
+
 ### 監査ログ
 
 制限付き管理管理単位に変更が加えられたタイミングを追跡するために、これらのアクティビティはMicrosoft Entra監査ログに記録されます。
 
 | 活動 | カテゴリ | 詳細 |
 | --- | --- | --- |
-| 管理単位の追加 | AdministrativeUnit | `IsMemberManagementRestricted` = 真 |
+| 管理単位の追加 | AdministrativeUnit | `IsMemberManagementRestricted` = true |
 | 制限付き管理の管理単位にメンバーを追加する | AdministrativeUnit |  |
 | 制限付き管理の管理単位からメンバーを削除する | AdministrativeUnit |  |
 | 制限付き管理の管理単位をスコープとするロールにメンバーを追加する | 役割管理 |  |
@@ -7647,7 +7613,7 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 制限付き管理の管理単位における制限と制約の一部を次に示します。
 
 - 制限付き管理の設定は管理単位の作成時に適用する必要があり、管理単位を作成した後は変更できません。
-- 制限付き管理単位のグループとユーザーは、Microsoft Entra ID Governance の機能、例えば [Privileged Identity Management](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-discover-groups)、[Entitlement management](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)、[Lifecycle workflows](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows)、および [アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) では管理できません。
+- 制限付き管理単位のグループとユーザーは、Microsoft Entra ID ガバナンス の機能、例えば [Privileged Identity Management](https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/groups-assign-member-owner#permissions)、[Entitlement management](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview)、[Lifecycle workflows](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows)、および [アクセス レビュー](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) では管理できません。
 - グループがパブリック メンバーシップを持つように構成されている場合 ( [visibility](https://learn.microsoft.com/ja-jp/graph/api/resources/group#properties) プロパティを `Public` に設定することで)、ユーザーは [セルフサービス グループ メンバーシップ](https://learn.microsoft.com/ja-jp/entra/identity/users/groups-self-service-management)を使用してグループに参加できます。 この構成は既定の設定ではなく、パブリック メンバーシップを許可するように制限付き管理単位のグループを構成することはお勧めしません。 これは一時的な制限であり、削除されます。
 - 制限付き管理の管理単位に追加されたロール割り当て可能なグループは、メンバーシップを変更できません。 グループ所有者は、制限付き管理の管理単位でグループを管理することはできず、グローバル管理者と特権ロール管理者 (どちらも管理単位のスコープで割り当てることはできません) のみがメンバーシップを変更できます。
 - オブジェクトが制限付き管理の管理単位にあり、必要なロールが管理単位のスコープで割り当てることができるロールの 1 つではない場合、特定のアクションを実行できないことがあります。 たとえば、制限付き管理単位のグローバル管理者は、グローバル管理者のパスワードをリセットできる管理者ロールが管理単位スコープで割り当てられないため、システム内の他の管理者がパスワードをリセットすることはできません。 このようなシナリオでは、グローバル管理者は、まず制限付き管理の管理単位から削除してから、別の全体管理者または特権ロール管理者によりパスワードをリセットする必要があります。
@@ -7656,7 +7622,7 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 
 ### プログラミング
 
-既定では、アプリケーションは、制限付き管理の管理単位内のオブジェクトを変更できません。 制限付き管理管理単位内のオブジェクトを管理するためのアクセス権をアプリケーションに付与するには、制限付き管理単位のスコープでアプリケーションにMicrosoft Entraロールを割り当てる必要があります。 [Microsoft Graphアプリケーションのアクセス許可](https://learn.microsoft.com/ja-jp/graph/permissions-reference)をアプリケーションに割り当てると、それらのアクセス許可は制限されているため適用されません。
+既定では、アプリケーションは、制限付き管理の管理単位内のオブジェクトを変更できません。 これらのオブジェクトを管理するためのアクセス権をアプリケーションに付与するには、制限付き管理単位のスコープでアプリケーションにMicrosoft Entraロールを割り当てる必要があります。 [Microsoft Graph のアプリケーション許可](https://learn.microsoft.com/ja-jp/graph/permissions-reference)を割り当てるだけでは、制限付きオブジェクトへのアクセスは許可されません。 テナント間同期の例外については、テナント間同期に関するページを参照してください。
 
 ### ライセンスの要件
 
@@ -7669,8 +7635,6 @@ DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-uni
 ## Microsoft Entra ID の管理単位 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/administrative-units
-- Service: entra-id / role-based-access-control
-- Article date: 2024-10-29
 - Summary: より細かいレベルでアクセス許可を委任できるように、Microsoft Entra ID で管理単位を使います。
 
 この記事では、Microsoft Entra ID の管理単位について説明します。 管理単位は、他の Microsoft Entra リソースのコンテナーとして使用できる Microsoft Entra リソースです。 管理単位には、ユーザー、グループ、デバイスのみを含めることができます。
@@ -7805,8 +7769,6 @@ Microsoft 365 管理センターでは、このセクションで説明されて
 ## Microsoft Entra ロールのベスト プラクティス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/best-practices
-- Service: entra-id / role-based-access-control
-- Article date: 2026-06-01
 - Summary: Microsoft Entra ロールの使用に関するベスト プラクティス。
 
 この記事では、Microsoft Entra のロールベースのアクセス制御 (Microsoft Entra RBAC) を使用するためのベスト プラクティスについて説明します。 これらのベスト プラクティスは、Microsoft Entra RBAC に関して Microsoft が蓄積してきたノウハウと、ユーザーの皆様の経験に基づいています。 Microsoft [Entra ID でのハイブリッドおよびクラウドデプロイの特権アクセスのセキュリティ保護に関](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/security-planning)する詳細なセキュリティ ガイダンスも参照することをお勧めします。
@@ -7920,8 +7882,6 @@ Note
 ## Microsoft Entra ロールの概念についての理解 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/concept-understand-roles
-- Service: entra-id / role-based-access-control
-- Article date: 2024-07-30
 - Summary: Microsoft Entra ID のリソース スコープを使用して、Microsoft Entra 組み込みロールとカスタム ロールを理解する方法について説明します。
 
 Microsoft Entra には約 60 種の組み込みロールがあります。これらは、ロールのアクセス許可がセットとして固定されたロールです。 組み込みロールを補完するため、Microsoft Entra ID ではカスタム ロールもサポートされています。 カスタム ロールを使用して、必要なアクセス許可をロールに選択できます。 たとえば、アプリケーションやサービス プリンシパルなど、特定の Microsoft Entra リソースを管理するために作成することが可能です。
@@ -7971,12 +7931,74 @@ Microsoft Entra 組み込みロールには、使用される場所によって�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/role-based-access-control/custom-administrative-unit-permissions"} -->
+## Microsoft Entraカスタム ロールの管理単位のアクセス許可 - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-administrative-unit-permissions
+- Summary: 管理単位の作成、プロパティの読み取りと更新、メンバーシップの管理Microsoft Entraカスタム ロールで使用できるアクセス許可について説明します。
+
+Microsoft Entra IDでカスタム ロールを使用して、管理単位の作成、プロパティ管理、メンバーシップ管理を委任できます。 この記事では、使用できるアクセス許可と、メンバーシップ更新アクセス許可が制限付き管理管理単位にどのように適用されるかについて説明します。
+
+カスタム ロールを作成する方法については、「[Microsoft Entra IDでカスタム ロールを作成する](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-create)」を参照してください。
+
+### ライセンス要件
+
+この機能を使用するには、Microsoft Entra ID P1 ライセンスが必要です。 要件に適したライセンスを見つけるには、[Microsoft Entra ID の一般的に利用可能な機能を比較する](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing) を参照してください。
+
+### 管理単位を作成する
+
+管理単位を作成するには、次のアクセス許可を使用できます。
+
+| 許可 | Description |
+| --- | --- |
+| `microsoft.directory/administrativeUnits/create` | 管理単位を作成します。 |
+
+### 管理単位情報の読み取り
+
+管理単位の基本プロパティとメンバーを読み取るために、次のアクセス許可を使用できます。
+
+| 許可 | Description |
+| --- | --- |
+| `microsoft.directory/administrativeUnits/standard/read` | 管理単位の基本プロパティを読み取る。 |
+| `microsoft.directory/administrativeUnits/members/read` | 管理単位のメンバーを読み取る。 |
+
+### 管理単位のプロパティを更新する
+
+管理単位の基本プロパティを更新するには、次のアクセス許可を使用できます。
+
+| 許可 | Description |
+| --- | --- |
+| `microsoft.directory/administrativeUnits/basic/update` | 管理単位の基本プロパティを更新します。 |
+
+### 管理単位のメンバーシップを更新する
+
+カスタム ロール定義には、次のアクセス許可を使用できます。
+
+| 許可 | Description |
+| --- | --- |
+| `microsoft.directory/administrativeUnits/members/update` | 制限付き管理管理単位を含め、管理単位にメンバーを追加するか、管理単位からメンバーを削除します。 |
+
+このアクセス許可を含むカスタム ロールをテナント スコープのユーザーに割り当てると、ユーザーは、制限付き管理単位を含め、テナントの管理単位にメンバーを追加したり、テナントの管理単位からメンバーを削除したりできるようになります。
+
+### 制限付き管理の管理単位
+
+制限付き管理単位は、制限付き管理単位スコープで必要なロールの割り当てを持たない管理者による変更から、メンバー オブジェクトのMicrosoft Entraプロパティを保護します。 管理単位自体のメンバーシップの管理は別の操作です。
+
+たとえば、グローバル管理者は、 `microsoft.directory/administrativeUnits/members/update` を含むカスタム ロールを作成し、テナント スコープでユーザーに割り当てることができます。 そのユーザーは、制限付き管理管理単位にメンバーを追加したり、メンバーを削除したりできるようになります。
+
+Important
+
+メンバーシップの更新アクセス許可では、メンバー オブジェクトの保護プロパティを変更したり、制限付き管理単位スコープでロールを割り当てたりするためのアクセス許可は単独では付与されません。 管理単位のメンバーであるオブジェクトを変更する権限を付与します。
+
+詳細については、「 [制限付き管理単位を管理できるユーザー](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/admin-units-restricted-management#who-can-manage-restricted-management-administrative-units)」を参照してください。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/role-based-access-control/custom-available-permissions"} -->
 ## アプリの登録のためのカスタム ロールのアクセス許可 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-available-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2026-03-16
 - Summary: アプリの登録を管理するためのカスタム管理者ロールのアクセス許可を委任します。
 
 この記事では、Microsoft Entra ID のカスタム ロール定義で使用できるアプリの登録のアクセス許可について概要を説明します。 これらのアクセス許可により、管理者は特定のアクセス レベルでアプリケーションの登録を管理でき、組織内のアプリケーションを安全かつ効率的に管理できるようになります。
@@ -8140,8 +8162,6 @@ microsoft.directory/applications/permissions/update と同じアクセス許可�
 ## Microsoft Entra ID のカスタム ロールに対するアプリの同意権限 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-consent-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2025-03-30
 - Summary: Microsoft Entra 管理センター、PowerShell、または Graph API でのカスタム Microsoft Entra ロールに関するアプリの同意権限。
 
 この記事には、Microsoft Entra ID のカスタム ロール定義に対して現在使用可能なアプリの同意アクセス許可が含まれています。 この記事では、アプリの同意とアクセス許可に関連するいくつかの一般的なシナリオに必要なアクセス許可について説明します。
@@ -8205,8 +8225,6 @@ Microsoft Entra 管理センターでは、この記事に記載されている�
 ## Microsoft Entra ID でカスタム ロールを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-create
-- Service: entra-id / role-based-access-control
-- Article date: 2026-06-27
 - Summary: Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して Microsoft Entra リソースへのアクセスを管理するカスタム ロールを作成する方法について説明します
 
 この記事では、Microsoft Entra 管理センター、Microsoft Graph PowerShell、または Microsoft Graph API を使用して、Microsoft Entra リソースへのアクセスを管理するカスタム ロールを作成する方法について説明します。 代わりに、Azure リソースへのアクセスを管理するカスタム ロールを作成する場合は、「Azure [portal を使用して Azure カスタム ロールを作成または更新](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/custom-roles-portal)する」を参照してください。
@@ -8356,8 +8374,6 @@ Remove-MgRoleManagementDirectoryRoleDefinition -UnifiedRoleDefinitionId c4e39bd9
 ## Microsoft Entra カスタム ロールのデバイス管理アクセス許可 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-device-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2024-07-18
 - Summary: Microsoft Entra 管理センター、PowerShell、または Microsoft Graph API での Microsoft Entra カスタム ロールに対するデバイス管理アクセス許可。
 
 デバイス管理アクセス許可を Microsoft Entra ID のカスタム ロール定義で使うと、次のようなきめ細かいアクセス権を付与できます。
@@ -8455,8 +8471,6 @@ BitLocker 回復キーを見るには、**[すべてのデバイス]** ページ
 ## Microsoft Entra ID でのカスタム ロール向けのアプリケーションアクセス許可 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-enterprise-app-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2023-01-31
 - Summary: Microsoft Entra 管理センター、PowerShell、または Graph API でカスタム Microsoft Entra ロールのエンタープライズ アプリのアクセス許可をプレビューします。
 
 この記事には、Microsoft Entra ID のカスタム ロール定義に対して現在使用可能なエンタープライズ アプリケーションのアクセス許可が含まれています。 この記事では、いくつかの一般的なシナリオのアクセス許可リストと、エンタープライズ アプリのアクセス許可の完全な一覧について説明します。
@@ -8671,8 +8685,6 @@ UI を使用してジョブ、スキーマ、資格情報を管理するなど�
 ## Microsoft Entra ID でエンタープライズ アプリを管理するカスタム ロールを作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-enterprise-apps
-- Service: entra-id / role-based-access-control
-- Article date: 2025-01-03
 - Summary: Microsoft Entra ID でエンタープライズ アプリ アクセス用のカスタム Microsoft Entra ロールを作成して割り当てる
 
 この記事では、Microsoft Entra ID でユーザーとグループのエンタープライズ アプリの割り当てを管理するためのアクセス許可を持つカスタム ロールを作成する方法について説明します。 ロールの割り当ての要素と、サブタイプ、アクセス許可、プロパティ セットなどの用語の意味については、 [カスタム ロールの概要](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-overview)を参照してください。
@@ -8832,8 +8844,6 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments
 ## Microsoft Entra カスタム ロールのグループ管理アクセス許可 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-group-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2024-08-25
 - Summary: Microsoft Entra 管理センター、PowerShell、または Microsoft Graph API での Microsoft Entra カスタム ロールに対するグループ管理アクセス許可。
 
 グループ管理アクセス許可を Microsoft Entra ID のカスタム ロール定義で使用すると、次のようなきめ細かいアクセス権を付与できます:
@@ -8962,8 +8972,6 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments
 ## Microsoft Entra ロールベースのアクセス制御 (RBAC) の概要 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-overview
-- Service: entra-id / role-based-access-control
-- Article date: 2026-10-01
 - Summary: Microsoft Entra ID でロールの割り当てと制限付きスコープの部分を理解する方法について説明します。
 
 この記事では、Microsoft Entra のロールベースのアクセス制御を理解する方法について説明します。 Microsoft Entra ロールを使用すると、最小特権の原則に従って、管理者に詳細なアクセス許可を付与できます。 Microsoft Entra の組み込みロールとカスタム ロールは、Azure リソース (Azure ロール) のロールベースのアクセス制御システム で見つけた概念に基づいて動作します。 これらの 2 つのロールベースのアクセス制御システム違いは次のとおりです。
@@ -9091,8 +9099,6 @@ Microsoft Entra ID での組み込みロールの使用は無料です。 カス
 ## Microsoft Entra カスタム ロールに対するユーザー管理アクセス許可 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-user-permissions
-- Service: entra-id / role-based-access-control
-- Article date: 2023-06-09
 - Summary: Microsoft Entra 管理センター、PowerShell、または Microsoft Graph API での Microsoft Entra カスタム ロールに対するユーザー管理アクセス許可。
 
 ユーザー管理アクセス許可を Microsoft Entra ID のカスタム ロール定義で使用すると、次のようなきめ細かいアクセス権を付与できます。
@@ -9254,8 +9260,6 @@ Microsoft Entra ID での組み込みロールの使用は無料です。 カス
 ## アプリケーション管理とエージェント管理の管理者権限を委任する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/delegate-app-roles
-- Service: entra-id / role-based-access-control
-- Article date: 2026-10-12
 - Summary: Microsoft Entra IDでアプリケーションとエージェントのアクセス管理のアクセス許可を付与する
 
 この記事では、Microsoft Entra IDのカスタム ロールによって付与されたアクセス許可を使用して、アプリケーションとエージェントの管理のニーズに対処する方法について説明します。 Microsoft Entra IDでは、次の方法でアプリケーションとエージェントの作成と管理のアクセス許可を委任できます。

@@ -9,8 +9,6 @@ Pages in this file: 64
 ## ハイブリッド ID のドキュメント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid
-- Service: entra-id
-- Article date: 2026-08-10
 - Summary: オンプレミスのディレクトリを Microsoft Entra ID と統合します。 これにより、Microsoft Entra ID と統合された Microsoft 365、Azure、SaaS アプリケーションのユーザーに共通の ID を提供できます。
 
 Microsoft の ID ソリューションは、オンプレミスとクラウドベースの機能にまたがり、場所に関係なく、すべてのリソースに対する認証と承認のための単一のユーザー ID を作成します。 このハイブリッド ID と呼びます。
@@ -85,8 +83,6 @@ Microsoft の ID ソリューションは、オンプレミスとクラウドベ
 ## Active Directory を使用して誤削除防止を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/accidental-deletes
-- Service: entra-id / hybrid
-- Article date: 2025-04-09
 - Summary: この記事では、Active Directory を使用した同期ツールの誤削除防止を構成する方法について説明します。
 
 クラウド同期または Microsoft Entra Connect をインストールする場合、この機能は既定で有効になっており、500 を超える削除を含むエクスポートを許可しないように構成されています。 この機能は、多くのユーザーや他のオブジェクトに影響を与えるオンプレミス ディレクトリに対する誤った構成変更や変更からユーザーを保護するように設計されています。
@@ -125,8 +121,6 @@ PowerShell では、Microsoft Entra Connect と共にインストールされた
 ## Active Directory と統合するためのアカウント - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/accounts
-- Service: entra-id / hybrid
-- Article date: 2025-04-09
 - Summary: この記事では、各同期ツールに必要なアカウントについて説明します。
 
 次の記事では、2 つの同期ツールのそれぞれに必要なアカウントについて説明します。 環境を構成および設定するときに、これらのセクションを参考にしてください。
@@ -164,8 +158,6 @@ Microsoft Entra Connet アカウントの詳細と構成方法については、
 ## Microsoft Entra Connect Sync から Cloud Sync への移行に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Microsoft Entra Connect Sync から Microsoft Entra Cloud Sync への移行についてよく寄せられる質問 (適格性、タイムライン、機能パリティ、移行後の動作など)。
 
 この記事では、Microsoft Entra Connect Sync から Microsoft Entra Cloud Sync への移行に関してよく寄せられる質問に回答します。プラットフォームの機能については、[意思決定ガイド](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide)を参照してください。 ガイド付きツールの利用条件と手順については、[ガイド付き移行ツール](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-connect-sync-cloud-sync-tool#prerequisites)を参照してください。 ガイド付きのパスまたは文書化された手動パスを選択するには、[「移行パスの選択」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-azure-ad-connect-to-cloud-sync#choose-a-migration-path)を参照してください。
@@ -271,8 +263,6 @@ Cloud Sync に移行すると、クラウド リソースへのアクセスに�
 ## Microsoft Entra スキーマとカスタム式について理解します。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-attributes
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra スキーマ、プロビジョニング エージェントでフローする属性、およびカスタム式について説明します。
 
 Microsoft Entra ID におけるオブジェクトは、他のディレクトリと同様に、ユーザー、グループ、連絡先などを表す、プログラムによる高次データ構造体です。 Microsoft Entra ID に新しいユーザーや連絡先を作成すると、それはオブジェクトの新しいインスタンスとして作成されます。 これらのインスタンスは、プロパティに基づいて区別できます。
@@ -514,8 +504,6 @@ Microsoft Entra ID には 2 種類のプロパティがあります。
 ## Microsoft Entra プロビジョニング オプション (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-10
 - Summary: Microsoft Entra IDからActive Directoryへのプロビジョニングのために、グループ専用、ユーザー専用、および組み合わせMicrosoft Entra Cloud Sync のオプションを比較します。
 
 Microsoft Entra Cloud Sync を使用して Microsoft Entra ID からオンプレミスの Active Directory Domain Services (AD DS) にプロビジョニングする場合は、**何を**プロビジョニングするかを *スコープ フィルター*で選択します。 この記事では、3 つのデプロイ オプションを比較し、適切なデプロイ オプションと適切なスケールを選択するのに役立ちます。
@@ -649,8 +637,6 @@ Where:
 ## Microsoft Entra クラウド同期 徹底解説 - しくみ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-how-it-works
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: このトピックでは、クラウド同期のしくみについて詳細に説明します。
 
 ### コンポーネントの概要
@@ -731,8 +717,6 @@ Microsoft Entra Connect クラウド プロビジョニング エージェント
 ## Microsoft Entra Cloud Sync 移行判断ガイド - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Microsoft Entra Connect とクラウド同期の機能 (デバイスの同期を含む) を比較して、移行の準備状況を評価し、次の手順を計画します。
 
 Microsoft Entraクラウド同期は、ハイブリッド ID 同期のMicrosoftの戦略的な方向性を表します。 Active DirectoryとMicrosoft Entra ID間のユーザー、グループ、連絡先のクラウド管理の同期を提供します。 デバイスの同期が有効になっている場合、Cloud Sync は、ハイブリッド参加のために Active Directory のコンピュータ オブジェクトを Microsoft Entra ID と同期させることができます。
@@ -878,8 +862,6 @@ Microsoft の機能のお知らせを監視して、機能の可用性を確認�
 ## Microsoft Entra クラウド同期のディレクトリ拡張機能とカスタム属性マッピング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/custom-attribute-mapping
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、クラウド同期でのカスタム属性マッピングについて説明します。
 
 Microsoft Entra ID からユーザー アカウントを基幹業務 (LOB)、[SaaS アプリ](https://learn.microsoft.com/ja-jp/entra/identity/saas-apps/tutorial-list)、またはオンプレミス アプリケーションにプロビジョニングするときは、ユーザー プロファイルを作成するために必要なすべてのデータ (属性) が Microsoft Entra ID に含まれている必要があります。 ディレクトリ拡張機能を使用して、独自の属性を使用して Microsoft Entra ID のスキーマを拡張できます。 この機能を使用すると、オンプレミスで引き続き管理する属性を使用して LOB アプリを構築し、Active Directory から Microsoft Entra ID または SaaS アプリにユーザーをプロビジョニングし、動的メンバーシップ グループや Active Directory へのグループ プロビジョニングなどの Microsoft Entra ID と Microsoft Entra ID ガバナンス機能で拡張機能属性を使用できます。
@@ -1030,8 +1012,6 @@ Microsoft Entra ID で追加および更新される新しい属性の詳細に�
 ## AD へのプロビジョニング用の Microsoft Entra ディレクトリ拡張機能 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/custom-attribute-mapping-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-11
 - Summary: ユーザーとグループのディレクトリ拡張機能が、Microsoft Entra IDからActive Directoryへのプロビジョニングをサポートする方法について説明します。
 
 ディレクトリ拡張機能を使用してユーザーとグループのスキーマを拡張し、それらの属性をスコープと属性マッピングに使用できます。 Active DirectoryからMicrosoft Entra IDへのプロビジョニング時にディレクトリ拡張機能を探している場合は、「[クラウド同期ディレクトリ拡張機能とカスタム属性マッピング](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/custom-attribute-mapping)」を参照してください。
@@ -1059,8 +1039,6 @@ Microsoft Entra ID では、いくつかの異なる方法でディレクトリ�
 ## Microsoft Entra Cloud Sync を使用してデバイス同期を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/device-sync
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Active Directory コンピューター オブジェクトをMicrosoft Entra IDに同期するように Microsoft Entra Cloud Sync を構成する方法について説明します。
 
 デバイス同期を使用すると、`AD2AADDeviceSync` Cloud Sync 構成で  ジョブを使用して、コンピューター オブジェクトを Active Directory (AD) から Microsoft Entra ID に同期できます。 同期後、デバイスは Microsoft Entra にハイブリッド参加できるようになります。
@@ -1278,8 +1256,6 @@ Cloud Sync 以外のサービスまたは管理者がデバイスを削除した
 ## クラウド同期を使用した Exchange ハイブリッド 書き戻し - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/exchange-hybrid
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-25
 - Summary: この記事では、Exchange ハイブリッド ライトバック シナリオを有効にする方法について説明します。
 
 Exchange ハイブリッド展開を使用すると、組織は、既存のオンプレミスの Microsoft Exchange 組織に対して持っている機能豊富なエクスペリエンスと管理制御をクラウドに拡張できます。 ハイブリッド展開は、オンプレミスの Exchange 組織と Exchange Online の間の単一の Exchange 組織のシームレスな外観を提供します。
@@ -1381,8 +1357,6 @@ MS Graph API を使用して、Exchange ハイブリッド ライトバックを
 ## Microsoft Entra クラウド同期でグループ管理サービス アカウントを使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/gmsa-cloud-sync
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-29
 - Summary: このドキュメントではクラウドの同期で gMSA アカウントを使用する方法を詳しく説明します
 
 グループ管理サービス アカウントは、パスワードの自動管理、簡略化されたサービス プリンシパル名 (SPN) の管理、および管理を他の管理者に委任する機能を提供し、またこの機能を複数のサーバーに拡張する、マネージド ドメイン アカウントです。 Microsoft Entra クラウド同期では、エージェントを実行するための gMSA がサポートされ、使用されています。 インストーラーに新しいアカウントの作成を許可するか、カスタム アカウントを指定するかを選択できます。 このアカウントを作成するため、またはカスタム アカウントを使用している場合はアクセス許可を設定するために、セットアップ中に管理資格情報の入力を求められます。 インストーラーによってアカウントが作成された場合、アカウントは `domain\provAgentgMSA$` として表示されます。 gMSA の詳細については、[グループ管理サービス アカウント](https://learn.microsoft.com/ja-jp/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview)に関するページを参照してください。
@@ -1475,8 +1449,6 @@ gMSA アカウントを使用するように既存のエージェントをアッ
 ## クラウドからのグループを使用してオンプレミスの Active Directory Domain Services (Kerberos) アプリケーション アクセスを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/govern-on-premises-groups
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-09-04
 - Summary: この記事では、クラウド同期を使用して、オンプレミスのアプリケーション アクセスをグループを使用して管理する方法の概要について説明します。
 
 重要
@@ -1673,8 +1645,6 @@ Microsoft Entra Connect グループ ライトバック v2 を使用する場合
 ## Microsoft Entra プロビジョニング動作 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-19
 - Summary: クラウド同期Microsoft Entra、Active Directoryでユーザー、グループ、メンバーシップの照合、作成、更新、無効化、削除を行う方法について説明します。
 
 この記事では、Microsoft Entra IDからオンプレミス Active Directory Domain Services (AD DS) に**ユーザー、グループ、メンバーシップ**をプロビジョニングするときに、Microsoft Entra Cloud Sync プロビジョニング エンジンがオブジェクトを処理する方法について説明します。 この動作を理解すると、デプロイの計画、作成、更新、または削除の動作を予測し、予期しない結果のトラブルシューティングを行うのに役立ちます。
@@ -1698,8 +1668,8 @@ Microsoft Entra IDは権限のソースです。 同期サイクルごとに、�
 
 - プロビジョニング サービスは、プロビジョニングするすべてのオブジェクトに **`msDS-ExternalDirectoryObjectId`** を付与します（ユーザーには `Group_<objectId>`、グループには `User_<objectId>`）。 この属性は、Microsoft Entra ID オブジェクトとそれに対応する AD オブジェクトの間の結合アンカーです。
 - エンジンは、各サイクルで、ソース オブジェクトと一致する `msDS-ExternalDirectoryObjectId`を持つ AD オブジェクトをターゲット ドメインで検索します。
-    - 既存の AD オブジェクト→**一致が検出**され、その場で**更新**されます。
-    - ターゲット コンテナーに**新しい** AD オブジェクトが**作成**→**一致するものが見つかりません**。
+    - **一致が見つかる** → 既存の AD オブジェクトがその場で**更新**されます。
+    - **一致するものが見つかりません** → ターゲット コンテナーに**新しい** AD オブジェクトが**作成**されます。
 
 この照合してから作成する動作により、プロビジョニングは冪等になります。 サイクルを再実行しても、同じMicrosoft Entra ID ID に対して重複するオブジェクトは作成されません。
 
@@ -1710,7 +1680,7 @@ Note
 ### ユーザーのプロビジョニング方法
 
 - **クラウドネイティブ ユーザー** は、ターゲット コンテナーに新しい AD ユーザー オブジェクトとして作成されます。
-- **ソース オブ オーソリティ (SOA) がクラウドに変換されたユーザーは** 、既存の AD オブジェクトと照合され、その場で更新されます。 **元の組織単位 (OU) は**既定のターゲット コンテナー式によって保持されるため、クラウドの更新はユーザーの元の場所に戻ります。 詳細については、「 [ターゲット コンテナーの構成」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#configure-the-target-container)参照してください。
+- **ソース オブ オーソリティ (SOA: 管理元) がクラウドに切り替えられたユーザーは**、既存の AD オブジェクトと照合され、その場で更新されます。 **元の組織単位 (OU) は**既定のターゲット コンテナー式によって保持されるため、クラウドの更新はユーザーの元の場所に戻ります。 詳細については、「 [ターゲット コンテナーの構成」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#configure-the-target-container)参照してください。
 - **企業間 (B2B) ゲスト ユーザー** は、必要に応じて AD にプロビジョニングできます。
 - **ID の継続性** は、SOA に変換されたユーザーのセキュリティ識別子 (SID) などのキー属性を保持することによって維持されます。
 
@@ -1751,7 +1721,7 @@ Microsoft Entra ID で行われた属性の変更は、次回のサイクルで 
 
 - **セキュリティ グループ**のみがプロビジョニングされます。 メールが有効なグループと配布グループはサポートされていません。
 - グループは **ユニバーサル** セキュリティ グループとしてプロビジョニングされ、同じ `msDS-ExternalDirectoryObjectId` アンカーによって照合されます。
-- **メンバーシップ** はメンバーごとに解決されます。 メンバー参照は、そのメンバーが AD アカウントを持っている場合にのみ書き込まれます。 クラウドで管理されるメンバーは、構成によってユーザーもプロビジョニングされ、そのメンバーがスコープ内にある場合に 1 つを取得します。 親グループ自体がプロビジョニングされるかどうかは、その権限のソースによって異なります。
+- **メンバー資格** はメンバーごとに判定されます。 メンバー参照は、そのメンバーが AD アカウントを持っている場合にのみ書き込まれます。 クラウドで管理されるメンバーは、構成によってユーザーもプロビジョニングされ、そのメンバーがスコープ内にある場合に 1 つを取得します。 親グループ自体がプロビジョニングされるかどうかは、その権限のソースによって異なります。
 - **オンプレミス ユーザーへのメンバーシップのプロビジョニング** は既定ではオフになっており、スコープ ウィザードで明示的に有効にする必要があります。 [オンプレミス ユーザーのグループ メンバーシップを](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users)参照してください。
 - 対象となるメンバーを持たないスコープ内グループは、 **空のメンバーシップ**でプロビジョニングされます。
 
@@ -1813,9 +1783,15 @@ Warning
 
 運用環境で適用する前に、テスト構成でスコープの変更を検証します。 オブジェクトがスコープを離れた場合は、プロビジョニング ログを確認して、結果のアクションを確認します。 AD グループは無効にできないため、ユーザーのプロビジョニング解除動作をグループに適用しないでください。
 
-### パスワード書き戻し
+### パスワード ライトバック (プレビュー)
 
-Microsoft Entra IDのパスワード変更を一致する AD アカウントと同期するパスワード ライトバックは、クラウドで管理されているユーザーには使用できません。 これらのユーザーは、プロビジョニングによって作成される AD アカウントでパスワードレス認証を使用して、Kerberos ベースのアプリケーションにアクセスできます。 詳細については、「 [クラウドマネージド ユーザーがアプリケーションにサインインする方法」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application)参照してください。
+セルフサービス パスワード リセット (SSPR) は、定期的なクラウド同期ユーザーおよび属性プロビジョニング サイクルとは別に、プロビジョニングされた AD アカウントへのパスワード ライトバックを処理します。 サポートされる操作には、パスワード ライトバック ガイドで指定されているように、パスワードのリセット、任意のパスワード変更、リセット後の強制パスワードの変更などがあります。 これは、LDAP バインドを実行するアプリケーションなど、パスワードを使用して AD に対して認証するアプリケーションをサポートします。 ユーザーと属性のプロビジョニングだけでは、パスワード ライトバックが機能していることを検証できません。
+
+Note
+
+クラウド認証への移行中に、[パスワード ハッシュ同期 (PHS) 段階的ロールアウト](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/how-to-connect-staged-rollout#supported-scenarios)のユーザーは、Microsoft Entra クラウド同期で SSPR ライトバックを使用できます。Microsoft Entra Connect Sync では、段階的ロールアウトのユーザーのパスワード ライトバックはサポートされていません。 詳細については、「 [SSPR パスワード ライトバックのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-sspr-writeback)」を参照してください。
+
+[AD にプロビジョニングされたユーザーのパスワード ライトバックを構成する方法について説明します](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback)。
 
 ### 同期の頻度
 
@@ -1839,8 +1815,6 @@ Microsoft Entra IDのパスワード変更を一致する AD アカウントと�
 ## Microsoft Entra クラウド同期での誤削除 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-accidental-deletes
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: このトピックでは、誤削除機能を使用して削除を防ぐ方法について説明します。
 
 次のドキュメントでは、Microsoft Entra Cloud Sync の誤削除機能について説明します。誤って削除する機能は、多くのユーザーやグループに影響を与えるオンプレミス ディレクトリに対する誤った構成変更や変更からユーザーを保護するように設計されています。 この機能では次のことができます。
@@ -1924,8 +1898,6 @@ Microsoft Entra ID への誤削除防止の 4 つのグループ プロビジョ
 ## Microsoft Entra AD オブジェクトの適用 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-29
 - Summary: 同期されたActive Directory オブジェクトを Microsoft Entra Cloud Sync プロビジョニング サービスによってのみ変更できるように、AD 強制プレビューを構成します。
 
 Microsoft Entra Cloud Sync では、クラウド ユーザーとグループを オンプレミスの Active Directory (AD) にプロビジョニングできます。 AD オブジェクトの適用を使用すると、特定のプロビジョニングされたユーザーとグループを保護して、Microsoft Entra プロビジョニング サービスを通じてのみ変更を実行できます。 この記事では、強制エンジンを有効にし、その共有ポリシーを構成し、適用のためにユーザーとグループをマークする方法について説明します。
@@ -2258,8 +2230,6 @@ AD オブジェクトの強制が想定どおりに動作しない場合 (ブロ
 ## Microsoft Entra クラウド同期の属性マッピング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-attribute-mapping
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect のクラウド同期機能を使って属性をマップする方法について説明します。
 
 クラウド同期属性マッピング機能を使って、オンプレミスのユーザーまたはグループ オブジェクトと Microsoft Entra ID 内のオブジェクトの間で属性をマップすることができます。
@@ -2404,8 +2374,6 @@ UserType をマップする方法の詳細については、「 [クラウド同
 ## Microsoft Entra Connect クラウド プロビジョニング エージェント: 自動アップグレード - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-automatic-upgrade
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect クラウド プロビジョニング エージェントの組み込みの自動アップグレード機能について説明します。
 
 自動アップグレード機能を使用すると、Microsoft Entra Connect クラウド プロビジョニング エージェントのインストールが常に最新の状態に保たれやすくなります。
@@ -2439,8 +2407,6 @@ UserType をマップする方法の詳細については、「 [クラウド同
 ## Microsoft Entra Connect クラウド同期分析ワークブック - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-cloud-sync-workbook
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、クラウド同期用の Azure Monitor ワークブックについて説明します。
 
 クラウド同期ワークブックは、データ分析のための柔軟なキャンバスを提供します。 ブックを使うと、Microsoft Entra 管理センター内で高度なビジュアルのレポートを作成できます。 詳細については、Azure Monitor ワークブックの概要をご覧ください。
@@ -2516,8 +2482,6 @@ Azure Monitor を使用すると、プロビジョニングに関連する主要
 ## Microsoft Entra Cloud Sync の新しいエージェント構成 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-03-30
 - Summary: この記事では、クラウド同期をインストールする方法について説明します。
 
 次のドキュメントでは、Active Directory から Microsoft Entra ID へのプロビジョニング用に Microsoft Entra Cloud Sync を構成する方法について説明します。 Microsoft Entra ID から AD へのプロビジョニングに関する情報をお探しの場合は、「[構成 - Microsoft Entra Cloud Sync を使用して Active Directory から Microsoft Entra ID へプロビジョニングする](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory)」を参照してください。
@@ -2699,19 +2663,17 @@ Microsoft Entra Cloud Sync エージェントを [アンインストール](http
 ## Microsoft Entra プロビジョニングのセットアップ (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-19
 - Summary: スコープ フィルター、ターゲット コンテナー、属性マッピングを構成して、ユーザーとグループをMicrosoft Entra IDからActive Directoryにプロビジョニングします。
 
 この記事では、Microsoft Entra IDからオンプレミス Active Directory Domain Services (AD DS) に**ユーザーとグループ**をプロビジョニングするように Microsoft Entra Cloud Sync を構成する手順について説明します。 構成の作成、プロビジョニングするオブジェクトの選択、スコープ フィルターと属性値のフィルター処理の設定、ターゲット コンテナーの選択、属性マッピングのカスタマイズを行います。
 
-スコープの選択によって属性値のフィルター処理を使用できるかどうかが決まりますので、ここではスコープと属性マッピングをまとめて説明します。 構成が完了したら、 [テストして有効にします](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)。これはすべてのデプロイ オプションで同じです。 最後のセクションでは、結果の確認やプロビジョニングされたユーザーの移動など、実行のプロビジョニング後に実行するタスクについて説明します。
+スコープの選択によって属性値のフィルター処理を使用できるかどうかが決まりますので、ここではスコープと属性マッピングをまとめて説明します。 構成が完了したら、 [テストして有効にします](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)。これはすべてのデプロイ オプションで同じです。 最後のセクションでは、結果の確認やプロビジョニングされたユーザーの移動など、実行のプロビジョニング後に実行するタスクについて説明します。
 
-AD から Microsoft Entra ID へのプロビジョニングをお探しの場合は、「Active Directory [から Microsoft Entra ID へのプロビジョニングを構成する](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure)」を参照してください。
+AD から Microsoft Entra ID へのプロビジョニングをお探しの場合は、「Active Directory [から Microsoft Entra ID へのプロビジョニングを構成する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure)」を参照してください。
 
 ### [前提条件]
 
-続行する前に、「[Microsoft Entra IDからActive Directoryへのプロビジョニングの前提条件」](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)の手順を完了します。
+続行する前に、「[Microsoft Entra IDからActive Directoryへのプロビジョニングの前提条件」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)の手順を完了します。
 
 ### 配置オプションを選択する
 
@@ -2723,13 +2685,13 @@ AD から Microsoft Entra ID へのプロビジョニングをお探しの場合
 | ユーザーのみ | ユーザー | Preview |
 | ユーザーとグループ | 両方を1つの構成で | Preview |
 
-オプションの選択とスケールに関する考慮事項のガイダンスについては、「 [デプロイ オプション」](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory)を参照してください。
+オプションの選択とスケールに関する考慮事項のガイダンスについては、「 [デプロイ オプション」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory)を参照してください。
 
 ### 構成を作成する
 
 AD プロビジョニング構成へのMicrosoft Entra IDを作成するには:
 
-1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
+1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **[Entra ID]**&gt;**[Entra Connect]**&gt;**[クラウド同期]** に移動します。
 3. [ **新しい構成]** を選択します。
 4. **[Microsoft Entra ID to AD sync]** を選択します。
@@ -2746,7 +2708,7 @@ AD プロビジョニング構成へのMicrosoft Entra IDを作成するには:
 | 4. 既定のプロパティを表示する | 既定の設定を確認し、必要に応じて変更します。 |
 | 5. 構成を有効にする | 構成を有効にし、オブジェクトの同期を開始します。 |
 
-この記事では、セクション 1 と 2 について説明します。 セクション 3 から 5 については、[Active Directoryへのプロビジョニングのテストと有効化に関するセクションを](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)参照してください。
+この記事では、セクション 1 と 2 について説明します。 セクション 3 から 5 については、[Active Directoryへのプロビジョニングのテストと有効化に関するセクションを](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)参照してください。
 
 ### スコープ フィルターを構成する
 
@@ -2763,7 +2725,7 @@ AD プロビジョニング構成へのMicrosoft Entra IDを作成するには:
 - **すべてのユーザーとグループ** — 次の手順は **[属性によるスコープ]です**。 プロビジョニングで必要なオブジェクトのみが評価されるように、有効になっているすべてのオブジェクトの種類 (ユーザー、グループ、またはその両方) に 属性値フィルター を追加します。
 
     [Image: [割り当てによるスコープ] ステップのスクリーンショット。[すべてのユーザーとグループ] が選択されています。]
-- **選択したユーザーとグループ** - 次の手順は[ **ユーザーとグループの選択**]で、特定のオブジェクトを選択します。 属性値のフィルター処理は、このモードで使用できますが、選択によってスコープが既に決定されるため、推奨されません。 詳細については、「 [推奨される構成](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#recommended-configuration)」を参照してください。
+- **選択したユーザーとグループ** - 次の手順は[ **ユーザーとグループの選択**]で、特定のオブジェクトを選択します。 属性値のフィルター処理は、このモードで使用できますが、選択によってスコープが既に決定されるため、推奨されません。 詳細については、「 [推奨される構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#recommended-configuration)」を参照してください。
 
     [Image: [選択したユーザーとグループ] が選択されている [割り当てによるスコープ] ステップのスクリーンショット。]
 
@@ -2783,7 +2745,7 @@ AD プロビジョニング構成へのMicrosoft Entra IDを作成するには:
 
 [Image: [選択したユーザーとグループ] が選択されている [属性によるスコープ] ステップのスクリーンショット。属性値のフィルター処理が不要であることを警告します。]
 
-プロビジョニング構成では、どちらの場合も警告が表示されますが、ブロックされません。 詳細については、「 [推奨される構成](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#recommended-configuration)」を参照してください。
+プロビジョニング構成では、どちらの場合も警告が表示されますが、ブロックされません。 詳細については、「 [推奨される構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#recommended-configuration)」を参照してください。
 
 ##### 既定のセキュリティ条項
 
@@ -2848,7 +2810,7 @@ REGEX MATCH description (?:^|\W)Sales|Marketing|Operations(?:$|\W)
 
 式は、指定された単語のグループの説明を検索し、一致するグループのみをプロビジョニングします。
 
-式の記述の詳細については、[Microsoft Entra IDでの属性マッピングの式の記述に関するリファレンス](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/functions-for-customizing-application-data)を参照してください。
+式の記述の詳細については、[Microsoft Entra IDでの属性マッピングの式の記述に関するリファレンス](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data)を参照してください。
 
 #### オンプレミス ユーザーのグループ メンバーシップ
 
@@ -2858,7 +2820,7 @@ REGEX MATCH description (?:^|\W)Sales|Marketing|Operations(?:$|\W)
 
 #### ディレクトリ拡張機能を使用してスコープを設定する
 
-より高度なスコープとフィルター処理を行うには、ディレクトリ拡張機能を使用できます。 概要については、[Active DirectoryへのプロビジョニングMicrosoft Entra IDのディレクトリ拡張機能に関するページを](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/custom-attribute-mapping-entra-to-active-directory)参照してください。 詳細なチュートリアルについては、「[Active Directoryへのプロビジョニング時のディレクトリ拡張機能の使用](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/tutorial-directory-extension-group-provisioning)」を参照してください。
+より高度なスコープとフィルター処理を行うには、ディレクトリ拡張機能を使用できます。 概要については、[Active DirectoryへのプロビジョニングMicrosoft Entra IDのディレクトリ拡張機能に関するページを](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/custom-attribute-mapping-entra-to-active-directory)参照してください。 詳細なチュートリアルについては、「[Active Directoryへのプロビジョニング時のディレクトリ拡張機能の使用](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-directory-extension-group-provisioning)」を参照してください。
 
 ### ターゲット コンテナーを構成する
 
@@ -2883,10 +2845,10 @@ REGEX MATCH description (?:^|\W)Sales|Marketing|Operations(?:$|\W)
 
 元の OU の保持方法は、オブジェクトの種類によって異なります。
 
-- **Users** — 保全機能は標準搭載です。 既定の `parentDistinguishedName` マッピングでは、SOA 変換されたユーザーが元の OU に再作成されるため、追加の構成は必要ありません。
+- **ユーザー** — 保持は組み込まれています。 既定の `parentDistinguishedName` マッピングでは、SOA 変換されたユーザーが元の OU に再作成されるため、追加の構成は必要ありません。
 - **グループ** — 元の OU は自動的に検出されません。 SOA を変換する前に、 `GroupDN` ディレクトリ拡張機能を使用してグループの識別名 (DN) をキャプチャし、OU 内でその拡張機能と共通名 (CN) マッピング式を参照します。
 
-拡張機能を設定するには、「 [グループの組織単位と名前を保持](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory)する」を参照してください。 グループをクラウド管理に変換する前に、その設定を完了してから、次の式を使用します。
+拡張機能を設定するには、「 [グループの組織単位と名前を保持](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory)する」を参照してください。 グループをクラウド管理に変換する前に、その設定を完了してから、次の式を使用します。
 
 #### グループの元の組織単位を保持する
 
@@ -2982,7 +2944,7 @@ Join("_", [displayName], "Contoso_Group")
 6. 選択したマッピングの種類の残りのオプションを入力し、マッピングを適用するタイミングを選択して、[ **適用**] を選択します。
 7. [ **スキーマの保存] を選択します**。 スキーマを保存すると、同期がトリガーされます。
 
-式の記述の詳細については、[Microsoft Entra IDでの属性マッピングの式の記述に関するリファレンス](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/functions-for-customizing-application-data)を参照してください。
+式の記述の詳細については、[Microsoft Entra IDでの属性マッピングの式の記述に関するリファレンス](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/functions-for-customizing-application-data)を参照してください。
 
 ##### ユーザー属性マッピング
 
@@ -3027,19 +2989,27 @@ Join("_", [displayName], "Contoso_Group")
 
 #### ディレクトリ拡張機能とカスタム属性マッピング
 
-Microsoft Entra Cloud Sync を使用すると、ディレクトリ拡張機能を追加し、カスタム属性にマップできます。 詳細については、[Active DirectoryにMicrosoft Entra IDをプロビジョニングするためのディレクトリ拡張機能を](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/custom-attribute-mapping-entra-to-active-directory)参照してください。
+Microsoft Entra Cloud Sync を使用すると、ディレクトリ拡張機能を追加し、カスタム属性にマップできます。 詳細については、[Active DirectoryにMicrosoft Entra IDをプロビジョニングするためのディレクトリ拡張機能を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/custom-attribute-mapping-entra-to-active-directory)参照してください。
 
 属性マッピングが完了したら、[ **スキーマの保存]** を選択します。 次に構成する内容を示すメッセージ。リンクを選択して続行します。
 
+### パスワード ベースのアプリケーションのパスワード ライトバックを有効にする
+
+ライトウェイト ディレクトリ アクセス プロトコル (LDAP) バインド アプリケーションなど、AD に対して認証を行うアプリケーションにユーザーがアクセスする場合は、ユーザー プロビジョニングに加えてパスワード ライトバックを構成します。 ライトバックを有効にする前に [、パスワード ライトバックの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory#password-writeback-prerequisites) を確認してください。
+
+UPAD 固有の動作と検証については、「 [AD にプロビジョニングされたクラウドマネージド ユーザーのパスワード ライトバック」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback)参照してください。 これを有効にするには、 [一般的な Cloud Sync パスワード ライトバック手順](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr)に従います。 それをサポートする Kerberos アプリケーションでは、パスワードレス認証を引き続き使用します。AD パスワードを必要とするアプリケーションには、パスワード ライトバックが必要です。
+
 ### プロビジョニングされたオブジェクトの確認と管理
 
-次のタスクは、プロビジョニングの実行後に適用されます。 作業する前に、 [構成をテストして有効にします](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)。
+次のタスクは、プロビジョニングの実行後に適用されます。 作業する前に、 [構成をテストして有効にします](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)。
 
 #### プロビジョニングの確認
 
 SOA を変換し、オブジェクトがスコープ内にある場合は、プロビジョニングを実行して結果を確認します。 これらの手順は、ユーザーのみ、グループのみ、またはユーザーとグループの 3 つの展開オプションすべてに適用されます。
 
-**[グループ]:**
+次の例のスクリーンショットの識別子はマスクされています。 プロビジョニング ログと AD 属性を検査するときは、独自のオブジェクトの識別子を使用します。
+
+**グループ:**
 
 - SOA に変換されたグループがプロビジョニング構成のグループ スコープで使用可能であることを確認します。
 
@@ -3066,15 +3036,18 @@ SOA を変換し、オブジェクトがスコープ内にある場合は、プ�
 
 [Image: SOA で変換されたグループの属性エディターの更新されたスクリーンショット。識別名、cn、adminDescription の値が表示されています。]
 
-#### クラウドは、SOA 変換後に AD で行われた変更をスキップします
+#### SOA 変換後のプロビジョニングの方向を区別する
 
-オブジェクトの SOA をクラウドに変換すると、クラウドが権限のソースになります。 そのオブジェクトの属性を AD DS で直接編集する場合 (グループ名の変更など)、Cloud Sync はプロビジョニング中にオブジェクトを **スキップ** します。 **プロビジョニング ログ**では、オブジェクトは**スキップ済**みと表示され、SOA がクラウドに変換されるため、オブジェクトが同期されていないことが詳細に説明されています。
+オブジェクトの SOA をクラウドに変換した後、その属性を Microsoft Entra ID で管理します。 2 つのプロビジョニングの方向では、そのオブジェクトが異なる方法で処理されます。
+
+- **AD から Microsoft Entra IDへ:** 同期フローでは、クラウドマネージド オブジェクトの AD からの変更がスキップされます。 このセクションのスクリーンショットは、SOA に変換されたグループに対するこの方向を示しています。
+- **AD へのMicrosoft Entra ID:** Cloud Sync は、クラウドで管理された更新をスコープ内の AD オブジェクトにプロビジョニングします。 マネージド属性に対する AD の直接編集が上書きされる可能性があります。ここで示すスキップされたエクスポートは、この方向を示すものではありません。 詳細については、「 [属性の更新」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#attribute-updates)を参照してください。
 
 [Image: SOA で変換されたグループの名前がActive Directoryで直接変更されているスクリーンショット。]
 
-[Image: [スキップ済み] 状態の変更された SOA 変換済みグループを示すプロビジョニング ログのスクリーンショット。]
+[Image: 状態がスキップされた SOA に変換されたグループを示す AD から Microsoft Entra ID へのプロビジョニング ログのスクリーンショット。]
 
-[Image: グループの SOA がクラウドに変換されたためにエクスポートがスキップされたことを説明するプロビジョニング ログの詳細のスクリーンショット。]
+[Image: グループの権限ソースがクラウドであるため、AD から Microsoft Entra ID へのエクスポートがスキップされたスクリーンショット。]
 
 #### プロビジョニングされたユーザーを別の組織単位に移動する
 
@@ -3086,17 +3059,17 @@ IIF(IsNullOrEmpty([onPremisesDistinguishedName]), "OU=Cloud_Users,DC=contoso,DC=
 
 `onPremisesDistinguishedName`が空の場合、指定した定数ターゲット コンテナーにユーザーが作成されます。 値が設定されている場合、式は定数の代わりにその属性から OU を導出し、定数は無視します。 この優先順位により、SOA がクラウドに変換されるユーザーの元の OU が保持されます。 また、既にプロビジョニングされているユーザーがクラウド オブジェクトに記録された OU に戻り続けるのもそのためです。
 
-クラウドネイティブ ユーザーは、最初のプロビジョニング サイクルまで `onPremisesDistinguishedName` を持たず、クラウド オブジェクトに値を書き戻します。 書き戻される属性の完全な一覧については、[Microsoft Entra IDに書き戻されるオンプレミスの属性を](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#on-premises-attributes-written-back-to-microsoft-entra-id)参照してください。
+クラウドネイティブ ユーザーは、最初のプロビジョニング サイクルまで `onPremisesDistinguishedName` を持たず、クラウド オブジェクトに値を書き戻します。 書き戻される属性の完全な一覧については、[Microsoft Entra IDに書き戻されるオンプレミスの属性を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#on-premises-attributes-written-back-to-microsoft-entra-id)参照してください。
 
 [Image: オンプレミスの識別名を示すMicrosoft Entra IDのユーザーのオンプレミス プロパティのスクリーンショット。]
 
 ユーザーを移動するには、変更のスコープに一致するオプションを使用します。
 
-- **マッピング ルールに一致するすべてのユーザー** — ターゲット コンテナー マッピングを変更して、新しい OU をポイントするようにし、[ **保存]** を選択します。 プロビジョニングは再起動し、次のサイクルでマッピングルールに一致するすべてのユーザーを移動します。
+- **マッピング ルールに一致するすべてのユーザー** — ターゲット コンテナー マッピングを変更して、新しい OU をポイントするようにし、**[保存]** を選択します。 プロビジョニングは再起動し、次のサイクルでマッピングルールに一致するすべてのユーザーを移動します。
 - **1 人のユーザー** — Microsoft Entra IDでそのユーザーの`onPremisesDistinguishedName`属性を更新します。
 - **別のドメインに移行するユーザー** - 現在の構成のスコープからユーザーを削除し、他のドメインを対象とする構成のスコープにユーザーを追加します。
 
-`onPremisesDistinguishedName`属性は、少なくとも[ハイブリッド ID 管理者](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロールが割り当てられている場合を除き、読み取り専用です。 Microsoft Entra 管理センターでは編集用のオンプレミス属性が公開されないため、Microsoft Graphを使用して 1 人のユーザーを更新します。
+`onPremisesDistinguishedName`属性は、少なくとも[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロールが割り当てられている場合を除き、読み取り専用です。 Microsoft Entra 管理センターでは編集用のオンプレミス属性が公開されないため、Microsoft Graphを使用して 1 人のユーザーを更新します。
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{user-id}
@@ -3113,7 +3086,7 @@ Content-Type: application/json
 
 移動を確認するには、 **プロビジョニング ログ** でユーザーのエントリを開き、[ **変更されたプロパティ**] を選択します。 `parentDistinguishedName`行には、古い値と新しい値が表示されます。
 
-[Image: 古い parentDistinguishedName 値と新しい parentDistinguishedName 値を表示したプロビジョニング ログの詳細のスクリーンショット。]
+[Image: 古い parentDistinguishedName 値と新しい parentDistinguishedName 値を示すプロビジョニング ログの詳細のスクリーンショット。]
 
 #### SOA 変換されたユーザーまたはグループをロールバックする
 
@@ -3124,12 +3097,92 @@ SOA に変換されたユーザーまたはグループをロールバックし�
 
 ---
 
+<!-- MSL-PAGE {"url":"entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback"} -->
+## UPAD パスワード ライトバックのMicrosoft Entra (プレビュー) - Microsoft Entra ID
+
+- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback
+- Summary: ユーザーがパスワード ベースのアプリケーションにアクセスできるように、AD にプロビジョニングされたクラウド管理Microsoft Entra IDユーザーのパスワード ライトバックを構成して検証します。
+
+Microsoft Entra Cloud Sync を使用して、Microsoft Entra ID からオンプレミス Active Directory Domain Services (AD DS) にプロビジョニングされたクラウドマネージド ユーザーのパスワード ライトバックを構成します。これらのユーザーは、ライトウェイト ディレクトリ アクセス プロトコル (LDAP) バインド アプリケーションなど、AD パスワードを必要とするアプリケーションにアクセスできます。
+
+この記事では、ユーザー プロビジョニングのための Active Directory (UPAD) フローについて説明します。 Microsoft Entra IDはユーザーを管理し、Cloud SyncはそのアカウントをADにプロビジョニングします。 これは、AD がユーザーを管理し、それらを Microsoft Entra ID に同期するフローとは異なります。 どちらのフローでも、セルフサービス パスワード リセット (SSPR) は、ユーザー プロビジョニングとは別に、Microsoft Entra IDでサポートされているリセットと変更のパスワード ライトバックを処理します。
+
+パスワード ベースのバインドには、LDAP over TLS (LDAPS) などの保護された LDAP 接続を使用します。 パスワード ライトバックとユーザー プロビジョニングでは、それ自体では、直接 LDAP バインドに対して Microsoft Entra の多要素認証 (MFA) または条件付きアクセスは適用されません。 アプリケーションでサポートされているパスワードレス認証を引き続き使用してください。
+
+Important
+
+現在の UPAD エクスペリエンスでは、AD にプロビジョニングされていて、AD パスワードを必要とするオンプレミス リソースにアクセスできないユーザーは、サポートされているパスワードのリセットまたは変更を完了する必要があります。 パスワード ライトバックを有効にすると、新しいパスワードがMicrosoft Entra IDからプロビジョニングされた AD アカウントに書き込まれます。 その後、ユーザーは新しいパスワードでアクセスを再試行します。 AD アカウントのみをプロビジョニングしても、そのパスワードは同期されません。 それでもアクセスできない場合は、アプリケーションの認証と承認の要件を調査します。
+
+### Prerequisites
+
+パスワード ライトバックを構成する前に、次の手順を実行します。
+
+- ライセンスやサービス アカウントのアクセス許可など、 [AD へのプロビジョニングの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)を満たす。
+- プロビジョニング エージェント ビルド バージョン [1.1.2334.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-version-history#1123340) 以降を使用します。
+- Microsoft Entra IDから AD へのフローの[一般的なクラウド同期パスワード ライトバックの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#prerequisites)を満たす。 SSPR を有効にし、ユーザーを SSPR に登録することは、UPAD パスワード ライトバックの前提条件ではありません。
+- [AD へのプロビジョニングを構成](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory)してから、 [プロビジョニングをテストして有効にします](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)。 パスワード ライトバックを検証する前に、AD アカウントが存在することを確認します。
+
+Note
+
+UPAD では、パスワード ライトバックはユーザーごとではなく、テナント レベルで構成されます。 有効にすると、AD にプロビジョニングされたユーザーに適用されます。プロビジョニング スコープ フィルターでは、ユーザーごとのパスワード ライトバック設定は提供されません。
+
+クラウド認証に段階的なロールアウトを使用する場合は、 [段階的なロールアウト中にパスワード ライトバックのサポートを確認してください](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#password-writeback)。
+
+### パスワード ライトバックを有効にする
+
+UPAD では、一般的なクラウド同期パスワード ライトバック有効化手順が使用されます。 同じ手順は、Microsoft Entra IDに同期された AD マネージド ユーザーにも適用されます。
+
+プロビジョニングされたユーザーのパスワード ライトバックを有効にするには:
+
+1. [パスワード ライトバックのクラウド同期サービス アカウントのアクセス許可を確認します](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#configure-microsoft-entra-cloud-sync-service-account-permissions)。 ユーザー オブジェクトを作成および更新するためのアクセス許可は、パスワード ライトバックのアクセス許可に代わることはありません。
+2. 一般的な手順に従って [、SSPR でパスワード ライトバックを有効にします](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr)。 UPAD では、**Microsoft Entra Connect クラウド同期を使用したパスワードの書き戻し**チェック ボックスが必要です。省略可能ではありません。
+
+### サポートされているパスワード操作
+
+サポートされているパスワードのリセットと変更は、両方のプロビジョニング フローで AD に書き戻されます。違いはマトリックスに示されています。 UPAD の場合、エンド ユーザーの強制パスワード変更は管理者のリセット後にサポートされ、リセット後は管理者による自分のパスワードの強制変更がサポートされます。 初回サインイン時またはパスワードの有効期限が原因のパスワードの強制変更は、UPAD ではサポートされていません。
+
+| **パスワード操作とその発生場所** | **Microsoft Entra IDに同期された AD マネージド ユーザー** | **AD にプロビジョニングされたクラウドマネージド ユーザー (UPAD、プレビュー)** |
+| --- | --- | --- |
+| エンド ユーザーは、**セルフサービス パスワード リセット (SSPR) ポータル** で自分のパスワードをリセットします。 | Supported | Supported |
+| エンド ユーザーは、**[マイ アカウント] / [マイ サインイン]** で自分のパスワードを自発的に変更します。 | Supported | Supported |
+| エンド ユーザーは、Microsoft Entra**サインイン**時、最初のサインイン時、管理者のリセット後、またはパスワードの有効期限が切れたときに、強制的なパスワード**変更**を完了します。 | Supported | **サポート対象 (管理者によるリセット後)** |
+| 管理者が**SSPR ポータル**で自分のパスワードをリセットする。 | Supported | Supported |
+| 管理者は、**マイ アカウント / マイ サインイン** で自分のパスワードを自分で変更します。 | Supported | Supported |
+| 管理者は、最初の**サインイン**時、リセット後、またはパスワードの有効期限が切れたときに、Microsoft Entraサインイン時に**、自分**のパスワードの強制的な変更を完了します。 | Supported | **サポート対象 (リセット後)** |
+| 管理者は、**Microsoft Entra 管理センター**でエンド ユーザーのパスワードをリセットします。 | Supported | Supported |
+| 管理者は、エンド ユーザーのパスワードを **Microsoft Graph** を使用してリセットします。 | Supported | Supported |
+| エンド ユーザーは**PowerShell または Microsoft Graph** を通じて自分のパスワードをリセットします。 | サポートしていません | Supported |
+| 管理者は **、PowerShell** を使用してエンド ユーザーのパスワードをリセットします。 | サポートしていません | Supported |
+| 管理者は、**Microsoft 365 管理センター**でエンド ユーザーのパスワードをリセットします。 | サポートしていません | N/A |
+| 管理者は、**管理者パスワード リセット ツール**を使用して、自分自身または別の管理者のパスワードをリセットします。 | サポートしていません | N/A |
+
+操作のサポート機能では、アカウントのパスワードをリセットするアクセス許可は付与されません。 呼び出し元は、選択したインターフェイスの承認要件を満たしている必要があり、書き戻しを実行する前にパスワード操作が成功する必要があります。 パスワード ライトバックが有効になっており、UPAD ユーザーの AD アカウントが存在する必要があります。 SSPR のリセットでは、ユーザーが SSPR 要件を満たす必要もあります。これらの要件は、サポートされている他の UPAD パスワード操作には適用されません。
+
+SSPR の **パスワードのリセット** フローは、ユーザーに対して SSPR が構成されている場合の検証と回復の 1 つのオプションです。 また、Microsoft Entra 管理センターの管理者のリセットなど、サポートされている別のパスワード操作を使用することもできます。
+
+### パスワード ライトバックを検証する
+
+ユーザー プロビジョニングが成功しても、パスワード ライトバックは検証されません。 プロビジョニング後にパスワード フローを検証します。
+
+1. Microsoft Entra ID から AD アカウントが正常にプロビジョニングされたテスト ユーザーを選択します。
+2. Microsoft Entra 管理センターでの管理者のリセットなど、サポートされているパスワード操作を完了します。 次回のサインイン時にリセットでパスワードの変更が必要な場合は、テスト ユーザーにその変更を完了させます。
+3. テスト ユーザーに、AD アカウントと新しいパスワードを使用してパスワード ベースのアプリケーションにサインインさせます。 認証とグループベースの認可を確認します。
+
+検証に失敗した場合は、AD アカウントが正常にプロビジョニングされ、パスワード ライトバックが有効になり、選択したパスワード操作が成功したことを確認します。 SSPR リセットを使用する場合は、ユーザーの SSPR 構成も確認します。 次に、[Cloud Sync のパスワード ライトバックのトラブルシューティング](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#troubleshooting)を確認します。
+
+パスワードレス認証をサポートする Kerberos アプリケーションの場合、ユーザーは引き続き [cloud Kerberos trust](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application) を使用できます。
+
+### パスワード ライトバックを無効にする
+
+- パスワード ライトバックを無効にするには、 [パスワード ライトバックの一般的なクリーンアップ手順](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#clean-up-resources)に従います。
+<!-- /MSL-PAGE -->
+
+---
+
 <!-- MSL-PAGE {"url":"entra/identity/hybrid/cloud-sync/how-to-expression-builder"} -->
 ## Microsoft Entra Cloud Sync で式ビルダーを使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-expression-builder
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、クラウド同期で式ビルダーを使用する方法について説明します。
 
 式ビルダーは、クラウド同期の下にある Azure の新しい関数です。複雑な式を作成するのに役立ちます。 クラウド同期環境に適用する前に、この式を使用してこれらの式をテストできます。
@@ -3212,8 +3265,6 @@ SOA に変換されたユーザーまたはグループをロールバックし�
 ## Microsoft Entra プロビジョニング エージェント gMSA PowerShell コマンドレット - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-gmsa-cmdlets
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: Microsoft Entra プロビジョニング エージェント gMSA PowerShell コマンドレットの使用方法について説明します。
 
 このドキュメントの目的は、Microsoft Entra Connect クラウド プロビジョニング エージェント gMSA PowerShell コマンドレットの使用方法について説明することです。 これらのコマンドレットを使用すると、サービス アカウント (gMSA) に対して適用されるアクセス許可をより細かく設定できます。 既定では、クラウド プロビジョニング エージェントのインストール中に、Microsoft Entra クラウド同期によって Microsoft Entra Connect に似たすべてのアクセス許可が既定の gMSA またはカスタム gMSA に対して適用されます。
@@ -3307,8 +3358,6 @@ Set-AADCloudSyncRestrictedPermissions -Credential $credential
 ## MS Graph API を使用してクラウドの同期をプログラムで構成する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: このトピックでは、Graph API のみを使用して受信同期を有効にする方法について説明します
 
 次のドキュメントでは、MSGraph API のみを使用して 0 から同期プロファイルをレプリケートする方法について説明します。 同期プロファイルをレプリケートする方法の構造は、以下の手順で構成されます。 これらは次のとおりです。
@@ -3337,7 +3386,8 @@ Set-AADCloudSyncRestrictedPermissions -Credential $credential
 ```powershell
 Connect-MgGraph -Scopes "Organization.ReadWrite.All" ('-Environment <AzureEnvironment>')
 $organizationId = (Get-MgOrganization).Id
-$params = @{onPremisesSyncEnabled = $true
+$params = @{
+	onPremisesSyncEnabled = $true
 }
 Update-MgBetaOrganization -OrganizationId $organizationId -BodyParameter $params
 ```
@@ -3687,8 +3737,6 @@ GET https://graph.microsoft.com/beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/sy
 ## Microsoft Entra プロビジョニング エージェントをインストールする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-install
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-09-18
 - Summary: Microsoft Entra プロビジョニング エージェントをインストールする方法と、Microsoft Entra 管理センターでそれを構成する方法について説明します。
 
 この記事では、Microsoft Entra プロビジョニング エージェントのインストール プロセスと、Microsoft Entra 管理センターでその初期構成を行う方法について説明します。
@@ -3845,8 +3893,6 @@ Federal Information Processing Standard (FIPS) に従ってサーバーがロッ
 ## コマンド ライン インターフェイス (CLI) と PowerShell を使用して Microsoft Entra Connect クラウド プロビジョニング エージェントをインストールする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-install-pshell
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-09-18
 - Summary: PowerShell コマンドレットを使用して Microsoft Entra Connect クラウド プロビジョニング エージェントをインストールする方法について説明します。
 
 この記事では、PowerShell コマンドレットを使用して Microsoft Entra プロビジョニング エージェントをインストールする方法について説明します。
@@ -3948,8 +3994,6 @@ PowerShell コマンドレットを使用して Microsoft Entra プロビジョ�
 ## Microsoft Entra Connect クラウド プロビジョニング エージェント: レジストリ オプションを管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-manage-registry-options
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、Microsoft Entra Connect クラウド プロビジョニング エージェントでレジストリ オプションを管理する方法について説明します。
 
 このセクションでは、Microsoft Entra プロビジョニング エージェントのランタイム処理動作を制御するために設定できるレジストリ オプションについて説明します。
@@ -4002,8 +4046,6 @@ PowerShell コマンドレットを使用して Microsoft Entra プロビジョ�
 ## Microsoft Entra Cloud Sync で map UserType を使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-map-usertype
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、UserType 属性をクラウド同期にマップする方法について説明します。
 
 クラウド同期では、User オブジェクトの **UserType** 属性の同期がサポートされています。
@@ -4052,8 +4094,6 @@ PowerShell コマンドレットを使用して Microsoft Entra プロビジョ�
 ## Microsoft Entra Cloud Sync でのオンデマンド プロビジョニング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-on-demand-provision
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-11-17
 - Summary: この記事では、Microsoft Entra Connect のクラウド同期機能を使用して、構成の変更をテストする方法について説明します。
 
 Microsoft Entra Connect のクラウド同期機能を使用して、これらの変更を 1 人のユーザーに適用することで、構成の変更をテストできます。 このオンデマンド プロビジョニングは、構成に加えられた変更が正しく適用され、Microsoft Entra ID に正しく同期されていることを検証し、検証するのに役立ちます。
@@ -4142,8 +4182,6 @@ Active Directoryから Microsoft Entra ID へのオンデマンド プロビジ�
 ## オンデマンド プロビジョニング - Microsoft Entra ID による Active Directory への提供 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-on-demand-provision-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-24
 - Summary: この記事では、Microsoft Entra ID から Active Directory にプロビジョニングするときにオンデマンド プロビジョニングを使用する方法について説明します。
 
 Microsoft Entra Cloud Sync を使用すると、スコープ内のすべてのオブジェクトの構成を有効にする前に、構成の変更を 1 人のユーザーまたはグループに適用してテストできます。
@@ -4214,8 +4252,6 @@ Microsoft Entra Cloud Sync を使用すると、スコープ内のすべての�
 ## Microsoft Entra ID での Microsoft Entra Cloud Sync の前提条件 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-22
 - Summary: この記事では、クラウド同期に必要な前提条件とハードウェア要件について説明します。
 
 この記事では、ID ソリューションとして Microsoft Entra Cloud Sync を使用する方法に関するガイダンスを提供します。
@@ -4524,8 +4560,6 @@ OU スコープ フィルターを使用する場合
 ## AD 向け Microsoft Entra の前提条件 (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-10
 - Summary: Microsoft Entra Cloud Sync を使用してユーザーとグループをMicrosoft Entra IDからオンプレミスの Active Directoryにプロビジョニングするための前提条件とライセンス要件。
 
 この記事では、Microsoft Entra Cloud Sync を使用して、Microsoft Entra IDからオンプレミス Active Directory Domain Services (AD DS) に**ユーザーとグループ**をプロビジョニングするための前提条件とライセンス要件を示します。プロビジョニングを構成する前に、これらの項目[を完了してください](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory)。
@@ -4538,7 +4572,7 @@ Active Directoryへのプロビジョニングでは、構成ベースのライ�
 | --- | --- |
 | **既存の構成** (一般提供前に作成) | ライセンスの変更は必要ありません。 これらの構成は、既存の Microsoft Entra ID P1 ライセンスで引き続き実行されます。 |
 | 各テナントにつき最初の**2**つの新しい構成 | Microsoft Entra ID P1。 |
-| テナントあたり **2 つ以上**の新しい構成 (3 ~ 20) | Microsoft Entra ID ガバナンス。 |
+| テナントあたり **2 つを超える**新しい構成 (3 ~ 20) | Microsoft Entra ID ガバナンス。 |
 
 Note
 
@@ -4564,7 +4598,7 @@ Set-AADCloudSyncPermissions -PermissionType UserGroupCreateDelete -TargetDomain 
 プロビジョニング エージェントと同期クライアントには、独自の要件もあります。
 
 - ドメインに参加しているサーバーにプロビジョニング エージェントをインストールします。 Windows Server 2025 または Windows Server 2022 をお勧めします。 延長サポートされている古いWindows Serverバージョンを使用できますが、この構成のサポートには[有料サポート プログラム](https://learn.microsoft.com/ja-jp/lifecycle/policies/fixed#extended-support)が必要な場合があります。
-- プロビジョニング エージェントは、ポート TCP/389 (LDAP) および TCP/3268 (グローバル カタログ) 上の 1 つ以上のドメイン コントローラーと通信できる必要があります。
+- プロビジョニング エージェントは、ポート TCP/389 (ライトウェイト ディレクトリ アクセス プロトコルまたは LDAP) および TCP/3268 (グローバル カタログ) 上の 1 つ以上のドメイン コントローラーと通信できる必要があります。
     - 無効なメンバーシップ参照を除外するには、グローバル カタログ参照が必要です。
 - ビルド バージョン [2.2.8.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#2280)以降の Microsoft Entra Connect Sync。
     - Microsoft Entra Connect Sync を使用して同期されるオンプレミスのユーザー メンバーシップをサポートするために必要です。
@@ -4572,9 +4606,23 @@ Set-AADCloudSyncPermissions -PermissionType UserGroupCreateDelete -TargetDomain 
 
 ### ユーザー プロビジョニングの前提条件 (プレビュー)
 
-ユーザーを AD DS にプロビジョニングする場合は、ユーザーが使用するアプリケーションで Kerberos がサポートされていることを確認します。 ユーザーのパスワードを収集し、LDAP バインドを実行するアプリケーションは、クラウドで管理されているユーザーにはサポートされていません。AD DS パスワードがないためです。
+アプリケーションで必要な認証パスを選択します。 パスワードレス認証をサポートする Kerberos アプリケーションの場合は、組織で使用するパスワードレス方式を構成します。 LDAP バインド アプリケーションなど、ユーザーの AD パスワードを収集するアプリケーションの場合は、 パスワード ライトバックの前提条件を満たす必要があります。
 
-クラウドで管理されているユーザーにオンプレミスの Kerberos リソースへのパスワードなしのアクセス権を付与するには、組織で使用するパスワードなしの方法を構成します。 Windows Hello for Businessの場合は、[クラウド Kerberos 信頼](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust)を構成します。 FIDO2 セキュリティ キーの場合は、 [パスワードなしのセキュリティ キーのサインインに従ってオンプレミス のリソースにサインインします](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises)。 Microsoft Entra ID は部分的な TGT を発行し、クライアントはこれをオンプレミスのドメイン コントローラーと交換して、完全な AD TGT を取得します。
+Windows Hello for Businessの場合は、[クラウド Kerberos 信頼](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust)を構成します。 FIDO2 セキュリティ キーの場合は、 [パスワードなしのセキュリティ キーのサインインに従ってオンプレミス のリソースにサインインします](https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises)。 Microsoft Entra ID は部分的な TGT を発行し、クライアントはこれをオンプレミスのドメイン コントローラーと交換して、完全な AD TGT を取得します。
+
+### パスワード ライトバックの前提条件
+
+ユーザーが、LDAP バインド アプリケーションなどのパスワードを使用して AD に対して認証するアプリケーションにアクセスする場合は、ユーザー プロビジョニングに加えてパスワード ライトバックを構成します。
+
+パスワード ライトバックを有効にする前に、次の手順を実行します。
+
+- Microsoft Entra ID から AD へのフローの[クラウド同期パスワード ライトバックの前提条件](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#prerequisites)を完了する。
+- プロビジョニング エージェントのサービス アカウントに[パスワード ライトバックに必要なアクセス許可](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#troubleshooting)があることを確認します。 ユーザー オブジェクトを作成および更新するためのアクセス許可は、パスワード ライトバックのアクセス許可に代わることはありません。
+- パスワード ライトバックを検証する前に、ユーザー アカウントが AD に正常にプロビジョニングされていることを確認します。
+
+セルフサービス パスワード リセット (SSPR) を有効にし、ユーザーを SSPR に登録することは、UPAD パスワード ライトバックの前提条件ではありません。 ユーザーが SSPR を使用して自分のパスワードをリセットできるようにするには、[SSPR を有効に](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-sspr#enable-self-service-password-reset)して、それらのユーザーに対するその要件を満たします。
+
+セットアップと検証については、 [AD にプロビジョニングされたクラウドマネージド ユーザーのパスワード ライトバックに関する説明を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback)参照してください。
 
 ### 詳細情報
 
@@ -4595,11 +4643,9 @@ Microsoft Entra Connect Sync でのグループ ライトバック v2 のプレ�
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory"} -->
-## グループの組織単位を保持する (プレビュー) - Microsoft Entra ID
+## グループの組織単位を保持する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-20
 - Summary: グループのソース オブ オーソリティを Microsoft Entra ID に変換した後もグループが元の組織単位 (OU) と共通名 (CN) を保持するように、GroupDN ディレクトリ拡張機能を設定します。
 
 グループの機関ソース (SOA) をMicrosoft Entra IDに変換しても、グループの元の組織単位 (OU) は自動的に検出されません。 SOA を変換する前に、 `GroupDN` ディレクトリ拡張機能を使用してグループの識別名 (DN) をキャプチャし、OU 内でその拡張機能と共通名 (CN) マッピング式を参照します。
@@ -4660,7 +4706,7 @@ Cloud Sync では、 `CloudSyncCustomExtensionsApp` アプリケーションで�
       -TargetObjects Group
     ```
 
-## [グラフ エクスプローラー](#tab/ge)
+## [Graph エクスプローラー](#tab/ge)
 1. 識別子 URI `API://<tenantId>/CloudSyncCustomExtensionsApp` を持つアプリケーションが存在するかどうかを確認します。
 
     ```http
@@ -4730,8 +4776,6 @@ DN が拡張機能に格納されたら、[グループの権限のソースをM
 ## クラウド同期でシングル サインオンを使用する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-sso
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-09-15
 - Summary: この記事では、クラウド同期でシングル サインオンをインストールして使用する方法について説明します。
 
 次のドキュメントでは、クラウド同期でシングル サインオンを使用する方法について説明します。
@@ -4790,8 +4834,6 @@ Microsoft Entra ID (旧称 Azure AD) を使用するには、[Microsoft Graph Po
 ## Microsoft Entra プロビジョニングをテストする (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-26
 - Summary: Microsoft Entra ID から Active Directory へのオンデマンド プロビジョニングをテストし、既定のプロパティを確認して、構成を有効にするか管理します。
 
 スコープ フィルターと属性マッピングを構成したら、構成をテストし、既定のプロパティを確認して有効にします。 これらの手順は、すべての展開オプション (ユーザーのみ、グループのみ、またはユーザーとグループ) で同じです。
@@ -4871,8 +4913,6 @@ Important
 ## Microsoft Entra クラウド同期の変換 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-transformation
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、変換を使用して既定の属性マッピングを変更する方法について説明します。
 
 変換では、クラウド同期を使用して、属性と Microsoft Entra ID の同期方法の既定の動作を変更できます。
@@ -4973,8 +5013,6 @@ Important
 ## Microsoft Entra Cloud Sync のトラブルシューティング - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-troubleshoot
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-21
 - Summary: この記事では、クラウド プロビジョニング エージェントで発生する可能性がある問題のトラブルシューティング方法について説明します。
 
 クラウド同期にはさまざまな依存関係と相互作用があり、さまざまな問題が発生する可能性があります。 この記事は、これらの問題のトラブルシューティングに役立ちます。 ここでは、注目すべき一般的な領域、追加情報を収集する方法、および問題を追跡するために使用できるさまざまな手法について説明します。
@@ -5238,8 +5276,6 @@ Request body:
 ## Microsoft Entra クラウド同期に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-azure-ad-connect-to-cloud-sync
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: デバイスの同期や前提条件のチェックなど、Microsoft Entra Connect から Microsoft Entra Cloud Sync への段階的な移行を計画する方法について説明します。
 
 Microsoft Entra Cloud Sync は、Microsoft Entra プロビジョニング エージェントを使用して、ユーザー、グループ、連絡先をActive DirectoryからMicrosoft Entra IDに同期します。 デバイスの同期が有効になっている場合、Cloud Sync では、Microsoft Entra ハイブリッド参加用のコンピューター オブジェクトも同期できます。 このガイドを使用して、Microsoft Entra Connect Sync からの移行パスを選択し、文書化された手動手順が適用される場合は段階的な移行を計画します。
@@ -5323,7 +5359,10 @@ $counter = 0
 foreach ($user in $Users) {
   $test = $User.ExtensionProperty
   $DN = $test["onPremisesDistinguishedName"]
-  if ($DN -match $OU){$counter++}
+  if ($DN -match $OU)
+	{
+	$counter++
+	}
 }
 
 Write-Host "Total Users found:" + $counter
@@ -5344,8 +5383,6 @@ Write-Host "Total Users found:" + $counter
 ## 移行ツールを使用してクラウド同期Microsoft Entraに移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-connect-sync-cloud-sync-tool
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Microsoft Entra Connect Sync から Microsoft Entra Cloud Sync に移行し、アクティブ化後に同期を検証する方法について説明します。
 
 ガイド付き移行ツールを使用して、サポートされている同期設定を Microsoft Entra Connect Sync から Microsoft Entra Cloud Sync に移動します。このツールは、環境を評価し、必要なクラウド同期構成を作成し、事前アクティブ化プロビジョニング オンデマンド チェックを実行します。 次に、Connect Sync をステージング モードにし、Cloud Sync をアクティブ化して、事後アクティブ化の検証を行います。 開始する前に、前提条件とサポートされている移行シナリオを確認してください。
@@ -5575,8 +5612,6 @@ Important
 ## Microsoft Entra Connect Sync グループ書き戻し v2 を Microsoft Entra Cloud Sync に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/migrate-group-writeback
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-09-29
 - Summary: この記事では、Microsoft Entra Connect Sync を使用してグループ ライトバック用に最初に設定されたグループを Microsoft Entra Cloud Sync に移行する方法について説明します。
 
 重要
@@ -5960,8 +5995,6 @@ Microsoft Entra Connect Sync Group Writeback を廃止する前に、Microsoft E
 ## MICROSOFT ENTRA ID オブジェクトを AD にプロビジョニングする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-10
 - Summary: Cloud Sync Microsoft Entraがユーザー、グループ、メンバーシップをMicrosoft Entra IDからActive Directoryにプロビジョニングし、サポートされているシナリオを確認する方法について説明します。
 
 Microsoft Entra Cloud Sync では、Microsoft Entra IDからオンプレミス Active Directory Domain Services (AD DS) に**ユーザー、グループ、およびグループ メンバーシップ**をプロビジョニングできます。 これにより、Microsoft Entra ID ガバナンスを使用してクラウドからの ID ライフサイクルを管理しながら、[Active Directory](https://learn.microsoft.com/ja-jp/entra/id-governance/identity-governance-overview) (AD) に依存しているアプリケーションへのアクセスを中断なく維持できます。 [Microsoft Entraクラウド同期](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync)に基づいて構築され、[ユーザー](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview)と[グループ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview)の機関ソース (SOA) 機能を補完します。
@@ -5990,9 +6023,13 @@ Microsoft Entra IDは権限のソースです。 Microsoft Entra プロビジョ
 3. 変更は、オンプレミスのクラウド同期プロビジョニング エージェントに送信されます。
 4. エージェントは、ターゲット Active Directory ドメインにユーザー オブジェクトとグループ オブジェクトをプロビジョニングします。
 
-注
+セルフサービス パスワード リセット (SSPR) は、クラウド同期プロビジョニングとは別に、Microsoft Entra IDでサポートされているリセットと変更のパスワード ライトバックを処理します。 UPAD では、パスワード ライトバック ガイドで指定されているように、任意のパスワード変更と、リセット後の強制的なパスワード変更がサポートされます。 ライトウェイト ディレクトリ アクセス プロトコル (LDAP) バインドを実行するアプリケーションなど、パスワードを使用して AD に対して認証するアプリケーションをサポートします。 UPAD 固有の動作、前提条件、検証については、[クラウドマネージド ユーザーのパスワード ライトバック](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback)を参照してください。 これを有効にするには、 [一般的なパスワード ライトバック手順](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr)に従います。
 
-**パスワードの書き戻し** (Microsoft Entra ID から AD へのパスワード変更の同期) は利用できません。
+クラウド認証に段階的なロールアウトを使用する場合は、 [段階的なロールアウト中にパスワード ライトバックのサポートを確認してください](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#password-writeback)。
+
+Important
+
+現在の UPAD エクスペリエンスでは、AD にプロビジョニングされていて、AD パスワードを必要とするオンプレミス リソースにアクセスできないユーザーは、サポートされているパスワードのリセットまたは変更を完了する必要があります。 パスワード ライトバックを有効にすると、新しいパスワードがMicrosoft Entra IDからプロビジョニングされた AD アカウントに書き込まれます。 その後、ユーザーは新しいパスワードでアクセスを再試行します。 プロビジョニングだけではパスワードは同期されません。 検証とトラブルシューティングについては、 [UPAD パスワード ライトバックの検証](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback#validate-password-writeback)に関する記述を参照してください。
 
 同期エンジンがオブジェクトと一致し、プロビジョニングし、削除する方法の詳細については、「[Active Directoryへのプロビジョニングのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works)」を参照してください。 プロビジョニング グループのみ、ユーザーのみ、またはその両方を選択するには、「 [展開オプション」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory)を参照してください。
 
@@ -6008,7 +6045,8 @@ Microsoft Entra IDは権限のソースです。 Microsoft Entra プロビジョ
 | ゲスト (B2B) ユーザー プロビジョニング | 外部ユーザーを AD にプロビジョニングできます。 |
 | セキュリティ グループのプロビジョニング | Microsoft Entra IDのセキュリティ グループは AD にプロビジョニングされます。 |
 | グループ メンバーシップ (クラウド + 同期されたユーザー) | グループは、クラウドのみのユーザー メンバーと同期されたユーザー メンバーの両方をサポートします。 |
-| 属性の更新 (Entra ID → AD) | Microsoft Entra ID の属性の変更は AD に反映されます。 |
+| 属性の更新 (Microsoft Entra ID → AD) | Microsoft Entra ID の属性の変更は AD に反映されます。 |
+| パスワード書き戻し | パスワード ライトバックを有効にすると、サポートされているパスワードのリセットとMicrosoft Entra IDの変更が、プロビジョニングされた AD アカウントに書き戻されます。 パスワード [操作のサポート マトリックス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#password-operation-support-matrix)で指定されているように、強制的なパスワード変更はリセット後にサポートされます。 [パスワード ライトバックの構成を](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr)参照してください。 |
 | ディレクトリ拡張属性 | ユーザー アカウントとグループ アカウントに関連付けられているディレクトリ拡張機能は、AD にフローします。 「 [ディレクトリ拡張機能を使用する」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-directory-extension-group-provisioning)を参照してください。 |
 | プロビジョニングログと監査 | ログは検証とトラブルシューティングに使用できます。 |
 
@@ -6026,11 +6064,12 @@ AD へのプロビジョニングは、いくつかのソース オブ オーソ
 
 | 目標 | Scenario | 詳細情報 |
 | --- | --- | --- |
-| グループ管理をクラウドに移動するが、AD アクセスを維持する | Microsoft Entra ID ガバナンスを使用してアクセスを管理する。AD DS の最小化 | [グループ SOA をクラウドに変換する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview) |
-| ユーザー管理をクラウドに移動するが、AD アクセスを維持する | AD ユーザーを最小限に抑え、ユーザーのライフサイクルを管理する | [ユーザー SOA をクラウドに転送する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview) |
-| ユーザー SOA を転送した後も Kerberos アプリへのアクセスを維持する | ユーザーを AD にプロビジョニングする。パスワードレスを使用する (Windows Hello for Business/ Cloud Kerberos Trust) | [ユーザー SOA をクラウドに転送する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview) |
-| クラウドのみが変更できるようにプロビジョニング済みグループをロックダウンする | AD グループの強制 | [AD ユーザーとグループの強制を設定する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement#mark-groups-for-enforcement) |
-| クラウドのみが変更できるように、プロビジョニングされたユーザーをロックダウンする | AD ユーザーの強制適用 | [AD ユーザーとグループの強制を設定する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement#mark-users-for-enforcement) |
+| グループ管理をクラウドに移動するが、AD アクセスを維持する | Microsoft Entra ID ガバナンスを使用してアクセスを管理する。AD DS の最小化 | [Group SOA をクラウドに移行する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview) |
+| ユーザー管理をクラウドに移動するが、AD アクセスを維持する | AD ユーザーを最小限に抑え、ユーザーのライフサイクルを管理する | [ユーザー SOA をクラウドに移行する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview) |
+| ユーザー SOA を転送した後も Kerberos アプリへのアクセスを維持する | ユーザーを AD にプロビジョニングする。パスワードレスを使用する (Windows Hello for Business/ Cloud Kerberos Trust) | [ユーザー SOA をクラウドに移行する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/user-source-of-authority-overview) |
+| AD パスワードを必要とする LDAP アプリケーションへのアクセスを維持する | ユーザーを AD にプロビジョニングし、パスワード ライトバックを有効にする | [パスワード ライトバックの構成](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr) |
+| クラウドのみが変更できるようにプロビジョニング済みグループをロックダウンする | AD グループの強制 | [AD ユーザーとグループの強制を構成する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement#mark-groups-for-enforcement) |
+| クラウドのみが変更できるように、プロビジョニングされたユーザーをロックダウンする | AD ユーザーの強制適用 | [AD ユーザーとグループの適用を構成する](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement#mark-users-for-enforcement) |
 
 ### サポートされていないもの
 
@@ -6038,11 +6077,10 @@ AD へのプロビジョニングは、いくつかのソース オブ オーソ
 
 - **同じユーザーを複数の AD ドメインにプロビジョニングする**。 認証の一貫性を確保するために、ユーザーごとに 1 つのターゲット ドメインが適用されます。
 - **同じドメイン名を共有する複数のフォレストに** ID をプロビジョニングする。
-- **フォレスト間**のユーザー関係のプロビジョニング（たとえば、フォレストをまたいだ上司関係やメンバーシップ）。
+- ユーザー関係の**フォレスト間**プロビジョニング (たとえば、フォレスト間にまたがるユーザーのマネージャー関係またはメンバーシップ)。
 - AD への **カスタム セキュリティ属性 (CSA)** のプロビジョニング。
 - EXCHANGE**属性を** AD にプロビジョニングする。 ユーザー SOA はクラウド内にあるため、AD ではExchange関連情報は必要ありません。 オンプレミスのExchange Serverを使用せずにExchange受信者を管理する方法については、「[SOA をクラウドに転送した後の最後のExchange Serverの使用停止](https://learn.microsoft.com/ja-jp/exchange/hybrid-deployment/decommission-last-exchange-server)」および[「管理ツールを使用してExchangeハイブリッド環境で受信者を管理](https://learn.microsoft.com/ja-jp/exchange/manage-hybrid-exchange-recipients-with-management-tools)する」を参照してください。
 - **メールが有効なグループと配布グループ。** セキュリティ グループのみがサポートされています。
-- ユーザーのパスワードを収集するアプリケーションで必要となる**パスワードの書き戻し**は、サポートされていません。 これには、ユーザーのパスワードを使用して LDAP バインドを実行してユーザーを認証するアプリケーションが含まれます。 クラウドで管理されるユーザーには表示する AD DS パスワードがないため、代わりに Kerberos をサポートするアプリケーションではパスワードレス認証を使用します。 詳細については、「 [クラウドマネージド ユーザーがアプリケーションにサインインする方法」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application)参照してください。
 - 複雑な **マルチドメイン ハイブリッド ID アーキテクチャ**。 AD へのプロビジョニングは、単一ドメイン ID の継続性を目的として設計されています。
 
 ### ライセンス要件
@@ -6053,7 +6091,7 @@ Active Directoryへのプロビジョニングは、構成ベースのライセ�
 | --- | --- |
 | **既存の構成** (一般提供前に作成) | ライセンスの変更は必要ありません。 これらの構成は、既存の Microsoft Entra ID P1 ライセンスで引き続き実行されます。 |
 | 各テナントにつき最初の**2**つの新しい構成 | Microsoft Entra ID P1。 |
-| テナントあたり **2 つ以上**の新しい構成 (3 ~ 20) | Microsoft Entra ID ガバナンス。 |
+| テナントあたり **2 つを超える**新しい構成 (3–20) | Microsoft Entra ID ガバナンス。 |
 
 注
 
@@ -6066,8 +6104,6 @@ Active Directoryへのプロビジョニングは、構成ベースのライセ�
 ## Microsoft Entra クラウド同期でサポートされているトポロジとシナリオ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/plan-cloud-sync-topologies
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Microsoft Entra Cloud Sync を使用する、オンプレミスと Microsoft Entra ID 間のさまざまなトポロジについて説明します。
 
 この記事では、Microsoft Entra Cloud Sync を使用する、オンプレミスと Microsoft Entra 間のさまざまなトポロジについて説明します。この記事には、サポートされている構成とシナリオのみが含まれています。
@@ -6176,8 +6212,6 @@ Microsoft Entra ID から Active Directory へのプロビジョニングでサ�
 ## Microsoft Entra クラウド同期に関する FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-03-30
 - Summary: このドキュメントでは、クラウド同期に関してよく寄せられる質問について説明します。
 
 Microsoft Entra クラウド同期に関してよくあるご質問をお読みください。
@@ -6285,8 +6319,6 @@ Microsoft Entra Connect 同期では、プロビジョニングはオンプレ�
 ## Microsoft Entra クラウド同期のエラー コードと説明 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-error-codes
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-21
 - Summary: クラウド同期エラー コードのリファレンス記事
 
 エラー コードとその説明の一覧を次に示します。
@@ -6332,8 +6364,6 @@ if ($duplicateGroups) {
 ## Microsoft Entra Cloud Sync の式と関数リファレンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-expressions
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: 参照
 
 クラウド同期を構成する場合、指定できる属性マッピングの種類の 1 つが式マッピングです。
@@ -7004,8 +7034,6 @@ Replace([mailNickname], , "[a-zA-Z\_]\*", "", , )
 ## Microsoft Entra Cloud Sync 用の AADCloudSyncTools PowerShell モジュール - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-powershell
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-21
 - Summary: この記事では、Microsoft Entra Connect クラウド プロビジョニング エージェントをインストールする方法について説明します。
 
 AADCloudSyncTools モジュールには、Microsoft Entra Cloud Sync のデプロイを管理するのに役立つ便利なツールのセットが用意されています。
@@ -7154,8 +7182,6 @@ Disable-AADCloudSyncToolsDirSyncAccidentalDeletionPrevention -tenantId "aaaabbbb
 ## Microsoft Entra Cloud Sync による Active Directory へのプロビジョニング FAQ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-provision-to-active-directory-faq
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-19
 - Summary: このドキュメントでは、クラウド同期に関してよく寄せられる質問について説明します。
 
 Microsoft Entra Cloud Sync で Active Directory にプロビジョニングする方法に関する FAQ をお読みください。
@@ -7233,8 +7259,6 @@ AD オブジェクトの適用は、既存の RBAC モデルに追加されま�
 ## Microsoft Entra プロビジョニング エージェント: バージョンのリリース履歴 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/reference-version-history
-- Service: entra-id / app-provisioning
-- Article date: 2025-09-23
 - Summary: この記事では、Microsoft Entra プロビジョニング エージェントのすべてのリリースの一覧を示し、新機能と修正された問題について説明します
 
 この記事では、プロビジョニング エージェント リリースのバージョンと機能Microsoft Entra一覧表示します。 Microsoft Entra チームは、新しい機能を使用してプロビジョニング エージェントを定期的に更新します。
@@ -7577,8 +7601,6 @@ URL `https://aka.ms/cloudsyncrss` をコピーして、お使いの [Image: RSS 
 ## チュートリアル - オンプレミスの Active Directory と Microsoft Entra の基本的な環境。 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-basic-ad-azure
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: AD と Microsoft Entra の基本的な環境を作成する方法について説明します。
 
 このチュートリアルでは、Active Directory の基本的な環境を作成する手順について説明します。
@@ -7990,8 +8012,6 @@ Set-ADUser -Identity $Identity -PasswordNeverExpires $true -ChangePasswordAtLogo
 ## Active Directoryへのプロビジョニング時にディレクトリ拡張機能を使用する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-directory-extension-group-provisioning
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-21
 - Summary: Microsoft Entra IDからActive Directoryにユーザーとグループをプロビジョニングするときにディレクトリ拡張属性を使用する方法について説明します。
 
 ディレクトリ拡張機能は、Microsoft Entra IDが所有するMicrosoft Entra スキーマに属性を追加します。 Microsoft Entra IDからActive Directoryにプロビジョニングする場合、その属性を 2 つの用途に配置できます。プロビジョニング*する*オブジェクトを決定するか、*値*をActive Directory属性に伝達します。 どちらの方法も、ユーザーとグループの両方で機能します。
@@ -8397,8 +8417,6 @@ Microsoft Entra Connect によって作成された拡張機能は、CloudSyncCu
 ## チュートリアル - Microsoft Entra クラウド同期を使用して既存のフォレストと新しいフォレストを単一の Microsoft Entra テナントに統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-existing-forest
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: 既存のハイブリッド ID 環境にクラウド同期を追加する方法について説明します。
 
 このチュートリアルでは、既存のハイブリッド ID 環境にクラウド同期を追加する手順について説明します。
@@ -8542,8 +8560,6 @@ Microsoft Entra ID によってエージェントが登録されていること�
 ## チュートリアル - 同期された Active Directory フォレストの Microsoft Entra Cloud Sync に移行する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-pilot-aadc-aadccp
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: 同期された Active Directory フォレストの Microsoft Entra Cloud Sync に移行する方法について説明します。
 
 このチュートリアルでは、Microsoft Entra Connect Sync を使用して同期されたテスト Active Directory フォレストの Microsoft Entra Cloud Sync に移行する方法について説明します。
@@ -8827,8 +8843,6 @@ Microsoft Entra Connect Sync 用に独自のカスタム スケジューラを�
 ## チュートリアル - 単一のフォレストを単一の Microsoft Entra テナントに統合する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-single-forest
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: このトピックでは、クラウド同期の前提条件とハードウェア要件について説明します。
 
 このチュートリアルでは、Microsoft Entra Cloud Sync を使用してハイブリッド ID 環境を作成する手順を説明します。
@@ -8860,7 +8874,7 @@ Microsoft Entra Connect Sync 用に独自のカスタム スケジューラを�
         ご利用のファイアウォールが送信元ユーザーに応じて規則を適用している場合は、ネットワーク サービスとして実行されている Windows サービスを送信元とするトラフィックに対してこれらのポートを開放します。
     - ファイアウォールまたはプロキシで安全なサフィックスを指定できる場合は、**\*.msappproxy.net と \*.servicebus.windows.net** に接続を追加します。 そうでない場合は、毎週更新される [Azure データセンターの IP 範囲](https://www.microsoft.com/download/details.aspx?id=41653)へのアクセスを許可します。
     - エージェントは、初期登録のために **login.windows.net** と **login.microsoftonline.com** にアクセスする必要があります。 これらの URL にもファイアウォールを開きます。
-    - 証明書の検証では、**mscrl.microsoft.com:80、crl.microsoft.com:80**、**ocsp.msocsp.com:80** **、www.microsoft.com** ** :80** の URL のブロックを解除します。 他の Microsoft 製品でもこれらの URL を証明書の検証に使用しているので、URL のブロックを既に解除している可能性もあります。
+    - 証明書の検証では、**mscrl.microsoft.com:80、crl.microsoft.com:80**、**ocsp.msocsp.com:80** **、www.microsoft.com**  **:80** の URL のブロックを解除します。 他の Microsoft 製品でもこれらの URL を証明書の検証に使用しているので、URL のブロックを既に解除している可能性もあります。
 
 ### Microsoft Entra プロビジョニング エージェントをインストールする
 
@@ -8968,11 +8982,9 @@ Microsoft Entra Cloud Sync を構成する方法の詳細については、「 [
 ---
 
 <!-- MSL-PAGE {"url":"entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough"} -->
-## チュートリアル: オンプレミス アプリへのアクセスを管理する (プレビュー) - Microsoft Entra ID
+## チュートリアル: オンプレミス アプリアクセスをMicrosoft Entraする - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/tutorial-users-groups-provisioning-walkthrough
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-20
 - Summary: クラウド で管理されるユーザーとセキュリティ グループをプロビジョニングして、Microsoft Entra Cloud Sync を使用してActive Directoryし、クラウド グループメンバーが Kerberos アプリにサインインできるようにします。
 
 Contoso は、オンプレミスで経費アプリケーションを実行します。 アプリケーションはWindows統合認証を使用するため、Kerberos でユーザーを認証し、Active Directory Domain Services (AD DS) セキュリティ グループのメンバーシップを確認して承認します。
@@ -8999,7 +9011,7 @@ Active Directoryへの**ユーザー**のプロビジョニングは現在プレ
 
 ### Prerequisites
 
-[前提条件とライセンス要件を完了します](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)。
+[前提条件とライセンス要件を完了します](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory)。
 
 ### このシナリオのオブジェクト
 
@@ -9024,7 +9036,7 @@ AD DS には、次の組織単位 (OU) が存在します。
 
 何かを変える前に、埋めようとしているギャップを確認してください。
 
-1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
+1. 少なくとも[ハイブリッド ID 管理者](https://entra.microsoft.com)として [Microsoft Entra 管理センター](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)にサインインします。
 2. **Entra ID**&gt;**グループ**&gt;**すべてのグループ**に移動し、[**経費承認者**] を選択します。
 3. [ **メンバー]** を選択し、AD DS から同期するメンバーとクラウドで管理されているメンバーをメモします。 **オンプレミスの同期が有効な列によって**区別されます。
 4. オンプレミス環境にサインインし、**Active Directory ユーザーとコンピューター**を開きます。 Ada Whitfield と MarcoTreysan にアカウントがなく、 **経費承認者** グループが存在しないことを確認します。
@@ -9050,7 +9062,7 @@ AD DS には、次の組織単位 (OU) が存在します。
 | **選択したユーザーとグループ** | 最高のパフォーマンスと最速の同期サイクルが必要です。 サービスは選択したオブジェクトのみを評価するため、各サイクルの処理が少なくなります。 このモードでは属性値フィルターを追加しないでください。選択によってスコープが既に決定されます。 |
 | **すべてのユーザーとグループ** | スコープを大規模に設定する必要があります。または、一連のオブジェクトが時間の経過と同時に変化します。 属性値のフィルター処理では、ユーザーが参加、移動、退出する際にスコープを最新の状態に保ちます。手動で選択したリストは保持しません。 常に、このモードで少なくとも 1 つの属性フィルターを追加します。 |
 
-テナント サイズのしきい値と、各モードでサポートされるオブジェクト数については、「 [パフォーマンスとスケールの制限」](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#performance-and-scale-limits)を参照してください。
+テナント サイズのしきい値と、各モードでサポートされるオブジェクト数については、「 [パフォーマンスとスケールの制限」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory#performance-and-scale-limits)を参照してください。
 
 [**スコープ フィルターの追加]** を選択するか、左側の [**管理**] で **[スコープ フィルター**] を選択し、[**編集]** を選択します。 次に、選択したタブに従います。
 
@@ -9070,14 +9082,14 @@ AD DS には、次の組織単位 (OU) が存在します。
 
     - **名前**: `Finance users`
     - **属性**: `department`
-    - **オペレーター**: `EQUALS`
+    - **演算子**: `EQUALS`
     - **値**: `Finance`
 
     Ada Whitfield と MarcoTreysan は、クラウドで管理されているため、フィルターと一致し、プロビジョニングされます。 Britta Simon と Lola Jacobson は、ソース オブ オーソリティ (SOA) がオンプレミスであり、Active Directoryが引き続き権限を持っているため、それらが一致してもプロビジョニングされません。 グループが参照する AD DS アカウントが既に存在します。
 3. [ **グループ** ] オブジェクトの種類で、グループを選択するフィルターを追加します ( **例: displayName**`EQUALS``Expense approvers`。
 4. **保存**を選びます。
 
-1 つのフィルター内の句は `AND`と結合され、複数のフィルターは `OR`と結合されます。 演算子の一覧と正規表現のフィルター処理については、「 [属性値のフィルター処理](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#attribute-value-filtering)」を参照してください。
+1 つのフィルター内の句は `AND`と結合され、複数のフィルターは `OR`と結合されます。 演算子の一覧と正規表現のフィルター処理については、「 [属性値のフィルター処理](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#attribute-value-filtering)」を参照してください。
 
 ---
 
@@ -9087,7 +9099,7 @@ AD DS には、次の組織単位 (OU) が存在します。
 
     Important
 
-    この設定は既定ではオフになっています。 それがなければ、Britta Simon と Lola Jacobson のメンバー参照は AD DS グループに書き込まれません。 詳細については、「 [オンプレミス ユーザーへのグループ メンバーシップ](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users)」を参照してください。
+    この設定は既定ではオフになっています。 それがなければ、Britta Simon と Lola Jacobson のメンバー参照は AD DS グループに書き込まれません。 詳細については、「 [オンプレミス ユーザーへのグループ メンバーシップ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users)」を参照してください。
 2. ターゲット コンテナーを設定します。
 
     - **ユーザー** — クラウド管理ユーザーには `onPremisesDistinguishedName`がないため、既定のコンテナー `CN=Users,DC=contoso,DC=com`に作成されます。 それを `OU=Finance,DC=contoso,DC=com` で上書きして、Finance の他の項目と一緒に配置します。
@@ -9095,7 +9107,7 @@ AD DS には、次の組織単位 (OU) が存在します。
 
     Note
 
-    これらの既定値は、目的に応じてオブジェクトの種類によって異なります。 ソースオブオーソリティがクラウドに変換されたユーザーは、既定のマッピングが `onPremisesDistinguishedName`を読み取るため、自動的に元の OU に戻ります。 グループには同等のものがないため、変換されたグループを既に占有している OU に保持するには、「 [グループの組織単位と名前を保持](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory)する」を参照してください。
+    これらの既定値は、目的に応じてオブジェクトの種類によって異なります。 ソースオブオーソリティがクラウドに変換されたユーザーは、既定のマッピングが `onPremisesDistinguishedName`を読み取るため、自動的に元の OU に戻ります。 グループには同等のものがないため、変換されたグループを既に占有している OU に保持するには、「 [グループの組織単位と名前を保持](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-preserve-group-organizational-unit-entra-to-active-directory)する」を参照してください。
 3. **保存**を選びます。
 
 ### オンデマンド プロビジョニングを使用して検証する
@@ -9107,7 +9119,7 @@ AD DS には、次の組織単位 (OU) が存在します。
 3. ステップの結果を確認します。 インポート、スコープの決定、照合、およびエクスポートの手順はすべて成功し、エクスポート 手順には作成アクションが表示されます。
 4. **経費承認者**グループに対して繰り返します。
 
-オブジェクトがスキップされた場合、スコープ決定手順で理由が説明されます。 完全な手順については、「 [プロビジョニングのテストと有効化](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)」を参照してください。
+オブジェクトがスキップされた場合、スコープ決定手順で理由が説明されます。 完全な手順については、「 [プロビジョニングのテストと有効化](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-test-and-enable-provisioning-entra-to-active-directory)」を参照してください。
 
 ### 構成を有効にする
 
@@ -9132,17 +9144,21 @@ Kerberos が機能するように、プロビジョニングされた AD DS ア�
 
 Ada Whitfield は、Windows Hello for Businessや FIDO2 セキュリティ キーなどのパスワードなしの方法でMicrosoft Entra IDにサインインします。 [Cloud Kerberos Trust](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) が構成されている場合、Microsoft Entra IDはオンプレミス ドメインの Kerberos チケットを発行し、経費アプリケーションはそれを受け入れ、プロビジョニングが維持する AD DS グループのメンバーシップを通じて承認します。
 
-認証はクラウドで行われるため、オンプレミス アクセスでは多要素認証と条件付きアクセス ポリシーも選択されます。
+プロビジョニングとクラウド Kerberos の信頼は、オンプレミスのすべてのアプリケーション要求に対して多要素認証または条件付きアクセスの強制を確立するわけではありません。 アプリケーションの実際のアクセス パスでサポートされているコントロールを確認します。
 
-Important
+このパスワードレス フローは、Kerberos をサポートするアプリケーション用です。 アプリケーションが代わりに AD DS パスワード (ライトウェイト ディレクトリ アクセス プロトコル (LDAP) バインドなど) を収集する場合は、 [AD にプロビジョニングされたクラウドマネージド ユーザーのパスワード ライトバックを](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-password-writeback)構成します。
 
-これは、Kerberos を使用するアプリケーションで機能します。 パスワードを直接必要とするアプリケーション (LDAP バインドやパスワードを使用した Kerberos など) は、クラウドで管理されるユーザーではサポートされていません。AD DS パスワードがないためです。
+パスワード ベースのアプリケーションの場合は、プロビジョニング後にパスワード フローも検証します。
+
+1. AD にプロビジョニングされたクラウドマネージド ユーザーの [共通のパスワード ライトバック有効化手順](https://learn.microsoft.com/ja-jp/entra/identity/authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr) を完了します。
+2. UPAD パスワード ライトバック検証手順に従って、AD アカウントが正常にプロビジョニングされたテスト ユーザーに対して、サポートされているパスワードのリセットまたは変更を完了します。
+3. そのユーザーの AD アカウントと新しいパスワードを使用してアプリケーションにサインインします。 認証とグループベースの認可を確認します。
 
 ### 変更がMicrosoft Entra IDからのみ反映されるようにオブジェクトをロックする
 
 プロビジョニングにより、Microsoft Entra IDアクセスを決定できますが、オンプレミスの管理者は引き続き AD DS でプロビジョニングされたアカウントまたはグループを直接編集できます。 AD オブジェクトの適用によってそのギャップが埋められます。そのため、マークされたオブジェクトはプロビジョニング サービスからの変更のみを受け入れます。
 
-1. ドメイン コントローラーを準備し、適用ポリシーをインストールします。 これはドメインごとに 1 回限りセットアップされるため、書き込み可能なすべてのドメイン コントローラーを使用する前に有効にする必要があります。 [「AD ユーザーとグループの強制の構成」](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement)を参照してください。
+1. ドメイン コントローラーを準備し、適用ポリシーをインストールします。 これはドメインごとに 1 回限りセットアップされるため、書き込み可能なすべてのドメイン コントローラーを使用する前に有効にする必要があります。 [「AD ユーザーとグループの強制の構成」](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement)を参照してください。
 2. プロビジョニングされたユーザーと **経費承認者** グループに適用のマークを付けます。
 3. **Active Directory ユーザーとコンピューター**でグループの名前を変更してみてください。 変更がブロックされ、試行がイベント ログに記録されます。
 
@@ -9156,18 +9172,18 @@ Tip
 
 このチュートリアルは、Microsoft Entra IDに既に存在するユーザーから始まります。 完全なデプロイでは、ライフサイクルが前に開始され、AD DS へのプロビジョニングが、人事システムで始まるチェーンの最後のステップになります。
 
-1. **Joiner。** 人事システムによってユーザーがMicrosoft Entra IDにプロビジョニングされるため、HR レコードは誰が存在するかの信頼の源になります。 [人事主導のプロビジョニングを](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/what-is-hr-driven-provisioning)参照してください。
+1. **Joiner。** 人事システムによってユーザーがMicrosoft Entra IDにプロビジョニングされるため、HR レコードは誰が存在するかの信頼の源になります。 [人事主導のプロビジョニングを](https://learn.microsoft.com/ja-jp/entra/identity/app-provisioning/what-is-hr-driven-provisioning)参照してください。
 2. **アクセスの割り当て。**[エンタイトルメント管理](https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview) により、ユーザーにアクセス パッケージが付与されるか、動的グループ ルールによって追加され、 **経費承認者**に配置されます。
 3. **AD DS へのプロビジョニング。** ユーザーは AD DS で作成され、メンバー参照が書き込まれるため、経費アプリケーションによって承認されます。
 4. **Mover。** HR の属性変更は、次回のサイクルで Microsoft Entra ID に反映され、その後 AD DS に反映されます。 変更によってグループから削除された場合、そのアプリケーション アクセスも削除されます。
-5. **Leaver。** HR は終了をマークし、 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) はオフボード タスクを実行し、AD DS アカウントは無効になります。 完全な削除と無効化の動作については、「 [削除のしくみ](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#how-deletes-work)」を参照してください。
+5. **Leaver。** HR は終了をマークし、 [ライフサイクル ワークフロー](https://learn.microsoft.com/ja-jp/entra/id-governance/what-are-lifecycle-workflows) はオフボード タスクを実行し、AD DS アカウントは無効になります。 完全な削除と無効化の動作については、「 [削除のしくみ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works#how-deletes-work)」を参照してください。
 
 2 つのガバナンス コントロールは、この実行後に追加する価値があります。
 
-- [アクセス レビューは](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview)定期的にメンバーシップの妥当性を再確認し、削除は自動的にアプリケーションに反映されます。
+- [アクセス レビューは](https://learn.microsoft.com/ja-jp/entra/id-governance/access-reviews-overview) スケジュールに従ってメンバーシップの妥当性を再確認し、削除は自動的にアプリケーションに反映されます。
 - アクセス パッケージでグループを発行すると、管理者に電子メールを送信する代わりに、経費承認者のアクセス権を要求できます。
 
-その結果、このライフサイクルの一部で管理者がActive Directoryに触れる必要はありません。 このパターンの詳細については、「[Microsoft Entra ID ガバナンス を使用したオンプレミスの Active Directory ベースのアプリ (Kerberos) の管理](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/govern-on-premises-groups)」を参照してください。
+その結果、このライフサイクルの一部で管理者がActive Directoryに触れる必要はありません。 このパターンの詳細については、「[Microsoft Entra ID ガバナンス を使用したオンプレミスの Active Directory ベースのアプリ (Kerberos) の管理](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/govern-on-premises-groups)」を参照してください。
 
 ### ユーザーまたはグループをオンプレミスの管理に戻す
 
@@ -9184,8 +9200,8 @@ Tip
 ### プロビジョニングによって生成される内容
 
 - オブジェクトは、スコープと属性のマッピングに基づいて、ターゲット OU で作成または照合および更新されます。
-- 定期的なスケジュールでの AD DS へのMicrosoft Entra ID フローの変更。 ソースオブオーソリティ変換されたオブジェクトの場合、AD DS でマネージド属性を直接変更すると、Cloud Sync によってオブジェクトがスキップされます。 詳細については、「クラウドは [SOA 変換後に AD で行われた変更をスキップ](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#cloud-skips-changes-made-in-ad-after-soa-conversion)する」を参照してください。
-- 完全一致、更新、および削除の動作については、「[Active Directoryへのプロビジョニングのしくみ](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works)」を参照してください。
+- 定期的なスケジュールでの AD DS へのMicrosoft Entra ID フローの変更。 マネージド属性に対する AD DS の直接編集が上書きされる可能性があります。 SOA 変換されたオブジェクトの場合、AD から Microsoft Entra ID への逆のフローでは、AD からの変更がスキップされます。つまり、クラウドto-AD プロビジョニングが停止するわけではありません。 詳細については、「 [SOA 変換後のプロビジョニングの指示」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory#cloud-skips-changes-made-in-ad-after-soa-conversion)参照してください。
+- 完全一致、更新、および削除の動作については、「[Active Directoryへのプロビジョニングのしくみ](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/how-provisioning-to-active-directory-works)」を参照してください。
 <!-- /MSL-PAGE -->
 
 ---
@@ -9194,8 +9210,6 @@ Tip
 ## Microsoft Entra クラウド同期とは? - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-cloud-sync
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-10-21
 - Summary: Microsoft Entra Cloud Sync が、Active Directory から Microsoft Entra ID へユーザー、グループ、連絡先を同期する方法、および有効化されたデバイス同期がハイブリッド参加をどのようにサポートするかについてご説明します。
 
 Microsoft Entra Cloud Sync は、ハイブリッド ID 同期サービスです。 Active DirectoryとMicrosoft Entra ID間のユーザー、グループ、連絡先のクラウド管理の同期を提供します。 デバイスの同期が有効になっている場合、Cloud Sync は Active Directory のコンピュータ オブジェクトを Microsoft Entra ID と同期できるため、デバイスを Microsoft Entra ハイブリッド参加の状態にすることができます。
@@ -9285,8 +9299,6 @@ Cloud Sync は、より広範な Microsoft Entra ID プラットフォームと�
 ## プロビジョニング エージェントとは - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/cloud-sync/what-is-provisioning-agent
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-04-09
 - Summary: この記事では、クラウド同期とオンプレミス アプリ プロビジョニングで使用されるプロビジョニング エージェントについて説明します。
 
 プロビジョニング エージェントは、Microsoft Entra ID で使用するいくつかの機能を提供するために使用される同期ツールであり、クラウドから管理されます。
@@ -9309,8 +9321,6 @@ Cloud Sync は、より広範な Microsoft Entra ID プラットフォームと�
 ## Microsoft Entra ID を使用した一般的なハイブリッド シナリオ - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/common-scenarios
-- Service: entra-id
-- Article date: 2026-10-06
 - Summary: Microsoft Entra Cloud Sync、Connect Sync、MIM、ECMA Host のサポートについて、デバイス同期やハイブリッド参加を含むハイブリッド ID シナリオを比較します。
 
 Microsoft Entra Cloud Sync、Connect Sync、Microsoft Identity Manager (MIM)、ECMA ホスト コネクタを比較して、ハイブリッド ID とプロビジョニングのシナリオをサポートするツールを見つけます。
@@ -9389,8 +9399,6 @@ Cloud Sync と Microsoft Entra Connect は、同じフォレストで実行で�
 ## Microsoft Entra ID で Group Source of Authority (SOA) を使用するためのガイダンス - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-group-source-of-authority-guidance
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2026-08-10
 - Summary: グループの機関ソース (SOA) を使用して、Active Directory グループを管理して Microsoft Entra ID に移行する方法について説明します。 ハイブリッド環境とクラウド環境でのグループ管理、プロビジョニング、復元、およびロールバックの変更に関するベスト プラクティスについて説明します。
 
 ハイブリッド環境間でのグループの管理は、オンプレミスの Active Directory Domain Services (AD DS) からクラウドに移行する組織にとって不可欠です。 Microsoft Entra ID の Group Source of Authority (SOA) を使用すると、AD DS からクラウドにグループ管理を移行できるため、柔軟性、最新のガバナンス、合理化された管理を実現できます。 このガイダンスでは、グループ SOA を使用して、ハイブリッド環境とクラウド環境でグループを管理、プロビジョニング、復元、ロールバックする方法について説明します。 ID インフラストラクチャを最新化する際に、グループのクリーンアップ、グループ管理の変換、セキュリティで保護された効率的なアクセス制御の確保に関するベスト プラクティスについて説明します。
@@ -9482,8 +9490,6 @@ Group SOA では、Microsoft Entra Connect Sync でカスタム LDAP コネク�
 ## Microsoft Entra ID で Active Directory Domain Services (AD DS) グループを「権限のあるソース (SOA)」を使って管理する方法 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-group-source-of-authority-how-it-works
-- Service: entra-id / hybrid-cloud-sync
-- Article date: 2025-08-01
 - Summary: グループの管理を、グループの機関ソース (SOA) を使用して Active Directory Domain Services (AD DS) から Microsoft Entra ID に変換する方法について説明します。
 
 グループのソースオブオーソリティ (SOA) を Active Directory Domain Services (AD DS) から Microsoft Entra ID に変換できます。 SOA を変換すると、グループはクラウド所有になり、クラウド内の対応するクラウド グループの種類にマップできます。 サポートされているグループの種類の一覧については、「 [クラウド セキュリティ グループを管理する方法」を](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-group-source-of-authority-guidance#how-to-manage-cloud-security-groups)参照してください。
@@ -9515,8 +9521,6 @@ AD DS でオンプレミス グループを削除するとします。 後で、
 ## クラウド優先の体制を採用し、グループの機関ソース (SOA) をクラウドに変換する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/concept-source-of-authority-overview
-- Service: entra-id
-- Article date: 2025-08-19
 - Summary: 前提条件、サポートされているシナリオ、IT アーキテクトと管理者向けのステップ バイ ステップ ガイダンスなど、機関ソース (SOA) について説明します。
 
 最新化の要件では、多くの組織が ID およびアクセス管理 (IAM) ソリューションをオンプレミスからクラウドに移行しています。 クラウド イニシアチブへの移行に向けて、Microsoft は、顧客のビジネス目標に合わせて [5 つの変革の状態をモデル化しました](https://learn.microsoft.com/ja-jp/entra/architecture/road-to-the-cloud-posture#five-states-of-transformation) 。
@@ -9573,8 +9577,6 @@ AD DS から同期するグループにグループ SOA を適用すると、グ
 ## Active Directory との統合を構成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/configure
-- Service: entra-id
-- Article date: 2026-10-06
 - Summary: Microsoft Entra Cloud Sync および Connect Sync を構成し、Active Directory からユーザー、グループ、連絡先を同期する方法、ハイブリッド参加済みデバイスの同期を有効にする方法について説明します。
 
 同期の目標に基づいて、Microsoft Entra Cloud Sync または Microsoft Entra Connect Sync を選択します。 次の表は、各ツールの構成タスクへのリンクです。
@@ -9613,8 +9615,6 @@ Microsoft Entra Connect で使用される構成タスクの一部は、ツー�
 ## Microsoft Entra Connect Sync の管理者イベントを監査する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/admin-audit-logging
-- Service: entra-id / hybrid-connect
-- Article date: 2025-09-25
 - Summary: この記事では、Microsoft Entra Connect Sync のセキュリティ強化と、管理者アクティビティのログ記録を有効にする方法について説明します。
 
 Microsoft Entra Connect Sync のバージョン [(2.4.129.0)](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#241290) 以降では、新しい管理者監査ログ機能が使用でき、既定で有効になっています。 この機能を使用すると、グローバル管理者、ハイブリッド管理者、ローカル サーバー管理者による Microsoft Entra Connect Sync 構成に対する変更を監視できます。
@@ -9691,851 +9691,4 @@ if (!(Test-Path $registryPath)) {New-Item -Path $registryPath -Force}
 #Set the value of the new AuditEventLogging key
 Set-ItemProperty -Path $registryPath -Name $valueName -Value $newValue
 ```
-<!-- /MSL-PAGE -->
-
----
-
-<!-- MSL-PAGE {"url":"entra/identity/hybrid/connect/authenticate-application-id"} -->
-## アプリケーション ID を使用して Microsoft Entra ID に対する認証を行う - Microsoft Entra ID
-
-- Source: https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/authenticate-application-id
-- Service: entra-id / hybrid
-- Article date: 2025-07-24
-- Summary: この記事では、Microsoft Entra Connect アプリケーションが最新のセキュリティで保護された資格情報を使用して Microsoft Entra ID で認証できるようにする方法について説明します。
-
-Microsoft Entra Connect では、 [Microsoft Entra Connector アカウント](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-accounts-permissions#accounts-used-for-microsoft-entra-connect) を使用して、Active Directory から Microsoft Entra Connect への ID の認証と同期を行います。 このアカウントでは、ユーザー名とパスワードを使用して要求を認証します。
-
-サービスのセキュリティを強化するために、Oauth 2.0 クライアント資格情報フローと証明書資格情報を使用するアプリケーション ID をロールアウトします。 この新しい方法では、Microsoft Entra または管理者は、Microsoft Entra ID で Microsoft 以外の単一テナント アプリケーションを作成し、次の関連する証明書管理オプションのいずれかを資格情報に使用します。
-
-Microsoft Entra Connect には、アプリケーションと証明書の管理に次の 3 つのオプションがあります。
-
-- Microsoft Entra Connect によって管理される (既定)
-- 自分の証明書を持参 (BYOC)
-- Bring Your Own Application (BYOA)
-
-注
-
-[アプリケーション管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#application-administrator)ロールは、Azure AD Graph と Microsoft Graph のアプリケーションアクセス許可を除き、アプリケーションのアクセス許可に同意する権限を付与します。 つまり、アプリケーション管理者は、他のアプリ (特に AWS ファーストパーティ アプリや SSPR ファーストパーティ アプリ) に対するアプリケーションのアクセス許可に同意できます。
-
-このロールでは、アプリケーション資格情報を管理する機能も付与されます。 このロールに割り当てられたユーザーは、アプリケーション (特に Connect Sync) に資格情報を追加し、それらの資格情報を使用してアプリケーションの ID を偽装できます。 これは、ユーザーがロールの割り当てを使用して実行できる操作に対する特権の昇格である可能性があります。
-
-### Microsoft Entra Connect によって管理される (既定)
-
-Microsoft Entra Connect は、証明書の作成、ローテーション、削除を含むアプリケーションと証明書を管理します。 証明書は、 `CURRENT_USER` ストアに格納されます。 証明書の秘密キーを最適に保護するには、コンピューターでトラステッド プラットフォーム モジュール (TPM) ソリューションを使用して、ハードウェア ベースのセキュリティ境界を確立することをお勧めします。
-
-TPM が使用可能な場合、主要なサービス操作は専用のハードウェア環境内で実行されます。 これに対し、TPM を使用できない場合、Microsoft Entra Connect は既定の Microsoft ソフトウェア キー ストレージ プロバイダーに証明書を格納し、保護を強化するために秘密キーを nonexportable としてマークします。 TPM によって提供されるハードウェア分離がないと、ソフトウェアのみが秘密キーを保護し、同じレベルの保護を実現しません。
-
-TPM テクノロジの詳細については、「 [トラステッド プラットフォーム モジュール テクノロジの概要](https://learn.microsoft.com/ja-jp/windows/security/hardware-security/tpm/trusted-platform-module-overview)」を参照してください。
-
-[Image: アプリケーション ID を使用した認証を示す図。]
-
-キーを管理し、有効期限が切れたときに証明書を自動的にローテーションするため、Microsoft Entra Connect 証明書管理 (既定) オプションをお勧めします。 既定では、Microsoft Entra Connect は有効期間が 90 日間の証明書を生成します。
-
-Microsoft Entra Connect Sync では、スケジューラを使用して証明書がローテーションの期限かどうかを確認し、証明書を自動的にローテーションします。 スケジューラが中断されている場合、Microsoft Entra Connect Sync が証明書を管理している場合でも、証明書の自動ローテーションは行われません。
-
-### Bring Your Own Certificate
-
-Bring Your Own Certificate (BYOC) セットアップでは、管理者がアプリケーションで使用する証明書資格情報を管理します。 管理者は、証明書の作成、ローテーション、未使用または期限切れの証明書の削除を行う必要があります。 証明書は、 `LOCAL_MACHINE` ストアに格納する必要があります。
-
-管理者は、証明書の秘密キーをセキュリティで保護し、署名のために Microsoft Entra Connect Sync のみが秘密キーにアクセスできることを確認する責任があります。
-
-既定ではなく、TPM またはハードウェア セキュリティ モジュール (HSM) を使用してハードウェア ベースのセキュリティ境界を提供することをお勧めします。 TPM の状態を確認するには、 [Get-TPM](https://learn.microsoft.com/ja-jp/powershell/module/trustedplatformmodule/get-tpm) PowerShell コマンドレットを使用します。
-
-Hyper-V 仮想マシン (VM) を使用する場合は、 **セキュリティ**&gt;**使用可能な信頼されたプラットフォーム モジュール**を選択して TPM を有効にすることができます。 この手順は、第 2 世代 VM でのみ実行できます。 第 1 世代 VM を第 2 世代 VM に変換することはできません。 詳細については、「 [Hyper-V の第 2 世代 VM セキュリティ設定](https://learn.microsoft.com/ja-jp/windows-server/virtualization/hyper-v/learn-more/generation-2-virtual-machine-security-settings-for-hyper-v) 」および「 [既存の Azure Gen2 VM での信頼された起動を有効にする」を参照してください](https://learn.microsoft.com/ja-jp/azure/virtual-machines/trusted-launch-existing-vm)。
-
-### 独自のアプリケーションを持参する
-
-Bring Your Own Application (BYOA) セットアップでは、管理者は Microsoft Entra Connect Sync が Microsoft Entra ID、アプリケーションのアクセス許可、アプリケーションで使用する証明書資格情報に対する認証に使用するアプリケーションを管理します。
-
-管理者は [Microsoft Entra アプリを登録し、サービス プリンシパルを作成します](https://learn.microsoft.com/ja-jp/graph/tutorial-applications-basics)。 アプリケーションには、Microsoft Graph PowerShell コマンドを構成するために必要なアクセス許可が必要です。
-
-注
-
-アプリケーション ID を使用して Microsoft Entra ID に対する認証を行うには、Microsoft Entra Connect Sync バージョン 2.5.76.0 以降が必要です。
-
-注
-
-BYOA を使用するには、独自の証明書が必要です。
-
-### [前提条件]
-
-アプリケーション ID を使用して認証を実装するには、次の前提条件が必要です。
-
-Von Bedeutung
-
-新しい Microsoft Entra Connect Sync バージョンは、Microsoft Entra 管理センター経由でのみ使用できます。
-
-[新機能](https://learn.microsoft.com/ja-jp/entra/fundamentals/whats-new-archive#general-availability---download-microsoft-entra-connect-sync-on-the-microsoft-entra-admin-center)のコミュニケーションの後、Microsoft Entra Connect Sync の新しいバージョンは、Microsoft Entra 管理センター内の [Microsoft Entra Connect ウィンドウ](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted)でのみ使用でき、[Microsoft ダウンロード センター](https://www.microsoft.com/en-us/download/details.aspx?id=47594)にリリースされなくなります。
-
-- 手動オンボードには、[Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) バージョン [2.5.3.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#2530) 以降が必要です。
-- 自動オンボード用の Microsoft Entra Connect バージョン [2.5.76.0](https://learn.microsoft.com/ja-jp/entra/identity/hybrid/connect/reference-connect-version-history#25760) 以降
-- 少なくとも[ハイブリッド ID 管理者](https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)ロールを持つ Microsoft Entra アカウント。
-- 省略可能: TPM 2.0 が存在し、すぐに使用できます (セキュリティを強化することを強くお勧めします)。
-
-BYOA および BYOC 証明書管理オプションには、次の追加要件が必要です。
-
-- 証明書は、Cryptography API: Next Generation プロバイダーを使用して HSM または TPM に作成されます。 秘密キーはエクスポート不可としてマークされます。 TPM が使用されていない場合は、警告イベント 1014 が生成されます。 次の証明書構成がサポートされています。
-    - `KeyUsage`: DigitalSignature
-    - `KeyLength`: 2048
-    - `KeyAlgorithm`：RSA
-    - `KeyHashAlgorithm`: SHA256
-- 作成された証明書は、 `LOCAL_MACHINE` ストアに格納されます。
-- 秘密キーを使用して署名を実行するアクセス許可を Microsoft Entra Connect Sync アカウントに付与します。
-
-BYOA アプリケーション管理オプションには、次の追加要件が必要です。
-
-- 顧客は、前の BYOC 前提条件の指示に従って証明書を作成します。
-- 顧客は Microsoft Entra ID でアプリケーションを登録し、サービス プリンシパルを作成します。 必要なアクセス許可がアプリケーションに付与されます。
-- 顧客が証明書をアプリケーションに登録します。
-
-### 現在の認証構成を表示する
-
-現在の認証構成を表示するには、ウィザードを実行して **[タスク]** に移動し、[ **現在の構成の表示またはエクスポート**] を選択します。
-
-サーバーがアプリケーション ベースの認証を使用するように構成されている場合は、次のスクリーンショットに示すように、アプリケーション (クライアント) ID を確認できます。
-
-[Image: クライアント ID を示すスクリーンショット。]
-
-下にスクロールして証明書の詳細を表示します。 次の表に、証明書に関する情報を示します。
-
-| プロパティ | 説明 |
-| --- | --- |
-| **によって管理される証明書** | Microsoft Entra Connect Sync と BYOC のどちらを使用して証明書を管理するか |
-| **自動回転が有効** | 自動回転と手動回転のどちらを有効にするか |
-| **証明書の拇印** | 認定資格証の一意の識別子 |
-| **証明書 SHA256 ハッシュ** | SHA-256 ハッシュ アルゴリズムを使用して生成された証明書のフィンガープリント |
-| **以前は無効です** | 証明書が有効な最初の日付 |
-| **次の後に無効です** | 証明書が有効な最後の日付 |
-| **件名** | 証明書に関連付けられているエンティティを識別します |
-| **発行者** | 証明書の発行者は誰か |
-| **シリアル番号** | 同じ発行者によって証明書間で証明書を一意に識別する |
-| **プロバイダー名** | キー ストレージ プロバイダーを指定します。ソフトウェア証明書の`Microsoft Software Key Storage Provider`または TPM ベースの証明書の`Microsoft Platform Crypto Provider` |
-
-[Image: 証明書を示すスクリーンショット。]
-
-サーバーがユーザー名とパスワードを使用している場合は、次のスクリーンショットに示すようにアカウント名を確認できます。
-
-[Image: アカウント名を示すスクリーンショット。]
-
-### インストールとアップグレード (Microsoft Entra Connect によって管理)
-
-Microsoft Entra Connect Sync マネージド アプリケーションと資格情報は、初期インストールまたは手動の対話型アップグレード中に自動的に設定されます。 Microsoft Entra Connect がアプリケーション ID を使用していることを確認するには、 現在の認証構成を表示できます。
-
-### アプリケーションベースの認証に移行する
-
-#### 自動
-
-Microsoft Entra Connect Sync の新規インストールは、セットアップ時にアプリケーション ベースの認証用に構成されます。 Microsoft Entra Connect では、レガシ ディレクトリ同期アカウントを使用する既存のサーバーは自動的に切り替わりません。 既存のサーバーを切り替えるには、「 手動 」セクションの手順に従います。
-
-#### マニュアル
-
-アプリケーション認証が自動的に構成されていない場合は、アプリケーション ベースの認証に手動で切り替えることができます。
-
-既定のオプション (Microsoft Entra Connect によって管理) を使用してアプリケーション ベースの認証を構成する場合は、ウィザードを使用できます。 ただし、BYOC または BYOA を使用してアプリケーション ベースの認証を構成する場合は、PowerShell を使用する必要があります。
-
-## [既定のアプリケーション](#tab/default-application)
-1. Microsoft Entra Connect ウィザードを起動する
-2. **[その他のタスク**&gt;**アプリケーション ベースの認証を Microsoft Entra ID に構成する**] に移動し、プロンプトに従います。
-
-    [Image: [追加タスク] ウィンドウでのアプリケーション ベースの認証の構成を示すスクリーンショット。]
-
-## [BYOC と既定のアプリケーション](#tab/byoc-default-application)
-注
-
-Microsoft Entra Connect サーバー上にあり、Microsoft Entra Connect Sync (ADSync) PowerShell モジュールがインストールされていることを確認します。
-
-現在の 認証構成ウィザード ビュー を使用して、Microsoft Entra Connect がアプリケーション ID を使用していることを確認するか、PowerShell コマンドを使用して現在の認証方法を確認します。
-
-```powershell
-Get-ADSyncEntraConnectorCredential
-```
-
-このコマンドは、現在使用中の `ConnectorIdentityType` 値を返します。 値は、 `ServiceAccount` または `Application`できます。 認証で `ServiceAccount`を使用している場合は、次の手順に進み、 `ServiceAccount` から `Application`に切り替えます。 認証で `Application`を使用している場合は、「 **アプリケーション証明書を独自の証明書に変更する** 」の手順に進んでください。
-
-##### ServiceAccount から Application に切り替える
-
-1. Microsoft Entra Connect ウィザードを起動します。
-2. **[その他のタスク**&gt;**アプリケーション ベースの認証を Microsoft Entra ID に構成する**] に移動し、プロンプトに従います。
-
-    [Image: [追加タスク] ウィンドウでのアプリケーション ベースの認証の構成を示すスクリーンショット。]
-
-##### アプリケーション証明書を独自の証明書に変更する
-
-1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
-
-    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
-
-    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
-
-        ```powershell
-        certlm.msc
-        ```
-    2. コンソール ツリーで、エクスポートする証明書に移動します。
-    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
-    4. 画面で、[ **証明書のエクスポート ウィザードへようこそ**] を選択し、[ **次へ**] を選択します。
-    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
-    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
-    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
-    8. 概要を確認し、[ **完了]** を選択します。
-
-    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
-
-    ```powershell
-    $cerFile  = "C:\Temp\MyBYOC.cer"
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    Export-Certificate -Cert $cert -FilePath $cerFile
-    ```
-2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID** **アプリ登録**に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync でどのアプリケーションが使用されているかを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット** ] で[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
-
-    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
-3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
-
-    ```powershell
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    
-    # Get raw data from X509Certificate cert
-    $certRawDataString = $cert.GetRawCertData()
-    
-    # Compute SHA256Hash of certificate 
-    $sha256 = [System.Security.Cryptography.SHA256]::Create()
-    $hashBytes = $sha256.ComputeHash($certRawDataString)
-    ```
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = [System.Convert]::ToHexString($hashBytes)
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
-    ```
-4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
-
-    ```powershell
-    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
-    ```
-
-    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
-    ```
-
-    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
-    ```
-5. 次のコマンドを実行して、アクセス許可を付与します。
-
-    ```powershell
-    $permissions = Get-Acl -Path $path
-    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
-    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
-    $permissions.AddAccessRule($rule)
-    Set-Acl -Path $path -AclObject $permissions
-    
-    # Verify permissions
-    $permissions = Get-Acl -Path $path
-    $permissions.Access
-    ```
-6. 同期スケジューラを無効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $false
-    ```
-7. ADSync モジュールのインポート
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
-    ```
-8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
-
-    ```powershell
-    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
-    ```
-9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
-10. 同期スケジューラを有効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $true
-    ```
-11. Microsoft Entra ID (推奨) からディレクトリ同期アカウント (DSA) を削除します。
-
-## [BYOC を使用した BYOA](#tab/byoa-with-byoc)
-##### PowerShell を使用してアプリケーションを作成する
-
-1. テナントに接続する
-
-    ```powershell
-    Connect-MgGraph -scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"
-    ```
-2. BYOA アプリケーションの作成と初期化
-
-    ```powershell
-    $BYOApp = New-MgApplication -DisplayName "My BYOA For Connect Sync serverName"
-    ```
-3. BYOA サービス プリンシパル名を作成して初期化する
-
-    ```powershell
-    $BYOA_ServicePrincipal = New-MgServicePrincipal -AppId $BYOApp.AppId
-    ```
-4. `ConnectSyncAppId`変数と`ConnectSyncSPId`変数を初期化します。
-
-    ```powershell
-    $ConnectSyncAppId = $BYOApp.AppId
-    $ConnectSyncSPId = $BYOA_ServicePrincipal.Id
-    ```
-5. `SynchronizationServiceAppId`のアプリケーション (クライアント) ID を表す変数初期化します。 値は`6bf85cfa-ac8a-4be5-b5de-425a0d0dc016`**すべてのクラウド**に対してです。
-
-    ```powershell
-    $SynchronizationServiceAppId = "6bf85cfa-ac8a-4be5-b5de-425a0d0dc016"
-    ```
-6. 変数 `SynchronizationServiceSPId` 初期化します。
-
-    ```powershell
-    $SynchronizationServiceSPId = (Get-MgServicePrincipal -Filter "appId eq '$SynchronizationServiceAppId'").Id
-    ```
-7. 変数 `SynchronizationServiceAppRoleId` 初期化します。
-
-    ```powershell
-    $SynchronizationServiceAppRoleId =  (Get-MgServicePrincipal -Filter "appId eq '$SynchronizationServiceAppId'").AppRoles | Where-Object {$_.Value -eq "ADSynchronization.ReadWrite.All"} | Select-Object -ExpandProperty Id
-    ```
-
-    注
-
-    **パスワード ライトバック**機能を使用している場合は、次の手順に進みます。それ以外の場合は、手順 11 に進むことができます。
-8. 変数 `PasswordResetServiceAppId` 初期化します。
-
-    アーリントンを除く **すべてのクラウド** では、次を使用します。
-
-    ```powershell
-    $PasswordResetServiceAppId = "93625bc8-bfe2-437a-97e0-3d0060024faa"
-    ```
-
-    **Arlington** クラウドの場合:
-
-    ```powershell
-    $PasswordResetServiceAppId = "2e5ecfc8-ea79-48bd-8140-c19324acb278"
-    ```
-9. 変数 `PasswordResetServiceSPId` 初期化します。
-
-    ```powershell
-    $PasswordResetServiceSPId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").Id
-    ```
-10. パスワードリセットのAppRoles変数を初期化します。
-
-    ```powershell
-    $PasswordResetServiceServiceOffboardClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.OffboardClient.All"} | Select-Object -ExpandProperty Id
-    $PasswordResetServiceServiceRegisterClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.RegisterClientVersion.All"} | Select-Object -ExpandProperty Id
-    $PasswordResetServiceServiceRefreshClientAppRoleId = (Get-MgServicePrincipal -Filter "appId eq '$PasswordResetServiceAppId'").AppRoles | Where-Object {$_.Value -eq "PasswordWriteback.RefreshClient.All"} | Select-Object -ExpandProperty Id
-    ```
-11. 変数 `RequiredResourceAccess` 初期化して、Microsoft Entra AD 同期サービスと Microsoft パスワード リセット サービスに必要なアクセス許可を構成します。
-
-    **パスワード ライトバックを使用しない**場合は、次を使用します。
-
-    ```powershell
-    $RequiredResourceAccess = @(
-        @{
-            ResourceAppId = $SynchronizationServiceAppId
-            ResourceAccess = @(
-                @{
-                    Id = $SynchronizationServiceAppRoleId
-                    Type = "Role"
-                }
-            )
-        }
-    )
-    ```
-
-    **パスワード ライトバックを使用**する場合は、以下を使用してください。
-
-    ```powershell
-    $RequiredResourceAccess = @(
-        @{
-            ResourceAppId = $SynchronizationServiceAppId
-            ResourceAccess = @(
-                @{
-                    Id = $SynchronizationServiceAppRoleId
-                    Type = "Role"
-                }
-            )
-        },
-        @{
-            ResourceAppId = $PasswordResetServiceAppId
-            ResourceAccess = @(
-                @{
-                    Id = $PasswordResetServiceServiceOffboardClientAppRoleId
-                    Type = "Role"
-                },
-                @{
-                    Id = $PasswordResetServiceServiceRegisterClientAppRoleId
-                    Type = "Role"
-                },
-                @{
-                    Id = $PasswordResetServiceServiceRefreshClientAppRoleId
-                    Type = "Role"
-                }
-            )
-        }
-    )
-    ```
-12. 必要なアクセス許可でアプリケーションを更新します。
-
-    ```powershell
-    Update-MgApplication -ApplicationId $BYOApp.Id -RequiredResourceAccess $RequiredResourceAccess
-    ```
-13. Synchronization Service のアプリ ロールの割り当てを作成します。
-
-    ```powershell
-    $SyncAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $SynchronizationServiceSPId -AppRoleId $SynchronizationServiceAppRoleId
-    ```
-
-    注
-
-    **パスワード ライトバック**機能を使用している場合は、次の手順に進みます。それ以外の場合は、手順 15 に進むことができます。
-14. パスワード ライトバック機能のアプリ ロールの割り当てを作成します。
-
-    ```powershell
-     $OffboardAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceOffboardClientAppRoleId
-    
-     $RegisterAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceRegisterClientAppRoleId
-    
-     $RefreshAppRoleAssignment = New-MgServicePrincipalAppRoleAssignment -ServicePrincipalId $BYOA_ServicePrincipal.Id -PrincipalId $BYOA_ServicePrincipal.Id -ResourceId $PasswordResetServiceSPId -AppRoleId $PasswordResetServiceServiceRefreshClientAppRoleId
-    ```
-15. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
-
-    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
-
-    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
-
-        ```powershell
-        certlm.msc
-        ```
-    2. コンソール ツリーで、エクスポートする証明書に移動します。
-    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
-    4. [ **証明書のエクスポート ウィザードへようこそ** ] 画面で、[ **次へ**] を選択します。
-    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
-    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
-    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
-    8. 概要を確認し、[ **完了]** を選択します。
-
-    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
-
-    ```powershell
-    $cerFile  = "C:\Temp\MyBYOC.cer"
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    Export-Certificate -Cert $cert -FilePath $cerFile
-    ```
-16. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、**Entra ID**&gt;**App Registration** に移動し、手順 2 で作成したアプリケーションを選択します。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
-
-    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
-17. 次の PowerShell コマンドを使用して証明書ハッシュを取得します。
-
-    ```powershell
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    
-    # Get raw data from X509Certificate cert
-    $certRawDataString = $cert.GetRawCertData()
-    
-    # Compute SHA256Hash of certificate 
-    $sha256 = [System.Security.Cryptography.SHA256]::Create()
-    $hashBytes = $sha256.ComputeHash($certRawDataString)
-    ```
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = [System.Convert]::ToHexString($hashBytes)
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
-    ```
-18. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
-
-    ```powershell
-    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
-    ```
-
-    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
-    ```
-
-    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
-    ```
-19. 次のコマンドを実行して、アクセス許可を付与します。
-
-    ```powershell
-    $permissions = Get-Acl -Path $path
-    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
-    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
-    $permissions.AddAccessRule($rule)
-    Set-Acl -Path $path -AclObject $permissions
-    
-    # Verify permissions
-    $permissions = Get-Acl -Path $path
-    $permissions.Access
-    ```
-20. 同期スケジューラを無効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $false
-    ```
-21. ADSync モジュールのインポート:
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
-    ```
-22. 新しいアプリケーションを認証に使用するように切り替える
-
-    ```powershell
-    Add-ADSyncApplicationRegistration -CertificateSHA256Hash $certHash –ApplicationAppId $ConnectSyncAppId 
-    ```
-23. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect がアプリケーション ID を使用していることを確認するか、PowerShell コマンドを使用して現在の認証方法を確認します。
-
-    ```powershell
-    Get-ADSyncEntraConnectorCredential
-    ```
-24. 同期スケジューラを有効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $true
-    ```
-25. Microsoft Entra ID (推奨) からディレクトリ同期アカウント (DSA) を削除します。
-
----
-
-### 従来のサービス アカウントを削除する
-
-アプリケーション ベースの認証に移行し、Microsoft Entra Connect Sync が期待どおりに動作している場合は、PowerShell を使用して従来の DSA ユーザー名とパスワード サービス アカウントを削除することを強くお勧めします。 削除できないカスタムアカウントを使用する場合は、そのアカウントの特権を解除し、DSAロールを削除してください。
-
-レガシ サービス アカウントを削除するには、次の手順に従います。
-
-1. サービス アカウントのユーザー名とパスワードを追加します。
-
-    ```powershell
-    $HACredential = Get-Credential
-    ```
-2. Microsoft Entra 管理者の `UserPrincipalName` 値とパスワードを入力するように求められます。 ユーザー名とパスワードを入力します。
-3. 次に、サービス アカウントを削除します。
-
-    ```powershell
-    Remove-ADSyncAADServiceAccount -AADCredential $HACredential -Name <$serviceAccountName>
-    ```
-
-    `ServiceAccountName`値は、Microsoft Entra ID で使用されるサービス アカウントの`UserPrincipalName`値の最初の部分です。 このユーザーは、Microsoft Entra 管理センターのユーザーの一覧で確認できます。 UPN が`Sync_Server_id@tenant.onmicrosoft.com`されている場合は、`Sync_Server_id`値として `ServiceAccountName` を使用します。
-
-### PowerShell を使用してレガシ サービス アカウントにロールバックする
-
-従来のサービス アカウントに戻す場合は、PowerShell を使用してサービス アカウントの使用に戻し、問題を迅速に軽減できます。 次の手順を使用して、サービス アカウントにロールバックします。
-
-ロールバックの一環として、DSA アカウントを再作成します。 この新しいアカウントが有効になるまでに最大 15 分かかる場合があるため、同期サイクルを再度有効にすると、"アクセス拒否" エラーが発生する可能性があります。
-
-1. スケジューラを無効にして、この変更が完了するまで同期サイクルが実行されないようにします。
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $false
-    ```
-2. サービス アカウントを追加します。 Microsoft Entra 管理者の `UserPrincipalName` 値とパスワードを入力するように求められます。 RDP 資格情報を入力します。
-
-    ```powershell
-    Add-ADSyncAADServiceAccount
-    ```
-3. 現在の認証メカニズムを取得し、 `ConnectorIdentityType` 値が `ServiceAccount`に戻っていることを確認します。
-
-    ```powershell
-    Get-ADSyncEntraConnectorCredential
-    ```
-4. スケジューラを再び使用して同期サービスを開始します。
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $true
-    ```
-
-### 証明書のローテーション
-
-証明書が有効期間の 70% 以上を消費した場合、Microsoft Entra Connect によって警告が表示されます。 90 日間の証明書の場合、警告は 63 日頃から始まります。 証明書の有効期限が既に切れている場合は、エラーが生成されます。 これらの警告 (イベント ID 1011) とエラー (イベント ID 1012) は、アプリケーション イベント ログにあります。
-
-スケジューラが中断されていない場合、このメッセージはスケジューラの頻度で出力されます。 `Get-ADSyncScheduler`を実行して、スケジューラが中断されているかどうかを確認します。
-
-#### 自動
-
-Microsoft Entra Connect が証明書を管理する場合、スケジューラが中断されない限り、 *ユーザーは何も行う必要はありません* 。Microsoft Entra Connect Sync は新しい証明書資格情報をアプリケーションに追加し、古い証明書資格情報の削除を試みます。
-
-古い証明書の資格情報を削除できない場合は、 **イベント ビューアー**のアプリケーション ログにエラー イベントが表示されます。
-
-このエラーが表示された場合は、PowerShell で次のコマンドレットを実行して、Microsoft Entra ID から古い証明書の資格情報をクリーンアップします。 コマンドレットは、削除する必要がある証明書の `CertificateId` 値を受け取ります。この値は、ログまたは Microsoft Entra 管理センターから取得できます。
-
-```powershell
-Remove-EntraApplicationKey -CertificateId <certificateId>
-```
-
-#### マニュアル
-
-構成が証明書の自動ローテーションの対象ではない場合は、現在の証明書がまだローテーションの期限切れでも、現在の証明書の有効期限が切れている場合でも、いつでも証明書をローテーションできます。
-
-## [既定のアプリケーション](#tab/default-cert-renewal)
-1. **Microsoft Entra Connect ウィザード**を起動する
-2. **その他のタスク**&gt;**アプリケーション証明書のローテーション**に移動して、画面の指示に従います。
-
-[Image: [その他のタスク] ウィンドウの [アプリケーション証明書のローテーション] オプションを示すスクリーンショット。]
-
-## [BYOC と既定のアプリケーション](#tab/byoc-cert-renewal)
-Microsoft Entra Connect Sync から警告が表示されたら、新しいキーと証明書を生成し、Microsoft Entra Connect Sync で使用される *証明書をローテーションすることを強くお勧めします* 。
-
-1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
-
-    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
-
-    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
-
-        ```powershell
-        certlm.msc
-        ```
-    2. コンソール ツリーで、エクスポートする証明書に移動します。
-    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
-    4. [証明書の **エクスポート ウィザードへようこそ**] 画面で、[ **次へ**] を選択します。
-    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
-    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
-    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
-    8. 概要を確認し、[ **完了]** を選択します。
-
-        **オプション 2**: PowerShell を使用して証明書をエクスポートする:
-
-        ```powershell
-        $cerFile  = "C:\Temp\MyBYOC.cer"
-        $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-        Export-Certificate -Cert $cert -FilePath $cerFile
-        ```
-2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で**、[アプリの登録**] に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync で使用されるアプリケーションを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
-
-    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
-3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
-
-    ```powershell
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    
-    # Get raw data from X509Certificate cert
-    $certRawDataString = $cert.GetRawCertData()
-    
-    # Compute SHA256Hash of certificate 
-    $sha256 = [System.Security.Cryptography.SHA256]::Create()
-    $hashBytes = $sha256.ComputeHash($certRawDataString)
-    ```
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = [System.Convert]::ToHexString($hashBytes)
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
-    ```
-4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
-
-    ```powershell
-    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
-    ```
-
-    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
-    ```
-
-    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
-    ```
-5. 次のコマンドを実行して、アクセス許可を付与します。
-
-    ```powershell
-    $permissions = Get-Acl -Path $path
-    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
-    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
-    $permissions.AddAccessRule($rule)
-    Set-Acl -Path $path -AclObject $permissions
-    
-    # Verify permissions
-    $permissions = Get-Acl -Path $path
-    $permissions.Access
-    ```
-6. 同期スケジューラを無効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $false
-    ```
-7. ADSync モジュールのインポート:
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
-    ```
-8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
-
-    ```powershell
-    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
-    ```
-9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
-10. 同期スケジューラを有効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $true
-    ```
-11. LOCAL\_MACHINE ストアから古い証明書を削除します。
-
-## [BYOC を使用した BYOA](#tab/byoa-with-byoc-cert-renewal)
-Microsoft Entra Connect Sync から警告が表示されたら、新しいキーと証明書を生成し、Microsoft Entra Connect Sync で使用される *証明書をローテーションすることを強くお勧めします* 。
-
-1. 次のいずれかのオプションを使用して、証明書 (.cer) ファイルをエクスポートして Microsoft Entra アプリ登録にアップロードします。
-
-    **オプション 1**: mmc コンソールを使用して Windows 証明書ストアから証明書をエクスポートする:
-
-    1. 次のコマンドを実行して、ローカル コンピューターの証明書管理コンソールを開きます。 このコマンドを実行する方法には、[スタート] メニュー、Windows 実行プロンプト、PowerShell プロンプト、またはコマンド プロンプトがあります。
-
-        ```powershell
-        certlm.msc
-        ```
-    2. コンソール ツリーで、エクスポートする証明書に移動します。
-    3. 証明書を右クリックし、[ **すべてのタスク]** を選択し、[ **エクスポート**] を選択します。
-    4. [証明書の **エクスポート ウィザードへようこそ**] 画面で、[ **次へ**] を選択します。
-    5. 秘密キーのエクスポートを求められたら、[いいえ] を選択し **、秘密キーをエクスポートしません**。次へを選択 **します**。
-    6. ファイル形式として、 **DER でエンコードされたバイナリ X.509 (.CER)** を選択し、[ **次へ**] を選択します。
-    7. ファイル パスを入力または参照し、[ **次へ**] を選択します。
-    8. 概要を確認し、[ **完了]** を選択します。
-
-    **オプション 2**: PowerShell を使用して証明書をエクスポートする:
-
-    ```powershell
-    $cerFile  = "C:\Temp\MyBYOC.cer"
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    Export-Certificate -Cert $cert -FilePath $cerFile
-    ```
-2. [Microsoft Entra 管理センター](https://entra.microsoft.com)で、[**アプリの登録**] に移動し、Connect Sync のインストール、構成、またはアップグレード中に作成されたアプリケーションを選択します。Connect Sync で使用されているアプリケーションを確認するには、`Get-ADSyncEntraConnectorCredential` コマンドを実行して、アプリケーション (クライアント) ID を取得します。 ユーザー名の形式は `{AppID}@tenantName.onmicrosoft.com`。 [ **証明書とシークレット**] で、[ **証明書のアップロード** ] を選択し、エクスポートした.cerファイルをアップロードして **、[追加]** を選択します。
-
-    [Image: アプリ登録への証明書のアップロードを示すスクリーンショット。]
-3. 次の PowerShell コマンドを使用して証明書ハッシュを取得する
-
-    ```powershell
-    $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -eq 'CN=YOUR_CERTIFICATE_SUBJECT'}  
-    
-    # Get raw data from X509Certificate cert
-    $certRawDataString = $cert.GetRawCertData()
-    
-    # Compute SHA256Hash of certificate 
-    $sha256 = [System.Security.Cryptography.SHA256]::Create()
-    $hashBytes = $sha256.ComputeHash($certRawDataString)
-    ```
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = [System.Convert]::ToHexString($hashBytes)
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用します。
-
-    ```powershell
-    $certHash = ($hashBytes|ForEach-Object ToString X2) -join ''
-    ```
-4. Connect Sync (ADSync) サービス アカウントに証明書の秘密キーを取得するアクセス許可を付与します。
-
-    ```powershell
-    $rsaCert = [System.Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
-    ```
-
-    証明書が **証明機関 (CA) によって発行**された場合は、次の `$path` 変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\RSA\MachineKeys\$($rsaCert.key.UniqueName)"
-    ```
-
-    **自己署名**証明書を使用している場合は、次の`$path`変数を使用します。
-
-    ```powershell
-    $path = "$env:ALLUSERSPROFILE\Microsoft\Crypto\Keys\$($rsaCert.key.UniqueName)"
-    ```
-5. 次のコマンドを実行して、アクセス許可を付与します。
-
-    ```powershell
-    $permissions = Get-Acl -Path $path
-    $serviceAccount = (Get-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Services\ADSync -Name ObjectName).ObjectName
-    $rule = New-Object Security.Accesscontrol.FileSystemAccessRule "$serviceAccount", "read", allow
-    $permissions.AddAccessRule($rule)
-    Set-Acl -Path $path -AclObject $permissions
-    
-    # Verify permissions
-    $permissions = Get-Acl -Path $path
-    $permissions.Access
-    ```
-6. 同期スケジューラを無効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $false
-    ```
-7. ADSync モジュールのインポート:
-
-    **PowerShell バージョン 7** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync" -UseWindowsPowerShell
-    ```
-
-    **古い PowerShell バージョン**または **PowerShell ISE** を使用している場合は、次のコマンドを使用して ADSync モジュールをインポートします。
-
-    ```powershell
-    Import-Module -Name "C:\Program Files\Microsoft Azure AD Sync\Bin\ADSync"
-    ```
-8. 証明書ローテーション コマンドを使用してアプリケーション証明書を更新する
-
-    ```powershell
-    Invoke-ADSyncApplicationCredentialRotation -CertificateSHA256Hash $certHash 
-    ```
-9. 現在の 認証構成 ウィザード ビューを使用して、Microsoft Entra Connect で新しい証明書が使用されていることを確認します。
-10. 同期スケジューラを有効にする
-
-    ```powershell
-    Set-ADSyncScheduler -SyncCycleEnabled $true
-    ```
-11. LOCAL\_MACHINE ストアから古い証明書を削除します。
-
----
-
-### 証明書失効プロセス
-
-Microsoft Entra Managed または BYOC のいずれかの自己署名証明書の場合、管理者は Microsoft Entra ID から `keyCredential` 値を削除して手動失効を実行する必要があります。 証明書のオンデマンド ローテーションもオプションです。
-
-Microsoft Entra ID に登録されている証明機関によって発行された BYOC 証明書の場合、管理者は [証明書失効プロセス](https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-certificate-based-authentication-certificate-revocation-list#enforce-crl-validation-for-cas)に従うことができます。
 <!-- /MSL-PAGE -->

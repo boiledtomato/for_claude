@@ -9,8 +9,6 @@ Pages in this file: 21
 ## LinkedIn アカウント接続に対する管理者の同意 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/linkedin-integration
-- Service: entra-id / users
-- Article date: 2024-12-13
 - Summary: Microsoft Entra ID で Microsoft アプリの LinkedIn 統合アカウント接続を有効または無効にする方法について説明します
 
 ### 概要
@@ -112,8 +110,6 @@ LinkedIn 統合は、ユーザーが自分のアカウントへの接続に同�
 ## LinkedIn データ共有と同意 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/linkedin-user-consent
-- Service: entra-id / users
-- Article date: 2024-12-19
 - Summary: Microsoft Entra ID で Microsoft のアプリを介して LinkedIn 統合がデータを共有する方法について説明します
 
 ### 概要
@@ -184,8 +180,6 @@ Microsoft からアクセスされたデータは、LinkedIn で永続的に保�
 ## Microsoft Entra ID での動的なグループ処理を理解して管理する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/manage-dynamic-group
-- Service: entra-id / users
-- Article date: 2026-11-16
 - Summary: 動的グループ管理のしくみについて説明します。
 
 ### 概要
@@ -249,8 +243,6 @@ Note
 ## PowerShell サンプル - 動的メンバーシップを使用してすべてのグループと管理単位を一時停止する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/scripts/powershell-pause-all-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: 継続的なメンバーシップ処理の問題を軽減するために、Microsoft Entra テナントの動的メンバーシップを持つすべてのグループと管理単位を一時停止する PowerShell サンプル。
 
 テナント全体の動的メンバーシップに問題が疑われる場合は、調査している間、すべての動的メンバーシップ コレクションを一度に一時停止することで、それ以上のルール評価を停止できます。
@@ -752,8 +744,6 @@ if ($input.Trim().ToLower() -eq "yes") {
 ## PowerShell サンプル - 指定を除き、動的メンバーシップを持つすべてのグループと管理単位を一時停止する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/scripts/powershell-pause-all-except-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: 指定した ID を除き、Microsoft Entra テナントの動的メンバーシップを持つすべてのグループと管理単位を一時停止する PowerShell サンプル。
 
 動的メンバーシップ処理を広範囲に停止する必要があるが、いくつかの重要なコレクションを実行したままにする必要がある場合は、指定した除外リストを除くすべてを一時停止できます。
@@ -1351,8 +1341,6 @@ if ($input.Trim().ToLower() -eq "yes") {
 ## PowerShell サンプル - 動的メンバーシップを使用して特定のグループと管理単位を一時停止する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/scripts/powershell-pause-specific-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: ID の一覧を受け入れることで、Microsoft Entra テナントの動的メンバーシップを持つ特定のグループと管理単位を一時停止する PowerShell サンプル。
 
 動的メンバーシップの問題を既知のコレクション セットに分離した場合は、テナント全体ではなく、これらのコレクションだけを一時停止できます。
@@ -1886,8 +1874,6 @@ if (($input.Trim().ToLower() -eq "yes")) {
 ## PowerShell サンプル - 動的メンバーシップをバッチで使用して重要でないグループと管理単位を再開する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/scripts/powershell-resume-noncritical-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: Microsoft Entra テナント内の重要でないグループと管理単位の動的メンバーシップ処理を再開する PowerShell サンプル。各実行ごとに最大 100 個。
 
 重要なコレクションがオンラインに戻ったら、制御されたバッチ内の残りの重要でないコレクションを再開して、動的メンバーシップ処理の圧倒的な処理を回避します。
@@ -2383,8 +2369,6 @@ if (($input.Trim().ToLower() -eq "yes")) {
 ## PowerShell サンプル - 動的メンバーシップを使用して特定の重要なグループと管理単位を再開する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/scripts/powershell-resume-specific-critical-dynamic-membership
-- Service: entra-id / users
-- Article date: 2026-06-11
 - Summary: 一時停止後に、Microsoft Entra テナント内の特定の重要なグループと管理単位の動的メンバーシップ処理を再開する PowerShell サンプル。
 
 一時停止から回復を開始する場合は、最も重要なコレクションを最初にオンラインに戻して、最も優先度の高いメンバーシップ ルールが他のすべての前に再開されるようにします。
@@ -2921,8 +2905,6 @@ if (($input.Trim().ToLower() -eq "yes")) {
 ## Microsoft Entra サインイン ページで Microsoft アカウントが受け入れられるか - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/signin-account-support
-- Service: entra-id / users
-- Article date: 2024-12-16
 - Summary: サインイン中にユーザー名の参照が画面のメッセージに反映されるしくみ
 
 ### 概要
@@ -2947,8 +2929,6 @@ Microsoft Entra の一部である Microsoft Entra ID の Microsoft 365 サイ�
 ## サインイン時のユーザー名の参照 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/signin-realm-discovery
-- Service: entra-id / users
-- Article date: 2024-12-17
 - Summary: Microsoft Entra ID でのサインイン時に画面上のメッセージングでユーザー名の参照が反映されるしくみ
 
 ### 概要
@@ -2989,8 +2969,6 @@ Microsoft Entra の一部である Microsoft Entra ID のサインイン動作�
 ## フェデレーション サインインのセキュリティを強化する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/strengthen-federated-sign-in-security
-- Service: entra-id / users
-- Article date: 2026-08-25
 - Summary: フェデレーション トークン検証ポリシーが、Microsoft Entra IDでのクロスドメイン認証を防ぐことによってフェデレーション サインインセキュリティを強化する方法について説明します。
 
 組織は、ユーザー認証のために外部 ID プロバイダー (Active Directory フェデレーション サービス (AD FS) (AD FS) や別の SAML ID プロバイダーなど) を信頼するようにMicrosoft Entra IDを構成できます。 フェデレーション認証は、Microsoftガイダンスに従って構成および管理されている場合、セキュリティで保護され、推奨されるデプロイ モデルのままです。 フェデレーション サインインでは、ID プロバイダーがユーザーを認証し、フェデレーション トークンを発行します。 Microsoft Entra IDは、受信トークンを検証し、テナント内のユーザー アカウントにマップします。 このプロセスの一環として、Entra は、トークン署名の検証、信頼された発行者とフェデレーション信頼の検証、トークンの有効期間の検証、アカウント マッピング、適用可能な条件付きアクセスと多要素認証の要件の評価など、一連のセキュリティとポリシーのチェックを実行します。 すべての検証とポリシーの要件が正常に満たされると、サインインが完了します。
@@ -3282,8 +3260,6 @@ Yes. 管理者は、[`none`](https://learn.microsoft.com/ja-jp/entra/identity/us
 ## Azure portal でユーザーを一括作成する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-bulk-add
-- Service: entra-id / users
-- Article date: 2026-09-25
 - Summary: Microsoft Entra ID でユーザーを一括追加する
 
 Microsoft Entra の一部である Microsoft Entra ID では、ユーザーの一括作成および削除操作がサポートされており、ユーザーのリストのダウンロードがサポートされています。 Microsoft Entra ID からダウンロードできるコンマ区切り値 (CSV) テンプレートを入力するだけです。
@@ -3395,8 +3371,6 @@ Get-MgUser -Filter "UserType eq 'Member'"
 ## Microsoft Entra IDでユーザーを一括削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-bulk-delete
-- Service: entra-id / users
-- Article date: 2026-09-25
 - Summary: Microsoft Entra IDでユーザーを一括削除する
 
 Microsoft Entraの一部であるMicrosoft Entra IDの管理センターを使用すると、コンマ区切り値 (CSV) ファイルを使用してユーザーを一括削除することで、多数のユーザーを削除できます。
@@ -3489,8 +3463,6 @@ Get-MgUser -Filter "UserType eq 'Member'"
 ## Azure portal でユーザーの一覧をダウンロードする (プレビュー) - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-bulk-download
-- Service: entra-id / users
-- Article date: 2025-08-19
 - Summary: Microsoft Entra ID の Azure 管理センターでユーザー レコードを一括ダウンロードします。
 
 ### 概要
@@ -3619,8 +3591,6 @@ Microsoft Entra の一部である Microsoft Entra ID では、ユーザーの�
 ## Azure portal で削除済みユーザーを一括復元する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-bulk-restore
-- Service: entra-id / users
-- Article date: 2026-09-25
 - Summary: Microsoft Entra ID で Azure portal で、削除されたユーザーを一括復元する
 
 Microsoft Entra ID では、ユーザーの一括復元操作と、ユーザー、グループ、およびグループ メンバーのリストのダウンロードがサポートされています。
@@ -3723,8 +3693,6 @@ Microsoft Entra ID (旧称 Azure AD) を使用するには、[Microsoft Graph Po
 ## アンマネージド Microsoft Entra 組織の職場または学校アカウントを削除する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-close-account
-- Service: entra-id / users
-- Article date: 2021-05-04
 - Summary: アンマネージド Microsoft Entra ID の職場または学校アカウントを削除する方法。
 
 ### 概要
@@ -3767,8 +3735,6 @@ Microsoft Entra ID の管理されていない組織 (テナント) のユーザ
 ## ユーザーのカスタム セキュリティ属性の割り当て、更新、一覧表示、削除 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-custom-security-attributes
-- Service: entra-id / users
-- Article date: 2026-05-11
 - Summary: Microsoft Entra ID でのユーザーのカスタムセキュリティ属性の割り当て、更新、一覧表示、削除。
 
 ### 概要
@@ -4821,8 +4787,6 @@ PATCH https://graph.microsoft.com/v1.0/users/{id}
 ## ゲスト ユーザーのアクセス許可を制限する - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-restrict-guest-permissions
-- Service: entra-id / users
-- Article date: 2024-12-19
 - Summary: Microsoft Entra ID で Azure portal、PowerShell、または Microsoft Graph を使って、ゲスト ユーザーのアクセス許可を制限します
 
 ### 概要
@@ -4983,8 +4947,6 @@ Update-MgPolicyAuthorizationPolicy -GuestUserRoleId '2af84b1e-32c8-42b7-82bc-daa
 ## Microsoft Entra ID で緊急時にユーザー アクセスを取り消す - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-revoke-access
-- Service: entra-id / users
-- Article date: 2026-06-19
 - Summary: Microsoft Entra ID でユーザーのすべてのアクセスを取り消す方法
 
 ### 概要
@@ -5133,8 +5095,6 @@ Microsoft Entra ID (旧称 Azure AD) を使用するには、[Microsoft Graph Po
 ## ユーザー管理の機能強化 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-search-enhanced
-- Service: entra-id / users
-- Article date: 2025-01-06
 - Summary: Microsoft Entra ID で利用可能になった、ユーザーの検索、フィルター処理、およびユーザーに関するより多くの情報について説明します。
 
 ### 概要
@@ -5211,8 +5171,6 @@ Note
 ## アカウントと資格情報の共有 - Microsoft Entra ID
 
 - Source: https://learn.microsoft.com/ja-jp/entra/identity/users/users-sharing-accounts
-- Service: entra-id / users
-- Article date: 2026-03-18
 - Summary: パスワードベースのシングル サインオンを使用して Microsoft Entra ID で共有アカウントを構成し、複数のユーザーがパスワードを直接共有せずに安全にアプリにアクセスできるようにする方法について説明します。
 
 ### 概要
