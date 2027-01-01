@@ -1,6 +1,6 @@
 {
  "api_version": "1.0",
- "generated": "2026-12-30T16:15:48Z",
+ "generated": "2027-01-01T03:31:18Z",
  "title": "Zscaler Release Notes API",
  "description": "Machine-readable Zscaler release notes, per product and per cloud, built from help.zscaler.com. Metadata and excerpts only — follow each entry's url for the full text.",
  "source": "https://help.zscaler.com",
@@ -11,8 +11,15 @@
   "week": "weeks/{YYYY-MM-DD}.json",
   "product": "products/{product}.json"
  },
- "total_entries": 289,
+ "total_entries": 290,
  "weeks": [
+  {
+   "id": "2027-01-01",
+   "start": "2026-12-26",
+   "end": "2027-01-01",
+   "total": 1,
+   "path": "weeks/2027-01-01.json"
+  },
   {
    "id": "2026-12-25",
    "start": "2026-12-19",
@@ -23,18 +30,18 @@
  ],
  "products": [
   {
+   "id": "zpa",
+   "name": "ZPA (Private Access)",
+   "total": 68,
+   "last_deployed": "2026-12-17",
+   "path": "products/zpa.json"
+  },
+  {
    "id": "zia",
    "name": "ZIA (Internet & SaaS)",
    "total": 64,
    "last_deployed": "2026-12-18",
    "path": "products/zia.json"
-  },
-  {
-   "id": "zpa",
-   "name": "ZPA (Private Access)",
-   "total": 67,
-   "last_deployed": "2026-12-17",
-   "path": "products/zpa.json"
   },
   {
    "id": "zdx",

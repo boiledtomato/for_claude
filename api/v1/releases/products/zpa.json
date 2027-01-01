@@ -4,8 +4,8 @@
   "id": "zpa",
   "name": "ZPA (Private Access)"
  },
- "total": 67,
- "returned": 67,
+ "total": 68,
+ "returned": 68,
  "last_deployed": "2026-12-17",
  "entries": [
   {
@@ -1080,6 +1080,43 @@
     "title": "Release Upgrade Summary (2026)"
    },
    "summary": "Smaller form factor ZPA appliances are available for App Connectors with 1G throughput. This hardware appliance can be rack mounted or wall mounted (available upon request). To learn more, see: Understanding ZPA Appliances ZPA Appliance Wall and Rack Mount Instruction Manual ZPA Appliance Physical…"
+  },
+  {
+   "id": "/zpa/release-upgrade-summary-2026#1548206",
+   "entry_id": "1548206",
+   "product": "zpa",
+   "product_name": "ZPA (Private Access)",
+   "title": "Private Service Edge Group Support Accessible Outside of Trusted Networks",
+   "version": "",
+   "kind": "feature",
+   "status": "limited",
+   "status_label": "Feature in Limited Availability",
+   "axis": "cloud",
+   "targets": [
+    "private.zscaler.com",
+    "zpatwo.net"
+   ],
+   "deployments": [
+    {
+     "target": "private.zscaler.com",
+     "target_id": "2411",
+     "date": "2026-11-04"
+    },
+    {
+     "target": "zpatwo.net",
+     "target_id": "7111",
+     "date": "2026-11-04"
+    }
+   ],
+   "first_deployed": "2026-11-04",
+   "last_deployed": "2026-11-04",
+   "late": true,
+   "url": "https://help.zscaler.com/zpa/release-upgrade-summary-2026?applicable_category=zpatwo.net&deployment_date=2026-11-04&id=1548206",
+   "source_page": {
+    "path": "/zpa/release-upgrade-summary-2026",
+    "title": "Release Upgrade Summary (2026)"
+   },
+   "summary": "You can configure Private Service Edge groups for Private Access (ZPA) to accept connections from users outside of Zscaler Client Connector trusted networks by enabling the Accessible Outside of Trusted Networks setting. See image. To learn more, see: About Private Service Edge Groups Configuring P…"
   },
   {
    "id": "/zpa/release-upgrade-summary-2026#1546976",
